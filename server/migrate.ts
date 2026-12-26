@@ -57,9 +57,12 @@ export async function migrate(sql: Sql, root: string): Promise<{ applied: string
     }
     // Rows that were copied here from another Postgres carry the numbers of its transactions. If
     // this one has not come that far yet, every browser would be sent them again and again.
-    for (const table of ["topics", "questions", "question_stats", "votes", "removed", "backgrounds"]) {
+    const stamped = await connection<{ name: string }[]>`
+      select table_name as name from information_schema.columns
+      where table_schema = 'public' and column_name = 'changed_xid' order by 1`
+    for (const { name } of stamped) {
       await connection`
-        update ${connection(table)} set changed_xid = pg_current_xact_id() where changed_xid > pg_current_xact_id()`
+        update ${connection(name)} set changed_xid = pg_current_xact_id() where changed_xid > pg_current_xact_id()`
     }
     return { applied }
   } finally {

@@ -15,6 +15,7 @@ import type { SyncResponse } from "../shared/protocol.ts"
 import { type Somebody, startBluesky } from "./bluesky.ts"
 import {
   addQuestions,
+  countMismatches,
   handleOf,
   heldUp,
   newQuestion,
@@ -24,6 +25,7 @@ import {
   startServer,
   type TestServer,
   until,
+  untilSettled,
 } from "./helpers.ts"
 
 /** What people have to say about a question, and who gets to read it. */
@@ -224,8 +226,7 @@ describe("how many there are", () => {
     assert.equal(counted(await visitor.sync(), ids[3]!), 2)
     assert.equal(await ann.remove(comment.id), 200)
     assert.equal(counted(await visitor.sync(), ids[3]!), 1)
-    const quiet = await visitor.sync()
-    assert.deepEqual(quiet.stats, [])
+    await untilSettled(async () => (await visitor.sync()).stats.length === 0, "nothing is new")
   })
 
   test("is right after many people have written at the same moment", async () => {
@@ -400,11 +401,7 @@ test("in a crowd of writers, reporters and leavers, nobody ever gets stuck", asy
     }),
   )
   await Promise.all(crowd.slice(0, 8).map((one) => one.browser.forget()))
-  const wrong = await server.sql`
-    select question_id from question_stats s where comments <> (
-      select count(*) from comments c join users u on u.id = c.author_id
-      where c.question_id = s.question_id and c.status = 'live' and u.gone_at is null)`
-  assert.equal(wrong.length, 0)
+  assert.equal(await countMismatches(server.sql), 0)
 })
 
 test("somebody who deletes everything while they send one leaves nothing behind", async () => {

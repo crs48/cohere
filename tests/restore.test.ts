@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { after, afterEach, before, test } from "node:test"
 import type { Sql } from "../server/db.ts"
+import { newCommentId } from "../shared/comments.ts"
 import type { Choice } from "../shared/protocol.ts"
 import { browser, closeAll, offline, online, type Tab } from "./browser.ts"
 import {
@@ -30,7 +31,7 @@ after(() => server.close())
 
 /** Keeps everything as it is now, and gives back the way to get there again. */
 async function backUp(sql: Sql): Promise<() => Promise<void>> {
-  for (const table of ["topics", "users", "sessions", "questions", "votes"])
+  for (const table of ["topics", "users", "sessions", "questions", "votes", "comments", "reports"])
     await sql.unsafe(`create table backup_${table} as table ${table}`)
   return async () => {
     for (const table of ["users", "questions", "topics", "removed", "forgotten"]) await sql`delete from ${sql(table)}`
@@ -40,6 +41,8 @@ async function backUp(sql: Sql): Promise<() => Promise<void>> {
     const columns = sql(["id", "topic_id", "body", "author_id", "status", "created_at"])
     await sql`insert into questions (${columns}) select ${columns} from backup_questions`
     await sql`insert into votes select * from backup_votes`
+    await sql`insert into comments select * from backup_comments`
+    await sql`insert into reports select * from backup_reports`
   }
 }
 
@@ -72,6 +75,24 @@ test("whoever goes back to a backup loses none of the answers that browsers stil
   const other = await ask(ann, "is this one ok like taht??", 1)
   const late = await ask(phone, "Is anybody without a connection?", null)
   await Promise.all([bob, eve].map((page) => page.engine.flush()))
+  // One question is there for everybody already, and they talk about it.
+  const open = await ask(ann, "Is there anything to say about this?", null)
+  await publish(open, "Is there anything to say about this?")
+  const comment = async (who: ReturnType<typeof browser>, body: string) => {
+    const id = newCommentId()
+    const headers = { ...person(app, who.account).headers(), "content-type": "application/json" }
+    const response = await app.request(`/api/comments/${open}`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ id, body }),
+    })
+    assert.ok("comment" in ((await response.json()) as object))
+    return id
+  }
+  const stays = await comment(ann, "There is.")
+  const goes = await comment(bob, "There is not.")
+  const awful = await comment(eve, "There is something awful.")
+  const wrong = await comment(bob, "There are cheap watches!")
   const [moment] = await sql<{ now: Date }[]>`select now()`
   const goBack = await backUp(sql)
 
@@ -92,6 +113,10 @@ test("whoever goes back to a backup loses none of the answers that browsers stil
   for (const { engine } of [bob, dora]) for (const id of [same, passed, other, late]) engine.answer(id, 1)
   for (const { engine } of [ann, bob, dora]) await engine.flush()
   await eve.engine.forget()
+  const newer = await comment(dora, "I am new here.")
+  await app.request(`/api/comments/${newer}/report`, { method: "POST", headers: person(app, bob.account).headers() })
+  await app.request(`/api/comments/${goes}`, { method: "DELETE", headers: person(app, bob.account).headers() })
+  await owner(app, KEY).settleComment(wrong, "remove")
 
   const since = await writeDown(sql, moment!.now)
   await goBack()
@@ -120,4 +145,18 @@ test("whoever goes back to a backup loses none of the answers that browsers stil
     asked: [0, 0, 1],
   })
   assert.equal(await countMismatches(sql), 0)
+
+  const comments = await sql<{ id: string; status: string }[]>`select id, status from comments`
+  assert.deepEqual(Object.fromEntries(comments.map(({ id, status }) => [id, status])), {
+    [stays]: "live",
+    [newer]: "live",
+    [wrong]: "hidden",
+  })
+  assert.equal(
+    comments.some(({ id }) => id === awful),
+    false,
+    "gone is gone",
+  )
+  assert.equal(stats.find((row) => row[0] === open)?.[8], 2)
+  assert.deepEqual([...(await sql`select comment_id from reports`)], [{ comment_id: newer }])
 })

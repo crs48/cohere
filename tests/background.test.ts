@@ -67,6 +67,15 @@ const changes = async (known?: BackgroundsResponse, app = server.app): Promise<B
   assert.equal(response.status, 200)
   return (await response.json()) as BackgroundsResponse
 }
+/** Whoever keeps asking hears of a change again until every older transaction has ended, and then not any more. */
+async function caughtUp(known: BackgroundsResponse): Promise<BackgroundsResponse> {
+  let last = known
+  await untilSettled(async () => {
+    last = await changes(last)
+    return last.rows.length === 0
+  }, "nothing is new")
+  return last
+}
 
 test("everybody gets all of them once, and then only what is new", async () => {
   await deploy({
@@ -80,22 +89,22 @@ test("everybody gets all of them once, and then only what is new", async () => {
     ["sky-2", about("rain")],
     ["sky-3", about("snow")],
   ])
-  await untilSettled(async () => (await changes(all)).rows.length === 0, "nothing is new")
+  const known = await caughtUp(all)
 
   await deploy({ a: { "sky-1": about("clouds"), "sky-2": about("heavy rain") }, b: { "sky-3": null, "sky-4": null } })
-  const news = await changes(all)
+  const news = await changes(known)
   assert.equal(news.reset, false)
   assert.deepEqual(news.rows, [
     ["sky-2", about("heavy rain")],
     ["sky-3", null],
   ])
-  await untilSettled(async () => (await changes(news)).rows.length === 0, "nothing is new")
+  const later = await caughtUp(news)
 
   await deploy({
     a: { "sky-1": about("clouds"), "sky-2": about("heavy rain") },
     b: { "sky-3": about("snow"), "sky-4": null },
   })
-  assert.deepEqual((await changes(news)).rows, [["sky-3", about("snow")]], "it can come back")
+  assert.deepEqual((await changes(later)).rows, [["sky-3", about("snow")]], "it can come back")
 })
 
 test("deploying without any change sends nobody anything", async () => {
@@ -131,10 +140,9 @@ test("nobody hears about a question that nobody can see, until they can", async 
     hidden.rows.some(([id]) => id === "sky-1"),
     false,
   )
-  await untilSettled(async () => (await changes(all)).rows.length === 0, "nothing is new")
-  const { cursor, epoch } = await changes(all)
+  const known = await caughtUp(all)
   await server.sql`update questions set status = 'live' where id = 'sky-1'`
-  assert.deepEqual((await changes({ cursor, epoch, reset: false, rows: [] })).rows, [["sky-1", about("clouds")]])
+  assert.deepEqual((await changes(known)).rows, [["sky-1", about("clouds")]])
 })
 
 test("after a restore, everybody gets all of them again", async () => {
@@ -149,14 +157,16 @@ test("after a restore, everybody gets all of them again", async () => {
 })
 
 test("it comes as small as the browser can take it", async () => {
+  // Each of them is read on its own, and where the database stands may be another number by then.
+  const rows = (text: Buffer | string) => (JSON.parse(String(text)) as BackgroundsResponse).rows
   const app = server.another()
-  const plain = await (await get("", {}, app)).text()
+  const plain = rows(await (await get("", {}, app)).text())
   const br = await get("", { "accept-encoding": "gzip, deflate, br, zstd" }, app)
   assert.equal(br.headers.get("content-encoding"), "br")
-  assert.equal(brotliDecompressSync(new Uint8Array(await br.arrayBuffer())).toString(), plain)
+  assert.deepEqual(rows(brotliDecompressSync(new Uint8Array(await br.arrayBuffer()))), plain)
   const gzip = await get("", { "accept-encoding": "gzip" }, app)
   assert.equal(gzip.headers.get("content-encoding"), "gzip")
-  assert.equal(gunzipSync(new Uint8Array(await gzip.arrayBuffer())).toString(), plain)
+  assert.deepEqual(rows(gunzipSync(new Uint8Array(await gzip.arrayBuffer()))), plain)
   assert.equal(gzip.headers.get("cache-control"), "no-store")
   assert.match(gzip.headers.get("content-type") ?? "", /^application\/json/)
 })

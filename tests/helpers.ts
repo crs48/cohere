@@ -314,9 +314,14 @@ export async function countMismatches(sql: Sql): Promise<number> {
              count(*) filter (where choice = -1 and care = 1)::int as disagree_care
       from votes group by question_id
     ) v using (question_id)
-    where (s.agree, s.pass, s.disagree, s.agree_care, s.disagree_care) is distinct from
+    left join (
+      select c.question_id, count(*)::int as comments from comments c
+      join users u on u.id = c.author_id and u.gone_at is null
+      where c.status = 'live' group by c.question_id
+    ) c using (question_id)
+    where (s.agree, s.pass, s.disagree, s.agree_care, s.disagree_care, s.comments) is distinct from
           (coalesce(v.agree, 0), coalesce(v.pass, 0), coalesce(v.disagree, 0),
-           coalesce(v.agree_care, 0), coalesce(v.disagree_care, 0))`
+           coalesce(v.agree_care, 0), coalesce(v.disagree_care, 0), coalesce(c.comments, 0))`
   return row!.wrong
 }
 

@@ -13,6 +13,7 @@ import { addQuestions, countMismatches, heldUp, newDatabase, newKey, root, said,
 /** What the migrations have to do with a database from before, and with a server from before that still uses it. */
 
 const [PEOPLE, CARE] = ["0007_people.sql", "0008_care.sql"]
+const later = (await readdir(join(root, "migrations"))).filter((file) => file > CARE).sort()
 
 let sql: Sql
 let drop: () => Promise<void>
@@ -145,7 +146,7 @@ test("what browsers have answered before stays in the totals, and whoever begins
   const tallies = async () => [...(await sql`select agree, heat from question_stats order by question_id`)]
   const before = await tallies()
 
-  assert.deepEqual((await migrate(sql, root)).applied, [PEOPLE, CARE])
+  assert.deepEqual((await migrate(sql, root)).applied, [PEOPLE, CARE, ...later])
   assert.deepEqual(await tallies(), before)
   const revs = await sql<{ rev: number }[]>`select rev from question_stats where question_id <> ${id}`
   assert.ok(new Set(revs.map(({ rev }) => rev)).size > 1, "nobody can tell that these have never changed")
@@ -177,7 +178,7 @@ test("a migration and a page that wait for each other both get done", async () =
     return tx`select choice from votes`
   })
   assert.deepEqual([...answers], [{ choice: 1 }])
-  assert.deepEqual((await migrated)?.applied, [PEOPLE, CARE])
+  assert.deepEqual((await migrated)?.applied, [PEOPLE, CARE, ...later])
   assert.equal(await countMismatches(sql), 0)
 })
 
@@ -211,17 +212,20 @@ test("a backup from before can be brought up to date, and so can a mixture of ol
   const wanted = await parts()
   const again = async () => {
     await sql`delete from schema_migrations where name >= ${PEOPLE}`
-    assert.deepEqual((await migrate(sql, root)).applied, [PEOPLE, CARE])
+    assert.deepEqual((await migrate(sql, root)).applied, [PEOPLE, CARE, ...later])
     assert.deepEqual(await parts(), wanted)
   }
   // The tables are the new ones already, and only the list of what has been done is old.
   await again()
   // Some of it is missing.
+  await sql`drop table backgrounds, reports`
+  await sql`drop trigger count_comment on comments`
+  await sql`drop function recount_theirs cascade`
   await sql`drop table sessions, follows, secrets`
   await sql`drop trigger touch_questions on users`
   await sql`alter table users drop column gone_at, drop constraint users_key_or_did`
   await sql`drop index votes_said`
   await sql`alter table votes drop column care cascade`
-  await sql`alter table question_stats drop column agree_care`
+  await sql`alter table question_stats drop column agree_care, drop column comments`
   await again()
 })
