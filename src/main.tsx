@@ -71,7 +71,6 @@ function welcomeBack(): void {
   // If they are not signed in after all, what they had tapped is gone.
   if (!back) return
   if (back.answer) landLater(back.answer)
-  if (back.comment) navigate(`/q/${back.comment}#comments`, { replace: true })
   if (back.question) {
     engine.ask(back.question)
     navigate(`/q/${back.question.id}`, { replace: true })

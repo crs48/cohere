@@ -14,7 +14,7 @@ import { createBackgrounds } from "./backgrounds.ts"
 import { countBefore, forgetBefore } from "./before.ts"
 import type { Bluesky } from "./bluesky.ts"
 import { createPeople, readCircle } from "./circle.ts"
-import { createComments } from "./comments.ts"
+import { createConversations } from "./conversation.ts"
 import type { Sql } from "./db.ts"
 import { preferredEncoding } from "./encode.ts"
 import { forget } from "./forget.ts"
@@ -28,12 +28,14 @@ import { createReview } from "./review.ts"
 import { createSessions, signedOut } from "./sessions.ts"
 import { ABOUT_US, createSignIn, WAY_BACK } from "./signin.ts"
 import { pull } from "./sync.ts"
+import type { Talk } from "./talk.ts"
 
 export interface AppOptions {
   sql: Sql
   live: Live
   bluesky: Bluesky
   refresher: Refresher
+  talk: Pick<Talk, "look" | "settle">
   /**
    * Where people find the site: "https://example.com". Bluesky sends them back there, so it comes from the
    * settings. Whoever sends a request can write any address into it.
@@ -61,8 +63,8 @@ if (tried < 3) setTimeout(() => location.reload(), tried * 1000)
 `
 
 export function createApp(options: AppOptions) {
-  const { sql, live, bluesky, refresher, origin, site, reviewQuestions: review = true, reviewKey = null } = options
-  const { behindProxy = false, contact = null } = options
+  const { sql, live, bluesky, refresher, talk, origin, site } = options
+  const { reviewQuestions: review = true, reviewKey = null, behindProxy = false, contact = null } = options
   const app = new Hono()
 
   // Generous, because everybody at a conference can share one address. A browser that is turned
@@ -287,8 +289,14 @@ export function createApp(options: AppOptions) {
     return c.body(stream)
   })
 
-  api.route("/comments", createComments({ sql, blocks, forMe, slowDown }))
-  api.route("/review", createReview({ sql, key: reviewKey, caller }))
+  const { check } = sessions
+  // Showing one of them can mean a couple of questions to Bluesky, which only answers so many.
+  api.use("/talk/*", (c, next) => {
+    work.charge(caller(c), 5)
+    return next()
+  })
+  api.route("/talk", createConversations({ sql, talk, blocks, origin, check, forMe, slowDown }))
+  api.route("/review", createReview({ sql, key: reviewKey, caller, talk, origin }))
 
   api.all("*", (c) => c.json({ error: "not found" }, 404))
   app.route("/api", api)

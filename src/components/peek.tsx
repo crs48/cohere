@@ -1,10 +1,12 @@
 import { Dialog } from "@base-ui/react/dialog"
-import { ArrowRight, MessageCircle, X } from "lucide-react"
+import { ArrowRight, ArrowUpRight, MessageCircle, X } from "lucide-react"
 import { Fragment, useEffect, useLayoutEffect, useRef } from "react"
 import { Chip, Cited, Everything, Part, Sides, Unknown } from "@/components/background"
 import { Keys } from "@/components/kbd"
+import { Out } from "@/components/talk"
 import { Button } from "@/components/ui/button"
 import { focusOn } from "@/lib/answering"
+import { composerFor } from "@/lib/bluesky"
 import { plain } from "@/lib/citing"
 import { play, still } from "@/lib/motion"
 import { say } from "@/lib/notice"
@@ -154,13 +156,13 @@ function findPlace(question: HTMLElement, card: HTMLElement): Spot {
 
 /** The way to everything else about a question, and to what people say about it. */
 function More({ id }: { id: string }) {
-  const { comments } = useView(id)
+  const { posts } = useView(id)
   return (
     <span className="-mr-2 ml-auto flex flex-none items-center gap-1">
-      {comments > 0 && (
-        <Link to={`/q/${id}#comments`} className="chip-link">
+      {posts > 0 && (
+        <Link to={`/q/${id}#talk`} className="chip-link">
           <MessageCircle strokeWidth={1.75} aria-hidden />
-          <span>{plural(comments, "comment")}</span>
+          <span>{plural(posts, "post")}</span>
         </Link>
       )}
       <Link to={`/q/${id}`} className="chip-link" data-plain>
@@ -170,6 +172,10 @@ function More({ id }: { id: string }) {
     </span>
   )
 }
+
+const ON = "mt-4 -mb-1 flex min-h-11 items-center gap-2 text-sm font-medium outline-none"
+const ICON = "size-4.5 text-muted-foreground"
+const ARROW = "ml-auto size-4 text-muted-foreground"
 
 const VEIL: Look = { opacity: (out) => 1 - out }
 const SHEET: Look = { transform: (out) => `translateY(${out * 100}%)` }
@@ -194,7 +200,7 @@ function Pages({ id }: { id: string | null }) {
   if (shown) last.current = id
   const about = last.current ?? ""
   const question = useQuestion(about)
-  const { comments } = useView(about)
+  const { posts } = useView(about)
   const from = usePullDown({ sheet, veil, shown, close })
   const way = { coming: "glide", going: "swift", from } as const
   useComing(shown, veil, VEIL, way)
@@ -211,14 +217,20 @@ function Pages({ id }: { id: string | null }) {
           <X className="size-5" strokeWidth={1.75} />
         </Dialog.Close>
         <Everything key={about} id={about} className="mt-3" />
-        <Link
-          to={`/q/${about}#comments`}
-          className="mt-4 -mb-1 flex min-h-11 items-center gap-2 text-sm font-medium outline-none"
-        >
-          <MessageCircle className="size-4.5 text-muted-foreground" strokeWidth={1.75} aria-hidden />
-          <span>{comments > 0 ? plural(comments, "comment") : "Say something about it"}</span>
-          <ArrowRight className="ml-auto size-4 text-muted-foreground" strokeWidth={1.75} aria-hidden />
-        </Link>
+        {/* Without any there is nothing to read, so it goes right to where somebody can write the first one. */}
+        {posts > 0 ? (
+          <Link to={`/q/${about}#talk`} className={ON}>
+            <MessageCircle className={ICON} strokeWidth={1.75} aria-hidden />
+            <span>{`${plural(posts, "post")} on Bluesky`}</span>
+            <ArrowRight className={ARROW} strokeWidth={1.75} aria-hidden />
+          </Link>
+        ) : (
+          <Out href={composerFor(about)} className={ON}>
+            <MessageCircle className={ICON} strokeWidth={1.75} aria-hidden />
+            <span>Talk about it on Bluesky</span>
+            <ArrowUpRight className={ARROW} strokeWidth={1.75} aria-hidden />
+          </Out>
+        )}
       </Dialog.Popup>
     </>
   )

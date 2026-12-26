@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { askPath, explain, welcome } from "@/lib/asking"
-import { forgetDrafts } from "@/lib/commenting"
 import { notify } from "@/lib/notice"
 import { navigate } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
@@ -50,7 +49,6 @@ export const engine = new Engine({
   onForgotten: () => {
     // Nothing here is to say who that was, any more than on the device where they did it.
     lastHandle.set(null)
-    forgetDrafts()
     location.reload()
   },
   onSomebodyElse: loadAgain,
@@ -159,13 +157,13 @@ export function useBackground(id: string): Known {
   return known
 }
 
-/** What people say about a question. When there is more of it or less, everybody hears of that. */
+/** What people say about a question on Bluesky. When there is more of it or less, everybody hears of that. */
 export function useConversation(id: string): Conversation {
   const { online } = useConnection()
-  const { comments } = useView(id)
+  const { posts } = useView(id)
   const conversation = useSignal(conversations.of(id))
   // biome-ignore lint/correctness/useExhaustiveDependencies: both are a reason to ask again
-  useEffect(() => void conversations.refresh(id), [id, online, comments])
+  useEffect(() => void conversations.refresh(id), [id, online, posts])
   useRetry(conversation, () => void conversations.refresh(id))
   return conversation
 }

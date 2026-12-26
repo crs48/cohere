@@ -3,7 +3,6 @@ import type { Choice } from "../../shared/protocol.ts"
 import { answer, goTo, goToEnd, idOf, isOpen, lastAnswered, onHand, questions, undo, wayOn } from "./answering"
 import { askPath } from "./asking"
 import { care, revisit } from "./caring"
-import { writeAbout } from "./commenting"
 import { cursor, used } from "./cursor"
 import { overlay } from "./overlay"
 import { goTo as goFurther } from "./part"
@@ -13,6 +12,7 @@ import { openUp } from "./pull-out"
 import { giveWay } from "./reveal"
 import { back, navigate } from "./router"
 import { sitting } from "./sitting"
+import { talkAbout } from "./talking"
 
 /** What the keys do, as it says in the list of shortcuts. */
 export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string }[] }[] = [
@@ -25,7 +25,7 @@ export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string 
       { keys: [["W"]], does: "Care a lot, or a little" },
       { keys: [["R"]], does: "Revisit later" },
       { keys: [["I"]], does: "Background" },
-      { keys: [["T"]], does: "Comment on it" },
+      { keys: [["T"]], does: "Talk about it" },
       { keys: [["M"]], does: "Sit with it" },
       { keys: [["⇧", "A"]], does: "Agree and care a lot" },
       { keys: [["⇧", "S"]], does: "Pass and revisit" },
@@ -113,10 +113,7 @@ function noticeTyping({ type, target }: FocusEvent): void {
   document.documentElement.toggleAttribute("data-typing", isTyping)
 }
 
-/**
- * Where a question or a comment is written, the first Esc leaves the field, and the next one the page. With nothing in
- * it, one is enough: whoever has just sent a comment is back in the list with it.
- */
+/** Where a question is written, the first Esc leaves the field, and the next one the page. With nothing in it, one is enough. */
 function leaveField(event: KeyboardEvent): boolean {
   const field = event.target as HTMLElement
   if (!field.matches("main .composer :is(textarea, select)")) return false
@@ -170,7 +167,7 @@ function press(key: string, { repeat, target, shiftKey }: KeyboardEvent): boolea
     case "t":
       return lookInto((here) => {
         if (store.isWaiting(idOf(here))) giveWay(here, 1)
-        else writeAbout(idOf(here))
+        else talkAbout(idOf(here))
       })
     case "m": {
       const here = isAtEnd() ? null : onHand()

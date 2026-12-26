@@ -1,11 +1,12 @@
-import type { AskProblem, Person, Question } from "./protocol.ts"
+import type { AskProblem, Question } from "./protocol.ts"
+import type { Post } from "./talk.ts"
 
 /**
  * What the owners' page and the server say to each other. Nobody else ever sees any of it.
  *
- *   GET  /api/review                the questions that wait, the oldest first, and the comments that were reported
- *   POST /api/review/:id            what is to become of one of these questions
- *   POST /api/review/comments/:id   what is to become of one of these comments
+ *   GET  /api/review         the questions that wait, the oldest first, and the posts that were reported
+ *   POST /api/review/:id     what is to become of one of these questions
+ *   POST /api/review/posts   what is to become of one of these posts
  */
 
 /** The key, as encodeURIComponent writes it, because a header cannot carry every character. */
@@ -22,25 +23,29 @@ export interface Queue {
   reported: Reported[]
 }
 
-/** A comment that somebody has reported, and that no owner has looked at yet. */
+/** A post on Bluesky that somebody has reported here, and that no owner has looked at yet. */
 export interface Reported {
-  id: string
+  uri: string
   questionId: string
-  body: string
-  /** Unix milliseconds. */
-  at: number
-  by: Person
+  /** What it says, unless Bluesky does not answer right now. */
+  post: Post | null
   /** How many people have reported it. */
   reports: number
   /** They are so many that nobody gets to see it until an owner has. */
   held: boolean
 }
 
-/** Whatever is kept stays, whoever else reports it. */
-export type CommentVerdict = { action: "keep" | "remove" }
+/**
+ * Whatever is kept stays, whoever else reports it. What is removed is still on Bluesky, but not here any more. And
+ * whoever is kept out does not get anything in here again, with all that they have written so far.
+ */
+export interface PostVerdict {
+  uri: string
+  action: "keep" | "remove" | "keep out"
+}
 
-export interface CommentSettled {
-  done: "kept" | "removed" | "gone"
+export interface PostSettled {
+  done: "kept" | "removed" | "kept out" | "gone"
   already: boolean
 }
 

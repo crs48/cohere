@@ -12,9 +12,13 @@ import { useSignal } from "@/lib/signal"
 import { useTitle } from "@/lib/title"
 import { cn } from "@/lib/utils"
 import { store, useConnection, useSubject } from "@/sync/client"
+import type { Question } from "../../shared/protocol.ts"
+import type { Reported } from "../../shared/review.ts"
 
 /** Each of them comes with every topic to pick from, so not too many at a time. */
 const BATCH = 10
+/** Nobody tells this page when somebody reports a post, so it asks. */
+const AGAIN_MS = 60_000
 
 /** For the owners only: what people have asked, to edit, to join with others or to turn down, and what was reported. */
 export function Review() {
@@ -55,7 +59,7 @@ function KeyForm() {
       <PageTitle>Review</PageTitle>
       <p className="mt-1 mb-5 text-sm text-pretty text-muted-foreground">
         This is where the people who run Cohere read new questions before everybody else gets to see them, and look at
-        comments that somebody has reported.
+        posts that somebody has reported.
       </p>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
         Key
@@ -86,8 +90,8 @@ const Intro = ({ children, className }: { children: string; className?: string }
 function aboutQuestions(total: number): string {
   if (total > 0)
     return `${plural(total, "question")} waiting${total > 1 ? ", the oldest first" : ""}. You can change the words. Then whoever asked is told, and can answer it again.`
-  if (store.review) return "Nothing is waiting. New questions and reported comments show up here by themselves."
-  return "Nothing is waiting. New questions go live at once, because the server is set up that way. Reported comments show up here by themselves."
+  if (store.review) return "Nothing is waiting. New questions and reported posts show up here by themselves."
+  return "Nothing is waiting. New questions go live at once, because the server is set up that way. Reported posts show up here by themselves."
 }
 
 /** The form and the list take each other's place. Whoever uses the keyboard goes on from the top. */
@@ -97,28 +101,31 @@ const toTheTop = () => document.querySelector("main")?.focus({ preventScroll: tr
  * New ones join at the end. One that somebody else has just dealt with stays where it is, or the next one would slip
  * under your finger. If you decide about it as well, you hear that it is done.
  */
-function useCards<T extends { id: string }>(waiting: T[] = []): [T[], (cards: T[]) => void, (id: string) => void] {
+function useCards<T>(idOf: (card: T) => string, waiting: T[] = []) {
   const [cards, setCards] = useState(waiting)
-  const added = waiting.filter(({ id }) => !cards.some((card) => card.id === id))
+  const added = waiting.filter((card) => !cards.some((other) => idOf(other) === idOf(card)))
   if (added.length > 0) setCards([...cards, ...added])
-  /** The focus goes on to the next one. */
-  const remove = (id: string) => {
-    const at = cards.findIndex((card) => card.id === id)
-    const next = cards[at + 1] ?? cards[at - 1]
-    flushSync(() => setCards((cards) => cards.filter((card) => card.id !== id)))
-    const place = next && document.getElementById(next.id)
+  /** The focus goes on to the next one that is left. */
+  const remove = (isDone: (id: string) => boolean) => {
+    const at = cards.findIndex((card) => isDone(idOf(card)))
+    const next = cards.slice(at + 1).find((card) => !isDone(idOf(card))) ?? cards[at - 1]
+    flushSync(() => setCards((cards) => cards.filter((card) => !isDone(idOf(card)))))
+    const place = next && document.getElementById(idOf(next))
     ;(place ?? document.querySelector<HTMLElement>("main h1"))?.focus()
   }
-  return [cards, setCards, remove]
+  return [cards, setCards, remove] as const
 }
+
+const idOf = ({ id }: Question): string => id
+const uriOf = ({ uri }: Reported): string => uri
 
 function Queue() {
   const catalogue = useSubject("catalogue")
   const { online } = useConnection()
   const known = useSignal(queue)
   const problem = useSignal(trouble)
-  const [cards, setCards, remove] = useCards(known?.waiting)
-  const [reported, setReported, removeReported] = useCards(known?.reported)
+  const [cards, setCards, remove] = useCards(idOf, known?.waiting)
+  const [reported, setReported, removeReported] = useCards(uriOf, known?.reported)
   const [shown, setShown] = useState(BATCH)
   const [list, talk] = [useRef<HTMLOListElement>(null), useRef<HTMLOListElement>(null)]
   useMakingRoom(list)
@@ -137,8 +144,12 @@ function Queue() {
       setReported(queue.get()?.reported ?? [])
     }
     void begin()
+    const timer = setInterval(() => !document.hidden && void refresh(), AGAIN_MS)
     document.addEventListener("visibilitychange", begin)
-    return () => document.removeEventListener("visibilitychange", begin)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener("visibilitychange", begin)
+    }
   }, [])
 
   return (
@@ -161,15 +172,15 @@ function Queue() {
       {/* Everybody may still be able to see these, so they come first. */}
       {reported.length > 0 && (
         <section className="pb-3">
-          <h2 className="section-title">Reported comments</h2>
+          <h2 className="section-title">Reported posts</h2>
           <Intro className="px-5 pt-1 pb-3.5">
             {reported.length === 1
               ? "Somebody thinks that this one should not be here. May it stay?"
               : "Somebody thinks that these should not be here. May they stay?"}
           </Intro>
           <ol ref={talk}>
-            {reported.map((comment) => (
-              <ReportedCard key={comment.id} comment={comment} onDone={() => removeReported(comment.id)} />
+            {reported.map((card) => (
+              <ReportedCard key={card.uri} reported={card} onDone={removeReported} />
             ))}
           </ol>
           <h2 className="section-title mt-2">New questions</h2>
@@ -178,7 +189,7 @@ function Queue() {
       )}
       <ol ref={list}>
         {cards.slice(0, shown).map((question) => (
-          <ReviewCard key={question.id} question={question} onDone={() => remove(question.id)} />
+          <ReviewCard key={question.id} question={question} onDone={() => remove((id) => id === question.id)} />
         ))}
       </ol>
       <div className="px-5 pt-1 pb-6">

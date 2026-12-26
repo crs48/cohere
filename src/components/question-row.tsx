@@ -124,15 +124,15 @@ function Topic({ topicId, within }: { topicId: string; within: string | null }) 
   return <Link to={`/t/${topicId}`}>{topic.name}</Link>
 }
 
-/** How many comments there are, if there are any. */
+/** How many posts there are about it on Bluesky, if there are any. */
 function Talk({ id }: { id: string }) {
-  const { comments } = useView(id)
-  if (comments === 0) return null
+  const { posts } = useView(id)
+  if (posts === 0) return null
   return (
     <span className="talk">
       <MessageCircle strokeWidth={1.75} aria-hidden />
-      <span>{formatCount(comments)}</span>
-      <span className="sr-only">{comments === 1 ? " comment" : " comments"}</span>
+      <span>{formatCount(posts)}</span>
+      <span className="sr-only">{posts === 1 ? " post on Bluesky" : " posts on Bluesky"}</span>
     </span>
   )
 }

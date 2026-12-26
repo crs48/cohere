@@ -46,7 +46,7 @@ function Sheet({ asked }: { asked: Asking | null }) {
   // On its way out it still says the same.
   const last = useRef(asked)
   if (shown) last.current = asked
-  const { answer, question, comment } = last.current ?? {}
+  const { answer, question } = last.current ?? {}
   const wide = isWide()
   const from = usePullDown({ sheet, veil, shown: shown && !wide, close })
   const way = wide ? {} : ({ coming: "glide", going: "swift", from } as const)
@@ -67,7 +67,7 @@ function Sheet({ asked }: { asked: Asking | null }) {
         className="floating sheet"
       >
         <Dialog.Title className="pr-10 text-lg leading-6 font-semibold lg:text-base">
-          {`Sign in to ${answer ? "answer" : question ? "ask" : comment ? "comment" : "Cohere"}`}
+          {`Sign in to ${answer ? "answer" : question ? "ask" : "Cohere"}`}
         </Dialog.Title>
         <Dialog.Close
           render={<Button variant="ghost" size="icon-lg" aria-label="Close" />}
@@ -75,7 +75,7 @@ function Sheet({ asked }: { asked: Asking | null }) {
         >
           <X className="size-5 lg:size-4" strokeWidth={1.75} />
         </Dialog.Close>
-        <Entrance asked={{ answer, question, comment }} />
+        <Entrance asked={{ answer, question }} />
       </Dialog.Popup>
     </>
   )
@@ -135,9 +135,7 @@ function Entrance({ asked }: { asked: Asking }) {
       <p className="mt-1.5 text-sm text-pretty text-muted-foreground lg:text-2sm">
         {asked.question
           ? "Everybody can see who asks a question. Yours goes out as soon as you’re back."
-          : asked.comment
-            ? "Everyone who is signed in can read the comments, and see who has written them."
-            : "You’ll see how you compare with everyone, with the people you follow on Bluesky, and with your followers."}
+          : "You’ll see how you compare with everyone, with the people you follow on Bluesky, and with your followers."}
       </p>
       <Held {...asked} />
       {typing ? (

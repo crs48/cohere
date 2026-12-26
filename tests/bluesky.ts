@@ -2,6 +2,7 @@ import { createHash, createPublicKey, randomBytes, verify, type webcrypto } from
 import { once } from "node:events"
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http"
 import type { AddressInfo } from "node:net"
+import type { Duplex } from "node:stream"
 
 /** Somebody with an account at the fake Bluesky. */
 export interface Somebody {
@@ -22,6 +23,34 @@ export interface Somebody {
   home?: string
 }
 
+/** Something that somebody has posted there. */
+export interface FakePost {
+  uri: string
+  did: string
+  record: { text: string; createdAt: string; [more: string]: unknown }
+  /** When Bluesky heard of it, in Unix milliseconds. */
+  at: number
+  labels?: { src: string; val: string; neg?: boolean }[]
+  likes?: number
+  /** The answers that whoever wrote it has hidden. */
+  hides?: string[]
+  /** Whoever is quoted in it does not want that. */
+  detached?: boolean
+  /** Everybody who listens has heard of it, but nobody gets to see it yet. */
+  unseen?: boolean
+}
+interface Says extends Partial<Pick<FakePost, "labels" | "likes" | "hides" | "unseen">> {
+  /** The page that it links to, the way that Bluesky's own app does it for whoever comes from there. */
+  link?: string
+  /** The post that it answers, or the one that it quotes. */
+  answers?: string
+  quotes?: string
+  at?: number
+  /** Whatever else there is to be in the record. */
+  record?: Record<string, unknown>
+}
+
+const POST = "app.bsky.feed.post"
 const random = () => randomBytes(16).toString("base64url")
 const sha256 = (text: string) => createHash("sha256").update(text).digest("base64url")
 const decode = (part: string) => JSON.parse(Buffer.from(part, "base64url").toString())
@@ -54,6 +83,10 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
     people,
     /** The public keys of sites that have one, by client_id. */
     apps: new Map<string, { keys: (webcrypto.JsonWebKey & { kid?: string })[] }>(),
+    /** Everything that somebody has posted, by its address. */
+    posts: new Map<string, FakePost>(),
+    /** What has been said about that so far. Whoever begins to listen can ask for it. */
+    heard: [] as { at: number; line: Buffer }[],
     /** Lies to tell about who has answered, and for whom. */
     issuer: null as string | null,
     subject: null as string | null,
@@ -82,11 +115,72 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
       }
       return back.href
     },
+    /** Somebody posts something. Returns its address. */
+    post(did: string, text: string, { labels, likes, hides, unseen, ...says }: Says = {}): string {
+      const uri = `at://${did}/${POST}/3k${(++posted).toString(36).padStart(11, "0")}`
+      const at = says.at ?? tick()
+      const post: FakePost = { uri, did, record: recordOf(text, { ...says, at }), at, labels, likes, hides, unseen }
+      fake.posts.set(uri, post)
+      tell("create", post)
+      return uri
+    },
+    /** They change what it says. */
+    edit(uri: string, text: string, says: Says = {}): void {
+      const post = fake.posts.get(uri)!
+      post.record = recordOf(text, { at: post.at, ...says })
+      tell("update", post)
+    },
+    remove(uri: string): void {
+      tell("delete", fake.posts.get(uri)!)
+      fake.posts.delete(uri)
+    },
+    /** How many are listening to what is being posted. */
+    get listeners() {
+      return listeners.size
+    },
+    hangUp(): void {
+      for (const listener of listeners) listener.destroy()
+    },
     async close(): Promise<void> {
+      fake.hangUp()
       server.closeAllConnections()
       server.close()
       await once(server, "close")
     },
+  }
+
+  let posted = 0
+  const listeners = new Set<Duplex>()
+  /** Never the same moment twice, so that everything has an order. */
+  let latest = 0
+  const tick = () => (latest = Math.max(Date.now(), latest + 1))
+  function tell(operation: "create" | "update" | "delete", { uri, did, record }: FakePost): void {
+    const [at, rkey] = [tick(), uri.split("/").at(-1)]
+    const payload = {
+      ...{ $type: "network.bsky.jetstream.subscribeEvents#commit", did, seq: at, operation },
+      ...{ time: new Date(at).toISOString(), collection: POST, rkey, ...(operation !== "delete" && { record }) },
+    }
+    const line = frame(JSON.stringify({ $type: "message", payload }))
+    fake.heard.push({ at, line })
+    for (const listener of listeners) listener.write(line)
+  }
+  function recordOf(text: string, { link, answers, quotes, at = Date.now(), record }: Says): FakePost["record"] {
+    const label = link && `${link.replace(/^https?:\/\//, "").slice(0, 28)}...`
+    const index = { byteStart: 0, byteEnd: Buffer.byteLength(label ?? "") }
+    const above = answers && (fake.posts.get(answers)?.record.reply as { root: object } | undefined)
+    return {
+      $type: POST,
+      text: label ? `${label}\n\n${text}` : text,
+      createdAt: new Date(at).toISOString(),
+      langs: ["en"],
+      ...(link && {
+        facets: [{ index, features: [{ $type: "app.bsky.richtext.facet#link", uri: link }] }],
+        embed: { $type: "app.bsky.embed.external", external: { uri: link, title: "A question", description: "" } },
+      }),
+      ...(answers && { reply: { root: above ? above.root : { uri: answers }, parent: { uri: answers } } }),
+      ...(quotes && { embed: { $type: "app.bsky.embed.record", record: { uri: quotes } } }),
+      ...record,
+    }
   }
 
   /** Checks the proof that comes with every request of a site, and says which key made it. */
@@ -129,6 +223,23 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
     return { did, handle, displayName: name, avatar, labels, followsCount: follows.length }
   }
 
+  function viewOf({ uri, did, record, at, labels = [], likes = 0, hides, detached }: FakePost) {
+    const embed = record.embed as { $type: string; record?: { uri: string }; [more: string]: unknown } | undefined
+    const quoted = embed?.record && fake.posts.get(embed.record.uri)
+    const about = quoted
+      ? detached
+        ? { $type: "app.bsky.embed.record#viewDetached", uri: quoted.uri, detached: true }
+        : blocks(did, quoted.did) || blocks(quoted.did, did)
+          ? { $type: "app.bsky.embed.record#viewBlocked", uri: quoted.uri, blocked: true, author: { did: quoted.did } }
+          : { $type: "app.bsky.embed.record#viewRecord", uri: quoted.uri, author: profile(quoted.did) }
+      : embed?.record && { $type: "app.bsky.embed.record#viewNotFound", uri: embed.record.uri, notFound: true }
+    return {
+      ...{ uri, author: profile(did), record, labels, likeCount: likes, indexedAt: new Date(at).toISOString() },
+      ...(embed && { embed: { ...embed, $type: `${embed.$type}#view`, ...(about && { record: about }) } }),
+      ...(hides && { threadgate: { record: { hiddenReplies: hides } } }),
+    }
+  }
+
   /** What anybody can ask about anybody. */
   function lookUp(method: string, params: URLSearchParams): unknown {
     const actor = params.get("actor") ?? ""
@@ -158,6 +269,13 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
           ...(end < follows.length && { cursor: String(end) }),
         }
       }
+      case "getPosts":
+        return {
+          posts: params.getAll("uris").flatMap((uri) => {
+            const post = fake.posts.get(uri)
+            return post && !post.unseen && isHere(post.did) ? [viewOf(post)] : []
+          }),
+        }
       case "getRelationships":
         return {
           actor,
@@ -191,8 +309,12 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
 
     const [, method] = pathname.match(/^\/xrpc\/app\.bsky\.\w+\.(\w+)$/) ?? []
     if (method) {
-      const { actor, actors, cursor } = Object.fromEntries(searchParams)
-      const about = actors ? `${searchParams.getAll("actors").length} people` : actor
+      const { actor, actors, uris, cursor } = Object.fromEntries(searchParams)
+      const about = actors
+        ? `${searchParams.getAll("actors").length} people`
+        : uris
+          ? `${searchParams.getAll("uris").length} posts`
+          : actor
       if (await note([method, about, cursor].filter(Boolean).join(" "))) return
       return json(200, lookUp(method, searchParams))
     }
@@ -298,12 +420,42 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
       res.end(JSON.stringify(known ? { error: error.message, message: error.why } : { error: "InternalServerError" }))
     })
   })
+  // Whoever wants to hear what is being posted, as it happens. From some moment on, if they say so.
+  server.on("upgrade", (req, socket) => {
+    const { pathname, searchParams } = new URL(req.url!, fake.url)
+    if (pathname !== "/xrpc/network.bsky.jetstream.subscribeEvents") return void socket.destroy()
+    const from = Number(searchParams.get("cursor") ?? Number.POSITIVE_INFINITY) / 1_000
+    const key = `${req.headers["sec-websocket-key"]}258EAFA5-E914-47DA-95CA-C5AB0DC85B11`
+    const head = [
+      "HTTP/1.1 101 Switching Protocols",
+      "Upgrade: websocket",
+      "Connection: Upgrade",
+      `Sec-WebSocket-Accept: ${createHash("sha1").update(key).digest("base64")}`,
+      `Sec-WebSocket-Protocol: ${req.headers["sec-websocket-protocol"]}`,
+    ]
+    socket.write(`${head.join("\r\n")}\r\n\r\n`)
+    for (const { at, line } of fake.heard) if (at >= from) socket.write(line)
+    listeners.add(socket)
+    const leave = () => {
+      listeners.delete(socket)
+      socket.destroy()
+    }
+    // Whatever a listener sends, it only wants to say goodbye.
+    socket.on("data", leave).on("error", leave).on("close", leave)
+  })
   // Where there is no IPv6, as in many containers, "localhost" would be a place to listen where nobody looks.
   server.listen(port, "127.0.0.1")
   await once(server, "listening")
   // To a browser, "localhost" and "127.0.0.1" are two different sites, just as the real two are.
   fake.url = `http://localhost:${(server.address() as AddressInfo).port}`
   return fake
+}
+
+/** A line of text, the way that a server sends it over a WebSocket. */
+function frame(text: string): Buffer {
+  const body = Buffer.from(text)
+  const size = body.length < 126 ? [body.length] : [126, body.length >> 8, body.length & 255]
+  return Buffer.concat([Buffer.from([0x81, ...size]), body])
 }
 
 function isSigned(head: string, body: string, signature: string, jwk: webcrypto.JsonWebKey): boolean {

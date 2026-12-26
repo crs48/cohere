@@ -8,7 +8,7 @@ export interface Place {
   key: string
   path: string
   query: URLSearchParams
-  /** The part of the page that the address leads to, such as its comments. Mostly it is empty. */
+  /** The part of the page that the address leads to, such as its background. Mostly it is empty. */
   part: string
   /** The page you have come here from, one of those that are always at hand. It stays marked while you are here. */
   home: string

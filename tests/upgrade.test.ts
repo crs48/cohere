@@ -218,14 +218,15 @@ test("a backup from before can be brought up to date, and so can a mixture of ol
   // The tables are the new ones already, and only the list of what has been done is old.
   await again()
   // Some of it is missing.
-  await sql`drop table backgrounds, reports`
-  await sql`drop trigger count_comment on comments`
-  await sql`drop function recount_theirs cascade`
+  await sql`drop table backgrounds, reports, kept_out`
+  await sql`drop trigger count_new_posts on posts`
+  await sql`drop index posts_uri`
+  await sql`drop function recount_posts, no_posts cascade`
   await sql`drop table sessions, follows, secrets`
   await sql`drop trigger touch_questions on users`
   await sql`alter table users drop column gone_at, drop constraint users_key_or_did`
   await sql`drop index votes_said`
   await sql`alter table votes drop column care cascade`
-  await sql`alter table question_stats drop column agree_care, drop column comments`
+  await sql`alter table question_stats drop column agree_care, drop column posts`
   await again()
 })

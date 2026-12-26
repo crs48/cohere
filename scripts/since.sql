@@ -31,20 +31,32 @@ select format(
   id, topic_id, body, author_id, created_at)
 from questions where status = 'live' and created_at > timestamptz :'since' - interval '1 minute';
 
--- No browser keeps the comments. So those that somebody has written since then are only here, and those that they have
--- taken back, or that an owner has taken away, must not return.
-select format('delete from comments where id <> all(%L::text[]);', coalesce(array_agg(id), '{}')) from comments;
+-- The server finds by itself what people have said on Bluesky, but it can only go back a day and a half. So whatever it
+-- has found since then goes along, and it goes on from there. What they have deleted, or what an owner has taken away,
+-- must not return, and neither must whoever an owner has kept out.
 select format(
-  $$insert into comments (id, question_id, author_id, body, status, kept, created_at)
-    select %L, q.id, u.id, %L, %L, %L, %L from questions q, users u where q.id = %L and u.id = %L
-    on conflict (id) do update set status = excluded.status, kept = excluded.kept;$$,
-  id, body, status, kept, created_at, question_id, author_id)
-from comments
-where created_at > timestamptz :'since' - interval '1 minute' or status <> 'live' or kept;
+  $$delete from posts where question_id || ' ' || uri <> all(%L::text[]);$$,
+  coalesce(array_agg(question_id || ' ' || uri), '{}'))
+from posts;
 select format(
-  $$insert into reports (comment_id, user_id, created_at)
-    select c.id, u.id, %L from comments c, users u where c.id = %L and u.id = %L on conflict do nothing;$$,
-  created_at, comment_id, user_id)
+  $$insert into posts (question_id, uri, author, root, status, kept, away_since, posted_at, heard_at)
+    select q.id, %L, %L, %L, %L, %L, %L, %L, %L from questions q
+    where q.id = %L and (%L is null or exists (select from posts where question_id = q.id and uri = %L))
+    on conflict (question_id, uri) do update set status = excluded.status, kept = excluded.kept;$$,
+  uri, author, root, status, kept, away_since, posted_at, heard_at, question_id, root, root)
+from posts
+where heard_at > timestamptz :'since' - interval '1 minute' or status <> 'live' or kept
+order by root is not null, heard_at;
+select format(
+  $$insert into reports (question_id, uri, user_id, created_at)
+    select p.question_id, p.uri, u.id, %L from posts p, users u
+    where p.question_id = %L and p.uri = %L and u.id = %L on conflict do nothing;$$,
+  created_at, question_id, uri, user_id)
 from reports where created_at > timestamptz :'since' - interval '1 minute';
+select format('insert into kept_out (did, created_at) values (%L, %L) on conflict do nothing;', did, created_at)
+from kept_out;
+select format(
+  'insert into heard (until) values (%L) on conflict (id) do update set until = excluded.until;', until)
+from heard;
 
 \o

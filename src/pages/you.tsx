@@ -12,7 +12,6 @@ import { ToReview } from "@/components/to-review"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { childrenOf } from "@/lib/arrange"
-import { forgetDrafts } from "@/lib/commenting"
 import { leave } from "@/lib/leave"
 import { formatCount, percent, plural, shareOf } from "@/lib/numbers"
 import { nameOf, pageOf } from "@/lib/people"
@@ -238,7 +237,6 @@ function DeleteEverything() {
   const forget = async () => {
     await engine.forget()
     lastHandle.set(null)
-    forgetDrafts()
     // Going back would show this page as it was, with all the answers still on it.
     addEventListener("pageshow", () => location.reload())
     location.assign("/")
@@ -257,8 +255,8 @@ function DeleteEverything() {
       isDestructive
       onConfirm={forget}
     >
-      Your account, your comments and your answers disappear, from here and from everybody’s totals. This can’t be
-      undone. The questions you asked stay, without your name.
+      Your account and your answers disappear, from here and from everybody’s totals. This can’t be undone. The
+      questions you asked stay, without your name. What you’ve posted on Bluesky stays until you delete it there.
     </Confirm>
   )
 }

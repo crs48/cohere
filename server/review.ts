@@ -4,15 +4,17 @@ import { bodyLimit } from "hono/body-limit"
 import { z } from "zod"
 import { checkBody, tidyBody } from "../shared/ask.ts"
 import type { Person, Question } from "../shared/protocol.ts"
-import { type CommentSettled, type Queue, REVIEW_HEADER, type Settled, type Verdict } from "../shared/review.ts"
-import { isComment, readReported, settleComment } from "./comments.ts"
+import { type PostSettled, type Queue, REVIEW_HEADER, type Settled, type Verdict } from "../shared/review.ts"
+import { postAddress, readReported, settlePost } from "./conversation.ts"
 import type { Sql, Transaction } from "./db.ts"
 import { type AskedRecord, mergedInto } from "./push.ts"
 import { rateLimit } from "./ratelimit.ts"
 import { askedBy } from "./sync.ts"
+import type { Talk } from "./talk.ts"
 
 /** Plenty for one sitting. The rest moves up as these are dealt with. */
 const AT_ONCE = 200
+const POSTS_AT_ONCE = 50
 
 const id = z.string().regex(/^[A-Za-z0-9_-]{4,64}$/)
 const verdict = z.discriminatedUnion("action", [
@@ -20,17 +22,19 @@ const verdict = z.discriminatedUnion("action", [
   z.object({ action: z.literal("merge"), into: id }),
   z.object({ action: z.literal("decline") }),
 ])
-const commentVerdict = z.object({ action: z.enum(["keep", "remove"]) })
+const postVerdict = z.object({ uri: postAddress, action: z.enum(["keep", "remove", "keep out"]) })
 
 export interface ReviewOptions {
   sql: Sql
   /** Whoever has it decides what everybody gets to see. Null if nobody has. */
   key: string | null
   caller: (c: Context) => string
+  talk: Pick<Talk, "look" | "settle">
+  origin: () => string
 }
 
 /** What the owners' page asks for. See shared/review.ts. */
-export function createReview({ sql, key, caller }: ReviewOptions): Hono {
+export function createReview({ sql, key, caller, talk, origin }: ReviewOptions): Hono {
   const api = new Hono()
   const tries = rateLimit({ burst: 10, perSecond: 10 / 3600 })
 
@@ -46,7 +50,19 @@ export function createReview({ sql, key, caller }: ReviewOptions): Hono {
     return next()
   })
 
-  api.get("/", async (c) => c.json(await readQueue(sql)))
+  api.get("/", async (c) => {
+    const reading = { sql, talk, host: new URL(origin()).host }
+    const [queue, reported] = await Promise.all([readQueue(sql), readReported(reading, POSTS_AT_ONCE)])
+    return c.json({ ...queue, reported } satisfies Queue)
+  })
+
+  // This one first, because the other would take "posts" for the name of a question.
+  api.post("/posts", bodyLimit({ maxSize: 4 * 1024 }), async (c) => {
+    if (!c.req.header("content-type")?.startsWith("application/json")) return c.json({ error: "invalid" }, 415)
+    const what = postVerdict.safeParse(await c.req.json().catch(() => null))
+    if (!what.success) return c.json({ error: "invalid" }, 400)
+    return c.json((await settlePost(sql, what.data)) satisfies PostSettled)
+  })
 
   api.post("/:id", bodyLimit({ maxSize: 4 * 1024 }), async (c) => {
     if (!c.req.header("content-type")?.startsWith("application/json")) return c.json({ error: "invalid" }, 415)
@@ -54,14 +70,6 @@ export function createReview({ sql, key, caller }: ReviewOptions): Hono {
     const what = verdict.safeParse(await c.req.json().catch(() => null))
     if (!which.success || !what.success) return c.json({ error: "invalid" }, 400)
     return c.json(await settle(sql, which.data, what.data))
-  })
-
-  api.post("/comments/:id", bodyLimit({ maxSize: 4 * 1024 }), async (c) => {
-    if (!c.req.header("content-type")?.startsWith("application/json")) return c.json({ error: "invalid" }, 415)
-    const which = c.req.param("id")
-    const what = commentVerdict.safeParse(await c.req.json().catch(() => null))
-    if (!isComment(which) || !what.success) return c.json({ error: "invalid" }, 400)
-    return c.json((await settleComment(sql, which, what.data)) satisfies CommentSettled)
   })
 
   return api
@@ -79,18 +87,14 @@ function decode(header = ""): string {
   }
 }
 
-async function readQueue(sql: Sql): Promise<Queue> {
-  const [rows, reported] = await Promise.all([
-    sql<(Omit<Question, "by"> & { by: Person | null; total: number })[]>`
-      select id, topic_id as "topicId", body, floor(extract(epoch from created_at) * 1000)::float8 as "createdAt",
-             ${askedBy(sql)} as by, count(*) over ()::int as total
-      from questions q where status = 'review' order by created_at, id limit ${AT_ONCE}`,
-    readReported(sql, AT_ONCE),
-  ])
+async function readQueue(sql: Sql): Promise<Omit<Queue, "reported">> {
+  const rows = await sql<(Omit<Question, "by"> & { by: Person | null; total: number })[]>`
+    select id, topic_id as "topicId", body, floor(extract(epoch from created_at) * 1000)::float8 as "createdAt",
+           ${askedBy(sql)} as by, count(*) over ()::int as total
+    from questions q where status = 'review' order by created_at, id limit ${AT_ONCE}`
   return {
     waiting: rows.map(({ total: _, by, ...question }) => ({ ...question, ...(by && { by }) })),
     total: rows[0]?.total ?? 0,
-    reported,
   }
 }
 

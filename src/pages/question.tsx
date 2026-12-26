@@ -6,11 +6,11 @@ import { AskedBy } from "@/components/asked-by"
 import { Everything } from "@/components/background"
 import { Caring } from "@/components/caring"
 import { Column, Header } from "@/components/chrome"
-import { Comments } from "@/components/comments"
 import { Nowhere } from "@/components/nowhere"
 import { SkeletonRows } from "@/components/question-list"
 import { Count, QuestionRow } from "@/components/question-row"
 import { SitButton } from "@/components/sit-sign"
+import { Talk } from "@/components/talk"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Waiting } from "@/components/waiting"
 import { TopicPath } from "@/components/where"
@@ -79,7 +79,7 @@ export function QuestionPage({ id }: { id: string }) {
               </span>
               <span className="flex items-center gap-3">
                 <Count id={id} />
-                {!waiting && <ToComments id={id} />}
+                {!waiting && <ToTalk id={id} />}
               </span>
             </div>
             <h1
@@ -115,24 +115,22 @@ export function QuestionPage({ id }: { id: string }) {
             <Everything id={id} className="px-5 pt-1.5 pb-9 lg:max-w-2xl" />
           </section>
         )}
-        {!waiting && <Comments id={id} />}
+        {!waiting && <Talk id={id} />}
         {more.length > 0 && <More ids={more} />}
       </Column>
     </>
   )
 }
 
-/** They are further down, below what there is to know about the question. */
-function ToComments({ id }: { id: string }) {
-  const { comments } = useView(id)
-  const text = comments > 0 ? plural(comments, "comment") : "Comment"
-  // The button that sends a comment is called "Comment" as well.
-  const name = comments > 0 ? text : "Comment on it"
+/** What people say about it is further down, below what there is to know about it. */
+function ToTalk({ id }: { id: string }) {
+  const { posts } = useView(id)
+  const text = posts > 0 ? plural(posts, "post") : "Talk about it"
   return (
-    <button type="button" className="to-comments" aria-label={name} onClick={() => goTo("comments")}>
+    <button type="button" className="to-talk" aria-label={text} onClick={() => goTo("talk")}>
       <MessageCircle strokeWidth={1.75} aria-hidden />
       <span className="max-lg:hidden">{text}</span>
-      <span className="lg:hidden">{comments > 0 && formatCount(comments)}</span>
+      <span className="lg:hidden">{posts > 0 && formatCount(posts)}</span>
     </button>
   )
 }

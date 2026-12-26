@@ -1,29 +1,28 @@
-import type { Comment, CommentProblem, CommentReply, CommentRequest, CommentsResponse } from "../../shared/comments.ts"
+import type { ReportRequest, TalkResponse, Thread } from "../../shared/talk.ts"
 import { Signal } from "../lib/signal.ts"
-import { type Engine, HttpError } from "./engine.ts"
+import type { Engine } from "./engine.ts"
 
-/** One of your own is there at once, and then it goes out. */
-export type Shown = Comment & { sending?: true }
-
-/** What people say about a question. Until it is "ready", these are the comments that are known so far. */
+/** What people say about a question on Bluesky. Until it is "ready", this is what is known so far. */
 export interface Conversation {
-  /** With "partly", some are missing, because nobody could say whether they may be shown to you. */
+  /** With "partly", some of it is missing, because Bluesky does not say enough about it right now. */
   state: "loading" | "ready" | "partly" | "offline"
   /** The newest first. */
-  comments: Shown[]
+  threads: Thread[]
   /** Where the older ones begin, if there are any. */
   next: string | null
+  /** There is more for whoever signs in. */
+  forMembers: boolean
 }
 
-/** Asks for comments while somebody looks at them, and passes on what they say themselves. This browser keeps none of it. */
+const NOTHING: Conversation = { state: "loading", threads: [], next: null, forMembers: false }
+
+/** Asks what people say while somebody looks at it. This browser keeps none of it. */
 export class Conversations {
   readonly #engine: Engine
-  readonly #now: () => number
   readonly #questions = new Map<string, { now: Signal<Conversation>; latest: number }>()
 
-  constructor(engine: Engine, now: () => number = Date.now) {
+  constructor(engine: Engine) {
     this.#engine = engine
-    this.#now = now
   }
 
   of(question: string): Signal<Conversation> {
@@ -49,82 +48,50 @@ export class Conversations {
     const known = now.get()
     // In the meantime, it goes on from somewhere else.
     if (known.next !== next) return
-    now.set({ ...known, comments: [...known.comments, ...without(reply.comments, known.comments)], next: reply.next })
-  }
-
-  /** Returns what is wrong with it, or null if others can read it now. The same one can be sent again. */
-  async write(question: string, request: CommentRequest): Promise<CommentProblem | "offline" | null> {
-    const { me } = this.#engine.store
-    if (!me) return "offline"
-    const mine: Shown = { ...request, by: me, at: this.#now(), sending: true }
-    this.#change(question, (comments) => [mine, ...without(comments, [mine])])
-    const reply = await this.#engine
-      .send<CommentReply>(`/api/comments/${question}`, "POST", request)
-      .catch((error) => ({ problem: isTooMuch(error) ? "limit" : "offline" }) as const)
-    if ("comment" in reply) {
-      this.#change(question, (comments) => [reply.comment, ...without(comments, [mine])])
-      void this.refresh(question)
-      return null
-    }
-    // It may have got there, and only the reply has not come back.
-    if (reply.problem === "offline") {
-      await this.refresh(question)
-      const { comments } = this.of(question).get()
-      if (comments.some(({ id, sending }) => id === mine.id && !sending)) return null
-    }
-    this.#change(question, (comments) => without(comments, [mine]))
-    void this.refresh(question)
-    return reply.problem
-  }
-
-  /** Deletes one of your own. Throws if that did not work. */
-  async remove(question: string, id: string): Promise<void> {
-    await this.#engine.send(`/api/comments/${id}`, "DELETE")
-    this.#change(question, (comments) => comments.filter((comment) => comment.id !== id))
-    void this.refresh(question)
+    now.set({
+      ...known,
+      threads: [...known.threads, ...without(reply.threads, known.threads)],
+      next: reply.next,
+      forMembers: known.forMembers || reply.forMembers,
+    })
   }
 
   /** Somebody should have a look at this one, and you need not see it any more. Throws if that did not work. */
-  async report(question: string, id: string): Promise<void> {
-    await this.#engine.send(`/api/comments/${id}/report`, "POST")
-    this.#change(question, (comments) =>
-      comments.map((comment) => (comment.id === id ? { ...comment, reported: true } : comment)),
-    )
+  async report(question: string, uri: string): Promise<void> {
+    await this.#engine.send(`/api/talk/${question}/report`, "POST", { uri } satisfies ReportRequest)
+    const { now } = this.#entry(question)
+    const known = now.get()
+    const mark = <T extends { uri: string }>(post: T): T => (post.uri === uri ? { ...post, reported: true } : post)
+    const threads = known.threads.map((thread) => mark({ ...thread, replies: thread.replies.map(mark) }))
+    now.set({ ...known, threads })
     void this.refresh(question)
   }
 
-  #read(question: string, before?: string): Promise<CommentsResponse> {
+  #read(question: string, before?: string): Promise<TalkResponse> {
     const query = before === undefined ? "" : `?${new URLSearchParams({ before })}`
-    return this.#engine.read(`/api/comments/${question}${query}`)
-  }
-
-  #change(question: string, change: (comments: Shown[]) => Shown[]): void {
-    const entry = this.#entry(question)
-    // A reply that is still on its way may be from before this.
-    entry.latest++
-    const known = entry.now.get()
-    entry.now.set({ ...known, comments: change(known.comments) })
+    return this.#engine.read(`/api/talk/${question}${query}`, { forVisitors: true })
   }
 
   #entry(question: string) {
-    const nothing: Conversation = { state: "loading", comments: [], next: null }
-    const entry = this.#questions.get(question) ?? { now: new Signal(nothing), latest: 0 }
+    const entry = this.#questions.get(question) ?? { now: new Signal(NOTHING), latest: 0 }
     this.#questions.set(question, entry)
     return entry
   }
 }
 
-const isTooMuch = (error: unknown): boolean => error instanceof HttpError && error.status === 429
-
-const without = (comments: Shown[], others: Comment[]): Shown[] =>
-  comments.filter(({ id }) => !others.some((other) => other.id === id))
+const without = (threads: Thread[], others: Thread[]): Thread[] =>
+  threads.filter(({ uri }) => !others.some((other) => other.uri === uri))
 
 /** The newest ones are what the server says now. What is older stays the way it was, if it goes on from there. */
-function join({ comments, next, incomplete }: CommentsResponse, known: Conversation): Conversation {
+function join({ threads, next, incomplete, forMembers }: TalkResponse, known: Conversation): Conversation {
   const state = incomplete ? "partly" : "ready"
-  const [others, last] = [without(known.comments, comments), comments.at(-1)]
-  const sending = others.filter(({ sending }) => sending)
-  const goesOn = next !== null && last !== undefined && others.length < known.comments.length
-  const older = goesOn ? others.filter(({ at, sending }) => !sending && at <= last.at) : []
-  return { state, comments: [...sending, ...comments, ...older], next: older.length > 0 ? known.next : next }
+  const [others, last] = [without(known.threads, threads), threads.at(-1)]
+  const goesOn = next !== null && last !== undefined && others.length < known.threads.length
+  const older = goesOn ? others.filter(({ at }) => at <= last.at) : []
+  return {
+    state,
+    threads: [...threads, ...older],
+    next: older.length > 0 ? known.next : next,
+    forMembers: forMembers || (older.length > 0 && known.forMembers),
+  }
 }

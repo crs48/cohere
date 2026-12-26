@@ -5,7 +5,7 @@ import { queue, refresh, reviewKey } from "@/lib/review"
 import { Link } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
 
-/** The way to the questions that wait and the comments that were reported, on the devices of those who decide about them. */
+/** The way to the questions that wait and the posts that were reported, on the devices of those who decide about them. */
 export function ToReview() {
   const key = useSignal(reviewKey)
   const waiting = useSignal(queue)
@@ -13,7 +13,7 @@ export function ToReview() {
 
   if (!key) return null
   const { total = 0, reported = [] } = waiting ?? {}
-  const what = reported.length === 0 ? "Questions" : total === 0 ? "Comments" : "Questions and comments"
+  const what = reported.length === 0 ? "Questions" : total === 0 ? "Posts" : "Questions and posts"
   return (
     <Link
       to="/review"

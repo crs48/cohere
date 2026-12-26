@@ -98,25 +98,33 @@ const SAYINGS = [
   "Does anybody here have numbers on this? I could not find any that I trust.",
 ]
 const everything = await sql<{ id: string }[]>`select id from questions where status = 'live' order by id`
-const talk = everything.flatMap(({ id }, at) =>
-  Array.from({ length: at % 4 === 0 ? 1 + ((at * 7) % 11) : 0 }, (_, n) => ({
-    id: createHash("md5").update(`${id} ${n}`).digest("hex"),
-    question: id,
-    did: people[(at * 37 + n * 101) % people.length]!.did,
-    body: SAYINGS[(at + n * 5) % SAYINGS.length]!,
-    minutes: 3 + ((at * 13) % 50) + n * n * 170,
-  })),
+const talk = everything.flatMap(({ id: question }, at) =>
+  Array.from({ length: at % 4 === 0 ? 1 + ((at * 7) % 11) : 0 }, (_, n) => {
+    const uri = (n: number) => {
+      const key = createHash("md5").update(`${question} ${n}`).digest("hex").slice(0, 13)
+      return `at://${people[(at * 37 + n * 101) % people.length]!.did}/app.bsky.feed.post/${key}`
+    }
+    // Two out of three answer the one before them.
+    const root = n % 3 === 0 ? null : uri(n - (n % 3))
+    const minutes = 3 + ((at * 13) % 50) + (11 - n) ** 2 * 170
+    return { question, uri: uri(n), root, minutes, text: SAYINGS[(at + n * 5) % SAYINGS.length]!, likes: (at * n) % 7 }
+  }),
 )
 const said = await sql`
-  insert into comments (id, question_id, author_id, body, created_at)
-  select each.id, each.question, users.id, each.body, now() - each.minutes * interval '1 minute'
+  insert into posts (question_id, uri, author, root, away_since, look_at, posted_at, heard_at)
+  select question, uri, split_part(uri, '/', 3), root, null, 'infinity', at, at
   from jsonb_to_recordset(${JSON.stringify(talk)}::text::jsonb)
-    as each (id text, question text, did text, body text, minutes int) join users using (did)
+    as each (question text, uri text, root text, minutes int), lateral (select now() - minutes * interval '1 minute') now (at)
   on conflict do nothing`
 await sql.end()
-console.log(`${count} made-up answers and ${said.count} comments added.`)
+console.log(`${count} made-up answers and ${said.count} posts about the questions added.`)
 
 const newcomer = somebody("New", "Here", people[190]!.follows)
 const bluesky = await startBluesky([newcomer, ...people], PORT)
+for (const { uri, text, minutes, likes } of talk) {
+  const at = Date.now() - minutes * 60_000
+  const record = { text, createdAt: new Date(at).toISOString(), langs: ["en"] }
+  bluesky.posts.set(uri, { uri, did: uri.split("/")[2]!, record, at, likes })
+}
 console.log(`A made-up Bluesky is at ${bluesky.url}. Everybody follows ${people[0]!.handle}. Sign in as her,`)
 console.log(`as anybody else from Ada Adler to Tara Voss, or as ${newcomer.handle}, who has never been here.`)

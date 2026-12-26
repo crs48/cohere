@@ -314,23 +314,24 @@ export class Engine {
 
   /**
    * Asks for something that is not kept in step here, such as who somebody is. If it `dependsOnYou`, the server first
-   * gets to hear what you have just said, unless there is no way to tell it now. Throws if there is no answer.
+   * gets to hear what you have just said, unless there is no way to tell it now. Throws if there is no answer, and also
+   * if nobody is signed in, unless it is `forVisitors` as well.
    */
-  async read<T>(path: string, { dependsOnYou = false } = {}): Promise<T> {
+  async read<T>(path: string, { dependsOnYou = false, forVisitors = false } = {}): Promise<T> {
     const listens = this.store.connection.online && Date.now() >= this.#notBefore
     if (dependsOnYou && listens && this.store.pending > 0) await this.flush()
-    return this.#converse(path)
+    return this.#converse(path, {}, forVisitors)
   }
 
-  /** Says something that is not kept in step here either, such as a comment. Throws if it may not have got there. */
+  /** Says something that is not kept in step here either, such as a report. Throws if it may not have got there. */
   async send<T>(path: string, method: "POST" | "DELETE", body?: object): Promise<T> {
     const what = body && { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }
     return this.#converse(path, { method, ...what })
   }
 
-  async #converse<T>(path: string, init?: RequestInit): Promise<T> {
+  async #converse<T>(path: string, init: RequestInit, forVisitors = false): Promise<T> {
     // The server would say the same.
-    if (this.#stopped || !this.store.who) throw new HttpError(401, 0)
+    if (this.#stopped || !(this.store.who || forVisitors)) throw new HttpError(401, 0)
     try {
       const response = await this.request(path, init)
       return (await response.json()) as T

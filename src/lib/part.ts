@@ -9,7 +9,7 @@ let stop: (() => void) | null = null
 export const letGo = (): void => stop?.()
 
 /**
- * An address can lead to one part of a page, such as its comments. What is above that may still be on its way, and would
+ * An address can lead to one part of a page, such as its background. What is above that may still be on its way, and would
  * push it down. So it is held in its place until then, or until somebody goes elsewhere.
  */
 export function holdOn(part: string): void {

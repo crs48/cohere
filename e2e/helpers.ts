@@ -6,7 +6,6 @@ import { createInterface } from "node:readline"
 import { type BrowserContext, test as base, expect, type Locator, type Page } from "@playwright/test"
 import postgres from "postgres"
 import type { Background } from "../shared/background.ts"
-import { type CommentReply, newCommentId } from "../shared/comments.ts"
 import {
   type Care,
   type Choice,
@@ -26,6 +25,9 @@ const DATABASE = process.env.TEST_DATABASE_URL ?? "postgres://cohere:cohere@127.
 /** What the owners type in to approve questions. Made up for each run. */
 export const REVIEW_KEY = randomBytes(24).toString("base64")
 
+type Bluesky = Awaited<ReturnType<typeof startBluesky>>
+type Says = Parameters<Bluesky["post"]>[2]
+
 interface Options {
   expected: RegExp
   noErrors: undefined
@@ -33,7 +35,7 @@ interface Options {
   visitor: boolean
 }
 
-export const test = base.extend<Options, { bluesky: Awaited<ReturnType<typeof startBluesky>>; site: string }>({
+export const test = base.extend<Options, { bluesky: Bluesky; site: string }>({
   /** Nobody knows the real one here. Whoever is on the list can sign in, and there are no passwords. */
   bluesky: [
     // biome-ignore lint/correctness/noEmptyPattern: Playwright insists on it
@@ -79,7 +81,7 @@ export const test = base.extend<Options, { bluesky: Awaited<ReturnType<typeof st
       // Bluesky sends people back to this address, but never to "localhost".
       const site = `http://127.0.0.1:${await port}`
       database = postgres(url.href, { max: 2 })
-      people = bluesky.people
+      fake = bluesky
       await use(site)
       server.kill()
       await once(server, "exit")
@@ -258,12 +260,12 @@ export async function pull(row: Locator, by: number, { hold = 0 } = {}): Promise
 
 let address = ""
 let database: postgres.Sql
-let people: Somebody[]
+let fake: Bluesky
 
 /** Somebody with an account here and at Bluesky. (The server looks there once in a while, and hides whoever is gone.) */
 export function newAccount(about: Partial<Somebody> = {}): SignedIn {
   const account = signIn(database)
-  people.push({ did: account.did, handle: handleOf(account.did), ...about })
+  fake.people.push({ did: account.did, handle: handleOf(account.did), ...about })
   return account
 }
 
@@ -275,15 +277,8 @@ export async function enter(context: BrowserContext, account = newAccount()): Pr
   return account
 }
 
-/** What many people have said about a question over the last hours, one a minute. Nobody could write that much at once. */
-export async function fillComments(questionId: string, bodies: string[]): Promise<void> {
-  const { did, ready } = newAccount()
-  await ready
-  await database`
-    insert into comments (id, question_id, author_id, body, created_at)
-    select md5(${questionId} || at), ${questionId}, users.id, body, now() - at * interval '1 minute'
-    from unnest(${bodies}::text[]) with ordinality as said (body, at), users where did = ${did}`
-}
+/** The page of a question, as somebody links to it on Bluesky. */
+export const pageOf = (questionId: string): string => `${address}/q/${questionId}`
 
 /**
  * Lets this browser have answered something when nobody had to sign in: in the storage that the site had then,
@@ -338,9 +333,9 @@ export function review(id: string, verdict: Verdict): Promise<Settled> {
   return api<Settled>(`review/${id}`, { method: "POST", headers, body: JSON.stringify(verdict) })
 }
 
-/** Somebody else, who answers, asks and comments through the same door as the app. */
+/** Somebody else, who answers and asks through the same door as the app, and posts on Bluesky. */
 export function somebody(about: Partial<Somebody> = {}) {
-  const { who, cookie, ready } = newAccount(about)
+  const { did, who, cookie, ready } = newAccount(about)
   const post = async <T = SyncResponse>(path: string, body: object): Promise<T> => {
     await ready
     return api<T>(path, { method: "POST", headers: { [WHO_HEADER]: who, cookie }, body: JSON.stringify(body) })
@@ -348,14 +343,14 @@ export function somebody(about: Partial<Somebody> = {}) {
   const push = (votes: VoteRow[], questions: Question[]) =>
     post("push", { epoch: null, since: 0, votesSince: 0, votes, questions } satisfies PushRequest)
   return {
-    /** Returns the name that this comment has on the server. */
-    async say(body: string, questionId: string): Promise<string> {
-      const id = newCommentId()
-      expect(await post<CommentReply>(`comments/${questionId}`, { id, body })).toMatchObject({ comment: { id, body } })
-      return id
-    },
-    async report(commentId: string): Promise<void> {
-      await post(`comments/${commentId}/report`, {})
+    did,
+    /** Posts something about a question, with a link to its page. Returns the address of the post. */
+    say: (text: string, questionId: string, says: Says = {}) =>
+      fake.post(did, text, { link: pageOf(questionId), ...says }),
+    /** Answers a post. That has no link in it. */
+    reply: (text: string, answers: string) => fake.post(did, text, { answers }),
+    async report(uri: string, questionId: string): Promise<void> {
+      await post(`talk/${questionId}/report`, { uri })
     },
     async answer(...answers: [questionId: string, choice: Choice, care?: Care][]): Promise<void> {
       await push(

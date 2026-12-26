@@ -12,6 +12,7 @@ import { connect, type Sql } from "./db.ts"
 import { startLive } from "./live.ts"
 import { migrate, seed } from "./migrate.ts"
 import { createRefresher } from "./refresh.ts"
+import { createTalk } from "./talk.ts"
 
 const { env } = process
 const production = env.NODE_ENV === "production"
@@ -52,12 +53,14 @@ const sql = connect(databaseUrl)
 const live = await startLive(sql)
 const bluesky = createBluesky(standIn)
 const refresher = createRefresher(sql, bluesky)
+const talk = createTalk({ sql, bluesky, origin })
 const site = join(root, "dist")
 const app = createApp({
   sql,
   live,
   bluesky,
   refresher,
+  talk,
   origin,
   site: existsSync(join(site, "index.html")) ? site : undefined,
   reviewQuestions,
@@ -72,6 +75,8 @@ const server = serve({ fetch: app.fetch, port }, ready) as Server
 server.keepAliveTimeout = 75_000
 const close = closeGently(server)
 refresher.start()
+// Nobody posts links to a site that only runs on somebody's own computer, so there is nothing to listen for.
+if (standIn || address?.protocol === "https:") talk.start()
 
 let stopping = false
 async function stop(): Promise<void> {
@@ -80,7 +85,7 @@ async function stop(): Promise<void> {
   setTimeout(() => process.exit(1), 10_000).unref()
   const closed = close()
   await live.close()
-  await refresher.close()
+  await Promise.all([refresher.close(), talk.close()])
   await closed
   await sql.end({ timeout: 5 })
   process.exit(0)

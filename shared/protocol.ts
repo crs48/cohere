@@ -11,7 +11,7 @@
  *   DELETE /api/before   forget that
  *
  * What it says about the people around you is in people.ts, what there is to know about a question in
- * background.ts, what people have to say about it in comments.ts, and what the owners decide in review.ts.
+ * background.ts, what people say about it on Bluesky in talk.ts, and what the owners decide in review.ts.
  */
 
 /** Raise this when an old browser tab could misread a new response. It will reload itself. */
@@ -101,7 +101,7 @@ export type SignInProblem = "cancelled" | "failed" | "other-browser"
  * The two after that say how many of those who agree care a lot, and of those who disagree: in percent, in steps
  * of ten, and only once there are enough of them that this says nothing about any one of them.
  *
- * `comments` says how many there are. A browser may still have rows from when there was no such thing.
+ * `posts` says how many there are about it on Bluesky. A browser may still have rows from when nobody counted them.
  */
 export type StatsRow = [
   id: string,
@@ -112,7 +112,7 @@ export type StatsRow = [
   rev: number,
   agreeCare: number | null,
   disagreeCare: number | null,
-  comments?: number,
+  posts?: number,
 ]
 
 /**

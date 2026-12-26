@@ -27,7 +27,10 @@ export function Privacy() {
               people only see how many, and never who.
             </li>
             <li>The questions you ask, once they have been approved, with your name on them.</li>
-            <li>What you write in comments. Whoever is signed in can read it, with your name on it.</li>
+            <li>
+              What you post on Bluesky, if it links to a question here, or replies to or quotes such a post. It shows up
+              next to the question, for everybody who can read it on Bluesky.
+            </li>
           </Part>
           <Part title="What they can’t see">
             <li>What you’ve passed on. It only counts in the total of a question, without your name.</li>
@@ -36,17 +39,21 @@ export function Privacy() {
               and only there once ten people agree.
             </li>
             <li>
-              What you want to revisit, when you answered, what you’ve looked at, and which comments you’ve reported.
+              What you want to revisit, when you answered, what you’ve looked at, and which posts you’ve reported.
             </li>
             <li>
               Anything of yours, if one of you has blocked the other on Bluesky. Then neither can open the other’s page
-              or read their comments.
+              or read their posts here.
             </li>
           </Part>
           <Part title="What we get from Bluesky">
             <li>
               Who you are and who you follow. All of that is public there. We look it up again now and then, so that it
               stays right.
+            </li>
+            <li>
+              Which posts are about a question here, whoever wrote them. We only keep where such a post is. What it says
+              comes from Bluesky each time somebody opens the question.
             </li>
             <li>Signing in here doesn’t let us post, read your messages or change anything.</li>
           </Part>
@@ -63,18 +70,21 @@ export function Privacy() {
           <Part title="What we can see">
             <li>
               The people who run Cohere can see everything that is stored here. That includes what you’ve passed on, how
-              much you care, what you want to revisit, when you answered and which comments you’ve reported.
+              much you care, what you want to revisit, when you answered and which posts you’ve reported.
             </li>
             <li>We don’t sell it or give it to anybody.</li>
           </Part>
           <Part title="How to leave">
             <li>
-              You can take back any answer and delete any comment, or{" "}
+              You can take back any answer, or{" "}
               <Link to="/you" className="font-medium text-foreground underline underline-offset-2">
                 delete everything
               </Link>{" "}
-              at once. Your answers then disappear from every total, your comments are gone, and the questions you asked
-              stay without your name.
+              at once. Your answers then disappear from every total, and the questions you asked stay without your name.
+            </li>
+            <li>
+              What you’ve posted on Bluesky stays, here as well, until you delete it there. Then it’s gone from here,
+              too.
             </li>
             <li>We keep backups in case something breaks. After three months at most, you’re gone from those, too.</li>
             <li>

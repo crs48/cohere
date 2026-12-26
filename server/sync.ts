@@ -22,7 +22,7 @@ interface StatsRecord {
   rev: number
   agreeCare: number | null
   disagreeCare: number | null
-  comments: number
+  posts: number
 }
 interface VoteRecord {
   questionId: string
@@ -145,7 +145,7 @@ async function readChanges(
     tx<StatsRecord[]>`
       select s.question_id as id, s.agree, s.pass, s.disagree, s.heat, s.rev,
              care_share(s.agree_care, s.agree) as "agreeCare", care_share(s.disagree_care, s.disagree) as "disagreeCare",
-             s.comments
+             s.posts
       from question_stats s join questions q on q.id = s.question_id
       where (q.status = 'live' and (s.changed_xid >= ${from}::xid8 or q.changed_xid >= ${from}::xid8))
          or (s.question_id = any(${touched}::text[])
@@ -169,7 +169,7 @@ async function readChanges(
       s.rev,
       s.agreeCare,
       s.disagreeCare,
-      s.comments,
+      s.posts,
     ]),
     removedTopics: everything ? [] : [...topics.filter((t) => t.hidden).map((t) => t.id), ...gone("topic")],
     removedQuestions: everything ? [] : [...questions.filter((q) => !q.live).map((q) => q.id), ...gone("question")],

@@ -16,7 +16,6 @@ import {
   reach,
   review,
   rows,
-  somebody,
   still,
   tally,
   test,
@@ -621,26 +620,6 @@ test("whatever is in the way to Bluesky, the sheet says so, and nothing is lost 
   await authorize(page, ann.handle)
   await expect(button(question(page, id), "Agree")).toHaveAttribute("aria-pressed", "true")
   await expect.poll(() => tally(id)).toEqual([before + 1, ...others])
-})
-
-test("whoever wants to comment signs in first, and is back at the comments", async ({ page, bluesky }) => {
-  const id = "manners-5"
-  await somebody().say("My aunt would not agree.", id)
-  const ann = newcomer()
-  bluesky.people.push(ann)
-  await page.goto(`/q/${id}`)
-  const comments = page.getByRole("region", { name: "1 comment" })
-  await expect(comments).toContainText("Sign in to read what people say, and to say something yourself.")
-  await expect(comments).not.toContainText("My aunt")
-  await press(comments.getByRole("button", { name: "Sign in with Bluesky" }))
-  await expect(sheet(page, "Sign in to comment")).toContainText("Everyone who is signed in can read the comments")
-  await leave(page, ann.handle)
-  await authorize(page, ann.handle)
-  await expect(page).toHaveURL(`/q/${id}#comments`)
-  await expect(message(page, `Signed in as @${ann.handle}`)).toBeVisible()
-  await expect(comments.getByRole("listitem")).toContainText("My aunt would not agree.")
-  await expect(comments).toBeInViewport()
-  await expect(comments.getByRole("textbox", { name: "Your comment" })).toBeVisible()
 })
 
 test("whoever is back without being signed in hears why, and can try again", async ({ page, browser, bluesky }) => {

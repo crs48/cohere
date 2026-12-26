@@ -1,11 +1,15 @@
 import { setTimeout as sleep } from "node:timers/promises"
 import { tidyBody } from "../shared/ask.ts"
 import type { Person } from "../shared/protocol.ts"
+import type { Post } from "../shared/talk.ts"
 import { takeTurns } from "./ratelimit.ts"
 import { reasonOf } from "./reason.ts"
+import { isPage, languageOf, linksIn, type PostRecord, wordsOf, writtenAt } from "./record.ts"
 
 /** Here anybody may ask about anybody, without a key. */
 const PUBLIC = "https://public.api.bsky.app"
+/** And here anybody may listen to everything that is posted. Either will do. */
+const STREAMS = ["wss://jetstream.us-east.bsky.network", "wss://jetstream.us-west.bsky.network"]
 /** However many people come at once, Bluesky never gets more requests from us at the same time. */
 const AT_ONCE = 4
 /** Whoever follows more people than this is one in fifty. The ones they have followed the longest are left out. */
@@ -15,6 +19,7 @@ const MOST_PAGES = 200
 /** The most people that Bluesky says something about in one reply. */
 export const PROFILES_AT_ONCE = 25
 const RELATIONS_AT_ONCE = 30
+export const POSTS_AT_ONCE = 25
 
 /** Bluesky's own moderators. Anybody can put a label on anybody, but only theirs count here. */
 const MODERATORS = "did:plc:ar7c4by46qjdydhdevvrndac"
@@ -32,6 +37,21 @@ export interface Account extends Omit<Person, "handle"> {
   follows: number
 }
 
+/** What Bluesky says about a post. */
+export interface Posted extends Pick<Post, "uri" | "at" | "words" | "likes"> {
+  by: Account
+  /** Every address that it leads to. */
+  links: string[]
+  lang: string | null
+  link: Post["link"] | null
+  media: Post["media"] | null
+  quotes: Post["quotes"] | null
+  /** It quotes a post whose author does not want that, or has nothing to do with its own. */
+  torn: boolean
+  /** The answers that its author does not want to have below it. */
+  hides: string[]
+}
+
 interface Label {
   src: string
   val: string
@@ -44,6 +64,26 @@ interface Profile {
   avatar?: string
   labels?: Label[]
   followsCount?: number
+}
+interface PostView {
+  uri: string
+  author: Profile
+  record: PostRecord
+  embed?: Embedded & { media?: Embedded }
+  labels?: Label[]
+  likeCount?: number
+  indexedAt: string
+  threadgate?: { record?: { hiddenReplies?: string[] } }
+}
+interface Embedded {
+  $type?: string
+  external?: { uri: string; title?: string }
+  record?: QuotedView & { record?: QuotedView }
+}
+interface QuotedView {
+  $type?: string
+  uri?: string
+  author?: Profile
 }
 
 /**
@@ -108,6 +148,7 @@ export function createBluesky(standIn: string | null = null, { retryMs = 1_000, 
 
   return {
     standIn,
+    streams: standIn ? [standIn.replace(/^http/, "ws")] : STREAMS,
 
     /** Up to PROFILES_AT_ONCE people. Somebody who is not in the reply may be gone, and `profile` knows for sure. */
     async profiles(dids: string[], asking?: Asking): Promise<Account[]> {
@@ -151,6 +192,13 @@ export function createBluesky(standIn: string | null = null, { retryMs = 1_000, 
       return [...people].slice(0, MOST_FOLLOWS)
     },
 
+    /** Up to POSTS_AT_ONCE posts, except for those that Bluesky does not show to everybody. */
+    async posts(uris: string[], asking?: Asking): Promise<Map<string, Posted>> {
+      const params = uris.map((uri): [string, string] => ["uris", uri])
+      const { posts } = await ask<{ posts: PostView[] }>("feed.getPosts", params, asking)
+      return new Map(posts.filter(isForEverybody).map((view) => [view.uri, toPost(view)]))
+    },
+
     /** Those of the others whom somebody blocks, or who block them, themselves or with a list. */
     async blocks(did: string, others: string[], asking?: Asking): Promise<string[]> {
       type Block = "blocking" | "blockedBy" | "blockingByList" | "blockedByList"
@@ -180,6 +228,33 @@ function orGiveUp<T>(work: Promise<T>, signal?: AbortSignal): Promise<T> {
   // The signal may last as long as the server does, and would keep every reply in memory until then.
   return Promise.race([work, over]).finally(() => signal.removeEventListener("abort", giveUp))
 }
+
+/** There are labels for spam, for hate and for much else. Whatever has one, or is by somebody who does, stays out. */
+const isForEverybody = ({ author, labels = [] }: PostView): boolean =>
+  ![...labels, ...(author.labels ?? [])].some(({ src, neg }) => src === MODERATORS && !neg)
+
+function toPost({ uri, author, record, embed, likeCount = 0, indexedAt, threadgate }: PostView): Posted {
+  const media = embed?.media ?? embed
+  const card = media?.external
+  // With pictures it is one level deeper. A list or a feed can be in the same place, and those have no author.
+  const quoted = embed?.record?.record ?? embed?.record
+  const kind = media?.$type ?? ""
+  return {
+    uri,
+    by: toAccount(author),
+    at: writtenAt(record, Date.parse(indexedAt)),
+    words: wordsOf(record),
+    links: linksIn(record),
+    lang: languageOf(record),
+    link: card && isPage(card.uri) ? { url: card.uri, title: tidyBody(card.title ?? "") } : null,
+    media: /images|gallery/.test(kind) ? "picture" : /video/.test(kind) ? "video" : null,
+    quotes: quoted?.uri && quoted.author?.handle ? { uri: quoted.uri, name: nameOf(toAccount(quoted.author)) } : null,
+    torn: /#view(Detached|Blocked)$/.test(quoted?.$type ?? ""),
+    likes: likeCount,
+    hides: threadgate?.record?.hiddenReplies ?? [],
+  }
+}
+const nameOf = ({ name, handle, did }: Account): string => name ?? handle ?? did
 
 function toAccount({ did, handle, displayName, avatar, labels = [], followsCount = 0 }: Profile): Account {
   const says = (who: string, ...what: string[]) =>
