@@ -1,0 +1,296 @@
+/* What there is to know about a question: on its page, on a card beside it, and on a sheet. */
+@layer components {
+  .background,
+  .peek > aside {
+    display: grid;
+    gap: var(--between, 1.5rem);
+  }
+  .background p,
+  .peek p {
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .background > .about {
+    font-size: 1.0625rem;
+    line-height: 1.625rem;
+    letter-spacing: -0.012em;
+  }
+  .background > section > p,
+  .background .sides p {
+    font-size: 0.9375rem;
+    line-height: 1.4375rem;
+    letter-spacing: -0.011em;
+    color: var(--stronger);
+  }
+  .part-title {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+  }
+  .part-title > .glyph {
+    margin-left: -0.1875rem;
+    color: var(--tint);
+  }
+  /* Beside each other, if there is room for two columns that can be read. */
+  .sides {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: inherit;
+  }
+  @media (min-width: 64rem) {
+    .background > .about {
+      font-size: 0.9375rem;
+      line-height: 1.4375rem;
+      letter-spacing: -0.011em;
+    }
+    .background > section > p,
+    .background .sides p {
+      font-size: 0.875rem;
+      line-height: 1.375rem;
+      letter-spacing: -0.008em;
+    }
+    .part-title {
+      font-size: 0.8125rem;
+      letter-spacing: -0.006em;
+    }
+  }
+
+  /* The number of a link, after what it is good for. */
+  .cite {
+    position: relative;
+    margin-left: 0.125rem;
+    padding: 0.0625rem 0.3125rem;
+    border-radius: 99px;
+    background: var(--lens);
+    font-size: 0.6875rem;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0;
+    vertical-align: 0.125em;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    transition:
+      color 150ms,
+      background-color 150ms;
+  }
+  /* A finger needs more room than that. */
+  a.cite::after {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -0.125rem;
+  }
+  a.cite:hover,
+  .links a:hover .cite {
+    background: var(--lens-edge);
+    color: var(--foreground);
+    transition: none;
+  }
+  a.cite:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring-soft);
+  }
+
+  .links > li > a {
+    display: grid;
+    grid-template-columns: 1.375rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-inline: -0.625rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.625rem;
+    outline: none;
+  }
+  .links > li > a:hover {
+    background: var(--lens-soft);
+  }
+  .links > li > a:active {
+    background: var(--lens);
+  }
+  .links > li > a:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring-soft);
+  }
+  .links .cite {
+    justify-self: center;
+    margin: 0;
+  }
+  .links-title {
+    display: block;
+    font-size: 0.9375rem;
+    line-height: 1.3125rem;
+    font-weight: 500;
+    letter-spacing: -0.011em;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .links-from {
+    display: flex;
+    gap: 0.3125rem;
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: -0.006em;
+    color: var(--muted-foreground);
+    overflow-wrap: anywhere;
+  }
+  .links-from > svg {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-top: 0.125rem;
+  }
+  @media (min-width: 64rem) {
+    .links > li > a {
+      padding-block: 0.375rem;
+      border-radius: 0.5rem;
+    }
+    .links-title {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      letter-spacing: -0.008em;
+    }
+    .links-from {
+      font-size: 0.75rem;
+      line-height: 1rem;
+      letter-spacing: 0;
+    }
+    .links-from > svg {
+      margin-top: 0.0625rem;
+    }
+  }
+
+  .chip-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125rem;
+    min-width: 0;
+    max-width: 11rem;
+    height: 1.625rem;
+    padding-inline: 0.5rem;
+    border-radius: 99px;
+    /* It has to be seen on a card as well, which is lighter than the page in the dark. */
+    box-shadow: inset 0 0 0 1px var(--lens-edge);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    outline: none;
+    transition: color 150ms;
+  }
+  .chip-link > svg {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  .chip-link:hover {
+    background: var(--lens-soft);
+    color: var(--foreground);
+    transition: none;
+  }
+  .chip-link:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring-soft);
+  }
+  .chip-link[data-plain]:not(:focus-visible) {
+    box-shadow: none;
+  }
+
+  /* In the place and about as high as what it stands for, and only if that takes a moment. */
+  .unknown {
+    display: grid;
+    align-content: start;
+    gap: 0.625rem;
+    padding-block: 0.3125rem;
+    animation: unknown-appear 200ms 200ms backwards;
+  }
+  .unknown > i {
+    height: 0.625rem;
+    border-radius: 99px;
+    background: var(--lens);
+  }
+  .unknown > :nth-child(2) {
+    width: 92%;
+  }
+  .unknown > :nth-child(3) {
+    width: 55%;
+  }
+}
+@keyframes unknown-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The card beside a question. The gap between the two belongs to it, so that a mouse can go from one to the other. */
+@layer components {
+  .peek {
+    position: fixed;
+    z-index: 45;
+    width: min(35rem, calc(100vw - 1rem));
+    padding-block: 0.375rem;
+  }
+  .peek[data-above] {
+    padding-top: 0;
+  }
+  .peek:not([data-above]) {
+    padding-bottom: 0;
+  }
+  .peek > aside {
+    --between: 0.75rem;
+    padding: 0.875rem 1rem 0.625rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 0.75rem;
+    transform-origin: 2rem 0;
+  }
+  .peek[data-above] > aside {
+    transform-origin: 2rem 100%;
+  }
+  .peek .about {
+    font-size: 0.875rem;
+    line-height: 1.3125rem;
+    letter-spacing: -0.008em;
+  }
+  .peek section > p {
+    font-size: 0.8125rem;
+    line-height: 1.1875rem;
+    letter-spacing: -0.006em;
+    color: var(--stronger);
+  }
+  .peek .part-title {
+    margin-bottom: 0.0625rem;
+    font-size: 0.8125rem;
+    line-height: 1.1875rem;
+    letter-spacing: -0.006em;
+  }
+  .peek .sides {
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    column-gap: 1.25rem;
+  }
+  .peek-links {
+    display: flex;
+    gap: 0.375rem;
+    margin-inline: -0.25rem;
+  }
+  .peek-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block: -0.25rem -0.125rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--muted-foreground);
+  }
+}
+
+/* Where the colours are the reader's own, all of this needs an edge, because its ground is gone. */
+@media (forced-colors: active) {
+  .peek > aside,
+  .cite,
+  .chip-link {
+    outline: 1px solid;
+  }
+}

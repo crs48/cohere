@@ -37,6 +37,8 @@ export interface Waiting {
 export interface Asking {
   answer?: Waiting | undefined
   question?: Question | undefined
+  /** The question they want to say something about. */
+  comment?: string | undefined
 }
 /** Whether somebody is being asked to sign in right now. */
 export const asking = new Signal<Asking | null>(null)

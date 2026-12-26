@@ -1,3 +1,5 @@
+import { BookOpen } from "lucide-react"
+import { hasBackground, tap } from "@/lib/peek"
 import { openUp, pullOut } from "@/lib/pull-out"
 import { cn } from "@/lib/utils"
 
@@ -11,26 +13,44 @@ export const Drop = () => (
 )
 
 /**
- * For whoever is not sure yet. A tap on it asks how long they would like to sit with this question. Whoever pulls it out
- * has said so already by the time they let go. In a list it is where the signs are once the question has been answered,
- * and only beside the question you are on.
+ * For whoever is not sure yet: what there is to know about a question, and some time for it. In a list they are where
+ * the signs are once it has been answered, and only beside the question you are on.
  */
-export const SitSign = ({ id }: { id: string }) => (
+export const Unsure = ({ id }: { id: string }) => (
   <div className="signs">
-    <button
-      type="button"
-      className="sign"
-      data-sign="sit"
-      aria-label="Sit with it"
-      data-tip="Sit with it"
-      data-tip-above
-      data-keys="M"
-      onPointerDown={(event) => pullOut(event, id)}
-      onClick={(event) => openUp(id, event.currentTarget)}
-    >
-      <Drop />
-    </button>
+    {hasBackground(id) && (
+      <button
+        type="button"
+        className="sign"
+        data-sign="background"
+        aria-label="Background"
+        data-tip="Background"
+        data-tip-above
+        data-keys="I"
+        onClick={() => tap(id)}
+      >
+        <BookOpen className="size-(--sign)" strokeWidth={1.75} aria-hidden />
+      </button>
+    )}
+    <SitSign id={id} />
   </div>
+)
+
+/** A tap on it asks how long you would like to sit with this question. Whoever pulls it out has said so by the time they let go. */
+const SitSign = ({ id }: { id: string }) => (
+  <button
+    type="button"
+    className="sign"
+    data-sign="sit"
+    aria-label="Sit with it"
+    data-tip="Sit with it"
+    data-tip-above
+    data-keys="M"
+    onPointerDown={(event) => pullOut(event, id)}
+    onClick={(event) => openUp(id, event.currentTarget)}
+  >
+    <Drop />
+  </button>
 )
 
 /** The same on a question's own page, where there is room to say so. */

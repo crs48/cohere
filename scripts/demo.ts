@@ -2,6 +2,7 @@
  * Fills the database on this computer with made-up people and their answers, and then plays a Bluesky
  * where you can be any of them, so that there is something to look at while developing:  npm run demo
  */
+import { createHash } from "node:crypto"
 import { join } from "node:path"
 import { connect } from "../server/db.ts"
 import { migrate, seed } from "../server/migrate.ts"
@@ -80,8 +81,40 @@ const count = await sql.begin(async (tx) => {
     on conflict do nothing`
   return count
 })
+
+/** It has to fit any question. */
+const SAYINGS = [
+  "I went back and forth on this one. In the end, a long talk with my sister settled it for me.",
+  "It depends on who has to pay for it, and nobody ever says that out loud.",
+  "Ten years ago I would have said the opposite.",
+  "I agree with the idea, but not with how sure it sounds.",
+  "Where I live, this is not a question at all. People just do it.",
+  "This is a good read on how others have dealt with it: https://en.wikipedia.org/wiki/Consensus_decision-making",
+  "I passed the first time I saw this. Then I sat with it for five minutes, and it turned out that I do care.",
+  "My father would disagree with me here, and we would both be right about something.",
+  "Who decides, though? That is the part I keep coming back to.",
+  "I have worked in this field for years. It is less simple than either side makes it look.\n\nAsk me anything.",
+  "Most of us would say yes, and then go on as before.",
+  "Does anybody here have numbers on this? I could not find any that I trust.",
+]
+const everything = await sql<{ id: string }[]>`select id from questions where status = 'live' order by id`
+const talk = everything.flatMap(({ id }, at) =>
+  Array.from({ length: at % 4 === 0 ? 1 + ((at * 7) % 11) : 0 }, (_, n) => ({
+    id: createHash("md5").update(`${id} ${n}`).digest("hex"),
+    question: id,
+    did: people[(at * 37 + n * 101) % people.length]!.did,
+    body: SAYINGS[(at + n * 5) % SAYINGS.length]!,
+    minutes: 3 + ((at * 13) % 50) + n * n * 170,
+  })),
+)
+const said = await sql`
+  insert into comments (id, question_id, author_id, body, created_at)
+  select each.id, each.question, users.id, each.body, now() - each.minutes * interval '1 minute'
+  from jsonb_to_recordset(${JSON.stringify(talk)}::text::jsonb)
+    as each (id text, question text, did text, body text, minutes int) join users using (did)
+  on conflict do nothing`
 await sql.end()
-console.log(`${count} made-up answers added.`)
+console.log(`${count} made-up answers and ${said.count} comments added.`)
 
 const newcomer = somebody("New", "Here", people[190]!.follows)
 const bluesky = await startBluesky([newcomer, ...people], PORT)

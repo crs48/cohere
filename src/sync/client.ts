@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { askPath, explain, welcome } from "@/lib/asking"
+import { forgetDrafts } from "@/lib/commenting"
 import { notify } from "@/lib/notice"
 import { navigate } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
 import { lastHandle } from "@/lib/signin"
 import { loadAgain, updateNow } from "@/lib/updates"
 import type { Me, Question } from "../../shared/protocol.ts"
+import { Backgrounds, type Known } from "./backgrounds.ts"
 import { createBefore } from "./before.ts"
 import { type Around, CircleKeeper, type CircleSize } from "./circle.ts"
+import { type Conversation, Conversations } from "./conversations.ts"
 import { Engine } from "./engine.ts"
 import { Local } from "./local.ts"
 import { type Neighbors, People, type Portrait } from "./people.ts"
@@ -47,6 +50,7 @@ export const engine = new Engine({
   onForgotten: () => {
     // Nothing here is to say who that was, any more than on the device where they did it.
     lastHandle.set(null)
+    forgetDrafts()
     location.reload()
   },
   onSomebodyElse: loadAgain,
@@ -54,6 +58,8 @@ export const engine = new Engine({
 })
 export const circle = new CircleKeeper({ store, engine, local })
 export const people = new People(engine)
+export const backgrounds = new Backgrounds(engine)
+export const conversations = new Conversations(engine)
 export const { before, adopt, discard } = createBefore(engine)
 
 store.watch("me", () => {
@@ -110,7 +116,7 @@ function useRetry(latest: { state: string }, ask: () => void): void {
   const tries = useRef(0)
   // biome-ignore lint/correctness/useExhaustiveDependencies: each time that it fails, this is another object
   useEffect(() => {
-    if (latest.state !== "offline" || !online) {
+    if (!["offline", "partly"].includes(latest.state) || !online) {
       tries.current = 0
       return
     }
@@ -140,6 +146,28 @@ export function useProfile(did: string): Portrait {
   useEffect(() => void people.look(did), [did, online])
   useRetry(portrait, () => void people.look(did))
   return portrait
+}
+
+/** What there is to know about a question. */
+export function useBackground(id: string): Known {
+  const { online } = useConnection()
+  const known = useSignal(backgrounds.of(id))
+  const look = () => id && void backgrounds.look(id)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: once the connection is back, it is worth another try
+  useEffect(() => void look(), [id, online])
+  useRetry(known, look)
+  return known
+}
+
+/** What people say about a question. When there is more of it or less, everybody hears of that. */
+export function useConversation(id: string): Conversation {
+  const { online } = useConnection()
+  const { comments } = useView(id)
+  const conversation = useSignal(conversations.of(id))
+  // biome-ignore lint/correctness/useExhaustiveDependencies: both are a reason to ask again
+  useEffect(() => void conversations.refresh(id), [id, online, comments])
+  useRetry(conversation, () => void conversations.refresh(id))
+  return conversation
 }
 
 /** Draw this component again whenever something changes in the whole of a subject. */

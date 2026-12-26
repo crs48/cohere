@@ -2,6 +2,7 @@ import { type ComponentType, useEffect, useLayoutEffect, useRef, useState } from
 import { Sidebar, TabBar } from "@/components/chrome"
 import { Messages, Spoken } from "@/components/messages"
 import { Nowhere } from "@/components/nowhere"
+import { Peek } from "@/components/peek"
 import { SignIn } from "@/components/sign-in"
 import { Sit } from "@/components/sit"
 import { Tips } from "@/components/tips"
@@ -10,6 +11,7 @@ import { isWide } from "@/lib/cursor"
 import { listStart, stop as stopGlide } from "@/lib/glide"
 import { notify } from "@/lib/notice"
 import { overlay } from "@/lib/overlay"
+import { holdOn, letGo } from "@/lib/part"
 import { arrive, lastDepth } from "@/lib/passage"
 import { savedScroll, usePlace } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
@@ -24,7 +26,7 @@ import { Topics } from "@/pages/topics"
 import { You } from "@/pages/you"
 
 export function App() {
-  const { key, path } = usePlace()
+  const { key, path, part } = usePlace()
   const main = useRef<HTMLElement>(null)
   const arrived = useRef(path)
 
@@ -32,10 +34,13 @@ export function App() {
   // it is enough to go back to where the list begins, so that the toolbar stays under your finger.
   useLayoutEffect(() => {
     stopGlide()
-    scrollTo(0, savedScroll(key) ?? (arrived.current === path ? listStart(lastDepth()) : 0))
+    letGo()
+    const saved = savedScroll(key)
+    scrollTo(0, saved ?? (arrived.current === path ? listStart(lastDepth()) : 0))
     goOn()
+    if (part && saved === undefined) holdOn(part)
     arrive()
-  }, [key, path])
+  }, [key, path, part])
   // Tell people who listen to the page that it is a different one now.
   useEffect(() => {
     if (arrived.current === path) return
@@ -70,6 +75,7 @@ export function App() {
       <TabBar />
       <Messages />
       <Spoken />
+      <Peek />
       <Tips />
       <Overlays />
       <Sit />

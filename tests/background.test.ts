@@ -2,11 +2,15 @@ import assert from "node:assert/strict"
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { after, before, test } from "node:test"
+import { after, afterEach, before, beforeEach, describe, mock, test } from "node:test"
 import { brotliDecompressSync, gunzipSync } from "node:zlib"
+import { deleteDB } from "idb"
 import { createBackgrounds } from "../server/backgrounds.ts"
 import { seed } from "../server/migrate.ts"
 import type { Background, BackgroundsResponse } from "../shared/background.ts"
+import { plain, sayDate, split } from "../src/lib/citing.ts"
+import { Backgrounds } from "../src/sync/backgrounds.ts"
+import { closeAll, offline, online, browser as openBrowser } from "./browser.ts"
 import { newEpoch, person, startServer, type TestServer, untilSettled } from "./helpers.ts"
 
 /** What there is to know about a question, on its way from the files to the browser. */
@@ -207,4 +211,149 @@ test("if it goes wrong once, it is tried again", async () => {
   await assert.rejects(backgrounds.everything("identity"), /not now/)
   broken = false
   assert.ok((await backgrounds.everything("identity")).length > 100)
+})
+
+describe("a browser", () => {
+  const HOUR = 60 * 60_000
+  let now = 0
+  let app: TestServer["app"]
+  beforeEach(async () => {
+    now = Date.now()
+    app = server.another()
+    await deploy({ x: { "sea-1": about("one"), "sea-2": about("two"), "sea-3": null } })
+  })
+  afterEach(async () => {
+    closeAll()
+    await deleteDB("cohere:backgrounds")
+  })
+
+  /** It notes what it asks for. Pages opened later share what the first one has kept. */
+  function reader() {
+    // The server from before may still have what was there before.
+    const { engine, state } = openBrowser(app)
+    const asked: string[] = []
+    let network = online
+    state.network = (path, init, go) => {
+      asked.push(path.replace(/epoch=[^&]+&/, "").replace(/since=\d+/, "since"))
+      return network(path, init, go)
+    }
+    const backgrounds = new Backgrounds(engine, () => now)
+    return {
+      asked,
+      backgrounds,
+      connect: (to: typeof online) => {
+        network = to
+      },
+      read: async (id: string) => {
+        await backgrounds.look(id)
+        const { state, background } = backgrounds.of(id).get()
+        return background?.about ?? state
+      },
+    }
+  }
+
+  test("asks for one at a time, until it has all of them", async () => {
+    const page = reader()
+    assert.equal(page.backgrounds.of("sea-1").get().state, "loading")
+    assert.deepEqual(await Promise.all([page.read("sea-1"), page.read("sea-1")]), [
+      "This is about one.",
+      "This is about one.",
+    ])
+    assert.deepEqual([await page.read("sea-3"), await page.read("u_somebody")], ["none", "none"])
+    await page.read("sea-1")
+    assert.deepEqual(page.asked.splice(0), [
+      "/api/background/sea-1",
+      "/api/background/sea-3",
+      "/api/background/u_somebody",
+    ])
+
+    await page.backgrounds.keep()
+    assert.deepEqual([await page.read("sea-2"), await page.read("sea-3")], ["This is about two.", "none"])
+    assert.deepEqual(page.asked, ["/api/background"])
+  })
+
+  test("needs no connection once it has them", async () => {
+    await reader().backgrounds.keep()
+    const later = reader()
+    later.connect(offline)
+    assert.deepEqual([await later.read("sea-1"), await later.read("sea-3")], ["This is about one.", "none"])
+    assert.deepEqual(later.asked, [])
+  })
+
+  test("says so if it can’t find out, and finds out later", async () => {
+    const page = reader()
+    page.connect(offline)
+    await page.backgrounds.keep()
+    assert.equal(await page.read("sea-1"), "offline")
+    page.connect(async () => new Response("{}", { status: 503 }))
+    assert.equal(await page.read("sea-1"), "offline")
+    page.connect(online)
+    assert.equal(await page.read("sea-1"), "This is about one.")
+  })
+
+  test("asks for news once an hour, and what is on the screen changes with them", async () => {
+    const page = reader()
+    await page.backgrounds.keep()
+    await page.read("sea-1")
+    now += HOUR - 1
+    await page.backgrounds.keep()
+    assert.deepEqual(page.asked.splice(0), ["/api/background"])
+
+    await deploy({ x: { "sea-1": about("one, but better"), "sea-2": null, "sea-3": about("three") } })
+    now += 1
+    await page.backgrounds.keep()
+    assert.deepEqual(page.asked.splice(0), ["/api/background?since"])
+    assert.equal(page.backgrounds.of("sea-1").get().background?.about, "This is about one, but better.")
+    assert.deepEqual([await page.read("sea-2"), await page.read("sea-3")], ["none", "This is about three."])
+    assert.deepEqual(page.asked, [])
+  })
+
+  test("begins anew after a restore", async () => {
+    await reader().backgrounds.keep()
+    await server.sql`delete from backgrounds where question_id = 'sea-2'`
+    await newEpoch(server.sql)
+    app = server.another()
+    const page = reader()
+    assert.equal(await page.read("sea-2"), "This is about two.")
+    now += HOUR
+    await page.backgrounds.keep()
+    assert.deepEqual([await page.read("sea-1"), await page.read("sea-2")], ["This is about one.", "none"])
+  })
+
+  test("that has to save data only asks for the ones somebody looks at", async () => {
+    const page = reader()
+    await page.backgrounds.keep({ sparing: true })
+    assert.deepEqual(page.asked, [])
+    assert.equal(await page.read("sea-1"), "This is about one.")
+    // Once it has all of them, the news are only a little.
+    await page.backgrounds.keep()
+    now += HOUR
+    await page.backgrounds.keep({ sparing: true })
+    assert.deepEqual(page.asked, ["/api/background/sea-1", "/api/background", "/api/background?since"])
+  })
+
+  test("that keeps nothing asks each time", async () => {
+    const refuse = mock.method(indexedDB, "open", () => {
+      throw new DOMException("Not here", "SecurityError")
+    })
+    try {
+      const page = reader()
+      await page.backgrounds.keep()
+      assert.equal(await page.read("sea-1"), "This is about one.")
+      assert.equal(await reader().read("sea-3"), "none")
+      assert.deepEqual(page.asked, ["/api/background/sea-1"])
+    } finally {
+      refuse.mock.restore()
+    }
+  })
+})
+
+test("a number in brackets stands for a link, and nobody hears it", () => {
+  assert.deepEqual(split("One.[1] Two,[12] and [three].[2]"), ["One.", 1, " Two,", 12, " and [three].", 2])
+  assert.deepEqual(split(""), [])
+  assert.equal(plain("One.[1] Two,[12] and [three].[2]"), "One. Two, and [three].")
+})
+
+test("a date says as much as is known of it", () => {
+  assert.deepEqual(["2026", "2026-08", "2026-08-02", "1789"].map(sayDate), ["2026", "Aug 2026", "Aug 2, 2026", "1789"])
 })

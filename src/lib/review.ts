@@ -1,5 +1,13 @@
 import { PROTOCOL, PROTOCOL_HEADER } from "../../shared/protocol.ts"
-import { MIN_REVIEW_KEY, type Queue, REVIEW_HEADER, type Settled, type Verdict } from "../../shared/review.ts"
+import {
+  type CommentSettled,
+  type CommentVerdict,
+  MIN_REVIEW_KEY,
+  type Queue,
+  REVIEW_HEADER,
+  type Settled,
+  type Verdict,
+} from "../../shared/review.ts"
 import { after } from "../sync/engine.ts"
 import { Signal } from "./signal.ts"
 import { updateNow } from "./updates.ts"
@@ -14,7 +22,7 @@ function saved(): string | null {
   }
 }
 
-/** Whoever has this decides which questions everybody gets to see. It stays in this browser. */
+/** Whoever has this decides which questions and comments everybody gets to see. It stays in this browser. */
 export const reviewKey = new Signal(saved())
 reviewKey.watch(() => {
   const key = reviewKey.get()
@@ -26,7 +34,7 @@ reviewKey.watch(() => {
   }
 })
 
-/** The questions that wait, once we have heard of them. */
+/** The questions that wait, and the comments somebody has reported, once we have heard of them. */
 export const queue = new Signal<Queue | null>(null)
 /** Why we have not, in words for whoever is waiting. */
 export const trouble = new Signal<string | null>(null)
@@ -59,6 +67,14 @@ export async function settle(id: string, verdict: Verdict): Promise<Settled> {
   return settled
 }
 
+export async function settleComment(id: string, verdict: CommentVerdict): Promise<CommentSettled> {
+  const settled = await request<CommentSettled>(reviewKey.get() ?? "", `/comments/${id}`, verdict)
+  const { waiting = [], total = 0, reported = [] } = queue.get() ?? {}
+  queue.set({ waiting, total, reported: reported.filter((comment) => comment.id !== id) })
+  void refresh()
+  return settled
+}
+
 export function forgetKey(problem: string | null = null): void {
   // A reply that is still on its way would bring it back.
   latest++
@@ -67,7 +83,7 @@ export function forgetKey(problem: string | null = null): void {
   trouble.set(problem)
 }
 
-async function request<T>(key: string, path = "", verdict?: Verdict): Promise<T> {
+async function request<T>(key: string, path = "", verdict?: Verdict | CommentVerdict): Promise<T> {
   const headers = {
     [PROTOCOL_HEADER]: String(PROTOCOL),
     [REVIEW_HEADER]: encodeURIComponent(key),

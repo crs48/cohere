@@ -8,6 +8,8 @@ export interface Place {
   key: string
   path: string
   query: URLSearchParams
+  /** The part of the page that the address leads to, such as its comments. Mostly it is empty. */
+  part: string
   /** The page you have come here from, one of those that are always at hand. It stays marked while you are here. */
   home: string
   /** The list you have come here from: one of those pages as well, or a topic. */
@@ -47,13 +49,14 @@ if (entry().over) history.back()
 
 function read(): Place {
   if (!entry().key) history.replaceState({ key: newKey(), depth: 0 }, "")
-  const { pathname: path, search } = location
+  const { pathname: path, search, hash } = location
   const { key, home = homeOf(path), list = home } = entry()
   const isHome = HOMES.has(path)
   return {
     key: key!,
     path,
     query: new URLSearchParams(search),
+    part: hash.slice(1),
     home: isHome ? path : home,
     list: isHome || isTopic(path) ? path : list,
   }
@@ -94,7 +97,8 @@ export function navigate(to: string, { replace = false } = {}): string {
   const { home, list } = place
   const next = { key: newKey(), home, list }
   // Going where you already are starts the page afresh, without a second entry in the history.
-  if (replace || to === location.pathname + location.search) history.replaceState({ ...next, depth: depth() }, "", to)
+  if (replace || to === location.pathname + location.search + location.hash)
+    history.replaceState({ ...next, depth: depth() }, "", to)
   // What lies over the page is not a place to come back to.
   else if (entry().over) history.replaceState({ ...next, depth: depth() + 1 }, "", to)
   else history.pushState({ ...next, depth: depth() + 1 }, "", to)

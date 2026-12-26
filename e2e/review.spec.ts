@@ -1,5 +1,18 @@
 import { expect, type Locator, type Page } from "@playwright/test"
-import { button, idsOf, look, question, REVIEW_KEY, review, rows, somebody, tally, test } from "./helpers.ts"
+import {
+  button,
+  enter,
+  idsOf,
+  look,
+  press,
+  question,
+  REVIEW_KEY,
+  review,
+  rows,
+  somebody,
+  tally,
+  test,
+} from "./helpers.ts"
 
 // What people ask waits for an owner. Each test keeps to a topic of its own here as well.
 
@@ -18,7 +31,7 @@ async function open(page: Page): Promise<void> {
   await page.goto("/review")
   await page.getByLabel("Key").fill(REVIEW_KEY)
   await page.getByRole("button", { name: "Open" }).click()
-  await expect(title(page)).toHaveText("Questions to review")
+  await expect(title(page)).toHaveText("To review")
 }
 
 const title = (page: Page): Locator => page.getByRole("heading", { level: 1 })
@@ -217,6 +230,70 @@ for (const [what, width, size] of [
     await review(id, { action: "decline" })
   })
 }
+
+test("a comment that several people have reported is out of sight until an owner has looked at it", async ({
+  page,
+  browser,
+}) => {
+  const id = "manners-3"
+  const bad = "Whoever says no to this is an idiot."
+  const comment = (page: Page, text: string) =>
+    page.locator("#comments").getByRole("listitem").filter({ hasText: text })
+  const reported = (page: Page, text: string) => page.getByRole("article", { name: text })
+  await page.goto(`/q/${id}`)
+  await page.getByRole("textbox", { name: "Your comment" }).fill(bad)
+  await press(page.getByRole("button", { name: "Comment", exact: true }))
+  await expect(comment(page, bad)).toContainText("just now")
+  const other = await browser.newPage()
+  await enter(other.context())
+  await other.goto(`/q/${id}`)
+  await expect(comment(other, bad)).toBeVisible()
+  const name = (await comment(page, bad).getAttribute("data-key"))!
+
+  const [ruth, tom, sue] = [somebody(), somebody(), somebody()]
+  await ruth.report(name)
+  // The same person cannot do that more than once.
+  await ruth.report(name)
+  await tom.report(name)
+  await other.reload()
+  await expect(comment(other, bad)).toBeVisible()
+  await sue.report(name)
+  // It goes away while others look at it, and whoever wrote it hears why.
+  await expect(comment(other, bad)).toHaveCount(0)
+  await expect(comment(page, bad)).toContainText("Several people have reported it, so we’ll look at it.")
+
+  const owner = await browser.newPage()
+  await enter(owner.context())
+  await open(owner)
+  await expect(reported(owner, bad)).toContainText("Reported by 3 people. Nobody else can see it until you decide.")
+  await reported(owner, bad).getByRole("button", { name: "Keep it" }).click()
+  await expect(message(owner, "It stays.")).toBeVisible()
+  await expect(reported(owner, bad)).toHaveCount(0)
+  await expect(comment(other, bad)).toBeVisible()
+  await expect(comment(page, bad)).not.toContainText("Several people have reported it")
+  // That was the last word, whoever else reports it.
+  await somebody().report(name)
+  await message(owner, "It stays.").getByRole("button", { name: "See it" }).click()
+  await expect(owner).toHaveURL(`/q/${id}#comments`)
+  await expect(comment(owner, bad)).toBeVisible()
+
+  // One report is enough for an owner to see it, and to take it away.
+  const worse = "And here is where they live."
+  const next = await somebody().say(worse, id)
+  await expect(comment(other, worse)).toBeVisible()
+  await ruth.report(next)
+  await owner.goto("/you")
+  await owner.getByRole("link", { name: /^(Comments|Questions and comments) to review/ }).click()
+  await expect(reported(owner, worse)).toContainText("Reported by 1 person. Everybody else can still see it.")
+  await expect(reported(owner, bad)).toHaveCount(0)
+  await reported(owner, worse).getByRole("button", { name: "Remove" }).click()
+  await expect(owner.getByRole("alertdialog")).toContainText("This can’t be undone.")
+  await confirm(owner, "Remove it")
+  await expect(message(owner, "Removed.")).toBeVisible()
+  await expect(reported(owner, worse)).toHaveCount(0)
+  for (const each of [page, other]) await expect(comment(each, worse)).toHaveCount(0)
+  await Promise.all([owner.close(), other.close()])
+})
 
 test("what visitors have asked is a list of its own", async ({ page }, testInfo) => {
   const text = `Every ${testInfo.project.name} should come with instructions that people can read`

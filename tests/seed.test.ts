@@ -1,10 +1,11 @@
 import assert from "node:assert/strict"
-import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises"
+import { mkdir, mkdtemp, readdir, readFile, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { after, before, test } from "node:test"
 import { seed } from "../server/migrate.ts"
 import { askedByVisitor, checkBody, tidyBody } from "../shared/ask.ts"
+import type { Background, SourceKind } from "../shared/background.ts"
 import { newQuestion, person, root, said, startServer, type TestServer } from "./helpers.ts"
 
 let server: TestServer
@@ -40,6 +41,48 @@ test("every starter question follows the rules everybody else has to follow", as
     assert.equal(askedByVisitor(id), false, id)
   }
   assert.equal(new Set(questions.map((q) => q.id)).size, questions.length)
+})
+
+test("whatever it says about a starter question is complete, and every number in it leads somewhere", async () => {
+  const kinds: Record<SourceKind, true> = {
+    wiki: true,
+    news: true,
+    study: true,
+    data: true,
+    law: true,
+    opinion: true,
+    read: true,
+    video: true,
+    post: true,
+  }
+  const topics = new Map((await readSeed()).flatMap((area) => area.topics.map((topic) => [topic.id, topic])))
+  const directory = join(root, "seed", "background")
+  for (const file of await readdir(directory)) {
+    const topic = topics.get(file.replace(/\.json$/, ""))
+    assert.ok(topic, `${file} is not called like a topic`)
+    const texts = JSON.parse(await readFile(join(directory, file), "utf8")) as Record<string, Background>
+    for (const [id, { links, ...about }] of Object.entries(texts)) {
+      assert.ok(
+        topic.questions.some((question) => question.id === id),
+        `${id} is not a question in ${topic.id}`,
+      )
+      assert.deepEqual(Object.keys(about).sort(), ["about", "agree", "disagree", "facts", "origin"], id)
+      for (const [name, text] of Object.entries(about)) {
+        assert.ok(text.trim() === text && text.length >= 40 && text.length <= 600, `${id}: how long ${name} is`)
+        for (const [mark, number] of text.matchAll(/\[(\d+)\]/g))
+          assert.ok(links[Number(number) - 1], `${id}: ${mark} in ${name} leads nowhere`)
+      }
+      assert.ok(links.length > 0, `${id} has no links`)
+      assert.equal(new Set(links.map(({ url }) => url)).size, links.length, `${id} has the same link twice`)
+      for (const { kind, title, url, from, date } of links) {
+        assert.ok(kinds[kind], `${id}: "${kind}" is not a kind of link`)
+        assert.ok(title && from, `${id}: ${url} has no name`)
+        assert.match(url, /^https?:\/\/[^\s]+$/, id)
+        assert.equal(new URL(url).href, url, id)
+        if (date !== undefined) assert.match(date, /^\d{4}(-\d\d(-\d\d)?)?$/, `${id}: ${url}`)
+      }
+    }
+  }
 })
 
 test("somebody who already asked the same thing keeps their question", async () => {

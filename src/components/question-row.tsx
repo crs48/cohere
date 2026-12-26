@@ -1,15 +1,16 @@
+import { MessageCircle } from "lucide-react"
 import { type MouseEvent, memo, useRef } from "react"
 import { Answers } from "@/components/answers"
 import { useHasAround, WithYou } from "@/components/around"
 import { Signs } from "@/components/caring"
 import { Status } from "@/components/glyph"
 import { Tally } from "@/components/progress"
-import { SitSign } from "@/components/sit-sign"
+import { Unsure } from "@/components/sit-sign"
 import { answer, meantBy, open } from "@/lib/answering"
 import { cursor, isWide, useIsCurrent } from "@/lib/cursor"
 import { useFarAway } from "@/lib/far-away"
 import { isOnItsWay } from "@/lib/glide"
-import { plural } from "@/lib/numbers"
+import { formatCount, plural } from "@/lib/numbers"
 import { titleOf } from "@/lib/parts"
 import { choiceOf, type Side } from "@/lib/reveal"
 import { Link, navigate } from "@/lib/router"
@@ -105,10 +106,11 @@ export const QuestionRow = memo(function QuestionRow({ id, within = null }: { id
           <p className="meta">
             <Topic topicId={question.topicId} within={within} />
             <Count id={id} />
+            <Talk id={id} />
           </p>
           <Answers id={id} open={current} />
           <WithYou id={id} />
-          {waiting ? current && <SitSign id={id} /> : <Signs id={id} />}
+          {waiting ? current && <Unsure id={id} /> : <Signs id={id} />}
         </div>
       </div>
     </li>
@@ -120,6 +122,19 @@ function Topic({ topicId, within }: { topicId: string; within: string | null }) 
   const topic = store.topics.get(topicId)
   if (!topic || topicId === within) return null
   return <Link to={`/t/${topicId}`}>{topic.name}</Link>
+}
+
+/** How many comments there are, if there are any. */
+function Talk({ id }: { id: string }) {
+  const { comments } = useView(id)
+  if (comments === 0) return null
+  return (
+    <span className="talk">
+      <MessageCircle strokeWidth={1.75} aria-hidden />
+      <span>{formatCount(comments)}</span>
+      <span className="sr-only">{comments === 1 ? " comment" : " comments"}</span>
+    </span>
+  )
 }
 
 export function Count({ id }: { id: string }) {

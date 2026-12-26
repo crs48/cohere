@@ -108,6 +108,8 @@ export interface View extends Marks {
   /** How many percent of those who agree care a lot, and of those who disagree, if that is known. */
   agreeCare: number | null
   disagreeCare: number | null
+  /** How many people have said something about it, or rather how many comments there are. */
+  comments: number
 }
 
 /**
@@ -224,6 +226,8 @@ export class Store {
       total: agree + pass + disagree,
       agreeCare: row?.[6] ?? null,
       disagreeCare: row?.[7] ?? null,
+      // What was saved here before there were any does not say.
+      comments: row?.[8] ?? 0,
     }
   }
 

@@ -5,6 +5,8 @@ import { readFileSync } from "node:fs"
 import { createInterface } from "node:readline"
 import { type BrowserContext, test as base, expect, type Locator, type Page } from "@playwright/test"
 import postgres from "postgres"
+import type { Background } from "../shared/background.ts"
+import { type CommentReply, newCommentId } from "../shared/comments.ts"
 import {
   type Care,
   type Choice,
@@ -130,6 +132,12 @@ const areas = JSON.parse(readFileSync(new URL("../seed/questions.json", import.m
 /** How many starter questions a topic has. Anybody may add some, and no test should mind. */
 export const countOf = (topicId: string): number =>
   areas.flatMap(({ topics }) => topics).find(({ id }) => id === topicId)!.questions.length
+
+/** What there is to know about one of them. */
+export function backgroundOf(id: string): Background {
+  const file = new URL(`../seed/background/${id.replace(/-\d+$/, "")}.json`, import.meta.url)
+  return (JSON.parse(readFileSync(file, "utf8")) as Record<string, Background>)[id]!
+}
 
 export const rows = (page: Page): Locator => page.locator("main .question-row")
 export const row = (page: Page, text: string | RegExp): Locator => rows(page).filter({ hasText: text })
@@ -267,6 +275,16 @@ export async function enter(context: BrowserContext, account = newAccount()): Pr
   return account
 }
 
+/** What many people have said about a question over the last hours, one a minute. Nobody could write that much at once. */
+export async function fillComments(questionId: string, bodies: string[]): Promise<void> {
+  const { did, ready } = newAccount()
+  await ready
+  await database`
+    insert into comments (id, question_id, author_id, body, created_at)
+    select md5(${questionId} || at), ${questionId}, users.id, body, now() - at * interval '1 minute'
+    from unnest(${bodies}::text[]) with ordinality as said (body, at), users where did = ${did}`
+}
+
 /**
  * Lets this browser have answered something when nobody had to sign in: in the storage that the site had then,
  * and on the server. Returns the key that they are kept under there, and the answers.
@@ -320,15 +338,25 @@ export function review(id: string, verdict: Verdict): Promise<Settled> {
   return api<Settled>(`review/${id}`, { method: "POST", headers, body: JSON.stringify(verdict) })
 }
 
-/** Somebody else, who answers and asks through the same door as the app. */
-export function somebody() {
-  const { who, cookie, ready } = newAccount()
-  const push = async (votes: VoteRow[], questions: Question[]) => {
+/** Somebody else, who answers, asks and comments through the same door as the app. */
+export function somebody(about: Partial<Somebody> = {}) {
+  const { who, cookie, ready } = newAccount(about)
+  const post = async <T = SyncResponse>(path: string, body: object): Promise<T> => {
     await ready
-    const body = { epoch: null, since: 0, votesSince: 0, votes, questions } satisfies PushRequest
-    return api("push", { method: "POST", headers: { [WHO_HEADER]: who, cookie }, body: JSON.stringify(body) })
+    return api<T>(path, { method: "POST", headers: { [WHO_HEADER]: who, cookie }, body: JSON.stringify(body) })
   }
+  const push = (votes: VoteRow[], questions: Question[]) =>
+    post("push", { epoch: null, since: 0, votesSince: 0, votes, questions } satisfies PushRequest)
   return {
+    /** Returns the name that this comment has on the server. */
+    async say(body: string, questionId: string): Promise<string> {
+      const id = newCommentId()
+      expect(await post<CommentReply>(`comments/${questionId}`, { id, body })).toMatchObject({ comment: { id, body } })
+      return id
+    },
+    async report(commentId: string): Promise<void> {
+      await post(`comments/${commentId}/report`, {})
+    },
     async answer(...answers: [questionId: string, choice: Choice, care?: Care][]): Promise<void> {
       await push(
         answers.map(([id, choice, care = 0]) => [id, choice, Date.now(), care, false]),

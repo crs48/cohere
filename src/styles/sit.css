@@ -33,24 +33,24 @@
   [data-sign="sit"][data-out] .seed {
     opacity: 0;
   }
-  .sign[data-sign="sit"] {
+  .sign:is([data-sign="sit"], [data-sign="background"]) {
     animation: sit-appear 200ms 100ms backwards;
   }
   @media not all and (min-width: 64rem) {
     /* The answers are right below it, and the room above them is theirs. */
-    .sign[data-sign="sit"] {
+    .sign:is([data-sign="sit"], [data-sign="background"]) {
       --high: 2.25rem;
       --below: 0.3125rem;
       align-items: end;
       margin-block: calc(1.125rem - var(--high) + var(--below)) calc(-1 * var(--below));
       padding-bottom: var(--below);
     }
-    .sign[data-sign="sit"]::before {
+    .sign:is([data-sign="sit"], [data-sign="background"])::before {
       inset-block: auto calc(var(--below) - 0.25rem);
       height: calc(var(--sign) + 0.5rem);
     }
     .question-row[data-current]:not([data-answered]) .meta {
-      padding-right: 2.25rem;
+      padding-right: 4.375rem;
     }
   }
 }

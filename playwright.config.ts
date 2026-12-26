@@ -12,7 +12,9 @@ export default defineConfig({
     ? "live.spec.ts"
     : [
         "app.spec.ts",
+        "background.spec.ts",
         "care.spec.ts",
+        "comments.spec.ts",
         "feel.spec.ts",
         "people.spec.ts",
         "review.spec.ts",
