@@ -1,10 +1,11 @@
-import type { AskProblem, Question } from "./protocol.ts"
+import type { AskProblem, Person, Question } from "./protocol.ts"
 
 /**
  * What the owners' page and the server say to each other. Nobody else ever sees any of it.
  *
- *   GET  /api/review       the questions that wait, the oldest first
- *   POST /api/review/:id   what is to become of one of them
+ *   GET  /api/review                the questions that wait, the oldest first, and the comments that were reported
+ *   POST /api/review/:id            what is to become of one of these questions
+ *   POST /api/review/comments/:id   what is to become of one of these comments
  */
 
 /** The key, as encodeURIComponent writes it, because a header cannot carry every character. */
@@ -18,6 +19,29 @@ export interface Queue {
   waiting: Question[]
   /** How many there are, in case they do not all fit in one reply. */
   total: number
+  reported: Reported[]
+}
+
+/** A comment that somebody has reported, and that no owner has looked at yet. */
+export interface Reported {
+  id: string
+  questionId: string
+  body: string
+  /** Unix milliseconds. */
+  at: number
+  by: Person
+  /** How many people have reported it. */
+  reports: number
+  /** They are so many that nobody gets to see it until an owner has. */
+  held: boolean
+}
+
+/** Whatever is kept stays, whoever else reports it. */
+export type CommentVerdict = { action: "keep" | "remove" }
+
+export interface CommentSettled {
+  done: "kept" | "removed" | "gone"
+  already: boolean
 }
 
 export type Verdict =

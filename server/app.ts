@@ -7,12 +7,16 @@ import { bodyLimit } from "hono/body-limit"
 import { compress } from "hono/compress"
 import { HTTPException } from "hono/http-exception"
 import { secureHeaders } from "hono/secure-headers"
+import type { Background, BackgroundsResponse } from "../shared/background.ts"
 import type { CircleResponse, PeopleResponse, Profile } from "../shared/people.ts"
 import { type Me, PROTOCOL, PROTOCOL_HEADER, type SyncResponse } from "../shared/protocol.ts"
+import { createBackgrounds } from "./backgrounds.ts"
 import { countBefore, forgetBefore } from "./before.ts"
 import type { Bluesky } from "./bluesky.ts"
 import { createPeople, readCircle } from "./circle.ts"
+import { createComments } from "./comments.ts"
 import type { Sql } from "./db.ts"
+import { preferredEncoding } from "./encode.ts"
 import { forget } from "./forget.ts"
 import type { Live } from "./live.ts"
 import { createPages, type Reader } from "./pages.ts"
@@ -88,8 +92,9 @@ export function createApp(options: AppOptions) {
   const sessions = createSessions(sql, isSecure)
   const allowNew = (c: Context) => newPeople.take(caller(c))
   const signIn = createSignIn({ sql, bluesky, refresher, sessions, origin, isSecure, allowNew })
-  const isBlocked = createBlocks(bluesky)
+  const blocks = createBlocks(bluesky)
   const readPeople = createPeople(sql)
+  const backgrounds = createBackgrounds(sql)
 
   app.use(
     secureHeaders({
@@ -236,7 +241,7 @@ export function createApp(options: AppOptions) {
       // is asked in any case.
       const [profile, blocked] = await Promise.all([
         readProfile(sql, me, did),
-        mine ? false : isBlocked(me.did, did).catch(() => "unknown"),
+        mine ? false : blocks.between(me.did, did).catch(() => "unknown"),
       ])
       if (blocked === "unknown") {
         // Not all of it, or somebody could have us ask Bluesky as fast as they like.
@@ -257,6 +262,22 @@ export function createApp(options: AppOptions) {
     return c.json({ ok: true })
   })
 
+  api.get("/background", async (c) => {
+    const known = { epoch: c.req.query("epoch") ?? null, since: toCursor(c.req.query("since")) }
+    const changed = await backgrounds.since(known)
+    if (changed) return c.json(changed satisfies BackgroundsResponse)
+    const encoding = preferredEncoding(c.req.header("accept-encoding"))
+    const body = await backgrounds.everything(encoding)
+    c.header("Content-Type", "application/json")
+    c.header("Vary", "Accept-Encoding")
+    if (encoding !== "identity") c.header("Content-Encoding", encoding)
+    return c.body(body)
+  })
+  api.get("/background/:id", async (c) => {
+    const background = await backgrounds.one(c.req.param("id"))
+    return background ? c.json(background satisfies Background) : c.json({ error: "not found" }, 404)
+  })
+
   api.get("/live", (c) => {
     const stream = live.connect(caller(c))
     if (!stream) return c.json({ error: "full" }, 503)
@@ -266,6 +287,7 @@ export function createApp(options: AppOptions) {
     return c.body(stream)
   })
 
+  api.route("/comments", createComments({ sql, blocks, forMe, slowDown }))
   api.route("/review", createReview({ sql, key: reviewKey, caller }))
 
   api.all("*", (c) => c.json({ error: "not found" }, 404))

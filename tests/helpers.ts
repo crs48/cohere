@@ -20,7 +20,14 @@ import {
   WHO_HEADER,
   whoIs,
 } from "../shared/protocol.ts"
-import { type Queue, REVIEW_HEADER, type Settled, type Verdict } from "../shared/review.ts"
+import {
+  type CommentSettled,
+  type CommentVerdict,
+  type Queue,
+  REVIEW_HEADER,
+  type Settled,
+  type Verdict,
+} from "../shared/review.ts"
 
 export const root = join(import.meta.dirname, "..")
 /** Nobody answers there. No test ever asks the real Bluesky, and most have no need for the fake one. */
@@ -286,6 +293,8 @@ export function owner(app: Hono, key: string) {
     request,
     queue: async () => (await reply(await request())) as Queue,
     settle: async (id: string, verdict: Verdict) => (await reply(await request(id, verdict))) as Settled,
+    settleComment: async (id: string, action: CommentVerdict["action"]) =>
+      (await reply(await request(`comments/${id}`, { action }))) as CommentSettled,
   }
 }
 

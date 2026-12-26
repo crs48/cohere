@@ -1,6 +1,7 @@
 import { readdir, readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
+import type { Background } from "../shared/background.ts"
 import type { Sql } from "./db.ts"
 
 const LOCK = 7_264_015 // any fixed number: it keeps two starting servers from migrating at once
@@ -56,7 +57,7 @@ export async function migrate(sql: Sql, root: string): Promise<{ applied: string
     }
     // Rows that were copied here from another Postgres carry the numbers of its transactions. If
     // this one has not come that far yet, every browser would be sent them again and again.
-    for (const table of ["topics", "questions", "question_stats", "votes", "removed"]) {
+    for (const table of ["topics", "questions", "question_stats", "votes", "removed", "backgrounds"]) {
       await connection`
         update ${connection(table)} set changed_xid = pg_current_xact_id() where changed_xid > pg_current_xact_id()`
     }
@@ -71,7 +72,7 @@ export async function migrate(sql: Sql, root: string): Promise<{ applied: string
 const isDeadlock = (error: unknown) => (error as { code?: string }).code === "40P01"
 
 /**
- * Load the starter questions from seed/questions.json.
+ * Load the starter questions from seed/questions.json, and what there is to know about them from seed/background.
  *
  * Edit that file and deploy to add a question or fix its wording: ids tie each question to
  * its votes, so they survive a rewrite. Unchanged rows are left alone, and whatever you have
@@ -90,6 +91,7 @@ export async function seed(sql: Sql, root: string): Promise<void> {
     })),
   ])
   const allQuestions = areas.flatMap((a) => a.topics.flatMap((t) => t.questions.map((q) => ({ ...q, topic_id: t.id }))))
+  const backgrounds = await readBackgrounds(root)
 
   await sql.begin(async (tx) => {
     await tx`select pg_advisory_xact_lock(${LOCK})`
@@ -120,5 +122,31 @@ export async function seed(sql: Sql, root: string): Promise<void> {
       on conflict (id) do update
         set topic_id = excluded.topic_id, body = excluded.body
         where (questions.topic_id, questions.body) is distinct from (excluded.topic_id, excluded.body)`
+    await tx`
+      insert into backgrounds (question_id, body)
+      select b.id, b.body from jsonb_to_recordset(${JSON.stringify(backgrounds)}::text::jsonb) as b (id text, body jsonb)
+      join questions q on q.id = b.id
+      on conflict (question_id) do update set body = excluded.body
+        where backgrounds.body is distinct from excluded.body`
+    // Whatever you have written about somebody's question in the database stays.
+    await tx`
+      update backgrounds set body = null
+      where body is not null and question_id = any(${allQuestions.map((q) => q.id)}::text[])
+        and question_id <> all(${backgrounds.map((b) => b.id)}::text[])`
   })
+}
+
+/** One file for each topic, with the ids of its questions. */
+async function readBackgrounds(root: string): Promise<{ id: string; body: Background }[]> {
+  const directory = join(root, "seed", "background")
+  const files = await readdir(directory).catch((error) => {
+    if (error.code === "ENOENT") return []
+    throw error
+  })
+  const texts = await Promise.all(
+    files.filter((f) => f.endsWith(".json")).map((file) => readFile(join(directory, file), "utf8")),
+  )
+  return texts.flatMap((text) =>
+    Object.entries(JSON.parse(text) as Record<string, Background>).map(([id, body]) => ({ id, body })),
+  )
 }

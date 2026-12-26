@@ -1,8 +1,7 @@
-import { promisify } from "node:util"
-import { brotliCompress, constants, gzip } from "node:zlib"
 import type { Context } from "hono"
 import type { Me, SyncResponse } from "../shared/protocol.ts"
 import type { Sql } from "./db.ts"
+import { encode, preferredEncoding } from "./encode.ts"
 import type { Live } from "./live.ts"
 import { takeTurns } from "./ratelimit.ts"
 import { pull } from "./sync.ts"
@@ -167,22 +166,3 @@ const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.char
 
 /** JSON that cannot break out of the <script> element it sits in. */
 const embed = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c")
-
-type Encoding = "br" | "gzip" | "identity"
-
-function preferredEncoding(accepted = ""): Encoding {
-  const names = accepted.split(",").map((part) => part.trim())
-  return names.includes("br") ? "br" : names.includes("gzip") ? "gzip" : "identity"
-}
-
-const brotli = promisify(brotliCompress)
-const zip = promisify(gzip)
-
-async function encode(text: string, encoding: Encoding): Promise<Uint8Array<ArrayBuffer>> {
-  if (encoding === "br") {
-    const params = { [constants.BROTLI_PARAM_QUALITY]: 5, [constants.BROTLI_PARAM_SIZE_HINT]: text.length }
-    return new Uint8Array(await brotli(text, { params }))
-  }
-  if (encoding === "gzip") return new Uint8Array(await zip(text))
-  return new TextEncoder().encode(text)
-}

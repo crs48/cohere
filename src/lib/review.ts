@@ -51,9 +51,9 @@ export async function refresh(key = reviewKey.get()): Promise<void> {
 export async function settle(id: string, verdict: Verdict): Promise<Settled> {
   const settled = await request<Settled>(reviewKey.get() ?? "", `/${id}`, verdict)
   if ("problem" in settled) return settled
-  const { waiting = [], total = 0 } = queue.get() ?? {}
+  const { waiting = [], total = 0, reported = [] } = queue.get() ?? {}
   const left = waiting.filter((question) => question.id !== id)
-  queue.set({ waiting: left, total: total - (waiting.length - left.length) })
+  queue.set({ waiting: left, total: total - (waiting.length - left.length), reported })
   // Any reply that is still on its way may be from before this. The next one is not.
   void refresh()
   return settled
