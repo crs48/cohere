@@ -1,0 +1,535 @@
+{
+  "pollution-1": {
+    "about": "Dirty air from traffic, factories, power plants and stoves can damage the heart and lungs. With a legal right to clean air, people could go to court if their government lets the air get too dirty.",
+    "origin": "In 1972, a United Nations declaration in Stockholm said people have a right to surroundings good enough for a life of dignity.[1] In Britain, a bill for a right to clean air is called Ella’s Law, after a girl of nine who died in 2013.[5] In 2020, a coroner’s report named air pollution as a cause of her death.[5]",
+    "agree": "Nobody can choose the air they breathe, and children and poor families often get the worst of it. Promises are easy to put off. A right lets ordinary people make a government act before more of them fall ill.",
+    "disagree": "Much dirty air drifts in from other places, or comes from heating, farms and wildfires. Judges would have to decide what is clean enough and who pays. Elected lawmakers can weigh health against jobs and prices better.",
+    "facts": "The World Health Organization says 99% of people breathe air dirtier than its limits, and links dirty air to about 7 million deaths a year.[3] In 2022, UN members backed a right to a clean environment by 161 to 0, with 8 abstaining.[2] It does not bind them.[2] Ordinary laws can work too. In 2011, the US environment agency put the gains from its clean air rules far above the costs.[4] But in 2026, a court had to order it to apply its soot limits.[7]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Right to a healthy environment",
+        "url": "https://en.wikipedia.org/wiki/Right_to_a_healthy_environment",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "UN General Assembly declares access to clean and healthy environment a universal human right",
+        "url": "https://news.un.org/en/story/2022/07/1123482",
+        "from": "UN News",
+        "date": "2022-07-28"
+      },
+      {
+        "kind": "data",
+        "title": "Air pollution",
+        "url": "https://www.who.int/westernpacific/health-topics/air-pollution",
+        "from": "World Health Organization",
+        "date": "2018"
+      },
+      {
+        "kind": "wiki",
+        "title": "Clean Air Act (United States)",
+        "url": "https://en.wikipedia.org/wiki/Clean_Air_Act_(United_States)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Clean Air (Human Rights) Bill",
+        "url": "https://www.designingbuildings.co.uk/wiki/Clean_Air_%28Human_Rights%29_Bill",
+        "from": "Designing Buildings"
+      },
+      {
+        "kind": "video",
+        "title": "The Tragedy of Air Pollution -- and an Urgent Demand for Clean Air | Rosamund Adoo-Kissi-Debrah | TED",
+        "url": "https://www.youtube.com/watch?v=Pw6R5n9SRng",
+        "from": "TED",
+        "date": "2022-03-16"
+      },
+      {
+        "kind": "news",
+        "title": "Attorney General Rayfield Secures Court Order Requiring Implementation of Life-Saving Soot Standard",
+        "url": "https://www.doj.state.or.us/media-home/news-media-releases/ag-rayfield-secures-court-order-requiring-epa-to-implement-air-pollution-protections/",
+        "from": "Oregon Department of Justice",
+        "date": "2026-07-20"
+      }
+    ]
+  },
+  "pollution-2": {
+    "about": "Cleaning up litter is mostly paid for with taxes. The idea here is to send at least part of the bill to the companies behind the plastic, such as makers of drinks, snacks and packaging, whoever threw it away.",
+    "origin": "In 1990, Thomas Lindhqvist proposed to the Swedish government that makers should answer for a product’s whole life, up to its disposal.[1] An older view puts the litterer first. Keep America Beautiful, founded in 1953 by a maker of cans and a maker of glass, campaigns against littering.[5]",
+    "agree": "Companies choose the packaging and earn money from it, while everybody else pays for the mess. If they had to share the bill, they would have a reason to use less plastic and design things that are easier to collect.",
+    "disagree": "The person who drops a bottle is the one who does the harm. Making someone else pay takes that duty away. Companies would add the cost to their prices, so careful shoppers would pay for careless ones.",
+    "facts": "A study of litter collected in 84 countries from 2018 to 2022 linked over half of the branded items to 56 companies.[2] But about half of all items had no brand.[2] European Union rules make producers of some throwaway plastics pay for litter cleanup.[3] California passes the cost of handling packaging waste to producers. In June 2026, 17 other states sued, saying this would raise prices for shoppers.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Extended producer responsibility",
+        "url": "https://en.wikipedia.org/wiki/Extended_producer_responsibility",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Global producer responsibility for plastic pollution",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11042729",
+        "from": "Science Advances",
+        "date": "2024-04"
+      },
+      {
+        "kind": "data",
+        "title": "Single-use plastics — what the 2022 and 2023 data reveal",
+        "url": "https://www.eea.europa.eu/en/analysis/publications/single-use-plastics-what-the-2022-and-2023-data-reveal",
+        "from": "European Environment Agency",
+        "date": "2026-12-18"
+      },
+      {
+        "kind": "news",
+        "title": "17 red states sue California over ‘onerous’ recycling law",
+        "url": "https://www.fortune.com/2026/06/24/state-sue-california-over-packaging-recycling-law/",
+        "from": "Fortune",
+        "date": "2026-06-24"
+      },
+      {
+        "kind": "wiki",
+        "title": "Keep America Beautiful",
+        "url": "https://en.wikipedia.org/wiki/Keep_America_Beautiful",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "pollution-3": {
+    "about": "Throwaway plastic is made to be used once, such as straws, bags, cups and forks. Some of it can be replaced with paper, wood or things you wash and use again. What counts as a good alternative is part of the question.",
+    "origin": "In 2002, Bangladesh became the first country to ban thin plastic bags, after littered bags had made floods worse.[1] The European Union took up the idea of alternatives. Since July 2021, it has banned items such as plastic straws, plates and cutlery, because other choices are easy to find.[2]",
+    "agree": "Something used for a few minutes can lie around for many years, break into tiny pieces and harm animals. Where another choice works just as well, there is little reason to keep making more of that waste.",
+    "disagree": "Plastic is light, cheap and clean, and making a substitute can take more energy and water. If people throw that away too, little is gained. Better bins and recycling may help more than banning one material.",
+    "facts": "A 2025 study of US beach cleanups found that bag bans and fees cut the share of plastic bags in the trash by 25% to 47%.[3] In Halifax, Canada, banned plastic items in litter fell by 36% after a ban, but wood and paper ones took their place, a 2026 report said.[4] Plastic also tends to cause less greenhouse gas than paper, cotton or glass. Alternatives do better when they are used many times.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Plastic bag ban",
+        "url": "https://en.wikipedia.org/wiki/Plastic_bag_ban",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Single-use plastics — what the 2022 and 2023 data reveal",
+        "url": "https://www.eea.europa.eu/en/analysis/publications/single-use-plastics-what-the-2022-and-2023-data-reveal",
+        "from": "European Environment Agency",
+        "date": "2026-12-18"
+      },
+      {
+        "kind": "news",
+        "title": "Policy Success: Fees and Bans on Plastic Bags Reduce Beach Trash",
+        "url": "https://eos.org/articles/policy-success-fees-and-bans-on-plastic-bags-reduce-beach-trash",
+        "from": "Eos",
+        "date": "2025-07-14"
+      },
+      {
+        "kind": "news",
+        "title": "Canada’s single-use plastic ban brings mixed results: Dalhousie University study",
+        "url": "https://globalnews.ca/news/12193441/single-use-plastic-study/",
+        "from": "Global News",
+        "date": "2026-12-15"
+      },
+      {
+        "kind": "read",
+        "title": "FAQs on plastics",
+        "url": "https://ourworldindata.org/faq-on-plastics",
+        "from": "Our World in Data",
+        "date": "2018-09-02"
+      },
+      {
+        "kind": "video",
+        "title": "Paper beats plastic? How to rethink environmental folklore",
+        "url": "https://www.ted.com/talks/leyla_acaroglu_paper_beats_plastic_how_to_rethink_environmental_folklore",
+        "from": "TED",
+        "date": "2014-02-11"
+      }
+    ]
+  },
+  "pollution-4": {
+    "about": "With a deposit, you pay a little extra when you buy a drink, and get it back when you return the empty bottle or can, often to a machine in a shop. If you throw it away, you lose the money.",
+    "origin": "Around 1800, drink makers such as Schweppes already paid for bottles that came back.[1] In 1971, Oregon passed the first deposit law in the United States, mainly to fight litter.[5] Sweden set up a national system for cans and plastic bottles by law in 1984.[1]",
+    "agree": "Money works better than a reminder. Even if one person drops a can, somebody else has a reason to pick it up. Clean bottles and cans that are kept apart from other trash are also easier to turn into new ones.",
+    "disagree": "It is a chore, above all for people who are old, busy or far from a shop. Many homes already have a recycling bin that takes bottles and cans. Machines and storage cost money, and small shops have little room.",
+    "facts": "European countries with deposits get 87% of containers back on average, and Germany 98%, says Reloop, an environmental group.[2] In Latvia, deposit containers littering the coast fell by 49% in two years, its operator reported.[3] It can also slip. Oregon’s return rate went from about 90% in the 1980s to about 65% by 2015.[5] The UK plans to start a 20p deposit in October 2027.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Container-deposit legislation",
+        "url": "https://en.wikipedia.org/wiki/Container-deposit_legislation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Introducing the deposit return scheme for drinks containers",
+        "url": "https://defraenvironment.blog.gov.uk/2025/01/31/introducing-the-deposit-return-scheme-for-drinks-containers",
+        "from": "UK environment department",
+        "date": "2025-01-31"
+      },
+      {
+        "kind": "news",
+        "title": "Latvia’s deposit return system achieves 80% return rate two years in",
+        "url": "https://packagingeurope.com/news/latvias-deposit-return-system-achieves-80-return-rate-two-years-in/10960.article",
+        "from": "Packaging Europe",
+        "date": "2024-02-07"
+      },
+      {
+        "kind": "opinion",
+        "title": "Bottle bill may have outlived its usefulness: Editorial",
+        "url": "https://www.oregonlive.com/opinion/2015/08/bottle_bill_may_have_outlived.html",
+        "from": "The Oregonian",
+        "date": "2015-08"
+      },
+      {
+        "kind": "wiki",
+        "title": "Oregon Bottle Bill",
+        "url": "https://en.wikipedia.org/wiki/Oregon_Bottle_Bill",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "UK deposit return scheme to pay shoppers 20p for bottles and cans",
+        "url": "https://www.packaging-gateway.com/news/uk-deposit-return-scheme-to-pay-shoppers-20p-for-bottles-and-cans/",
+        "from": "Packaging Gateway",
+        "date": "2026-12-08"
+      }
+    ]
+  },
+  "pollution-5": {
+    "about": "Some of the plastic, paper and old electronics that people in rich countries throw away is sold abroad for recycling. Part of it can be reused. The rest may be dumped or burned where it lands.",
+    "origin": "A ship called the Khian Sea, carrying ash from burned trash in Philadelphia, was turned away by one country after another, and left part of its load in Haiti.[1] Cases like this led to the Basel Convention of 1989, a treaty that limits trade in dangerous waste.[1] Most countries agreed to add plastic waste in 2019.[6]",
+    "agree": "Whoever makes the mess should deal with it. Poorer countries often have fewer ways to treat waste safely, so their people get the smoke and the dirty water. Sending it away also hides how much we throw out.",
+    "disagree": "Waste can be a raw material that factories want to buy, and sorting it gives people work. Governments of poorer countries can decide for themselves what to let in. Better rules and checks would protect them without ending the trade.",
+    "facts": "The European Union sent about 735,000 tonnes of plastic waste in 2025 to countries outside the OECD, a club of mostly rich nations.[2] It banned such exports in November 2026.[3] A 2022 estimate is that up to 5% of the plastic in the oceans may come from waste that rich countries export.[4] A 2021 study of 85 countries found that plastic waste imports went along with economic growth in poorer ones.[5] It did not check how the waste was used.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Global waste trade",
+        "url": "https://en.wikipedia.org/wiki/Global_waste_trade",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Plastics export ban begins: How much more of EU’s 22 million tonne per year trash mountain will go into landfills?",
+        "url": "https://euobserver.com/250119/infographic-plastics-export-ban-begins-how-much-more-of-eus-22-million-tonne-per-year-trash-mountain-will-go-into-landfills/",
+        "from": "EUobserver",
+        "date": "2026-11-21"
+      },
+      {
+        "kind": "law",
+        "title": "EU bans plastic waste exports to non-OECD countries",
+        "url": "https://environment.ec.europa.eu/news/eu-bans-plastic-waste-exports-non-oecd-countries-2026-11-20_en",
+        "from": "European Commission",
+        "date": "2026-11-20"
+      },
+      {
+        "kind": "data",
+        "title": "Ocean plastics: How much do rich countries contribute by shipping their waste overseas?",
+        "url": "https://ourworldindata.org/plastic-waste-trade",
+        "from": "Our World in Data",
+        "date": "2022-10-11"
+      },
+      {
+        "kind": "read",
+        "title": "Plastic waste has some economic benefit for developing countries",
+        "url": "https://news.wsu.edu/press-release/2021/05/27/plastic-waste-economic-benefit-developing-countries",
+        "from": "Washington State University",
+        "date": "2021-05-27"
+      },
+      {
+        "kind": "wiki",
+        "title": "Basel Convention",
+        "url": "https://en.wikipedia.org/wiki/Basel_Convention",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Your plastic waste might be traded by criminals",
+        "url": "https://www.youtube.com/watch?v=tID-AChSg7o",
+        "from": "DW Planet A",
+        "date": "2021-12-24"
+      }
+    ]
+  },
+  "pollution-6": {
+    "about": "Traffic, factories, heating and wildfire smoke put gases and tiny particles into the air. Children breathe faster than adults, and their lungs are still growing. Sensors can measure the air, and filters or less traffic can clean it.",
+    "origin": "In 1904, a forest school opened near Berlin so that sick city children could learn in fresh air, and the idea spread.[7] In 2020, a London inquest found that air pollution had contributed to the death of nine-year-old Ella Adoo-Kissi-Debrah in 2013.[1] Her mother has campaigned for clean air ever since.[1]",
+    "agree": "Children have to go to school and cannot choose the air there. Dirty air harms growing lungs and makes asthma worse. You can only fix what you measure, and sensors and filters cost little compared with a sick child.",
+    "disagree": "Checking every school costs money that many need more urgently for teachers or repairs. Sensors alone clean nothing. It is wiser to start where the air is worst, and to cut pollution at its source for everybody.",
+    "facts": "In tests for London’s City Hall, filters cut fine particles in classrooms by 27 to 68 percent.[4] In a trial in Milan, pupils with filters missed 12.5 percent fewer days.[3] A trial in 317 Nebraska classrooms also found cleaner air, but hardly any gain in overall attendance or grades.[2] Outdoors, a study of 3,400 children linked cleaner air in London to better lung growth.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Rosamund Kissi-Debrah",
+        "url": "https://en.wikipedia.org/wiki/Rosamund_Kissi-Debrah",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "The Efficacy of Air Filters in Classrooms on Student Academic and Learning Outcomes",
+        "url": "https://www.nebraskalegislature.gov/FloorDocs/109/PDF/Agencies/Education__Department_of/923_20260414-141722.pdf",
+        "from": "Nebraska Department of Education",
+        "date": "2026-04-06"
+      },
+      {
+        "kind": "read",
+        "title": "Clean Air in Schools: The Return on Investment",
+        "url": "https://pandemics.sph.brown.edu/clean-air-schools-return-investment",
+        "from": "Brown University"
+      },
+      {
+        "kind": "news",
+        "title": "Mayor invests £2.7m in air quality filters for schools to clean up air in classrooms",
+        "url": "https://www.london.gov.uk/mayor-invests-ps27m-air-quality-filters-schools-clean-air-classrooms",
+        "from": "London City Hall",
+        "date": "2025-10-17"
+      },
+      {
+        "kind": "read",
+        "title": "Introduction of London’s Ultra Low Emission Zone linked to improved lung growth in children",
+        "url": "https://www.qmul.ac.uk/news/latest-news/2026/queen-mary-news/pr/introduction-of-londons-ultra-low-emission-zone-linked-to-improved-lung-growth-in-children--.html",
+        "from": "Queen Mary University of London",
+        "date": "2026-08-19"
+      },
+      {
+        "kind": "video",
+        "title": "Why our classrooms are full of dirty air - BTN High",
+        "url": "https://www.youtube.com/watch?v=COURsqkVMdw",
+        "from": "Behind the News",
+        "date": "2024-11-08"
+      },
+      {
+        "kind": "wiki",
+        "title": "Open air school",
+        "url": "https://en.wikipedia.org/wiki/Open_air_school",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "pollution-7": {
+    "about": "Nearly all plastic is made from oil and gas, and the world makes more of it almost every year. A limit would set a ceiling for new plastic. The other way is to make as much as people buy, and to collect and recycle it better.",
+    "origin": "In March 2022, the countries of the United Nations agreed in Nairobi to write a treaty against plastic pollution.[2] The same year, a group of scientists argued in the journal Science that it has to cap production.[5] Whether it should has divided the talks ever since.[1]",
+    "agree": "When a bathtub overflows, you first turn off the tap. Waste services cannot keep up with ever more plastic, and a lot of it is used only once. Pollution crosses borders, so a limit has to hold for the whole world.",
+    "disagree": "Plastic keeps food fresh, hospitals clean and cars light. A limit could raise prices, and the replacements can pollute too. The problem is waste that nobody collects, so money should go into collecting and recycling.",
+    "facts": "In 2022, the OECD expected plastic use to grow from 460 million tons in 2019 to 1.2 billion in 2060 if nothing changes.[3] It also found that better recycling alone would only stop the yearly leak into nature from growing by 2040.[4] About 100 countries want the treaty to deal with production, while the United States and Saudi Arabia oppose limits.[1] As of December 2026, there was no treaty, and talks were to resume in March 2027.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Plastics treaty chair seeks common ground as countries remain divided over plastic production limits",
+        "url": "https://jamaica-gleaner.com/article/news/20261210/plastics-treaty-chair-seeks-common-ground-countries-remain-divided-over",
+        "from": "AP in the Jamaica Gleaner",
+        "date": "2026-12-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Global plastic pollution treaty",
+        "url": "https://en.wikipedia.org/wiki/Global_plastic_pollution_treaty",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "OECD says plastic pollution will grow faster than recycling rate",
+        "url": "https://resource-recycling.com/plastics/2022/06/08/oecd-says-plastic-pollution-will-grow-faster-than-recycling-rate/",
+        "from": "Resource Recycling",
+        "date": "2022-06-08"
+      },
+      {
+        "kind": "news",
+        "title": "OECD: Global plastics progress requires cooperation",
+        "url": "https://resource-recycling.com/plastics/2023/11/14/oecd-global-plastics-progress-requires-cooperation/",
+        "from": "Resource Recycling",
+        "date": "2023-11-14"
+      },
+      {
+        "kind": "study",
+        "title": "Deadlock at INC-5.2: Understanding the blocked progress of the Global Plastics Treaty negotiations",
+        "url": "https://www.cambridge.org/core/product/2BFA16E1256326C731762F2B9810081F/core-reader",
+        "from": "Cambridge Prisms: Plastics",
+        "date": "2026-01"
+      },
+      {
+        "kind": "video",
+        "title": "What’s holding up the UN plastic pollution treaty?",
+        "url": "https://www.youtube.com/watch?v=iI4RSwXZTS0",
+        "from": "DW News",
+        "date": "2025-08-14"
+      },
+      {
+        "kind": "post",
+        "title": "The head of the United Nations calls for a treaty that reduces plastic production",
+        "url": "https://x.com/antonioguterres/status/1724582988019614045",
+        "from": "António Guterres on X",
+        "date": "2023-11-15"
+      }
+    ]
+  },
+  "pollution-8": {
+    "about": "Old plastic can be melted and made into new things, but there are many kinds, and sorting them is hard and costly. New plastic is often cheaper. So the question is whether recycling solves the problem or mostly calms our conscience.",
+    "origin": "In 2020, the US broadcasters NPR and PBS reported that the plastics industry had promoted recycling while doubting that it could work widely.[2] They cited a speech from 1974 and former industry leaders.[2] An industry representative replied that it never misled people on purpose.[2]",
+    "agree": "The little arrows on the package make us feel fine about buying more. Most plastic is never recycled, and the companies that make it earn more from new plastic. Talk of recycling takes attention away from using less.",
+    "disagree": "Recycling saves raw material and keeps waste out of nature. Where bottles carry a deposit and sorting is good, it works. That some companies oversold it is a reason to do it better, not to call it an excuse.",
+    "facts": "About 9 percent of the world’s plastic waste was recycled in 2019.[3] Some kinds do much better: in the United States, 33 percent of bottles made of PET were collected for recycling in 2023.[4] The OECD said in 2022 that strong policies could bring the world to 40 percent by 2060.[3] California sued ExxonMobil in 2024, saying it misled people.[5] The company says its recycling works.[5] In 2025 the case went back to a state court.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Plastic recycling",
+        "url": "https://en.wikipedia.org/wiki/Plastic_recycling",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "How Big Oil Misled The Public Into Believing Plastic Would Be Recycled",
+        "url": "https://www.npr.org/2020/09/11/897692090/how-big-oil-misled-the-public-into-believing-plastic-would-be-recycled",
+        "from": "NPR",
+        "date": "2020-09-11"
+      },
+      {
+        "kind": "news",
+        "title": "OECD says plastic pollution will grow faster than recycling rate",
+        "url": "https://resource-recycling.com/plastics/2022/06/08/oecd-says-plastic-pollution-will-grow-faster-than-recycling-rate/",
+        "from": "Resource Recycling",
+        "date": "2022-06-08"
+      },
+      {
+        "kind": "wiki",
+        "title": "PET bottle recycling",
+        "url": "https://en.wikipedia.org/wiki/PET_bottle_recycling",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "California sues ExxonMobil for misleading public on plastic recycling",
+        "url": "https://www.npr.org/2024/09/23/nx-s1-5123619/california-sues-exxonmobil-for-misleading-public-on-plastic-recycling",
+        "from": "NPR",
+        "date": "2024-09-23"
+      },
+      {
+        "kind": "law",
+        "title": "Attorney General Bonta Issues Statement on the Ruling to Remand ExxonMobil Plastics Lawsuit to State Court",
+        "url": "https://www.oag.ca.gov/news/press-releases/attorney-general-bonta-issues-statement-united-states-district-court-northern",
+        "from": "California Department of Justice",
+        "date": "2025-02-24"
+      },
+      {
+        "kind": "video",
+        "title": "Critics call out recycling “fraud” by plastics industry",
+        "url": "https://www.youtube.com/watch?v=RwppgbZwrpg",
+        "from": "CBS Sunday Morning",
+        "date": "2024-06-28"
+      }
+    ]
+  },
+  "pollution-9": {
+    "about": "Many cities have low-emission zones, where the dirtiest cars may not drive or have to pay. Usually this means old cars, above all old diesels. Some want to go further and let in only cars without any exhaust, such as electric ones.",
+    "origin": "Stockholm has had such a zone since 1996.[6] In Sweden, zones hold back old trucks and buses with diesel engines.[1] Berlin, Cologne and Hanover started theirs in 2008.[1] France passed laws for zones in its cities in 2019 and 2021.[5]",
+    "agree": "Exhaust fumes make people ill, and city centers are where most people walk, live and breathe them in. Nobody has a right to dirty the air of others. A clear rule also gets drivers to switch to cleaner cars sooner.",
+    "disagree": "Old cars mostly belong to people who cannot afford a new one. A ban hits night workers, craftspeople and small shops, while the well-off drive on. Cars get cleaner anyway, and better buses would help more.",
+    "facts": "In London, children’s lungs grew faster after the zone began, and caught up with those in a town without one, a 2026 study found.[2] In nine French areas, a 2026 study found that zones cut pollution, but most of the drop came from old cars being replaced anyway.[3] Kraków began a zone in 2026, and its mayor was voted out that year, with the zone as the most common complaint.[1] France kept its zones in 2026 after attempts to end them.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Low-emission zone",
+        "url": "https://en.wikipedia.org/wiki/Low-emission_zone",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Introduction of London’s Ultra Low Emission Zone linked to improved lung growth in children",
+        "url": "https://www.qmul.ac.uk/news/latest-news/2026/queen-mary-news/pr/introduction-of-londons-ultra-low-emission-zone-linked-to-improved-lung-growth-in-children--.html",
+        "from": "Queen Mary University of London",
+        "date": "2026-08-19"
+      },
+      {
+        "kind": "study",
+        "title": "Low-Emission Zones Accelerate the Greening of the Car Fleet and Contribute to Reducing Pollutant Emissions",
+        "url": "https://www.insee.fr/en/statistiques/9040048",
+        "from": "Insee, France’s statistics office",
+        "date": "2026-08-27"
+      },
+      {
+        "kind": "news",
+        "title": "How low-emission zones will change across France next year",
+        "url": "https://www.connexionfrance.com/driving/changes-coming-to-several-french-low-emission-zones-in-2027/824972",
+        "from": "The Connexion",
+        "date": "2026-10-30"
+      },
+      {
+        "kind": "news",
+        "title": "French ZFEs: latest rules for ‘clean-air’ driving zones",
+        "url": "https://www.connexionfrance.com/news/frances-zfes-what-are-the-rules-and-have-they-made-a-difference/811269",
+        "from": "The Connexion",
+        "date": "2026-08-29"
+      },
+      {
+        "kind": "read",
+        "title": "Impact of Low Emission Zones",
+        "url": "https://urbanaccessregulations.eu/low-emission-zones-main/impact-of-low-emission-zones",
+        "from": "Urban Access Regulations in Europe"
+      },
+      {
+        "kind": "video",
+        "title": "Roll Out Low Emission Zones Across All Towns and Cities? | Storm & Alexis",
+        "url": "https://www.youtube.com/watch?v=uzKykA9A0fk",
+        "from": "Jeremy Vine & Daytime on 5",
+        "date": "2026-08-22"
+      }
+    ]
+  },
+  "pollution-10": {
+    "about": "Many countries have banned plastic bags, food boxes or other throwaway plastic. In poor places, people often buy oil, flour or a hot meal in tiny amounts, and thin plastic is the cheapest way to pack them.",
+    "origin": "Bangladesh was the first country to ban thin plastic bags, in 2002, after litter had made its floods worse.[2] By 2024, 127 countries had rules on such bags.[2] When Lagos in Nigeria announced a ban on foam boxes in 2024, one street seller said that reusable boxes cost more.[5]",
+    "agree": "If you live from day to day, you buy a spoonful of oil in a small bag, not a bottle. Cloth and paper cost more or do not hold wet food. The rich hardly notice a ban, while street sellers and their customers pay for it.",
+    "disagree": "Poor people suffer most from plastic waste. It blocks the drains in their streets and is burned next to their homes. A ban can come with cheap alternatives, so the answer is to do it well and not to give it up.",
+    "facts": "A 2026 study from Dar es Salaam in Tanzania found that small plastic pouches stayed in use after a 2019 ban, because the poorest had few alternatives.[1] In Nairobi in 2019, 30 percent of those asked in the poor area Kibera backed Kenya’s ban, against 60 percent in a rich suburb.[3] In Lagos, plastic waste clogs canals and adds to floods.[4] Such studies cover single cities, so they do not show what bans cost poor people everywhere.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "‘The Plastic Divide’ - how carrier bag bans impact the poorest communities",
+        "url": "https://www.manchester.ac.uk/about/news/the-plastic-divide/",
+        "from": "The University of Manchester",
+        "date": "2026-02-24"
+      },
+      {
+        "kind": "wiki",
+        "title": "Plastic bag ban",
+        "url": "https://en.wikipedia.org/wiki/Plastic_bag_ban",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Kenya banned plastic bags 6 years ago, but they are still in use - what went wrong",
+        "url": "https://theconversation.com/kenya-banned-plastic-bags-6-years-ago-but-they-are-still-in-use-what-went-wrong-199422",
+        "from": "The Conversation",
+        "date": "2023"
+      },
+      {
+        "kind": "news",
+        "title": "One of the world’s most polluted cities has banned single-use plastics. It’s not so easy",
+        "url": "https://www.yahoo.com/news/articles/one-worlds-most-polluted-cities-050822758.html",
+        "from": "AP on Yahoo News",
+        "date": "2025-08-13"
+      },
+      {
+        "kind": "news",
+        "title": "Photos: Lagos ban on styrofoam and plastics brings applause and concern",
+        "url": "https://www.aljazeera.com/gallery/2024/1/31/lagos-ban-on-styrofoam-and-plastics-brings-applause-and-concern",
+        "from": "Al Jazeera",
+        "date": "2024-01-31"
+      },
+      {
+        "kind": "news",
+        "title": "Blocked drains, rising flood risks: The impact of plastic pollution in Langa",
+        "url": "https://www.ewn.co.za/2026/11/13/blocked-drains-rising-flood-risks-the-impact-of-plastic-pollution-in-langa",
+        "from": "Eyewitness News",
+        "date": "2026-11-13"
+      },
+      {
+        "kind": "opinion",
+        "title": "How Bag Bans Can Play a Role in Advancing Environmental Justice",
+        "url": "https://www.surfrider.org/news/how-bag-bans-can-play-a-role-in-advancing-environmental-justice",
+        "from": "Surfrider Foundation",
+        "date": "2021-06-28"
+      }
+    ]
+  }
+}

@@ -1,0 +1,730 @@
+{
+  "energy-1": {
+    "about": "Wind turbines are tall towers with long blades that turn wind into electricity. Hills are often windy, so many are built there, where people can see them from far away.",
+    "origin": "In 1981, some of the first big wind farms went up on the hills of Altamont Pass in California, and commuters drove past them every day.[1] In 2004, a newspaper told of hundreds of groups in Germany fighting turbines.[2] They said the land was turning into an “asparagus field.”[2]",
+    "agree": "They are slim and simple, and they turn with the wind like a slow dance. You can see clean power being made. Old windmills were machines too, and now people put them on postcards.",
+    "disagree": "A hillside is beautiful because it is quiet and wild. Huge white towers with moving blades pull the eye away from it. They look like industry, and they stand there for decades.",
+    "facts": "In a 2022 YouGov poll in Britain, 28% found the look of wind farms on land attractive, 24% unattractive, and 41% neither.[3] A study from 2022 found that it is not only about shape.[5] People judged turbines very differently from chimneys and radio towers that look much alike. Those who favor wind power gave views with turbines clearly higher marks.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Altamont Pass wind farm",
+        "url": "https://en.wikipedia.org/wiki/Altamont_Pass_wind_farm",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "As windmills spread, some Germans balk at ‘asparagus fields’",
+        "url": "https://csmonitor.com/2004/0505/p01s04-woeu.html",
+        "from": "The Christian Science Monitor",
+        "date": "2004-05-05"
+      },
+      {
+        "kind": "data",
+        "title": "Do you think that the way onshore wind farms look is attractive, unattractive or neither?",
+        "url": "https://yougov.co.uk/topics/science/survey-results/daily/2022/04/08/98f50/1",
+        "from": "YouGov",
+        "date": "2022-04-08"
+      },
+      {
+        "kind": "post",
+        "title": "Stephen Bush, a journalist, on why he finds wind farms prettier than other power plants",
+        "url": "https://bsky.app/profile/stephenkb.bsky.social/post/3luzbsl7nhc27",
+        "from": "Stephen Bush on Bluesky",
+        "date": "2025-07-28"
+      },
+      {
+        "kind": "study",
+        "title": "Visual evaluations of wind turbines: Judgments of scenic beauty or of moral desirability?",
+        "url": "https://tethys.pnnl.gov/publications/visual-evaluations-wind-turbines-judgments-scenic-beauty-or-moral-desirability",
+        "from": "Landscape and Urban Planning",
+        "date": "2022-10"
+      },
+      {
+        "kind": "news",
+        "title": "Donald Trump says Scotland has ‘the ugliest windmills I’ve ever seen’",
+        "url": "https://news.stv.tv/politics/donald-trump-says-scotland-has-the-ugliest-windmills-ive-ever-seen",
+        "from": "STV News",
+        "date": "2025-07-28"
+      },
+      {
+        "kind": "read",
+        "title": "Wind energy and scenic landscapes: balancing beauty and power through better planning",
+        "url": "https://www.psi.ch/en/news/psi-stories/wind-energy-and-scenic-landscapes-balancing-beauty-and-power-through-better",
+        "from": "Paul Scherrer Institute",
+        "date": "2026-05-05"
+      }
+    ]
+  },
+  "energy-2": {
+    "about": "Electricity can come from coal, gas, nuclear plants, water, wind or the sun. Each has its own price, and its own effects on the air, the climate and the land. Sometimes the cheapest choice and the cleanest one are the same, and sometimes not.",
+    "origin": "Cheap power is an old dream. In 1954 Lewis Strauss, head of the US Atomic Energy Commission, predicted electricity “too cheap to meter.”[1] It did not come true.[1] The World Energy Council compares countries on three goals at once: secure supply, fair access and a clean environment.[2]",
+    "agree": "People need power to cook, heat, cool and work. When it gets expensive, the poorest suffer first, and factories close or move away. A clean system that people cannot afford helps nobody.",
+    "disagree": "A low price can hide a high cost. Smoke makes people ill, and a warming climate brings damage that everyone pays for later. How we make power shapes the world our children will live in.",
+    "facts": "In a 2026 Ipsos survey in 31 countries, 53% wanted low energy prices put first even if emissions rise, and 67% supported investing in renewables and storage.[3] Per unit of power, coal causes far more deaths than nuclear, wind or solar.[4] Over 90% of big renewable projects finished in 2025 made power more cheaply than the cheapest new fossil fuel plants.[5] But bills also pay for grids and backup.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Too cheap to meter",
+        "url": "https://en.wikipedia.org/wiki/Too_cheap_to_meter",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "World Energy Council",
+        "url": "https://en.wikipedia.org/wiki/World_Energy_Council",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "The Ipsos Energy Transition Barometer",
+        "url": "https://www.ipsos.com/en/ipsos-energy-transition-barometer",
+        "from": "Ipsos",
+        "date": "2026-07-02"
+      },
+      {
+        "kind": "data",
+        "title": "What are the safest and cleanest sources of energy?",
+        "url": "https://ourworldindata.org/safest-sources-of-energy",
+        "from": "Our World in Data",
+        "date": "2020-02-10"
+      },
+      {
+        "kind": "news",
+        "title": "Renewable energy is getting cheaper. Why doesn’t that always mean cheaper electricity?",
+        "url": "https://www.renewableenergyworld.com/energy-business/renewable-energy-is-getting-cheaper-why-doesnt-that-always-mean-cheaper-electricity/",
+        "from": "Renewable Energy World",
+        "date": "2026-12-22"
+      },
+      {
+        "kind": "video",
+        "title": "Why isn’t renewable energy making our bills cheaper?",
+        "url": "https://www.youtube.com/watch?v=t96j0E6SB0A",
+        "from": "ITV News",
+        "date": "2026-05-27"
+      },
+      {
+        "kind": "data",
+        "title": "655 Million People Still Without Electricity Underscore Urgent Need to Deliver Universal Energy Access",
+        "url": "https://www.worldbank.org/en/news/press-release/2026/06/16/accelerating-universal-energy-access",
+        "from": "World Bank",
+        "date": "2026-06-24"
+      }
+    ]
+  },
+  "energy-3": {
+    "about": "Solar panels turn sunlight into electricity. Putting them on while a house is being built can be simpler than adding them later. But roofs differ: some lie in the shade, and tall buildings have little roof for many homes.",
+    "origin": "In 1980, after an energy crisis, Israel required solar water heaters in nearly all new homes.[5] Rules for solar electricity followed. In 2018, California decided that nearly all new homes under four stories must have solar panels, starting in 2020.[1]",
+    "agree": "A roof is empty space that can make power right where people use it, without taking up any land. The builders are already up there. The panels then cut the bills of whoever lives below for many years.",
+    "disagree": "“Every” goes too far, because some roofs get little sun. Panels make new homes cost more when many people can hardly afford one. The same money buys more clean power in a big solar farm.",
+    "facts": "The European Union will require solar on new business buildings with permits sought from 2027, and on new homes from 2030, where it is suitable and feasible.[2] In England, most new homes will need it under rules that start in March 2027.[3] In 2018, an economist wrote that California’s rule could add over $10,000 to a home’s price, though supporters expected lower bills to make up for it.[4] He added that big solar farms make power for less.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Solar power in California",
+        "url": "https://en.wikipedia.org/wiki/Solar_power_in_California",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Solar energy in buildings",
+        "url": "https://energy.ec.europa.eu/topics/energy-efficiency/energy-performance-buildings/energy-performance-buildings-directive/solar-energy-buildings_en",
+        "from": "European Commission",
+        "date": "2026-02-06"
+      },
+      {
+        "kind": "news",
+        "title": "Solar panels and low-carbon heating mandated for new homes in England",
+        "url": "https://www.pv-magazine.com/2026/03/24/solar-panels-and-low-carbon-heating-mandated-for-new-homes-in-england",
+        "from": "pv magazine",
+        "date": "2026-03-24"
+      },
+      {
+        "kind": "opinion",
+        "title": "Why California’s new rooftop mandate isn’t good enough for some solar power enthusiasts",
+        "url": "https://theconversation.com/why-californias-new-rooftop-mandate-isnt-good-enough-for-some-solar-power-enthusiasts-96757",
+        "from": "The Conversation",
+        "date": "2018"
+      },
+      {
+        "kind": "wiki",
+        "title": "Solar water heating",
+        "url": "https://en.wikipedia.org/wiki/Solar_water_heating",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Solar panels now mandatory on new homes in California",
+        "url": "https://www.youtube.com/watch?v=BCbIKPJXFRs",
+        "from": "CBC News: The National",
+        "date": "2018-05-10"
+      },
+      {
+        "kind": "post",
+        "title": "Ed Miliband, the UK’s energy secretary, on solar panels as standard on new houses",
+        "url": "https://x.com/Ed_Miliband/status/1930880837395829130",
+        "from": "Ed Miliband on X",
+        "date": "2025-06-06"
+      }
+    ]
+  },
+  "energy-4": {
+    "about": "Nuclear power plants split atoms to make heat, and turn that into electricity. They give off hardly any greenhouse gas. In normal use very little radiation gets out, but a bad accident can force people to leave their homes.",
+    "origin": "In March 1979, a reactor at Three Mile Island in Pennsylvania partly melted, and about 140,000 people left the area within days.[1] The accident made many people more worried about nuclear power.[1] Fukushima in Japan brought the question back in 2011.[2]",
+    "agree": "Serious accidents are very rare, and a working plant makes no smoke. It brings steady jobs and tax money to a town. Living beside a coal plant or a busy road may well be worse for your health.",
+    "disagree": "The chance of an accident is small, but you could lose your home and your town. Used fuel stays dangerous for ages. Nobody wants to wonder at every siren, or find that the house is hard to sell.",
+    "facts": "In a 2026 Gallup poll in the United States, 53% were against a nuclear plant in their area and 45% were for it.[3] The US regulator says a plant’s radiation usually cannot be detected more than a mile away.[4] A 2026 US study found more cancer deaths in counties nearer to plants, but it did not measure radiation and cannot show the cause.[5] After Fukushima, at least 164,000 people were displaced.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Three Mile Island accident",
+        "url": "https://en.wikipedia.org/wiki/Three_Mile_Island_accident",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Fukushima nuclear accident",
+        "url": "https://en.wikipedia.org/wiki/Fukushima_nuclear_accident",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Less Support in U.S. for Solar, Wind Energy; More for Nuclear",
+        "url": "https://news.gallup.com/poll/708620/less-support-solar-wind-energy-nuclear.aspx",
+        "from": "Gallup",
+        "date": "2026-04-22"
+      },
+      {
+        "kind": "read",
+        "title": "Backgrounder on Environmental Monitoring at Nuclear Power Plants",
+        "url": "https://www.nrc.gov/regulations-legislation/fact-sheets-brochures/backgrounder-on-environmental-monitoring-at-nuclear-power-plants",
+        "from": "US Nuclear Regulatory Commission"
+      },
+      {
+        "kind": "study",
+        "title": "Proximity to Nuclear Power Plants and Cancer Risk",
+        "url": "https://ascopost.com/articles/2026/02-february/proximity-to-nuclear-power-plants-and-cancer-risk/",
+        "from": "The ASCO Post",
+        "date": "2026-02"
+      },
+      {
+        "kind": "video",
+        "title": "Big nuclear plan leaves small town wrestling with radioactive past",
+        "url": "https://www.youtube.com/watch?v=lwtuMzAZe8U",
+        "from": "CBC News: The National",
+        "date": "2026-05-25"
+      },
+      {
+        "kind": "news",
+        "title": "Fukushima at 15: The fallout continues",
+        "url": "https://www.motherjones.com/politics/2026/03/fukushima-japan-15th-anniversary-nuclear-accident-tsunami-disaster-radiation-ongoing/",
+        "from": "Mother Jones",
+        "date": "2026-03"
+      }
+    ]
+  },
+  "energy-5": {
+    "about": "As countries burn less coal and mines close or need fewer hands, miners and power plant workers lose their jobs. Help can mean money, retraining, early retirement or support for moving. Oil and gas workers may face the same as demand changes.",
+    "origin": "The idea is often called a “just transition”. It goes back to American unions in the 1980s, when union leader Tony Mazzocchi called for a “Superfund for Workers” who had to leave hazardous jobs.[1] In 2015 the idea was written into the opening of the Paris climate agreement.[1]",
+    "agree": "These workers kept everyone’s lights on, often at a cost to their health. When a whole industry shrinks, a town can lose its livelihood at once. If society gains from the change, it should share the cost.",
+    "disagree": "People lose jobs in shops, factories and offices too, and few get a special program. Help should go by need, not by industry. Taxpayers’ money for retraining does not always lead to a new job.",
+    "facts": "A US study found that full-time coal miners lost about 20% of their pay a year from 2012 to 2019, and changing industry or region helped little.[3] In several EU coal regions, auditors found in 2022 that laid-off workers had fairly good job prospects, but could not tell whether training had helped.[4] A 2024 study found that little of the money governments pay for ending coal goes directly to workers.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Just transition",
+        "url": "https://en.wikipedia.org/wiki/Just_transition",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Coal miners dudded by ‘inferior’ transition help",
+        "url": "https://aapnews.aap.com.au/news/coal-miners-dudded-by-inferior-transition-help",
+        "from": "AAP News",
+        "date": "2026-02-23"
+      },
+      {
+        "kind": "study",
+        "title": "For US coal workers, earnings losses have been large and lasting",
+        "url": "https://blogs.lse.ac.uk/usappblog/2025/04/28/for-us-coal-workers-earnings-losses-from-the-decline-of-their-industry-have-been-large-and-lasting/",
+        "from": "LSE United States Politics and Policy",
+        "date": "2025-04-28"
+      },
+      {
+        "kind": "study",
+        "title": "Special report: EU support to coal regions in transition",
+        "url": "https://op.europa.eu/webpub/eca/special-reports/support-coal-regions-22-2022/en/index.html",
+        "from": "European Court of Auditors",
+        "date": "2022"
+      },
+      {
+        "kind": "study",
+        "title": "Compensating affected parties necessary for rapid coal phase-out but expensive if extended to major emitters",
+        "url": "https://pure.iiasa.ac.at/19703/",
+        "from": "Nature Communications, via IIASA",
+        "date": "2024-05-07"
+      },
+      {
+        "kind": "video",
+        "title": "Just transitions, explained",
+        "url": "https://www.youtube.com/watch?v=lfv52KF5fHM",
+        "from": "Grist",
+        "date": "2017-07-27"
+      },
+      {
+        "kind": "post",
+        "title": "Alberta’s government announces a 40 million dollar fund for its coal workers",
+        "url": "https://x.com/YourAlberta/status/929094254135087104",
+        "from": "Alberta Government on X",
+        "date": "2017-11-10"
+      }
+    ]
+  },
+  "energy-6": {
+    "about": "Energy heats homes, cooks food, moves people and runs hospitals and computers. Some hope for a future with far more of it, from clean or other sources. Others think that rich countries should live well on less.",
+    "origin": "In 1943 the American anthropologist Leslie White argued that cultures advance as they harness more energy per person, or use it more efficiently.[1] The opposite view has a name too: the degrowth movement wants people to use fewer resources.[2]",
+    "agree": "More energy has meant longer lives, less drudgery and cleaner water. Many people still have far too little of it. With plenty of clean power, we could also do things that cost too much energy today.",
+    "disagree": "What counts is warm homes and easy travel, not the energy burned for them. Better technology can give us those with less. Even clean energy needs land, mines and materials, and past a point more adds little.",
+    "facts": "In 2026 a report counted 655 million people without electricity.[4] A 2022 study of 140 countries found that most signs of a good life rise steeply with energy use, then level off at 75 gigajoules per person a year or less.[3] A gigajoule is the energy in about 8 gallons of gasoline.[3] The world average was 79, the US average 284.[3] This alone does not prove cause and effect. World energy demand grew by 1.3% in 2025.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "White’s law",
+        "url": "https://en.wikipedia.org/wiki/White's_law",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Energy Switch | Ecomodernism vs Degrowth",
+        "url": "https://www.pbs.org/video/ecomodernism-vs-degrowth-heqqfg/",
+        "from": "PBS",
+        "date": "2026-06-09"
+      },
+      {
+        "kind": "news",
+        "title": "How much energy powers a good life? Less than you’re using, says a new report",
+        "url": "https://www.npr.org/2022/04/12/1092045712/how-much-energy-powers-a-good-life-less-than-youre-using-says-a-new-report",
+        "from": "NPR",
+        "date": "2022-04-12"
+      },
+      {
+        "kind": "data",
+        "title": "Tracking SDG7: The Road to 2030 Runs Through 22 Countries",
+        "url": "https://seforall.org/news/tracking-sdg7-the-road-to-2030-runs-through-22-countries",
+        "from": "Sustainable Energy for All",
+        "date": "2026"
+      },
+      {
+        "kind": "news",
+        "title": "Solar PV led world energy demand growth in 2025, but the U.S. turned to fossil fuels, says IEA report",
+        "url": "https://pv-magazine-usa.com/2026/04/20/solar-pv-led-world-energy-demand-growth-in-2025-but-the-u-s-turned-to-fossil-fuels-says-iea-report/",
+        "from": "pv magazine USA",
+        "date": "2026-04-20"
+      },
+      {
+        "kind": "opinion",
+        "title": "Cheap, secure energy now — and green solutions later",
+        "url": "https://www.sundaytimes.timeslive.co.za/opinion-and-analysis/2026-02-21-bjorn-lomborg-cheap-secure-energy-now-and-green-solutions-later/",
+        "from": "Bjorn Lomborg, Sunday Times",
+        "date": "2026-02-21"
+      },
+      {
+        "kind": "opinion",
+        "title": "The real cost of Lomborg’s cheap energy for Africa",
+        "url": "https://dailymaverick.co.za/opinionista/2026-12-17-the-real-cost-of-lomborgs-cheap-energy-for-africa",
+        "from": "Daily Maverick",
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "energy-7": {
+    "about": "A blackout is when the power goes out. Sun and wind come and go, so a grid that relies on them needs storage, backup and new controls. The question is how you would weigh cleaner power against a few more hours without any.",
+    "origin": "The worry grew after April 28, 2025, when mainland Spain and Portugal lost power for about ten hours.[1] Solar was supplying more than half of Spain’s electricity at the time, and people argued about whether it was to blame.[1]",
+    "agree": "A few hours by candlelight are a small price for cleaner air and a steadier climate. Most homes can cope with short cuts, above all if they are announced. Extreme weather also knocks out the power.",
+    "disagree": "A blackout is more than a nuisance. It can stop elevators, phones and medical devices at home, and it hits the old and the sick hardest. Clean energy will lose support if the lights go out.",
+    "facts": "Cleaner power need not mean more blackouts. In Germany, cuts fell from over 20 minutes per customer in 2006 to 10.5 in 2025, while renewables grew.[2] Experts found many causes for the 2025 blackout, among them poor control of voltage, which solar and wind plants were not set up to steady.[3] In 2026 the North American grid watchdog warned of shortages as demand soars, old plants close and supply varies more.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "2025 Iberian Peninsula blackout",
+        "url": "https://en.wikipedia.org/wiki/2025_Iberian_Peninsula_blackout",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "German power cuts shrink to 10.5 minutes per customer as grid sector warns of growing threats",
+        "url": "https://www.cleanenergywire.org/news/german-power-cuts-shrink-105-minutes-customer-grid-sector-warns-growing-threats",
+        "from": "Clean Energy Wire",
+        "date": "2026-11-16"
+      },
+      {
+        "kind": "read",
+        "title": "Final blackout report by European operators confirms event was caused by multiple factors",
+        "url": "https://sciencemediacentre.es/en/final-blackout-report-european-operators-confirms-event-was-caused-multiple-factors-recommends",
+        "from": "Science Media Centre Spain",
+        "date": "2026-03-20"
+      },
+      {
+        "kind": "news",
+        "title": "NERC Warns Long-Term Grid Reliability Risks Mounting from Surging Demand, Lagging Resources",
+        "url": "https://www.powermag.com/nerc-warns-long-term-grid-reliability-risks-mounting/",
+        "from": "POWER Magazine",
+        "date": "2026-01-29"
+      },
+      {
+        "kind": "video",
+        "title": "Why Everyone Got Spain’s Blackout Wrong",
+        "url": "https://www.youtube.com/watch?v=Rb9oWsQuENE",
+        "from": "Prof Gio | Giordano Scarciotti",
+        "date": "2026-07-24"
+      },
+      {
+        "kind": "read",
+        "title": "Amid blackout scare stories, remember that a grid without power cuts is impossible... and expensive",
+        "url": "https://phys.org/news/2018-08-blackout-stories-grid-power-impossible.html",
+        "from": "The Conversation, via Phys.org",
+        "date": "2018-08-27"
+      }
+    ]
+  },
+  "energy-8": {
+    "about": "Many countries buy oil, gas, coal or electricity from abroad because it costs less than making their own. Making it at home can protect them if a supplier cuts them off, but people may pay more for it.",
+    "origin": "In November 1973, after an Arab oil embargo, US President Nixon launched Project Independence.[1] The country was to meet its own energy needs by 1980.[1] It did not work: by 1979, dependence on foreign suppliers had grown.[1]",
+    "agree": "Whoever sells you energy has power over you. A war or a quarrel far away can leave homes cold and factories idle. Paying more at home is like insurance, and the jobs and the money stay in the country.",
+    "disagree": "Trade lets each country do what it does best, and cheap energy helps families and industry. Several suppliers are safer than one source at home, which can fail too. High prices hurt the poor most.",
+    "facts": "In 2026 war closed the Strait of Hormuz, the route for about a fifth of the world’s oil and gas, and 25 countries reported fuel shortages.[2] Pumping your own oil does not shield you from world prices. In the US, gasoline rose by half within months.[3] Making your own can also cost more. In 2018 a ton of German hard coal cost 250 euros to mine and sold for 80.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Project Independence",
+        "url": "https://en.wikipedia.org/wiki/Project_Independence",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Two months in, the Iran war has changed the global energy system forever",
+        "url": "https://grist.org/energy/iran-war-oil-gas-coal-solar-nuclear/",
+        "from": "Grist",
+        "date": "2026-05-01"
+      },
+      {
+        "kind": "news",
+        "title": "Why no nation is truly ‘energy independent’ while the Strait of Hormuz remains closed",
+        "url": "https://fortune.com/2026/04/16/no-nation-energy-independent-iran-war-strait-hormuz-closure/",
+        "from": "Fortune",
+        "date": "2026-04-16"
+      },
+      {
+        "kind": "post",
+        "title": "The head of the International Energy Agency says the crisis favors energy made at home",
+        "url": "https://x.com/fbirol/status/2123280482339094593",
+        "from": "Fatih Birol on X",
+        "date": "2026-11-19"
+      },
+      {
+        "kind": "news",
+        "title": "End of an era as Germany’s last black coal mine closes",
+        "url": "https://phys.org/news/2018-12-era-germany-black-coal.html",
+        "from": "AFP, via Phys.org",
+        "date": "2018-12-19"
+      },
+      {
+        "kind": "opinion",
+        "title": "Hedging Against Uncertainty: US Strategy in an Interdependent World",
+        "url": "https://www.belfercenter.org/publication/hedging-against-uncertainty-us-strategy-interdependent-world",
+        "from": "Belfer Center, Harvard",
+        "date": "2008-07-17"
+      },
+      {
+        "kind": "video",
+        "title": "How the EU Is Breaking Its Energy Dependence",
+        "url": "https://www.youtube.com/watch?v=V1_iqVAt78g",
+        "from": "Council of the EU",
+        "date": "2026-12-11"
+      }
+    ]
+  },
+  "energy-9": {
+    "about": "Insulation is material in walls, roofs and floors that slows heat, so a home stays warm in winter and cool in summer with less energy. Adding it to an old house can cost a lot. Someone has to pay: the owner, the renter or the state.",
+    "origin": "The oil crisis of 1973, when the price of oil quadrupled, made saving heat a matter of politics.[5] West Germany passed a law on it in 1976, and its first insulation ordinance for buildings followed in 1977.[5]",
+    "agree": "A warm home is a basic need, and the cheapest energy is the energy you never use. Insulation works for decades, whatever happens to prices. Renters cannot add it themselves, so there should be a standard.",
+    "disagree": "In some old houses the work costs more than it will ever save. Owners may pass the bill on to renters. The money may do more good spent on heat pumps or solar panels, or as direct help with bills.",
+    "facts": "In England and Wales, homes that got solid wall insulation in 2023 typically used 17% less gas in 2024.[2] In a US trial published in 2015, insulation and other upgrades cost about twice what they saved in energy.[3] In a 2007 New Zealand study, people in insulated homes reported fewer sick days.[4] Poor work can bring damp. In 2025 UK auditors found major faults in 98% of outside wall jobs under one program.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Building insulation",
+        "url": "https://en.wikipedia.org/wiki/Building_insulation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "National Energy Efficiency Data Framework (NEED) report: Summary of analysis 2026",
+        "url": "https://www.gov.uk/government/statistics/national-energy-efficiency-data-framework-need-report-summary-of-analysis-2026/national-energy-efficiency-data-framework-need-report-summary-of-analysis-2026-accessible-webpage",
+        "from": "UK government",
+        "date": "2026-06-11"
+      },
+      {
+        "kind": "study",
+        "title": "Do Energy Efficiency Investments Deliver? Evidence from the Weatherization Assistance Program",
+        "url": "https://www.nber.org/papers/w21331",
+        "from": "NBER",
+        "date": "2015-07"
+      },
+      {
+        "kind": "study",
+        "title": "Effect of insulating existing houses on health inequality: cluster randomised study in the community",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1808149",
+        "from": "BMJ",
+        "date": "2007"
+      },
+      {
+        "kind": "read",
+        "title": "1976: Als die Einsparung von Energie in Gebäuden Gesetz wurde (in German)",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2023/kw26-gebaeude-energie-955702",
+        "from": "German Bundestag",
+        "date": "2023-06-28"
+      },
+      {
+        "kind": "news",
+        "title": "Weak controls and oversight blamed for faulty home installations under energy efficiency scheme",
+        "url": "https://www.nao.org.uk/press-releases/weak-controls-and-oversight-blamed-for-faulty-home-installations-under-energy-efficiency-scheme/",
+        "from": "UK National Audit Office",
+        "date": "2025-10-13"
+      },
+      {
+        "kind": "news",
+        "title": "Q&A: What UK’s ‘warm homes plan’ means for climate change and energy bills",
+        "url": "https://www.carbonbrief.org/qa-what-uks-warm-homes-plan-means-for-climate-change-and-energy-bills",
+        "from": "Carbon Brief",
+        "date": "2026-01-23"
+      }
+    ]
+  },
+  "energy-10": {
+    "about": "Experts compare power sources by the cost of each unit of electricity over the whole life of a plant. That figure covers building, fuel and upkeep. It usually leaves out storage, backup and extra power lines.",
+    "origin": "For a long time, coal and gas were much cheaper than the sun and wind. Then the price of solar panels and turbines fell fast. In 2020, the International Energy Agency said that the best solar projects offered the cheapest electricity in history.[5]",
+    "agree": "Sunshine and wind cost nothing, so once the panels and turbines stand, the power is almost free to make. Nobody has to buy fuel whose price can jump. Batteries, which cover the gaps, have become far cheaper too.",
+    "disagree": "A unit of power at noon is not worth the same as one on a dark, still evening. Add the batteries, backup plants and new lines that keep the lights on, and the bill can look very different, above all where sun and wind are weak.",
+    "facts": "About 90% of large renewable capacity added in 2025 beat the cheapest new fossil fuel option on cost, says IRENA, an agency that promotes renewables.[2] The OECD’s Nuclear Energy Agency says solar and onshore wind can cost under $100 per megawatt-hour, but only without system costs such as backup.[3] In the US in 2026, solar cost $40 to $98, new gas plants $51 to $129, and solar with storage $61 to $156.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Levelized cost of electricity",
+        "url": "https://en.wikipedia.org/wiki/Levelized_cost_of_electricity",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Renewables remain cheapest new power option, and avoided $US480bn in fossil fuel costs in 2025",
+        "url": "https://reneweconomy.com.au/renewables-remain-cheapest-new-power-option-and-avoided-us480bn-in-fossil-fuel-costs-in-2025/",
+        "from": "RenewEconomy",
+        "date": "2026-07-07"
+      },
+      {
+        "kind": "data",
+        "title": "New NEA-EPRI analysis finds electricity systems are becoming more diverse – and more costly",
+        "url": "https://oecd-nea.org/jcms/pl_121835/new-nea-epri-analysis-finds-electricity-systems-are-becoming-more-diverse-and-more-costly",
+        "from": "OECD Nuclear Energy Agency",
+        "date": "2026-09-17"
+      },
+      {
+        "kind": "news",
+        "title": "U.S. solar LCOE on the rise, says Lazard",
+        "url": "https://pv-magazine-usa.com/2026/07/13/u-s-solar-lcoe-on-the-rise-lazard-says/",
+        "from": "pv magazine USA",
+        "date": "2026-07-13"
+      },
+      {
+        "kind": "news",
+        "title": "Solar is now ‘cheapest electricity in history’, confirms IEA",
+        "url": "https://www.carbonbrief.org/solar-is-now-cheapest-electricity-in-history-confirms-iea/",
+        "from": "Carbon Brief",
+        "date": "2020-10-13"
+      },
+      {
+        "kind": "video",
+        "title": "Cheap Renewables Was the Easy Part. Now What?",
+        "url": "https://www.youtube.com/watch?v=6B65dYBxIgU",
+        "from": "Engineering with Rosie",
+        "date": "2021-04-21"
+      },
+      {
+        "kind": "post",
+        "title": "A Stanford engineer on what new power plants cost in the US in 2026",
+        "url": "https://x.com/mzjacobson/status/2076828435809439803",
+        "from": "Mark Z. Jacobson on X",
+        "date": "2026-07-14"
+      }
+    ]
+  },
+  "energy-11": {
+    "about": "Every oil or gas field slowly runs down, so companies look for new ones to replace it. Burning oil and gas is one of the main causes of climate change. A new field can go on producing for decades.",
+    "origin": "The International Energy Agency advises governments on energy. In 2021, it found that no new oil and gas fields would be needed if the world kept global warming to 1.5°C.[3] Climate campaigners have pointed to it ever since.",
+    "agree": "The fields already open hold more oil and gas than we can burn and still keep warming low. Whatever we open now will be pumping for decades, and will tie us to fuels that we have to leave behind.",
+    "disagree": "Cars, heating and factories still run on oil and gas. If supply shrinks before demand does, prices jump and the poorest suffer most. A country that stops drilling may simply buy from somewhere else, and lose the jobs.",
+    "facts": "In 2025, the same agency said again that no new fields are needed if demand falls fast enough for 1.5°C.[3] Otherwise, they will be.[2][3] In 2026, it said warming will pass 1.5°C for decades.[6] In the UK, a bill to end new licenses came before Parliament in November 2026.[5] In a 2026 YouGov poll, 38% in England and Wales were for the ban on new North Sea projects and 39% against.[4] In Scotland, it was 37% to 45%.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Fossil fuel phase-out",
+        "url": "https://en.wikipedia.org/wiki/Fossil_fuel_phase-out",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Global oil and gas fields shrinking output, IEA urges investment now",
+        "url": "https://worldoil.com/news/2025/9/17/global-oil-and-gas-fields-shrinking-output-iea-urges-investment-now/",
+        "from": "World Oil",
+        "date": "2025-09-17"
+      },
+      {
+        "kind": "news",
+        "title": "IEA reiterates ‘no new oil and gas needed’ if global warming is limited to 1.5C",
+        "url": "https://www.carbonbrief.org/iea-reiterates-no-new-oil-and-gas-needed-if-global-warming-is-limited-to-1-5c/",
+        "from": "Carbon Brief",
+        "date": "2025-09-16"
+      },
+      {
+        "kind": "data",
+        "title": "How do Scots feel about new North Sea oil and gas developments?",
+        "url": "https://yougov.com/en-gb/articles/54503-how-do-scots-feel-about-new-north-sea-oil-and-gas-developments",
+        "from": "YouGov",
+        "date": "2026"
+      },
+      {
+        "kind": "read",
+        "title": "Has the government issued new licences to explore new oil and gas fields?",
+        "url": "https://fullfact.org/government-tracker/new-oil-gas-field-licences/",
+        "from": "Full Fact"
+      },
+      {
+        "kind": "news",
+        "title": "IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification",
+        "url": "https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification/",
+        "from": "Carbon Brief",
+        "date": "2026-12-04"
+      },
+      {
+        "kind": "video",
+        "title": "Energy: Oil and gas field north of Scotland approved for development despite climate row",
+        "url": "https://www.youtube.com/watch?v=D-8AKU4TQoA",
+        "from": "Sky News",
+        "date": "2023-09-27"
+      }
+    ]
+  },
+  "energy-12": {
+    "about": "Nuclear power plants split atoms to make heat, and turn the heat into electricity. Running them releases almost no carbon dioxide, the main gas behind climate change. They also work at night and without wind.",
+    "origin": "In 2013, James Hansen and three other climate scientists wrote to environmental groups.[5] They said that wind and solar would not be enough, and asked for support for safer nuclear power.[5] In 2023, 22 countries pledged to triple nuclear power by 2050.[7] By late 2026, there were 39.[7]",
+    "agree": "The world needs huge amounts of clean power at every hour, in every season. Nuclear plants deliver it on little land, whatever the weather. To give up a clean source that already works makes a hard task harder.",
+    "disagree": "New reactors take many years and often cost far more than planned. The same money buys more clean power, sooner, from sun and wind, with storage for the gaps. And nuclear leaves waste that stays dangerous for ages.",
+    "facts": "Experts disagree on “need.” In 2018, the UN’s climate panel found that nuclear’s share grows in most paths to 1.5°C of warming, but shrinks in some.[6] An MIT study that year found carbon-free power 10% to 62% cheaper with steady sources, such as nuclear, than without.[3] Most studies of all-renewable systems call them feasible and affordable.[4] Britain’s Hinkley Point C, due in 2025 when approved, was expected in 2030 as of 2026.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Nuclear power debate",
+        "url": "https://en.wikipedia.org/wiki/Nuclear_power_debate",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Hinkley start-up slips to 2030",
+        "url": "https://www.neimagazine.com/news/hinkley-start-up-slips-to-2030/",
+        "from": "Nuclear Engineering International",
+        "date": "2026-02-24"
+      },
+      {
+        "kind": "study",
+        "title": "Study: Adding power choices reduces cost and risk of carbon-free electricity",
+        "url": "https://news.mit.edu/2018/adding-power-choices-reduces-cost-risk-carbon-free-electricity-0906",
+        "from": "MIT News",
+        "date": "2018-09-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "100% renewable energy",
+        "url": "https://en.wikipedia.org/wiki/100%25_renewable_energy",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Experts say nuclear power needed to slow warming",
+        "url": "https://phys.org/news/2013-11-experts-nuclear-power.html",
+        "from": "AP, on Phys.org",
+        "date": "2013-11-03"
+      },
+      {
+        "kind": "news",
+        "title": "UN report shows increased need for nuclear",
+        "url": "https://www.world-nuclear-news.org/articles/un-report-shows-increased-need-for-nuclear",
+        "from": "World Nuclear News",
+        "date": "2018-10-08"
+      },
+      {
+        "kind": "news",
+        "title": "Nuclear Energy at COP31: 39 countries progress the Declaration to Triple as global outlook exceeds target",
+        "url": "https://world-nuclear.org/news-and-media/press-statements/nuclear-energy-at-cop31",
+        "from": "World Nuclear Association",
+        "date": "2026"
+      }
+    ]
+  },
+  "energy-13": {
+    "about": "Many poorer countries have oil or gas under their land or sea. Selling it, or using it at home, could pay for power, roads and schools. But burning it heats the planet, and rich countries and banks do not always want to fund it.",
+    "origin": "In 1962, as many colonies were becoming independent, the United Nations declared that peoples have a right to their own natural wealth, to be used for their development.[1] At climate talks, some African leaders argue that gas can pay for growth and for the move to clean energy.[2]",
+    "agree": "Rich countries grew wealthy on coal, oil and gas, and many still drill. It is unfair to tell people who did little to cause climate change, and may not even have electricity, to leave their own resources in the ground.",
+    "disagree": "The climate does not care who burns the fuel, and poor countries are often hit hardest. Oil money frequently ends up with a few, and new fields may lose their value as the world moves on. Help with clean power would serve people better.",
+    "facts": "Sub-Saharan Africa caused 1.9% of the world’s fossil CO₂ emissions from 1750 to 2021.[4] Over 560 million people there had no electricity in 2024.[7] Whether oil makes countries richer is disputed. A 2015 study of finds since 1950 saw lasting gains, mostly outside the rich world.[5] Other research, from 2017, found that growth often falls short of forecasts after big finds, above all where political institutions are weak.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "United Nations General Assembly Resolution 1803 (XVII)",
+        "url": "https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_1803_(XVII)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Fossil fuels’ role in Africa’s energy transition contested as UN climate conference closes",
+        "url": "https://news.mongabay.com/2026/11/fossil-fuels-role-in-africas-energy-transition-contested-as-un-climate-conference-closes/",
+        "from": "Mongabay",
+        "date": "2026-11-20"
+      },
+      {
+        "kind": "video",
+        "title": "The energy Africa needs to develop -- and fight climate change",
+        "url": "https://www.ted.com/talks/rose_m_mutiso_the_energy_africa_needs_to_develop_and_fight_climate_change",
+        "from": "TED",
+        "date": "2020-10"
+      },
+      {
+        "kind": "data",
+        "title": "Sub-Saharan Africa emits a tiny fraction of the world’s CO2",
+        "url": "https://energyforgrowth.org/article/sub-saharan-africa-emits-a-tiny-fraction-of-the-worlds-co2/",
+        "from": "Energy for Growth Hub",
+        "date": "2023-06-17"
+      },
+      {
+        "kind": "study",
+        "title": "The resource curse exorcised: Evidence from a panel of countries",
+        "url": "https://econpapers.repec.org/RePEc:eee:deveco:v:116:y:2015:i:c:p:57-73",
+        "from": "Journal of Development Economics",
+        "date": "2015"
+      },
+      {
+        "kind": "read",
+        "title": "The Presource Curse",
+        "url": "https://www.imf.org/external/pubs/ft/fandd/2017/12/cust.htm",
+        "from": "IMF Finance & Development",
+        "date": "2017-11-30"
+      },
+      {
+        "kind": "data",
+        "title": "655 Million People Still Without Electricity Underscore Urgent Need to Deliver Universal Energy Access",
+        "url": "https://www.worldbank.org/en/news/press-release/2026/06/16/accelerating-universal-energy-access",
+        "from": "World Bank",
+        "date": "2026-06-24"
+      }
+    ]
+  }
+}

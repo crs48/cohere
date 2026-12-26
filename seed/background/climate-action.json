@@ -1,0 +1,869 @@
+{
+  "climate-action-1": {
+    "about": "Factories, power plants and cars release gases that warm the planet and dirty the air. The harm falls on everybody, but it is often missing from the price of what is made. A pollution tax, or a permit that companies have to buy, puts it there.",
+    "origin": "In 1920, the British economist Arthur Pigou wrote that factory owners have no reason to count the harm they do to others.[2] Taxes on such harm are named after him. At the Earth Summit in Rio in 1992, countries wrote into their declaration that the polluter should pay.[3]",
+    "agree": "Whoever makes a mess should clean it up. If dirty air costs nothing, the cleaner company is at a disadvantage and everybody else pays with their health and their climate. A price gives every company a reason to pollute less.",
+    "disagree": "Companies pass the cost on, so families pay it at the pump and in the store, and the poorest feel it most. Factories may simply move to countries where polluting is free. Then jobs are lost and the air is no cleaner.",
+    "facts": "In 2026, just over 29% of the world’s greenhouse gas emissions had a direct carbon price, on average nearly $21 a ton.[1] A 2024 review of 21 such systems found that at least 17 had cut emissions, by 4 to 15% on a cautious count.[4] Canada dropped its fuel charge for consumers in 2025, but kept a price for industry.[5] In a poll there for a group against carbon taxes, 43% said that consumers end up paying most of it, and 12% said businesses.[7]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "State and Trends of Carbon Pricing 2026",
+        "url": "https://www.worldbank.org/en/news/press-release/2026/05/19/direct-carbon-pricing-covers-nearly-one-third-of-global-emissions",
+        "from": "World Bank",
+        "date": "2026-05-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Pigouvian tax",
+        "url": "https://en.wikipedia.org/wiki/Pigouvian_tax",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Polluter pays principle",
+        "url": "https://en.wikipedia.org/wiki/Polluter_pays_principle",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Systematic review and meta-analysis of ex-post evaluations on the effectiveness of carbon pricing",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11099057/",
+        "from": "Nature Communications",
+        "date": "2024"
+      },
+      {
+        "kind": "law",
+        "title": "Removing the consumer carbon price, effective April 1, 2025",
+        "url": "https://www.canada.ca/en/department-finance/news/2025/03/removing-the-consumer-carbon-price-effective-april-1-2025.html",
+        "from": "Government of Canada",
+        "date": "2025-03-22"
+      },
+      {
+        "kind": "video",
+        "title": "The updated Emissions Trading System explained",
+        "url": "https://www.youtube.com/watch?v=MU9CJxTqrbc",
+        "from": "European Parliament",
+        "date": "2023-05-18"
+      },
+      {
+        "kind": "data",
+        "title": "POLL: Canadians say industrial carbon tax makes life more expensive",
+        "url": "https://www.taxpayer.com/newsroom/poll-canadians-say-industrial-carbon-tax-makes-life-more-expensive-en_ca",
+        "from": "Canadian Taxpayers Federation",
+        "date": "2025-12"
+      }
+    ]
+  },
+  "climate-action-2": {
+    "about": "There are two ways to cut the gases that warm the planet. One is better technology, such as solar panels, batteries and cleaner steel. The other is living differently, for example flying less, eating less meat or driving less.",
+    "origin": "The term “technological fix” dates from the mid-1960s, and the American physicist Alvin Weinberg made it popular.[1] He meant solving a problem of society with technology, while people hardly have to change.[1] The writer Naomi Klein is among those who warn against relying on that for the climate.[1]",
+    "agree": "People rarely give up comfort for long, and billions still need more energy to escape poverty. Once clean power and electric cars are cheaper and better, everybody switches without being asked to make a sacrifice.",
+    "disagree": "Inventions take decades to spread, and waiting for them is an easy excuse. We can eat, travel and buy differently right away. And when things get more efficient, people often just use more of them.",
+    "facts": "In a 2023 plan by the International Energy Agency for net zero by 2050, about 35% of that year’s cuts need technology not yet on the market.[4] The UN’s climate panel said in 2022 that changes in how we live could cut emissions 40 to 70% by 2050, if policy and technology support them.[2] In a 2026 US survey, 48% thought technology could do it without big changes in people’s lives, and 52% did not.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Technological fix",
+        "url": "https://en.wikipedia.org/wiki/Technological_fix",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "A new climate report finally highlights the importance of our decisions",
+        "url": "https://www.popsci.com/environment/energy-demand-climate-change/",
+        "from": "Popular Science",
+        "date": "2022-04-10"
+      },
+      {
+        "kind": "data",
+        "title": "Climate Change in the American Mind: Beliefs & Attitudes, Spring 2026",
+        "url": "https://climatecommunication.yale.edu/publications/climate-change-in-the-american-mind-beliefs-attitudes-spring-2026/toc/8/",
+        "from": "Yale Climate Communication",
+        "date": "2026-07-09"
+      },
+      {
+        "kind": "read",
+        "title": "Net Zero Roadmap: Executive summary",
+        "url": "https://www.iea.org/reports/net-zero-roadmap-a-global-pathway-to-keep-the-15-0c-goal-in-reach/executive-summary",
+        "from": "International Energy Agency",
+        "date": "2023"
+      },
+      {
+        "kind": "news",
+        "title": "IEA: Solar overtakes all energy sources in a major global first",
+        "url": "https://electrek.co/2026/04/19/iea-solar-overtakes-all-energy-sources/",
+        "from": "Electrek",
+        "date": "2026-04-20"
+      },
+      {
+        "kind": "video",
+        "title": "‘Green’ tech can’t save us from climate change | All Hail The Planet",
+        "url": "https://www.youtube.com/watch?v=2zN2uycYcF0",
+        "from": "Al Jazeera English",
+        "date": "2022-11-17"
+      }
+    ]
+  },
+  "climate-action-3": {
+    "about": "Some climate activists sit down on busy roads, or glue themselves to them, so that traffic stops. They break the rules openly and without violence to get attention. Drivers who have nothing to do with the decision are stuck.",
+    "origin": "Breaking a law openly to protest is called civil disobedience. An essay of 1849 by the American writer Henry David Thoreau helped to spread the idea.[6] In Germany, the climate group Last Generation, formed in 2021, blocked roads 276 times in 2022.[1]",
+    "agree": "Polite marches are easy to ignore, and the danger is growing. An hour in traffic is a small price next to floods and deadly heat. Many rights that we take for granted were won by people who got in the way.",
+    "disagree": "It punishes people on their way to work or to a hospital, who cannot change climate policy. In a democracy, you win by persuading others, not by holding them up. And angry drivers may turn against the cause.",
+    "facts": "In a 2023 survey in Germany, 85% were against Last Generation’s blockades and 8% had sympathy for them.[4] In a German experiment published in 2025, a blockade made people like a protest less, but not its demands.[3] Britain’s highest court said in 2021 that blocking a road can be lawful in some cases.[5] An organizer of highway protests there in 2022 got five years in prison, cut to four in 2025.[7]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Last Generation (climate movement)",
+        "url": "https://en.wikipedia.org/wiki/Last_Generation_(climate_movement)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Do climate protests actually work? The Climate Question podcast - BBC World Service",
+        "url": "https://www.youtube.com/watch?v=jMmQzjUeuas",
+        "from": "BBC World Service",
+        "date": "2026-07-27"
+      },
+      {
+        "kind": "study",
+        "title": "Worth the Risk? Mass Obstruction, Vigilantism, and Public Support for Climate Activists",
+        "url": "https://www.cambridge.org/core/product/B3F079187CFE9B1E371AADFA45E5C973/core-reader",
+        "from": "European Political Science Review",
+        "date": "2025"
+      },
+      {
+        "kind": "data",
+        "title": "Support for climate movement halves as Germans reject street blockades – survey",
+        "url": "https://www.cleanenergywire.org/news/support-climate-movement-halves-germans-reject-street-blockades-survey",
+        "from": "Clean Energy Wire",
+        "date": "2023-07-20"
+      },
+      {
+        "kind": "news",
+        "title": "Supreme Court backs protesters and rules blocking roads can be ‘lawful’ way to demonstrate",
+        "url": "https://news.yahoo.com/protests-lawful-excuse-block-roads-090941136.html",
+        "from": "Yahoo News",
+        "date": "2021-06-25"
+      },
+      {
+        "kind": "wiki",
+        "title": "Civil disobedience",
+        "url": "https://en.wikipedia.org/wiki/Civil_disobedience",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "UK court throws out appeals by 10 of 16 imprisoned environmental activists",
+        "url": "https://www.yahoo.com/news/uk-court-throws-appeals-10-113336922.html",
+        "from": "AP",
+        "date": "2025-03-07"
+      }
+    ]
+  },
+  "climate-action-4": {
+    "about": "Warnings about climate change often show the worst that could happen: drowned cities, deadly heat, hunger. The question is what such messages do to people. Fear can push them to act, or make them give up and look away.",
+    "origin": "In 2017, New York magazine printed “The Uninhabitable Earth,” about the worst that warming could bring.[1] It became the most read article in the magazine’s history, and critics said that it was out to scare people.[1] In 2025, Bill Gates also criticized a doomsday outlook on the climate.[4]",
+    "agree": "People who believe that all is lost stop trying. Constant alarm wears them out, weighs on the young, and sounds like exaggeration to those who already doubt it. Showing what works gives people a reason to join in.",
+    "disagree": "The danger is real, and hiding it would be dishonest. Nobody runs from a fire they have not been told about. Fear has often made people change, and calm words about the climate were ignored for decades.",
+    "facts": "The evidence is mixed. In a 2024 study in 63 countries, gloomy messages got people to share more online, but lowered support for planting trees.[3] In a small British study from 2026, people who felt more fear backed climate policy more, and those who felt dread backed it less.[2] A 2015 review of fear messages on many subjects found that they work, though the effect is small, and saw no sign that they backfire.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "The Uninhabitable Earth",
+        "url": "https://en.wikipedia.org/wiki/The_Uninhabitable_Earth",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Fear motivates and dread stalls: the role of emotions in climate support",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1667470/full",
+        "from": "Frontiers in Psychology",
+        "date": "2026-02-12"
+      },
+      {
+        "kind": "news",
+        "title": "Psychology study unearths ways to bolster global climate awareness and climate action",
+        "url": "https://www.eurekalert.org/news-releases/1033033",
+        "from": "EurekAlert!",
+        "date": "2024"
+      },
+      {
+        "kind": "news",
+        "title": "Bill Gates calls for climate fight to shift focus from curbing emissions to reducing human suffering",
+        "url": "https://www.pbs.org/newshour/science/bill-gates-calls-for-climate-fight-to-shift-focus-from-curbing-emissions-to-reducing-human-suffering",
+        "from": "PBS News",
+        "date": "2025-10-28"
+      },
+      {
+        "kind": "read",
+        "title": "Fear-based appeals effective at changing attitudes, behaviors after all",
+        "url": "https://www.apa.org/news/press/releases/2015/10/fear-based-appeals",
+        "from": "American Psychological Association",
+        "date": "2015-10-22"
+      },
+      {
+        "kind": "video",
+        "title": "How to transform apocalypse fatigue into action on global warming",
+        "url": "https://ted.com/talks/per_espen_stoknes_how_to_transform_apocalypse_fatigue_into_action_on_global_warming",
+        "from": "TED",
+        "date": "2017-11-17"
+      },
+      {
+        "kind": "post",
+        "title": "Data scientist Hannah Ritchie says that doom is no better than denial",
+        "url": "https://x.com/_HannahRitchie/status/1635964777062182914",
+        "from": "Hannah Ritchie on X",
+        "date": "2023-03-15"
+      }
+    ]
+  },
+  "climate-action-5": {
+    "about": "Storms, droughts and rising seas destroy homes and harvests. Poorer countries are often hit hard, though most of them have added little to the warming. At UN climate talks, the harm that can no longer be prevented is called “loss and damage.”",
+    "origin": "In 1991, a group of small island states proposed a fund to compensate low-lying countries for rising seas.[1] What each country paid in would have depended on its wealth and emissions. The idea was turned down.[1] In 2022, at a climate summit in Egypt, governments agreed to set up a fund for loss and damage.[2]",
+    "agree": "Rich countries grew wealthy by burning coal, oil and gas, and others are left with the damage. Whoever causes harm should help to repair it. A poor country cannot rebuild after every storm without sinking into debt.",
+    "disagree": "People today did not choose what their great-grandparents burned, when few knew the harm. It is hard to say which storm is whose fault. And big polluters such as China would be let off, while money may not reach the victims.",
+    "facts": "Since 1850, the US has caused over a fifth of all CO2 emissions, China 13% and the EU 12%.[3] In 2025, the UN’s top court said that countries harmed by climate change could be owed reparations, in an opinion that is not binding.[5] About $820 million was pledged to the UN fund, and $486 million had come in by July 2026.[2] That December it approved its first package, $83.6 million for five countries.[2] The US left its board in 2025.[7]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Loss and damage (climate change)",
+        "url": "https://en.wikipedia.org/wiki/Loss_and_damage_(climate_change)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "New climate fund approves first tranche of $84m for five countries",
+        "url": "https://aljazeera.com/news/2026/12/17/new-climate-fund-approves-first-tranche-of-84m-for-five-countries",
+        "from": "Al Jazeera",
+        "date": "2026-12-17"
+      },
+      {
+        "kind": "data",
+        "title": "Analysis: World’s biggest historic polluter – the US – is pulling out of UN climate treaty",
+        "url": "https://www.carbonbrief.org/analysis-worlds-biggest-historic-polluter-the-us-is-pulling-out-of-un-climate-treaty/",
+        "from": "Carbon Brief",
+        "date": "2026-01-08"
+      },
+      {
+        "kind": "read",
+        "title": "Explainer: Who will pay for climate ‘loss and damage’?",
+        "url": "https://www.weforum.org/stories/2022/11/explainer-who-will-pay-for-climate-loss-and-damage/",
+        "from": "Reuters, World Economic Forum",
+        "date": "2022-11-21"
+      },
+      {
+        "kind": "news",
+        "title": "U.N.’s top court says failing to protect planet from climate change could violate international law",
+        "url": "https://www.nbcnews.com/science/climate-change/un-top-court-icj-climate-change-international-law-reparations-rcna220528",
+        "from": "NBC News",
+        "date": "2025-07-23"
+      },
+      {
+        "kind": "video",
+        "title": "Who should pay for climate change damage? - BBC Newsnight",
+        "url": "https://www.youtube.com/watch?v=q_WOakishMI",
+        "from": "BBC News",
+        "date": "2022-11-08"
+      },
+      {
+        "kind": "news",
+        "title": "United States quits board of UN climate damage fund, letter shows",
+        "url": "https://www.yahoo.com/news/united-states-quits-board-un-131556182.html",
+        "from": "Reuters",
+        "date": "2025-03-07"
+      }
+    ]
+  },
+  "climate-action-6": {
+    "about": "Cutting pollution can mean closing coal mines, oil fields and some factories, and people there lose their work. New work grows too, such as building wind farms, but often in other places and for other skills.",
+    "origin": "Trade unions have wrestled with this for decades. In the 1980s, the US union leader Tony Mazzocchi asked for a fund to pay and retrain workers who lost dangerous or polluting jobs.[1] The idea became known as a “just transition”, and the Paris climate agreement of 2015 mentions it.[1]",
+    "agree": "A lost job hurts a family right away, and a closed plant can empty a whole town. Climate goals that cost people their living also lose their support. Countries with strong economies can pay for cleaner technology later.",
+    "disagree": "Heat, floods and failed harvests destroy jobs too, and the damage to the climate lasts for centuries. Workers can be paid and retrained, but a warmer planet cannot be cooled again so easily.",
+    "facts": "In 2018, the UN’s labor agency projected 24 million new jobs by 2030 with the right climate policies, and 6 million lost.[2] The losses can be deep: the US coal workers hit hardest lost about 1.6 years’ worth of pay.[3] In a 2026 US poll, 58 percent put the environment before economic growth, and 34 percent growth first.[4] In Germany, 52 percent would accept lower growth for the climate in 2025, down from nearly 65 percent in 2022.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Just transition",
+        "url": "https://en.wikipedia.org/wiki/Just_transition",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "24 million jobs to open up in the green economy",
+        "url": "https://www.ilo.org/resource/news/24-million-jobs-open-green-economy-0",
+        "from": "International Labour Organization",
+        "date": "2018-05-14"
+      },
+      {
+        "kind": "study",
+        "title": "Transitional Costs and the Decline of Coal: Worker-Level Evidence",
+        "url": "https://www.census.gov/library/working-papers/2024/adrm/CES-WP-24-53.html",
+        "from": "US Census Bureau",
+        "date": "2024-09"
+      },
+      {
+        "kind": "data",
+        "title": "Americans’ Rating of Environment Hits New Low",
+        "url": "https://news.gallup.com/poll/708413/americans-rating-environment-hits-new-low.aspx",
+        "from": "Gallup",
+        "date": "2026-04-14"
+      },
+      {
+        "kind": "news",
+        "title": "Fewer people in Germany ready to accept economic losses to save climate – survey",
+        "url": "https://www.cleanenergywire.org/news/fewer-people-germany-ready-accept-economic-losses-save-climate-survey",
+        "from": "Clean Energy Wire",
+        "date": "2026-08-27"
+      },
+      {
+        "kind": "video",
+        "title": "Unions for climate action!",
+        "url": "https://www.ted.com/talks/payton_m_wilkins_unions_for_climate_action",
+        "from": "Payton M. Wilkins at TED",
+        "date": "2023-10-17"
+      }
+    ]
+  },
+  "climate-action-7": {
+    "about": "The best-known idea is to spray tiny particles high into the air, where they reflect a little sunlight back into space. That would cool the Earth, but the gases that warm it would still be there.",
+    "origin": "Volcanoes gave the idea. In 1974, the Russian climate scientist Mikhail Budyko suggested cooling the planet with particles spread by aircraft.[1] In 2006, the Nobel Prize winner Paul Crutzen argued that it should be studied, because the world was cutting its emissions too slowly.[1]",
+    "agree": "Cutting emissions takes decades, and people suffer from the heat in the meantime. If there were a safe way to cool the planet quickly, it would save lives, above all in hot and poor countries. Not using it would be hard to defend.",
+    "disagree": "It treats the fever and not the illness, and could become an excuse to go on polluting. No one could fairly decide for the whole world how warm it should be. If it ever stopped suddenly, the heat would come back fast.",
+    "facts": "The eruption of Mount Pinatubo in 1991 cooled the Earth by about 0.5°C for up to three years.[2] A 2024 study estimated that 1°C of such cooling could prevent 400,000 deaths a year, but its range was so wide that deaths could also rise.[3] Nobody has shown that it is safe. In 2024, science advisers to the European Union asked for a halt to its use, and for more research.[4] By late 2025, three US states had banned it.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Solar radiation modification",
+        "url": "https://en.wikipedia.org/wiki/Solar_radiation_modification",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Stratospheric aerosol injection",
+        "url": "https://en.wikipedia.org/wiki/Stratospheric_aerosol_injection",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Impact of solar geoengineering on temperature-attributable mortality",
+        "url": "https://www.osti.gov/pages/biblio/2481622-impact-solar-geoengineering-temperature-attributable-mortality",
+        "from": "PNAS, on OSTI.GOV",
+        "date": "2024-12"
+      },
+      {
+        "kind": "news",
+        "title": "Solar radiation modification technologies cannot fully address climate change",
+        "url": "https://research-and-innovation.ec.europa.eu/news/all-research-and-innovation-news/solar-radiation-modification-technologies-cannot-fully-address-climate-change-and-responsible-2024-12-09_en",
+        "from": "European Commission",
+        "date": "2024-12-09"
+      },
+      {
+        "kind": "opinion",
+        "title": "As Solar Geoengineering Enters its Startup Phase, Governments Must Address Emerging Security Risks",
+        "url": "https://www.justsecurity.org/125056/solar-geoengineering-startup-security/",
+        "from": "Just Security",
+        "date": "2025-12-02"
+      },
+      {
+        "kind": "video",
+        "title": "Should We Dim the Sun?",
+        "url": "https://www.youtube.com/watch?v=54Nc89hp3U0",
+        "from": "The Aspen Institute",
+        "date": "2025-06-27"
+      },
+      {
+        "kind": "post",
+        "title": "The University of Chicago on its professor David Keith’s case for exploring the idea",
+        "url": "https://x.com/UChicago/status/1730239305740632317",
+        "from": "The University of Chicago on X",
+        "date": "2023-11-30"
+      }
+    ]
+  },
+  "climate-action-8": {
+    "about": "As a tree grows, it takes carbon dioxide out of the air and stores the carbon in its wood. It also gives shade and a home to animals. But a young tree needs the right place, and care in its first years.",
+    "origin": "Days for planting trees are an old custom. A Spanish village held a planting festival in 1594.[1] On the first Arbor Day in Nebraska, on April 10, 1872, people planted about a million trees.[1] India has had a yearly tree festival since 1950.[1]",
+    "agree": "It is a small thing that nearly anybody can do, and it can outlive you by a hundred years. You give shade, fruit and clean air to people you will never meet, and you learn to care for something living.",
+    "disagree": "Not everybody has land, time or the health for it, and a tree in the wrong place can do harm. Protecting old forests does more good. It should be a free choice, and there are many other ways to give something back.",
+    "facts": "Planting is only the start: at 176 sites in tropical Asia, 44 percent of the young trees had died after five years.[2] A 2026 study found that trees hold back nearly half of the extra heat that cities would have without them.[3] For the whole planet they do less. In another 2026 study, even huge new forests cooled it by only 0.13 to 0.25°C by 2100, and trees in snowy places could add warmth.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Arbor Day",
+        "url": "https://en.wikipedia.org/wiki/Arbor_Day",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Half of replanted tropical trees don’t survive, study finds",
+        "url": "https://www.abdn.ac.uk/news/16531/",
+        "from": "University of Aberdeen",
+        "date": "2022"
+      },
+      {
+        "kind": "study",
+        "title": "Trees halve urban heat island effect globally but unequal benefits only modestly mitigate climate-change warming",
+        "url": "https://www.pnnl.gov/publications/trees-halve-urban-heat-island-effect-globally-unequal-benefits-only-modestly-mitigate",
+        "from": "Nature Communications, on PNNL",
+        "date": "2026"
+      },
+      {
+        "kind": "news",
+        "title": "Location, Location, Location: The “Where” of Reforestation May Matter More Than the Extent",
+        "url": "https://eos.org/articles/location-location-location-the-where-of-reforestation-may-matter-more-than-the-extent",
+        "from": "Eos",
+        "date": "2026-04-22"
+      },
+      {
+        "kind": "video",
+        "title": "Does planting trees actually cool the planet? - Carolyn Beans",
+        "url": "https://www.youtube.com/watch?v=bbxmH_Kj7fk",
+        "from": "TED-Ed",
+        "date": "2023-12-19"
+      },
+      {
+        "kind": "post",
+        "title": "World Resources Institute on why planted trees may not survive without care about species and place",
+        "url": "https://x.com/WorldResources/status/1955675835140346229",
+        "from": "World Resources Institute on X",
+        "date": "2025-08-13"
+      }
+    ]
+  },
+  "climate-action-9": {
+    "about": "Burning coal, oil and gas and cutting down forests add gases to the air that hold heat. The climate has also changed by itself in the past, through the sun, volcanoes and slow shifts in the Earth’s path.",
+    "origin": "In 1896, the Swedish scientist Svante Arrhenius worked out that more carbon dioxide in the air would warm the Earth.[5] In 1938, Guy Callendar showed that both were already rising, but most scientists doubted him.[5] By the 1990s, most of them agreed that people play a part.[1]",
+    "agree": "The gases that people add are known to hold heat, and the warming follows their rise. The sun has not grown stronger in the decades of fastest warming. Nothing in nature that has been measured explains it.",
+    "disagree": "The climate changed long before there were factories. It is a huge system with natural ups and downs, and computer models can be wrong. So it is fair to ask how exactly anybody can measure the human share.",
+    "facts": "Nearly all climate scientists agree that people are the main cause.[1] A 2026 report put the warming of 2016 to 2025 at 1.26°C, and 1.24°C of that down to people.[2] The sun’s energy has not trended upward since 1978.[3] The physicist Richard Muller, once a doubter, did his own study and changed his mind in 2012.[4] In a 2026 US survey, 48 percent named people as the main cause, 22 percent nature, and 12 percent saw no solid proof of warming.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Scientific consensus on climate change",
+        "url": "https://en.wikipedia.org/wiki/Scientific_consensus_on_climate_change",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Indicators of Global Climate Change 2025: annual update of key indicators",
+        "url": "https://essd.copernicus.org/articles/18/3889/2026/",
+        "from": "Earth System Science Data",
+        "date": "2026-06-11"
+      },
+      {
+        "kind": "read",
+        "title": "Is the Sun causing global warming?",
+        "url": "https://science.nasa.gov/climate-change/faq/is-the-sun-causing-global-warming",
+        "from": "NASA"
+      },
+      {
+        "kind": "video",
+        "title": "Skeptic No Longer Doubts Human Role in Global Warming",
+        "url": "https://www.youtube.com/watch?v=7BanPvuodgQ",
+        "from": "PBS NewsHour",
+        "date": "2012-09-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "History of climate change science",
+        "url": "https://en.wikipedia.org/wiki/History_of_climate_change_science",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "The latest Pew Research Center survey on climate change",
+        "url": "https://ncse.ngo/latest-pew-research-center-survey-climate-change",
+        "from": "National Center for Science Education",
+        "date": "2026"
+      },
+      {
+        "kind": "news",
+        "title": "The Trump administration is repealing a landmark climate change finding—but experts say the impact will be limited",
+        "url": "https://fortune.com/2026/02/12/repeal-landmark-climate-change-finding-limited-impacts-auto-power-wont-crank-co2-all-the-way-up/",
+        "from": "Fortune",
+        "date": "2026-02-12"
+      }
+    ]
+  },
+  "climate-action-10": {
+    "about": "Carbon dioxide stays in the air for centuries, so smoke from long ago still warms the Earth. Countries that built factories early have added a lot. Others, such as China and India, have grown fast much later.",
+    "origin": "At the Earth Summit in Rio in 1992, countries agreed that all share the duty to protect the climate, but not equally, and that developed countries should take the lead.[1] The idea is close to an old rule: whoever pollutes should pay.[1]",
+    "agree": "Rich countries became rich by burning coal and oil, while poorer ones that did little to cause the problem are often hit hardest. Whoever made most of the mess, and has the most money, should do most to clean it up.",
+    "disagree": "People alive today did not choose what their great-grandparents burned, and few knew the harm then. What counts is who pollutes now and who can cut the most. The climate cannot be saved without the big new polluters.",
+    "facts": "The United States made 23.5 percent of all carbon dioxide since the mid-1700s, and China 15.4 percent.[2] In 2025, China put out 29.5 percent of greenhouse gases, and the United States 11.1.[2] That year, the UN’s top court said that past and present emissions both count when duties are shared.[3] In 39 African countries, 13 percent of people asked from 2021 to 2023 saw the main duty with rich countries, and 45 percent with their own government.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Common But Differentiated Responsibilities",
+        "url": "https://en.wikipedia.org/wiki/Common_But_Differentiated_Responsibilities",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Which countries and industries emit the most greenhouse gases?",
+        "url": "https://www.aljazeera.com/news/2026/11/9/which-countries-and-industries-emit-the-most-greenhouse-gases",
+        "from": "Al Jazeera",
+        "date": "2026-11-09"
+      },
+      {
+        "kind": "opinion",
+        "title": "Cooperation Without Justice?",
+        "url": "https://verfassungsblog.de/differentiation-of-responsibilities-in-the-icjs-climate-advisory-opinion/",
+        "from": "Verfassungsblog",
+        "date": "2025-11-03"
+      },
+      {
+        "kind": "news",
+        "title": "Survey: ‘Very few’ Africans place responsibility for climate action on ‘rich nations’",
+        "url": "https://carbonbrief.org/survey-very-few-africans-place-responsibility-for-climate-action-on-rich-nations",
+        "from": "Carbon Brief",
+        "date": "2025-04-10"
+      },
+      {
+        "kind": "video",
+        "title": "Who pays the price for COP31’s climate failure? | DW News",
+        "url": "https://www.youtube.com/watch?v=o3SyN-9TmFk",
+        "from": "DW News",
+        "date": "2026-11-22"
+      },
+      {
+        "kind": "news",
+        "title": "COP31: Key outcomes agreed at the UN climate talks in Antalya",
+        "url": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya-",
+        "from": "Carbon Brief",
+        "date": "2026-11-23"
+      },
+      {
+        "kind": "post",
+        "title": "UN News on world leaders at COP31 debating who should pay for climate action",
+        "url": "https://x.com/UN_News_Centre/status/2121336204897444046",
+        "from": "UN News on X",
+        "date": "2026-11-13"
+      }
+    ]
+  },
+  "climate-action-11": {
+    "about": "Towns can build flood walls, plant shade trees, clear dry brush and open cool rooms for hot days. Small towns often lack the money and the staff. Help could come from the state, the country or richer countries.",
+    "origin": "Protecting towns together is older than the worry about the climate. After a flood in 1953 killed more than 1,800 people in the Netherlands, the country built huge dams and barriers.[1] Most of the money came from the national budget.[2]",
+    "agree": "A small town cannot pay for a flood wall alone, and disasters do not stop at its border. Getting ready costs less than rebuilding, and it saves lives. The places in most danger are often the ones with the least money.",
+    "disagree": "Local people know their town best and should decide and pay for it themselves. Money from far away can tempt towns to keep building where it floods or burns. Some places would be better off moving than being protected.",
+    "facts": "A 2026 study estimated that heat killed over 50,000 people in European cities that summer, nearly two thirds of them because of climate change.[3] A think tank that works for climate action looked at 320 projects and counted over $10 in benefits for each dollar.[4] A US study warned in 2021 that public aid can also draw people into risky areas.[5] The US government ended a big grant program for towns in 2025, but a court had it reopened in 2026.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "North Sea flood of 1953",
+        "url": "https://en.wikipedia.org/wiki/North_Sea_flood_of_1953",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Delta Works",
+        "url": "https://en.wikipedia.org/wiki/Delta_Works",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Europe’s heat claims 50,000 lives. Climate change blamed for two-thirds of deaths",
+        "url": "https://www.opb.org/article/2026/10/23/europe-s-killer-heat-this-summer-claims-50000-lives/",
+        "from": "OPB",
+        "date": "2026-10-23"
+      },
+      {
+        "kind": "study",
+        "title": "WRI Study Finds Climate Adaptation Investments Yield Massive Returns — Over $10 for Every $1 Spent",
+        "url": "https://www.wri.org/news/release-wri-study-finds-climate-adaptation-investments-yield-massive-returns",
+        "from": "World Resources Institute",
+        "date": "2025-03-06"
+      },
+      {
+        "kind": "study",
+        "title": "Inviting danger: How federal disaster, insurance and infrastructure policies are magnifying the harm of climate change",
+        "url": "https://www.brookings.edu/articles/inviting-danger-how-federal-disaster-insurance-and-infrastructure-policies-are-magnifying-the-harm-of-climate-change/",
+        "from": "Brookings",
+        "date": "2021-03-24"
+      },
+      {
+        "kind": "news",
+        "title": "FEMA complies with court order to resume major disaster preparedness grant program",
+        "url": "https://www.pbs.org/newshour/politics/fema-complies-with-court-order-to-resume-major-disaster-preparedness-grant-program",
+        "from": "PBS News",
+        "date": "2026-03-26"
+      },
+      {
+        "kind": "video",
+        "title": "How your city could outsmart heat and floods",
+        "url": "https://www.youtube.com/watch?v=B8jl49W_naU",
+        "from": "DW Planet A",
+        "date": "2025-09-19"
+      }
+    ]
+  },
+  "climate-action-12": {
+    "about": "A carbon price makes whoever burns coal, oil or gas pay for each ton of carbon dioxide. It can be a tax, or a limited number of permits that companies buy and trade. Other tools are bans, rules and subsidies.",
+    "origin": "The British economist Arthur Pigou described in 1920 how the harm that an industry does to others can stay out of its own costs.[5] Taxes on such harm are named after him.[5] Finland was the first country to tax carbon, in 1990, and Sweden followed a year later.[6]",
+    "agree": "When pollution costs money, everybody looks for the cheapest way to avoid it, from power plants to drivers. No government has to guess the best solution, and the money raised can go back to people.",
+    "disagree": "A price hurts those with little money and no alternative, while the rich simply pay. Voters may throw it out again. Clean power, trains and clear rules give people something better to switch to.",
+    "facts": "A 2024 review found that carbon prices had cut emissions by 5 to 21 percent in 17 programs.[2] Another study looked at 1,500 climate policies and found only 63 with large cuts, often mixes of several tools.[3] Prices worked best in industry and electricity.[3] In 2026, carbon prices covered about 29 percent of the world’s emissions.[1] Canada dropped its price for consumers in April 2025, but kept one for industry.[4]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "State and Trends of Carbon Pricing 2026",
+        "url": "https://www.worldbank.org/en/news/press-release/2026/05/19/direct-carbon-pricing-covers-nearly-one-third-of-global-emissions",
+        "from": "World Bank",
+        "date": "2026-05-19"
+      },
+      {
+        "kind": "news",
+        "title": "Carbon pricing works, major meta-study finds",
+        "url": "https://phys.org/news/2024-05-carbon-pricing-major-meta.html",
+        "from": "Phys.org",
+        "date": "2024-05-16"
+      },
+      {
+        "kind": "read",
+        "title": "Analysis of 1,500 climate policies reveals only a small fraction achieved significant emission reductions",
+        "url": "https://www.eurekalert.org/news-releases/1054900",
+        "from": "EurekAlert"
+      },
+      {
+        "kind": "news",
+        "title": "What cutting the consumer carbon tax means for Canada’s emissions",
+        "url": "https://www.cbc.ca/lite/story/1.7499218",
+        "from": "CBC News",
+        "date": "2025-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Pigouvian tax",
+        "url": "https://en.wikipedia.org/wiki/Pigouvian_tax",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Looking Back on 30 Years of Carbon Taxes in Sweden",
+        "url": "https://taxfoundation.org/research/all/eu/sweden-carbon-tax-revenue-greenhouse-gas-emissions/",
+        "from": "Tax Foundation",
+        "date": "2020-09-23"
+      },
+      {
+        "kind": "video",
+        "title": "RFF Explainer: Carbon Pricing 101",
+        "url": "https://www.youtube.com/watch?v=UpSskXWJyS0",
+        "from": "Resources for the Future",
+        "date": "2021-06-21"
+      }
+    ]
+  },
+  "climate-action-13": {
+    "about": "Climate policies can raise prices, for example through taxes on fuel or charges on power bills. They can also lower costs, for example through better insulation or grants. Who pays depends on how they are designed.",
+    "origin": "In France, a planned rise in fuel taxes set off the yellow vest protests in November 2018.[1] President Macron defended the tax as a way to fight climate change.[1] Many rural drivers felt that they paid the most, and the rise was canceled.[1] In 2026, the EU put off a carbon price on heating and road fuel to 2028.[5]",
+    "agree": "Heating, driving and food are needs, not luxuries. A higher price barely touches the rich, but someone with an old car and a cold house cannot simply buy an electric car and a heat pump.",
+    "disagree": "Bills jump mostly when oil and gas get expensive, and clean energy makes us less dependent on them. Floods, heat and failed harvests cost ordinary people too. Fair policies can give the money back.",
+    "facts": "In a 2026 poll, 54 percent of the Dutch said green policies left ordinary people worse off, and 12 percent better off.[3] In Germany, France and Spain, about 45 percent said worse.[3] Social and climate charges were 7 percent of a typical UK energy bill in October 2026, says the climate news site Carbon Brief.[2] It blames gas for most of the rise in power bills since 2020.[2] A study of Spain found the poor can gain if green taxes are shared out.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Yellow vests protests",
+        "url": "https://en.wikipedia.org/wiki/Yellow_vests_protests",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Revealed: Expensive gas behind ‘nearly 90%’ of rise in UK electricity bills",
+        "url": "https://www.carbonbrief.org/revealed-expensive-gas-behind-nearly-90-of-rise-in-uk-electricity-bills",
+        "from": "Carbon Brief",
+        "date": "2026-10-21"
+      },
+      {
+        "kind": "news",
+        "title": "Europeans still worry about climate change but are losing faith in EU green policies",
+        "url": "https://www.euronews.com/2026/10/29/europeans-still-worry-about-climate-change-but-are-losing-faith-in-eu-green-policies",
+        "from": "Euronews",
+        "date": "2026-10-29"
+      },
+      {
+        "kind": "read",
+        "title": "Greener and fairer: Balancing pollution, energy prices, and household income",
+        "url": "https://climate.mit.edu/posts/greener-and-fairer-balancing-pollution-energy-prices-and-household-income",
+        "from": "MIT Climate Portal"
+      },
+      {
+        "kind": "news",
+        "title": "EU officially adopts the 2040 climate target, postpones ETS 2 by one year",
+        "url": "https://icapcarbonaction.com/en/news/eu-officially-adopts-2040-climate-target-postpones-ets-2-one-year",
+        "from": "ICAP",
+        "date": "2026-03-10"
+      },
+      {
+        "kind": "read",
+        "title": "Q&A: Why are UK energy bills so high – and how could they be lowered?",
+        "url": "https://www.carbonbrief.org/qa-why-are-uk-energy-bills-so-high-and-how-could-they-be-lowered",
+        "from": "Carbon Brief",
+        "date": "2026-10-27"
+      }
+    ]
+  },
+  "climate-action-14": {
+    "about": "Solar geoengineering means sending a little sunlight back into space, for example with tiny particles high in the air or with brighter clouds. It could cool the Earth, but it would not remove the gases that warm it.",
+    "origin": "A report for US President Lyndon Johnson mentioned making the Earth reflect more light in 1965.[1] In 1974, the climatologist Mikhail Budyko suggested that aircraft could spread sulfur high in the air.[1] Big volcanic eruptions cool the planet for a while in a similar way.[2]",
+    "agree": "If warming gets out of hand, people may reach for this in a panic. Better to know beforehand what it would do, whom it would harm and whether it works at all. Studying something is not the same as using it.",
+    "disagree": "Research makes the idea look normal and gives polluters an excuse to go on. Nobody can test it fully without doing it to the whole planet, and no country should control everybody’s weather.",
+    "facts": "Most of what is known comes from computer models and laboratories, with only a few outdoor tests.[2] Possible harms, such as damage to the ozone layer and changed rainfall, are poorly understood, a US government review said in 2026.[2] Britain is paying for outdoor experiments.[5] Tennessee, Florida and Louisiana have banned both research and use.[3] By December 2024, nearly 540 academics had backed a call for governments not to fund or test it.[1]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Solar radiation modification",
+        "url": "https://en.wikipedia.org/wiki/Solar_radiation_modification",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Science & Tech Spotlight: Solar Geoengineering",
+        "url": "https://www.gao.gov/products/gao-26-108837",
+        "from": "US GAO",
+        "date": "2026-03-24"
+      },
+      {
+        "kind": "opinion",
+        "title": "Conspiracy Theories Should Not Dictate Research",
+        "url": "https://fas.org/publication/conspiracy-theories-are-not-a-good-reason-to-ban-geoengineering-research/",
+        "from": "Federation of American Scientists",
+        "date": "2026-08-20"
+      },
+      {
+        "kind": "video",
+        "title": "Geoengineering part 2: the case against reflecting sunlight to cool the Earth",
+        "url": "https://www.youtube.com/watch?v=Bag8l6ytOkk",
+        "from": "The Conversation",
+        "date": "2025-01-23"
+      },
+      {
+        "kind": "news",
+        "title": "Factcheck: How the UK is – and is not – studying solar geoengineering",
+        "url": "https://www.carbonbrief.org/factcheck-how-the-uk-is-and-is-not-studying-solar-geoengineering/",
+        "from": "Carbon Brief",
+        "date": "2025-05-15"
+      },
+      {
+        "kind": "video",
+        "title": "Should we reflect sunlight to cool the planet?",
+        "url": "https://www.youtube.com/watch?v=EKPFZPyQurA",
+        "from": "Vox",
+        "date": "2023-05-04"
+      },
+      {
+        "kind": "post",
+        "title": "Project Drawdown says solar geoengineering cools in the wrong places at the wrong times",
+        "url": "https://bsky.app/profile/projectdrawdown.bsky.social/post/3n4sjlzosyt2v",
+        "from": "Project Drawdown on Bluesky",
+        "date": "2026-12-16"
+      }
+    ]
+  },
+  "climate-action-15": {
+    "about": "People can fly less, eat less meat or heat with clean energy. Governments decide on power plants, railways, taxes and rules. The two are linked, because rules shape what people can choose, and voters shape the rules.",
+    "origin": "The idea of a personal “carbon footprint” spread widely after the oil company BP offered an online calculator in 2004 and advertised the term.[3] Critics say that this moved attention from oil companies to individuals.[3]",
+    "agree": "Governments follow what people buy, demand and vote for. Every flight and every heater is somebody’s decision, and habits spread from neighbor to neighbor. Waiting for politicians is an easy excuse.",
+    "disagree": "One person cannot build a railway or close a coal plant. When clean choices are cheap and easy, millions make them without thinking about it. Only laws and public money can bring that about.",
+    "facts": "The World Resources Institute, a research group, looked at 11 changes in daily life in 2025.[1] Without support from governments and companies, people reached only about a tenth of the possible cut.[1] The UN climate panel said in 2022 that new habits could cut emissions by 40 to 70 percent by 2050, given the right policies and technology.[2] People also differ: a 2025 study linked two thirds of warming since 1990 to the richest tenth.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "The Most Impactful Things You Can Do for the Climate Aren’t What You’ve Been Told",
+        "url": "https://www.wri.org/insights/climate-impact-behavior-shifts",
+        "from": "World Resources Institute",
+        "date": "2025-09-04"
+      },
+      {
+        "kind": "news",
+        "title": "A new climate report finally highlights the importance of our decisions",
+        "url": "https://www.popsci.com/environment/energy-demand-climate-change/",
+        "from": "Popular Science",
+        "date": "2022-04-10"
+      },
+      {
+        "kind": "news",
+        "title": "Why do oil companies care so much about your carbon footprint?",
+        "url": "https://grist.org/energy/footprint-fantasy/",
+        "from": "Grist",
+        "date": "2020-08-26"
+      },
+      {
+        "kind": "read",
+        "title": "World’s wealthiest 10% caused two thirds of global warming since 1990",
+        "url": "https://iiasa.ac.at/news/may-2025/worlds-wealthiest-10-caused-two-thirds-of-global-warming-since-1990",
+        "from": "IIASA",
+        "date": "2025-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Individual action on climate change",
+        "url": "https://en.wikipedia.org/wiki/Individual_action_on_climate_change",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Do Individual Carbon Footprints Really Matter? | Climate Journalist Elizabeth Kolbert | GZERO World",
+        "url": "https://www.youtube.com/watch?v=2Sthlc1ehSo",
+        "from": "GZERO Media",
+        "date": "2021-04-23"
+      }
+    ]
+  },
+  "climate-action-16": {
+    "about": "Climate anxiety, or eco-anxiety, is lasting worry or distress about what a warmer planet will bring. It is not a medical diagnosis. For some it is a quiet worry, and for others it disturbs sleep, school or work.",
+    "origin": "The word “eco-anxiety” goes back to at least 1997, when the French researcher Véronique Lepaige used it.[1] It drew wide attention in 2021, when a survey asked 10,000 people aged 16 to 25 in ten countries about their feelings.[2]",
+    "agree": "Fear is how we notice danger, and this danger is real. Being worried about floods, heat and the future of your children shows that you are paying attention. It can also push people to do something.",
+    "disagree": "Concern makes sense, but anxiety clouds the mind and makes people give up. Much of it comes from headlines that sound like the end of the world, while there is real progress and still a lot we can do.",
+    "facts": "Scientists agree that people are warming the planet and that this does harm. In the 2021 survey, 75 percent called the future frightening, and 45 percent said such feelings affected their daily life.[2] A 2026 review found a moderate link between eco-anxiety and depression, anxiety and stress in young adults.[3] In a 2026 US study, worry moved some to act and paralyzed others.[6] Experts say that it is not too late to limit the damage.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Eco-anxiety",
+        "url": "https://en.wikipedia.org/wiki/Eco-anxiety",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Government inaction on climate change linked to psychological distress in young people",
+        "url": "https://www.eurekalert.org/news-releases/938853",
+        "from": "EurekAlert"
+      },
+      {
+        "kind": "study",
+        "title": "A systematic review and meta-analysis on the relationship of eco-emotions on the mental health…",
+        "url": "https://doi.org/10.1111/aphw.70157",
+        "from": "Applied Psychology Health and Well Being",
+        "date": "2026"
+      },
+      {
+        "kind": "news",
+        "title": "The scientists fighting back against the climate doomers",
+        "url": "https://ca.news.yahoo.com/climate-optimists-fighting-back-against-151021271.html",
+        "from": "Yahoo News",
+        "date": "2024-01-15"
+      },
+      {
+        "kind": "video",
+        "title": "How to turn climate anxiety into action",
+        "url": "https://www.ted.com/talks/renee_lertzman_how_to_turn_climate_anxiety_into_action",
+        "from": "TED",
+        "date": "2020-03-02"
+      },
+      {
+        "kind": "news",
+        "title": "Why climate anxiety makes some youth take action, while others freeze",
+        "url": "https://www.pdx.edu/news/why-climate-anxiety-makes-some-youth-take-action-while-others-freeze",
+        "from": "Portland State University",
+        "date": "2026-11-11"
+      },
+      {
+        "kind": "read",
+        "title": "Find A Helpline",
+        "url": "https://findahelpline.com/",
+        "from": "Find A Helpline"
+      }
+    ]
+  }
+}

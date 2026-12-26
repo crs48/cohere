@@ -1,0 +1,596 @@
+{
+  "water-1": {
+    "about": "Rivers pick up sewage, farm runoff and animal droppings. The germs in them can make swimmers ill. Making a river fit for swimming means keeping most of that out, all the way upstream.",
+    "origin": "In 1972, a US law, the Clean Water Act, set the goal of making the country’s waters fit for fishing and swimming by 1983.[1] It was missed.[1] In Paris, the mayor Jacques Chirac promised in 1988 to end a ban on swimming in the Seine that dated from 1923.[2]",
+    "agree": "A river belongs to everybody, and cooling off in it should not make a child ill. Water that is safe to swim in also means less sewage and runoff for wildlife and for the towns downstream.",
+    "disagree": "Rain, livestock and wild animals bring germs into even well-kept rivers. Getting every one of them fit for swimming would cost huge sums that could do more good elsewhere, and many rivers are too cold or fast to swim in anyway.",
+    "facts": "In Europe, 47 percent of about 1,200 official river swimming spots were rated excellent in 2025, against 88 percent on the coast.[3] In England, 12 of 14 were rated poor that year.[4] Switzerland says nearly all of its rivers and lakes are clean enough to swim in.[5] Paris reopened the Seine to swimmers in 2025, after about 1.4 billion euros of work.[2] It can still close after rain.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Clean Water Act",
+        "url": "https://en.wikipedia.org/wiki/Clean_Water_Act",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "River Seine reopens to Paris swimmers, after Olympics, century-long ban",
+        "url": "https://www.aljazeera.com/news/2025/7/5/river-seine-reopens-to-paris-swimmers-after-olympics-century-long-ban",
+        "from": "Al Jazeera",
+        "date": "2025-07-05"
+      },
+      {
+        "kind": "data",
+        "title": "European bathing water quality in 2025",
+        "url": "https://www.eea.europa.eu/en/analysis/publications/european-bathing-water-quality-in-2025",
+        "from": "European Environment Agency",
+        "date": "2026"
+      },
+      {
+        "kind": "read",
+        "title": "Improving inland bathing waters: why progress takes time",
+        "url": "https://environmentagency.blog.gov.uk/2025/11/28/improving-inland-bathing-waters-why-progress-takes-time",
+        "from": "Environment Agency",
+        "date": "2025-11-28"
+      },
+      {
+        "kind": "data",
+        "title": "Bathing water quality",
+        "url": "https://www.bafu.admin.ch/en/bathing-water-quality",
+        "from": "Swiss Office for the Environment",
+        "date": "2026"
+      },
+      {
+        "kind": "video",
+        "title": "Is it safe to swim in the River Seine? | BBC Global",
+        "url": "https://www.youtube.com/watch?v=K1aGoXYXeIE",
+        "from": "BBC Global",
+        "date": "2024-08-12"
+      }
+    ]
+  },
+  "water-2": {
+    "about": "Nobody lives long without water, and dirty water spreads disease. If clean water is a human right, governments have a duty to see that everybody can get it and afford it. It does not have to be free.",
+    "origin": "In 2002, a United Nations committee wrote that everybody is entitled to enough safe and affordable water.[1] In 2010, the UN General Assembly declared clean water and sanitation a human right.[2] The vote was 122 for and none against, and 41 countries abstained.[2]",
+    "agree": "Without clean water there is no health and no life, so every other right depends on it. Calling it a right gives people without it something to demand, and keeps them from being cut off because they are poor.",
+    "disagree": "Water has to be cleaned, piped and paid for by somebody. A right on paper lays no pipes, and it is unclear who must deliver it. Good management, investment and fair prices may bring water to more people than a declaration.",
+    "facts": "In 2024, 2.1 billion people, one in four, had no safely managed drinking water at home.[3] The United States and Britain abstained in 2010, saying that existing international law did not support such a right.[2] South Africa has it in its constitution.[1] In September 2026, a US appeals court ruled 10 to 5 that the US Constitution does not guarantee clean drinking water.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Human right to water and sanitation",
+        "url": "https://en.wikipedia.org/wiki/Human_right_to_water_and_sanitation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "General Assembly Adopts Resolution Recognizing Access to Clean Water, Sanitation as Human Right",
+        "url": "https://press.un.org/en/2010/ga10967.doc.htm",
+        "from": "United Nations",
+        "date": "2010-07-28"
+      },
+      {
+        "kind": "data",
+        "title": "1 in 4 people globally still lack access to safe drinking water – WHO, UNICEF",
+        "url": "https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef",
+        "from": "World Health Organization",
+        "date": "2025-08-26"
+      },
+      {
+        "kind": "news",
+        "title": "Appeals court rules clean drinking water is not a constitutional right",
+        "url": "https://komonews.com/news/nation-world/appeals-court-rules-clean-drinking-water-is-not-a-constitutional-right-fifth-circuit-14th-amendment-flint-michigan-jackson-mississippi",
+        "from": "KOMO News",
+        "date": "2026-09-11"
+      },
+      {
+        "kind": "post",
+        "title": "The World Health Organization calls safe drinking water a basic human right",
+        "url": "https://x.com/WHO/status/1960327593225327011",
+        "from": "World Health Organization (WHO) on X",
+        "date": "2025-08-26"
+      },
+      {
+        "kind": "video",
+        "title": "General Assembly declares access to clean water and sanitation is a human right",
+        "url": "https://www.youtube.com/watch?v=tW61ihH_FC4",
+        "from": "United Nations",
+        "date": "2010-07-28"
+      }
+    ]
+  },
+  "water-3": {
+    "about": "Farms and factories often take water straight from rivers or wells. In many places they pay little or nothing for the water itself, only for pumping it.[1] A charge can cover costs and give a reason to save.",
+    "origin": "At a 1992 conference in Dublin, water experts said that water has an economic value and should be treated as an economic good.[6] Since 2000, a European Union law has asked industry, households and farming each to pay an adequate share of the cost of water services.[2]",
+    "agree": "Households pay for their water, so those who use the most and earn money with it should too. When water costs nothing, nobody has a reason to save it, and everybody else pays for the shortage.",
+    "disagree": "Farmers grow what we all eat, and many can hardly pass higher costs on. Charges can push up food prices, drive out smaller farms, or move the work to countries where water is free and rules are weaker.",
+    "facts": "Farming takes about 70 percent of the fresh water that people draw worldwide.[5] Most countries do not charge for taking it straight from rivers, lakes or the ground.[1] In one California valley, a 21 percent higher price cut farms’ groundwater use by 22 percent.[3] Where farmers cannot afford better equipment, a higher price may save little and just burden them.[1]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Water pricing",
+        "url": "https://en.wikipedia.org/wiki/Water_pricing",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Directive 2000/60/EC, Article 9: Recovery of costs for water services",
+        "url": "https://www.legislation.gov.uk/eudr/2000/60/article/9/data.htm?view=plain",
+        "from": "legislation.gov.uk",
+        "date": "2000-10-23"
+      },
+      {
+        "kind": "study",
+        "title": "Evaluating own-price dynamics in taxing environmental externalities",
+        "url": "https://www.eurekalert.org/news-releases/1057272",
+        "from": "University of Chicago Press",
+        "date": "2024"
+      },
+      {
+        "kind": "opinion",
+        "title": "Environment Agency proposes changes to water abstraction charges – have your say",
+        "url": "https://www.nfuonline.com/news/environment-agency-proposes-changes-to-water-abstraction-charges-have-your-say/",
+        "from": "National Farmers’ Union",
+        "date": "2026-12"
+      },
+      {
+        "kind": "data",
+        "title": "Water Use and Stress",
+        "url": "https://ourworldindata.org/water-use-stress",
+        "from": "Our World in Data",
+        "date": "2018"
+      },
+      {
+        "kind": "wiki",
+        "title": "Dublin Statement",
+        "url": "https://en.wikipedia.org/wiki/Dublin_Statement",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Media release - Maximum prices for WaterNSW regional and rural bulk water - 22 June 2026",
+        "url": "https://www.ipart.nsw.gov.au/documents/media-release/media-release-maximum-prices-waternsw-regional-and-rural-bulk-water-22-june-2026",
+        "from": "IPART, New South Wales",
+        "date": "2026-06-22"
+      }
+    ]
+  },
+  "water-4": {
+    "about": "Rain that seeps into the ground collects in layers of rock and sand called aquifers. Wells bring it up again. If people pump faster than rain refills an aquifer, the water sinks out of reach.",
+    "origin": "An old rule of English law lets landowners pump what they like, even if a neighbor’s well runs dry.[5] Some US states took it over.[5] As levels fell, limits followed. In 2014, California passed a law that pumping must stay in balance with what flows back.[2]",
+    "agree": "You cannot look after what you do not measure. An aquifer can take lifetimes to refill, and when it is empty, wells, farms and towns fail together. Acting early is far cheaper than acting too late.",
+    "disagree": "Many farmers have used their own wells for generations and live from them. Meters, fees and limits can make land worthless and end family farms. Not every aquifer is shrinking, so one strict rule for all is unfair.",
+    "facts": "A study published in 2024 looked at 1,693 aquifers around the world.[3] Levels were falling in 71 percent of them, in many places faster than before.[3] In 16 percent of those with older records, an earlier fall had turned around, and that seemed to take action by people.[3] In Madera County, California, farmers will have to pump between half and three quarters less by 2040.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Groundwater",
+        "url": "https://en.wikipedia.org/wiki/Groundwater",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Water restrictions hit home in California",
+        "url": "https://www.npr.org/2026/03/09/nx-s1-5678639/water-restrictions-hit-home-in-california",
+        "from": "NPR",
+        "date": "2026-03-09"
+      },
+      {
+        "kind": "study",
+        "title": "Global groundwater depletion is accelerating, but is not inevitable",
+        "url": "https://news.ucsb.edu/2024/021303/global-groundwater-depletion-accelerating-not-inevitable",
+        "from": "UC Santa Barbara",
+        "date": "2024-01"
+      },
+      {
+        "kind": "video",
+        "title": "Pumped Dry: The Global Crisis of Vanishing Groundwater | USA TODAY",
+        "url": "https://www.youtube.com/watch?v=RjsThobgq7Q",
+        "from": "USA TODAY",
+        "date": "2018-08-14"
+      },
+      {
+        "kind": "wiki",
+        "title": "Rule of capture",
+        "url": "https://en.wikipedia.org/wiki/Rule_of_capture",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Where a Saudi company pumps desert groundwater, Arizona considers imposing limits",
+        "url": "https://lasvegassun.com/news/2026/jan/10/where-a-saudi-company-pumps-desert-groundwater-ari/",
+        "from": "Las Vegas Sun",
+        "date": "2026-01-10"
+      }
+    ]
+  },
+  "water-5": {
+    "about": "Much of the water that is cleaned for drinking never reaches a tap, because old pipes leak. A city that runs short can repair them, or store more water behind a new dam. Money and workers are limited.",
+    "origin": "Around 1949, Tokyo lost over 30 percent of its water to leaks.[5] By its own count, it got that down to 3 percent by 2009, by replacing pipes and repairing fast.[5] In England, plans for nine new reservoirs have made people argue about whether leaks should come first.[2][3]",
+    "agree": "It makes no sense to collect more water and pour it into leaking pipes. Repairs save water that has already been cleaned and pumped, and they do not flood valleys, drive people from their homes or block rivers.",
+    "disagree": "Pipes cannot store winter rain for a dry summer. The easy leaks go first, and each further one costs more to find and fix. Growing cities in a hotter climate need new storage as well, and dams take many years to build.",
+    "facts": "A 2018 study put the water that utilities lose worldwide at 126 billion cubic meters a year.[4] That includes theft and faulty meters.[1] Its authors say that cutting losses costs far less than new supplies.[4] England loses nearly a trillion liters a year to leaks.[6] That is over three times what nine planned reservoirs should add.[2] A free-market think tank says that few leaks there are still worth the cost.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Non-revenue water",
+        "url": "https://en.wikipedia.org/wiki/Non-revenue_water",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Government takes direct grip on nine-reservoir programme in major water overhaul",
+        "url": "https://www.theconstructionindex.co.uk/news/view/government-takes-direct-grip-on-nine-reservoir-programme-in-major-water-overhaul",
+        "from": "The Construction Index",
+        "date": "2026-12-21"
+      },
+      {
+        "kind": "opinion",
+        "title": "Pipe Dreams: The Case for Building Reservoirs Again",
+        "url": "https://www.adamsmith.org/deep-dives/pipe-dreams-the-case-for-building-reservoirs-againnbsp",
+        "from": "Adam Smith Institute",
+        "date": "2026-09-01"
+      },
+      {
+        "kind": "read",
+        "title": "Bursting at the seams: new study highlights the realities of water loss",
+        "url": "https://thesourcemagazine.org/bursting-at-the-seams-new-study-highlights-the-realities-of-water-loss/",
+        "from": "The Source",
+        "date": "2018-04-26"
+      },
+      {
+        "kind": "read",
+        "title": "Asian Network of Major Cities 21 Best practices: Leakage Rate Decreased to 3.0%",
+        "url": "https://www.sp.metro.tokyo.lg.jp/seisakukikaku/gaimubu/anmc21/anmc21org/english/bestpractice/Tokyo3.html",
+        "from": "Tokyo Metropolitan Government"
+      },
+      {
+        "kind": "law",
+        "title": "Failing water companies to be brought into public or not-for-profit ownership",
+        "url": "https://www.gov.uk/government/news/failing-water-companies-to-be-brought-into-public-or-not-for-profit-ownership-under-pms-water-overhaul-in-his-10-year-plan-for-britain-17-december-202",
+        "from": "UK Government",
+        "date": "2026-12-17"
+      },
+      {
+        "kind": "video",
+        "title": "How close is England to running out of water? | BBC News",
+        "url": "https://www.youtube.com/watch?v=StF-nQgROgc",
+        "from": "BBC News",
+        "date": "2026-10-29"
+      }
+    ]
+  },
+  "water-6": {
+    "about": "In some countries, private companies supply the water and take away the sewage. Part of their profit goes to the owners as dividends. When sewers overflow, untreated sewage can end up in rivers and the sea.",
+    "origin": "England and Wales sold their public water authorities to private owners in 1989.[1] Spills and payouts have made people angry there. By 2023, the companies had paid out over 78 billion pounds in dividends and owed over 64 billion.[2]",
+    "agree": "Customers pay to have their sewage treated. A company that lets it run into rivers has not done its job, so its owners should wait. If the money goes to repairs first, owners have a strong reason to get them done.",
+    "disagree": "New sewers and treatment works cost billions, and investors put up that money only if they get something back. With no payouts for years, they would put it elsewhere, and the cleanup would be slower or bills would rise.",
+    "facts": "England counted 291,492 spills from storm overflows in 2025, 35 percent fewer than in 2024, much of it thanks to dry weather.[3] In 2025, the regulator fined Thames Water 122.7 million pounds, of which 18.2 million was for breaking dividend rules.[5] In December 2026, the British government promised to end private ownership of companies that keep failing.[6] Water bosses warned in 2024 that blocking dividends would hurt investment.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Water privatisation in England and Wales",
+        "url": "https://en.wikipedia.org/wiki/Water_privatisation_in_England_and_Wales",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Why broken water companies are failing England and Wales",
+        "url": "https://theweek.com/uk/environment/water-companies-failing-england-and-wales",
+        "from": "The Week",
+        "date": "2026-02-15"
+      },
+      {
+        "kind": "data",
+        "title": "Fewer and shorter storm overflow spills in 2025, new monitoring data shows",
+        "url": "https://www.gov.uk/government/news/fewer-and-shorter-storm-overflow-spills-in-2025-new-monitoring-data-shows",
+        "from": "Environment Agency",
+        "date": "2026-03-26"
+      },
+      {
+        "kind": "news",
+        "title": "UK Water Bosses Say Plans to Block Dividends Over Sewage Spills Will Hit Investment",
+        "url": "https://www.bloomberg.com/news/articles/2024-02-21/uk-water-bosses-say-government-spill-plans-will-kill-investment",
+        "from": "Bloomberg",
+        "date": "2024-02-21"
+      },
+      {
+        "kind": "news",
+        "title": "‘The era of profiting from failure is over’: Thames Water slapped with £122.7m fine in biggest penalty in history",
+        "url": "https://www.lbc.co.uk/article/thames-water-handed-record-1227-million-fine-regulator-ofwat-rpWMp_2/",
+        "from": "LBC",
+        "date": "2025-05-28"
+      },
+      {
+        "kind": "news",
+        "title": "Failing water firms could face public ownership under Burnham’s 10-year Plan for Britain",
+        "url": "https://www.lbc.co.uk/article/failing-water-firms-public-ownership-10-year-plan-5Hjdpbf_2/",
+        "from": "LBC",
+        "date": "2026-12-17"
+      },
+      {
+        "kind": "video",
+        "title": "England’s Sewage Problem | ARTE.tv Documentary",
+        "url": "https://www.youtube.com/watch?v=MUtDRFxXWMo",
+        "from": "ARTE.tv Documentary",
+        "date": "2025-04-10"
+      }
+    ]
+  },
+  "water-7": {
+    "about": "A town usually has just one set of water pipes, so nobody can switch to another supplier. The pipes can belong to the town or to a company. In between, a town may own them and pay a company to run them.",
+    "origin": "Private companies sold water in London as early as the 17th century.[1] Many cities later took over the job. In 1989, Margaret Thatcher’s government sold the water companies of England and Wales.[1] Paris went the other way, and its two private operators left in 2010.[1]",
+    "agree": "Everybody needs water and nobody can choose another supplier. A company can use that to earn more and repair less. If the town owns it, any surplus can go back into the pipes, and voters can hold somebody to account.",
+    "disagree": "What counts is clean water at a fair price, not who owns the pipes. A company can bring money and skill that a small town lacks. Public suppliers can neglect pipes too, and strict rules can keep a company honest.",
+    "facts": "The evidence is mixed. A US study from 2020 found more health-related violations at public suppliers, but more missed tests and reports at private ones.[3] In a British poll in September 2026, 74% wanted public water companies and 6% private ones.[4] If it meant higher bills or taxes, only about 31% were for it and over half against.[4] In December 2026, the government planned to take failing companies in England out of private hands.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Water privatization",
+        "url": "https://en.wikipedia.org/wiki/Water_privatization",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "UK to Bring Failing Water Companies Into Public Ownership",
+        "url": "https://www.energyconnects.com/news/utilities/2026/december/uk-to-bring-failing-water-companies-into-public-ownership/",
+        "from": "Bloomberg, on Energy Connects",
+        "date": "2026-12-17"
+      },
+      {
+        "kind": "study",
+        "title": "Effectiveness of Public versus Private Ownership: Violations of the Safe Drinking Water Act (SDWA)",
+        "url": "https://www.cambridge.org/core/product/BD0BFB8A35B91E4CD5924CD07A322FAC",
+        "from": "Cambridge University Press",
+        "date": "2020"
+      },
+      {
+        "kind": "data",
+        "title": "How far do Britons support nationalising water companies?",
+        "url": "https://yougov.com/en-gb/articles/55821-how-far-do-britons-support-nationalising-water-companies",
+        "from": "YouGov",
+        "date": "2026"
+      },
+      {
+        "kind": "study",
+        "title": "Public versus private water delivery, remunicipalization and water tariffs",
+        "url": "https://ideas.repec.org/a/eee/juipol/v62y2020ics0957178719303352.html",
+        "from": "Utilities Policy",
+        "date": "2020"
+      },
+      {
+        "kind": "video",
+        "title": "Pipe Dreams? Water Rights, Pricing and Privatisation",
+        "url": "https://www.youtube.com/watch?v=yhZcVRRMkbc",
+        "from": "IIEA",
+        "date": "2013-06-20"
+      }
+    ]
+  },
+  "water-8": {
+    "about": "Homes, farms and factories often pay little for water, sometimes less than it costs to supply. A higher price is meant to make people think before they use it. Some places keep the first liters cheap and charge more for the rest.",
+    "origin": "In 1992, a conference of water experts in Dublin declared that water has an economic value.[5] Ignoring it, they wrote, had led to waste.[5] The same text says that everybody has a right to clean water at a price they can afford.[5]",
+    "agree": "What costs next to nothing gets wasted. A higher price rewards whoever fixes a leak or waters the lawn less, and it brings in money for better pipes. The first liters that everybody needs can stay cheap.",
+    "disagree": "Nobody can do without water, so a higher price hurts poor and large families most, while the rich keep filling their pools. Fixing leaks and limiting lawn watering can save water without making anybody afraid of the bill.",
+    "facts": "A review of 175 studies shows that households use less when the price goes up, but by a smaller share than the price rises.[4][1] In a severe drought in Cape Town, higher prices made richer homes cut back most.[3] But some of them switched to private wells, which shifted costs onto poorer homes.[3] Denver added a drought charge in 2026 that spares basic indoor use.[6] By mid-July, in great heat, use was down only about 2%.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Water tariff",
+        "url": "https://en.wikipedia.org/wiki/Water_tariff",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Denver Water’s 1.5 million customers are falling way short of drought-cutting goals",
+        "url": "https://coloradosun.com/2026/07/20/denver-water-drought-shortage-consumers-not-saving/",
+        "from": "The Colorado Sun",
+        "date": "2026-07-20"
+      },
+      {
+        "kind": "study",
+        "title": "Dodging Day Zero: Drought, Adaptation, and Inequality in Cape Town",
+        "url": "https://www.nber.org/papers/w33468",
+        "from": "NBER",
+        "date": "2025-02"
+      },
+      {
+        "kind": "study",
+        "title": "Price and income elasticities for urban residential water demand: A publication bias corrected meta-analysis",
+        "url": "https://econpapers.repec.org/RePEc:ags:uwauwp:309192",
+        "from": "University of Western Australia",
+        "date": "2021"
+      },
+      {
+        "kind": "law",
+        "title": "Dublin Statement (University of Minnesota Human Rights Library)",
+        "url": "https://hrlibrary.umn.edu/instree/dublinwater1992.html",
+        "from": "University of Minnesota",
+        "date": "1992"
+      },
+      {
+        "kind": "read",
+        "title": "Denver Board of Water Commissioners approves temporary drought pricing as part of Stage 1 drought response",
+        "url": "https://www.denverwater.org/tap/denver-board-water-commissioners-approves-temporary-drought-pricing-part-stage-1-drought",
+        "from": "Denver Water",
+        "date": "2026-04"
+      },
+      {
+        "kind": "video",
+        "title": "Price vs value of water",
+        "url": "https://www.youtube.com/watch?v=zuZEwtbiuQ0",
+        "from": "PPICvideos",
+        "date": "2015-09-28"
+      }
+    ]
+  },
+  "water-9": {
+    "about": "Alfalfa, cotton, rice and sugarcane need a great deal of water. In dry places it comes from rivers or from wells, some of which refill very slowly. The sun there helps crops grow, as long as somebody brings the water.",
+    "origin": "Saudi Arabia grew so much wheat in the desert that it peaked at 4.1 million tons in 1992.[5] As its groundwater shrank, it planned to stop by 2016.[5] In 1993, the geographer Tony Allan gave a name to the water hidden in traded goods such as grain: virtual water.[1]",
+    "agree": "Water under a desert can take thousands of years to collect, and a field can use it up in decades. Then the wells of the neighbors run dry too. Thirsty crops can grow where it rains, and dry places can buy them.",
+    "disagree": "Deserts have sun all year, so the same field gives more harvests, even in winter. Farmers there know how to save water and live from these crops. Whoever buys all food from far away depends on others.",
+    "facts": "By weight, about 60% of the world’s irrigated crops grow where water is under high stress.[2] In a 2024 study, alfalfa took 26% of all water used in the Colorado River basin, and cities and industry 18%.[4] Yet about two thirds of US winter vegetables come from one desert valley on that water.[3] In January 2026, Arizona put a desert basin with shrinking groundwater under new pumping rules.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Virtual water",
+        "url": "https://en.wikipedia.org/wiki/Virtual_water",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "One-Quarter of World’s Crops Threatened by Water Risks",
+        "url": "https://www.wri.org/insights/growing-water-risks-food-crops",
+        "from": "World Resources Institute",
+        "date": "2024-10-16"
+      },
+      {
+        "kind": "news",
+        "title": "California farms face pressure to boost efficiency as water supply declines",
+        "url": "https://www.pbs.org/newshour/show/california-farms-face-pressure-to-boost-efficiency-as-water-supply-declines",
+        "from": "PBS News",
+        "date": "2025-08-26"
+      },
+      {
+        "kind": "news",
+        "title": "Cherish that hamburger. It cost a quarter of the Colorado River, according to researchers.",
+        "url": "https://coloradosun.com/2024/04/04/research-colorado-river-water-use-cherish-hamburger/",
+        "from": "The Colorado Sun",
+        "date": "2024-04-04"
+      },
+      {
+        "kind": "news",
+        "title": "Saudi Arabia ends its decades-long experiment in feeding itself",
+        "url": "https://www.newarab.com/analysis/saudi-arabia-ends-its-decades-long-experiment-feeding-itself",
+        "from": "The New Arab",
+        "date": "2015-11-08"
+      },
+      {
+        "kind": "news",
+        "title": "Arizona Presses Fondomonte Groundwater Lawsuit",
+        "url": "https://www.western-water.com/2026/02/06/alongside-new-groundwater-rules-arizona-presses-fondomonte-suit/",
+        "from": "Western Water",
+        "date": "2026-02-06"
+      },
+      {
+        "kind": "video",
+        "title": "Why Is This Farming Oasis in the Middle of a Desert?",
+        "url": "https://www.youtube.com/watch?v=CoXDSRNQris",
+        "from": "Arizona PBS",
+        "date": "2026-09-16"
+      }
+    ]
+  },
+  "water-10": {
+    "about": "This is called desalination. Most new plants press seawater through a very fine filter that holds back the salt. Out come fresh water and a very salty leftover called brine, which usually goes back into the sea.",
+    "origin": "Aristotle noticed more than 2,300 years ago that the steam from seawater is fresh.[1] Sailors later boiled seawater to have something to drink. The first plant that pressed seawater through a filter, a method called reverse osmosis, opened in 1975.[1]",
+    "agree": "The sea never runs dry, even in the worst drought. Whole countries already drink from it, the technology keeps getting better, and sun and wind can supply the power. For a dry coast, nothing else is as reliable.",
+    "disagree": "It takes a lot of energy and money, and the brine can harm life in the sea. Places far from a coast gain little. Fixing leaks, wasting less and cleaning used water often cost less and should come first.",
+    "facts": "In Kuwait, about 90% of drinking water is made this way.[2] In July 2026, an Iranian strike damaged a plant there.[2] Large plants need 2.5 to 4 kilowatt-hours per cubic meter, against about 0.3 for ordinary sources.[4] For drinking water the cost can be bearable, but for staple crops such as wheat it is far too high.[3] In September 2026, Corpus Christi in Texas rejected a plant for almost a billion dollars, despite a long drought.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Desalination",
+        "url": "https://en.wikipedia.org/wiki/Desalination",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Iranian strike damages a Kuwait desalination plant, exposing water vulnerability in dry Mideast",
+        "url": "https://wtop.com/national/2026/07/iranian-strike-damages-a-kuwait-desalination-plant-exposing-water-vulnerability-in-dry-mideast/",
+        "from": "WTOP News",
+        "date": "2026-07-17"
+      },
+      {
+        "kind": "read",
+        "title": "How much energy does desalinisation use? Is it “absurdly cheap”?",
+        "url": "https://hannahritchie.substack.com/p/how-much-energy-does-desalinisation",
+        "from": "Hannah Ritchie",
+        "date": "2024-09-19"
+      },
+      {
+        "kind": "read",
+        "title": "Desalination and salt production (liquid salt)",
+        "url": "https://woa.un.org/third-world-ocean-assessment/socioecological-systems/sustainable-and-inclusive-ocean-economy/chapter-8-desalination",
+        "from": "UN World Ocean Assessment"
+      },
+      {
+        "kind": "news",
+        "title": "Corpus Christi again rejects desalination plant",
+        "url": "https://www.texastribune.org/2026/09/01/corpus-christi-water-desalination-plant-city-council-vote-texas/",
+        "from": "The Texas Tribune",
+        "date": "2026-09"
+      },
+      {
+        "kind": "video",
+        "title": "Why Is Desalination So Difficult?",
+        "url": "https://www.youtube.com/watch?v=mxqOPdEUNTs",
+        "from": "Practical Engineering",
+        "date": "2023-07-05"
+      },
+      {
+        "kind": "post",
+        "title": "Climate reporter Brad Plumer says it is affordable for drinking, but hardly for farming",
+        "url": "https://x.com/bradplumer/status/1882095112983122231",
+        "from": "Brad Plumer on X",
+        "date": "2025-01-22"
+      }
+    ]
+  },
+  "water-11": {
+    "about": "In a drought there may not be enough water for homes, farms, factories and nature all at once. Then somebody has to decide who gets less. Farming is by far the biggest user, so its share matters most.",
+    "origin": "Rules for this differ. In much of the western United States, whoever used the water first keeps the first claim.[1] In 2002, a United Nations committee said that water for people’s homes comes first, and that water to prevent starvation should have priority too.[4]",
+    "agree": "Without water there is no harvest, and then food gets scarce and expensive for everybody. An orchard that dies takes years to grow back. Lawns, pools, golf courses and some factories can wait.",
+    "disagree": "Drinking, washing and hospitals cannot wait a single day. Much farm water goes to animal feed, cotton or exports, not to basic food. Food can be brought in from elsewhere, but water for a whole city hardly can.",
+    "facts": "Farming takes about 70% of the fresh water that people draw worldwide.[5] Watered fields give an estimated 40% of the world’s food.[5] In shortages, farms are often hit first.[5] For 2026, Cyprus cut water for irrigation by 33% and for homes by 10%, and farmers’ groups objected.[2] In November 2026, South Africa cut the shares in the Western Cape by 15% for irrigation and 7% for homes and industry.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Prior-appropriation water rights",
+        "url": "https://en.wikipedia.org/wiki/Prior-appropriation_water_rights",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Water Supply and Irrigation Cuts in 2026",
+        "url": "https://en.politis.com.cy/social-lens/983044/water-supply-and-irrigation-cuts-in-2026",
+        "from": "Politis",
+        "date": "2026-01-28"
+      },
+      {
+        "kind": "news",
+        "title": "Western Cape faces water restrictions as dam levels fall and El Niño threatens supply",
+        "url": "https://www.timeslive.co.za/news/2026-11-16-western-cape-faces-water-restrictions-as-dam-levels-fall-and-el-nino-threatens-supply/",
+        "from": "TimesLIVE",
+        "date": "2026-11-16"
+      },
+      {
+        "kind": "law",
+        "title": "General Comment 15, The right to water (University of Minnesota Human Rights Library)",
+        "url": "https://hrlibrary.umn.edu/gencomm/escgencom15.htm",
+        "from": "University of Minnesota",
+        "date": "2002"
+      },
+      {
+        "kind": "read",
+        "title": "Coping with water scarcity: The role of agriculture",
+        "url": "https://www.fao.org/aquastat/en/activities/prev-projects/cws-phase1",
+        "from": "FAO"
+      },
+      {
+        "kind": "news",
+        "title": "Drought Pits Farms Against Towns and Industry in Scramble for Water in West",
+        "url": "https://www.insurancejournal.com/news/west/2026/07/15/877706.htm",
+        "from": "Insurance Journal",
+        "date": "2026-07-15"
+      },
+      {
+        "kind": "video",
+        "title": "Selling Water",
+        "url": "https://www.youtube.com/watch?v=Qu306i9DqKU",
+        "from": "AZPM",
+        "date": "2020-07-24"
+      }
+    ]
+  }
+}

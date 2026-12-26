@@ -1,0 +1,452 @@
+{
+  "voting-1": {
+    "about": "When the votes are counted, the loser is expected to admit defeat, congratulate the winner and calm disappointed supporters. This is called conceding. In many countries it is a custom and not a law.",
+    "origin": "In 1896, William Jennings Bryan lost the race for US president and sent the winner, William McKinley, a telegram of congratulation.[2] It is often called the first public concession there.[2] In 1910, Rudyard Kipling’s poem “If” praised people who meet triumph and disaster in just the same way.[5]",
+    "agree": "It is easy to be generous when you have won. The loser has to swallow hurt and pride in front of everybody, and put the country before the wish to fight on. How people act when things go against them shows who they are.",
+    "disagree": "Winning tests people too. Power tempts them to gloat, to take revenge or to forget their promises, and staying humble is hard. Besides, a polite speech lasts ten minutes and may be written by somebody else.",
+    "facts": "No law makes the loser of a US presidential election concede.[2] In 2000, Al Gore gave up after a five-week dispute and a 5 to 4 court ruling, though he could have fought on in Congress.[3] In April 2026, Viktor Orbán phoned his rival to concede after 16 years in power in Hungary.[4] These are examples and not proof, because character is hard to measure.",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Concession (politics)",
+        "url": "https://en.wikipedia.org/wiki/Concession_(politics)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "How To Lose An Election: A Brief History Of The Presidential Concession Speech",
+        "url": "https://www.npr.org/2020/11/02/929085584/how-to-lose-an-election-a-brief-history-of-the-presidential-concession-speech",
+        "from": "NPR",
+        "date": "2020-11-02"
+      },
+      {
+        "kind": "read",
+        "title": "The Tradition Of A Candidate Concession Is Far More Than Mere Courtesy",
+        "url": "https://www.npr.org/2020/11/08/932638351/the-tradition-of-a-candidate-concession-is-far-more-than-mere-courtesy",
+        "from": "NPR",
+        "date": "2020-11-08"
+      },
+      {
+        "kind": "news",
+        "title": "Viktor Orbán ousted after 16 years in power as Hungarian opposition wins election landslide",
+        "url": "https://www.bbc.com/news/live/c2d8zw2d3rkt",
+        "from": "BBC News",
+        "date": "2026-04-12"
+      },
+      {
+        "kind": "wiki",
+        "title": "If—",
+        "url": "https://en.wikipedia.org/wiki/If%E2%80%94",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "voting-2": {
+    "about": "In most countries you have to be 18 to vote for the national parliament or president.[1] A few have lowered the age to 16, and others are arguing about whether to follow.[1]",
+    "origin": "Brazil lowered its voting age to 16 in its constitution of 1988.[1] In 2007, Austria became the first country in the European Union to do so for national elections.[1] In Britain, where the age went from 21 to 18 in 1969, the government announced in July 2025 that it wanted votes at 16.[2]",
+    "agree": "At sixteen, many people work, pay taxes and think hard about the world. They will live longest with what is decided about schools, housing and the climate. Starting while still at home and at school can make voting a habit.",
+    "disagree": "At sixteen, most people still live at home, and have little experience of work, bills or running a life. The law makes them wait for many other things, so why not for this? Two more years is a short wait for a serious choice.",
+    "facts": "A study of Austria’s 2009 European election found that under-18s were less keen to vote than older people, but chose parties that fit their views just as well.[3] A 2018 article reported that a third of people in the UK backed votes at 16, but about 60% in Scotland, which already had it.[4] A bill to extend it to all UK elections came to Parliament in February 2026.[5] Hungary’s prime minister proposed it in July 2026.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Voting age",
+        "url": "https://en.wikipedia.org/wiki/Voting_age",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Voting age to be lowered to 16 by next general election",
+        "url": "https://www.bbc.com/news/articles/c628ep4j5kno",
+        "from": "BBC News",
+        "date": "2025-07-17"
+      },
+      {
+        "kind": "study",
+        "title": "Voting at 16: Turnout and the quality of vote choice",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4020373",
+        "from": "Electoral Studies",
+        "date": "2012-06"
+      },
+      {
+        "kind": "read",
+        "title": "Beyond anecdotes on lowering the voting age: New evidence from Scotland",
+        "url": "https://blogs.lse.ac.uk/europpblog/2018/01/02/beyond-anecdotes-on-lowering-the-voting-age-new-evidence-from-scotland/",
+        "from": "London School of Economics",
+        "date": "2018-01-02"
+      },
+      {
+        "kind": "read",
+        "title": "Electoral systems across the UK",
+        "url": "https://www.instituteforgovernment.org.uk/explainer/electoral-systems-across-uk",
+        "from": "Institute for Government"
+      },
+      {
+        "kind": "news",
+        "title": "BREAKING: Hungary’s PM Magyar proposes lowering voting age to 16",
+        "url": "https://dailynewshungary.com/pm-magyar-proposes-voting-age-to-16/",
+        "from": "Daily News Hungary",
+        "date": "2026-07-18"
+      }
+    ]
+  },
+  "voting-3": {
+    "about": "Many voters know little about the people on the ballot. Some think that an uninformed vote is only a guess that can do harm. Others think that everybody’s vote counts, however much they know.",
+    "origin": "The worry goes back to ancient Greece. Plato compared the state to a ship whose crew fight over the wheel and ignore those who know how to sail.[2] In his book The Ethics of Voting from 2011, the philosopher Jason Brennan argued that people who cannot vote well should stay away from the polls.[3]",
+    "agree": "A vote is power over other people’s lives. If you would only be guessing, or going by a name or a face, it is more honest to leave the choice to those who have looked into it. Not voting is a right as well.",
+    "disagree": "You know your own life and what you need, and that counts. A party’s name or a trusted friend can be guide enough. If the less informed stay home, politicians can ignore them. It is better to read up for an hour than to skip.",
+    "facts": "A US study from 1997 estimated that about 75% of voters in five presidential elections picked the candidate they would have chosen with full information.[4] A study of Austria found that people who voted only because they had to were often less informed, but saw no sign that they changed the results.[5] US states once used literacy tests to keep Black citizens from voting, until a 1965 law.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Low information voter",
+        "url": "https://en.wikipedia.org/wiki/Low_information_voter",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Plato’s infamous Ship of State thought experiment",
+        "url": "https://www.ted.com/talks/michael_vazquez_plato_s_infamous_ship_of_state_thought_experiment",
+        "from": "TED",
+        "date": "2026-08-25"
+      },
+      {
+        "kind": "wiki",
+        "title": "Jason Brennan",
+        "url": "https://en.wikipedia.org/wiki/Jason_Brennan",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Voting Correctly",
+        "url": "https://www.cambridge.org/core/product/identifier/S0003055400210988/type/journal_article",
+        "from": "American Political Science Review",
+        "date": "1997-09"
+      },
+      {
+        "kind": "study",
+        "title": "Compulsory Voting, Turnout, and Government Spending: Evidence from Austria",
+        "url": "https://www.nber.org/papers/w22221",
+        "from": "NBER",
+        "date": "2016-05"
+      },
+      {
+        "kind": "law",
+        "title": "Voting Rights Act (1965)",
+        "url": "https://www.archives.gov/milestone-documents/voting-rights-act",
+        "from": "US National Archives"
+      },
+      {
+        "kind": "read",
+        "title": "The Ethics and Rationality of Voting",
+        "url": "https://plato.stanford.edu/entries/voting/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      }
+    ]
+  },
+  "voting-4": {
+    "about": "Voters judge two things at once: what candidates want to do, and what they are like as people. Sometimes the two pull apart, and you have to decide which one weighs more.",
+    "origin": "People have long held their noses and voted. In France in 2002, a poster told voters to choose “the crook, not the fascist”, and Jacques Chirac won with 82%.[5] In 2024, Pope Francis advised American Catholics to choose the “lesser evil” of two candidates.[6]",
+    "agree": "You are hiring somebody to do a job, not choosing a friend. Laws on taxes, schools and health touch millions of lives, long after a rude remark is forgotten. Charm without good plans helps nobody.",
+    "disagree": "Plans change, and nobody knows what crisis will come. Then you depend on the person’s honesty and judgment. If you dislike them because you do not trust them, their promises are worth little too.",
+    "facts": "In a US survey in February 2020, 80% of Republicans agreed with Donald Trump on many or nearly all issues, but only 31% liked how he behaved as president.[2] In 2017, 65% of Americans who disapproved of him gave his character as the reason, and 16% his policies.[3] With Barack Obama in 2009, it was mostly policies.[3] Two researchers argued in 2016 that plans and identity compete in a voter’s mind.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Issue voting",
+        "url": "https://en.wikipedia.org/wiki/Issue_voting",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Few Americans Express Positive Views of Trump’s Conduct in Office",
+        "url": "https://www.pewresearch.org/politics/2020/03/05/few-americans-express-positive-views-of-trumps-conduct-in-office/",
+        "from": "Pew Research Center",
+        "date": "2020-03-05"
+      },
+      {
+        "kind": "data",
+        "title": "Trump Disapproval Rooted in Character Concerns",
+        "url": "https://news.gallup.com/poll/214091/trump-disapproval-rooted-character-concerns.aspx",
+        "from": "Gallup",
+        "date": "2017-07-13"
+      },
+      {
+        "kind": "study",
+        "title": "Issues or Identity? Cognitive Foundations of Voter Choice",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5120865",
+        "from": "Trends in Cognitive Sciences",
+        "date": "2016"
+      },
+      {
+        "kind": "wiki",
+        "title": "2002 French presidential election",
+        "url": "https://en.wikipedia.org/wiki/2002_French_presidential_election",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Pope Francis urges Catholics to pick ‘lesser evil’ between Trump and Harris",
+        "url": "https://www.bbc.com/news/articles/crkdmdg78jgo",
+        "from": "BBC News",
+        "date": "2024-09-13"
+      },
+      {
+        "kind": "news",
+        "title": "A slice of voters explain why they’re wavering on Harris and Trump",
+        "url": "https://www.nbcnews.com/politics/2024-election/slice-voters-explain-wavering-harris-trump-rcna178535",
+        "from": "NBC News",
+        "date": "2024-11-04"
+      }
+    ]
+  },
+  "voting-5": {
+    "about": "In some countries, adults have to vote or give a good reason why they did not. Whoever stays away may have to pay a fine. You can still hand in an empty ballot, because the vote is secret.",
+    "origin": "Belgium was one of the first countries to make voting a duty, in the 1890s.[3] Argentina followed in 1914 and Australia in 1924.[3] Others have dropped it again, such as the Netherlands in 1967.[1] Chile ended it in 2012 and brought it back ten years later.[4]",
+    "agree": "Taxes and jury service are duties, and so is this. If everybody votes, politicians have to care about the poor and the young as well, who otherwise often stay home. The result then speaks for the whole country.",
+    "disagree": "A free person may also choose to stay silent. Forcing people who do not care brings careless votes and hides how unhappy they are. Parties should have to win voters over, not have them delivered by law.",
+    "facts": "In early 2026, 21 countries had such laws, but many did not enforce them.[1] In Chile, turnout rose from about 47% in 2021 to 85% in 2025.[4] In Australia in 2025 it was about 90%, and about 5.5% of ballots were invalid.[5] The effect on politics is less clear. A Swiss study found up to 20 points more support for left-wing policies in referendums,[7] and an Austrian one found no change in results.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Compulsory voting",
+        "url": "https://en.wikipedia.org/wiki/Compulsory_voting",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Chile elects far-right José Antonio Kast as next president",
+        "url": "https://www.bbc.com/news/articles/c0kde07lvvro",
+        "from": "BBC News",
+        "date": "2025-12-15"
+      },
+      {
+        "kind": "read",
+        "title": "Compulsory Voting",
+        "url": "https://www.idea.int/data-tools/data/voter-turnout/compulsory-voting",
+        "from": "International IDEA"
+      },
+      {
+        "kind": "wiki",
+        "title": "2025 Chilean general election",
+        "url": "https://en.wikipedia.org/wiki/2025_Chilean_general_election",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Participation in the 2025 federal election",
+        "url": "https://www.aec.gov.au/election/fe25/participation-rates.htm",
+        "from": "Australian Electoral Commission",
+        "date": "2025"
+      },
+      {
+        "kind": "study",
+        "title": "Compulsory Voting, Turnout, and Government Spending: Evidence from Austria",
+        "url": "https://www.nber.org/papers/w22221",
+        "from": "NBER",
+        "date": "2016-05"
+      },
+      {
+        "kind": "study",
+        "title": "Does compulsory voting increase support for leftist policy?",
+        "url": "https://researchonline.lse.ac.uk/id/eprint/68646/",
+        "from": "LSE Research Online",
+        "date": "2015-10"
+      }
+    ]
+  },
+  "voting-6": {
+    "about": "In some places you show a passport, driver’s license or other ID at the polling station. In others you give your name and address, and staff find you on the list of voters.",
+    "origin": "In U.S. states, rules on showing some ID go back to 1950.[5] None insisted on a photo before 2006, and Indiana was the first to do so.[5] The Supreme Court allowed that in 2008.[1] In England, voters had to bring photo ID for the first time at the local elections of May 2023.[4]",
+    "agree": "Without a check, somebody could vote in another person’s name, and nobody would notice. We show ID to board a plane or pick up a parcel. Doing it for something as important as an election helps everybody trust the result.",
+    "disagree": "Voting is a right, and not everybody has the right papers. Those without them are often poor, old or disabled. Pretending to be another voter is very rare, so the rule may keep out far more real voters than cheats.",
+    "facts": "By one count, 176 countries and territories asked for photo ID in 2021.[1] A study of U.S. elections from 2008 to 2018 found that strict ID laws lowered neither turnout nor fraud.[3] A government study of 2012 did find lower turnout in Kansas and Tennessee.[6] In England in 2023, about 14,000 people, 0.25% of those who came, could not vote for lack of ID.[4] A bill to require photo ID across the U.S. failed in the Senate in June 2026.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Voter identification laws",
+        "url": "https://en.wikipedia.org/wiki/Voter_identification_laws",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Republicans’ sweeping election overhaul fails in the Senate",
+        "url": "https://www.npr.org/2026/06/04/nx-s1-5751145/save-act-senate-vote-trump",
+        "from": "NPR",
+        "date": "2026-06-04"
+      },
+      {
+        "kind": "study",
+        "title": "Strict ID Laws Don’t Stop Voters: Evidence from a U.S. Nationwide Panel, 2008–2018",
+        "url": "https://www.nber.org/papers/w25522",
+        "from": "NBER",
+        "date": "2019-02"
+      },
+      {
+        "kind": "news",
+        "title": "ID rules stopped 14,000 people voting, watchdog finds",
+        "url": "https://www.bbc.co.uk/news/uk-politics-65988959",
+        "from": "BBC News",
+        "date": "2023-06-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "Voter identification laws in the United States",
+        "url": "https://en.wikipedia.org/wiki/Voter_identification_laws_in_the_United_States",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Elections: Issues Related to State Voter Identification Laws",
+        "url": "https://www.gao.gov/products/GAO-14-634",
+        "from": "U.S. GAO",
+        "date": "2015-02-27"
+      }
+    ]
+  },
+  "voting-7": {
+    "about": "In a big election, one ballot decides the result only if everything else is a tie. But the result is made of nothing except single ballots, and it can also matter how clearly somebody wins.",
+    "origin": "The French thinker Condorcet wrote in 1793 that among very many voters, each has very little influence.[1] In 1957 the economist Anthony Downs asked why anybody takes the trouble to vote at all.[1] This puzzle is called the paradox of voting.",
+    "agree": "Elections with millions of voters are almost never decided by a single ballot. If you had stayed at home, the same person would have won. An hour spent helping a neighbor or a good cause changes more.",
+    "disagree": "Every result is made of single votes. If all who think theirs is too small stay at home, others decide for them. Some races are very close, and a clear or narrow win also tells leaders how much support they have.",
+    "facts": "For the U.S. presidential election of 2008, researchers put the chance that one vote would decide it at 1 in 60 million on average.[3] In a few close states it was 1 in 10 million.[3] Smaller races can be closer. In 2025, a seat in Canada’s parliament was won by one vote.[2] The top court annulled that result in 2026 over a misprinted envelope.[2] In Virginia, a tie in 2017 was settled by drawing lots, which decided who controlled the chamber.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Downs’ paradox of voting",
+        "url": "https://en.wikipedia.org/wiki/Downs'_paradox_of_voting",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Supreme Court nullifies Liberal single-vote election win in Montreal-area riding",
+        "url": "https://www.cbc.ca/news/politics/terrebonne-tatiana-auguste-supreme-court-result-9.7088850",
+        "from": "CBC News",
+        "date": "2026-02-13"
+      },
+      {
+        "kind": "study",
+        "title": "What is the probability your vote will make a difference?",
+        "url": "https://www.nber.org/papers/w15220",
+        "from": "NBER",
+        "date": "2009-08"
+      },
+      {
+        "kind": "read",
+        "title": "The Ethics and Rationality of Voting",
+        "url": "https://plato.stanford.edu/entries/voting/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+        "kind": "wiki",
+        "title": "2017 Virginia House of Delegates election",
+        "url": "https://en.wikipedia.org/wiki/2017_Virginia_House_of_Delegates_election",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "voting-8": {
+    "about": "Choosing leaders by lot instead of by election is called sortition. Juries in court are often picked that way. A citizens’ assembly does the same for politics: people drawn by lot hear experts, talk and make proposals.",
+    "origin": "In ancient Athens, most officials were drawn by lot, for one year at a time. Only male citizens over 30 could take part.[1] Modern thinkers have taken the idea up again. In 2014 the philosopher Alexander Guerrero proposed a “lottocracy” in place of elected parliaments.[4]",
+    "agree": "They would know everyday life, and look more like the country than politicians do. They need no donors and no campaign, and do not have to think about the next election. With time and good advice, ordinary people judge well.",
+    "disagree": "Running a country takes experience, and a lottery does not ask who is able or willing. Voters could not remove those who do badly. Beginners might also lean too much on the officials and experts who advise them.",
+    "facts": "Modern assemblies drawn by lot mostly give advice, so how well one would run a whole country is untested. In Ireland, one proposed ending the constitutional ban on abortion, and 66% of voters agreed in 2018.[5] In France, 150 citizens made 149 climate proposals, and the government’s bill of 2021 took up about 40%.[3] They are not a perfect mirror of the people: sometimes fewer than 10% of those invited are willing to come.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Sortition",
+        "url": "https://en.wikipedia.org/wiki/Sortition",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Citizens’ group pledges big ideas to reform CT property tax",
+        "url": "https://ctmirror.org/2026/09/04/citizens-group-pledges-big-ideas-to-reform-ct-property-tax/",
+        "from": "CT Mirror",
+        "date": "2026-09-04"
+      },
+      {
+        "kind": "news",
+        "title": "France’s citizen climate assembly: A failed experiment?",
+        "url": "https://www.dw.com/en/frances-citizen-climate-assembly-a-failed-experiment/a-56528234",
+        "from": "DW",
+        "date": "2021-02-16"
+      },
+      {
+        "kind": "opinion",
+        "title": "How the ancient Greeks kept ruthless narcissists from capturing their democracy",
+        "url": "https://theconversation.com/how-the-ancient-greeks-kept-ruthless-narcissists-from-capturing-their-democracy-and-what-modern-politics-could-learn-from-them-208042",
+        "from": "The Conversation",
+        "date": "2023-06-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "Thirty-sixth Amendment of the Constitution of Ireland",
+        "url": "https://en.wikipedia.org/wiki/Thirty-sixth_Amendment_of_the_Constitution_of_Ireland",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "opinion",
+        "title": "Reflections on the representativeness of citizens’ assemblies and similar innovations",
+        "url": "https://democracyspot.net/2023/02/22/reflections-on-the-representativeness-of-citizens-assemblies-and-similar-innovations/",
+        "from": "DemocracySpot",
+        "date": "2023-02-22"
+      },
+      {
+        "kind": "video",
+        "title": "Citizens Assembly Press Conference",
+        "url": "https://www.youtube.com/watch?v=NPp-IzmT7-0",
+        "from": "Connecticut Conference of Municipalities",
+        "date": "2026-10-27"
+      }
+    ]
+  },
+  "voting-9": {
+    "about": "Under proportional representation, a party with a fifth of the votes gets about a fifth of the seats. In other systems, each district elects only the candidate with the most votes, and votes for all the others win nothing.",
+    "origin": "The French politician Mirabeau already spoke for the idea in 1789, and Denmark first used an early form in 1855.[1] In 1899 Belgium became the first country to choose its national parliament in this way.[6]",
+    "agree": "Every vote should count the same, wherever you live. It is unfair if a party gets most of the seats with a third of the votes, while millions who chose another party have almost nobody to speak for them.",
+    "disagree": "Then one party rarely wins alone. After the election, parties bargain over who governs, and a small one can get a lot of power. With one winner in each district, you know who speaks for you and whom to vote out.",
+    "facts": "The most common proportional system, party lists, is used in 85 countries.[1] In the United Kingdom, with one winner per district, Labour won 34% of the votes and about 64% of the seats in 2024.[2] Reform UK won 14% and 1%.[2] New Zealand’s proportional vote of November 2026 gave no side a majority, and talks were still going on in mid-December.[5] In a test in four European countries, voters were happier with proportional results.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Proportional representation",
+        "url": "https://en.wikipedia.org/wiki/Proportional_representation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Large gap between vote share and MPs hits Reform and Greens",
+        "url": "https://www.bbc.co.uk/news/articles/c886pl6ldy9o",
+        "from": "BBC News",
+        "date": "2024-07-05"
+      },
+      {
+        "kind": "opinion",
+        "title": "Skepticism About Proportional Representation for Congress",
+        "url": "https://illinoislawreview.org/print/vol-2024-no-5/skepticism-about-proportional-representation-for-congress/",
+        "from": "University of Illinois Law Review",
+        "date": "2024-11-19"
+      },
+      {
+        "kind": "study",
+        "title": "Voters dislike disproportionality in electoral systems – even when it benefits the party they support",
+        "url": "https://blogs.lse.ac.uk/politicsandpolicy/voters-dislike-disproportionality-in-electoral-systems/",
+        "from": "LSE",
+        "date": "2020-01-29"
+      },
+      {
+        "kind": "wiki",
+        "title": "2026 New Zealand general election",
+        "url": "https://en.wikipedia.org/wiki/2026_New_Zealand_general_election",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Why did Belgium adopt proportional representation?",
+        "url": "https://www.electoral-reform.org.uk/why-did-belgium-adopt-proportional-representation/",
+        "from": "Electoral Reform Society"
+      }
+    ]
+  }
+}

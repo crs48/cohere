@@ -1,0 +1,488 @@
+{
+  "ai-governance-1": {
+    "about": "AI can make pictures and videos that look like real recordings. A label can be a note that people see, or a hidden mark in the file that phones and websites can read.",
+    "origin": "Fake videos made with AI got the name “deepfakes” in late 2017, after a Reddit user who shared them.[1] As the tools became easier to use, lawmakers began to ask for labels. China made them compulsory for such content in January 2023.[6]",
+    "agree": "People decide what to believe, buy and vote for by what they see. They deserve to know whether a camera recorded it or a computer made it up. A label tells them that without banning anything.",
+    "disagree": "Those who want to deceive will simply leave the label off, and then people may trust the unlabeled fake even more. And a label on every harmless cartoon or retouched photo soon means nothing.",
+    "facts": "China has required labels on AI content since September 2025.[2] In the European Union, a duty to disclose deepfakes has applied since August 2026.[3] In a 2025 survey, 76% of Americans found it very or extremely important to be able to tell AI content from human work.[4] In an experiment with 877 Instagram users in Germany, labels made people doubt the marked images, but trust unmarked ones slightly more.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Deepfake",
+        "url": "https://en.wikipedia.org/wiki/Deepfake",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "China’s top social media platforms take steps to comply with new AI content labeling rules",
+        "url": "https://siliconangle.com/2025/09/01/chinas-top-social-media-platforms-take-steps-comply-new-ai-content-labeling-rules/",
+        "from": "SiliconANGLE",
+        "date": "2025-09-01"
+      },
+      {
+        "kind": "read",
+        "title": "Not Delayed, Not Deferred: EU AI Act Transparency Obligations Are Now in Force",
+        "url": "https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force",
+        "from": "Goodwin",
+        "date": "2026-08-03"
+      },
+      {
+        "kind": "data",
+        "title": "How Americans View AI and Its Impact on People and Society",
+        "url": "https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/",
+        "from": "Pew Research Center",
+        "date": "2025-09-17"
+      },
+      {
+        "kind": "read",
+        "title": "Does labelling AI content make users more sceptical?",
+        "url": "https://www.hertie-school.org/en/news/detail/content/does-labelling-ai-content-make-users-more-sceptical",
+        "from": "Hertie School"
+      },
+      {
+        "kind": "read",
+        "title": "China to Regulate Deep Synthesis (Deepfake) Technology from 2023",
+        "url": "https://www.china-briefing.com/news/china-to-regulate-deep-synthesis-deep-fake-technology-starting-january-2023",
+        "from": "China Briefing",
+        "date": "2022-12-20"
+      }
+    ]
+  },
+  "ai-governance-2": {
+    "about": "Strict rules can mean safety tests, paperwork, bans on some uses and high fines. The worry is that companies then build their AI somewhere else. The hope is that people trust AI more when it is checked.",
+    "origin": "The European Union’s AI Act, in force since August 2024, made this a big question.[1] A month later, a report on Europe’s economy by Mario Draghi, once Italy’s prime minister, said that EU rules hold back growth and that the AI Act should be simpler.[2]",
+    "agree": "Rules cost time and money, and small young companies feel that most. While they fill in forms, rivals in other countries build and learn. A country that falls behind then has to buy its AI from abroad.",
+    "disagree": "Clear rules build trust, and people use what they trust. Companies can plan better when they know the limits. Repairing harm later can cost a country more than preventing it.",
+    "facts": "The evidence is young and mixed. A 2026 study comparing the European Union with US states found no clear drop in venture investment when the AI Act was passed, but a large one once its first duties applied.[3] After Europe’s privacy law of 2018, US investors made fewer deals there, but a study found no clear drop among European investors.[4] In 2026, the EU put off its rules for high-risk AI to December 2027 and later.[1]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Artificial Intelligence Act",
+        "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "America and Europe have taken different routes on trying to ‘control AI.’ The results are stark",
+        "url": "https://fortune.com/2026/03/31/america-europe-control-ai-draghi",
+        "from": "Fortune",
+        "date": "2026-03-31"
+      },
+      {
+        "kind": "study",
+        "title": "AI Regulation and Venture Capital Investment",
+        "url": "https://aisel.aisnet.org/icis2026/policy/policy/9/",
+        "from": "ICIS 2026 Proceedings",
+        "date": "2026"
+      },
+      {
+        "kind": "study",
+        "title": "Privacy Regulation and Transatlantic Venture Investment",
+        "url": "https://www.nber.org/digest/202509/privacy-regulation-and-transatlantic-venture-investment",
+        "from": "NBER",
+        "date": "2025-09"
+      },
+      {
+        "kind": "video",
+        "title": "Can regulating artificial intelligence suppress innovation? | Inside Story",
+        "url": "https://www.youtube.com/watch?v=yKifoaI-l7E",
+        "from": "Al Jazeera English",
+        "date": "2023-06-14"
+      },
+      {
+        "kind": "opinion",
+        "title": "The EU’s AI Power Play: Between Deregulation and Innovation",
+        "url": "https://carnegieendowment.org/europe/research/2025/05/the-eus-ai-power-play-between-deregulation-and-innovation",
+        "from": "Carnegie Europe",
+        "date": "2025-05-20"
+      },
+      {
+        "kind": "post",
+        "title": "Ursula von der Leyen on finding the balance between AI’s potential and its regulation",
+        "url": "https://x.com/vonderleyen/status/2112996077507133775",
+        "from": "Ursula von der Leyen on X",
+        "date": "2026-10-21"
+      }
+    ]
+  },
+  "ai-governance-3": {
+    "about": "Someone might use an AI to cheat, threaten or hurt others. The person who did it can be punished. The question is whether the company that made the tool also has to answer for it, and perhaps pay.",
+    "origin": "The idea grew out of rules for faulty goods. In 1963, California’s top court held that a maker can be liable for a defective product even without being at fault.[1] In 2022, the European Commission proposed a special law on liability for AI, which was withdrawn in 2025.[2]",
+    "agree": "The builders know their AI best, earn money with it and can put safeguards in. If they never have to pay for foreseeable harm, they have less reason to prevent it, and the victims are left alone.",
+    "disagree": "Whoever chooses to do harm is to blame, not the toolmaker. We do not blame a carmaker for a bank robber’s getaway. Builders cannot foresee every misuse, and fear of lawsuits could keep useful tools away.",
+    "facts": "In the European Union, makers can be liable for defects in software, including AI, that is put on the market from December 9, 2026.[3] That concerns faulty products, not every misuse. Since 2026, builders sued in California cannot defend themselves by saying that the AI acted on its own.[5] In US lawsuits over deaths that were still open in December 2026, families called ChatGPT a defective product.[4] Its maker OpenAI said it is a service.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Product liability",
+        "url": "https://en.wikipedia.org/wiki/Product_liability",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "The Withdrawal of the AI Liability Directive: A Critical Reflection on AI Liability in the EU",
+        "url": "https://www.maastrichtuniversity.nl/blog/2025/02/withdrawal-ai-liability-directive-critical-reflection-ai-liability-eu",
+        "from": "Maastricht University",
+        "date": "2025-02"
+      },
+      {
+        "kind": "law",
+        "title": "Defective products – liability",
+        "url": "https://eur-lex.europa.eu/EN/legal-content/summary/defective-products-liability.html",
+        "from": "EUR-Lex"
+      },
+      {
+        "kind": "news",
+        "title": "Families Suing OpenAI Over Deaths Take Their Fight to a San Francisco Courtroom",
+        "url": "https://www.kqed.org/news/12110790/families-suing-openai-over-deaths-take-their-fight-to-a-san-francisco-courtroom",
+        "from": "KQED",
+        "date": "2026-12-01"
+      },
+      {
+        "kind": "read",
+        "title": "California Eliminates the “Autonomous AI” Defense: What AB 316 Means for AI Deployers",
+        "url": "https://ourtake.bakerbotts.com/post/102m29i",
+        "from": "Baker Botts",
+        "date": "2026-01-20"
+      },
+      {
+        "kind": "opinion",
+        "title": "Balancing market innovation incentives and regulation in AI: Challenges and opportunities",
+        "url": "https://www.brookings.edu/articles/balancing-market-innovation-incentives-and-regulation-in-ai-challenges-and-opportunities",
+        "from": "Brookings",
+        "date": "2024-09-24"
+      }
+    ]
+  },
+  "ai-governance-4": {
+    "about": "Chatbots can draft a legal text in seconds. But a law also settles who gets what, and people disagree about what is fair. An AI learns from texts that people wrote, and people choose how it is built.",
+    "origin": "In 2018, the researcher César Hidalgo suggested in a TED talk that citizens could have personal AI helpers take part in decisions in place of politicians.[1] In 2023, the city of Porto Alegre in Brazil passed a rule on water meters that ChatGPT had written.[2]",
+    "agree": "An AI does not need votes, donations or friends in high places. It can read every law and study, compare what worked elsewhere, and look at how a rule would treat each group of people.",
+    "disagree": "Fairness is a choice about values, and people should make it for themselves. An AI can carry the bias of its data and its makers. And nobody can vote it out or ask it to answer for a bad law.",
+    "facts": "In a 2021 survey, 51% of Europeans liked the idea of giving some seats in parliament to an AI.[3] In Spain 66% were for it, and in the United Kingdom 69% were against.[3] In 2025, the United Arab Emirates announced that AI would help write its laws.[4] Porto Alegre’s council passed its AI-written rule unanimously, without knowing who wrote it.[2] Such cases show that AI can draft a law. They do not show whether its laws are fairer.",
+    "links": [
+      {
+        "kind": "video",
+        "title": "A bold idea to replace politicians",
+        "url": "https://www.ted.com/talks/cesar_hidalgo_a_bold_idea_to_replace_politicians",
+        "from": "TED",
+        "date": "2018-04"
+      },
+      {
+        "kind": "news",
+        "title": "Politicians in a city in Brazil passed a law secretly written by ChatGPT - and it’s causing uproar",
+        "url": "https://malaysia.news.yahoo.com/politicians-city-brazil-passed-law-114758112.html",
+        "from": "Yahoo News Malaysia",
+        "date": "2023-12-03"
+      },
+      {
+        "kind": "news",
+        "title": "More than half of Europeans want to replace lawmakers with AI, study says",
+        "url": "https://www.cnbc.com/2021/05/27/europeans-want-to-replace-lawmakers-with-ai.html",
+        "from": "CNBC",
+        "date": "2021-05-27"
+      },
+      {
+        "kind": "opinion",
+        "title": "AI-Generated Law Isn’t Necessarily a Terrible Idea",
+        "url": "https://www.schneier.com/essays/archives/2025/05/ai-generated-law-isnt-necessarily-a-terrible-idea.html",
+        "from": "Schneier on Security",
+        "date": "2025-05-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "Government by algorithm",
+        "url": "https://en.wikipedia.org/wiki/Government_by_algorithm",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Can AI systems be trusted to write our laws?",
+        "url": "https://www.raconteur.net/technology/what-happens-when-ai-writes-our-laws",
+        "from": "Raconteur",
+        "date": "2025-07-15"
+      }
+    ]
+  },
+  "ai-governance-5": {
+    "about": "Many lenders let a computer work out how likely you are to pay a loan back. Some of these systems are so tangled that even the people who use them cannot easily say why somebody was refused.",
+    "origin": "A United States law that dates from 1974 makes lenders tell people the specific reasons for a refusal.[2] In 2022, a US agency said that this covers algorithms too.[2] It withdrew that guidance in 2025.[6] In Europe, privacy rules from 1995 already let people learn the logic behind automatic decisions.[1]",
+    "agree": "A loan can decide whether you get a home or start a business. A person can listen, spot a mistake in your data and put it right. Being turned away by a machine that nobody can question feels helpless.",
+    "disagree": "What matters is a clear and true reason, and a good letter or screen can give that at once. The employee may only read out what the computer says. More staff time also makes loans slower and more expensive.",
+    "facts": "Since November 2026, a European Union law on consumer credit lets people ask for a human to review the decision when a computer has assessed them.[3] In 2025, the EU’s top court said that people must get an explanation they can understand, not just a formula.[4] In the United States, the law still says that a low score alone is not reason enough.[1] In a 2026 survey there, three out of four borrowers wanted a human involved in loan approvals.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Right to explanation",
+        "url": "https://en.wikipedia.org/wiki/Right_to_explanation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "CFPB won’t let lenders hide behind algorithms",
+        "url": "https://www.bankingdive.com/news/cfpb-wont-let-lenders-hide-behind-algorithms/624546/",
+        "from": "Banking Dive",
+        "date": "2022-05-27"
+      },
+      {
+        "kind": "news",
+        "title": "Better protected for your next credit application",
+        "url": "https://commission.europa.eu/news-and-media/news/better-protected-your-next-credit-application-2026-11-20_en",
+        "from": "European Commission",
+        "date": "2026-11-20"
+      },
+      {
+        "kind": "read",
+        "title": "Explaining credit scores – the European Court of Justice rules on automated credit assessments",
+        "url": "https://safe-frankfurt.de/news-latest/safe-finance-blog/details/explaining-credit-scores-the-european-court-of-justice-rules-on-automated-credit-assessments.html",
+        "from": "SAFE Finance Blog",
+        "date": "2025"
+      },
+      {
+        "kind": "data",
+        "title": "Consumer Lending Radar 2026: AI Ambition Meets Consumer Reality",
+        "url": "https://www.pwc.com/us/en/industries/banking-capital-markets/consumer-finance/consumer-lending-radar.html",
+        "from": "PwC",
+        "date": "2026"
+      },
+      {
+        "kind": "law",
+        "title": "Withdrawn Guidance",
+        "url": "https://www.consumerfinance.gov/compliance/guidance/withdrawn-guidance/",
+        "from": "Consumer Financial Protection Bureau"
+      },
+      {
+        "kind": "video",
+        "title": "The era of blind faith in big data must end",
+        "url": "https://www.ted.com/talks/cathy_o_neil_the_era_of_blind_faith_in_big_data_must_end",
+        "from": "TED",
+        "date": "2017"
+      }
+    ]
+  },
+  "ai-governance-6": {
+    "about": "Somebody has to decide what AI may do, how it is tested and when it is safe enough. The companies that build it can set their own rules, or elected governments can set rules that everybody must follow.",
+    "origin": "In 2023, seven tech companies promised the White House to develop AI safely, with no clear way to hold them to it.[1] In September 2026, leaders of six tech companies signed a new voluntary pledge there.[2] Such promises made people ask who should be in charge.",
+    "agree": "The people who build AI understand it best and can fix a problem in days, while a law takes years. A company that harms its customers loses them. Politicians often know little about the technology, and some would misuse the power.",
+    "disagree": "Companies have to earn money and beat their rivals, so safety can come second. Voters can remove a bad government, but not the head of a company. A promise that nobody can enforce is easy to break when it gets expensive.",
+    "facts": "In a 2026 Pew survey in the United States, 67% had little or no confidence that the government could regulate AI well.[3] For companies developing it responsibly, that was 59%.[3] Trust differs widely. In Pakistan and Bangladesh, about eight in ten trusted their own government with this in 2026.[4] A study of 16 companies found that, on average, they met 53% of its measures for the promises to the White House.[5]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "The White House and big tech companies release commitments on managing AI",
+        "url": "https://www.npr.org/2023/07/21/1188831773/the-whitehouse-and-big-tech-companies-release-commitments-on-managing-ai",
+        "from": "NPR",
+        "date": "2023-07-21"
+      },
+      {
+        "kind": "news",
+        "title": "Trump, tech bosses sign voluntary pact pledging ‘robust’ AI safeguards",
+        "url": "https://www.aljazeera.com/news/2026/09/29/trump-top-tech-firms-sign-accord-to-self-police-ai-development",
+        "from": "Al Jazeera",
+        "date": "2026-09-29"
+      },
+      {
+        "kind": "news",
+        "title": "Half of Americans now use AI chatbots, but 40% think AI will make society worse",
+        "url": "https://thenextweb.com/news/pew-research-americans-ai-chatbot-skepticism-regulation-distrust-2026",
+        "from": "The Next Web",
+        "date": "2026-06-17"
+      },
+      {
+        "kind": "news",
+        "title": "Pew survey finds China leads U.S. and EU in trust to regulate AI",
+        "url": "https://www.fingerlakes1.com/2026/09/18/pew-survey-finds-china-leads-u-s-and-eu-in-trust-to-regulate-ai/",
+        "from": "Fingerlakes1.com",
+        "date": "2026-09-18"
+      },
+      {
+        "kind": "study",
+        "title": "Do AI Companies Make Good on Voluntary Commitments to the White House?",
+        "url": "https://arxiv.org/abs/2508.08345",
+        "from": "arXiv",
+        "date": "2025"
+      },
+      {
+        "kind": "read",
+        "title": "AI companies commit to self-regulation, a strategy with a mixed track record",
+        "url": "https://www.csmonitor.com/USA/Society/2026/1021/artificial-intelligence-self-regulation-trump-accord",
+        "from": "The Christian Science Monitor",
+        "date": "2026-10-21"
+      },
+      {
+        "kind": "wiki",
+        "title": "Regulation of artificial intelligence",
+        "url": "https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "ai-governance-7": {
+    "about": "An AI made in one country can be used almost anywhere, but each country writes its own rules for it. The idea here is a single set of rules for all, a little like the rules that let planes fly safely between countries.",
+    "origin": "A world board to regulate AI was suggested as early as 2017.[1] In 2023, the AI researcher Gary Marcus used a TED talk to call for a global, nonprofit organization to do it.[6] In 2025, the members of the United Nations agreed to hold talks on AI rules every year.[2]",
+    "agree": "AI does not stop at borders, and neither does the harm it can do. If one country is strict and another is lax, risky work simply moves. Shared rules would protect everybody and stop a race in which safety loses.",
+    "disagree": "Countries differ in their values, laws and needs, and people should decide for themselves at home. One set of rules could be written by the most powerful, or be too weak to help. Trying different rules shows what works.",
+    "facts": "In July 2026, 163 countries joined the first yearly UN talks on AI rules, which are not meant to end in binding agreements.[2] The United States had rejected global governance of AI in 2025.[3] In 2026, 29 countries, among them China, Russia and Brazil, agreed to found an AI organization of their own.[4] A treaty on AI and human rights, drawn up in Europe but open to others, had 21 signatories by June 2026.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Regulation of artificial intelligence",
+        "url": "https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "FAQ: Global Dialogue on AI Governance",
+        "url": "https://www.un.org/global-dialogue-ai-governance/en/faq",
+        "from": "United Nations"
+      },
+      {
+        "kind": "news",
+        "title": "U.S. rejects international AI oversight at U.N. General Assembly",
+        "url": "https://www.nbcnews.com/tech/tech-news/us-rejects-international-ai-oversight-un-general-assembly-rcna233478",
+        "from": "NBC News",
+        "date": "2025-09-27"
+      },
+      {
+        "kind": "news",
+        "title": "World AI Cooperation Organization founded in Shanghai",
+        "url": "https://thenextweb.com/news/china-world-ai-cooperation-organization-waico-signed",
+        "from": "The Next Web",
+        "date": "2026-07-16"
+      },
+      {
+        "kind": "law",
+        "title": "Albania Signs the Council of Europe’s Framework Convention on Artificial Intelligence",
+        "url": "https://www.coe.int/web/artificial-intelligence/-/albania-signs-the-council-of-europe-s-framework-convention-on-artificial-intelligence-1",
+        "from": "Council of Europe",
+        "date": "2026-06"
+      },
+      {
+        "kind": "video",
+        "title": "The urgent risks of runaway AI — and what to do about them",
+        "url": "https://www.ted.com/talks/gary_marcus_the_urgent_risks_of_runaway_ai_and_what_to_do_about_them",
+        "from": "TED",
+        "date": "2023"
+      },
+      {
+        "kind": "post",
+        "title": "Anton Leicht on why binding world rules for AI are unlikely to come early",
+        "url": "https://x.com/anton_d_leicht/status/1906719729626251646",
+        "from": "Anton Leicht on X",
+        "date": "2025-03-31"
+      }
+    ]
+  },
+  "ai-governance-8": {
+    "about": "Cameras film people as they walk by, and AI compares each face with a list of people the police are looking for. If it finds a match, officers can stop that person. Everybody who passes is scanned, not only suspects.",
+    "origin": "In January 2001, police in Tampa, Florida, had faces scanned at the Super Bowl to look for criminals.[1] British police have tried live face scanning at public events since 2015.[1] In April 2026, a court in London found the rules of the city’s police for it lawful, and a man who had sued said he would appeal.[3]",
+    "agree": "It finds people wanted for rape or violence whom officers would walk right past. It can also help to find missing people. An officer still checks each match, and whoever is not on the list just walks on.",
+    "disagree": "It treats everybody in the street like a suspect. A wrong match can get an innocent person stopped. If people know that they can be recognized anywhere, some will stay away from protests, and the list can grow.",
+    "facts": "London’s police count 1,680 arrests with it in the year to September 2026.[2] They report 16 false alerts among about 5.8 million faces, nine of them for Black people.[2] In a 2026 Ipsos poll in England and Wales, 64% supported more vans with such cameras and 17% were against.[5] The European Union bans live scanning by police in public, except for narrow purposes such as finding suspects of serious crimes, normally with prior approval.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Facial recognition system",
+        "url": "https://en.wikipedia.org/wiki/Facial_recognition_system",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "UK proposes LFR on public transit as part of crackdown on ‘antisocial behavior’",
+        "url": "https://www.biometricupdate.com/202612/uk-proposes-lfr-on-public-transit-as-part-of-crackdown-on-antisocial-behavior",
+        "from": "Biometric Update",
+        "date": "2026-12-21"
+      },
+      {
+        "kind": "news",
+        "title": "High Court approves Met Police",
+        "url": "https://www.theregister.com/2026/04/22/high_court_gives_thumbs_up/",
+        "from": "The Register",
+        "date": "2026-04-22"
+      },
+      {
+        "kind": "law",
+        "title": "AI Act, Article 5: Prohibited AI practices",
+        "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5",
+        "from": "European Commission"
+      },
+      {
+        "kind": "data",
+        "title": "Public back the use of facial recognition for safer streets but are sceptical about AI chatbots",
+        "url": "https://www.ipsos.com/en-uk/public-back-use-facial-recognition-safer-streets-are-sceptical-about-ai-chatbots-ipsos-poll-finds",
+        "from": "Ipsos",
+        "date": "2026-02-10"
+      },
+      {
+        "kind": "video",
+        "title": "How will the new system of facial recognition work?",
+        "url": "https://www.youtube.com/watch?v=ui3k0DpZS4s",
+        "from": "ITV News",
+        "date": "2025-08-13"
+      },
+      {
+        "kind": "read",
+        "title": "Foreseeable, But Necessary? The High Court’s Narrow Defence of Live Facial Recognition",
+        "url": "https://ohrh.law.ox.ac.uk/foreseeable-but-necessary-the-high-courts-narrow-defence-of-live-facial-recognition/",
+        "from": "Oxford Human Rights Hub",
+        "date": "2026-09-07"
+      }
+    ]
+  },
+  "ai-governance-9": {
+    "about": "New AI tools can appear every few months, while a law often takes years of drafting, debate and votes. The question is whether laws can still catch up, or whether AI will always be a step ahead of them.",
+    "origin": "In 1980, David Collingridge described a trap: early on, nobody knows what a technology will do, and later it is hard to change.[1] In 2009, Larry Downes wrote that technology grows by leaps while laws change in small steps.[1] This gap is known as the pacing problem.[1]",
+    "agree": "By the time a law is written, debated and passed, the AI it describes may be out of date. Lawmakers cannot foresee what comes next. Meanwhile people get hurt, and nobody is sure which rules apply.",
+    "disagree": "Fraud, theft and discrimination are against the law whatever tool is used. Good laws name the harm and not the gadget, so they last. Lawmakers can act fast when they want to, and slow debate prevents bad rules.",
+    "facts": "The European Union’s AI law was proposed in 2021, and was revised on the way because tools like ChatGPT did not fit it.[2] In 2026, its rules for high-risk AI were put off until December 2027 or later.[3] But the EU can also be quick. After an outcry early in 2026 over fake nude images, it banned AI tools that make them from that December.[3][4] In the United States, officials used an older law in 2024 to act on AI claims they called deceptive.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Collingridge dilemma",
+        "url": "https://en.wikipedia.org/wiki/Collingridge_dilemma",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Artificial Intelligence Act",
+        "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "EU adopts new AI rules, postpones high-risk obligations",
+        "url": "https://aa.com.tr/en/europe/eu-adopts-new-ai-rules-postpones-high-risk-obligations/3981496",
+        "from": "Anadolu Agency",
+        "date": "2026-06-29"
+      },
+      {
+        "kind": "news",
+        "title": "EU to ban AI systems generating sexualised deepfakes",
+        "url": "https://www.rte.ie/news/2026/0507/1572142-eu-deepfakes/",
+        "from": "RTÉ",
+        "date": "2026-05-07"
+      },
+      {
+        "kind": "read",
+        "title": "FTC Rolls Out Targeted AI Enforcement",
+        "url": "https://www.mofo.com/resources/insights/241008-ftc-first-ai-related-enforcement-actions",
+        "from": "Morrison Foerster",
+        "date": "2024-10-08"
+      },
+      {
+        "kind": "video",
+        "title": "AI moves fast. Here’s how the law can keep up",
+        "url": "https://www.youtube.com/watch?v=GL5ZSWQUbeM",
+        "from": "TED Institute",
+        "date": "2026-08-14"
+      },
+      {
+        "kind": "opinion",
+        "title": "The Pacing Problem, the Collingridge Dilemma & Technological Determinism",
+        "url": "https://techliberation.com/2018/08/16/the-pacing-problem-the-collingridge-dilemma-technological-determinism/",
+        "from": "Technology Liberation Front",
+        "date": "2018-08-16"
+      }
+    ]
+  }
+}

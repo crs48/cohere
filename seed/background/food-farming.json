@@ -1,0 +1,769 @@
+{
+  "food-farming-1": {
+    "about": "Good food often ends up in the trash because people buy too much or forget what is in the fridge. Growing it took land, water and work. Littering means dropping trash in public places, which many people see as shameful.",
+    "origin": "Big campaigns took on litter first. In the United States, the word “litterbug” dates from 1947, and an anti-litter group helped to spread it after 1953.[7] Wasted food has led to laws too. In 2016, France barred supermarkets from destroying unsold food and told them to donate it.[1]",
+    "agree": "Somebody worked to grow that food, and somebody else is hungry. Litter spoils a street, but wasted food uses up land and water and heats the planet. We learned to be ashamed of one, so we can learn it for the other.",
+    "disagree": "Litter lands on everybody else, while old leftovers are mostly your own loss. Families misjudge meals because life is busy, not because they do not care. Shame weighs on them, and better planning and clearer labels would do more.",
+    "facts": "The United Nations counted 1.05 billion tonnes of wasted food in 2022, and about 60% came from households.[2] In a United States survey published in 2023, 71% said they feel guilty when they throw food away.[5] Guilt may not be enough. In a 2020 study of 562 people, those who called it immoral did it less often, but did not waste less in total.[3] European Union countries must cut waste per person in shops, restaurants and homes by 30% by 2030.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Food loss and waste",
+        "url": "https://en.wikipedia.org/wiki/Food_loss_and_waste",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "With 783 million people going hungry, a fifth of all food goes to waste",
+        "url": "https://news.un.org/en/story/2024/03/1148036",
+        "from": "UN News",
+        "date": "2024-03-27"
+      },
+      {
+        "kind": "study",
+        "title": "Moral judgments of food wasting predict food wasting behavior",
+        "url": "https://researchconnect.buffalo.edu/en/publications/moral-judgments-of-food-wasting-predict-food-wasting-behavior/",
+        "from": "British Food Journal",
+        "date": "2020"
+      },
+      {
+        "kind": "video",
+        "title": "How to Turn the Tables on Food Waste | Dana Gunders | TED",
+        "url": "https://www.youtube.com/watch?v=6iqXH9RPK1w",
+        "from": "TED",
+        "date": "2024-09-13"
+      },
+      {
+        "kind": "data",
+        "title": "Helping America Solve Its Food Waste Problem",
+        "url": "https://news.gallup.com/opinion/gallup/513977/helping-america-solve-food-waste-problem.aspx",
+        "from": "Gallup",
+        "date": "2023-11-14"
+      },
+      {
+        "kind": "law",
+        "title": "Food waste reduction targets",
+        "url": "https://food.ec.europa.eu/food-safety/food-waste/eu-food-waste-relevant-legislation/food-waste-reduction-targets_en",
+        "from": "European Commission",
+        "date": "2025"
+      },
+      {
+        "kind": "wiki",
+        "title": "Litter",
+        "url": "https://en.wikipedia.org/wiki/Litter",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "food-farming-2": {
+    "about": "Lab-grown meat, also called cultivated meat, is real animal tissue. It starts with a few cells from an animal, which are fed and grow in tanks. It is not the same as a veggie burger, which is made from plants.",
+    "origin": "In 1931, the British politician Winston Churchill imagined growing only the breast or wing instead of a whole chicken.[1] The first burger made this way was cooked and tasted on live television in London in 2013.[1] In 2020, Singapore became the first country to approve such meat for sale.[1]",
+    "agree": "It is meat without the slaughter. If it tastes the same and has passed safety checks, there is little reason to refuse. It could also spare land, and lower the risk of diseases that jump from farm animals to people.",
+    "disagree": "It is new, and nobody has eaten it for decades, so long-term effects are unknown. It feels unnatural, and it could put farmers out of work. Those who want to spare animals can eat beans, and others can buy from good farms.",
+    "facts": "In a British poll in 2025, 47% of the youngest adults said they would eat it, but only 21% of baby boomers.[2] The effect on the climate is unsettled. One study found it could be far worse than beef or up to 80% better, depending on how it is made.[3] In August 2026, a vegan trade magazine reported that nobody sold it on a large scale yet.[6] Seven American states had banned it by March 2026, and a court let Florida’s ban stand.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Cultured meat",
+        "url": "https://en.wikipedia.org/wiki/Cultured_meat",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Nearly half of Gen Z say they would eat lab grown meat products, much higher than older generations",
+        "url": "https://www.ipsos.com/en-uk/nearly-half-gen-z-say-they-would-eat-lab-grown-meat-products-much-higher-older-generations",
+        "from": "Ipsos",
+        "date": "2025-06-26"
+      },
+      {
+        "kind": "study",
+        "title": "Lab-Grown Meat’s Carbon Footprint Potentially Worse Than Retail Beef",
+        "url": "https://www.ucdavis.edu/food/news/lab-grown-meat-carbon-footprint-worse-beef",
+        "from": "UC Davis",
+        "date": "2023-05-22"
+      },
+      {
+        "kind": "news",
+        "title": "Federal appeals court upholds Florida’s ban on lab-grown meat",
+        "url": "https://www.wusf.org/health-news-florida/2026-03-25/federal-appeals-court-upholds-floridas-ban-on-lab-grown-meat",
+        "from": "WUSF",
+        "date": "2026-03-25"
+      },
+      {
+        "kind": "video",
+        "title": "Lab-grown meat: We ate chicken nuggets made from a live chicken - BBC News",
+        "url": "https://www.youtube.com/watch?v=SAyYCE3vFrM",
+        "from": "BBC News",
+        "date": "2018-10-18"
+      },
+      {
+        "kind": "news",
+        "title": "Cultivated Meat in 2026: Close to a Dozen Approvals, None Yet Selling at Scale",
+        "url": "https://vegconomist.com/approvals/cultivated-meat-2026-close-dozen-approvals-none-yet-selling-at-scale",
+        "from": "vegconomist",
+        "date": "2026-08-31"
+      }
+    ]
+  },
+  "food-farming-3": {
+    "about": "On a meat-free day, a school kitchen cooks only dishes without meat, such as pasta, beans or eggs. Raising animals for meat, above all cattle, usually causes more greenhouse gases than growing plants.",
+    "origin": "During World War I, the United States asked families to keep Tuesdays meatless, to save food for the troops and for Europe.[1] In 2009, the Belgian city of Ghent started a weekly vegetarian day.[1] In France, a 2018 law brought a weekly vegetarian meal to school canteens.[2]",
+    "agree": "One day without meat is a small change that adds up over thousands of meals. Children get to know beans, lentils and new dishes. One meal that nearly everybody can eat is also simpler, whatever their religion or diet.",
+    "disagree": "What a child eats should be up to the family. For some children, school lunch is the best meal of the day, and meat is an easy source of protein and iron. If they dislike the dish, it ends up in the trash. A choice is fairer.",
+    "facts": "A study of 249 school meals in Dijon, France, found the vegetarian ones about as nutritious, with less than half the greenhouse gases.[2] In a survey in Lund, Sweden, about as many students liked climate-friendly meals as disliked them. They preferred a little less meat in recipes to more vegetarian days.[5] In December 2026, the United States government proposed more protein in school meals, which could also come from eggs, tofu or nuts.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Meatless Monday",
+        "url": "https://en.wikipedia.org/wiki/Meatless_Monday",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Nutritional quality and greenhouse gas emissions of vegetarian and non-vegetarian primary school meals",
+        "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2022.997144/full",
+        "from": "Frontiers in Nutrition",
+        "date": "2022-10-10"
+      },
+      {
+        "kind": "news",
+        "title": "More Protein, No New Money: Schools Weigh New Federal Meal Rules",
+        "url": "https://www.edweek.org/leadership/more-protein-no-new-money-schools-weigh-new-federal-meal-rules/2026/12",
+        "from": "Education Week",
+        "date": "2026-12-07"
+      },
+      {
+        "kind": "news",
+        "title": "Food fight: Meat-free school meals spark furor in France",
+        "url": "https://wjla.com/news/nation-world/food-fight-meat-free-school-meals-spark-furor-in-france",
+        "from": "Associated Press on WJLA",
+        "date": "2021-02-23"
+      },
+      {
+        "kind": "study",
+        "title": "Taste crucial to students’ support for climate-friendly school meals",
+        "url": "https://www.gu.se/en/news/taste-crucial-to-students-support-for-climate-friendly-school-meals",
+        "from": "University of Gothenburg",
+        "date": "2026-10-02"
+      },
+      {
+        "kind": "post",
+        "title": "New York politician Jessica Ramos criticizes a lunch served on the city’s Vegan Friday",
+        "url": "https://x.com/jessicaramosqns/status/1489667540699729921",
+        "from": "Jessica Ramos on X",
+        "date": "2022-02-04"
+      }
+    ]
+  },
+  "food-farming-4": {
+    "about": "Scientists can add a gene to a plant, or change one it already has. The plant may then resist insects, disease or drought. Farmers have always bred plants by choosing the best ones, but this is faster and more direct.",
+    "origin": "The first plant changed this way was tobacco, reported in 1983.[1] People have argued about such crops ever since. Newer tools make small, exact changes. In June 2026, the European Union passed a law that treats some of these plants like ordinary ones from 2028 on.[6]",
+    "agree": "The world has more people to feed, and heat and drought make farming harder. Plants that resist pests or dry weather can save harvests and need less spraying. Poor farmers have the most to gain from that.",
+    "disagree": "A few big companies hold patents on many of these seeds, and farmers can come to depend on them. Weeds and insects adapt, and new genes can spread. Hunger often comes from poverty and waste, not from too little food.",
+    "facts": "A big 2016 review by the National Academies in the United States found no sign that such foods are riskier to eat than others.[2] On harvests, the evidence is mixed. A 2014 analysis of many studies found 22% higher yields on average.[5] The 2016 review saw no faster growth of yields in the United States.[2] In a survey of 20 places in 2019 and 2020, a median of 48% called these foods unsafe, 13% safe, and 37% did not know enough.[7]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Genetically modified crops",
+        "url": "https://en.wikipedia.org/wiki/Genetically_modified_crops",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Genetically Engineered Crops: Experiences and Prospects",
+        "url": "https://www.nationalacademies.org/news/2016/05/genetically-engineered-crops-experiences-and-prospects-new-report",
+        "from": "National Academies",
+        "date": "2016-05"
+      },
+      {
+        "kind": "opinion",
+        "title": "Greenpeace statement on the Court of Appeals’ updated decision on GM crops",
+        "url": "https://www.greenpeace.org/philippines/press/67133/greenpeace-statement-on-the-court-of-appeals-updated-decision-on-gm-crops/",
+        "from": "Greenpeace Philippines",
+        "date": "2024-08-27"
+      },
+      {
+        "kind": "video",
+        "title": "Pamela Ronald: The case for engineering our food",
+        "url": "https://www.youtube.com/watch?v=wZ2TF8-PGQ4",
+        "from": "TED",
+        "date": "2015-05-04"
+      },
+      {
+        "kind": "study",
+        "title": "A Meta-Analysis of the Impacts of Genetically Modified Crops",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0111629",
+        "from": "PLOS ONE",
+        "date": "2014"
+      },
+      {
+        "kind": "law",
+        "title": "New Genomic Techniques",
+        "url": "https://food.ec.europa.eu/plants/new-genomic-techniques_en",
+        "from": "European Commission",
+        "date": "2026-06-17"
+      },
+      {
+        "kind": "data",
+        "title": "Many publics around world doubt safety of genetically modified foods",
+        "url": "https://www.pewresearch.org/short-reads/2020/11/11/many-publics-around-world-doubt-safety-of-genetically-modified-foods/",
+        "from": "Pew Research Center",
+        "date": "2020-11-11"
+      }
+    ]
+  },
+  "food-farming-5": {
+    "about": "When you buy bread or milk, only part of the price goes to the farm. The rest pays for transport, processing, packaging, the store and its staff. Farmers often sell to a few large buyers, who have more say over the price.",
+    "origin": "The idea that farming should pay a fair living is old. The treaty that founded the European Economic Community in 1957 named it as a goal.[1] The question came up again in 2026, when the European Union passed rules to give farmers more power when they bargain with buyers.[2]",
+    "agree": "Without farmers there is no food. They carry the risk of bad weather and falling prices, while a few big buyers can press them hard. If farming does not pay, young people will not take it up, and farms will close.",
+    "disagree": "A share says little about who earns well. Milling, trucking, cooking and selling cost money too, and shoppers want ready-made food. Forcing the share up could make groceries dearer, which hits poor families hardest.",
+    "facts": "A 2021 study of 61 countries found that farmers got 27% of what people spent on food at home, and 7% when they ate out.[3] In the United States it was 12.6 cents of each food dollar in 2025, down from 16.3 in 2014.[4] That is income before costs, not profit. A 2026 study for a British food industry group found thin profits across the industry, about 1 to 2%.[5] In 2022, a British food charity said farmers often make under a penny per product.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Common Agricultural Policy",
+        "url": "https://en.wikipedia.org/wiki/Common_Agricultural_Policy",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Farmers gain stronger rights in EU’s overhaul of agricultural market rules",
+        "url": "https://www.brusselstimes.com/2208951/farmers-gain-stronger-rights-in-eus-overhaul-of-agricultural-market-rules",
+        "from": "The Brussels Times",
+        "date": "2026-06-29"
+      },
+      {
+        "kind": "study",
+        "title": "Study tracks food’s value from farm to plate globally",
+        "url": "https://cals.cornell.edu/news/2021/06/study-tracks-foods-value-farm-plate-globally",
+        "from": "Cornell University",
+        "date": "2021-06-07"
+      },
+      {
+        "kind": "data",
+        "title": "US farm share of the food dollar rises to 12.6 cents in 2025",
+        "url": "https://www.freshfruitportal.com/news/2026/11/24/farm-share-26/",
+        "from": "FreshFruitPortal",
+        "date": "2026-11-24"
+      },
+      {
+        "kind": "study",
+        "title": "Institute of Grocery Distribution: Food Pound study",
+        "url": "https://www.oxfordeconomics.com/resource/institute-of-grocery-distribution-food-pound-study/",
+        "from": "Oxford Economics",
+        "date": "2026-04-13"
+      },
+      {
+        "kind": "news",
+        "title": "Farmers left with less than 1p of food profits for their produce, reveals new report",
+        "url": "https://www.port.ac.uk/news-events-and-blogs/news/farmers-left-with-less-than-1p-of-food-profits-for-their-produce-reveals-new-report",
+        "from": "University of Portsmouth",
+        "date": "2022-12-02"
+      },
+      {
+        "kind": "video",
+        "title": "Why are farmers being paid ‘1978 prices’ by supermarkets making record profits? | ABC News",
+        "url": "https://www.youtube.com/watch?v=PyyzhfiKMJE",
+        "from": "ABC News (Australia)",
+        "date": "2024-01-09"
+      }
+    ]
+  },
+  "food-farming-6": {
+    "about": "Farms range from plots smaller than two soccer fields to estates the size of a city. Big and family are not opposites, because many large farms belong to families. The question is which size the world should build on.",
+    "origin": "Economists have argued about farm size for a century. In 1926 the Russian Alexander Chayanov reported that small farms get more out of each piece of land.[3] In the 1970s Earl Butz, who ran the U.S. farm department, told farmers to “get big or get out”.[5]",
+    "agree": "Large farms can afford the best machines and need far fewer workers for each ton of food. That keeps food cheap, feeds growing cities, and frees people from hard work that often pays very little.",
+    "disagree": "Small farms feed many of the world’s poorest places and give work to millions of families. They often get more from each field and leave more room for wildlife. If a few giants fail, everybody feels it.",
+    "facts": "Farms larger than 50 hectares supply about 60% of the world’s food energy, the UN’s food agency found in 2025.[1] In poorer countries, farms under 2 hectares grow nearly 60% of the food.[1] A 2021 review of 118 studies found that smaller farms mostly have higher yields and more wildlife, but about the same profits.[3] They also need much more labor for what they grow.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Global crop production patterns across landholding scales to inform policies",
+        "url": "https://openknowledge.fao.org/items/51290835-9364-4f54-89d1-89b7dc4c8a89",
+        "from": "FAO",
+        "date": "2025"
+      },
+      {
+        "kind": "read",
+        "title": "Smallholders produce one-third of the world’s food, less than half of what many headlines claim",
+        "url": "https://ourworldindata.org/smallholder-food-production",
+        "from": "Our World in Data",
+        "date": "2021-08-06"
+      },
+      {
+        "kind": "study",
+        "title": "Are Small Farms Better?",
+        "url": "https://communities.springernature.com/posts/are-small-farms-better",
+        "from": "Springer Nature Communities",
+        "date": "2021-03"
+      },
+      {
+        "kind": "video",
+        "title": "Small-Scale Farming vs. Large-Scale Agriculture: Can We Have it All?",
+        "url": "https://www.youtube.com/watch?v=pC7GRX1zqnc",
+        "from": "Climate One",
+        "date": "2019-07-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Earl Butz",
+        "url": "https://en.wikipedia.org/wiki/Earl_Butz",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Family farm",
+        "url": "https://en.wikipedia.org/wiki/Family_farm",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "EU ministers propose shake-up of farm subsidies, focus on young and small farmers",
+        "url": "https://www.brusselstimes.com/2380422/eu-ministers-propose-shake-up-of-farm-subsidies-focus-on-young-and-small-farmers",
+        "from": "The Brussels Times",
+        "date": "2026-10-27"
+      }
+    ]
+  },
+  "food-farming-7": {
+    "about": "Local food is grown close to where it is eaten, and often sold at markets or farm shops. There is no fixed distance that counts as local. It can cost more, because small farms spend more work on each vegetable.",
+    "origin": "For most of history nearly all food was local. As trade grew, more of it came from far away. In the early 1990s the British professor Tim Lang came up with the term “food miles”, to show people the hidden costs of long journeys.[1]",
+    "agree": "The money helps farmers in your own area stay in business and keeps fields from being built over. The food can be picked ripe and eaten fresh. You can ask the person who grew it how it was done.",
+    "disagree": "Near does not mean better. Food from far away can be just as healthy, cheaper, and kinder to the climate if it grows there easily. Many families have to count every coin, and farmers in poor countries need buyers too.",
+    "facts": "Transport caused only about 6% of the emissions from food in a study of diets in the European Union.[2] What people eat matters far more.[2] In a 2025 survey in Canada, 75% said they would pay extra for local food, but 62% would pick a cheaper import over a pricier product from home.[3] A Cornell study of one New York food business found that more money stayed in the area, while some rival firms lost sales.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Food miles",
+        "url": "https://en.wikipedia.org/wiki/Food_miles",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "You want to reduce the carbon footprint of your food? Focus on what you eat, not whether your food is local",
+        "url": "https://ourworldindata.org/food-choice-vs-eating-local",
+        "from": "Our World in Data",
+        "date": "2020-01-24"
+      },
+      {
+        "kind": "news",
+        "title": "Canadians want local goods, but price point still matters, study finds",
+        "url": "https://canadiangrocer.com/canadians-want-local-goods-price-point-still-matters-study-finds",
+        "from": "Canadian Grocer",
+        "date": "2025-06-25"
+      },
+      {
+        "kind": "video",
+        "title": "Why you should shop at your local farmers market",
+        "url": "https://www.ted.com/talks/mohammad_modarres_why_you_should_shop_at_your_local_farmers_market",
+        "from": "TED",
+        "date": "2019"
+      },
+      {
+        "kind": "news",
+        "title": "Why are locally-grown fruits and veggies often more expensive than what’s at the grocery store?",
+        "url": "https://www.nprillinois.org/2025-09-02/local-food-prices",
+        "from": "NPR Illinois",
+        "date": "2025-09-02"
+      },
+      {
+        "kind": "study",
+        "title": "Study: Food hubs’ support for local economy is mixed",
+        "url": "https://news.cornell.edu/node/282853",
+        "from": "Cornell Chronicle",
+        "date": "2014-01-30"
+      },
+      {
+        "kind": "post",
+        "title": "Hannah Ritchie says that eating local does little for the climate",
+        "url": "https://x.com/_HannahRitchie/status/1599673282172579841",
+        "from": "Hannah Ritchie on X",
+        "date": "2022-12-05"
+      }
+    ]
+  },
+  "food-farming-8": {
+    "about": "Some people object to meat because many farm animals suffer. Others object to the killing itself. This is about the case in between: an animal that lived well, with space and care, and was then killed for food.",
+    "origin": "The philosopher Jeremy Bentham argued in 1789 that killing an animal painlessly for food can be all right.[1] Later writers added that farm animals would never have lived at all if nobody ate them. In 1914 the vegetarian Henry Salt mocked this as the “logic of the larder”.[1]",
+    "agree": "What matters to an animal is how it lives. A cow that grazed in the sun and died quickly had a life worth living, and without farming it would have had none. People have always eaten animals, as other animals do.",
+    "disagree": "An animal with a good life has the most to lose. Killing it takes away all the good days it still had. Most people can eat well without meat, so a pleasant taste is a poor reason to end a life.",
+    "facts": "Philosophers are split. In a 2020 survey, about 48% thought that eating meat is okay, and about 45% leaned toward a vegetarian or vegan view.[3] In a 2023 poll, 81% of Americans found it acceptable to eat cows, and 53% said humane slaughter matters a lot to whether eating an animal is right.[4] By a rough estimate, 74% of the world’s land farm animals live on factory farms.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Replaceability argument",
+        "url": "https://en.wikipedia.org/wiki/Replaceability_argument",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Is Eating Animals (Always) Wrong?",
+        "url": "https://www.youtube.com/watch?v=oU-6wy0mIeQ",
+        "from": "Dr Jack Symes",
+        "date": "2026-04-01"
+      },
+      {
+        "kind": "read",
+        "title": "What contemporary philosophers believe",
+        "url": "https://whyevolutionistrue.com/2021/11/02/what-contemporary-philosophers-believe/",
+        "from": "Why Evolution Is True",
+        "date": "2021-11-02"
+      },
+      {
+        "kind": "data",
+        "title": "The ethics of eating animals: Which factors influence Americans",
+        "url": "https://yougov.com/en-us/articles/45577-ethics-eating-animals-which-factors-matter-poll",
+        "from": "YouGov",
+        "date": "2023"
+      },
+      {
+        "kind": "read",
+        "title": "How many animals are factory-farmed?",
+        "url": "https://ourworldindata.org/how-many-animals-are-factory-farmed",
+        "from": "Our World in Data",
+        "date": "2023-09-25"
+      },
+      {
+        "kind": "news",
+        "title": "Can we justify killing animals for food?",
+        "url": "https://nzherald.co.nz/lifestyle/can-we-justify-killing-animals-for-food/GH6E7TCQCQ7A7NQF4NDUBR364E",
+        "from": "NZ Herald",
+        "date": "2015-12-01"
+      }
+    ]
+  },
+  "food-farming-9": {
+    "about": "Many countries support their farmers with tax money. Often it is paid for the land they have or the crops they grow. Another way is to pay for hedges, healthy soil, clean rivers and room for birds and insects.",
+    "origin": "The European Union has supported its farmers since 1962, at first mainly to produce more food.[5] After Britain left the EU, a 2020 law began to replace payments by land area in England.[1] The idea was called “public money for public goods”.[1]",
+    "agree": "Taxpayers should get something back that no shop pays for. Clean water, living soil and wildlife help everybody, and farms need them to grow food in the future. Paying by land area gives the most to those who own the most.",
+    "disagree": "A farmer’s first job is to feed people. Prices and weather can ruin a good farm, and support keeps it alive. If money comes only with green rules, some fields stop producing, and the food is shipped in from elsewhere.",
+    "facts": "In 2023 to 2025, about 6% of support to farmers in 56 countries depended on voluntary care for the environment, the OECD says.[2] EU auditors found in 2020 that most of the EU’s farm money did little for wildlife.[3] Paying for nature has mixed results too. A study in England from 2017 to 2021 found more butterflies and moths where many farms took part, but little effect on birds.[6]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Agriculture Act 2020: Post-Legislative Assessment",
+        "url": "https://www.gov.uk/government/publications/agriculture-act-2020-post-legislative-assessment/agriculture-act-2020-post-legislative-assessment-html-version",
+        "from": "UK government",
+        "date": "2026-03-10"
+      },
+      {
+        "kind": "data",
+        "title": "Agricultural Policy Monitoring and Evaluation 2026: Executive summary",
+        "url": "https://www.oecd.org/en/publications/agricultural-policy-monitoring-and-evaluation-2026_2c7f3be1-en/full-report/executive-summary_8274f2dc",
+        "from": "OECD",
+        "date": "2026"
+      },
+      {
+        "kind": "news",
+        "title": "EU auditors: Intensive farming a main cause of biodiversity loss in Europe",
+        "url": "https://www.brusselstimes.com/116073/eu-auditors-intensive-farming-a-main-cause-of-biodiversity-loss-in-europe",
+        "from": "The Brussels Times",
+        "date": "2020-06-10"
+      },
+      {
+        "kind": "opinion",
+        "title": "NFU warns SFI divide leaves farms ‘high, dry and desperate’",
+        "url": "https://www.nfuonline.com/news/nfu-sfi-divide-warning-at-labour-party-conference/",
+        "from": "National Farmers’ Union",
+        "date": "2026-09-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Common Agricultural Policy",
+        "url": "https://en.wikipedia.org/wiki/Common_Agricultural_Policy",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Landscape-scale species monitoring of agri-environment schemes in England",
+        "url": "https://eu-cap-network.ec.europa.eu/publications/landscape-scale-species-monitoring-agri-environment-schemes-england_en",
+        "from": "EU CAP Network",
+        "date": "2025-02-11"
+      },
+      {
+        "kind": "video",
+        "title": "Farmers to be paid for improving wildlife under post-Brexit farming policy changes",
+        "url": "https://www.youtube.com/watch?v=jx871X_lEA4",
+        "from": "Channel 4 News",
+        "date": "2020-11-30"
+      }
+    ]
+  },
+  "food-farming-10": {
+    "about": "In many countries a few large chains sell most of the groceries. Farmers sell to them directly, or through packers and processors. When there are few buyers, each of them has more say over prices and terms.",
+    "origin": "In 1933 the economist Joan Robinson made “monopsony” known, a word for a market with one powerful buyer.[6] Farmers have long made that point about big stores. In 2019 the European Union passed a law against unfair practices such as late payment and orders canceled at short notice.[1]",
+    "agree": "A farmer with a field of ripe lettuce cannot wait for a better offer. A chain can switch to another farm or cancel an order. So the farm carries the risk, and many growers are afraid to complain in case they lose their buyer.",
+    "disagree": "Chains compete hard for shoppers, and tough bargaining helps keep food cheap. They also offer farms large, steady sales. Many farmers sell to packers or food companies, so weather, costs and world prices may matter more.",
+    "facts": "In a 2025 survey of 200 UK growers, 65% felt they had to accept supermarkets’ terms.[2] A vegetable box company that campaigns on this paid for it.[2] In the UK regulator’s 2026 survey of direct suppliers, 32% had met a problem under its code, and more than half had not.[3] In the European Union, about a third of the investigations closed from 2021 to 2024 found that rules had been broken.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Agricultural Unfair Trading Practices Directive 2019",
+        "url": "https://en.wikipedia.org/wiki/Agricultural_Unfair_Trading_Practices_Directive_2019",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "UK farmers at tipping point with retailers, survey reveals",
+        "url": "https://www.fwi.co.uk/business/uk-farmers-at-tipping-point-with-retailers-survey-reveals",
+        "from": "Farmers Weekly",
+        "date": "2025-11-21"
+      },
+      {
+        "kind": "data",
+        "title": "High Code compliance maintained as some supplier issues increase",
+        "url": "https://www.gov.uk/government/news/high-code-compliance-maintained-as-some-supplier-issues-increase",
+        "from": "Groceries Code Adjudicator (UK)",
+        "date": "2026-04-16"
+      },
+      {
+        "kind": "opinion",
+        "title": "UTP Directive evaluation: awareness and fact-based approach are critical",
+        "url": "https://www.eurocommerce.eu/2025/12/utp-directive-evaluation-awareness-and-fact-based-approach-are-critical/",
+        "from": "EuroCommerce, a retail lobby group",
+        "date": "2025-12-02"
+      },
+      {
+        "kind": "data",
+        "title": "Commission carried out evaluation of the Directive on unfair trading practices",
+        "url": "https://agriculture.ec.europa.eu/media/news/commission-carried-out-evaluation-directive-unfair-trading-practices-2025-12-01_en",
+        "from": "European Commission",
+        "date": "2025-12-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Monopsony",
+        "url": "https://en.wikipedia.org/wiki/Monopsony",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Farmers tell Senators supermarkets are abusing their power during inquiry | 9 News Australia",
+        "url": "https://www.youtube.com/watch?v=_GR3J8tCzgg",
+        "from": "9 News Australia",
+        "date": "2024-03-13"
+      }
+    ]
+  },
+  "food-farming-11": {
+    "about": "People in rich countries tend to eat far more meat than people in poor ones. Raising animals takes a lot of land and feed, and cattle and sheep give off methane, a gas that warms the planet.",
+    "origin": "In 2019 a group of scientists, the EAT-Lancet Commission, proposed a “planetary health diet” with little red meat.[1] It drew praise and an angry backlash. A second report in 2025 repeated the message, above all for the rich world.[2]",
+    "agree": "Cutting back where people eat the most would free land, lower emissions and spare many animals. It could be good for the heart too. People who can choose from a full store can change more easily than people who have little.",
+    "disagree": "Meat is a rich source of protein, iron and vitamins, and part of many family meals and traditions. What to eat is a personal choice. Cleaner farming and less waste could help without telling people to give up food they love.",
+    "facts": "In 2024 the meat supply, before waste, was about 124 kilograms per person in the United States and 8 in India.[3] Livestock uses about three-quarters of the world’s farmland and gives 18% of its calories and 37% of its protein.[6] Experts widely agree that eating less red meat lowers emissions.[5] Health advice differs more. The 2025 report advises red meat about once a week,[5] while the US food pyramid of 2026 shows it near the top.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Planetary health diet",
+        "url": "https://en.wikipedia.org/wiki/Planetary_health_diet",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Eat less meat is still the message from flagship diet report",
+        "url": "https://www.spokesman.com/stories/2025/oct/03/eat-less-meat-is-still-the-message-from-flagship-d",
+        "from": "The Spokesman-Review",
+        "date": "2025-10-03"
+      },
+      {
+        "kind": "data",
+        "title": "Meat supply per person",
+        "url": "https://ourworldindata.org/grapher/meat-supply-per-person",
+        "from": "Our World in Data",
+        "date": "2026"
+      },
+      {
+        "kind": "news",
+        "title": "RFK Jr.’s new food pyramid puts meat, cheese and vegetables at the top",
+        "url": "https://www.opb.org/article/2026/01/07/new-dietary-guidelines-stresses-rfk-jr-s-new-dietary-guidelines-end-the-war-on-saturated-fat/",
+        "from": "OPB",
+        "date": "2026-01-07"
+      },
+      {
+        "kind": "news",
+        "title": "Scientists say eating a plant-based diet could save 15 million deaths and save the environment",
+        "url": "https://fortune.com/2025/10/03/scientists-plant-diet-deaths-global-health-deaths-sustainable-diet-environment-climate-change/",
+        "from": "Fortune",
+        "date": "2025-10-03"
+      },
+      {
+        "kind": "data",
+        "title": "Environmental Impacts of Food Production",
+        "url": "https://ourworldindata.org/environmental-impacts-of-food",
+        "from": "Our World in Data",
+        "date": "2022-12-02"
+      },
+      {
+        "kind": "video",
+        "title": "Would you eat less meat to help protect the planet?",
+        "url": "https://www.youtube.com/watch?v=Ro3R4uWLuOI",
+        "from": "RTÉ News",
+        "date": "2024-09-04"
+      }
+    ]
+  },
+  "food-farming-12": {
+    "about": "Organic farms do without synthetic fertilizers and pesticides. They feed the soil with compost, manure and plants such as beans and clover. A field usually gives a smaller harvest that way.",
+    "origin": "The term “organic farming” spread through a 1940 book by the British botanist Albert Howard.[1] Whether it could feed everybody is an old argument. The question made headlines in 2021, when Sri Lanka suddenly banned chemical fertilizers.[4]",
+    "agree": "Smaller harvests mean that more land has to be plowed for the same amount of food, and that land comes from forests and meadows. There may also not be enough manure and compost to replace synthetic fertilizer everywhere.",
+    "disagree": "The world wastes a lot of food and feeds a lot of grain to animals. With less of both, smaller harvests could be enough. Organic methods can also improve, and they protect the soil and water that future harvests need.",
+    "facts": "A 2014 review of more than 1,000 comparisons found organic harvests about 19% smaller, and the gap was half as big with varied crops.[3] A 2017 computer model found that all-organic farming would need 16% to 33% more cropland than forecast for 2050.[2] With less food waste, less animal feed from fields and less meat, it would stay within the forecast.[2] Sri Lanka’s sudden ban led to severe losses in rice, and was lifted within months.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Organic farming",
+        "url": "https://en.wikipedia.org/wiki/Organic_farming",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Strategies for feeding the world more sustainably with organic agriculture",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5686079",
+        "from": "Nature Communications",
+        "date": "2017-11"
+      },
+      {
+        "kind": "read",
+        "title": "Organic farming techniques are closing gap on conventional yields",
+        "url": "https://theconversation.com/organic-farming-techniques-are-closing-gap-on-conventional-yields-35320",
+        "from": "The Conversation",
+        "date": "2014-12"
+      },
+      {
+        "kind": "study",
+        "title": "On the feasibility of an agricultural revolution: Sri Lanka’s ban of chemical fertilizers in 2021",
+        "url": "https://cgspace.cgiar.org/items/1b93d87d-d6b6-4acd-8d58-6a71a9606fb7",
+        "from": "Food Security",
+        "date": "2025-06"
+      },
+      {
+        "kind": "news",
+        "title": "Photos: How Sri Lanka’s forced organic transition crippled its tea industry",
+        "url": "https://news.mongabay.com/2022/10/photos-how-sri-lankas-forced-organic-transition-crippled-its-tea-industry/",
+        "from": "Mongabay",
+        "date": "2022-10-01"
+      },
+      {
+        "kind": "data",
+        "title": "The World of Organic Agriculture 2026",
+        "url": "https://www.fibl.org/en/shop-en/1861-organic-world-2026",
+        "from": "FiBL",
+        "date": "2026"
+      },
+      {
+        "kind": "video",
+        "title": "Study: Organic, Conventional Farmers Must Team Up to Feed World",
+        "url": "https://www.youtube.com/watch?v=ga8Gr05KsUw",
+        "from": "Voice of America",
+        "date": "2012-06-29"
+      }
+    ]
+  },
+  "food-farming-13": {
+    "about": "Lab-grown meat, also called cultivated meat, is real animal tissue. It is grown from a few animal cells in a tank, so no animal has to be raised and killed for each piece. Some places allow it, and others have banned it.",
+    "origin": "The first lab-grown burger was made by the Dutch researcher Mark Post and tasted in London in 2013.[1] In 2020 Singapore became the first place to approve such meat.[1] In 2024 Florida and Alabama became the first US states to ban it.[3]",
+    "agree": "If food inspectors find it safe and the label is honest, shoppers can decide for themselves. A ban mainly shields one industry from a rival. Meat without slaughter could spare animals, and nobody has to buy it.",
+    "disagree": "It is very new, and nobody has eaten it for decades, so caution makes sense. It could hurt farmers and the places that live from them, and put food into the hands of a few companies with patents and factories.",
+    "facts": "By March 2026 seven US states had banned it, and a federal appeals court had left Florida’s ban in place.[2] South Dakota added a five-year ban from July 2026.[3] A 2023 report for two United Nations agencies said that many of its risks are known from ordinary food, but that safety data were still limited.[5] In a 2024 US poll by YouGov, 31% supported a ban in their state, 36% opposed it and 32% were not sure.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Cultured meat",
+        "url": "https://en.wikipedia.org/wiki/Cultured_meat",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Federal appeals court upholds Florida’s ban on lab-grown meat",
+        "url": "https://www.wusf.org/health-news-florida/2026-03-25/federal-appeals-court-upholds-floridas-ban-on-lab-grown-meat",
+        "from": "WUSF",
+        "date": "2026-03-25"
+      },
+      {
+        "kind": "read",
+        "title": "Cell-cultured meat remains focus of new laws and legislation across the Midwest",
+        "url": "https://csgmidwest.org/2026/05/04/though-not-yet-on-grocery-shelves-lab-grown-meat-is-focus-of-new-laws-and-legislation/",
+        "from": "CSG Midwest",
+        "date": "2026-05-04"
+      },
+      {
+        "kind": "data",
+        "title": "Would you support or oppose a ban in your state on making and selling meat that is grown in a laboratory?",
+        "url": "https://yougov.com/en-us/daily-results/20240529-9b1cc-3",
+        "from": "YouGov",
+        "date": "2024-05-29"
+      },
+      {
+        "kind": "news",
+        "title": "FAO, WHO Publish First Global Report on Cell-Based Food Safety",
+        "url": "https://www.food-safety.com/articles/8478-fao-who-publish-first-global-report-on-cell-based-food-safety",
+        "from": "Food Safety Magazine",
+        "date": "2023-04-05"
+      },
+      {
+        "kind": "news",
+        "title": "Where countries stand on cultivated meat regulation in 2026",
+        "url": "https://www.foodnavigator.com/Article/2026/02/18/cultivated-meat-regulation-where-countries-stand-in-2026/",
+        "from": "FoodNavigator",
+        "date": "2026-02-18"
+      },
+      {
+        "kind": "post",
+        "title": "Euronews looks at misleading posts about Italy’s ban on lab-grown meat",
+        "url": "https://x.com/euronews/status/1998399201089106247",
+        "from": "euronews on X",
+        "date": "2025-12-09"
+      }
+    ]
+  },
+  "food-farming-14": {
+    "about": "Cows and sheep burp methane, a gas that warms the planet, and growing their feed adds more. A climate tax would put a price on that. Farmers could pay it for their animals, or shoppers could pay it at the store.",
+    "origin": "In 2015 the British think tank Chatham House and Glasgow University called for a tax on red meat.[1] In November 2024 Denmark became the first country to adopt a tax on the emissions of farm animals.[2]",
+    "agree": "The price of a steak leaves out the harm to the climate, and everybody pays for that later. A tax makes the cleaner choice the cheaper one. The money can go back to families, or help farmers change how they work.",
+    "disagree": "Food is a basic need, and a tax on it weighs most on people with little money. Farmers already live with thin profits. If one country taxes them, the meat may simply come from another one with weaker rules.",
+    "facts": "Denmark’s tax is due to start in 2030, and farmers will pay it.[2] A 2026 study of the European Union found that ending tax breaks on meat would cut the environmental toll of food by 3% to 6%.[3] It would cost a household about €26 a year if the money were paid back.[3] The EU’s climate advisers called for a tax on farm emissions in 2026.[5] In a California study that year, opposition to a meat tax was widespread.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Meat tax",
+        "url": "https://en.wikipedia.org/wiki/Meat_tax",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Making climate policy action a political reality: Lessons from Denmark’s Green Agreement",
+        "url": "https://www.cgiar.org/news-events/news/making-climate-policy-action-political-reality-lessons-denmarks-green-agreement",
+        "from": "CGIAR",
+        "date": "2026-02"
+      },
+      {
+        "kind": "news",
+        "title": "EU meat remains tax-favored despite links to high diet-driven environmental burdens",
+        "url": "https://www.nutritioninsight.com/news/eu-meat-vat-tax-environmental-impact-household-costs.html",
+        "from": "Nutrition Insight",
+        "date": "2026-01-27"
+      },
+      {
+        "kind": "study",
+        "title": "Unpacking Public Opposition to Meat Taxes: A Survey-Experiment in California",
+        "url": "https://ideas.repec.org/p/cpr/ceprdp/21504.html",
+        "from": "CEPR",
+        "date": "2026-05"
+      },
+      {
+        "kind": "news",
+        "title": "EU climate advisers say eat less meat and tax farm emissions",
+        "url": "https://www.eenews.net/articles/eu-climate-advisers-say-eat-less-meat-and-tax-farm-emissions",
+        "from": "E&E News by POLITICO",
+        "date": "2026-03-12"
+      },
+      {
+        "kind": "video",
+        "title": "Danish livestock farmers to be taxed for cow and pig-made greenhouse gases | euronews",
+        "url": "https://www.youtube.com/watch?v=Cf8JhK2n654",
+        "from": "euronews",
+        "date": "2024-06-26"
+      }
+    ]
+  }
+}

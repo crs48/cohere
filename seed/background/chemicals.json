@@ -1,0 +1,432 @@
+{
+  "chemicals-1": {
+    "about": "Factories make tens of thousands of chemicals, for paint, plastic, soap and much more. The question is who has to prove what: the company that a chemical is safe before it is sold, or the authorities later that it does harm.",
+    "origin": "The thought behind it is the precautionary principle: do not wait for full proof of harm before you act. The term comes from German environmental policy of the 1970s.[1] The Rio Declaration, signed at a world summit in 1992, took it up.[1] In 2007, the European Union’s chemicals law REACH took effect.[4]",
+    "agree": "People should not be the test. With asbestos and leaded gasoline, the harm was clear only after millions had been exposed. Whoever earns money with a chemical should do the checking first, and carry the cost of it.",
+    "disagree": "Nobody can prove that something is safe in every use and every amount. Asking for that would keep useful and even safer new chemicals away for years, cost a lot, and mean more tests on animals. It is better to weigh the real risk.",
+    "facts": "The EU bans the sale of chemicals without registered data, but a report found that authorities had checked only a small part thoroughly.[4] A plan to revise that law was shelved in 2026.[5] The US reviews new chemicals before they are made.[2] That often takes longer than the 90 days allowed.[2] In 2026, Congress discussed drafts to change this, which industry welcomed and health groups opposed.[6][7]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Precautionary principle",
+        "url": "https://en.wikipedia.org/wiki/Precautionary_principle",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Senate divided on how to fix TSCA",
+        "url": "https://www.manufacturingdive.com/news/senate-tsca-draft-discussions-2026/813921",
+        "from": "Manufacturing Dive",
+        "date": "2026-03-16"
+      },
+      {
+        "kind": "video",
+        "title": "TSCA, Explained",
+        "url": "https://www.youtube.com/watch?v=zc-QSdF8oJk",
+        "from": "Environmental Law Institute",
+        "date": "2026-05-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "Registration, Evaluation, Authorisation and Restriction of Chemicals",
+        "url": "https://en.wikipedia.org/wiki/Registration,_Evaluation,_Authorisation_and_Restriction_of_Chemicals",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "EU REACH regulation: Europe steps back from major revisions",
+        "url": "https://www.soci.org/news/2026/5/reach-regulation-europe-says-major-revisions-not-helpful-now",
+        "from": "Society of Chemical Industry",
+        "date": "2026-05"
+      },
+      {
+        "kind": "opinion",
+        "title": "The Foundation Is Set: Congress Has a Once-in-a-Decade Chance to Get TSCA Right",
+        "url": "https://www.americanchemistry.com/chemistry-in-america-industry-innovation-impact/news-trends/blog-post/2026/the-foundation-is-set-congress-has-a-once-in-a-decade-chance-to-get-tsca-right",
+        "from": "American Chemistry Council",
+        "date": "2026-05-13"
+      },
+      {
+        "kind": "opinion",
+        "title": "New Proposal in Congress Would Gut Key Provisions of Landmark Chemical Safety Law",
+        "url": "https://www.edf.org/media/new-proposal-congress-would-gut-key-provisions-landmark-chemical-safety-law-putting-families",
+        "from": "Environmental Defense Fund",
+        "date": "2026-02-26"
+      }
+    ]
+  },
+  "chemicals-2": {
+    "about": "PFAS are thousands of man-made chemicals that repel water, grease and stains. They are in pans, rain jackets and firefighting foam. They hardly break down, so they collect in water, soil and bodies. Getting them out again is expensive.",
+    "origin": "“The polluter pays” is an old rule of environmental law. The Rio Declaration of 1992 names it as principle 16.[2] In the US, the Superfund law makes polluters pay for cleaning up hazardous waste sites when they can be found.[2] Since 2024, two of the best-known PFAS fall under that law.[1]",
+    "agree": "Whoever earned money with these chemicals should carry the cost, and not families through their water bills and taxes. If polluting is expensive, companies will also take more care with the next chemical.",
+    "disagree": "Much of it was legal, and most who used it did not know the danger. We all bought the pans and jackets. The bill could also hit water works, farms or small firms that never made PFAS, and lawsuits take years while the water stays dirty.",
+    "facts": "Studies link one PFAS, PFOA, to kidney and testicular cancer.[7] If nothing changes, PFAS could cost Europe about €440 billion by 2050, the EU Commission estimated in 2026.[4] In the US, Chemours agreed in 2026 to a settlement worth about $450 million.[3] That August, a court upheld the Superfund rule against a challenge by business groups.[1] A bill of December 2026 would shield water utilities from some lawsuits.[5]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Court Upholds EPA’s PFOA, PFOS Superfund Designation",
+        "url": "https://www.chemicalprocessing.com/industrynews/news/55399239/court-upholds-epas-pfoa-pfos-superfund-designation",
+        "from": "Chemical Processing",
+        "date": "2026-08-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Polluter pays principle",
+        "url": "https://en.wikipedia.org/wiki/Polluter_pays_principle",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Trump administration says chemical maker Chemours agrees to pay $450M to settle ‘forever chemicals’ case",
+        "url": "https://www.pbs.org/newshour/nation/trump-administration-says-chemical-maker-chemours-agrees-to-pay-450m-to-settle-forever-chemicals-case",
+        "from": "PBS News",
+        "date": "2026-06-24"
+      },
+      {
+        "kind": "news",
+        "title": "‘Forever chemicals’ pollution may cost EU €440b by 2050",
+        "url": "https://www.brusselstimes.com/1943109/forever-chemicals-pollution-may-cost-eu-e440b-by-2050",
+        "from": "The Brussels Times",
+        "date": "2026-01"
+      },
+      {
+        "kind": "news",
+        "title": "Water Utilities, Others Would Gain PFAS Liability Shield in Bill",
+        "url": "https://scottpeters.house.gov/in-the-news/water-utilities-others-would-gain-pfas-liability-shield-in-bill",
+        "from": "Bloomberg Government",
+        "date": "2026-12-16"
+      },
+      {
+        "kind": "video",
+        "title": "Why PFAS are so impervious, and who is most at risk from the forever chemicals",
+        "url": "https://www.youtube.com/watch?v=EyrAdDwdouI",
+        "from": "PBS NewsHour",
+        "date": "2021-12-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "PFAS",
+        "url": "https://en.wikipedia.org/wiki/PFAS",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "chemicals-3": {
+    "about": "Food and cosmetics often have to say what is in them. For furniture, clothes or toys, there is usually no full list. Even where there is one, a single word like “fragrance” can stand for a whole mix of substances.",
+    "origin": "The idea is called the right to know. It appears in Rachel Carson’s 1962 book Silent Spring about pesticides.[1] After a gas leak at a pesticide plant killed thousands in Bhopal, India, in 1984, the call for openness about chemicals grew louder.[1]",
+    "agree": "You can only avoid what you know about. A full list helps people with allergies, parents, doctors and workers who use a product all day. It also pushes companies to drop what they would rather not print.",
+    "disagree": "A list of a hundred chemical names tells most people nothing, and can scare them off harmless things. What counts is how much is in there and what it does. Companies would also have to give their recipes to competitors.",
+    "facts": "A 2017 California law wants the ingredients of cleaning products online and on the label.[2] For scents in cosmetics, substances on official lists must be reported to the state, while others can stay secret.[3] EU rules from 2029 want allergens in scents on detergent labels, with the full recipe optional.[5] In a survey in eight European countries, published in 2019, 82 percent did not know that sea salt and man-made salt are the same substance.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Right to know",
+        "url": "https://en.wikipedia.org/wiki/Right_to_know",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Buy Cleaning Products? A New Law Has Your Back",
+        "url": "https://www.nrdc.org/stories/buy-cleaning-products-new-law-has-your-back",
+        "from": "NRDC",
+        "date": "2017-11-27"
+      },
+      {
+        "kind": "law",
+        "title": "California Code, Health and Safety Code - HSC § 111792.6",
+        "url": "https://codes.findlaw.com/ca/health-and-safety-code/hsc-sect-111792-6/",
+        "from": "FindLaw"
+      },
+      {
+        "kind": "opinion",
+        "title": "Chemophobia: Nearly 40% of Europeans Want a Chemical-Free World",
+        "url": "https://www.acsh.org/news/2019/12/18/chemophobia-nearly-40-europeans-want-chemical-free-world-14465",
+        "from": "American Council on Science and Health",
+        "date": "2019-12-18"
+      },
+      {
+        "kind": "news",
+        "title": "EU Updates Regulation (EU) 2026/405/EC on Detergents and Surfactants",
+        "url": "https://www.sgs.com/en-mz/news/2026/04/safeguards-05326-eu-updates-regulation-eu-2026405ec-on-detergents-and-surfactants",
+        "from": "SGS",
+        "date": "2026-04-15"
+      },
+      {
+        "kind": "read",
+        "title": "Debate Over Bill For Chemical Disclosure",
+        "url": "https://www.cleanlink.com/news/article/Debate-Over-Bill-For-Chemical-Disclosure--19207",
+        "from": "CleanLink"
+      }
+    ]
+  },
+  "chemicals-4": {
+    "about": "Small children put things in their mouths, and their bodies and brains are still growing. So many countries have extra rules for toys, cribs and children’s clothes, for example on lead, on softeners in plastic and on small parts.",
+    "origin": "In 2007, millions of Mattel toys were recalled because of too much lead in the paint.[7] After that and other recalls, the US passed a strict law for children’s products in 2008.[1] The European Union tightened its toy rules of 2009 in 2025.[2]",
+    "agree": "Children cannot read warnings or judge a risk, and the same amount of poison does more harm in a small body. Damage to a growing brain can last for life. If we are careful anywhere, it should be here.",
+    "disagree": "Rules should fit the risk and not the age on the box. Tests cost small toy makers a lot, and children also touch the sofa, the floor and their parents’ things. Checking the rules we have would do more than making new ones.",
+    "facts": "Lead can cause brain damage and learning problems in children.[4] The US allows at most 100 parts per million in their products, and decided in 2026 that less was not feasible.[3] New EU bans, for example on PFAS in toys, apply from August 2030.[6] Rules do not reach everything: in 2025, consumer groups tested 54 toys and baby products from Shein and Temu, and 53 broke EU rules.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Consumer Product Safety Improvement Act of 2008",
+        "url": "https://en.wikipedia.org/wiki/Consumer_Product_Safety_Improvement_Act_of_2008",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Toy safety: Parliament adopts new rules to enhance child health protection",
+        "url": "https://www.europarl.europa.eu/news/en/press-room/20251120IPR31494/toy-safety-parliament-adopts-new-rules-to-enhance-child-health-protection",
+        "from": "European Parliament",
+        "date": "2025-11"
+      },
+      {
+        "kind": "law",
+        "title": "Notice of Commission Determination Regarding Technological Feasibility of Lead Content Reduction",
+        "url": "https://www.federalregister.gov/documents/2026/06/24/2026-12695/notice-of-commission-determination-regarding-technological-feasibility-of-lead-content-reduction",
+        "from": "Federal Register",
+        "date": "2026-06-24"
+      },
+      {
+        "kind": "read",
+        "title": "Protecting Children from Lead Exposure and Other Toxins in Toys and Children’s Products",
+        "url": "https://gao.gov/blog/protecting-children-lead-exposure-and-other-toxins-toys-and-childrens-products",
+        "from": "US GAO"
+      },
+      {
+        "kind": "news",
+        "title": "EU consumer groups flag multiple safety failures on Temu and Shein",
+        "url": "https://www.choice.com.au/babies-and-kids/children-and-safety/toys-and-safety-at-play/articles/eu-consumer-groups-flag-multiple-safety-failures-on-temu-and-shein",
+        "from": "CHOICE",
+        "date": "2025-12-17"
+      },
+      {
+        "kind": "news",
+        "title": "Stronger toy safety rules enter into force",
+        "url": "https://single-market-economy.ec.europa.eu/news/stronger-toy-safety-rules-enter-force-2025-12-23_en",
+        "from": "European Commission",
+        "date": "2025-12-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "2007 Chinese export recalls",
+        "url": "https://en.wikipedia.org/wiki/2007_Chinese_export_recalls",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "chemicals-5": {
+    "about": "Tap water can carry traces of lead, arsenic, pesticides or factory chemicals that you cannot see or taste. Water suppliers test for many of them. The question is whether they owe you the results, in words you can understand.",
+    "origin": "The phrase “right to know” is in the name of a US law from 1986, passed after a deadly gas leak at a pesticide plant in Bhopal, India.[7] In 1996 the United States brought the idea to drinking water, and suppliers had to send customers a yearly report.[1]",
+    "agree": "You drink it every day and usually cannot choose another supplier. Only if you know what is in it can you use a filter, protect a baby or demand a repair. Openness also pushes suppliers to fix problems.",
+    "disagree": "Tests can find traces far too small to hurt anyone, and long lists of names can scare people away from safe water. Testing and reporting cost money that customers pay. It may be better to spend it on cleaning the water.",
+    "facts": "US suppliers must send customers a water quality report every year.[2] The law leaves out private wells, which served 13% of US households in 2020.[1] EU rules from 2020 say that people should find test results online.[5] In May 2026 the US proposed to drop its limits for some “forever chemicals” (PFAS) and keep them for two others.[6] Britain announced more PFAS testing in 2026 and planned a public website about them.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Safe Drinking Water Act",
+        "url": "https://en.wikipedia.org/wiki/Safe_Drinking_Water_Act",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "CCR Information for Consumers",
+        "url": "https://www.epa.gov/ccr/ccr-information-consumers",
+        "from": "US Environmental Protection Agency"
+      },
+      {
+        "kind": "news",
+        "title": "‘Forever chemical’ testing to be ramped up amid growing concerns",
+        "url": "https://www.bbc.com/news/articles/cz9vz249keno",
+        "from": "BBC News",
+        "date": "2026-02-03"
+      },
+      {
+        "kind": "video",
+        "title": "Contaminated: The Carpet Industry’s Toxic Legacy",
+        "url": "https://www.pbs.org/wgbh/frontline/documentary/contaminated-the-carpet-industrys-toxic-legacy/",
+        "from": "FRONTLINE, PBS",
+        "date": "2026"
+      },
+      {
+        "kind": "law",
+        "title": "Directive (EU) 2020/2184 on the quality of water intended for human consumption",
+        "url": "https://eur-lex.europa.eu/eli/dir/2020/2184/oj/eng",
+        "from": "EUR-Lex",
+        "date": "2020"
+      },
+      {
+        "kind": "law",
+        "title": "Proposed PFOA and PFOS Compliance Extension Rule",
+        "url": "https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule",
+        "from": "US Environmental Protection Agency",
+        "date": "2026-05-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "Emergency Planning and Community Right-to-Know Act",
+        "url": "https://en.wikipedia.org/wiki/Emergency_Planning_and_Community_Right-to-Know_Act",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "chemicals-6": {
+    "about": "“Forever chemicals”, or PFAS, are thousands of man-made substances that repel water, grease and dirt. They are in some pans, rain jackets, firefighting foams and medical devices. Laws can ban them one by one, or all at once.",
+    "origin": "After rules limited two well-known PFAS, companies turned to similar ones. That led the Netherlands and others to look at the whole group.[6] In January 2023 Germany, the Netherlands, Denmark, Norway and Sweden proposed a ban across the EU.[7]",
+    "agree": "There are too many to test one at a time, and a banned one is easily swapped for a close cousin. What we release stays for generations and is very hard to clean up. It is safer to stop first and allow exceptions.",
+    "disagree": "They are not all alike, and only some have been shown to do harm. Some are in medical devices, computer chips and batteries, where good replacements may not exist. Rules should follow the risk of each one.",
+    "facts": "The World Health Organization’s cancer agency says one PFAS, PFOA, causes cancer, and another, PFOS, possibly does.[1] Much about the others is not yet known.[6] In December 2026 the EU ban was still a proposal.[2] People from the Dutch medical sector expected it to affect medical products, though some doctors support ending PFAS use there.[2] Minnesota will ban PFAS in products from 2032, except where they cannot be avoided.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "PFAS",
+        "url": "https://en.wikipedia.org/wiki/PFAS",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Medical sector warns that much remains unclear about the consequences of a PFAS ban for medical products",
+        "url": "https://www.rivm.nl/en/news/medical-sector-warns-that-much-remains-unclear-about-consequences-of-pfas-ban-for-medical",
+        "from": "RIVM, Dutch public health institute",
+        "date": "2026-12-14"
+      },
+      {
+        "kind": "video",
+        "title": "Video European ban on PFAS",
+        "url": "https://www.rivm.nl/en/pfas/video-european-ban-on-pfas",
+        "from": "RIVM, Dutch public health institute",
+        "date": "2021-07-15"
+      },
+      {
+        "kind": "news",
+        "title": "‘Forever chemical’ testing to be ramped up amid growing concerns",
+        "url": "https://www.bbc.com/news/articles/cz9vz249keno",
+        "from": "BBC News",
+        "date": "2026-02-03"
+      },
+      {
+        "kind": "law",
+        "title": "PFAS use prohibitions and reporting",
+        "url": "https://www.pca.state.mn.us/air-water-land-climate/pfas-use-prohibitions",
+        "from": "Minnesota Pollution Control Agency"
+      },
+      {
+        "kind": "read",
+        "title": "Q&A on the proposal for a ban on the use of PFAS (restriction)",
+        "url": "https://www.rivm.nl/en/pfas/restriction-proposal/qa-on-the-proposal-for-a-ban-on-the-use-of-PFAS",
+        "from": "RIVM, Dutch public health institute"
+      },
+      {
+        "kind": "wiki",
+        "title": "PFAS litigation and regulations by country",
+        "url": "https://en.wikipedia.org/wiki/PFAS_litigation_and_regulations_by_country",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "chemicals-7": {
+    "about": "Rules can limit which chemicals a factory makes, uses or releases. Following them costs money. A company may pay for cleaner methods, or it may move the work to a country with looser rules.",
+    "origin": "People have worried about this since the first big environmental laws of the 1970s.[4] Economists call the idea the “pollution haven” hypothesis: companies look for the cheapest place to produce, and that can be one with weaker rules.[1]",
+    "agree": "Chemicals are sold all over the world, so a plant with higher costs loses orders to one with lower costs. Then the jobs go, and the pollution simply happens somewhere else, often where people are less protected.",
+    "disagree": "Companies choose a place mostly for energy, wages, skills and customers. Clear rules can lead to safer products that sell well. Pollution also costs lives and money, and those costs belong in the sum too.",
+    "facts": "The evidence here covers pollution rules in general and is mixed. After the US tightened its lead limit in 2009, battery recycling shifted to Mexico.[3] A 2014 review of many studies found only small effects on jobs.[4] A count paid for by Europe’s chemical industry group found announced closures from 2022 to 2025 affecting about 20,000 jobs.[2] Companies gave energy costs as the main reason in 49% of cases, and regulation in 8%.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Pollution haven hypothesis",
+        "url": "https://en.wikipedia.org/wiki/Pollution_haven_hypothesis",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "European chemical closures and investments radar 2022-2025",
+        "url": "https://cefic.org/app/uploads/2026/01/European-Chemical-Closures-and-Investments-Radar-2022-2025.pdf",
+        "from": "Roland Berger for Cefic",
+        "date": "2025-12"
+      },
+      {
+        "kind": "study",
+        "title": "Tighter US Lead Pollution Standards Shifted Industry to Mexico",
+        "url": "https://www.nber.org/digest/202111/tighter-us-lead-pollution-standards-shifted-industry-mexico",
+        "from": "NBER Digest",
+        "date": "2021-11"
+      },
+      {
+        "kind": "study",
+        "title": "The impacts of environmental regulations on competitiveness",
+        "url": "https://www.lse.ac.uk/granthaminstitute/publication/the-impacts-of-environmental-regulations-on-competitiveness/",
+        "from": "Grantham Research Institute, LSE",
+        "date": "2014-11-14"
+      },
+      {
+        "kind": "news",
+        "title": "Medical sector warns that much remains unclear about the consequences of a PFAS ban for medical products",
+        "url": "https://www.rivm.nl/en/news/medical-sector-warns-that-much-remains-unclear-about-consequences-of-pfas-ban-for-medical",
+        "from": "RIVM, Dutch public health institute",
+        "date": "2026-12-14"
+      },
+      {
+        "kind": "study",
+        "title": "Environmental regulation and foreign direct investments: evidence from a new measure of environmental stringency",
+        "url": "https://www.cambridge.org/core/journals/macroeconomic-dynamics/article/environmental-regulation-and-foreign-direct-investments-evidence-from-a-new-measure-of-environmental-stringency/594F542AC294452ED323DCEC7D65A2BD",
+        "from": "Macroeconomic Dynamics",
+        "date": "2025"
+      }
+    ]
+  },
+  "chemicals-8": {
+    "about": "Modern tests can find tiny traces of chemicals in food, water and our blood. Finding a substance does not tell you whether it does harm. That depends on what it is, how much there is, and who takes it in for how long.",
+    "origin": "“The dose makes the poison” goes back to the Swiss doctor Paracelsus, who wrote in 1538 that everything is poison and only the amount decides.[1] In 2012 a group of scientists challenged the rule for substances that act like hormones.[7]",
+    "agree": "Everything is made of chemicals, and even water is harmful in huge amounts. Safety limits are set with a wide margin. Fear of traces can distract us from bigger dangers, such as smoking, or put us off healthy food.",
+    "disagree": "Some substances do harm even in very small amounts, above all to babies. Many build up in the body, and we take in lots of them at once. Things once called safe have turned out not to be, so caution makes sense.",
+    "facts": "It depends on the substance. Pesticides allowed on traded food do harm only above a certain level, says the World Health Organization.[3] For lead, no safe level is known.[2] Experts can disagree. In 2023 the EU’s food safety agency cut its safe daily amount of BPA, used in some plastics, about 20,000-fold.[5] Germany’s risk agency called that too strict.[6] In a survey in eight European countries, reported in 2019, 30% said chemicals scare them.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "The dose makes the poison",
+        "url": "https://en.wikipedia.org/wiki/The_dose_makes_the_poison",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Lead poisoning",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/lead-poisoning-and-health",
+        "from": "World Health Organization",
+        "date": "2026-06-10"
+      },
+      {
+        "kind": "read",
+        "title": "Pesticide residues in food",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/pesticide-residues-in-food",
+        "from": "World Health Organization",
+        "date": "2022-09-15"
+      },
+      {
+        "kind": "data",
+        "title": "Chemophobia: Nearly 40% of Europeans Want a Chemical-Free World",
+        "url": "https://www.acsh.org/news/2019/12/18/chemophobia-nearly-40-europeans-want-chemical-free-world-14465",
+        "from": "American Council on Science and Health",
+        "date": "2019-12-18"
+      },
+      {
+        "kind": "study",
+        "title": "Re-evaluation of the risks to public health related to the presence of bisphenol A (BPA) in foodstuffs",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10113887/",
+        "from": "EFSA Journal",
+        "date": "2023-04"
+      },
+      {
+        "kind": "read",
+        "title": "Bisphenol A (BPA) in Alltagsprodukten: Wieviel nehmen Verbraucherinnen und Verbraucher auf und was bedeutet das?",
+        "url": "https://www.bfr.bund.de/en/bisphenol_a_in_everyday_products__answers_to_frequently_asked_questions-7195.html",
+        "from": "BfR, German risk agency (in German)"
+      },
+      {
+        "kind": "study",
+        "title": "Hormones and Endocrine-Disrupting Chemicals: Low-Dose Effects and Nonmonotonic Dose Responses",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3365860/",
+        "from": "Endocrine Reviews",
+        "date": "2012"
+      }
+    ]
+  }
+}

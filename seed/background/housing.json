@@ -1,0 +1,594 @@
+{
+  "housing-1": {
+    "about": "In many cities, rent for a place of your own takes so much of one paycheck that working adults share a kitchen and bathroom with people they did not know before. Some enjoy the company. Others have no other choice.",
+    "origin": "Living with strangers is old. In Boston in the 1830s, between a third and a half of the people lived in boarding houses, counting the landlords.[4] The idea that everyone is owed decent housing is in the Universal Declaration of Human Rights, which the United Nations adopted in 1948.[6]",
+    "agree": "If you work all week, you should be able to close your own front door. Privacy, quiet and safety are basic needs, not luxuries. When a full day’s work cannot pay for one small home, wages or rents are out of line.",
+    "disagree": "Sharing is a normal way to save money, find company and live where you want to be. Cities have only so much room. Promising every worker a home alone would cost a lot, and families may need the space more.",
+    "facts": "In the US in 2026, a full-time worker needed $29.19 an hour for a modest one-bedroom home at 30% of income. The average renter earned $24.84, says a group that campaigns for affordable housing.[1] Sharing does not suit everyone equally. In England in 2024-25, 12% of private renters who shared with other tenants were unhappy with renting. In converted houses with shared kitchens or bathrooms, it was 40%.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Out of Reach: About the Report",
+        "url": "https://nlihc.org/oor/about",
+        "from": "National Low Income Housing Coalition",
+        "date": "2026"
+      },
+      {
+        "kind": "news",
+        "title": "65, single, seeking a roommate: More seniors are being priced out of living alone",
+        "url": "https://www.npr.org/2026/04/04/nx-s1-5760948/seniors-roommates-housing-costs",
+        "from": "NPR",
+        "date": "2026-04-04"
+      },
+      {
+        "kind": "data",
+        "title": "English Housing Survey 2024 to 2025: private rented sector - pre-Renters’ Rights Act overview",
+        "url": "https://www.gov.uk/government/statistics/english-housing-survey-2024-to-2025-private-rented-sector-pre-renters-rights-act-overview/english-housing-survey-2024-to-2025-private-rented-sector-pre-renters-rights-act-overview",
+        "from": "GOV.UK",
+        "date": "2026-05-14"
+      },
+      {
+        "kind": "wiki",
+        "title": "Boarding house",
+        "url": "https://en.wikipedia.org/wiki/Boarding_house",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "opinion",
+        "title": "Young renters will suffer amidst political point scoring",
+        "url": "https://www.nrla.org.uk/news/young-renters-will-suffer-amidst-political-point-scoring",
+        "from": "National Residential Landlords Assoc.",
+        "date": "2026-12-17"
+      },
+      {
+        "kind": "law",
+        "title": "Universal Declaration of Human Rights",
+        "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+        "from": "United Nations"
+      }
+    ]
+  },
+  "housing-2": {
+    "about": "A landlord owns a home and is paid by the people who live in it. Some do the repairs and paperwork themselves, and some pay an agent. People disagree on whether the rent is pay for a service or just for owning something.",
+    "origin": "The doubt is old. In 1776 the economist Adam Smith wrote that landlords, like all other men, “love to reap where they never sowed”.[1] A century later, Henry George argued in his book Progress and Poverty that land belongs to everyone, and that income from it should be taxed.[1][5]",
+    "agree": "Landlords put in their savings, carry the risk, fix the boiler and offer homes to people who cannot buy or do not want to. That is a service like any other. A few bad ones do not make the trade dishonest.",
+    "disagree": "Most people are paid for what they do. A landlord is paid mainly for what they own, by people who need a roof and often have less. Buying up homes to let can also leave fewer for those who want to live in them.",
+    "facts": "For most, it is not a full-time job. In a 2026 government survey in England, 5% of landlords saw it as a full-time business, and 50% as a long-term investment toward their pension.[2] About 43% let just one home. The 18% with five or more had nearly half of all tenancies.[2] In 2024-25, 66% of private renters there were satisfied with renting, and 19% were not.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Landlord",
+        "url": "https://en.wikipedia.org/wiki/Landlord",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "English Private Landlord Survey 2026: main report",
+        "url": "https://www.gov.uk/government/statistics/english-private-landlord-survey-2026-main-report/english-private-landlord-survey-2026-main-report",
+        "from": "GOV.UK",
+        "date": "2026-12-03"
+      },
+      {
+        "kind": "data",
+        "title": "English Housing Survey 2024 to 2025: private rented sector - pre-Renters’ Rights Act overview",
+        "url": "https://www.gov.uk/government/statistics/english-housing-survey-2024-to-2025-private-rented-sector-pre-renters-rights-act-overview/english-housing-survey-2024-to-2025-private-rented-sector-pre-renters-rights-act-overview",
+        "from": "GOV.UK",
+        "date": "2026-05-14"
+      },
+      {
+        "kind": "opinion",
+        "title": "Tackling rogue landlords needs enforcement, not politics",
+        "url": "https://www.nrla.org.uk/news/tackling-rogue-landlords-needs-enforcement-not-political-point-scoring",
+        "from": "National Residential Landlords Assoc.",
+        "date": "2026-12-16"
+      },
+      {
+        "kind": "wiki",
+        "title": "Henry George",
+        "url": "https://en.wikipedia.org/wiki/Henry_George",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "housing-3": {
+    "about": "Rent control is a law about how much a landlord may charge. Some laws freeze rents. Milder ones let them rise each year, but only by so much. Many leave out new buildings or let the rent go up when a tenant moves out.",
+    "origin": "The idea is centuries old. In Rome, rent rules protected Jewish tenants as early as 1470, because they were not allowed to own homes themselves.[1] In 2019, Oregon became the first US state with a limit for the whole state: inflation plus 7 percent a year.[1]",
+    "agree": "Moving is costly, and people have jobs, schools and friends nearby. A sudden jump in rent can push them out through no fault of their own. A limit lets tenants plan their lives, and landlords can still raise the rent a little.",
+    "disagree": "Limits help those who already have a flat, and hurt those still looking. If renting pays less, owners sell, repair less or build elsewhere, so fewer homes are left. Building more, or helping poor tenants with money, works better.",
+    "facts": "In San Francisco, tenants covered by a 1994 law saved $2.9 billion by 2010. But fewer homes were for rent, and later renters paid about as much extra.[2] In a 2012 poll of 41 US economists, 33 doubted that such laws had helped affordable housing, and one thought they had.[1] New York City set increases on its rent-stabilized leases at 0% from October 2026.[3] England allows one a year since May 2026, up to the market rent.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Rent control",
+        "url": "https://en.wikipedia.org/wiki/Rent_control",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Rent Control’s Winners and Losers",
+        "url": "https://www.gsb.stanford.edu/insights/rent-controls-winners-losers",
+        "from": "Stanford Graduate School of Business",
+        "date": "2018-02-02"
+      },
+      {
+        "kind": "law",
+        "title": "2026-27 Apartment/Loft Order #58",
+        "url": "https://rentguidelinesboard.cityofnewyork.us/2026-27-apartment-loft-order-58/",
+        "from": "NYC Rent Guidelines Board",
+        "date": "2026"
+      },
+      {
+        "kind": "news",
+        "title": "Renters’ Rights Act: What it means for tenants and landlords",
+        "url": "https://www.bbc.co.uk/news/articles/cqjwqp72y7ro",
+        "from": "BBC News",
+        "date": "2026-04-30"
+      },
+      {
+        "kind": "read",
+        "title": "What does economic evidence tell us about the effects of rent control?",
+        "url": "https://www.brookings.edu/articles/what-does-economic-evidence-tell-us-about-the-effects-of-rent-control/",
+        "from": "Brookings Institution",
+        "date": "2018-10-18"
+      }
+    ]
+  },
+  "housing-4": {
+    "about": "For the same money, you can often have a few rooms near shops, work and nightlife, or a whole house with a garden far from all of them. It is a choice between what is outside your door and what is behind it.",
+    "origin": "People have argued about this for over two thousand years. In one of Aesop’s fables, a town mouse and a country mouse compare their lives. The Roman poet Horace retold it in a poem that sides with the country.[2]",
+    "agree": "In a city, the whole town is your living room. Friends, work, music and food are a short walk away. You need no car, you meet people unlike yourself, and a small home is quick to clean.",
+    "disagree": "Space and silence do you good every single day. Children can run outside, you sleep well, and you see the stars. Neighbors know your name, and a nice evening does not need a crowd.",
+    "facts": "In a 2026 US survey by Pew, 55% would rather have a larger house with shops and schools miles away. 44% chose a smaller one within walking distance. Among people under 30, more chose the smaller one.[1] Around the world, city people rate their lives higher on average, a 2020 report found. In Northern and Western Europe, North America, Australia and New Zealand, the countryside was level or slightly ahead.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Majority of Americans prefer spread-out communities with big houses",
+        "url": "https://www.pewresearch.org/short-reads/2026/03/19/majority-of-americans-prefer-spread-out-communities-with-big-houses/",
+        "from": "Pew Research Center",
+        "date": "2026-03-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "The Town Mouse and the Country Mouse",
+        "url": "https://en.wikipedia.org/wiki/The_Town_Mouse_and_the_Country_Mouse",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Urban-Rural Happiness Differentials Across the World",
+        "url": "https://worldhappiness.report/ed/2020/urban-rural-happiness-differentials-across-the-world/",
+        "from": "World Happiness Report",
+        "date": "2020"
+      }
+    ]
+  },
+  "housing-5": {
+    "about": "Websites such as Airbnb let owners rent a home to visitors for a few nights. That can bring in more than a tenant who stays for years. Many cities now ask for a license, limit the nights or forbid it.",
+    "origin": "Airbnb began in San Francisco in 2007, when two roommates put air mattresses in their living room to help pay the rent.[1] As such rentals spread, residents of cities like Barcelona protested that tourist flats were driving up rents and pushing them out.[2]",
+    "agree": "It is your home, and you paid for it. Guests help with the mortgage, spend money in local shops and get a cheaper bed than in a hotel. If someone is noisy, punish the noise, and do not forbid the renting.",
+    "disagree": "A home let to tourists is one that nobody can live in. Neighbors get suitcases, parties and strangers on the stairs. What one owner earns, the whole street pays for, so the town should have a say.",
+    "facts": "The effect on rents seems real but small on average. A 2021 US study tied 1% more Airbnb listings to 0.018% higher rents.[3] After a 2018 ban in Irvine, California, rents fell about 3%, another study found. In nearby Santa Monica, limits brought no clear drop.[3] Barcelona plans to end all of its roughly 10,000 tourist flat licenses by 2028.[2] A 2026 European Union proposal would set common rules for when cities may limit such rentals.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Airbnb",
+        "url": "https://en.wikipedia.org/wiki/Airbnb",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Spain tourism: The protesters and residents pushing back on tourism in Barcelona",
+        "url": "https://www.bbc.com/news/articles/cp8d87l6lp1o",
+        "from": "BBC News",
+        "date": "2025-06-16"
+      },
+      {
+        "kind": "opinion",
+        "title": "Blaming short-term rentals won’t solve the housing crisis",
+        "url": "https://reason.org/commentary/blaming-short-term-rentals-wont-solve-the-housing-crisis",
+        "from": "Reason Foundation",
+        "date": "2026-01-12"
+      },
+      {
+        "kind": "law",
+        "title": "Affordable Housing Act",
+        "url": "https://housing.ec.europa.eu/affordable-housing-act_en",
+        "from": "European Commission",
+        "date": "2026"
+      },
+      {
+        "kind": "news",
+        "title": "Tourists Out, Locals In: Budapest District to be First in Hungary with Airbnb Ban",
+        "url": "https://balkaninsight.com/2025/11/24/tourists-out-locals-in-budapest-district-to-be-first-in-hungary-with-airbnb-ban/",
+        "from": "Balkan Insight",
+        "date": "2025-11-24"
+      }
+    ]
+  },
+  "housing-6": {
+    "about": "Tall buildings fit many homes on little land. More homes can ease prices, but the people next door live with the building site, the shade and the new neighbors. So many like the idea and still not on their own street.",
+    "origin": "Two nicknames stand for the two sides. NIMBY, “not in my back yard”, spread in the early 1980s for neighbors who fight what is planned nearby.[5] In the 2010s, a movement for more homes grew around San Francisco under the opposite name, YIMBY, “yes in my back yard”.[1]",
+    "agree": "Everyone needs to live somewhere. If a bit of shade means that nurses, students and my own children can afford to stay, it is a fair trade. More neighbors also bring more shops, buses and life.",
+    "disagree": "People chose their street for its light, calm and look, and towers change that for good. Parking, schools and pipes may not keep up. New flats are often expensive, so the promise of lower prices may not come true.",
+    "facts": "In US cities, a study first published in 2019 found that large new buildings in poorer areas lowered rents nearby by 5 to 7% compared with similar places.[2] Other research has found smaller effects, and a slight rise close to central Manhattan.[1] Many people doubt it. In a 2025 US survey, 44% thought more homes in their community would raise prices, and 24% said lower them. Yet in a 2023 poll, 59% of Los Angeles voters wanted more apartments in their neighborhood.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "YIMBY",
+        "url": "https://en.wikipedia.org/wiki/YIMBY",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Supply Shock Versus Demand Shock: The Local Effects of New Housing in Low-Income Areas",
+        "url": "https://research.upjohn.org/up_workingpapers/316/",
+        "from": "Upjohn Institute",
+        "date": "2019-12"
+      },
+      {
+        "kind": "news",
+        "title": "Is new housing popular?",
+        "url": "https://reason.com/2025/10/07/is-new-housing-popular",
+        "from": "Reason",
+        "date": "2025-10-07"
+      },
+      {
+        "kind": "news",
+        "title": "Montana Supreme Court upholds housing reform laws",
+        "url": "https://montanafreepress.org/2026/03/18/montana-supreme-court-upholds-housing-reform-laws/",
+        "from": "Montana Free Press",
+        "date": "2026-03-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "NIMBY",
+        "url": "https://en.wikipedia.org/wiki/NIMBY",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The Houses that Can’t be Built in America - The Missing Middle",
+        "url": "https://www.youtube.com/watch?v=CCOdQsZa15o",
+        "from": "Not Just Bikes",
+        "date": "2021-03-08"
+      }
+    ]
+  },
+  "housing-13": {
+    "about": "Managing homelessness means shelters, food and emergency help. Ending it means that everyone gets a lasting home. In plans, “ending” rarely means zero cases. It means that homelessness is rare, brief and does not come back.[2]",
+    "origin": "Cities have run shelters for a very long time. In 2001, the US government under President Bush set out to end chronic homelessness by 2012.[5] England published a National Plan to End Homelessness in December 2025.[2]",
+    "agree": "A shelter bed keeps you alive, but it gives you no life of your own. If the goal is only to manage, the lines never get shorter. Aiming for an end puts money into homes and prevention, and lets everyone check the results.",
+    "disagree": "There will always be people who lose their home through a breakup, illness or addiction. Promises to end it have failed before and cost trust. Honest goals, and good help tonight, may do more than a grand target.",
+    "facts": "Finland’s numbers fell for 11 years in a row, then rose by 377 to 3,806 people in the count reported in February 2025.[1] It had planned to end homelessness by 2027.[6] In England, a record 4,793 people were estimated to sleep rough on one night in autumn 2025.[3] In the US, a group that campaigns to end homelessness estimated a drop of 6.7% from 2025 to 2026.[7]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Homelessness on the Rise in Finland",
+        "url": "https://ysaatio.fi/en/homelessness-on-the-rise-in-finland/",
+        "from": "Y-Säätiö",
+        "date": "2025-02-10"
+      },
+      {
+        "kind": "law",
+        "title": "A National Plan to End Homelessness",
+        "url": "https://www.gov.uk/government/publications/a-national-plan-to-end-homelessness/a-national-plan-to-end-homelessness",
+        "from": "GOV.UK",
+        "date": "2025-12-11"
+      },
+      {
+        "kind": "news",
+        "title": "Burnham pledges to end rough sleeping in first speech as prime minister",
+        "url": "https://www.bbc.co.uk/news/articles/c0jl839j6z3o",
+        "from": "BBC News",
+        "date": "2026-07-20"
+      },
+      {
+        "kind": "video",
+        "title": "A new vision for ending homelessness in the US",
+        "url": "https://www.ted.com/talks/rosanne_haggerty_a_new_vision_for_ending_homelessness_in_the_us",
+        "from": "TED",
+        "date": "2024"
+      },
+      {
+        "kind": "wiki",
+        "title": "Homelessness in the United States",
+        "url": "https://en.wikipedia.org/wiki/Homelessness_in_the_United_States",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "London wants to eradicate homelessness. Here’s how Finland is doing it",
+        "url": "https://www.cbc.ca/news/canada/london/london-wants-to-eradicate-homelessness-here-s-how-finland-is-doing-it-1.6728398",
+        "from": "CBC News",
+        "date": "2023-01-28"
+      },
+      {
+        "kind": "data",
+        "title": "2026 National Homelessness Estimate",
+        "url": "https://endhomelessness.org/resources/research-and-analysis/2026-national-homelessness-estimate/",
+        "from": "National Alliance to End Homelessness",
+        "date": "2026-11-06"
+      }
+    ]
+  },
+  "housing-14": {
+    "about": "This idea is called Housing First. People get a home of their own right away, without having to be sober or in treatment.[1] Support is offered but not forced. Tenants usually still pay some rent, often a share of their income.[1]",
+    "origin": "Sam Tsemberis of New York University founded Pathways to Housing in 1992 to try this out.[1] Until then, people often had to climb a “staircase” of treatment and good conduct, with a home as the last step.[1] It later became a cornerstone of Finland’s work against homelessness.[7]",
+    "agree": "It is very hard to get sober, healthy or into work while you sleep on the street. A door that locks gives you the calm to start. And a home is a basic need, not a prize for good behavior.",
+    "disagree": "A home alone does not heal addiction or mental illness. Asking for something in return, such as treatment, can give people a push and a purpose. It also seems fairer to those who work hard to pay their own rent.",
+    "facts": "A 2019 review of four trials found that far more people were still housed after 18 to 24 months, but no clear difference in drug use or mental health.[2] A 2020 review found that homes with little support may even do harm.[4] In 2025, a US order told agencies to end support for Housing First.[3] In November 2026, a judge ruled against a plan to shift funds away from permanent homes.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Housing First",
+        "url": "https://en.wikipedia.org/wiki/Housing_First",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Effects of Housing First approaches on health and well-being of adults who are homeless or at risk of homelessness",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6581117/",
+        "from": "PubMed Central",
+        "date": "2019"
+      },
+      {
+        "kind": "law",
+        "title": "Ending Crime and Disorder on America’s Streets",
+        "url": "https://www.whitehouse.gov/presidential-actions/2025/07/ending-crime-and-disorder-on-americas-streets/",
+        "from": "The White House",
+        "date": "2025-07-24"
+      },
+      {
+        "kind": "study",
+        "title": "Accommodation: A systematic review",
+        "url": "https://www.homelessnessimpact.org/publication/accommodation-a-systematic-review",
+        "from": "Centre for Homelessness Impact",
+        "date": "2020-10-29"
+      },
+      {
+        "kind": "video",
+        "title": "The Housing First approach to homelessness",
+        "url": "https://www.ted.com/talks/lloyd_pendleton_the_housing_first_approach_to_homelessness",
+        "from": "TED",
+        "date": "2017"
+      },
+      {
+        "kind": "wiki",
+        "title": "Homelessness in the United States",
+        "url": "https://en.wikipedia.org/wiki/Homelessness_in_the_United_States",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "New research: ending homelessness saves public money",
+        "url": "https://ysaatio.fi/en/news/new-research-ending-homelessness-saves-public-money/",
+        "from": "Y-Säätiö",
+        "date": "2026-11-26"
+      }
+    ]
+  },
+  "housing-15": {
+    "about": "In most places you may not simply build on your own land. A local authority has to agree first. It looks at things like height, traffic, nature and what neighbors say, and that can take months or years.",
+    "origin": "In the 2010s, a movement for more building grew up around San Francisco, where rents had soared.[1] It calls itself YIMBY, for “yes in my back yard”.[1] That is an answer to NIMBY, “not in my back yard”, a name for people who fight building near them.[1]",
+    "agree": "Where homes are scarce, every refusal and every month of delay makes them dearer. Those who already have a home get a say, while those who are still looking are not heard. Clear and quick rules would let more people move in.",
+    "disagree": "Permits protect things that are hard to get back, such as nature, light, safety and the look of a place. Neighbors should be heard. And builders put up what pays best, so easier rules need not bring homes that people can afford.",
+    "facts": "Auckland, New Zealand, allowed denser building on about three quarters of its residential land in 2016.[2] A 2026 study found that this roughly doubled permits within five years.[2] A study of US cities found 0.8% more homes after rules were loosened, and no clear gain in cheaper ones.[4] In England, 76% of decisions on housing were a yes in the year to September 2026.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "YIMBY",
+        "url": "https://en.wikipedia.org/wiki/YIMBY",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Can zoning reform increase housing construction? Evidence from Auckland",
+        "url": "https://ideas.repec.org/a/eee/ecmode/v160y2026ics0264999326001215.html",
+        "from": "Economic Modelling",
+        "date": "2026"
+      },
+      {
+        "kind": "news",
+        "title": "Why ecologists say Planning Bill is a ‘Trojan horse’ invading our green spaces",
+        "url": "https://www.itv.com/news/westcountry/2025-06-20/why-ecologists-say-planning-bill-is-a-trojan-horse-with-licence-to-destroy",
+        "from": "ITV News",
+        "date": "2025-06-22"
+      },
+      {
+        "kind": "study",
+        "title": "Land-use reforms and housing costs: Does allowing for increased density lead to greater affordability?",
+        "url": "https://ideas.repec.org/a/sae/urbstu/v60y2023i14p2919-2940.html",
+        "from": "Urban Studies",
+        "date": "2023"
+      },
+      {
+        "kind": "data",
+        "title": "Planning applications in England: July to September 2026 - statistical release",
+        "url": "https://www.gov.uk/government/statistics/planning-applications-in-england-july-to-september-2026/planning-applications-in-englandjuly-to-september-2026-statistical-release",
+        "from": "GOV.UK",
+        "date": "2026-12-17"
+      },
+      {
+        "kind": "study",
+        "title": "Housing, urban growth and inequalities: The limits to deregulation and upzoning",
+        "url": "https://ideas.repec.org/a/sae/urbstu/v57y2020i2p223-248.html",
+        "from": "Urban Studies",
+        "date": "2020"
+      },
+      {
+        "kind": "law",
+        "title": "Planning and Infrastructure Act 2025",
+        "url": "https://legislation.gov.uk/ukpga/2025/34",
+        "from": "legislation.gov.uk",
+        "date": "2025-12-18"
+      }
+    ]
+  },
+  "housing-16": {
+    "about": "Some investment companies buy hundreds or thousands of ordinary houses and rent them out. Families who want to buy such a house may have to bid against them. Bans of this kind usually stop new purchases, not what a company already owns.",
+    "origin": "After the financial crisis of 2007 to 2009, many US families lost their homes, and large investors bought them in bulk to rent them out.[3] By 2015 they owned an estimated 170,000 to 300,000 houses.[3] In January 2026, President Trump ordered US agencies to stop helping such sales.[7]",
+    "agree": "A young family cannot outbid a company with billions behind it. Houses should be places to live and a way for families to build savings. When far-off owners hold whole streets, the rent leaves town and nobody feels responsible.",
+    "disagree": "The real problem is that there are too few homes, and a ban builds none. These companies repair houses and rent them to families who cannot get a loan. With fewer homes to rent, tenants could end up paying more.",
+    "facts": "A US law of July 2026 bars investors with at least 350 houses from buying more, except for cases such as houses built for rent.[1] A 2024 review by a US watchdog found that such investors may have raised prices and rents but also steadied neighborhoods.[3] The effect on who can own a home was unclear.[3] In parts of Rotterdam, homes bought since 2022 may not be rented out without a permit.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "21st Century ROAD to Housing Act",
+        "url": "https://en.wikipedia.org/wiki/21st_Century_ROAD_to_Housing_Act",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "What’s in the 21st Century ROAD to Housing Act? A Section-by-Section Summary of the Final Law",
+        "url": "https://bipartisanpolicy.org/issue-brief/inside-the-deal-whats-in-the-final-21st-century-road-to-housing-act/",
+        "from": "Bipartisan Policy Center",
+        "date": "2026"
+      },
+      {
+        "kind": "study",
+        "title": "Rental Housing: Information on Institutional Investment in Single-Family Homes",
+        "url": "https://www.gao.gov/products/gao-24-106643",
+        "from": "US Government Accountability Office",
+        "date": "2024-05-22"
+      },
+      {
+        "kind": "study",
+        "title": "The social spillovers of homeownership: evidence from institutional investors",
+        "url": "https://ideas.repec.org/p/cep/cepdps/dp2123.html",
+        "from": "Centre for Economic Performance, LSE",
+        "date": "2025"
+      },
+      {
+        "kind": "study",
+        "title": "Large-Scale Buy-to-Rent Investors in the Single-Family Housing Market",
+        "url": "https://ideas.repec.org/a/bla/reesec/v47y2019i2p399-430.html",
+        "from": "Real Estate Economics",
+        "date": "2019"
+      },
+      {
+        "kind": "law",
+        "title": "Opkoopbescherming",
+        "url": "https://www.rotterdam.nl/opkoopbescherming",
+        "from": "City of Rotterdam (in Dutch)"
+      },
+      {
+        "kind": "law",
+        "title": "Stopping Wall Street from Competing with Main Street Homebuyers",
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/01/stopping-wall-street-from-competing-with-main-street-homebuyers/",
+        "from": "The White House",
+        "date": "2026-01-20"
+      }
+    ]
+  },
+  "housing-17": {
+    "about": "Public or council homes are built or paid for by the state or a city, and rented or sold below the market price. In many countries, private builders put up nearly all new homes, and the state helps with rules or money instead.",
+    "origin": "Ireland built more than 45,000 cottages for farm workers from 1883 to 1915, the first large program of its kind in the countryside.[6] Vienna began in the early 1920s, when many workers lived in cramped and unhealthy rooms.[4]",
+    "agree": "Private builders build what earns the most, and stop when prices fall. A government can build for nurses, cleaners and pensioners, in good times and bad. The homes then belong to everyone and can stay cheap for generations.",
+    "disagree": "Governments are often slow and costly builders, and taxpayers carry the risk. Some big estates were badly placed or poorly kept. Helping people with their rent, or letting others build more, may house more people for the same money.",
+    "facts": "Close to 80% of Singapore’s residents lived in public housing in 2025.[5] South Africa provided over 3.5 million homes from 1995 to 2020, but some were far from the cities, and millions were still missing in 2021.[1] In England, councils delivered 10,629 affordable homes in 2025–26, the most since counting began in 1991–92.[7] In December 2026, the UK government promised £60 billion over ten years for such homes.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Public housing",
+        "url": "https://en.wikipedia.org/wiki/Public_housing",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "At a glance: What’s in Andy Burnham’s 10-year plan?",
+        "url": "https://www.bbc.co.uk/news/articles/cry866qv85q1o",
+        "from": "BBC News",
+        "date": "2026-12-17"
+      },
+      {
+        "kind": "news",
+        "title": "Carney announces launch of new housing agency, earmarks funding for new projects",
+        "url": "https://www.cbc.ca/news/politics/carney-new-housing-agency-1.7632981",
+        "from": "CBC News",
+        "date": "2025-09-14"
+      },
+      {
+        "kind": "read",
+        "title": "Municipal housing in Vienna",
+        "url": "https://socialhousing.wien/tools/municipal-housing-in-vienna",
+        "from": "City of Vienna"
+      },
+      {
+        "kind": "wiki",
+        "title": "Public housing in Singapore",
+        "url": "https://en.wikipedia.org/wiki/Public_housing_in_Singapore",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Social housing and the spread of population: Evidence from twentieth century Ireland",
+        "url": "https://ideas.repec.org/a/eee/juecon/v138y2023ics0094119023000736.html",
+        "from": "Journal of Urban Economics",
+        "date": "2023"
+      },
+      {
+        "kind": "data",
+        "title": "Affordable housing supply in England: 2025 to 2026",
+        "url": "https://www.gov.uk/government/statistics/affordable-housing-supply-in-england-2025-to-2026/affordable-housing-supply-in-england-2025-to-2026",
+        "from": "GOV.UK",
+        "date": "2026-12-08"
+      }
+    ]
+  },
+  "housing-18": {
+    "about": "Some cities have a line around them, and beyond it hardly anything may be built. In Britain this ring of open land is called a green belt. It keeps towns from running into each other, but it also limits the land for new homes.",
+    "origin": "The social reformer Octavia Hill used the term “green belt” in 1875.[1] A belt around London was proposed in 1935, and from 1955 the government encouraged other towns to follow.[1] In the US, Oregon passed a law on growth limits for its cities in 1973.[7]",
+    "agree": "People need homes more than a city needs an untouched edge. If it cannot grow outward, prices rise and workers move even farther away, with longer drives. A field of plain farmland can become a good neighborhood with parks.",
+    "disagree": "Once fields and woods are built over, they are gone for good. Spread-out suburbs mean more roads, more driving and less nature. There is often room inside the city first, in empty buildings, on old industrial land or by building higher.",
+    "facts": "A 2024 study found that England’s green belts make homes less affordable, but that people’s gain from the open land outweighs this.[3] They cover about 12.5% of England, and shrank by 0.03% in the year to March 2026.[5] Since 2026, national rules make it easier to build there near well-connected stations.[6] The line around Portland, Oregon, has been moved outward about three dozen times.[7]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Green belt (United Kingdom)",
+        "url": "https://en.wikipedia.org/wiki/Green_belt_(United_Kingdom)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "What is the ‘grey belt’ and how many homes could Labour build?",
+        "url": "https://www.bbc.co.uk/news/articles/c6p2gj55vgxo",
+        "from": "BBC News",
+        "date": "2024-07-08"
+      },
+      {
+        "kind": "study",
+        "title": "The Welfare Effects of Greenbelt Policy: Evidence from England",
+        "url": "https://ideas.repec.org/a/oup/econjl/v134y2024i657p363-401..html",
+        "from": "The Economic Journal",
+        "date": "2024"
+      },
+      {
+        "kind": "opinion",
+        "title": "CPRE responds to Andy Burnham’s 10-year plan",
+        "url": "https://www.cpre.org.uk/news/cpre-responds-to-andy-burnhams-10-year-plan/",
+        "from": "CPRE, the countryside charity",
+        "date": "2026-12-17"
+      },
+      {
+        "kind": "data",
+        "title": "Local authority green belt: England 2025-26 - statistical release",
+        "url": "https://www.gov.uk/government/statistics/local-authority-green-belt-statistics-for-england-2025-to-2026/local-authority-green-belt-england-2025-26-statistical-release",
+        "from": "GOV.UK",
+        "date": "2026-10-22"
+      },
+      {
+        "kind": "law",
+        "title": "National Planning Policy Framework, Chapter 13: Protecting Green Belt land (GB1–8)",
+        "url": "https://www.gov.uk/guidance/national-planning-policy-framework-chapter-13-protecting-green-belt-land-gb1-8",
+        "from": "GOV.UK",
+        "date": "2026-09-29"
+      },
+      {
+        "kind": "read",
+        "title": "Urban growth boundary",
+        "url": "https://www.oregonmetro.gov/urban-growth-boundary",
+        "from": "Metro, Portland region"
+      }
+    ]
+  }
+}

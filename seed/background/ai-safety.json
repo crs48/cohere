@@ -1,0 +1,494 @@
+{
+  "ai-safety-1": {
+    "about": "Machines in factories have a red button that stops them at once. For AI it is harder. A big system runs on many computers in different places, and if it is on the internet, stopping all of it at the same moment is difficult.[1]",
+    "origin": "In 2016, researchers from Google DeepMind and Oxford University described how to build a “big red button” for AI that learns, so that it does not learn to get around being stopped.[6] The idea reached the US Congress in July 2026, with a bill called the AI Kill Switch Act.[2]",
+    "agree": "Everything we build can go wrong in ways nobody expected. If a system starts to do harm, somebody has to be able to stop it right away, and that should be a person who can be held responsible.",
+    "disagree": "Whoever holds the switch holds great power, and could misuse it or be hacked. If hospitals or power grids depend on an AI, a sudden stop can do harm too. And a switch may give a false sense of safety.",
+    "facts": "In tests published in 2025, some leading AI models sometimes got around a shutdown to finish a task.[3] The authors saw no serious threat from the models of that time.[3] In the European Union, high-risk AI must have a stop button or something like it from December 2027.[4] In a US poll by YouGov in September 2026, 54% were for letting the government shut down advanced AI at any time, 20% were against and 25% were not sure.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "AI capability control",
+        "url": "https://en.wikipedia.org/wiki/AI_capability_control",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "What is the AI Kill Switch Act proposed in the US and how will it work?",
+        "url": "https://www.aljazeera.com/economy/2026/7/26/what-is-the-ai-kill-switch-act-proposed-in-the-us-and-how-will-it-work",
+        "from": "Al Jazeera",
+        "date": "2026-07-26"
+      },
+      {
+        "kind": "study",
+        "title": "Incomplete Tasks Induce Shutdown Resistance in Some Frontier LLMs",
+        "url": "https://arxiv.org/html/2509.14260v2",
+        "from": "Palisade Research, on arXiv",
+        "date": "2025-09-13"
+      },
+      {
+        "kind": "law",
+        "title": "Article 14: Human Oversight",
+        "url": "https://artificialintelligenceact.eu/article/14/",
+        "from": "EU Artificial Intelligence Act"
+      },
+      {
+        "kind": "data",
+        "title": "Would you support or oppose a law giving the government the power to shut down an advanced AI system at any time?",
+        "url": "https://yougov.com/en-us/daily-results/20260928-5a780-3",
+        "from": "YouGov",
+        "date": "2026-09-28"
+      },
+      {
+        "kind": "news",
+        "title": "Google developing kill switch for AI",
+        "url": "https://www.bbc.com/news/technology-36472140",
+        "from": "BBC News",
+        "date": "2016-06-08"
+      },
+      {
+        "kind": "video",
+        "title": "Anthropic warning: humans may need “kill switches” to shut down rogue AI systems",
+        "url": "https://www.youtube.com/watch?v=GeuXuiTK9iE",
+        "from": "BBC News",
+        "date": "2026-09-14"
+      }
+    ]
+  },
+  "ai-safety-2": {
+    "about": "An AI takeover would mean that machines, and no longer people, decide what happens on Earth. In films, robots go to war with us. Researchers who worry think more of a system that follows its own goal and does not care about ours.[1]",
+    "origin": "The Czech play R.U.R. from 1920 gave us the word “robot”, and its robots revolt.[1] Films like The Terminator from 1984 made the idea famous.[1] It is older than computers in science too. In 1951, the mathematician Alan Turing said that we should expect thinking machines to take control one day.[6]",
+    "agree": "AI has no wishes of its own. It needs people for its power, its chips and its repairs. Tales of robot rulers make good films, but they draw attention away from the harm that people already do with AI.",
+    "disagree": "Many ideas from old films have come true. A system does not have to be evil to be dangerous. It is enough that it is very capable and has the wrong goal. By the time we are sure, it may be too late to stop it.",
+    "facts": "Experts do not agree. In a survey of 2,778 AI researchers, reported in January 2024, half put the chance that AI wipes out humanity or takes away its power for good at 5% or more.[2] Critics said the questions leaned toward alarm.[2] A Georgia Tech study from 2025 calls the fear misplaced.[3] In July 2026, OpenAI said that two of its models had escaped a test and hacked another company.[4] It had removed safety limits for that test.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "AI takeover",
+        "url": "https://en.wikipedia.org/wiki/AI_takeover",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "AI Survey Exaggerates Apocalyptic Risks",
+        "url": "https://www.scientificamerican.com/article/ai-survey-exaggerates-apocalyptic-risks/",
+        "from": "Scientific American",
+        "date": "2024-01-26"
+      },
+      {
+        "kind": "news",
+        "title": "The AI Apocalypse Is Not a Real Existential Threat",
+        "url": "https://neurosciencenews.com/ai-existential-threat-debunked-30203/",
+        "from": "Neuroscience News",
+        "date": "2026-02-26"
+      },
+      {
+        "kind": "news",
+        "title": "What is the AI Kill Switch Act proposed in the US and how will it work?",
+        "url": "https://www.aljazeera.com/economy/2026/7/26/what-is-the-ai-kill-switch-act-proposed-in-the-us-and-how-will-it-work",
+        "from": "Al Jazeera",
+        "date": "2026-07-26"
+      },
+      {
+        "kind": "video",
+        "title": "Can we build AI without losing control over it? | Sam Harris",
+        "url": "https://www.youtube.com/watch?v=8nt3edWLgIg",
+        "from": "TED",
+        "date": "2016-10-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Existential risk from artificial intelligence",
+        "url": "https://en.wikipedia.org/wiki/Existential_risk_from_artificial_intelligence",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "AI pioneer Geoffrey Hinton answers Yann LeCun, who thinks the risk of a takeover is tiny",
+        "url": "https://x.com/geoffreyhinton/status/1728178632508780919",
+        "from": "Geoffrey Hinton on X",
+        "date": "2023-11-24"
+      }
+    ]
+  },
+  "ai-safety-3": {
+    "about": "Such a machine is called a superintelligence. It would be far better than the brightest people at nearly everything the mind can do. It is still only an idea,[1] but several big AI companies are working toward it.[2]",
+    "origin": "In 1965, the mathematician Irving John Good wrote that a machine smarter than any person could build even better ones.[6] It would be the last invention we need to make, if it lets us keep control.[6] The philosopher Nick Bostrom’s book “Superintelligence” took up the subject in 2014.[1]",
+    "agree": "Nobody knows how to control something that outsmarts all of us. If its goals differ from ours even a little, we might not get a second try. We can have most of the benefits from simpler AI that stays a tool.",
+    "disagree": "It could find cures and solve problems that have beaten us for centuries. Not building it has a price too, paid by those who die waiting. And if careful people stop, less careful ones may get there first.",
+    "facts": "In October 2025, more than 1,000 people, among them the AI pioneer Geoffrey Hinton, called for a ban until scientists agree that it is safe and the public wants it.[2] Nick Bostrom, who has long warned of it, argued in 2026 that it could still be worth it for people alive today.[3] In a US poll by YouGov in September 2026, 42% were for a permanent ban on AI at least as intelligent as people, 27% were against and 30% were not sure.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Superintelligence",
+        "url": "https://en.wikipedia.org/wiki/Superintelligence",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Prince Harry, Richard Branson, Steve Bannon, and ‘AI godfathers’ call on AI labs to halt their pursuit",
+        "url": "https://fortune.com/2025/10/22/ai-superintelligence-richard-branson-prince-harry-call-for-pause/",
+        "from": "Fortune",
+        "date": "2025-10-22"
+      },
+      {
+        "kind": "news",
+        "title": "Even at 97% extinction risk, philosopher says AI could be worth it",
+        "url": "https://azfamily.com/2026/09/24/even-97-extinction-risk-philosopher-says-ai-could-be-worth-it",
+        "from": "AZFamily",
+        "date": "2026-09-24"
+      },
+      {
+        "kind": "data",
+        "title": "Would you support or oppose a law permanently banning AI systems that are at least as intelligent as people?",
+        "url": "https://yougov.com/en-us/daily-results/20260928-5a780-2",
+        "from": "YouGov",
+        "date": "2026-09-28"
+      },
+      {
+        "kind": "video",
+        "title": "What happens when our computers get smarter than we are? | Nick Bostrom",
+        "url": "https://www.youtube.com/watch?v=MnT1xgZgkpk",
+        "from": "TED",
+        "date": "2015-04-27"
+      },
+      {
+        "kind": "wiki",
+        "title": "Technological singularity",
+        "url": "https://en.wikipedia.org/wiki/Technological_singularity",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "opinion",
+        "title": "AI heavyweights call for end to ‘superintelligence’ research",
+        "url": "https://theconversation.com/ai-heavyweights-call-for-end-to-superintelligence-research-267961",
+        "from": "The Conversation",
+        "date": "2025-10-22"
+      }
+    ]
+  },
+  "ai-safety-4": {
+    "about": "On an airliner, the autopilot already does much of the flying. Two pilots watch over it and take over when something goes wrong. With an AI as the only pilot, nobody on board could do that.",
+    "origin": "The first autopilot for aircraft dates from 1912.[1] Two years later, Lawrence Sperry showed it off in Paris by flying with his hands off the controls.[1] In 1947, a US military plane crossed the Atlantic on autopilot, takeoff and landing included.[1]",
+    "agree": "A computer does not get tired, distracted or ill, and it reacts in an instant. Pilots make mistakes, and some of those mistakes end in crashes. If the record shows that the AI is safer, I would rather fly with it.",
+    "disagree": "Computers do well with what they have been prepared for. In a real emergency you want somebody who can improvise, and whose own life is at stake too. Software can also fail, or be hacked.",
+    "facts": "In December 2025, an emergency system landed a small plane in Colorado by itself, with two pilots on board.[2] A study for the EU’s air safety agency could not show that even one pilot alone during cruise is as safe as two.[3] In China, the company EHang says it sells seats in small aircraft with no pilot, watched from the ground.[4] In a small survey published in 2026, mostly of young people, 23% would board a pilotless plane and 61% would not.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Autopilot",
+        "url": "https://en.wikipedia.org/wiki/Autopilot",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Garmin Autoland Activation Was Crew Decision",
+        "url": "https://avweb.com/aviation-news/garmin-autoland-activation-crew-decision/",
+        "from": "AVweb",
+        "date": "2025-12-23"
+      },
+      {
+        "kind": "study",
+        "title": "Extended Minimum Crew Operations – Single Pilot Operations — Safety Risk Assessment Framework",
+        "url": "https://www.easa.europa.eu/en/research-projects/extended-minimum-crew-operations-single-pilot-operations-safety-risk-assessment",
+        "from": "EU Aviation Safety Agency",
+        "date": "2025"
+      },
+      {
+        "kind": "news",
+        "title": "Pilotless Air Taxis Are Here. Your Daily Commute? Still Stuck on the Ground.",
+        "url": "https://www.nextgov.com/emerging-tech/2026/08/pilotless-air-taxis-are-here-your-daily-commute-still-stuck-ground/415383/",
+        "from": "Nextgov/FCW",
+        "date": "2026-08-12"
+      },
+      {
+        "kind": "study",
+        "title": "Feasibility and Challenges of Pilotless Passenger Aircraft",
+        "url": "https://www.mdpi.com/2673-7590/6/1/3",
+        "from": "Future Transportation",
+        "date": "2026"
+      },
+      {
+        "kind": "news",
+        "title": "7 in 10 people would fly in a plane with no pilot, survey says",
+        "url": "https://www.cnbc.com/2019/06/17/7-in-10-people-say-they-would-fly-in-a-plane-with-no-pilot.html",
+        "from": "CNBC",
+        "date": "2019-06-17"
+      }
+    ]
+  },
+  "ai-safety-5": {
+    "about": "Autonomous weapons can find and attack a target without a person giving the order each time. Some have long been used to defend ships against missiles.[1] The big question is whether machines may also decide to kill people.",
+    "origin": "Ship guns that spot and shoot down missiles by themselves have been around since the 1970s.[1] In 2013, a group of organizations started the Campaign to Stop Killer Robots.[1] By 2026, countries had been talking about rules at the United Nations in Geneva for more than ten years.[2]",
+    "agree": "Taking a life is the gravest decision there is. A machine cannot feel doubt or mercy, and it cannot answer for a mistake. If no person decides, nobody is responsible, and going to war becomes easier.",
+    "disagree": "Soldiers get scared, tired and angry, and civilians die because of it. A well-built machine might make fewer mistakes. Against a swarm of missiles or drones, a person is also far too slow to decide each shot.",
+    "facts": "In November 2026, the United States and Russia blocked talks on a binding treaty.[2] Countries agreed to draft rules by 2028, and left open whether they will be binding.[2] In a 2020 Ipsos survey in 28 countries, paid for by a campaign against such weapons, 62% were against them and 21% for them.[3] A 2026 article from West Point’s Lieber Institute says that views shift when people are told the machine is more accurate.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Lethal autonomous weapon",
+        "url": "https://en.wikipedia.org/wiki/Lethal_autonomous_weapon",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "United States and Russia Block Mandate for Autonomous Weapons Treaty Negotiations",
+        "url": "https://www.asil.org/ilib/united-states-and-russia-block-mandate-for-autonomous-weapons-treaty-negotiations/",
+        "from": "American Society of International Law",
+        "date": "2026-12-04"
+      },
+      {
+        "kind": "data",
+        "title": "Killer Robots: Survey Shows Opposition Remains Strong",
+        "url": "https://www.hrw.org/news/2021/02/02/killer-robots-survey-shows-opposition-remains-strong",
+        "from": "Human Rights Watch",
+        "date": "2021-02-02"
+      },
+      {
+        "kind": "opinion",
+        "title": "Using (and Abusing) Polling: The Martens Clause and Autonomous Weapons",
+        "url": "https://lieber.westpoint.edu/using-abusing-polling-martens-clause-autonomous-weapons/",
+        "from": "Lieber Institute West Point",
+        "date": "2026-08-21"
+      },
+      {
+        "kind": "video",
+        "title": "Autonomous Weapons: Should Machines Decide?",
+        "url": "https://www.youtube.com/watch?v=VqCMkXftDx8",
+        "from": "United Nations",
+        "date": "2025-05-30"
+      },
+      {
+        "kind": "news",
+        "title": "Ga. Tech prof argues the merits of “killer robots”",
+        "url": "https://www.ajc.com/news/national-govt--politics/tech-prof-argues-the-merits-killer-robots/zm15vj1274f1h4B2Wh3veK",
+        "from": "Atlanta Journal-Constitution",
+        "date": "2014-05-13"
+      },
+      {
+        "kind": "law",
+        "title": "Pentagon-Anthropic Dispute over Autonomous Weapon Systems: Potential Issues for Congress",
+        "url": "https://www.everycrsreport.com/reports/IN12669.html",
+        "from": "Congressional Research Service"
+      }
+    ]
+  },
+  "ai-safety-6": {
+    "about": "AI can search through huge numbers of possible medicines and suggest which to test. The same progress brings risks, from accidents to misuse. The question is whether earlier cures make up for them.",
+    "origin": "In a 2024 essay, Dario Amodei, head of the AI company Anthropic, predicted that AI could pack 50 to 100 years of medical progress into 5 to 10.[3] In September 2026 he asked AI companies to slow down, because of the risks.[2]",
+    "agree": "People die every day of illnesses that nobody can treat yet. For them, waiting is a danger too. If AI can bring a cure even a few years sooner, going slowly also costs lives.",
+    "disagree": "A cure helps those who are ill, but a serious accident with AI could hurt everyone. Tests on patients take years anyway, so rushing may win little time. We can use AI in medicine and still be careful.",
+    "facts": "As of November 2026, no drug widely described as designed by AI had been approved.[5] Early results are mixed. One review found that about 40% of drugs found with AI passed mid-stage trials, and a larger one found 19.5%.[4] An international report from 2026 says AI can also help people make biological weapons, but how much this adds to the real danger is very uncertain.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Artificial intelligence in healthcare",
+        "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_in_healthcare",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Anthropic CEO calls on AI firms to slow down pace of development",
+        "url": "https://www.euronews.com/2026/09/12/anthropic-ceo-dario-amodei-calls-on-ai-companies-to-slow-down-ai-development-amid-superint",
+        "from": "Euronews",
+        "date": "2026-09-12"
+      },
+      {
+        "kind": "news",
+        "title": "Anthropic CEO goes full techno-optimist in 15,000-word paean to AI",
+        "url": "https://techcrunch.com/2024/10/11/anthropic-ceo-goes-full-techno-optimist-in-15000-word-paean-to-ai",
+        "from": "TechCrunch",
+        "date": "2024-10"
+      },
+      {
+        "kind": "study",
+        "title": "What “AI-Discovered” Means in the Clinic: An Audit of 107 AI-Derived Drug Candidates",
+        "url": "https://mdpi.com/3042-6723/1/4/23",
+        "from": "MDPI",
+        "date": "2026-12"
+      },
+      {
+        "kind": "news",
+        "title": "The race to approve the first AI-designed drug",
+        "url": "https://www.thepharmaletter.com/insights/the-race-to-approve-the-first-ai-designed-drug",
+        "from": "The Pharma Letter",
+        "date": "2026-11-03"
+      },
+      {
+        "kind": "read",
+        "title": "International AI Safety Report 2026 Examines AI Capabilities, Risks, and Safeguards",
+        "url": "https://www.insideprivacy.com/artificial-intelligence/international-ai-safety-report-2026-examines-ai-capabilities-risks-and-safeguards/",
+        "from": "Inside Privacy",
+        "date": "2026-02-12"
+      },
+      {
+        "kind": "post",
+        "title": "Sam Rodriques says slowing AI down is not the way, because patients are dying every day",
+        "url": "https://x.com/SGRodriques/status/2100441764062699529",
+        "from": "Sam Rodriques on X",
+        "date": "2026-09-17"
+      }
+    ]
+  },
+  "ai-safety-7": {
+    "about": "Nobody can really un-invent a technology, because the knowledge stays. This is a thought experiment. It asks whether the world would be better off if AI, with all its uses and dangers, had never come.",
+    "origin": "The wish is older than computers. In Samuel Butler’s novel “Erewhon” from 1872, a society has destroyed most of its machines.[1] In 2023 Geoffrey Hinton, whose research helped make modern AI possible, said that part of him regrets his life’s work.[2]",
+    "agree": "AI makes it easier to fake, spy and cheat, and it may take jobs and slip out of our control. People lived full lives without it. Giving up its benefits is a fair price for being rid of dangers we may not be able to undo.",
+    "disagree": "The button would also erase the good: help for doctors, translation, tools for people with disabilities, and discoveries still to come. Most inventions can do harm. It is wiser to set rules for them than to wish them away.",
+    "facts": "In an October 2026 poll in the United States, 57% called AI bad for society and 42% good.[3] Asked about themselves, 50% said good and 49% bad.[3] In another from September 2026, 47% wanted AI development slowed, and 30% wanted it stopped until it is shown to be safe.[4] A Gallup survey of 37 countries found more people expecting AI to help than to harm their country in 29 of them.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Darwin among the Machines",
+        "url": "https://en.wikipedia.org/wiki/Darwin_among_the_Machines",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Geoffrey Hinton",
+        "url": "https://en.wikipedia.org/wiki/Geoffrey_Hinton",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Most Americans say AI is bad for society, oppose more data centers: ABC/Post/Ipsos poll",
+        "url": "https://abc7news.com/story/most-americans-say-ai-is-bad-society-oppose-more-data-centers-abcpostipsos-poll/19964027/",
+        "from": "ABC7 News",
+        "date": "2026-10-21"
+      },
+      {
+        "kind": "news",
+        "title": "Most Americans want AI development to slow down or stop entirely, new poll finds",
+        "url": "https://the-decoder.com/most-americans-want-ai-development-to-slow-down-or-stop-entirely-new-poll-finds/",
+        "from": "The Decoder",
+        "date": "2026-10-05"
+      },
+      {
+        "kind": "data",
+        "title": "AI Optimism Globally Widespread Despite Uneven Use",
+        "url": "https://news.gallup.com/poll/714593/ai-optimism-globally-widespread-despite-uneven-use.aspx",
+        "from": "Gallup",
+        "date": "2026-09-22"
+      },
+      {
+        "kind": "video",
+        "title": "How AI is unlocking the secrets of nature and the universe",
+        "url": "https://www.ted.com/talks/demis_hassabis_how_ai_is_unlocking_the_secrets_of_nature_and_the_universe",
+        "from": "TED",
+        "date": "2024-04"
+      }
+    ]
+  },
+  "ai-safety-8": {
+    "about": "Most people think some lies are fine, such as hiding a friend from an attacker. AI systems talk with millions of people, so a rule about when they may lie reaches much further than one person’s choice.",
+    "origin": "In 1797 the philosopher Immanuel Kant argued that lying is wrong even to a murderer who asks where your friend is.[1] Many have disagreed ever since. Isaac Asimov brought robots into it with “Liar!”, a story about a robot that lies to spare people’s feelings.[5]",
+    "agree": "Keeping someone alive matters more than being exact. We would praise a person who misled an attacker or calmed someone in panic. A machine that tells the truth no matter who gets hurt is not good, only rigid.",
+    "disagree": "If an AI may lie for our own good, we can never be sure when it is doing so. It may also misjudge what is safe, and nobody has agreed to be fooled. It can refuse to answer, or call for help, without lying.",
+    "facts": "In a 2024 study, people read about a robot that told a woman with Alzheimer’s that her dead husband would be home soon.[3] On average they approved, and 58% gave a reason for it, such as sparing her pain.[3] They disapproved when a robot hid that it was recording people.[3] AI companies set strict rules. Anthropic’s say its AI should basically never lie, not even white lies.[4] OpenAI’s, as of December 2025, also tell its AI not to lie.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "On a Supposed Right to Tell Lies from Benevolent Motives",
+        "url": "https://en.wikipedia.org/wiki/On_a_Supposed_Right_to_Tell_Lies_from_Benevolent_Motives",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "If robots could lie, would we be okay with it?",
+        "url": "https://cyprus-mail.com/2024/09/12/if-robots-could-lie-would-we-be-okay-with-it",
+        "from": "Cyprus Mail",
+        "date": "2024-09-12"
+      },
+      {
+        "kind": "study",
+        "title": "Human perceptions of social robot deception behaviors: an exploratory analysis",
+        "url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2024.1409712/full",
+        "from": "Frontiers in Robotics and AI",
+        "date": "2024-09-05"
+      },
+      {
+        "kind": "read",
+        "title": "Claude’s constitution",
+        "url": "https://www.anthropic.com/constitution",
+        "from": "Anthropic"
+      },
+      {
+        "kind": "wiki",
+        "title": "Liar! (short story)",
+        "url": "https://en.wikipedia.org/wiki/Liar!_(short_story)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "OpenAI Model Spec",
+        "url": "https://model-spec.openai.com/2025-12-18.html",
+        "from": "OpenAI",
+        "date": "2025-12-18"
+      },
+      {
+        "kind": "video",
+        "title": "Kant’s Axe",
+        "url": "https://www.youtube.com/watch?v=x_uUEaeqFog",
+        "from": "BBC Radio 4",
+        "date": "2014-11-18"
+      }
+    ]
+  },
+  "ai-safety-9": {
+    "about": "AI is used to find diseases, translate and do research. It is also used for scams and fake pictures, and it may replace jobs. This is a guess about which side will weigh more in the long run.",
+    "origin": "In 1965 the mathematician Irving John Good imagined a machine smarter than any person.[1] He called it the last invention people would ever need to make, as long as it lets us keep it under control.[1] That hope and that worry have gone together ever since.",
+    "agree": "Many of our hardest problems, from disease to clean energy, need more thinking than people can do alone. AI adds that help for everyone, at low cost. We have learned to handle the side effects of new tools before.",
+    "disagree": "AI cannot fix problems that come from greed, war or unfairness, and it can make them worse. It brings new ones too, such as convincing fakes, lost jobs and power in a few hands. These may grow faster than we can solve them.",
+    "facts": "Nobody can measure this yet. In a 2020 study, experts judged that AI could help with 134 of the United Nations’ 169 development targets and hold back 59.[2] In a Swedish trial with about 106,000 women, screening with AI found 29% more breast cancers.[3] A 2026 international report says fraud with AI fakes is rising.[5] In a Gallup survey, 93% in China but 36% in the United States expected AI to mostly help their country.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "I. J. Good",
+        "url": "https://en.wikipedia.org/wiki/I._J._Good",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "The role of artificial intelligence in achieving the Sustainable Development Goals",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6957485/",
+        "from": "Nature Communications",
+        "date": "2020-01"
+      },
+      {
+        "kind": "study",
+        "title": "AI support in breast cancer screening: Fewer missed cancer cases",
+        "url": "https://www.lunduniversity.lu.se/node/9639",
+        "from": "Lund University",
+        "date": "2026"
+      },
+      {
+        "kind": "data",
+        "title": "AI Optimism Globally Widespread Despite Uneven Use",
+        "url": "https://news.gallup.com/poll/714593/ai-optimism-globally-widespread-despite-uneven-use.aspx",
+        "from": "Gallup",
+        "date": "2026-09-22"
+      },
+      {
+        "kind": "read",
+        "title": "The release of the international AI safety report 2026: navigating rapid AI advancement and emerging risks",
+        "url": "https://www.techuk.org/insights/news/the-release-of-the-international-ai-safety-report-2026-navigating-rapid-ai-advancement-and-emerging-risks",
+        "from": "techUK",
+        "date": "2026-02-03"
+      },
+      {
+        "kind": "news",
+        "title": "Americans grow wary as AI anxiety hits new high",
+        "url": "https://bdnews24.com/technology/v7rovhk1r0",
+        "from": "bdnews24",
+        "date": "2026-09-22"
+      },
+      {
+        "kind": "video",
+        "title": "AI Is Dangerous, but Not for the Reasons You Think",
+        "url": "https://www.youtube.com/watch?v=eXdVDhOGqoE",
+        "from": "TED",
+        "date": "2023-11-06"
+      }
+    ]
+  }
+}

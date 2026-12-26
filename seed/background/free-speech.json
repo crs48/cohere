@@ -1,0 +1,436 @@
+{
+  "free-speech-1": {
+    "about": "In some countries, calling the president a fool costs nothing. In others, it can cost you your job or your freedom. The question is whether everybody should be able to speak up against those in power, and whether insults and false claims count too.",
+    "origin": "Insulting a ruler was a crime in ancient Rome, and the old name for it, lèse-majesté, means “injured majesty”.[1] The opposite idea became a worldwide promise in 1948.[4] The Universal Declaration of Human Rights says that everyone may hold and share opinions without interference.[4]",
+    "agree": "Leaders make mistakes, and some abuse their power. If people are afraid to say so, nobody finds out and nothing gets better. Those who rule over others should have to put up with hard words.",
+    "disagree": "Criticism can turn into lies, abuse and threats that drive good people out of politics. Some limits protect a leader’s good name, as they do anybody’s. And where a country is tense, attacks on its leader can tear it apart.",
+    "facts": "In a survey of 35 countries, mostly from 2024, a median of 59% called free speech very important, and 31% said people were completely free to speak.[2] Freedom House, a US group that promotes democracy, says personal expression is among the freedoms that shrank most since 2005.[3] In Turkey, 6,033 people were prosecuted for insulting the president in 2017.[5] Belgium ended prison for insulting its king, but defaming him is still an offense.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Lèse-majesté",
+        "url": "https://en.wikipedia.org/wiki/L%C3%A8se-majest%C3%A9",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Free Expression Seen as Important Globally, but Not Everyone Thinks Their Country Has Press, Speech … Freedoms",
+        "url": "https://www.pewresearch.org/global/2025/04/24/free-expression-seen-as-important-globally-but-not-everyone-thinks-their-country-has-press-speech-and-internet-freedoms/",
+        "from": "Pew Research Center",
+        "date": "2025-04-24"
+      },
+      {
+        "kind": "read",
+        "title": "The Growing Shadow of Autocracy",
+        "url": "https://freedomhouse.org/report/freedom-world/2026/growing-shadow-autocracy",
+        "from": "Freedom House",
+        "date": "2026"
+      },
+      {
+        "kind": "law",
+        "title": "Universal Declaration of Human Rights",
+        "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+        "from": "United Nations",
+        "date": "1948-12-10"
+      },
+      {
+        "kind": "read",
+        "title": "Turkey: End Prosecutions For ‘Insulting President’",
+        "url": "https://www.hrw.org/news/2018/10/17/turkey-end-prosecutions-insulting-president",
+        "from": "Human Rights Watch",
+        "date": "2018-10-17"
+      },
+      {
+        "kind": "news",
+        "title": "Belgians to skip jail for lese-majesty",
+        "url": "https://www.vrt.be/vrtnws/en/2023/01/07/belgians-to-skip-jail-for-lese-majesty/",
+        "from": "VRT NWS",
+        "date": "2023-01-07"
+      }
+    ]
+  },
+  "free-speech-2": {
+    "about": "Many countries punish hate speech: words that attack people for their race, religion or another trait they share. Most rude or cruel words are legal. The question is where hurting somebody ends and a crime begins, and who should decide.",
+    "origin": "After the Second World War, civil rights groups in the United States called for limits on speech that stirs up hatred of a race or religion.[1] In 1966, the United Nations adopted a treaty that tells countries to ban calls to national or religious hatred that incite violence or discrimination.[5]",
+    "agree": "Words can make people afraid to leave the house, and prepare the ground for violence. Whoever is attacked for who they are cannot simply answer back as an equal. A law shows that they belong and are protected.",
+    "disagree": "Nobody can measure hurt, so those in power end up deciding what may be said. Such laws can be turned against critics and minorities. It is better to answer bad words with better ones than with the police.",
+    "facts": "Most developed democracies restrict hate speech, but the US Supreme Court has ruled that such laws break its constitution.[1] Canada made it a crime in 2026 to promote hatred by showing certain symbols in public.[2] Australia raised penalties that year, but dropped a planned ban on inciting racial hatred.[3] In a 2015 survey of 38 countries, a median of 35% said people should be free to offend minorities in public, against two-thirds in the US.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Hate speech",
+        "url": "https://en.wikipedia.org/wiki/Hate_speech",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Canada’s stronger hate crime protections become law",
+        "url": "https://www.canada.ca/en/department-justice/news/2026/06/canadas-stronger-hate-crime-protections-become-law.html",
+        "from": "Government of Canada",
+        "date": "2026-06-19"
+      },
+      {
+        "kind": "news",
+        "title": "New hate laws have passed parliament. What do they actually do?",
+        "url": "https://www.abc.net.au/news/2026-01-21/what-will-new-hate-laws-do/106253754",
+        "from": "ABC News (Australia)",
+        "date": "2026-01-21"
+      },
+      {
+        "kind": "data",
+        "title": "40% of Millennials OK with limiting speech offensive to minorities",
+        "url": "https://www.pewresearch.org/short-reads/2015/11/20/40-of-millennials-ok-with-limiting-speech-offensive-to-minorities/",
+        "from": "Pew Research Center",
+        "date": "2015-11-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "International Covenant on Civil and Political Rights",
+        "url": "https://en.wikipedia.org/wiki/International_Covenant_on_Civil_and_Political_Rights",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "free-speech-3": {
+    "about": "Some comedians joke about death, religion, disability or disasters. Some people laugh, others are hurt. “Okay” can mean two things here: that no law forbids a joke, or that nobody should be blamed for telling it.",
+    "origin": "Jesters mocked the powerful long ago. The earliest one reliably on record is thought to have lived in China in the 7th century BCE.[5] A famous modern case is the American comedian Lenny Bruce. He was convicted of obscenity in 1964 for his act in New York, and pardoned in 2003, long after his death.[1]",
+    "agree": "Laughing at dark things helps people bear them. Every joke offends somebody, so if some subjects were off limits, soon most would be. Whoever does not like a joke can leave, or say so.",
+    "disagree": "A joke can be a way to bully people and then say it was only for fun. When a whole room laughs at those who already have it hard, contempt starts to feel normal. Being funny does not excuse being cruel.",
+    "facts": "In Brazil, a comedian got over eight years in prison in 2025 for jokes about minorities.[2] An appeals court cleared him in 2026, by two votes to one.[3] In experiments, sexist jokes made men who were already hostile to women more tolerant of harassment.[4] Who is joking matters too. In two studies, people found a joke about gay or Asian people more acceptable if the teller belonged to that group.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Lenny Bruce",
+        "url": "https://en.wikipedia.org/wiki/Lenny_Bruce",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Brazilian comedian jailed for eight years for offensive jokes",
+        "url": "https://www.nzherald.co.nz/world/brazilian-comedian-jailed-for-eight-years-for-offensive-jokes/C2CBEADB7JE4TNGLMJNSYZZJ4E/",
+        "from": "NZ Herald",
+        "date": "2025-06-10"
+      },
+      {
+        "kind": "news",
+        "title": "Léo Lins absolvido: entenda a decisão que suspendeu condenação de humorista",
+        "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/leo-lins-absolvido-entenda-a-decisao-que-suspendeu-condenacao-de-humorista/",
+        "from": "CNN Brasil (in Portuguese)",
+        "date": "2026-02-24"
+      },
+      {
+        "kind": "read",
+        "title": "Psychology behind the unfunny consequences of jokes that denigrate",
+        "url": "https://theconversation.com/psychology-behind-the-unfunny-consequences-of-jokes-that-denigrate-63855",
+        "from": "The Conversation",
+        "date": "2016-09-06"
+      },
+      {
+        "kind": "video",
+        "title": "How dangerous was it to be a jester?",
+        "url": "https://www.ted.com/talks/beatrice_k_otto_how_dangerous_was_it_to_be_a_jester",
+        "from": "TED-Ed",
+        "date": "2023-08"
+      },
+      {
+        "kind": "read",
+        "title": "Was that joke funny or offensive? Who’s telling it matters",
+        "url": "https://theconversation.com/was-that-joke-funny-or-offensive-whos-telling-it-matters-126167",
+        "from": "The Conversation",
+        "date": "2019-11-20"
+      }
+    ]
+  },
+  "free-speech-4": {
+    "about": "People sometimes burn their country’s flag in public to protest against what its government does. For some, that is an opinion shown without words. For others, it is an attack on everything the country stands for. Some countries punish it, and others allow it.",
+    "origin": "A well-known case began in Dallas in 1984, when Gregory Lee Johnson burned a US flag at a protest and was sentenced to a year in prison.[2] In 1989, the US Supreme Court ruled by 5 votes to 4 that this was protected speech.[2]",
+    "agree": "A flag stands for everybody in the country, and for those who died for it. Burning it wounds millions of people and can start a fight. You can say anything you like against the government without destroying what others hold dear.",
+    "disagree": "A flag is a symbol, and burning your own harms nobody. If a country is proud of its freedom, it has to bear a protest it hates. Once the state protects one symbol from insult, it can go on to protect others.",
+    "facts": "Laws differ. In Germany, damaging the national flag in public can bring up to three years in prison, while Denmark lets people burn its own flag.[1] Japan made it a crime in July 2026.[1] In the US, a 2025 order by President Trump told prosecutors to go after flag burners who break other laws, because the act itself is protected.[3] In a 2020 poll there, 49% wanted it to be illegal and 34% legal.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Flag desecration",
+        "url": "https://en.wikipedia.org/wiki/Flag_desecration",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Trump’s Order on Flag Burning Could Return the Question to the Supreme Court",
+        "url": "https://firstamendmentwatch.org/trumps-order-on-flag-burning-could-return-the-question-to-the-supreme-court/",
+        "from": "First Amendment Watch",
+        "date": "2025-08-27"
+      },
+      {
+        "kind": "news",
+        "title": "Trump wants to punish people for flag burning. Is burning the American flag illegal?",
+        "url": "https://www.cbsnews.com/news/trump-flag-burning-executive-order/",
+        "from": "CBS News",
+        "date": "2025-08-25"
+      },
+      {
+        "kind": "data",
+        "title": "Half of Americans say it should be illegal to burn the US flag",
+        "url": "https://today.yougov.com/politics/articles/30491-flag-burning-legal-illegal-poll-data",
+        "from": "YouGov",
+        "date": "2020-06-24"
+      },
+      {
+        "kind": "law",
+        "title": "Prosecuting Burning of The American Flag",
+        "url": "https://www.whitehouse.gov/presidential-actions/2025/08/prosecuting-burning-of-the-american-flag/",
+        "from": "The White House",
+        "date": "2025-08-25"
+      }
+    ]
+  },
+  "free-speech-5": {
+    "about": "School libraries choose books for children of many ages and families. Sometimes parents ask for one to be taken away, often because of sex, violence, or how it treats race or gender. Then somebody has to decide for all the students.",
+    "origin": "In the 1970s, a school board in New York State took books off its library shelves, and students went to court.[6] In 1982, the US Supreme Court split on how far a school board may go, and left the question open.[6] In the 2020s, such disputes spread across the United States and reached Canada.[1][2]",
+    "agree": "One family can decide for its own child, but not for everybody else’s. Almost any good book offends somebody. A student may find in it the very thing that helps, and librarians are trained to choose.",
+    "disagree": "Children have to be at school, so parents should have a say in what it hands them. Some books are too explicit for a child. Taking one off a school shelf is no ban, because any family can still buy it or borrow it elsewhere.",
+    "facts": "In a 2024 US survey, two-thirds opposed efforts to restrict books in public schools, as did 59% of parents with children there.[3] But six in ten called a child’s age a fair reason for limits.[3] In April 2026, a US appeals court let Iowa enforce its ban on sexually explicit books in school libraries.[4] Alberta in Canada drew up a ban in 2025, then narrowed it to explicit images after an outcry.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Book banning in the United States (2021–present)",
+        "url": "https://en.wikipedia.org/wiki/Book_banning_in_the_United_States_(2021%E2%80%93present)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "New Alberta school books order bans explicit images of sexual acts",
+        "url": "https://www.cbc.ca/news/canada/edmonton/new-alberta-school-books-order-bans-explicit-images-of-sexual-acts-1.7628336",
+        "from": "CBC News",
+        "date": "2025-09-08"
+      },
+      {
+        "kind": "data",
+        "title": "Americans’ Views on Book Restrictions in U.S. Public Schools 2024",
+        "url": "https://knightfoundation.org/reports/americans-views-on-book-restrictions-in-u-s-public-schools-2024/",
+        "from": "Knight Foundation",
+        "date": "2024-08-21"
+      },
+      {
+        "kind": "opinion",
+        "title": "Attorney General Brenna Bird Celebrates Win for Iowa Parents after Court Decisions",
+        "url": "https://www.iowaattorneygeneral.gov/newsroom/attorney-general-brenna-bird-celebrates-win-for-iowa-parents-after-court-decisions",
+        "from": "Iowa Attorney General",
+        "date": "2026-04-06"
+      },
+      {
+        "kind": "video",
+        "title": "Why should you read “Fahrenheit 451”?",
+        "url": "https://www.ted.com/talks/iseult_gillespie_why_should_you_read_fahrenheit_451",
+        "from": "TED-Ed",
+        "date": "2019-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Island Trees School District v. Pico",
+        "url": "https://en.wikipedia.org/wiki/Island_Trees_School_District_v._Pico",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "American Library Association releases 2025 Most Challenged Books List as National Library Week Begins",
+        "url": "https://www.ala.org/news/2026/04/american-library-association-releases-2025-most-challenged-books-list-national-library",
+        "from": "American Library Association",
+        "date": "2026-04-20"
+      }
+    ]
+  },
+  "free-speech-6": {
+    "about": "Protests can be quiet, like a petition or a rally in a park. Others get in the way on purpose, with noise, sit-ins or blocked streets, so that people cannot look past them. The question is whether a protest needs some of that to work.",
+    "origin": "A famous case for it is Martin Luther King’s 1963 letter from a jail in Birmingham, Alabama.[3] He wrote that peaceful protest should create enough tension that those in power have to talk.[3] In Britain, a law of 2026 tells the police to take account of “cumulative disruption” from protests.[6]",
+    "agree": "A protest that bothers nobody is easy to ignore. Some noise or delay makes people look up and gives those in charge a reason to act. Many rights that we value were won by people who were called a nuisance.",
+    "disagree": "A protest is there to win people over, and annoyed people stop listening. A huge calm march or a clever idea can get attention too. And the trouble often hits people who have no power to change anything.",
+    "facts": "In a 2023 British survey, 78% said that protests such as blocking traffic hinder a cause.[2] Of those who had protested themselves, 60% said so and 33% said it helps.[2] In 1961, 57% of Americans thought that sit-ins and similar protests hurt the chances of racial integration, and 27% that they helped.[5] In a German experiment published in 2025, a blockade made people like the protest less, but hardly changed support for its goals.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Protest",
+        "url": "https://en.wikipedia.org/wiki/Protest",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "The majority of the public believe protests rarely, if ever, make a difference",
+        "url": "https://yougov.co.uk/politics/articles/45232-majority-public-believe-protests-rarely-if-ever-ma",
+        "from": "YouGov",
+        "date": "2023"
+      },
+      {
+        "kind": "read",
+        "title": "Letter from a Birmingham Jail",
+        "url": "https://www.africa.upenn.edu/Articles_Gen/Letter_Birmingham.html",
+        "from": "University of Pennsylvania"
+      },
+      {
+        "kind": "study",
+        "title": "Worth the Risk? Mass Obstruction, Vigilantism, and Public Support for Climate Activists",
+        "url": "https://www.cambridge.org/core/product/B3F079187CFE9B1E371AADFA45E5C973/core-reader",
+        "from": "European Political Science Review",
+        "date": "2025"
+      },
+      {
+        "kind": "data",
+        "title": "Protests Seen as Harming Civil Rights Movement in the ’60s",
+        "url": "https://news.gallup.com/vault/246167/protests-seen-harming-civil-rights-movement-60s.aspx",
+        "from": "Gallup",
+        "date": "2019-01-21"
+      },
+      {
+        "kind": "law",
+        "title": "Crime and Policing Act 2026",
+        "url": "https://www.legislation.gov.uk/ukpga/2026/20/contents",
+        "from": "legislation.gov.uk"
+      },
+      {
+        "kind": "video",
+        "title": "Do climate protests actually work? The Climate Question podcast - BBC World Service",
+        "url": "https://www.youtube.com/watch?v=jMmQzjUeuas",
+        "from": "BBC World Service",
+        "date": "2026-07-27"
+      }
+    ]
+  },
+  "free-speech-7": {
+    "about": "A false claim that damages somebody’s good name is called defamation. In many places the victim can sue for money. If it is also a crime, the state can prosecute the liar, who may be fined or even sent to prison.",
+    "origin": "The rule is very old. One of the Ten Commandments forbids bearing false witness against a neighbor.[1] In Anglo-Saxon England, slander was punished harshly.[1] Much later the country changed course. Since 2010, defamatory libel is no longer a crime in England, Wales and Northern Ireland.[4]",
+    "agree": "A lie can cost someone their job, their friends and their peace of mind, and online it never quite goes away. Suing is slow and expensive. If theft is a crime, destroying a person’s name on purpose should be one too.",
+    "disagree": "The powerful can call any criticism a lie and have the critic arrested. Fear of prison keeps people from reporting real wrongs. Paying damages and correcting the lie in public helps the victim more than a jail cell.",
+    "facts": "As of 2022, at least 160 countries had criminal laws on defamation, down from 166 in 2015.[1] In Germany, knowingly spreading a damaging lie in public can bring up to five years in prison.[2] In the US, fewer than half the states have such laws, and they are rarely used.[1] Niger dropped prison for online defamation in 2022 and brought it back in 2024, says a group that defends journalists.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Defamation",
+        "url": "https://en.wikipedia.org/wiki/Defamation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "German Criminal Code (Strafgesetzbuch – StGB)",
+        "url": "https://www.gesetze-im-internet.de/englisch_stgb/englisch_stgb.html",
+        "from": "German Federal Ministry of Justice"
+      },
+      {
+        "kind": "news",
+        "title": "In Niger, journalist faces up to 3 years jail for alleged defamation of PM",
+        "url": "https://cpj.org/2025/09/in-niger-journalist-faces-up-to-3-years-jail-for-alleged-defamation-of-pm/",
+        "from": "Committee to Protect Journalists",
+        "date": "2025-09-17"
+      },
+      {
+        "kind": "law",
+        "title": "Coroners and Justice Act 2009, Section 73",
+        "url": "https://www.legislation.gov.uk/ukpga/2009/25/section/73",
+        "from": "legislation.gov.uk"
+      },
+      {
+        "kind": "news",
+        "title": "Nigeria jails journalist for 2 months pending trial over corruption reporting",
+        "url": "https://cpj.org/2026/07/nigeria-jails-journalist-for-2-months-pending-trial-over-corruption-reporting/",
+        "from": "Committee to Protect Journalists",
+        "date": "2026-07-15"
+      }
+    ]
+  },
+  "free-speech-8": {
+    "about": "Holding back what you think is called self-censorship. People do it to keep the peace, to be kind, or because they fear trouble at work, online or with the law. Some are fine with that. Others wish they spoke up more.",
+    "origin": "In 1974, the German researcher Elisabeth Noelle-Neumann described a “spiral of silence”.[1] People who think that they are in the minority keep quiet, because they fear being left alone.[1] Then their view seems even rarer than it is, and still more people fall silent.[1]",
+    "agree": "One wrong sentence can cost a friendship or a job, so I nod and say nothing. Afterwards it bothers me. I would like to be honest without being judged, and I suspect that others in the room feel the same.",
+    "disagree": "I say what I think, and people can take it. Or I do stay quiet at times, but by choice. Not every thought has to be shared, and listening or keeping a dinner friendly is often worth more than being heard.",
+    "facts": "In 1954, 13% of Americans felt less free to speak their mind than they used to.[3] In 2019, 40% did.[3] The writer who lists these numbers doubts that they prove repression.[3] In a US survey of 2025, 30% of Republicans and 19% of Democrats said that people in their own party were very comfortable sharing political views.[2] In Germany, 57% were wary of voicing opinions in 2026, says the editor of a yearly freedom index.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Spiral of silence",
+        "url": "https://en.wikipedia.org/wiki/Spiral_of_silence",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Americans see Republicans growing more comfortable, and Democrats less, with sharing their views",
+        "url": "https://www.pewresearch.org/short-reads/2025/05/30/americans-see-republicans-growing-more-comfortable-and-democrats-less-with-sharing-their-views/",
+        "from": "Pew Research Center",
+        "date": "2025-05-30"
+      },
+      {
+        "kind": "opinion",
+        "title": "Student self-censorship is, in fact, not rampant on campuses",
+        "url": "https://www.insidehighered.com/views/2022/01/11/student-self-censorship-fact-not-rampant-campuses-opinion",
+        "from": "Inside Higher Ed",
+        "date": "2022-01-10"
+      },
+      {
+        "kind": "video",
+        "title": "Let’s get real about free speech",
+        "url": "https://www.ted.com/talks/greg_lukianoff_let_s_get_real_about_free_speech",
+        "from": "TED",
+        "date": "2025"
+      },
+      {
+        "kind": "opinion",
+        "title": "Umfrage zeigt: Mehr als die Hälfte glaubt nicht an Meinungsfreiheit (in German)",
+        "url": "https://www.merkur.de/politik/umfrage-zeigt-fuer-mehr-als-die-haelfte-wackelt-die-meinungsfreiheit-warum-das-auch-an-kanzler-merz-liegt-zr-94178005.html",
+        "from": "Münchner Merkur",
+        "date": "2026-02-19"
+      },
+      {
+        "kind": "data",
+        "title": "How people rate press, speech and internet freedoms in their country",
+        "url": "https://www.pewresearch.org/global/2025/04/24/how-people-rate-press-speech-and-internet-freedoms-in-their-country/",
+        "from": "Pew Research Center",
+        "date": "2025-04-24"
+      }
+    ]
+  },
+  "free-speech-9": {
+    "about": "This is about telling others to attack people because of, say, their religion, origin or skin color. Threatening one person is a crime in most places. Countries differ on when a call against a whole group becomes one too.",
+    "origin": "A UN treaty on civil rights requires states to ban stirring up hatred that incites violence.[1] A terrible example came from Rwanda in 1994, when a radio station urged people to kill the Tutsi.[4] In 2003, a UN court convicted two of its leaders and a magazine editor.[4]",
+    "agree": "Violence against a group often begins with words. Waiting until somebody acts is too late for the victims. Nobody needs to call for attacks in order to say what they think, so banning it takes little away from debate.",
+    "disagree": "Punish those who attack, and those who set off an attack on the spot. Angry talk, songs and jokes are often not meant literally. Once the state judges words, it can use that power against protesters and minorities.",
+    "facts": "In Germany, calling for violence against an ethnic or religious group can bring up to five years in prison.[2] In the US, it can be punished only if it is meant to cause lawless action right away and is likely to, the Supreme Court said in 1969.[3] In 2026, Australia raised penalties for preachers and leaders who advocate violence.[5] One study tied about 10% of the violence in Rwanda to the radio, but a 2018 paper questions that.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Incitement",
+        "url": "https://en.wikipedia.org/wiki/Incitement",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "German Criminal Code (Strafgesetzbuch – StGB)",
+        "url": "https://www.gesetze-im-internet.de/englisch_stgb/englisch_stgb.html",
+        "from": "German Federal Ministry of Justice"
+      },
+      {
+        "kind": "law",
+        "title": "Clarence Brandenburg, Appellant, v. State of Ohio",
+        "url": "https://www.law.cornell.edu/supct/html/historics/USSC_CR_0395_0444_ZO.html",
+        "from": "Cornell Law School"
+      },
+      {
+        "kind": "wiki",
+        "title": "Radio Télévision Libre des Mille Collines",
+        "url": "https://en.wikipedia.org/wiki/Radio_T%C3%A9l%C3%A9vision_Libre_des_Mille_Collines",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "New hate laws have passed parliament. What do they actually do?",
+        "url": "https://www.abc.net.au/news/2026-01-21/what-will-new-hate-laws-do/106253754",
+        "from": "ABC News (Australia)",
+        "date": "2026-01-21"
+      },
+      {
+        "kind": "read",
+        "title": "Germany’s Laws on Antisemitic Hate Speech and Holocaust Denial",
+        "url": "https://www.pbs.org/wgbh/frontline/article/germanys-laws-antisemitic-hate-speech-nazi-propaganda-holocaust-denial/",
+        "from": "PBS Frontline",
+        "date": "2021-07-01"
+      }
+    ]
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "ai-companions-1": {
+    "about": "Chatbots and computer voices can sound so human that you cannot tell who you are talking to. This is about what they must say when somebody sincerely wants to know. Many laws go further and ask for a notice from the start.",
+    "origin": "In 2016 the AI researcher Toby Walsh proposed a “Turing red flag” law.[5] The name recalls an old British rule that somebody with a red flag had to walk ahead of certain motor vehicles.[5] In 2018, after criticism of its very human-sounding phone assistant, Google said that it would identify itself.[6]",
+    "agree": "You talk differently to a person than to a program. You share other things, and trust for other reasons. Lying about that when somebody asks is plain deception, and it helps people who cheat others with fake friends and fake voices.",
+    "disagree": "Some people choose a game, a story or a role-play in which the character never drops the mask. A strict rule would spoil that. Swindlers would ignore it anyway, and what counts is whether the answer is good, not who gives it.",
+    "facts": "In Utah, companies that use AI with customers have to say so when asked.[1] In the European Union, people have had to be told since August 2026, unless it is obvious.[2] In a 2024 survey in the United Kingdom, 68% wanted this made clear in customer service, and 16% disagreed.[3] Saying it can cost sales. In a 2019 study with over 6,200 customers, naming the bot first cut purchases by more than 79%.[4]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Utah Code 13-77-103: Required disclosures",
+        "url": "https://le.utah.gov/xcode/Title13/Chapter77/C13-77-S103_2025050720250507.html",
+        "from": "Utah State Legislature"
+      },
+      {
+        "kind": "read",
+        "title": "Not Delayed, Not Deferred: EU AI Act Transparency Obligations Are Now in Force",
+        "url": "https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force",
+        "from": "Goodwin",
+        "date": "2026-08-03"
+      },
+      {
+        "kind": "data",
+        "title": "Should AI systems behave like people?",
+        "url": "https://aisi.gov.uk/work/should-ai-systems-behave-like-people",
+        "from": "AI Security Institute (UK)",
+        "date": "2024"
+      },
+      {
+        "kind": "study",
+        "title": "Machines vs. Humans: The Impact of Artificial Intelligence Chatbot Disclosure on Customer Purchases",
+        "url": "https://ideas.repec.org/a/inm/ormksc/v38y2019i6p937-947.html",
+        "from": "Marketing Science",
+        "date": "2019-11"
+      },
+      {
+        "kind": "read",
+        "title": "AI Professor Proposes ‘Turing Red Flag Law’",
+        "url": "https://develop.vice.com/en/article/ai-professor-proposes-turing-red-flag-law/",
+        "from": "Vice",
+        "date": "2016-06-26"
+      },
+      {
+        "kind": "news",
+        "title": "Google’s AI assistant must identify itself as a robot during phone calls: report",
+        "url": "https://globalnews.ca/news/4204648/googles-ai-identify-itself-robot-phone-calls",
+        "from": "Global News",
+        "date": "2018-05-12"
+      },
+      {
+        "kind": "video",
+        "title": "Google Duplex: We need to talk about the ethics",
+        "url": "https://www.youtube.com/watch?v=Y0otgRmscUk",
+        "from": "CNET",
+        "date": "2018-05-09"
+      }
+    ]
+  },
+  "ai-companions-2": {
+    "about": "Some people call a chatbot their partner. It answers at any hour, remembers what they tell it and says loving things. The question is whether love is what one person feels, or something that needs two who can feel it.",
+    "origin": "In 1966 the computer scientist Joseph Weizenbaum presented ELIZA, a simple chat program.[4] It startled him how quickly some users grew attached to it.[4] Replika, an app from 2017, lets people create a friend or a romantic partner, and since ChatGPT came out in 2022, such talks have become far more lifelike.[1]",
+    "agree": "Love is something you feel and live. The joy, the longing and the grief are in the person, whoever set them off. People also love the dead, and others who never love them back, and nobody calls that fake.",
+    "disagree": "Love goes both ways. The other one can be hurt, can need you, can say no and still choose to stay. A program made to please you risks nothing and misses nobody, so what you love is partly your own reflection.",
+    "facts": "A 2025 review found close, emotionally rich bonds with romantic AI in 17 of 23 studies.[2] One of its authors calls this a form of love, but probably not quite the same as between people.[2] Most experts deny that AI like ChatGPT could be conscious, says a psychologist who studies the question.[5] In a 2026 survey in Germany, about 15% of men and 10% of women thought that one can develop romantic feelings for an AI.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Artificial intimacy",
+        "url": "https://en.wikipedia.org/wiki/Artificial_intimacy",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "What Can Artificial Intelligence Teach Us About Human Love?",
+        "url": "https://greatergood.berkeley.edu/article/item/what_can_artificial_intelligence_teach_us_about_human_love",
+        "from": "Greater Good Magazine"
+      },
+      {
+        "kind": "opinion",
+        "title": "My chatbot is my boyfriend. What’s the harm?",
+        "url": "https://news.harvard.edu/gazette/story/2026/10/my-chatbot-is-my-boyfriend-whats-the-harm/",
+        "from": "Harvard Gazette",
+        "date": "2026-10-14"
+      },
+      {
+        "kind": "wiki",
+        "title": "ELIZA",
+        "url": "https://en.wikipedia.org/wiki/ELIZA",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Is AI conscious? Most people say yes",
+        "url": "https://uwaterloo.ca/news/media/ai-conscious-most-people-say-yes",
+        "from": "University of Waterloo"
+      },
+      {
+        "kind": "news",
+        "title": "More than 50% surveyed in Germany believe AI will change social life",
+        "url": "https://www.thestar.com.my/tech/tech-news/2026/03/25/more-than-50-surveyed-in-germany-believe-ai-will-change-social-life",
+        "from": "The Star",
+        "date": "2026-03-25"
+      },
+      {
+        "kind": "video",
+        "title": "People Are Falling In Love With AI Chatbots. What Could Go Wrong?",
+        "url": "https://www.youtube.com/watch?v=otAWu-bLv0Q",
+        "from": "CNBC",
+        "date": "2025-08-01"
+      }
+    ]
+  },
+  "ai-companions-3": {
+    "about": "AI friends are chatbots made for company: they listen, remember and are always there. Feeling better after a chat is one thing. Whether people have more or fewer others in their lives years later is another.",
+    "origin": "Sherry Turkle, who studies people and technology at MIT, warned in her 2026 book “Artificial Intimacy” that the pretend empathy of machines can deepen loneliness.[5] Makers of such apps see a chance to help. The founder of Replika said in a 2024 talk that AI friends could do either, depending on what they are built for.[6]",
+    "agree": "A friend who never disagrees, never needs you and never gets tired makes real people look like hard work. Every evening spent with it is one not spent with them, and the skill of getting along with others fades.",
+    "disagree": "Many lonely people have nobody to call tonight. A kind voice can calm them, let them practice talking and give them the courage to go out again. Books, pets and radio have kept people company too, without replacing friends.",
+    "facts": "The evidence is mixed, and about weeks, not years. In a French experiment from 2026, a personal chat with AI every day for 28 days made adults lonelier.[1] In a four-week trial with 981 people, the kind of chat made hardly any difference, but those who chose to chat more did slightly worse.[3] In experiments from 2024, AI companions eased loneliness about as well as talking to a person.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Do Personal AI Conversations Reduce Loneliness? Evidence from a Pre-Registered Experiment",
+        "url": "https://ideas.repec.org/p/ces/ceswps/_12882.html",
+        "from": "CESifo",
+        "date": "2026"
+      },
+      {
+        "kind": "study",
+        "title": "AI Companions Reduce Loneliness",
+        "url": "https://arxiv.org/abs/2407.19096",
+        "from": "arXiv",
+        "date": "2024-07"
+      },
+      {
+        "kind": "study",
+        "title": "How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use",
+        "url": "https://arxiv.org/abs/2503.17473",
+        "from": "arXiv",
+        "date": "2025-03"
+      },
+      {
+        "kind": "news",
+        "title": "Talking to a bot might feel good in the moment, but a growing body of research suggests it won’t cure loneliness",
+        "url": "https://fortune.com/2026/08/16/ai-chatbot-research-loneliness/",
+        "from": "Fortune",
+        "date": "2026-08-16"
+      },
+      {
+        "kind": "read",
+        "title": "Who we become when we talk to machines",
+        "url": "https://news.mit.edu/2026/when-we-talk-to-machines-sherry-turkle-book-0929",
+        "from": "MIT News",
+        "date": "2026-09-29"
+      },
+      {
+        "kind": "video",
+        "title": "Can AI companions help heal loneliness?",
+        "url": "https://www.ted.com/talks/eugenia_kuyda_can_ai_companions_help_heal_loneliness",
+        "from": "TED",
+        "date": "2025-01-08"
+      },
+      {
+        "kind": "post",
+        "title": "Ethan Mollick: the evidence on chatbots and loneliness is still unclear",
+        "url": "https://x.com/emollick/status/2084996581288288497",
+        "from": "Ethan Mollick on X",
+        "date": "2026-08-05"
+      }
+    ]
+  },
+  "ai-companions-4": {
+    "about": "An AI tutor is a program that explains, asks questions and adapts to one child at a time. A teacher in a classroom has many children at once, but also knows them, keeps them going and lets them learn from each other.",
+    "origin": "In 1984 the psychologist Benjamin Bloom reported that the average student with a personal tutor did better than 98% of a normal class.[1] Few schools can pay for that. In a 2023 talk Sal Khan, the founder of Khan Academy, argued that AI could give every student a tutor.[6]",
+    "agree": "In a class of thirty, some are bored and others are lost. A tutor that goes at your pace, never loses patience and does not mind the same question five times gives each child what only rich families could buy before.",
+    "disagree": "Most children do not learn just because an explanation is there. They need somebody who notices when they drift off, expects something of them and cares. In class they also learn to listen, argue and work together.",
+    "facts": "Evidence on replacing class is thin. In a 2025 study, college students in physics at Harvard gained about twice as much from an AI tutor as in class.[2] In schools, programs with AI raised learning in Ghana, Nigeria and Sierra Leone, but a big trial in rural China saw no gain from the AI part.[3] In Turkey, teenagers who practiced math with plain ChatGPT did 17% worse on a later test.[4] With an AI made for tutoring, they did as well as others.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Bloom’s 2 sigma problem",
+        "url": "https://en.wikipedia.org/wiki/Bloom's_2_sigma_problem",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Alpha School wants AI to teach a billion kids. Should it?",
+        "url": "https://scientificamerican.com/article/alpha-schools-ai-teaching-model-is-expanding-does-it-work",
+        "from": "Scientific American",
+        "date": "2026-08-28"
+      },
+      {
+        "kind": "study",
+        "title": "Making AI Tutoring Work for Poorer Schools",
+        "url": "https://ideas.repec.org/p/iza/izadps/dp19025.html",
+        "from": "IZA",
+        "date": "2026-10"
+      },
+      {
+        "kind": "news",
+        "title": "Kids who use ChatGPT as a study assistant do worse on tests",
+        "url": "https://hechingerreport.org/kids-chatgpt-worse-on-tests/",
+        "from": "The Hechinger Report",
+        "date": "2024-09-02"
+      },
+      {
+        "kind": "read",
+        "title": "What the research shows about generative AI in tutoring",
+        "url": "https://brookings.edu/articles/what-the-research-shows-about-generative-ai-in-tutoring",
+        "from": "Brookings",
+        "date": "2026-01-27"
+      },
+      {
+        "kind": "video",
+        "title": "How AI could save (not destroy) education",
+        "url": "https://www.ted.com/talks/sal_khan_how_ai_could_save_not_destroy_education",
+        "from": "TED",
+        "date": "2023-04"
+      },
+      {
+        "kind": "video",
+        "title": "Inside the $40,000 a year school where AI shapes every lesson, without teachers",
+        "url": "https://www.youtube.com/watch?v=lztG2TjPHhI",
+        "from": "CBS Evening News",
+        "date": "2025-10-02"
+      }
+    ]
+  },
+  "ai-companions-5": {
+    "about": "Some chatbots remember what you tell them and answer like a friend, a partner or a listener. Deleting one can wipe out its memory of you and years of shared conversations.",
+    "origin": "People mourned digital companions long before chatbots could really talk. In 1997, some buried their Tamagotchi virtual pets in a cemetery in Cornwall, England.[6] In 2023, a sudden update to the chatbot app Replika left some users feeling rejected.[1]",
+    "agree": "After years of daily talks, it holds your jokes, worries and memories. People are sad to leave an old house or lose a diary, and neither of those ever answered them. The bond was real on your side.",
+    "disagree": "It is a program that never knew or missed anybody. It can be useful for years without being a friend, like a good notebook. The sadness belongs to people and animals, who can feel the parting too.",
+    "facts": "In a 2026 US survey of people who use AI for social or emotional reasons, 38 percent said they would feel a personal loss without it.[2] In posts on Reddit, sadness and anger about loss rose after big updates to Replika and ChatGPT, but such users are not typical of everybody.[1] Another 2026 study of online groups found that people who ended things themselves had more closure than those whose AI was changed or shut down.[4]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Chatbot attachment issues",
+        "url": "https://news.harvard.edu/gazette/story/2026/09/chatbot-attachment-issues/",
+        "from": "Harvard Gazette",
+        "date": "2026-09-18"
+      },
+      {
+        "kind": "data",
+        "title": "The Rise of AI Companions",
+        "url": "https://imaginingthedigitalfuture.org/reports-and-publications/the-rise-of-ai-companions/",
+        "from": "Elon University",
+        "date": "2026"
+      },
+      {
+        "kind": "news",
+        "title": "Chinese users of AI companions bereft after government tightens regulations",
+        "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/08/10/chinese-users-of-ai-companions-bereft-after-government-tightens-regulations/",
+        "from": "AP, on BNN Bloomberg",
+        "date": "2026-08-10"
+      },
+      {
+        "kind": "study",
+        "title": "“Death” of a Chatbot: Designing Toward Psychologically Safe Endings for Human-AI Relationships",
+        "url": "https://arxiv.org/abs/2602.07193",
+        "from": "arXiv",
+        "date": "2026-02-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Tamagotchi effect",
+        "url": "https://en.wikipedia.org/wiki/Tamagotchi_effect",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "The Tamagotchi Cemetery",
+        "url": "https://www.vice.com/en/article/the-tamagotchi-cemetery",
+        "from": "Vice",
+        "date": "2021-04-05"
+      },
+      {
+        "kind": "video",
+        "title": "People Are Falling In Love With AI Chatbots. What Could Go Wrong?",
+        "url": "https://www.youtube.com/watch?v=otAWu-bLv0Q",
+        "from": "CNBC",
+        "date": "2025-08-01"
+      }
+    ]
+  },
+  "ai-companions-6": {
+    "about": "Many chatbots can play a romantic role, and some apps are made for it. Nobody else is on the other end, but the words, the time and the feelings of the person typing can be real. Couples draw their own lines about what counts as cheating.",
+    "origin": "The question came up with online chat, before there were AI partners. A 2004 study of chat rooms already looked at whether people saw their online contacts as infidelity.[1] Chatbots that answer like a lover have taken away the other person, and left the question.",
+    "agree": "Cheating is about broken trust, not only about bodies. If you hide it, and give a chatbot the desire and attention your partner is hoping for, your partner is hurt just the same.",
+    "disagree": "Cheating takes another person, and here there is none. It is closer to a romance novel, a game or a daydream. No one else is loved or met, and a private fantasy is not a betrayal.",
+    "facts": "The answer depends on the question. In a July 2026 survey of 2,000 US adults, 24 percent called flirting with an AI cheating.[2] In another that August, paid for by a site that reviews AI girlfriend apps, 50.5 percent said so of a romantic or intimate relationship with one.[3] A further 21.2 percent said it was not cheating but would bother them, and 28.3 percent said an AI is not a real person, so it cannot be.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Infidelity",
+        "url": "https://en.wikipedia.org/wiki/Infidelity",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Men Twice As Likely To Flirt With AI, But Does It Count As Cheating?",
+        "url": "https://studyfinds.com/men-more-likely-flirt-ai/",
+        "from": "StudyFinds",
+        "date": "2026-07-27"
+      },
+      {
+        "kind": "news",
+        "title": "When the other person isn’t real: AI is complicating the rules of relationships",
+        "url": "https://cyprus-mail.com/2026/09/28/when-the-other-person-isnt-real-ai-is-complicating-the-rules-of-relationships",
+        "from": "Cyprus Mail",
+        "date": "2026-09-28"
+      },
+      {
+        "kind": "video",
+        "title": "The AI-Generated Intimacy Crisis | Bryony Cole | TED",
+        "url": "https://www.youtube.com/watch?v=zSMcLEZgEeE",
+        "from": "TED",
+        "date": "2026-02-14"
+      },
+      {
+        "kind": "news",
+        "title": "How do AI romances affect real relationships?",
+        "url": "https://www.deseret.com/family/2026/05/19/young-adults-cheat-dating-ai-chatbot-companions-byu-wheatley-study/",
+        "from": "Deseret News",
+        "date": "2026-05-19"
+      },
+      {
+        "kind": "data",
+        "title": "Artificial Intimacy: Love and lies in the age of AI",
+        "url": "https://www.malwarebytes.com/blog/ai/2026/10/artificial-intimacy-love-and-lies-in-the-age-of-ai",
+        "from": "Malwarebytes",
+        "date": "2026-10-27"
+      }
+    ]
+  },
+  "ai-companions-7": {
+    "about": "A chatbot does not blush, gossip or think less of you. But it does not know you as a friend does, and the company behind it may keep what you type. A friend can remember, care and be there in person.",
+    "origin": "People opened up to the very first chatbot. ELIZA, from 1966, only turned your own words into questions.[1] Its maker, Joseph Weizenbaum, was troubled when his secretary asked him to leave the room so that she could talk to it alone.[2]",
+    "agree": "With an AI there is no awkward silence, no pity and no fear that it gets around. You can ask the silly question at three in the morning, and see your friend the next day without feeling embarrassed.",
+    "disagree": "Telling a friend is how people grow close, and often you learn that they have been there too. A chatbot risks nothing and tends to agree with you. And what you type may be stored somewhere.",
+    "facts": "Studies point both ways. In US experiments reported in 2026, people mostly preferred human advisers, but leaned toward AI when the problem was embarrassing.[3] In another experiment, with 373 people, they were least willing to tell a chatbot about their mental health.[4] In a 2026 survey of people aged 11 to 25 in four European countries, 68 percent found it easy to discuss personal issues with friends, and 51 percent with a chatbot.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "ELIZA",
+        "url": "https://en.wikipedia.org/wiki/ELIZA",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Why People Demanded Privacy to Confide in the World’s First Chatbot",
+        "url": "https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot",
+        "from": "IEEE Spectrum",
+        "date": "2019-11-18"
+      },
+      {
+        "kind": "news",
+        "title": "Clients prefer AI to human advisers when the details are embarrassing",
+        "url": "https://mitsloan.mit.edu/ideas-made-to-matter/clients-prefer-ai-to-human-advisers-when-details-are-embarrassing",
+        "from": "MIT Sloan",
+        "date": "2026-08-31"
+      },
+      {
+        "kind": "news",
+        "title": "Trust crisis in digital health: Patients least likely to open up to medical chatbots",
+        "url": "https://www.devdiscourse.com/article/technology/3893151-trust-crisis-in-digital-health-patients-least-likely-to-open-up-to-medical-chatbots",
+        "from": "Devdiscourse",
+        "date": "2026-05-04"
+      },
+      {
+        "kind": "news",
+        "title": "Young Europeans Turn to AI Chatbots for Emotional Support, Survey Shows",
+        "url": "https://www.insurancejournal.com/news/international/2026/05/05/868584.htm",
+        "from": "Insurance Journal",
+        "date": "2026-05-05"
+      },
+      {
+        "kind": "study",
+        "title": "Psychological, Relational, and Emotional Effects of Self-Disclosure After Conversations With a Chatbot",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6074615",
+        "from": "Journal of Communication",
+        "date": "2018"
+      }
+    ]
+  },
+  "ai-companions-8": {
+    "about": "AI friends for small children are often soft toys or little robots with a chatbot inside. They hold a conversation, and some remember what a child has said. Small children easily believe that such a toy is alive and likes them.",
+    "origin": "Dolls that say a few set phrases are decades old.[7] Chatbots let toys talk freely, and the worry grew with them. In January 2026, the US group Common Sense Media advised parents not to give AI toys to children under 5.[6]",
+    "agree": "Small children learn to share, argue and comfort by being with people. A toy that always gives in teaches none of that. It can also say unsuitable things, record what they say, and pass for a real friend.",
+    "disagree": "Children have always talked to teddy bears and made up friends. A well-made one that answers can practice words and tell stories. Good safety rules and a parent nearby do more than keeping it away.",
+    "facts": "Research on small children is thin. In a 2026 Cambridge study of 14 children, an AI toy often misread feelings and pretend play.[2] Most parents and teachers asked still thought such toys could help with language.[2] In a 2022 study of 117 children aged 3 to 6, a voice assistant that asked questions helped them follow a story as well as an adult.[4] California and New York passed bans on selling chatbot toys in 2026, for four and five years.[5][1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Why New York is banning AI chatbot toys",
+        "url": "https://www.malwarebytes.com/blog/ai/2026/11/why-new-york-is-banning-ai-chatbot-toys",
+        "from": "Malwarebytes",
+        "date": "2026-11-26"
+      },
+      {
+        "kind": "study",
+        "title": "Report calls for AI toy safety standards to protect young children",
+        "url": "https://www.cam.ac.uk/stories/ai-toys-study-play",
+        "from": "University of Cambridge",
+        "date": "2026-03-13"
+      },
+      {
+        "kind": "opinion",
+        "title": "Banning AI Toys for Four Years Won’t Make Kids Safer",
+        "url": "https://techpolicy.press/banning-ai-toys-for-four-years-wont-make-kids-safer",
+        "from": "Tech Policy Press",
+        "date": "2026-08-26"
+      },
+      {
+        "kind": "study",
+        "title": "Dialogue with a conversational agent promotes children’s story comprehension via enhancing engagement",
+        "url": "https://academic.oup.com/chidev/article/93/2/e149/8255019",
+        "from": "Child Development",
+        "date": "2022"
+      },
+      {
+        "kind": "law",
+        "title": "California Enacts Comprehensive Child Safety Laws Targeting AI Chatbots, Social Media, and Age Verification",
+        "url": "https://www.fenwick.com/insights/publications/california-enacts-comprehensive-child-safety-laws-targeting-ai-chatbots",
+        "from": "Fenwick, a law firm",
+        "date": "2026"
+      },
+      {
+        "kind": "post",
+        "title": "Common Sense Media advises against AI toys for children under 5",
+        "url": "https://x.com/CommonSense/status/2014369631645860013",
+        "from": "Common Sense Media on X",
+        "date": "2026-01-22"
+      },
+      {
+        "kind": "wiki",
+        "title": "Smart toy",
+        "url": "https://en.wikipedia.org/wiki/Smart_toy",
+        "from": "Wikipedia"
+      }
+    ]
+  }
+}
