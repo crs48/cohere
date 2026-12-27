@@ -31,6 +31,12 @@ export const WHO_COOKIE = "cohere_who"
 /** The key that each browser made up for itself when nobody had to sign in. Only /api/before still knows it. */
 export const OLD_KEY_HEADER = "x-cohere-key"
 
+/**
+ * The site can move to another address. The old one still answers, and says with every answer where the site lives
+ * now, so that a page which is still open there can go along. See src/lib/moved.ts.
+ */
+export const HOME_HEADER = "x-cohere-home"
+
 /** Disagree, pass, agree. */
 export type Choice = -1 | 0 | 1
 

@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { askPath, explain, welcome } from "@/lib/asking"
+import { createMove, leaveFor } from "@/lib/moved"
 import { notify } from "@/lib/notice"
 import { navigate } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
 import { lastHandle } from "@/lib/signin"
-import { loadAgain, updateNow } from "@/lib/updates"
+import { loadAgain, undisturbed, updateNow } from "@/lib/updates"
 import type { Me, Question } from "../../shared/protocol.ts"
 import { edition } from "../lib/texts.ts"
 import { Backgrounds, type Known } from "./backgrounds.ts"
@@ -24,11 +25,29 @@ const local = new Local(name, who)
 /** This page's store, and the engine that keeps it in step with the server. */
 export const store = new Store(who)
 
+/**
+ * If the site has moved, this page goes along (see lib/moved.ts): once nothing that was said here is still on its way
+ * to the server, or nobody is signed in who could send it, and at a moment when that disturbs nobody, which is right
+ * after the page has opened or when nobody is looking at it.
+ */
+const follow = createMove({
+  here: () => location,
+  mayGo: () =>
+    (store.pending === 0 || !store.who || store.connection.signedOut) &&
+    !undisturbed.get() &&
+    (document.hidden || performance.now() < 10_000),
+  go: (address) => void leaveFor(address),
+})
+
 export const engine = new Engine({
   store,
   local,
   channel: "BroadcastChannel" in globalThis ? new BroadcastChannel(name) : undefined,
-  fetch: (path, init) => fetch(path, init),
+  fetch: async (path, init) => {
+    const answer = await fetch(path, init)
+    follow(answer)
+    return answer
+  },
   onRejected: (rejected) => {
     // Whoever is still looking at one gets their words back at once. The rest can wait (see Status).
     const open = rejected.find(({ question }) => location.pathname === `/q/${question.id}`)

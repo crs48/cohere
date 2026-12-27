@@ -2,7 +2,7 @@ import { setTimeout as sleep } from "node:timers/promises"
 import { type Bluesky, POSTS_AT_ONCE, type Posted } from "./bluesky.ts"
 import type { Sql, Transaction } from "./db.ts"
 import { reasonOf } from "./reason.ts"
-import { answeredBy, isPost, linksIn, questionsIn, quotedBy, writtenAt } from "./record.ts"
+import { answeredBy, hostsOf, isPost, linksIn, questionsIn, quotedBy, writtenAt } from "./record.ts"
 import { type Heard, listen } from "./stream.ts"
 
 /** For each author. It is enough for a lively evening, and not for filling the site. */
@@ -31,6 +31,8 @@ export interface TalkOptions {
   bluesky: Pick<Bluesky, "posts" | "streams" | "standIn">
   /** Where people find the site. A post is about a question if it links to its page there. */
   origin: () => string
+  /** Other names that lead to the site, such as the one it had before. A link there is as good as one here. */
+  others?: readonly string[]
   noteMs?: number
   retryMs?: number
 }
@@ -42,9 +44,9 @@ export type Talk = ReturnType<typeof createTalk>
  * makes a note of whatever links to a question here, or answers or quotes such a post. Nobody hears of one before
  * Bluesky shows it, so what nobody gets to see there does not count here either.
  */
-export function createTalk({ sql, bluesky, origin, noteMs = NOTE_MS, retryMs = 1_000 }: TalkOptions) {
+export function createTalk({ sql, bluesky, origin, others, noteMs = NOTE_MS, retryMs = 1_000 }: TalkOptions) {
   const stop = new AbortController()
-  const host = () => new URL(origin()).host
+  const host = () => hostsOf(origin(), others)
   /** The addresses of all posts that we have a note of. Out of a hundred that come in, hardly one is about them. */
   const known = new Set<string>()
   /** The oldest come first, because every one is put in at the end. */

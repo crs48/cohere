@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { describe, test } from "node:test"
 import {
   answeredBy,
+  hostsOf,
   isPost,
   languageOf,
   linksIn,
@@ -240,6 +241,15 @@ describe("what a post says", () => {
     const other = wordsOf(record("cohere.test/q/water-2 as well", [["cohere.test/q/water-2", link(page("water-2"))]]))
     assert.deepEqual(wordsOn("water-1", other, HOST), [["cohere.test/q/water-2", page("water-2")], " as well"])
   })
+})
+
+test("a link to the site under another of its names is a link to the site", () => {
+  const names = hostsOf("https://cohere.test", ["old.cohere.test", "www.cohere.test"])
+  for (const name of names) assert.equal(questionAt(`https://${name}/q/oceans-1`, names), "oceans-1", name)
+  assert.equal(questionAt("https://elsewhere.test/q/oceans-1", names), null)
+  assert.equal(questionAt("https://old.cohere.test/q/oceans-1", "cohere.test"), null, "only the names it is given")
+  const links = ["https://old.cohere.test/q/oceans-1", "https://cohere.test/q/water-1"]
+  assert.deepEqual(questionsIn(links, names), ["oceans-1", "water-1"])
 })
 
 test("a post is from when it says, but never from after Bluesky heard of it", () => {

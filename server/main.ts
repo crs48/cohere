@@ -36,6 +36,16 @@ const address = URL.canParse(given) ? new URL(given) : null
 if (given && address?.protocol !== "https:" && address?.hostname !== "127.0.0.1")
   throw new Error("PUBLIC_URL has to be the address of the site, like https://example.com or http://127.0.0.1:3000")
 const origin = () => address?.origin ?? `http://127.0.0.1:${(server.address() as AddressInfo).port}`
+// The site may answer to more names: the same one with www, or the one it had before it moved.
+const others = (env.OTHER_URLS ?? "")
+  .split(/[\s,]+/)
+  .filter(Boolean)
+  .map((other) => {
+    const url = URL.canParse(other) ? new URL(other) : null
+    if (!url || !["https:", "http:"].includes(url.protocol))
+      throw new Error("OTHER_URLS has to be addresses like https://www.example.com, with a space between them")
+    return url.host
+  })
 const behindProxy = env.RAILWAY_ENVIRONMENT_ID !== undefined || env.BEHIND_PROXY === "1"
 if (behindProxy && !address) console.log("Nobody can sign in until PUBLIC_URL says where the site is.")
 
@@ -53,7 +63,7 @@ const sql = connect(databaseUrl)
 const live = await startLive(sql)
 const bluesky = createBluesky(standIn)
 const refresher = createRefresher(sql, bluesky)
-const talk = createTalk({ sql, bluesky, origin })
+const talk = createTalk({ sql, bluesky, origin, others })
 const site = join(root, "dist")
 const app = createApp({
   sql,
@@ -62,6 +72,7 @@ const app = createApp({
   refresher,
   talk,
   origin,
+  others,
   site: existsSync(join(site, "index.html")) ? site : undefined,
   reviewQuestions,
   reviewKey: canReview ? reviewKey : null,

@@ -1,9 +1,10 @@
 import assert from "node:assert/strict"
 import { spawn } from "node:child_process"
 import { once } from "node:events"
+import { get } from "node:http"
 import { after, before, test } from "node:test"
 import { connect } from "../server/db.ts"
-import { PROTOCOL, PROTOCOL_HEADER, WHO_HEADER } from "../shared/protocol.ts"
+import { HOME_HEADER, PROTOCOL, PROTOCOL_HEADER, WHO_HEADER } from "../shared/protocol.ts"
 import { REVIEW_HEADER } from "../shared/review.ts"
 import { heldUp, NOWHERE, newDatabase, newQuestion, root, signIn, until } from "./helpers.ts"
 
@@ -22,7 +23,8 @@ async function run(
   settings: Record<string, string>,
   visit: (site: string, stop: () => void) => Promise<void>,
 ): Promise<string> {
-  const { NEW_QUESTIONS: _, REVIEW_KEY: __, PUBLIC_URL: ___, RAILWAY_PUBLIC_DOMAIN: ____, ...env } = process.env
+  const { NEW_QUESTIONS: _, REVIEW_KEY: __, PUBLIC_URL: ___, RAILWAY_PUBLIC_DOMAIN: ____, ...all } = process.env
+  const { OTHER_URLS: _____, ...env } = all
   const given = { DATABASE_URL: database.url, NODE_ENV: "production", PORT: "0", BLUESKY_API: NOWHERE }
   const server = spawn(process.execPath, ["--no-warnings", "server/main.ts"], {
     cwd: root,
@@ -127,6 +129,33 @@ test("a server that has to stop answers whoever is waiting, and then it is gone"
     letGo()
     await sql.end()
   }
+})
+
+test("the site knows the other names that lead to it, and says under each of them where it lives", async () => {
+  const settings = {
+    PUBLIC_URL: "https://polls.test",
+    OTHER_URLS: " https://www.polls.test,https://polls.up.railway.app/ ",
+  }
+  await run(settings, async (site) => {
+    /** Where the site says it lives to somebody who found it under this name. */
+    const homeFor = (host: string) =>
+      new Promise<string | undefined>((done, fail) => {
+        const asked = get(`${site}/api/nothing`, { headers: { host } }, (answer) => {
+          answer.resume()
+          done(answer.headers[HOME_HEADER] as string | undefined)
+        })
+        asked.on("error", fail)
+      })
+    assert.equal(await homeFor("www.polls.test"), "https://polls.test")
+    assert.equal(await homeFor("polls.up.railway.app"), "https://polls.test")
+    assert.equal(await homeFor("polls.test"), undefined, "at its own address there is nothing to say")
+    assert.equal(await homeFor("elsewhere.test"), undefined)
+  })
+  for (const OTHER_URLS of ["www.polls.test", "https://www.polls.test ftp://polls.test"])
+    await assert.rejects(
+      run({ OTHER_URLS }, async () => {}),
+      /OTHER_URLS has to be addresses/,
+    )
 })
 
 test("Bluesky is told where the site is", async () => {

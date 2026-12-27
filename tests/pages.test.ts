@@ -5,8 +5,8 @@ import { join } from "node:path"
 import { after, before, test } from "node:test"
 import { brotliDecompressSync } from "node:zlib"
 import { connect } from "../server/db.ts"
-import { PROTOCOL, type SyncResponse } from "../shared/protocol.ts"
-import { addQuestions, handleOf, newDid, newQuestion, person, startServer, type TestServer } from "./helpers.ts"
+import { HOME_HEADER, PROTOCOL, type SyncResponse } from "../shared/protocol.ts"
+import { addQuestions, handleOf, newDid, newQuestion, ORIGIN, person, startServer, type TestServer } from "./helpers.ts"
 
 let server: TestServer
 let app: TestServer["app"]
@@ -335,4 +335,28 @@ test("without the database there is still a page, for whoever comes from whereve
   }
   assert.equal((await alone.request("/healthz")).status, 200, "a restart would not bring the database back")
   await lost.end()
+})
+
+// Last, because the pages it asks for are handed out to the next visitor for a second, and other tests add questions.
+test("under another of its names the site sends pages on, and tells a page that is open there where it lives", async () => {
+  const [id] = (await addQuestions(server.sql, 1, "moved")) as [string]
+  const moved = server.another({ site: directory, others: ["old.cohere.test", "www.cohere.test", "127.0.0.1:3000"] })
+  for (const path of ["/", "/topics?sort=new", `/q/${id}`, "/t/nothing", "/u/did:plc:somebody", "/privacy"]) {
+    const sent = await moved.request(`https://old.cohere.test${path}`)
+    assert.deepEqual([sent.status, sent.headers.get("location")], [308, ORIGIN + path], path)
+    assert.equal(sent.headers.get("cache-control"), "public, max-age=3600", "not for good")
+  }
+  // What the copy of the app in a browser is made of stays where it is. Sent elsewhere, it could never be renewed,
+  // and the page it opens would never hear that the site has moved.
+  for (const path of ["/shell", "/sw.js", "/assets/app-abc123.js", "/healthz"])
+    assert.equal((await moved.request(`https://www.cohere.test${path}`)).status, 200, path)
+  for (const path of ["/api/sync", "/api/nothing"])
+    assert.equal((await moved.request(`https://old.cohere.test${path}`)).headers.get(HOME_HEADER), ORIGIN, path)
+
+  // At its own address none of that happens, whatever the settings say, and no other name is sent anywhere.
+  for (const site of [ORIGIN, "https://elsewhere.test"]) {
+    assert.equal((await moved.request(`${site}/topics`)).status, 200, site)
+    assert.equal((await moved.request(`${site}/api/sync`)).headers.get(HOME_HEADER), null, site)
+  }
+  assert.equal((await app.request("https://old.cohere.test/topics")).status, 200, "it only has the names it is given")
 })
