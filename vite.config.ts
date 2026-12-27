@@ -11,10 +11,26 @@ const root = import.meta.dirname
 export default defineConfig({
   plugins: [react(), tailwindcss(), serviceWorker(), precompress()],
   resolve: { alias: { "@": join(root, "src") } },
+  define: { OPEN_QUESTIONS: JSON.stringify(openQuestions()) },
   build: { assetsInlineLimit: 0 },
   // Bluesky sends people back to this address, but never to "localhost".
   server: { host: "127.0.0.1", port: 5173, strictPort: true, proxy: { "/api": "http://127.0.0.1:3001" } },
 })
+
+/**
+ * The starter questions that nobody has looked into yet. The page has to know at once where there is nothing to read,
+ * and what there is to read only comes later.
+ */
+function openQuestions(): string[] {
+  const read = (file: string) => JSON.parse(readFileSync(join(root, "seed", file), "utf8"))
+  const known = new Set(
+    readdirSync(join(root, "seed/background")).flatMap((it) => Object.keys(read(`background/${it}`))),
+  )
+  const areas = read("questions.json") as { topics: { questions: { id: string }[] }[] }[]
+  return areas
+    .flatMap(({ topics }) => topics.flatMap(({ questions }) => questions.map(({ id }) => id)))
+    .filter((id) => !known.has(id))
+}
 
 const built = (directory: string): string[] =>
   readdirSync(directory, { recursive: true, withFileTypes: true })

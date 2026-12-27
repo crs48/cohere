@@ -7,6 +7,7 @@ import {
   idsOf,
   installed,
   look,
+  openQuestions,
   press,
   question,
   reach,
@@ -326,6 +327,24 @@ test("nobody has looked into what visitors ask, so there is no sign of it", asyn
   }
   await page.goto(`/q/${id}`)
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(text)
+  await expect(page.getByRole("region", { name: "Background" })).toHaveCount(0)
+})
+
+test("and so it is with any other question that nobody has looked into yet", async ({ page, isMobile }) => {
+  const [id] = openQuestions()
+  test.skip(id === undefined, "somebody has looked into all of them")
+  await page.goto(`/t/${id!.replace(/-\d+$/, "")}`)
+  const row = question(page, id!)
+  await reach(row)
+  await expect(row.getByRole("button", { name: "Sit with it" })).toBeVisible()
+  await expect(sign(row)).toHaveCount(0)
+  if (!isMobile) {
+    await rest(page, id!)
+    await page.waitForTimeout(1000)
+    await expect(card(page)).toHaveCount(0)
+  }
+  await page.goto(`/q/${id}`)
+  await expect(page.getByRole("region", { name: /on Bluesky$/i })).toBeVisible()
   await expect(page.getByRole("region", { name: "Background" })).toHaveCount(0)
 })
 

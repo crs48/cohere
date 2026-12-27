@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process"
 import { createHash, randomBytes } from "node:crypto"
 import { once } from "node:events"
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { createInterface } from "node:readline"
 import { type BrowserContext, test as base, expect, type Locator, type Page } from "@playwright/test"
 import postgres from "postgres"
@@ -129,7 +129,7 @@ export const test = base.extend<Options, { bluesky: Bluesky; site: string }>({
 })
 
 const areas = JSON.parse(readFileSync(new URL("../seed/questions.json", import.meta.url), "utf8")) as {
-  topics: { id: string; questions: unknown[] }[]
+  topics: { id: string; questions: { id: string }[] }[]
 }[]
 /** How many starter questions a topic has. Anybody may add some, and no test should mind. */
 export const countOf = (topicId: string): number =>
@@ -140,6 +140,16 @@ export function backgroundOf(id: string): Background {
   const file = new URL(`../seed/background/${id.replace(/-\d+$/, "")}.json`, import.meta.url)
   return (JSON.parse(readFileSync(file, "utf8")) as Record<string, Background>)[id]!
 }
+
+/** The starter questions that nobody has looked into yet. One day, there will be none. */
+export const openQuestions = (): string[] =>
+  areas
+    .flatMap(({ topics }) => topics)
+    .flatMap(({ id, questions }) => {
+      const file = new URL(`../seed/background/${id}.json`, import.meta.url)
+      const known = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}
+      return questions.map(({ id }) => id).filter((id) => !(id in known))
+    })
 
 export const rows = (page: Page): Locator => page.locator("main .question-row")
 export const row = (page: Page, text: string | RegExp): Locator => rows(page).filter({ hasText: text })

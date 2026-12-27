@@ -20,8 +20,11 @@ export const peek = new Signal<Peek | null>(null)
 
 /** On a small screen there is no room beside a question for whoever taps. */
 export const isSheet = ({ by }: Peek): boolean => by === "hand" && !isWide()
-/** Nobody has looked into the questions that visitors ask. */
-export const hasBackground = (id: string): boolean => !askedByVisitor(id)
+/** Put in here by vite.config.ts. */
+declare const OPEN_QUESTIONS: string[]
+const untold = new Set(OPEN_QUESTIONS)
+/** Nobody has looked into the questions that visitors ask, nor into some of the others yet. */
+export const hasBackground = (id: string): boolean => !askedByVisitor(id) && !untold.has(id)
 
 /** So long a mouse has to rest on the words, in milliseconds. Whoever only goes by, or reads and answers, sees nothing of it. */
 const REST_MS = 450
