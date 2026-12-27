@@ -39,7 +39,7 @@ export class Conversations {
     entry.now.set(reply ? join(reply, known) : { ...known, state: "offline" })
   }
 
-  /** Asks for some that are older. Throws if there is no answer. */
+  /** Asks for some that are older. Throws if there is no answer, or not for all of them. */
   async more(question: string): Promise<void> {
     const { now } = this.#entry(question)
     const { next } = now.get()
@@ -50,10 +50,12 @@ export class Conversations {
     if (known.next !== next) return
     now.set({
       ...known,
-      threads: [...known.threads, ...without(reply.threads, known.threads)],
-      next: reply.next,
+      threads: inOrder([...known.threads, ...without(reply.threads, known.threads)]),
+      // If some of them are missing, whoever asks again gets the same ones, and by then maybe all of them.
+      next: reply.incomplete ? next : reply.next,
       forMembers: known.forMembers || reply.forMembers,
     })
+    if (reply.incomplete) throw new Error("Bluesky does not say enough about some of them")
   }
 
   /** Somebody should have a look at this one, and you need not see it any more. Throws if that did not work. */
@@ -81,16 +83,20 @@ export class Conversations {
 
 const without = (threads: Thread[], others: Thread[]): Thread[] =>
   threads.filter(({ uri }) => !others.some((other) => other.uri === uri))
+const inOrder = (threads: Thread[]): Thread[] => threads.sort((a, b) => b.at - a.at)
 
-/** The newest ones are what the server says now. What is older stays the way it was, if it goes on from there. */
+/**
+ * The newest ones are what the server says now. What is older stays the way it was, if it goes on from there. And if
+ * Bluesky does not say enough about some of them, nobody can tell which ones are gone, so all of them stay.
+ */
 function join({ threads, next, incomplete, forMembers }: TalkResponse, known: Conversation): Conversation {
   const state = incomplete ? "partly" : "ready"
   const [others, last] = [without(known.threads, threads), threads.at(-1)]
   const goesOn = next !== null && last !== undefined && others.length < known.threads.length
-  const older = goesOn ? others.filter(({ at }) => at <= last.at) : []
+  const older = incomplete ? others : goesOn ? others.filter(({ at }) => at <= last.at) : []
   return {
     state,
-    threads: [...threads, ...older],
+    threads: inOrder([...threads, ...older]),
     next: older.length > 0 ? known.next : next,
     forMembers: forMembers || (older.length > 0 && known.forMembers),
   }

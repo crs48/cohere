@@ -221,7 +221,7 @@ for (const [what, width, size] of [
 test("a post that several people have reported is out of sight until an owner has looked at it", async ({
   page,
   browser,
-}) => {
+}, testInfo) => {
   const id = "manners-3"
   const post = (page: Page, text: string) => page.locator("#talk").getByRole("article").filter({ hasText: text })
   const reported = (page: Page, text: string) =>
@@ -270,6 +270,12 @@ test("a post that several people have reported is out of sight until an owner ha
   await toReview(owner)
   await expect(reported(owner, worse)).toContainText("Reported by 1 person. Everybody else can still see it.")
   await expect(reported(owner, bad)).toHaveCount(0)
+  // While they are reading it, others say the same. This page asks again now and then, and whenever there is news.
+  for (const one of [tom, sue]) await one.report(second, id)
+  await somebody().ask(`Does it hear of news on ${testInfo.project.name}?`, id.replace(/-\d+$/, ""))
+  await expect(reported(owner, worse)).toContainText(
+    "Reported by 3 people. Nobody else can see it here until you decide.",
+  )
   await reported(owner, worse).getByRole("button", { name: "Remove" }).click()
   await expect(owner.getByRole("alertdialog")).toContainText("Nobody sees it here any more. On Bluesky, it stays.")
   await confirm(owner, "Remove it")

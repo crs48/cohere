@@ -69,7 +69,7 @@ export function ReportedCard({ reported: { uri, questionId, post, reports, held 
                 </Link>{" "}
               </>
             )}
-            {`Reported by ${plural(reports, "person", "people")}. `}
+            {reports > 0 ? `Reported by ${plural(reports, "person", "people")}. ` : "Reported a while ago. "}
             {held ? "Nobody else can see it here until you decide." : "Everybody else can still see it."}
           </p>
           <p className="post-foot">

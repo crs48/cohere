@@ -235,7 +235,7 @@ test("whatever people write, the page stays as wide as the screen", async ({ pag
   const id = "wildlife-4"
   const ann = somebody({ name: "w".repeat(64) })
   const long = `https://example.com/${"a-very-long-address/".repeat(12)}`
-  const card = { uri: long, title: "w".repeat(200), description: "" }
+  const card = { uri: long, title: "w".repeat(5_000), description: "" }
   const first = ann.say("w".repeat(300), id)
   ann.say(long, id, { record: { embed: { $type: "app.bsky.embed.external", external: card } } })
   ann.say(`${"👨‍👩‍👧‍👦".repeat(40)}\n\n${"很长的句子".repeat(40)}`, id)
@@ -245,6 +245,8 @@ test("whatever people write, the page stays as wide as the screen", async ({ pag
     await page.goto(`/q/${id}#talk`)
     await expect(talk(page).getByRole("article")).toHaveCount(4)
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+    // Nor does the name of a page take up all of this one.
+    expect((await talk(page).locator(".post-link").boundingBox())!.height).toBeLessThan(140)
     const cut = await talk(page).evaluate((section) =>
       [...section.querySelectorAll("button, a, time, li, p")]
         .filter((it) => {

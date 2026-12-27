@@ -103,8 +103,9 @@ const toTheTop = () => document.querySelector("main")?.focus({ preventScroll: tr
  */
 function useCards<T>(idOf: (card: T) => string, waiting: T[] = []) {
   const [cards, setCards] = useState(waiting)
-  const added = waiting.filter((card) => !cards.some((other) => idOf(other) === idOf(card)))
-  if (added.length > 0) setCards([...cards, ...added])
+  // Whatever there is news about stays in its place as well: in a map, only what it says there changes.
+  const latest = [...new Map([...cards, ...waiting].map((card) => [idOf(card), card])).values()]
+  if (latest.some((card, at) => card !== cards[at])) setCards(latest)
   /** The focus goes on to the next one that is left. */
   const remove = (isDone: (id: string) => boolean) => {
     const at = cards.findIndex((card) => isDone(idOf(card)))

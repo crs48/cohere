@@ -58,11 +58,11 @@ async function somebody({ isVisitor = false } = {}) {
 }
 
 /** Something that has been posted about the question. The server has heard of it by now. */
-async function post(text: string, at = Date.now()): Promise<string> {
-  const uri = fake.post(author, text, { link: `${ORIGIN}/q/${question}`, at })
+async function post(text: string, at = Date.now(), by = author): Promise<string> {
+  const uri = fake.post(by, text, { link: `${ORIGIN}/q/${question}`, at })
   await server.sql`
     insert into posts (question_id, uri, author, posted_at, heard_at, away_since)
-    values (${question}, ${uri}, ${author}, ${new Date(at)}, now(), null)`
+    values (${question}, ${uri}, ${by}, ${new Date(at)}, now(), null)`
   return uri
 }
 const MINUTE = 60_000
@@ -202,13 +202,62 @@ test("without Bluesky it says that something is missing", async () => {
   assert.deepEqual([visitor.now().state, visitor.shown()], ["ready", ["Can you hear me?"]])
 })
 
-test("whoever is not signed in any more hears of it here, too", async () => {
+test("while Bluesky does not say enough, nothing that was there goes away", async () => {
   const ann = await somebody()
+  await fill(20)
+  await ann.look()
+  await ann.more()
+  const [third] = ann.now().threads.slice(2)
+  const silent = [third!.uri, await post("Something new")]
+  fake.trouble = (what) => (what.includes("getPosts") ? 500 : undefined)
+  await server.talk.look(silent, { fresh: true })
+  await ann.look()
+  assert.deepEqual([ann.now().state, ann.shown()], ["partly", numbers(20, 1)])
+  // Once it does, whatever is gone by then goes.
+  fake.trouble = null
+  await server.sql`delete from posts where uri = ${third!.uri}`
+  await ann.look()
+  assert.deepEqual(
+    [ann.now().state, ann.shown().slice(0, 4)],
+    ["ready", ["Something new", ...numbers(20, 19), "Number 17"]],
+  )
+})
+
+test("if some of the older ones are missing, whoever asks hears of it, and can ask once more", async () => {
+  const ann = await somebody()
+  await fill(20)
+  await ann.look()
+  const { next } = ann.now()
+  const older = await server.sql<{ uri: string }[]>`
+    select uri from posts where question_id = ${question} order by posted_at limit 5`
+  const uris = older.map(({ uri }) => uri)
+  await server.talk.look(uris)
+  fake.trouble = (what) => (what.includes("getPosts") ? 500 : undefined)
+  await server.talk.look(uris.slice(2, 3), { fresh: true })
+  await assert.rejects(ann.more())
+  assert.deepEqual(ann.shown(), [...numbers(20, 4), ...numbers(2, 1)])
+  assert.equal(ann.now().next, next)
+  fake.trouble = null
+  await ann.more()
+  assert.deepEqual([ann.shown(), ann.now().next], [numbers(20, 1), null])
+})
+
+test("whoever is not signed in any more hears of it here, too, and then reads what visitors do", async () => {
+  const ann = await somebody()
+  const quiet = newDid()
+  const labels = [{ src: quiet, val: "!no-unauthenticated" }]
+  fake.people.push({ did: quiet, handle: handleOf(quiet), follows: [], labels })
   await post("Anybody?")
+  await post("Only for members", Date.now(), quiet)
+  await ann.look()
+  assert.deepEqual(ann.shown(), ["Only for members", "Anybody?"])
   await server.sql`delete from sessions where user_id = ${ann.id}::bigint`
   await ann.look()
   assert.equal(ann.now().state, "offline")
   await until(() => ann.store.connection.signedOut, "the page knows that it is signed out")
+  await ann.look()
+  assert.deepEqual([ann.now().state, ann.shown(), ann.now().forMembers], ["ready", ["Anybody?"], true])
+  await assert.rejects(ann.conversations.report(question, ann.now().threads[0]!.uri))
 })
 
 // ---------------------------------------------------------------- how they look

@@ -6,6 +6,7 @@ import { after, afterEach, before, beforeEach, describe, mock, test } from "node
 import { brotliDecompressSync, gunzipSync } from "node:zlib"
 import { deleteDB, openDB } from "idb"
 import { createBackgrounds } from "../server/backgrounds.ts"
+import { preferredEncoding } from "../server/encode.ts"
 import { seed } from "../server/migrate.ts"
 import type { Background, BackgroundsResponse } from "../shared/background.ts"
 import { plain, sayDate, split } from "../src/lib/citing.ts"
@@ -173,6 +174,28 @@ test("it comes as small as the browser can take it", async () => {
   assert.deepEqual(rows(gunzipSync(new Uint8Array(await gzip.arrayBuffer()))), plain)
   assert.equal(gzip.headers.get("cache-control"), "no-store")
   assert.match(gzip.headers.get("content-type") ?? "", /^application\/json/)
+  const cases: [accepted: string | undefined, encoding: string][] = [
+    [undefined, "identity"],
+    ["", "identity"],
+    ["zstd, deflate", "identity"],
+    ["gzip;q=1.0, br;q=0", "gzip"],
+    ["GZIP ; q=0.5", "gzip"],
+    ["gzip, BR;q=0.001", "br"],
+    ["br; q=0.000, gzip;q=0", "identity"],
+  ]
+  for (const [accepted, encoding] of cases) assert.equal(preferredEncoding(accepted), encoding, accepted)
+})
+
+test("what has changed since then is only read so often, because it is put together for each of them", async () => {
+  await deploy({ s: Object.fromEntries(Array.from({ length: 25 }, (_, i) => [`star-${i}`, about(String(i))])) })
+  const app = server.another()
+  const { epoch } = await changes(undefined, app)
+  const statuses: number[] = []
+  while (!statuses.includes(429) && statuses.length < 1_500) {
+    const some = Array.from({ length: 25 }, () => get(`?since=1&epoch=${encodeURIComponent(epoch)}`, {}, app))
+    statuses.push(...(await Promise.all(some)).map(({ status }) => status))
+  }
+  assert.deepEqual([...new Set(statuses)].sort(), [200, 429], `after ${statuses.length}`)
 })
 
 test("all of it is only put together once in a while, but never forgets what comes after", async () => {
@@ -367,6 +390,41 @@ describe("a browser", () => {
     now += HOUR
     await page.backgrounds.keep({ sparing: true })
     assert.deepEqual(page.asked, ["/api/background/sea-1", "/api/background", "/api/background?since"])
+  })
+
+  test("that has no room for all of them does not ask for them again and again", async () => {
+    const refuse = mock.method(IDBObjectStore.prototype, "put", () => {
+      throw new DOMException("Full", "QuotaExceededError")
+    })
+    try {
+      const page = reader()
+      await page.read("sea-1")
+      await deploy({ x: { "sea-1": about("one, but better"), "sea-2": about("two"), "sea-3": null } })
+      await page.backgrounds.keep()
+      await page.backgrounds.keep()
+      assert.deepEqual(page.asked.splice(0), ["/api/background/sea-1", "/api/background"])
+      assert.equal(page.backgrounds.of("sea-1").get().background?.about, "This is about one, but better.")
+      assert.equal(await page.read("sea-2"), "This is about two.")
+      now += HOUR
+      await page.backgrounds.keep()
+      assert.deepEqual(page.asked, ["/api/background/sea-2", "/api/background"])
+    } finally {
+      refuse.mock.restore()
+    }
+  })
+
+  test("whose storage never answers says so if there is no connection either", async () => {
+    const hang = mock.method(indexedDB, "open", () => new IDBOpenDBRequest())
+    try {
+      const page = reader()
+      assert.equal(await page.read("sea-1"), "This is about one.")
+      page.connect(offline)
+      assert.equal(await page.read("sea-2"), "offline")
+      page.connect(online)
+      assert.equal(await page.read("sea-2"), "This is about two.")
+    } finally {
+      hang.mock.restore()
+    }
   })
 
   test("that keeps nothing asks each time", async () => {

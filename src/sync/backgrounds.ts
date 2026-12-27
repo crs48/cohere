@@ -29,6 +29,8 @@ const PATIENCE_MS = 120_000
 
 /** The copy in this browser is quicker than that, unless it is busy. */
 const PROMPT_MS = 250
+/** And if it has not said anything by then, it is stuck. */
+const STUCK_MS = 3_000
 
 const LOADING: Known = { state: "loading" }
 const NONE: Known = { state: "none" }
@@ -46,6 +48,8 @@ export class Backgrounds {
   readonly #now: () => number
   readonly #questions = new Map<string, { now: Signal<Known>; asked: Promise<void> | null }>()
   #database: Promise<IDBPDatabase<Schema>> | undefined
+  /** When this page has asked for all of it. Its browser may not be able to keep that. */
+  #askedAt = Number.NEGATIVE_INFINITY
 
   /** The `edition` is another one whenever an update of the site changes any of them. */
   constructor(engine: Engine, edition: string, now: () => number = Date.now) {
@@ -76,7 +80,8 @@ export class Backgrounds {
     // It either does not know, or is busy: while it saves all of them, nobody gets to read. So whoever says it first.
     const asking = this.#ask(id)
     const late = reading.then((saved) => (saved === undefined ? asking : known(saved)))
-    return Promise.race([late, asking.then((found) => (found.state === "offline" ? late : found))])
+    const inVain = async (found: Known) => (await Promise.race([late, sleep(STUCK_MS)])) ?? found
+    return Promise.race([late, asking.then((found) => (found.state === "offline" ? inVain(found) : found))])
   }
 
   async #ask(id: string): Promise<Known> {
@@ -93,6 +98,7 @@ export class Backgrounds {
    * does without it.
    */
   async keep({ sparing = false } = {}): Promise<void> {
+    if (this.#now() - this.#askedAt < FRESH_MS) return
     try {
       const database = await this.#open()
       const saved = await database.get("meta", "position")
@@ -101,8 +107,8 @@ export class Backgrounds {
       const query = saved ? `?${new URLSearchParams({ epoch: saved.epoch, since: String(saved.cursor) })}` : ""
       const response = await this.#engine.request(`/api/background${query}`, { signal: after(PATIENCE_MS) })
       const changes = (await response.json()) as BackgroundsResponse
-      await this.#save(database, changes)
-      this.#tell(changes)
+      this.#askedAt = this.#now()
+      await this.#save(database, changes).finally(() => this.#tell(changes))
     } catch {
       // There is no connection, or this browser keeps nothing. Then each question asks for its own.
     }
