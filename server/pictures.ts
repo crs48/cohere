@@ -32,6 +32,9 @@ export interface PictureOptions {
 let resvg: Promise<typeof import("@resvg/resvg-js")> | undefined
 /** The program for this is made for one kind of computer. Where it is missing, every picture is the site's. */
 async function toPng(svg: string): Promise<Uint8Array<ArrayBuffer>> {
+  // To see which kind this is, it has Node write a report about itself. Unless told otherwise, Node looks up a name
+  // for every open connection for that, one after the other, and answers nobody until it is through.
+  if (!resvg && process.report) (process.report as { excludeNetwork?: boolean }).excludeNetwork = true
   resvg ??= import("@resvg/resvg-js")
   const { renderAsync } = await resvg
   // Every letter is an outline already, so there is no need to look through the fonts of this computer.
@@ -43,7 +46,7 @@ export function createPictures({ sql, render = toPng, now = Date.now }: PictureO
   const keys = new Map<string, string | null>()
   const kept = new Map<string, Uint8Array<ArrayBuffer>>()
   let bytes = 0
-  /** The picture each question had last. Its older ones are of no use to anybody. */
+  /** The picture of each question as it stood when last asked for. Its older ones are of no use to anybody. */
   const latest = new Map<string, string>()
   const making = new Map<string, Promise<Uint8Array<ArrayBuffer>>>()
   const inTurn = takeTurns(AT_ONCE)
@@ -90,10 +93,7 @@ export function createPictures({ sql, render = toPng, now = Date.now }: PictureO
     console.error("A picture could not be made:", (error as Error).message)
   }
 
-  function keep(id: string, key: string, picture: Uint8Array<ArrayBuffer>): void {
-    const before = latest.get(id)
-    if (before && before !== key) forget(before)
-    latest.set(id, key)
+  function keep(key: string, picture: Uint8Array<ArrayBuffer>): void {
     forget(key)
     kept.set(key, picture)
     bytes += picture.length
@@ -140,6 +140,12 @@ export function createPictures({ sql, render = toPng, now = Date.now }: PictureO
           key = sign(state, svg)
         }
         if (!key) return instead(c)
+        // What it showed before is of no use from here on, also if that is still being made and is finished last.
+        const before = latest.get(id)
+        if (before !== key) {
+          if (before) forget(before)
+          latest.set(id, key)
+        }
 
         const headers = { ETag: `"${key}"`, "Cache-Control": c.req.query("v") === key ? FOREVER : FOR_NOW }
         if (c.req.header("if-none-match")?.includes(headers.ETag)) return c.body(null, 304, headers)
@@ -158,7 +164,7 @@ export function createPictures({ sql, render = toPng, now = Date.now }: PictureO
             const made = key
             job = inTurn(async () => {
               const picture = await render(drawing)
-              keep(id, made, picture)
+              if (latest.get(id) === made) keep(made, picture)
               return picture
             }).finally(() => making.delete(made))
             making.set(made, job)

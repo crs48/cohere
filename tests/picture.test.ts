@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { test } from "node:test"
 import { type Card, describe, draw, HEIGHT, setQuestion, WAVES, WIDTH } from "../server/picture.ts"
-import { widthOf } from "../server/typeset.ts"
+import { outline, type Style, widthOf } from "../server/typeset.ts"
 import { root } from "./helpers.ts"
 
 interface Area {
@@ -112,6 +112,9 @@ test("the longest question that anybody can ask fits too, whatever it is made of
     "—".repeat(140),
     "‱".repeat(140),
     `${"Щ".repeat(70)} ${"Ω".repeat(69)}`,
+    // Letters that push each other apart: a row of them is far wider than they are one by one.
+    "ï".repeat(140),
+    `Is this a word that is too wide for it? ${"ï".repeat(40)}`,
   ]
   for (const body of longest) {
     for (const answers of [
@@ -180,6 +183,13 @@ test("the numbers are those of the site: they add up, and nobody is rounded away
     "Is it? Of 12.3K answers, 100% agree, 0% pass and 0% disagree.",
   )
   assert.equal(describe(card("He said “no.”", [0, 0, 0])), "He said “no.” Agree, pass or disagree?")
+  for (const body of [
+    "Είναι η δημοκρατία σε κίνδυνο;",
+    "Er sagte: „Das reicht.“",
+    "Elle a dit : « Ça suffit ! »",
+    "She said 'no more taxes.'",
+  ])
+    assert.equal(describe(card(body)), `${body} Agree, pass or disagree?`)
 })
 
 test("the bar is divided as the answers are, and nobody is too few to be seen", () => {
@@ -223,6 +233,48 @@ test("however the answers fall, the numbers under the bar have room next to each
     [9_999_999, 9_999_999, 9_999_999],
   ]
   for (const answers of falls) assertTidy(draw(card("Zoos do more good than harm.", answers))!, String(answers))
+})
+
+test("a long word stays in one piece if smaller letters have room for it", () => {
+  for (const body of [
+    "Geschwindigkeitsbegrenzung auf Autobahnen: ja.",
+    "Self-determination/independence referendums should be binding.",
+    "Высокопревосходительство — смешное слово.",
+  ]) {
+    const { lines, style } = setQuestion(body)
+    assert.equal(lines.join(" "), body, "no word is torn")
+    assert.ok(style.size >= 60, `${style.size} is still large: ${body}`)
+    for (const line of lines) assert.ok(widthOf(line, style) <= WIDTH - 2 * EDGE, line)
+  }
+  // A word that no size has room for goes on in the next line.
+  assert.ok(setQuestion("W".repeat(140)).lines.length > 1)
+})
+
+/** Where the outlines of a text have their corners. */
+const cornersOf = (d: string): [number, number][] =>
+  [...d.matchAll(/[MLQC]([^MLQCZ]*)/g)].flatMap(([, numbers]) => {
+    const values = numbers!.split(" ").map(Number)
+    return values.flatMap((x, at) => (at % 2 ? [] : [[x, values[at + 1]!] as [number, number]]))
+  })
+
+test("an accent that stays a letter of its own stands over its letter and takes no room", () => {
+  // Where the stress is in a Russian word. There is no ready-made letter for it, so the accent follows its vowel.
+  const stressed = "а\u0301м"
+  const plain: Style = { size: 100, weight: 600 }
+  const tight: Style = { ...plain, spacing: -0.05 }
+  // Small letters end below 59 of 100, so whatever is higher is the accent.
+  const accentIn = (style: Style): number => {
+    const across = cornersOf(outline(stressed, 0, 0, style)).flatMap(([x, y]) => (y < -59 ? [x] : []))
+    assert.ok(across.length > 0, "there is an accent")
+    return (Math.min(...across) + Math.max(...across)) / 2
+  }
+  assert.ok(Math.abs(accentIn(plain) - widthOf("а", plain) / 2) < 10, `over its letter: ${accentIn(plain)}`)
+  assert.ok(Math.abs(accentIn(tight) - accentIn(plain)) < 0.2, "the spacing after a letter does not move its accent")
+  assert.ok(Math.abs(widthOf("а\u0301", tight) - widthOf("а", tight)) < 0.01, "and it is no wider with it")
+
+  // Two on one letter are written in some languages. A tower of them would reach the name of the site.
+  assert.ok(draw(card("A\u0300\u0301ll the open ocean belongs to everybody.")))
+  assert.equal(draw(card("A\u0301\u0301\u0301ll the open ocean belongs to everybody.")), null)
 })
 
 test("a question in letters that the font lacks gets no picture of its own", () => {

@@ -56,6 +56,12 @@ function runsOf(text: string, weight: Weight): Run[] | null {
 /** Whether there is a letter for everything in it. There is none for most of the world's scripts, nor for emoji. */
 export const canSet = (text: string): boolean => runsOf(text, 600) !== null
 
+/**
+ * The font puts an accent over its letter only where it is told that the writing is Latin, also if the letter is
+ * Greek or Cyrillic, as in a Russian word that shows where its stress is. All else it sets the same either way.
+ */
+const laidOut = (font: Font, text: string) => font.layout(text, undefined, "latn")
+
 /** How wide a text is, in parts of the size of its letters, and how many letters the font made of it. */
 interface Measure {
   advance: number
@@ -70,9 +76,10 @@ function measure(text: string, weight: Weight): Measure {
   if (known) return known
   const measure = { advance: 0, letters: 0 }
   for (const { font, text: part } of runsOf(text, weight) ?? []) {
-    const run = font.layout(part)
+    const run = laidOut(font, part)
     measure.advance += run.advanceWidth / font.unitsPerEm
-    measure.letters += run.glyphs.length
+    // An accent that stays a letter of its own takes no room, so it gets none of the spacing either.
+    measure.letters += run.positions.filter(({ xAdvance }) => xAdvance > 0).length
   }
   if (measured.size >= REMEMBER) measured.clear()
   measured.set(`${weight} ${text}`, measure)
@@ -94,18 +101,22 @@ const short = (value: number): string => String(Math.round(value * 10) / 10)
 /** The outlines of one line, as the `d` of an SVG path: from `x` on, standing on `y`. */
 export function outline(text: string, x: number, y: number, { size, weight, spacing = 0 }: Style): string {
   let d = ""
+  // What the spacing moved the pen by after the last letter. An accent belongs to that letter, not to the pen.
+  let moved = 0
   for (const { font, text: part } of runsOf(text, weight) ?? []) {
     const scale = size / font.unitsPerEm
-    const run = font.layout(part)
+    const run = laidOut(font, part)
     run.glyphs.forEach((glyph, i) => {
       const { xAdvance, xOffset, yOffset } = run.positions[i]!
-      const [left, base] = [x + xOffset * scale, y - yOffset * scale]
+      const [left, base] = [x + xOffset * scale - (xAdvance > 0 ? 0 : moved), y - yOffset * scale]
       for (const { command, args } of glyph.path.commands) {
         // In a font up is up, in a picture it is down.
         const points = args.map((value, at) => short(at % 2 ? base - value * scale : left + value * scale))
         d += LETTERS[command] + points.join(" ")
       }
-      x += (xAdvance / font.unitsPerEm + spacing) * size
+      if (xAdvance <= 0) return
+      moved = spacing * size
+      x += xAdvance * scale + moved
     })
   }
   return d
@@ -150,16 +161,20 @@ export function wrap(text: string, width: number, { size, weight, spacing = 0 }:
 const CAREFUL = 0.98
 
 function chop(word: string, room: number, weight: Weight, spacing: number): string[] {
-  const parts = [""]
-  let used = 0
-  for (const letter of word) {
-    const wide = span(letter, weight, spacing)
-    if (used + wide > room * CAREFUL && parts.at(-1)) {
-      parts.push("")
-      used = 0
+  const parts: string[] = []
+  let rest = [...word]
+  while (rest.length) {
+    // As many letters as their widths say, each as it is after the one before it, and fewer if together they are wider.
+    let [keep, used] = [1, span(rest[0]!, weight, spacing)]
+    while (keep < rest.length) {
+      const wide = span(rest[keep - 1]! + rest[keep]!, weight, spacing) - span(rest[keep - 1]!, weight, spacing)
+      if (used + wide > room * CAREFUL) break
+      used += wide
+      keep++
     }
-    parts[parts.length - 1] += letter
-    used += wide
+    while (keep > 1 && span(rest.slice(0, keep).join(""), weight, spacing) > room) keep--
+    parts.push(rest.slice(0, keep).join(""))
+    rest = rest.slice(keep)
   }
   return parts
 }

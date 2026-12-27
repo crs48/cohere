@@ -121,6 +121,11 @@ test("once enough people have answered, the picture tells how, and has a new add
   for (const choice of [1, 1, 0, -1] as const) await answer(id, choice)
   const still = await previewOf(`/q/${id}`)
   assert.equal(still.picture, asking.picture, "four answers say too little to be shown")
+  assert.match(
+    (await app.request(asking.picture)).headers.get("cache-control")!,
+    /immutable/,
+    "the address from before is still its own",
+  )
 
   await answer(id, 1)
   const telling = await previewAfter(`/q/${id}`, asking.picture)
@@ -138,6 +143,7 @@ test("once enough people have answered, the picture tells how, and has a new add
 test("an address from before gets the picture of now, but only for a while", async () => {
   const [id] = (await addQuestions(server.sql, 1, "old")) as [string]
   const before = pathOf((await previewOf(`/q/${id}`)).picture)
+  const asked = Buffer.from(await (await app.request(before)).arrayBuffer())
   for (const choice of [1, 1, 1, 1, -1] as const) await answer(id, choice)
   const now = pathOf((await previewAfter(`/q/${id}`, `https://cohere.test${before}`)).picture)
 
@@ -149,6 +155,7 @@ test("an address from before gets the picture of now, but only for a while", asy
   assert.equal(current!.headers.get("cache-control"), "public, max-age=31536000, immutable")
   const pictures = await Promise.all([old!, bare!, current!].map(async (r) => Buffer.from(await r.arrayBuffer())))
   assert.ok(pictures[0]!.equals(pictures[2]!) && pictures[1]!.equals(pictures[2]!))
+  assert.ok(!asked.equals(pictures[2]!), "it shows something else now")
 
   // Whoever has it already is told so, and does not get it again.
   const etag = current!.headers.get("etag")!
@@ -156,6 +163,8 @@ test("an address from before gets the picture of now, but only for a while", asy
   const again = await app.request(now, { headers: { "if-none-match": etag } })
   assert.equal(again.status, 304)
   assert.equal(await again.text(), "")
+  const stale = await app.request(before, { headers: { "if-none-match": etag } })
+  assert.deepEqual([stale.status, stale.headers.get("cache-control")], [304, "public, max-age=300"])
   assert.equal((await app.request(now, { headers: { "if-none-match": '"something-else"' } })).status, 200)
 })
 
@@ -296,6 +305,29 @@ test("only the picture that a question has now is kept", async () => {
   assert.equal(made[0], made[2])
 })
 
+test("a picture that is finished after a newer one of its question does not take its place", async () => {
+  const [id] = (await addQuestions(server.sql, 1, "overtaken")) as [string]
+  for (const choice of [1, 1, 1, 1, 1] as const) await answer(id, choice)
+  let finish = () => {}
+  const held = new Promise<void>((resolve) => (finish = resolve))
+  let makings = 0
+  const { lone } = alone({
+    render: async () => {
+      const making = ++makings
+      if (making === 1) await held
+      return new Uint8Array(Buffer.from(`making ${making}`))
+    },
+  })
+  const early = lone.request(`/q/${id}.png`)
+  await until(async () => makings === 1, "the picture of five answers is being made")
+  await answer(id, -1)
+  assert.equal(await (await lone.request(`/q/${id}.png`)).text(), "making 2", "six answers by now")
+  finish()
+  assert.equal(await (await early).text(), "making 1", "whoever asked first gets what was true then")
+  assert.equal(await (await lone.request(`/q/${id}.png`)).text(), "making 2")
+  assert.equal(makings, 2, "the picture of now was kept")
+})
+
 test("no more than two pictures are made at a time", async () => {
   const ids = await addQuestions(server.sql, 7, "turn")
   let [running, most] = [0, 0]
@@ -320,7 +352,9 @@ test("the server makes only so many new pictures in a second, and the picture of
   let time = 1_000_000
   const { lone, made } = alone({ now: () => time })
   const statusOf = async (id: string) => (await lone.request(`/q/${id}.png`)).status
-  for (const id of ids.slice(0, 40)) assert.equal(await statusOf(id), 200)
+  assert.equal(await statusOf(ids[0]!), 200)
+  for (let i = 0; i < 50; i++) assert.equal(await statusOf(ids[0]!), 200)
+  for (const id of ids.slice(1, 40)) assert.equal(await statusOf(id), 200, "what is there already costs nothing")
   assert.equal(made.length, 40)
 
   const refused = await lone.request(`/q/${ids[40]}.png`)
@@ -345,8 +379,12 @@ test("one address cannot have all the new pictures there are", async () => {
   })
   const statusOf = async (id: string, ip: string) =>
     (await proxied.request(`/q/${id}.png`, { headers: { "x-real-ip": ip } })).status
-  for (const id of ids.slice(0, 20)) assert.equal(await statusOf(id, "203.0.113.1"), 200)
+  assert.equal(await statusOf(ids[0]!, "203.0.113.1"), 200)
+  for (let i = 0; i < 30; i++) assert.equal(await statusOf(ids[0]!, "203.0.113.1"), 200)
+  for (const id of ids.slice(1, 20))
+    assert.equal(await statusOf(id, "203.0.113.1"), 200, "what is there already costs nothing")
   assert.equal(await statusOf(ids[20]!, "203.0.113.1"), 302, "the twenty-first in a row")
+  for (let i = 0; i < 40; i++) await statusOf(ids[21]!, "203.0.113.1")
   assert.equal(await statusOf(ids[20]!, "203.0.113.2"), 200, "somebody else is not kept waiting")
   assert.equal(await statusOf(ids[20]!, "203.0.113.1"), 200, "and what is made is there for everybody")
 })

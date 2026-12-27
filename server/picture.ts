@@ -60,7 +60,8 @@ const text = (words: string, x: number, y: number, style: Style, color: string):
 /** The picture as SVG, with every letter drawn. Nothing if the font lacks a letter of the question. */
 export function draw(card: Card): string | null {
   const body = card.body.trim()
-  if (!body || !canSet(body)) return null
+  // More than two accents on one letter reach up into the name of the site, and nobody writes like that.
+  if (!body || !canSet(body) || /\p{M}{3,}/u.test(body)) return null
   const parts = [
     `<rect width="${WIDTH}" height="${HEIGHT}" fill="${PAGE}"/>`,
     ...header(card),
@@ -73,7 +74,8 @@ export function draw(card: Card): string | null {
 /** The same in words, for whoever cannot see the picture. */
 export function describe(card: Card): string {
   const body = card.body.trim()
-  const said = /[.?!…]["”’)]?$/.test(body) ? body : `${body}.`
+  // A Greek question ends in a semicolon, and after the end of a sentence its quotation marks may still close.
+  const said = /[.?!…;][\s"'”’“»)]*$/.test(body) ? body : `${body}.`
   if (!isCounted(card)) return `${said} Agree, pass or disagree?`
   const { agree, pass, disagree } = shares({ ...card, total: total(card) })
   const answers = plural(total(card), "answer")
@@ -104,11 +106,16 @@ export function setQuestion(body: string): { lines: string[]; style: Style } {
   const [width, height] = [WIDTH - 2 * EDGE, BOTTOM - TOP]
   let style: Style = { size: SIZES[0]!, weight: 600 }
   let lines: string[] = []
-  for (const size of SIZES) {
-    style = { size, weight: 600, spacing: tight(size) }
-    lines = wrap(body, width, style)
-    if (lines.length * size * LEADING <= height) break
-  }
+  const words = body.trim().split(/\s+/).join(" ")
+  // The largest letters in which it fits with every word in one piece. Only a word that is too long for that in
+  // any size is broken, and then the largest letters in which it fits at all.
+  const fits = (whole: boolean): boolean =>
+    SIZES.some((size) => {
+      style = { size, weight: 600, spacing: tight(size) }
+      lines = wrap(body, width, style)
+      return lines.length * size * LEADING <= height && (!whole || lines.join(" ") === words)
+    })
+  if (!fits(true)) fits(false)
   // Nobody writes a question that does not fit by now. If somebody does, the picture says that there is more.
   const most = Math.floor(height / (style.size * LEADING))
   if (lines.length > most) lines = [...lines.slice(0, most - 1), fit(lines.slice(most - 1).join(" "), width, style)]
