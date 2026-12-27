@@ -13,6 +13,7 @@ import { createBefore } from "./before.ts"
 import { type Around, CircleKeeper, type CircleSize } from "./circle.ts"
 import { type Conversation, Conversations } from "./conversations.ts"
 import { Engine } from "./engine.ts"
+import { keptElsewhere } from "./kept.ts"
 import { Local } from "./local.ts"
 import { type Neighbors, People, type Portrait } from "./people.ts"
 import { type Asked, Store, type Subject, type View } from "./store.ts"
@@ -25,33 +26,47 @@ const local = new Local(name, who)
 /** This page's store, and the engine that keeps it in step with the server. */
 export const store = new Store(who)
 
-/** Whether this browser still has answers from before there were accounts. Not known until it has looked. */
-let fromBefore: boolean | null = null
-/** When it last looked. Looking means opening a database, and the question comes every second. */
+/** Whether this browser keeps something else under this address that is still needed. Null until it has looked. */
+let elsewhere: boolean | null = null
+/** When it last looked. Looking means opening databases, and the question comes every second. */
 let looked = Number.NEGATIVE_INFINITY
+
+/** Whether a question with these words is on its way to the server, or waits there. Then they are no draft. */
+const sent = (body: string): boolean => {
+  for (const { question, status } of store.asked.values()) {
+    if (status !== "rejected" && question.body === body) return true
+  }
+  return false
+}
 
 /** Whether something is written on this page that has not been sent. It would stay behind. */
 const writing = (): boolean =>
-  hasDraft() ||
+  hasDraft(sent) ||
   Array.from(
     document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("textarea, input:not([type]), input[type=text]"),
   ).some((field) => field.value.trim() !== "")
 
 /**
  * What a browser keeps stays with the address it was kept under. So a page may only leave if none of it is still
- * needed: no answer that the server does not have yet, also if nobody is signed in just now, no question that was
- * turned down and waits to be reworded, nothing half written, and no answers from before there were accounts.
+ * needed: no answer that the server does not have yet, no question that was turned down and waits to be reworded,
+ * nothing half written, and nothing in the copies that this page has not open (see kept.ts).
  */
 function nothingStays(): boolean {
   if (store.pending > 0 || store.rejected || writing()) return false
-  // A database from before does not come back once it is gone, so this is asked until the answer is no.
-  if (fromBefore !== false && performance.now() - looked > 5_000) {
+  // Asked again every few seconds, because another tab can leave something behind as well.
+  if (performance.now() - looked > 5_000) {
     looked = performance.now()
-    void before().then((found) => {
-      fromBefore = found !== null
-    })
+    keptElsewhere(name).then(
+      (kept) => {
+        elsewhere = kept
+      },
+      // Not having been able to look is not a no.
+      () => {
+        elsewhere = null
+      },
+    )
   }
-  return fromBefore === false
+  return elsewhere === false
 }
 
 /**

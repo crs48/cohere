@@ -1,6 +1,8 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
+import { tidyBody } from "../shared/ask.ts"
 import { HOME_HEADER } from "../shared/protocol.ts"
+import { hasDraft, keepDraft } from "../src/lib/asking.ts"
 import { createMove } from "../src/lib/moved.ts"
 
 const OLD = { origin: "https://old.test", pathname: "/q/oceans-1", search: "?sort=new", hash: "#talk" }
@@ -48,4 +50,30 @@ test("it waits until the server has everything that was said here", () => {
   waiting.shift()!()
   assert.deepEqual(went, ["https://new.test/q/oceans-1?sort=new#talk"])
   assert.equal(waiting.length, 0)
+})
+
+test("what somebody was writing counts as half written, until they have sent it", () => {
+  const kept = new Map<string, string>()
+  Object.defineProperty(globalThis, "sessionStorage", {
+    configurable: true,
+    value: {
+      getItem: (key: string) => kept.get(key) ?? null,
+      setItem: (key: string, value: string) => void kept.set(key, value),
+    },
+  })
+  try {
+    const nothing = () => false
+    assert.equal(hasDraft(nothing), false, "nothing was written")
+    keepDraft({ place: "here", text: "  Cats are fine.  ", topicId: "culture" })
+    assert.equal(hasDraft(nothing), true, "half written")
+    assert.equal(
+      hasDraft((body) => body === tidyBody("  Cats are fine.  ")),
+      false,
+      "it has been sent as a question",
+    )
+    keepDraft({ place: "here", text: "   ", topicId: "culture" })
+    assert.equal(hasDraft(nothing), false, "only blanks")
+  } finally {
+    Reflect.deleteProperty(globalThis, "sessionStorage")
+  }
 })

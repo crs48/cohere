@@ -1,4 +1,4 @@
-import { ASKED, MAX_BODY } from "../../shared/ask.ts"
+import { ASKED, MAX_BODY, tidyBody } from "../../shared/ask.ts"
 import type { AskProblem } from "../../shared/protocol.ts"
 import type { Accepted } from "../sync/store.ts"
 
@@ -80,8 +80,14 @@ function readDraft(): Draft | null {
   }
 }
 
-/** Whether something that somebody was writing is still kept here. */
-export const hasDraft = (): boolean => Boolean(readDraft()?.text?.trim())
+/**
+ * Whether something that somebody was writing is still kept here. What they have sent since is no draft any more,
+ * though it stays where it was kept for as long as the tab is open.
+ */
+export function hasDraft(sent: (body: string) => boolean): boolean {
+  const text = readDraft()?.text ?? ""
+  return text.trim() !== "" && !sent(tidyBody(text))
+}
 
 /** Whoever leaves for Bluesky comes back to the same address, but not to the same place in the history. */
 export function moveDraft(place: string): void {

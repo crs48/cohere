@@ -1,9 +1,10 @@
 import assert from "node:assert/strict"
 import { createHash, randomUUID } from "node:crypto"
-import { after, afterEach, before, describe, test } from "node:test"
-import { openDB } from "idb"
+import { after, afterEach, before, describe, mock, test } from "node:test"
+import { deleteDB, openDB } from "idb"
 import type { Choice } from "../shared/protocol.ts"
 import { createBefore } from "../src/sync/before.ts"
+import { keptElsewhere } from "../src/sync/kept.ts"
 import { Local } from "../src/sync/local.ts"
 import { closeAll, offline, online, browser as openBrowser, type Tab } from "./browser.ts"
 import {
@@ -263,4 +264,49 @@ describe("what a browser has answered without a name", () => {
     assert.equal(ann.state.requests, requests)
     assert.deepEqual([await isThere(empty.name), await isThere(strange)], [true, true], "neither has been touched")
   })
+})
+
+test("a page can tell what else this browser keeps: answers from before, and what an account could not send", async () => {
+  const mark = randomUUID()
+  const copies = { before: mark, accounts: `${mark}:did:` }
+  const mine = `${copies.accounts}me`
+  const make = async (name: string, unsent: boolean[], asked: string[] = []) => {
+    const database = await openDB(name, 1, {
+      upgrade(database) {
+        for (const store of ["votes", "asked", "meta"]) database.createObjectStore(store)
+      },
+    })
+    for (const [index, dirty] of unsent.entries()) {
+      const vote = { questionId: `q${index}`, choice: "agree", at: LONG_AGO, counted: dirty ? null : "agree", dirty }
+      await database.put("votes", vote, vote.questionId)
+    }
+    for (const [index, status] of asked.entries()) await database.put("asked", { status }, `a${index}`)
+    database.close()
+  }
+  assert.equal(await keptElsewhere(mine, copies), false, "a browser with nothing in it")
+  await make(mine, [true], ["rejected"])
+  assert.equal(await keptElsewhere(mine, copies), false, "what is in the copy that is open, the page knows itself")
+  await make(`${copies.accounts}sent`, [false, false], ["review"])
+  assert.equal(await keptElsewhere(mine, copies), false, "an account that has sent everything")
+  await make(`${copies.accounts}unsent`, [false, true])
+  assert.equal(await keptElsewhere(mine, copies), true, "an answer that was never sent")
+  await deleteDB(`${copies.accounts}unsent`)
+  await make(`${copies.accounts}waiting`, [], ["sending"])
+  assert.equal(await keptElsewhere(mine, copies), true, "a question that was never sent")
+  await deleteDB(`${copies.accounts}waiting`)
+  await make(`${copies.accounts}turned-down`, [], ["rejected"])
+  assert.equal(await keptElsewhere(mine, copies), true, "a question that was turned down")
+  await deleteDB(`${copies.accounts}turned-down`)
+  await make(copies.before, [false])
+  assert.equal(await keptElsewhere(mine, copies), true, "answers from before there were accounts, sent or not")
+  await deleteDB(copies.before)
+  assert.equal(await keptElsewhere(mine, copies), false, "all of it dealt with")
+
+  // If it cannot look, it says so, and nobody takes that for a no.
+  const broken = mock.method(indexedDB, "databases", () => Promise.reject(new Error("the storage has gone away")))
+  try {
+    await assert.rejects(keptElsewhere(mine, copies))
+  } finally {
+    broken.mock.restore()
+  }
 })
