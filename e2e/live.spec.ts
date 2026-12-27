@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test"
-import { idsOf, installed, question, rows, test } from "./helpers.ts"
+import { backgroundOf, idsOf, installed, press, question, rows, still, test } from "./helpers.ts"
 
 /**
  * A visit to the live site. Nobody signs in, because that takes a real account on Bluesky, so
@@ -12,8 +12,8 @@ import { idsOf, installed, question, rows, test } from "./helpers.ts"
 // A topic for each device, because they run at the same time.
 const TOPICS: Record<string, string> = { iphone: "friendship", android: "space", desktop: "aging" }
 
-test("a visitor can read everything, with a connection and without", async ({ page }, testInfo) => {
-  test.setTimeout(90_000)
+test("a visitor can read everything, with a connection and without", async ({ page, isMobile }, testInfo) => {
+  test.setTimeout(120_000)
   const topic = `/t/${TOPICS[testInfo.project.name]}`
 
   await test.step("a first visit shows questions", async () => {
@@ -27,6 +27,29 @@ test("a visitor can read everything, with a connection and without", async ({ pa
     const text = (await question(page, first).getByRole("heading").textContent())!
     await page.goto(`/q/${first}`)
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(text)
+  })
+
+  // Not every topic has something to read yet.
+  await page.goto("/t/oceans")
+  const [known] = (await idsOf(rows(page))) as [string]
+  await test.step("it says what there is to know about a question", async () => {
+    await still(page)
+    const words = question(page, known).getByRole("heading").getByRole("link")
+    if (isMobile) await press(question(page, known).getByRole("button", { name: "Background" }))
+    else await words.hover({ position: { x: 30, y: 10 } })
+    const about = isMobile ? page.getByRole("dialog") : page.getByRole("complementary", { name: "Background" })
+    await expect(about).toContainText(backgroundOf(known).about.replace(/\[(\d)\]/g, "$1"), { timeout: 20_000 })
+  })
+  await test.step("and what people say about it on Bluesky", async () => {
+    const reply = page.waitForResponse((response) => new URL(response.url()).pathname === `/api/talk/${known}`)
+    await page.goto(`/q/${known}`)
+    expect((await reply).status()).toBe(200)
+    const talk = page.getByRole("region", { name: /on Bluesky$/i })
+    await expect(talk.getByRole("link", { name: "Talk about it on Bluesky" })).toHaveAttribute(
+      "href",
+      /^https:\/\/bsky\.app\/intent\/compose\?text=/,
+    )
+    await expect(talk).not.toContainText(/can’t be loaded right now|doesn’t answer right now/)
   })
 
   await installed(page)
