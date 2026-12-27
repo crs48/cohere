@@ -977,7 +977,8 @@ test("a link to a question shows it in a picture, and the app in the browser let
   const html = await (await page.request.get(`/q/${id}`)).text()
   const address = new URL(html.match(/<meta property="og:image" content="([^"]*)">/)![1]!)
   expect(address.pathname).toBe(`/q/${id}.png`)
-  const picture = await page.request.get(address.href)
+  // Not sent on to the picture of the site, which is what happens when this one cannot be made.
+  const picture = await page.request.get(address.href, { maxRedirects: 0 })
   expect([picture.status(), picture.headers()["content-type"]]).toEqual([200, "image/png"])
   const bytes = await picture.body()
   expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630])
