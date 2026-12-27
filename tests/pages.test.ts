@@ -232,8 +232,14 @@ test("link previews name the question or the topic", async () => {
   const question = await (await app.request(`https://cohere.test/q/${id}`)).text()
   assert.match(question, /<meta property="og:title" content="Is this og-001 a question\?">/)
   assert.match(question, new RegExp(`<meta property="og:url" content="https://cohere\\.test/q/${id}">`))
-  assert.match(question, /<meta property="og:image" content="https:\/\/cohere\.test\/og\.png">/)
-  assert.match(await (await app.request("/t/topic-a")).text(), /<title>Topic A · Cohere<\/title>/)
+  // A question has a picture of its own (see pictures.test.ts). Everything else shows the picture of the site.
+  assert.match(
+    question,
+    new RegExp(`<meta property="og:image" content="https://cohere\\.test/q/${id}\\.png\\?v=[\\w-]+">`),
+  )
+  const topic = await (await app.request("https://cohere.test/t/topic-a")).text()
+  assert.match(topic, /<title>Topic A · Cohere<\/title>/)
+  assert.match(topic, /<meta property="og:image" content="https:\/\/cohere\.test\/og\.png">/)
 })
 
 test("link previews point to the address the visitor used, whatever others use", async () => {

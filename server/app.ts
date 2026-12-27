@@ -20,6 +20,7 @@ import { preferredEncoding } from "./encode.ts"
 import { forget } from "./forget.ts"
 import type { Live } from "./live.ts"
 import { createPages, type Reader } from "./pages.ts"
+import { createPictures, type PictureOptions } from "./pictures.ts"
 import { createBlocks, isDid, readProfile } from "./profiles.ts"
 import { addQuestions, parsePush, recordVotes } from "./push.ts"
 import { network, oneByOne, rateLimit } from "./ratelimit.ts"
@@ -51,6 +52,8 @@ export interface AppOptions {
   behindProxy?: boolean
   /** An email address to show with every question. */
   contact?: string | null
+  /** Turns the drawing of a question into a picture. Tests have their own. */
+  renderPicture?: PictureOptions["render"]
 }
 
 /** Everything at once is more work for the server than a few changes, so it counts for this many requests. */
@@ -76,6 +79,11 @@ export function createApp(options: AppOptions) {
   const newQuestions = rateLimit({ burst: 50, perSecond: 50 / 3600 })
   // For each person, not for each address. Enough to look at everybody you know, but not at everybody there is.
   const profiles = rateLimit({ burst: 100, perSecond: 12 / 3600 })
+  // Making a picture keeps the server from everything else for a moment, and it only makes so many (see pictures.ts).
+  // No address gets more than half of them. A picture that is there already costs nothing.
+  /** The pictures that link previews show: the one of the site, and the one of each question. */
+  const SHOWN_ELSEWHERE = /^\/(og|q\/[\w-]{1,64})\.png$/
+  const newPictures = rateLimit({ burst: 20, perSecond: 2 })
   // Somebody with thousands of people around them keeps the database busy for a while. Their tabs wait for each other.
   const inTurn = oneByOne(10)
 
@@ -98,22 +106,24 @@ export function createApp(options: AppOptions) {
   const readPeople = createPeople(sql)
   const backgrounds = createBackgrounds(sql)
 
-  app.use(
-    secureHeaders({
-      contentSecurityPolicy: {
-        defaultSrc: ["'self'"],
-        styleSrc: ["'self'", "'unsafe-inline'"],
-        // The pictures of people come from there.
-        imgSrc: ["'self'", "data:", "https://cdn.bsky.app"],
-        objectSrc: ["'none'"],
-        baseUri: ["'none'"],
-        formAction: ["'self'"],
-        frameAncestors: ["'none'"],
-      },
-      xFrameOptions: "DENY",
-      referrerPolicy: "strict-origin-when-cross-origin",
-    }),
-  )
+  const careful: NonNullable<Parameters<typeof secureHeaders>[0]> = {
+    contentSecurityPolicy: {
+      defaultSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      // The pictures of people come from there.
+      imgSrc: ["'self'", "data:", "https://cdn.bsky.app"],
+      objectSrc: ["'none'"],
+      baseUri: ["'none'"],
+      formAction: ["'self'"],
+      frameAncestors: ["'none'"],
+    },
+    xFrameOptions: "DENY",
+    referrerPolicy: "strict-origin-when-cross-origin",
+  }
+  const forUs = secureHeaders(careful)
+  // Nothing here is for other sites to load, except what is made to be shown there with a link to us.
+  const forEverybody = secureHeaders({ ...careful, crossOriginResourcePolicy: "cross-origin" })
+  app.use((c, next) => (SHOWN_ELSEWHERE.test(c.req.path) ? forEverybody : forUs)(c, next))
 
   app.onError((error, c) => {
     if (error instanceof HTTPException) return error.getResponse()
@@ -306,9 +316,11 @@ export function createApp(options: AppOptions) {
   // ---------------------------------------------------------------- website
 
   if (site) {
+    const pictures = createPictures({ sql, render: options.renderPicture })
     const pages = createPages({
       sql,
       live,
+      pictures,
       contact,
       review,
       origin: (c) => `${isSecure(c) ? "https" : "http"}://${new URL(c.req.url).host}`,
@@ -345,6 +357,11 @@ export function createApp(options: AppOptions) {
     // For the owners. No link leads there, and it is of no use to anybody without the key.
     app.get("/review", unlisted("Review"))
     app.get("/t/:id", page(pages.topic))
+    // What a shared link to a question shows. It is not a page, so it goes around everything that makes one.
+    app.get("/q/:picture{[\\w-]{1,64}\\.png}", (c) => {
+      if (!work.take(caller(c))) return slowDown(c)
+      return pictures.serve(c, c.req.param("picture").slice(0, -4), () => newPictures.take(caller(c)))
+    })
     app.get("/q/:id", page(pages.question))
     app.get("/shell", (c) => pages.shell(c))
     app.get("/index.html", (c) => c.redirect("/", 301))
