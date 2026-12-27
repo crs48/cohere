@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { tidyBody } from "../shared/ask.ts"
 import { HOME_HEADER } from "../shared/protocol.ts"
-import { hasDraft, keepDraft, markSent, unmarkSent } from "../src/lib/asking.ts"
+import { dropDraft, hasDraft, keepDraft, markSent, unmarkSent } from "../src/lib/asking.ts"
 import { createMove } from "../src/lib/moved.ts"
 
 const OLD = { origin: "https://old.test", pathname: "/q/oceans-1", search: "?sort=new", hash: "#talk" }
@@ -96,6 +96,10 @@ test("what somebody was writing counts as half written, until just these words h
     assert.equal(hasDraft(), false, "another question came back")
     unmarkSent(tidyBody(text))
     assert.equal(hasDraft(), true, "the question came back to be reworded")
+    dropDraft(tidyBody(other))
+    assert.equal(hasDraft(), true, "other words were thrown away")
+    dropDraft(tidyBody(text))
+    assert.equal(hasDraft(), false, "its writer has thrown the words away")
     keepDraft({ place: "here", text: "   ", topicId: "culture" })
     assert.equal(hasDraft(), false, "only blanks")
   } finally {

@@ -1,6 +1,6 @@
 import { WifiOff, X } from "lucide-react"
 import { type ReactNode, useLayoutEffect, useRef } from "react"
-import { explain } from "@/lib/asking"
+import { dropDraft, explain } from "@/lib/asking"
 import { play } from "@/lib/motion"
 import { notice, spoken } from "@/lib/notice"
 import { plural } from "@/lib/numbers"
@@ -63,7 +63,10 @@ export function Messages() {
               type="button"
               aria-label="Dismiss"
               className={cn(BUTTON, "-ml-1 w-8 justify-center px-0 text-muted-foreground")}
-              onClick={() => engine.dismiss(rejected.question.id)}
+              onClick={() => {
+                dropDraft(rejected.question.body)
+                engine.dismiss(rejected.question.id)
+              }}
             >
               <X className="size-4" strokeWidth={1.75} />
             </button>

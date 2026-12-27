@@ -100,6 +100,16 @@ export function unmarkSent(body: string): void {
   }
 }
 
+/** Somebody has thrown these words away. What the tab still keeps of them is no draft any more. */
+export function dropDraft(body: string): void {
+  if (tidyBody(readDraft()?.text ?? "") !== body) return
+  try {
+    sessionStorage.removeItem(DRAFT)
+  } catch {
+    // Then they count as half written for as long as the tab is open.
+  }
+}
+
 /** Whether something that somebody was writing is still kept here, and has not been sent just as it is. */
 export function hasDraft(): boolean {
   const text = readDraft()?.text ?? ""
