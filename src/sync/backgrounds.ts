@@ -26,9 +26,13 @@ const FRESH_MS = 60 * 60_000
 /** All of it is about as much as one large picture. On a slow line, that may take a while. */
 const PATIENCE_MS = 120_000
 
+/** The copy in this browser is quicker than that, unless it is busy. */
+const PROMPT_MS = 250
+
 const LOADING: Known = { state: "loading" }
 const NONE: Known = { state: "none" }
 const known = (background: Background | null): Known => (background ? { state: "ready", background } : NONE)
+const sleep = (ms: number) => new Promise<undefined>((done) => setTimeout(done, ms))
 
 /**
  * What there is to know about the questions, for whoever wants to read up on one before they answer. This browser keeps
@@ -62,8 +66,16 @@ export class Backgrounds {
   }
 
   async #find(id: string): Promise<Known> {
-    const saved = await this.#read(id)
+    const reading = this.#read(id)
+    const saved = await Promise.race([reading, sleep(PROMPT_MS)])
     if (saved !== undefined) return known(saved)
+    // It either does not know, or is busy: while it saves all of them, nobody gets to read. So whoever says it first.
+    const asking = this.#ask(id)
+    const late = reading.then((saved) => (saved === undefined ? asking : known(saved)))
+    return Promise.race([late, asking.then((found) => (found.state === "offline" ? late : found))])
+  }
+
+  async #ask(id: string): Promise<Known> {
     try {
       const response = await this.#engine.request(`/api/background/${encodeURIComponent(id)}`)
       return known((await response.json()) as Background)

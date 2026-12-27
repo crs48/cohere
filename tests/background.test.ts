@@ -4,14 +4,14 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { after, afterEach, before, beforeEach, describe, mock, test } from "node:test"
 import { brotliDecompressSync, gunzipSync } from "node:zlib"
-import { deleteDB } from "idb"
+import { deleteDB, openDB } from "idb"
 import { createBackgrounds } from "../server/backgrounds.ts"
 import { seed } from "../server/migrate.ts"
 import type { Background, BackgroundsResponse } from "../shared/background.ts"
 import { plain, sayDate, split } from "../src/lib/citing.ts"
 import { Backgrounds } from "../src/sync/backgrounds.ts"
 import { closeAll, offline, online, browser as openBrowser } from "./browser.ts"
-import { newEpoch, person, startServer, type TestServer, untilSettled } from "./helpers.ts"
+import { newEpoch, person, startServer, type TestServer, until, untilSettled } from "./helpers.ts"
 
 /** What there is to know about a question, on its way from the files to the browser. */
 
@@ -278,6 +278,28 @@ describe("a browser", () => {
     later.connect(offline)
     assert.deepEqual([await later.read("sea-1"), await later.read("sea-3")], ["This is about one.", "none"])
     assert.deepEqual(later.asked, [])
+  })
+
+  test("does not keep anybody waiting while it saves all of them", async () => {
+    await reader().backgrounds.keep()
+    const database = await openDB("cohere:backgrounds")
+    const saving = database.transaction(["rows", "meta"], "readwrite")
+    let isBusy = true
+    const busy = (async () => {
+      while (isBusy) await saving.objectStore("meta").get("position")
+      await saving.done
+      database.close()
+    })()
+    const page = reader()
+    assert.equal(await page.read("sea-1"), "This is about one.")
+    assert.deepEqual(page.asked, ["/api/background/sea-1"])
+    // Without a connection there is nobody else to ask, so it is worth the wait.
+    page.connect(offline)
+    const reading = page.read("sea-2")
+    await until(() => page.asked.length === 2, "it has asked in vain")
+    isBusy = false
+    assert.equal(await reading, "This is about two.")
+    await busy
   })
 
   test("says so if it can’t find out, and finds out later", async () => {
