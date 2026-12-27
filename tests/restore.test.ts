@@ -7,6 +7,7 @@ import type { Choice } from "../shared/protocol.ts"
 import { browser, closeAll, offline, online, type Tab } from "./browser.ts"
 import {
   countMismatches,
+  newDid,
   newEpoch,
   newQuestion,
   owner,
@@ -30,16 +31,21 @@ after(() => server.close())
 
 /** Keeps everything as it is now, and gives back the way to get there again. */
 async function backUp(sql: Sql): Promise<() => Promise<void>> {
-  for (const table of ["topics", "users", "sessions", "questions", "votes"])
-    await sql.unsafe(`create table backup_${table} as table ${table}`)
+  const tables = ["topics", "users", "sessions", "questions", "votes", "posts", "reports", "kept_out", "heard"]
+  for (const table of tables) await sql.unsafe(`create table backup_${table} as table ${table}`)
   return async () => {
-    for (const table of ["users", "questions", "topics", "removed", "forgotten"]) await sql`delete from ${sql(table)}`
+    for (const table of ["users", "questions", "topics", "removed", "forgotten", "kept_out", "heard"])
+      await sql`delete from ${sql(table)}`
     await sql`insert into topics select * from backup_topics`
     await sql`insert into users overriding system value select * from backup_users`
     await sql`insert into sessions select * from backup_sessions`
     const columns = sql(["id", "topic_id", "body", "author_id", "status", "created_at"])
     await sql`insert into questions (${columns}) select ${columns} from backup_questions`
     await sql`insert into votes select * from backup_votes`
+    await sql`insert into posts select * from backup_posts order by root is not null`
+    await sql`insert into reports select * from backup_reports`
+    await sql`insert into kept_out select * from backup_kept_out`
+    await sql`insert into heard select * from backup_heard`
   }
 }
 
@@ -72,6 +78,24 @@ test("whoever goes back to a backup loses none of the answers that browsers stil
   const other = await ask(ann, "is this one ok like taht??", 1)
   const late = await ask(phone, "Is anybody without a connection?", null)
   await Promise.all([bob, eve].map((page) => page.engine.flush()))
+  // One question is there for everybody already, and they talk about it on Bluesky.
+  const open = await ask(ann, "Is there anything to say about this?", null)
+  await publish(open, "Is there anything to say about this?")
+  let posts = 0
+  const post = async (author: string, root: string | null = null) => {
+    const uri = `at://${author}/app.bsky.feed.post/3k${++posts}`
+    await sql`
+      insert into posts (question_id, uri, author, root, away_since, posted_at, heard_at)
+      values (${open}, ${uri}, ${author}, ${root}, null, now(), now())`
+    return uri
+  }
+  const listened = (until: string) => sql`
+    insert into heard (until) values (${until}) on conflict (id) do update set until = excluded.until`
+  const seller = newDid()
+  const stays = await post(ann.account.did)
+  const goes = await post(bob.account.did, stays)
+  const wrong = await post(seller)
+  await listened("2026-12-24 12:00:00Z")
   const [moment] = await sql<{ now: Date }[]>`select now()`
   const goBack = await backUp(sql)
 
@@ -92,6 +116,17 @@ test("whoever goes back to a backup loses none of the answers that browsers stil
   for (const { engine } of [bob, dora]) for (const id of [same, passed, other, late]) engine.answer(id, 1)
   for (const { engine } of [ann, bob, dora]) await engine.flush()
   await eve.engine.forget()
+  const top = await post(eve.account.did)
+  const newer = await post(dora.account.did, top)
+  const reported = await app.request(`/api/talk/${open}/report`, {
+    method: "POST",
+    headers: { ...person(app, bob.account).headers(), "content-type": "application/json" },
+    body: JSON.stringify({ uri: newer }),
+  })
+  assert.equal(reported.status, 200)
+  await sql`delete from posts where uri = ${goes}`
+  await owner(app, KEY).settlePost(wrong, "keep out")
+  await listened("2026-12-26 12:00:00Z")
 
   const since = await writeDown(sql, moment!.now)
   await goBack()
@@ -120,4 +155,16 @@ test("whoever goes back to a backup loses none of the answers that browsers stil
     asked: [0, 0, 1],
   })
   assert.equal(await countMismatches(sql), 0)
+
+  const left = await sql<{ uri: string; status: string }[]>`select uri, status from posts`
+  assert.deepEqual(Object.fromEntries(left.map(({ uri, status }) => [uri, status])), {
+    [stays]: "live",
+    [top]: "live",
+    [newer]: "live",
+    [wrong]: "hidden",
+  })
+  assert.equal(stats.find((row) => row[0] === open)?.[8], 3)
+  assert.deepEqual([...(await sql`select uri from reports`)], [{ uri: newer }])
+  assert.deepEqual([...(await sql`select did from kept_out`)], [{ did: seller }])
+  assert.deepEqual([...(await sql`select until from heard`)], [{ until: new Date("2026-12-26T12:00:00Z") }])
 })

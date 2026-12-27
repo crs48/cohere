@@ -25,7 +25,7 @@ test.use({ visitor: true })
 // In most of these stories people come and go several times, and every time a page has to load.
 test.describe.configure({ timeout: 120_000 })
 // Nobody can sign in more than 30 times in ten minutes from one address. If a single worker does all of this, that is
-// 28 times. So where it does not matter how somebody came in, `enter` is better than the screens.
+// 29 times. So where it does not matter how somebody came in, `enter` is better than the screens.
 
 /** Has an account at Bluesky, once a test says so there, and none here. */
 const newcomer = () => {

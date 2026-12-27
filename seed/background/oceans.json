@@ -1,0 +1,397 @@
+{
+  "oceans-1": {
+    "about": "Many governments set a yearly limit on how much of each kind of fish may be caught. Scientists estimate how much the sea can spare. Ministers then decide, and they can allow more than the scientists advise.",
+    "origin": "A famous warning came from Canada. In 1992, cod off Newfoundland collapsed after decades of heavy fishing, and the government closed the fishery.[1] In the European Union, scientists advise on limits each year, but the fisheries ministers have the last word.[3]",
+    "agree": "Fish that are caught too fast cannot replace themselves, and then everybody loses, fishers first. Scientists do not have to win votes or please an industry. Smaller catches for a few years can mean bigger ones later.",
+    "disagree": "Counting fish is hard, and scientists can be wrong. A sudden cut can ruin a harbor town for good. Where many kinds of fish swim together, a zero limit for one can stop the fishing for all of them.",
+    "facts": "Of 79 limits checked for the UK government for 2026, 31 followed the scientific advice and 46 did not.[4] A UN report of 2025 found that 92.7 percent of stocks in the well-managed Northeast Pacific were fished sustainably, against 64.5 percent worldwide.[5] Advice can miss too. A 2025 study of the western Baltic found that scientists had often overestimated the fish, and that ministers often allowed even more.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Overfishing",
+        "url": "https://en.wikipedia.org/wiki/Overfishing",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "EU fishing limits for 2027 balance scientific advice with regional compromises",
+        "url": "https://www.brusselstimes.com/2453363/eu-fishing-limits-for-2027-balance-scientific-advice-with-regional-compromises",
+        "from": "The Brussels Times",
+        "date": "2026-12-16"
+      },
+      {
+        "kind": "study",
+        "title": "Why Europe’s Fisheries Management Needs a Rethink",
+        "url": "https://www.geomar.de/en/news/article/why-europes-fisheries-management-needs-a-rethink",
+        "from": "GEOMAR",
+        "date": "2025-05-22"
+      },
+      {
+        "kind": "data",
+        "title": "Assessing the sustainability of fishing catch limits for 2026",
+        "url": "https://assets.publishing.service.gov.uk/media/69cba39069dd81b3f213c610/Assessing_the_sustainability_of_fishing_catch_limits_for_2026.pdf",
+        "from": "UK government",
+        "date": "2026"
+      },
+      {
+        "kind": "data",
+        "title": "FAO releases the most detailed global assessment of marine fish stocks to date",
+        "url": "https://www.fao.org/newsroom/detail/fao-releases-the-most-detailed-global-assessment-of-marine-fish-stocks-to-date/",
+        "from": "FAO",
+        "date": "2025-06-11"
+      },
+      {
+        "kind": "read",
+        "title": "Has European fisheries management systematically failed?",
+        "url": "https://www.thuenen.de/en/newsroom/mediathek/fact-check/has-european-fisheries-management-systematically-failed",
+        "from": "Thünen Institute"
+      },
+      {
+        "kind": "video",
+        "title": "Will the ocean ever run out of fish?",
+        "url": "https://www.ted.com/talks/ayana_elizabeth_johnson_and_jennifer_jacquet_will_the_ocean_ever_run_out_of_fish",
+        "from": "TED-Ed",
+        "date": "2017-08"
+      }
+    ]
+  },
+  "oceans-2": {
+    "about": "Marine protected areas are parts of the sea with special rules to look after nature. Many people think that fishing is banned there, but many of these areas allow it.[1] Some let in large ships with long lines or nets that drag along the seabed.",
+    "origin": "The Dogger Bank, a protected sandbank in the North Sea, shows the argument well. Britain banned bottom trawling in its part in 2022, under pressure from environmental groups.[5] In May 2026, a Dutch court ruled that trawlers need a permit for the Dutch part.[5] The Dutch government appealed.[5]",
+    "agree": "A protected area that lets in the biggest ships protects little. Heavy nets can wreck a seabed that needs many years to recover. Fish that grow up in peace also swim out, and so there is more to catch nearby.",
+    "disagree": "Not every area needs the same rules. A ship that catches tuna near the surface does not touch the seabed. If ships are shut out, they may fish harder elsewhere, jobs can go, and more fish may come from places with weaker rules.",
+    "facts": "Two studies of 2025 used satellites.[3] One found industrial fishing in 47 percent of coastal protected areas.[3] The other found very little in areas that ban it.[3] After Mexico closed a large Pacific area in 2017, its fleet caught no less, says a study written partly by conservationists.[4] In June 2026, President Trump signed an order to open parts of three protected areas in the Pacific to US fishing.[2] Longline fishers welcomed it.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Marine protected area",
+        "url": "https://en.wikipedia.org/wiki/Marine_protected_area",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Trump’s move to reopen fishing at monuments draws mixed reaction",
+        "url": "https://www.thegardenisland.com/2026/06/15/hawaii-news/trumps-move-to-reopen-fishing-at-monuments-draws-mixed-reaction/",
+        "from": "The Garden Island",
+        "date": "2026-06-15"
+      },
+      {
+        "kind": "study",
+        "title": "Two studies reveal global patterns of industrial fishing across marine protected areas",
+        "url": "https://www.eurekalert.org/news-releases/1091932",
+        "from": "EurekAlert",
+        "date": "2025-07"
+      },
+      {
+        "kind": "study",
+        "title": "New Study: Protecting Large Ocean Areas Doesn’t Curb Fishing Catches",
+        "url": "https://today.ucsd.edu/story/new-study-protecting-large-ocean-areas-doesnt-curb-fishing-catches",
+        "from": "UC San Diego",
+        "date": "2023-05-31"
+      },
+      {
+        "kind": "news",
+        "title": "Wind farms join bottom trawlers and oil rigs in a protected North Sea sandbank",
+        "url": "https://news.mongabay.com/2026/07/wind-farms-join-bottom-trawlers-and-oil-rigs-in-a-protected-north-sea-sandbank/",
+        "from": "Mongabay",
+        "date": "2026-07-30"
+      },
+      {
+        "kind": "video",
+        "title": "Why you should care about bottom trawling? #MongabayExplains",
+        "url": "https://www.youtube.com/watch?v=IoISws3BDPQ",
+        "from": "Mongabay",
+        "date": "2022-12-27"
+      },
+      {
+        "kind": "post",
+        "title": "Oceana, a campaign group, on trawling in protected areas of the EU",
+        "url": "https://bsky.app/profile/oceanaeurope.bsky.social/post/3ljzgps3chs2t",
+        "from": "Oceana in Europe on Bluesky",
+        "date": "2025-03-10"
+      }
+    ]
+  },
+  "oceans-3": {
+    "about": "Governments decide who may fish, drill for oil, build wind farms or set up nature reserves off the coast. A say for the people who live there can mean anything from a public hearing to running their waters together with the state.[1]",
+    "origin": "The UN’s food agency has written guidelines that stress the rights of small-scale fishers.[6] The question has also gone to court. South African communities fought a plan of 2021 by the oil company Shell to search the seabed off the Wild Coast, and said that nobody had properly asked them.[2]",
+    "agree": "They live from the sea and know it well. If something goes wrong, they lose their food, their work and their way of life. Rules that people have helped to make are also more likely to be kept.",
+    "disagree": "The sea belongs to the whole country, not only to those who live beside it. Energy, food and nature matter to everybody. A few loud voices can block a good plan, and “the community” seldom has just one opinion.",
+    "facts": "In 2026, South Africa’s highest court canceled Shell’s right to explore there.[2] In a 2025 study of 51 countries, about two-thirds of the small-scale catch came from fishers with no formal say.[3] Results of local control are mixed. A 2018 review found gains for nature and people, but a 2023 study in Fiji found few.[7][5] In 2023, Scotland dropped a plan to ban fishing in 10 percent of its coastal waters after fishers and islanders objected.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Fisheries co-management",
+        "url": "https://en.wikipedia.org/wiki/Fisheries_co-management",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "South Africa’s top court blocks Shell oil exploration off country’s Wild Coast",
+        "url": "https://news.mongabay.com/short-article/2026/08/south-africas-top-court-blocks-shell-oil-exploration-off-countrys-wild-coast/",
+        "from": "Mongabay",
+        "date": "2026-08-17"
+      },
+      {
+        "kind": "study",
+        "title": "Small-scale fisheries essential to global nutrition and livelihoods",
+        "url": "https://www.lancaster.ac.uk/news/small-scale-fisheries-essential-to-global-nutrition-and-livelihoods",
+        "from": "Lancaster University",
+        "date": "2025"
+      },
+      {
+        "kind": "news",
+        "title": "Scottish Government scraps flagship marine conservation plan",
+        "url": "https://news.stv.tv/scotland/scottish-government-scraps-flagship-highly-protected-marine-areas-conservation-plan",
+        "from": "STV News",
+        "date": "2023-06-29"
+      },
+      {
+        "kind": "study",
+        "title": "Better governance in community-based conservation delivers few expected benefits",
+        "url": "https://www.imperial.ac.uk/news/244873/better-governance-community-based-conservation-delivers-expected/",
+        "from": "Imperial College London",
+        "date": "2023-05-15"
+      },
+      {
+        "kind": "law",
+        "title": "SSF Guidelines",
+        "url": "https://www.fao.org/voluntary-guidelines-small-scale-fisheries/en/",
+        "from": "FAO"
+      },
+      {
+        "kind": "study",
+        "title": "A systematic review of co-managed small-scale fisheries: social diversity and adaptive management improve outcomes",
+        "url": "https://recercat.cat/handle/2072/355075",
+        "from": "Global Environmental Change",
+        "date": "2018"
+      }
+    ]
+  },
+  "oceans-4": {
+    "about": "Far from the coasts lies the open ocean, or the high seas, about two-thirds of all the sea.[5] No country owns it. People go there to fish, and some companies want to collect metals from the seabed.",
+    "origin": "In 1609, the Dutch lawyer Hugo Grotius argued that the sea is free for all nations to use.[6] A newer idea goes further: what lies there belongs to all people together. In 1982, the UN’s Law of the Sea said so of the deep seabed, and called it the “common heritage of mankind”.[1]",
+    "agree": "Nobody made the ocean, and everybody depends on it. If the first to arrive may take what they like, rich countries win, and little is left for poorer ones or for those born later. Shared rules can also share the gains.",
+    "disagree": "What belongs to everybody is often looked after by nobody. Those who take the risk and pay for the ships should be allowed to earn from it. Waiting until all countries agree can hold up useful work for decades.",
+    "facts": "The law treats water and seabed differently. All countries are free to fish the high seas, within rules, and none may claim them.[3] The seabed’s minerals are common heritage.[1] A UN body that oversees them still had no finished mining rules in July 2026, and 45 countries wanted a ban or a pause.[2] The US is weighing a mining permit under its own law.[4] Since January 2026, a UN treaty is meant to protect life in the high seas.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Common heritage of humanity",
+        "url": "https://en.wikipedia.org/wiki/Common_heritage_of_humanity",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "UN regulator delays deep-sea mining rules, but extends criticized exploration contract",
+        "url": "https://news.mongabay.com/2026/07/un-regulator-delays-deep-sea-mining-rules-but-extends-criticized-exploration-contract/",
+        "from": "Mongabay",
+        "date": "2026-07-29"
+      },
+      {
+        "kind": "law",
+        "title": "United Nations Convention on the Law of the Sea, Part VII: High Seas",
+        "url": "https://www.un.org/depts/los/convention_agreements/texts/unclos/part7.htm",
+        "from": "United Nations",
+        "date": "1982"
+      },
+      {
+        "kind": "news",
+        "title": "The Metals Company Says Deep-Sea Mining Bid Clears NOAA Certification",
+        "url": "https://gcaptain.com/the-metals-company-says-deep-sea-mining-bid-clears-noaa-certification/",
+        "from": "gCaptain",
+        "date": "2026-12-15"
+      },
+      {
+        "kind": "read",
+        "title": "The High Seas Treaty Is Now in Force. What Will It Take to Make It Work?",
+        "url": "https://www.wri.org/insights/high-seas-treaty-explainer",
+        "from": "World Resources Institute",
+        "date": "2026"
+      },
+      {
+        "kind": "wiki",
+        "title": "Mare Liberum",
+        "url": "https://en.wikipedia.org/wiki/Mare_Liberum",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Deep Sea Mining - Watch the full PBS News documentary",
+        "url": "https://www.youtube.com/watch?v=KumS5rdFflM",
+        "from": "PBS NewsHour",
+        "date": "2024-10-08"
+      }
+    ]
+  },
+  "oceans-5": {
+    "about": "Parts of the deep sea floor are covered with rocks the size of potatoes. They hold nickel, cobalt, copper and manganese, and companies want to collect them with machines. A ban would leave them where they are.",
+    "origin": "In the 1960s, the book “Mineral Resources of the Sea” looked into mining such rocks, and several countries sent ships to find them.[1] In 2021, the world conservation union IUCN voted for a pause on mining.[1] In 2022, the island state of Palau started an alliance of countries that want one.[1]",
+    "agree": "We would be wrecking a world that we hardly know. The rocks took millions of years to grow, and animals live on them. Damage down there may never heal, so it is wiser not to start.",
+    "disagree": "Every metal has to come from somewhere, and mines on land can destroy forests and drive people from their homes. No people live on the deep sea floor. Strict rules could limit the harm, while a ban ends the option.",
+    "facts": "After a 2022 test in the Pacific, the machine’s tracks held 37 percent fewer animals.[1][3] At a site mined in 1979, some small animals were back after 44 years, but large fixed ones were still very rare.[5] About 40 countries backed a pause or ban by December 2025.[1] In December 2026, world rules for mining were still being negotiated.[6] The US was reviewing a company’s request to start.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Deep sea mining",
+        "url": "https://en.wikipedia.org/wiki/Deep_sea_mining",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "The Metals Company Says Deep-Sea Mining Bid Clears NOAA Certification",
+        "url": "https://gcaptain.com/the-metals-company-says-deep-sea-mining-bid-clears-noaa-certification/",
+        "from": "gCaptain",
+        "date": "2026-12-15"
+      },
+      {
+        "kind": "read",
+        "title": "Deep-sea mining reduces number of seafloor animals by almost 40%",
+        "url": "https://www.nhm.ac.uk/discover/news/2025/december/deep-sea-mining-reduces-number-of-seafloor-animals-by-almost-40-percent.html",
+        "from": "Natural History Museum",
+        "date": "2025-12-05"
+      },
+      {
+        "kind": "opinion",
+        "title": "Op-Ed: Sparing the land by collecting minerals at sea",
+        "url": "https://www.mining.com/op-ed-sparing-the-land-by-collecting-minerals-at-sea/",
+        "from": "Mining.com",
+        "date": "2024-02-17"
+      },
+      {
+        "kind": "read",
+        "title": "New study reveals long-term effects of deep-sea mining and first signs of biological recovery",
+        "url": "https://www.bgs.ac.uk/news/new-study-reveals-long-term-effects-of-deep-sea-mining-and-first-signs-of-biological-recovery/",
+        "from": "British Geological Survey",
+        "date": "2025-03-27"
+      },
+      {
+        "kind": "news",
+        "title": "ISA seeks member states’ input on deep-sea mining regulations",
+        "url": "https://jamaica-gleaner.com/article/news/20261210/isa-seeks-member-states-input-deep-sea-mining-regulations",
+        "from": "Jamaica Gleaner",
+        "date": "2026-12-10"
+      },
+      {
+        "kind": "video",
+        "title": "The potential impacts of mining rare minerals from the ocean floor",
+        "url": "https://www.youtube.com/watch?v=RLgHXL_k-ys",
+        "from": "PBS NewsHour",
+        "date": "2025-04-18"
+      }
+    ]
+  },
+  "oceans-6": {
+    "about": "Electric cars and power grids need many batteries. Some kinds contain nickel and cobalt, which also lie on the deep sea floor in rocks the size of potatoes. Other kinds do without both metals.",
+    "origin": "People have thought about mining these rocks since the 1960s, but low metal prices nearly ended the plans by 1982.[1] Electric cars brought the idea back. By 2023, companies and governments were saying that metals from the sea floor would help the shift to a greener economy.[7]",
+    "agree": "The world has to leave oil and coal fast, and that takes huge amounts of metal. Mines on land open slowly, harm forests and lie in few countries. The sea floor offers a large new supply when it is needed.",
+    "disagree": "Batteries are changing faster than mines can be built, and many need no nickel or cobalt at all. With metals from land, better recycling and smarter design, we can have clean energy and leave the deep sea alone.",
+    "facts": "One Pacific region may hold more nickel and cobalt than all known land reserves.[2] But even a supporter of sea mining figured in 2024 that land has enough cobalt for at least 1.5 billion electric cars.[3] In 2025, over half of the batteries put into electric cars were a type without nickel or cobalt.[4] Opening mines on land fast enough is hard.[5] In 2026, the International Energy Agency expected too little cobalt, as Congo limits exports.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Deep sea mining",
+        "url": "https://en.wikipedia.org/wiki/Deep_sea_mining",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Do We Really Need Deep-Sea Mining?",
+        "url": "https://earth.org/do-we-need-to-mine-the-deep-sea/",
+        "from": "Earth.Org",
+        "date": "2026-11-30"
+      },
+      {
+        "kind": "opinion",
+        "title": "Op-Ed: Sparing the land by collecting minerals at sea",
+        "url": "https://www.mining.com/op-ed-sparing-the-land-by-collecting-minerals-at-sea/",
+        "from": "Mining.com",
+        "date": "2024-02-17"
+      },
+      {
+        "kind": "news",
+        "title": "Why LFP Became The Dominant EV Battery Chemistry In 2025",
+        "url": "https://insideevs.com/news/784963/lfp-overtakes-nickel-battery-chemistry/",
+        "from": "InsideEVs",
+        "date": "2026-01-20"
+      },
+      {
+        "kind": "read",
+        "title": "What We Know About Deep-Sea Mining — and What We Don’t",
+        "url": "https://www.wri.org/insights/deep-sea-mining-explained",
+        "from": "World Resources Institute",
+        "date": "2025-07-23"
+      },
+      {
+        "kind": "news",
+        "title": "Critical mineral concerns shift from meeting demand to securing supply chains: IEA",
+        "url": "https://www.tribuneindia.com/news/business/critical-mineral-concerns-shift-from-meeting-demand-to-securing-supply-chains-iea/",
+        "from": "The Tribune",
+        "date": "2026-07-17"
+      },
+      {
+        "kind": "read",
+        "title": "The Debate Over Deep-Sea Mining",
+        "url": "https://www.npr.org/2023/08/07/1192470726/the-debate-over-deep-sea-mining",
+        "from": "NPR",
+        "date": "2023-08"
+      }
+    ]
+  },
+  "oceans-7": {
+    "about": "To let fish and sea life recover, governments close parts of the sea to fishing or limit the catch. Families who live from fishing can lose money at once, while any gain may take years. They could be paid for the loss.",
+    "origin": "In the 1980s, US unions asked for help for workers who lose their jobs to environmental rules.[1] This became known as a “just transition”.[1] At sea, a famous case is Canada’s stop to cod fishing in 1992.[5] It left over 35,000 people without work, and the state paid them support.[5]",
+    "agree": "Everybody gains from a healthy sea, so a few families should not carry the cost. Many of them did not cause the damage. People who are treated fairly also help to protect the sea instead of fighting the rules.",
+    "disagree": "If fish are to come back, somebody has to catch less for a while. Without limits the fish can run out, and then so does the income. Other trades get no such promise, and paying for every loss could stop protection altogether.",
+    "facts": "The evidence is mixed. After huge reserves near Hawaii grew in 2014 and 2016, a study backed by an ocean protection project found no harm to the tuna fleet as a whole.[2] But boats that often fished in one of them earned 9 percent less per trip at first.[3] Near strict reserves off Mexico and Central America, people were better off, but it is unclear if fishers were.[6] Western Australia pays if a marine park lowers a license’s value.[7]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Just transition",
+        "url": "https://en.wikipedia.org/wiki/Just_transition",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Study finds Pacific marine national monuments do not harm fishing industry",
+        "url": "https://www.hawaii.edu/news/2020/02/20/marine-national-monuments-fishing-industry/",
+        "from": "University of Hawaiʻi News",
+        "date": "2020-02-20"
+      },
+      {
+        "kind": "study",
+        "title": "Economic Impacts of Papahānaumokuākea Marine National Monument Expansion on the Hawaii Longline Fishery",
+        "url": "https://www.fisheries.noaa.gov/resource/peer-reviewed-research/economic-impacts-papahanaumokuakea-marine-national-monument",
+        "from": "NOAA Fisheries",
+        "date": "2020-02-14"
+      },
+      {
+        "kind": "news",
+        "title": "NOAA Reopens Northeast Canyons Nat’l Monument to Commercial Fishing",
+        "url": "https://www.maritime-executive.com/article/noaa-reopens-northeast-canyons-nat-l-monument-to-commercial-fishing",
+        "from": "The Maritime Executive",
+        "date": "2026-04-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Collapse of the Atlantic northwest cod fishery",
+        "url": "https://en.wikipedia.org/wiki/Collapse_of_the_Atlantic_northwest_cod_fishery",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Marine Protected Areas Raise Health & Wealth",
+        "url": "https://sercblog.si.edu/marine-protected-areas-improve-health-wealth-of-nearby-communities",
+        "from": "Smithsonian",
+        "date": "2023-06-22"
+      },
+      {
+        "kind": "law",
+        "title": "Commercial fishing compensation and adjustment",
+        "url": "https://www.dpird.wa.gov.au/businesses/commercial-fishing/commercial-fishing-compensation-and-adjustment",
+        "from": "Government of Western Australia",
+        "date": "2026-04-10"
+      }
+    ]
+  }
+}

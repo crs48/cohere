@@ -1,0 +1,391 @@
+{
+  "justice-1": {
+    "about": "Laws are often long, with rare words and sentences inside other sentences. Everybody has to obey them, but many people cannot follow them without a lawyer. Plain language means writing so that the readers it is meant for understand it the first time.",
+    "origin": "In the United States, the push for plain legal writing is usually traced to a 1963 book by David Mellinkoff, “The Language of the Law”.[2] In 1978, President Jimmy Carter ordered that federal rules be written in plain English.[2] In 2002, France’s Constitutional Council named clear, understandable law as a goal.[2]",
+    "agree": "It is unfair to punish people for breaking a rule they could not understand. If anybody can read the law, people know their rights, need fewer lawyers, and can see what those in power have decided.",
+    "disagree": "Life is complicated, and laws have to cover rare cases and close loopholes. A simple sentence can leave gaps that judges must fill. It is better to have an exact law, with an easy summary next to it for everybody else.",
+    "facts": "In a US study from 2023, people without legal training remembered about 38% of a contract in legal language, and 45 to 50% in plain English.[1] Lawyers also did better with the plain version, and thought it just as binding.[1] That was about contracts, not laws. A British government review found that even professionals struggle with laws, but that short laws can be harder than long ones if they leave out needed detail.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Even lawyers don’t like legalese",
+        "url": "https://news.mit.edu/2023/new-study-lawyers-legalese-0529",
+        "from": "MIT News",
+        "date": "2023-05-29"
+      },
+      {
+        "kind": "wiki",
+        "title": "Plain language",
+        "url": "https://en.wikipedia.org/wiki/Plain_language",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "When laws become too complex",
+        "url": "https://www.gov.uk/government/publications/when-laws-become-too-complex/when-laws-become-too-complex",
+        "from": "UK Government"
+      },
+      {
+        "kind": "video",
+        "title": "Let’s simplify legal jargon!",
+        "url": "https://www.ted.com/talks/alan_siegel_let_s_simplify_legal_jargon",
+        "from": "TED",
+        "date": "2010"
+      },
+      {
+        "kind": "read",
+        "title": "MIT study explains why laws are written in an incomprehensible style",
+        "url": "https://news.mit.edu/2024/mit-study-explains-laws-incomprehensible-writing-style-0819",
+        "from": "MIT News",
+        "date": "2024-08-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Plain Language Act 2022",
+        "url": "https://en.wikipedia.org/wiki/Plain_Language_Act_2022",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "justice-2": {
+    "about": "A prison can do several jobs: punish people, keep others safe, scare people away from crime, and help prisoners lead a different life. That last job is called rehabilitation. It can mean school, job training, therapy or help with an addiction.",
+    "origin": "The English reformer John Howard described the terrible state of prisons in a 1777 book, and wanted them to do more to reform people.[2] In 1974, the American sociologist Robert Martinson looked at 231 studies and became known for saying that “nothing works”.[4] He later took that back.[4]",
+    "agree": "Most prisoners go home one day and become somebody’s neighbor. If they come out with skills, treatment and hope, there will be fewer new crimes and fewer victims. Locking people up without helping them only puts the problem off.",
+    "disagree": "Prison is there first of all to punish serious wrongs and to keep people safe. Victims deserve to see justice done. Nobody can be made to change, and money for courses could go to victims or to preventing crime.",
+    "facts": "In Norway, where prisons work toward a return to normal life, 18% were convicted again within two years of release, by a 2018 count.[1] Another study there found that prison made a new crime within five years less likely, by 29 percentage points.[6] In a 2024 study, programs on violence, education and jobs had strong effects, but those on addiction showed none.[3] English law names both punishment and reform as aims of a sentence.[5]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "EXPLAINED: How different is the Norwegian prison system really?",
+        "url": "https://www.thelocal.no/20231213/explained-how-different-is-the-norwegian-prison-system-really",
+        "from": "The Local Norway",
+        "date": "2023-12-13"
+      },
+      {
+        "kind": "wiki",
+        "title": "John Howard (prison reformer)",
+        "url": "https://en.wikipedia.org/wiki/John_Howard_(prison_reformer)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Prison Rehabilitation Programs and Recidivism",
+        "url": "https://jhr.uwpress.org/content/early/2024/03/04/jhr.1021-11933R2",
+        "from": "Journal of Human Resources",
+        "date": "2024"
+      },
+      {
+        "kind": "wiki",
+        "title": "Robert Martinson",
+        "url": "https://en.wikipedia.org/wiki/Robert_Martinson",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Sentencing Act 2020, Section 57: Purposes of sentencing",
+        "url": "https://www.legislation.gov.uk/ukpga/2020/17/section/57",
+        "from": "legislation.gov.uk",
+        "date": "2020"
+      },
+      {
+        "kind": "study",
+        "title": "Incarceration, Recidivism and Employment",
+        "url": "https://www.nber.org/papers/w22648",
+        "from": "NBER",
+        "date": "2016"
+      },
+      {
+        "kind": "video",
+        "title": "How prisons can help inmates live meaningful lives",
+        "url": "https://www.ted.com/talks/dan_pacholke_how_prisons_can_help_inmates_live_meaningful_lives",
+        "from": "TED",
+        "date": "2014"
+      }
+    ]
+  },
+  "justice-3": {
+    "about": "In some countries, a judge can decide that a person will stay in prison until death, with no chance of parole. In others, even the worst offenders get a review at some point. A review does not mean release. People who are still dangerous can be kept in.",
+    "origin": "People have long disagreed about this. Portugal was the first country to abolish life in prison, in 1884.[1] In England and Wales, the home secretary got the power in 1983 to decide that a murderer would never be released.[5] Since 2002, that has been up to judges.[5]",
+    "agree": "Some acts, such as murdering children, are so grave that no shorter sentence is just. The victims never get their lives back. Their families should not have to fear a release, or relive it all at every hearing.",
+    "disagree": "People can change over decades, and nobody can know at the trial who will. Without any hope, there is little reason to try. A review can still keep dangerous people inside, and courts sometimes convict the wrong person.",
+    "facts": "In 2024, 56,245 people in the United States were serving life without parole, by the count of a group that campaigns for shorter sentences.[2] Canada’s Supreme Court ruled in 2022 that a life sentence without a realistic chance of parole is cruel.[3] England allows such sentences, and a 2026 law added cases in which they are the starting point.[4] Norway has a sentence that can be extended for as long as a person is judged dangerous.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Life imprisonment",
+        "url": "https://en.wikipedia.org/wiki/Life_imprisonment",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "A Matter of Life: The Scope and Impact of Life and Long Term Imprisonment in the United States",
+        "url": "https://www.sentencingproject.org/reports/a-matter-of-life-the-scope-and-impact-of-life-and-long-term-imprisonment-in-the-united-states/",
+        "from": "The Sentencing Project",
+        "date": "2025-01-08"
+      },
+      {
+        "kind": "law",
+        "title": "Supreme Court of Canada: R. v. Bissonnette",
+        "url": "https://www.scc-csc.ca/case-dossier/cb/2022/39544-eng.aspx",
+        "from": "Supreme Court of Canada",
+        "date": "2022-05-27"
+      },
+      {
+        "kind": "law",
+        "title": "Sentencing Act 2020, Schedule 21",
+        "url": "https://www.legislation.gov.uk/ukpga/2020/17/schedule/21",
+        "from": "legislation.gov.uk",
+        "date": "2020"
+      },
+      {
+        "kind": "wiki",
+        "title": "Life imprisonment in England and Wales",
+        "url": "https://en.wikipedia.org/wiki/Life_imprisonment_in_England_and_Wales",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "The Evolution and Implementation of Norway’s Ultimate Penalty",
+        "url": "https://www.cambridge.org/core/journals/law-and-social-inquiry/article/evolution-and-implementation-of-norways-ultimate-penalty-an-exceptional-approach-to-life-imprisonment/C04B8B20ED264A48B3AD1EDC203E0BAE",
+        "from": "Law & Social Inquiry",
+        "date": "2025-05"
+      },
+      {
+        "kind": "read",
+        "title": "Life sentences",
+        "url": "https://www.sentencingcouncil.org.uk/sentencing-and-the-council/types-of-sentence/life-sentences/",
+        "from": "Sentencing Council"
+      }
+    ]
+  },
+  "justice-4": {
+    "about": "In most places, everybody pays the same fine for the same speeding. Some countries go by income instead. There, a fine for serious speeding is counted in days of income, so a rich driver pays far more than a poor one for the same offense.",
+    "origin": "Finland brought in “day fines” in 1921, the first Nordic country to do so.[5] The idea was that a fine should hit people equally hard, whatever they have.[5] Sweden followed in 1931.[2] Huge speeding fines for rich Finns have made news far beyond Finland.[1]",
+    "agree": "A fine should hurt everybody about the same. A sum that ruins the week for a cleaner is pocket money to a millionaire, who can then speed as if it were a small fee. The danger to others is the same, so the sting should be too.",
+    "disagree": "The same offense should get the same penalty, whoever commits it. Speeding is just as dangerous in a cheap car. Checking incomes takes work and can go wrong, and losing the license already hits rich and poor alike.",
+    "facts": "In 2015, a Finn who had earned 6.5 million euros in one year was fined 54,000 euros for driving 103 km/h where 80 was allowed.[1] England and Wales tried income-based fines for various offenses, but dropped them in 1993 after complaints about unfair sums.[4] Whether bigger fines slow drivers down is uncertain. In a study of over a million cars, getting a ticket cut repeat speeding by 70%, but a higher fine added little.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Finland: Speeding millionaire gets 54,000-euro fine",
+        "url": "https://www.bbc.co.uk/news/blogs-news-from-elsewhere-31709454",
+        "from": "BBC News",
+        "date": "2015-03-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Day-fine",
+        "url": "https://en.wikipedia.org/wiki/Day-fine",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Learning from Law Enforcement",
+        "url": "https://ideas.repec.org/a/oup/jeurec/v20y2022i2p739-777..html",
+        "from": "J. of the European Economic Association",
+        "date": "2022"
+      },
+      {
+        "kind": "news",
+        "title": "Fine plans echo 1991 Tory policy",
+        "url": "https://news.bbc.co.uk/2/hi/uk_news/politics/4173913.stm",
+        "from": "BBC News",
+        "date": "2005-01-14"
+      },
+      {
+        "kind": "study",
+        "title": "Day Fines in Finland",
+        "url": "https://www.cambridge.org/core/books/abs/day-fines-in-europe/day-fines-in-finland/590A3C52C1E6B8B73DB495314D669967",
+        "from": "Cambridge University Press",
+        "date": "2021"
+      },
+      {
+        "kind": "news",
+        "title": "Switzerland millionaire hit by record speed fine",
+        "url": "https://news.bbc.co.uk/2/hi/europe/8446545.stm",
+        "from": "BBC News",
+        "date": "2010-01-07"
+      }
+    ]
+  },
+  "justice-5": {
+    "about": "No court is right every time. Strict rules of proof protect innocent people, but they also let some guilty ones go. Looser rules catch more of the guilty, and more of the innocent with them. So you have to choose which mistake is worse.",
+    "origin": "In 1769, the English judge William Blackstone wrote that it is better for ten guilty people to escape than for one innocent person to suffer.[1] The idea is much older. In the Middle Ages, the Jewish scholar Maimonides said the same with a thousand guilty people.[1]",
+    "agree": "Punishing somebody who did nothing is a wrong that the state itself commits, and lost years cannot be given back. It also leaves the real culprit free. If anybody can be locked up by mistake, nobody is safe.",
+    "disagree": "A guilty person who goes free may hurt somebody else, and that victim is innocent too. Those who were harmed get no justice. Both mistakes ruin lives, so courts should try just as hard to avoid the one as the other.",
+    "facts": "Nobody knows how often courts convict the wrong person. A 2014 study estimated that at least 4% of people sentenced to death in the United States were innocent.[2] In Japan, Iwao Hakamata was cleared in 2024, after 47 years in detention.[3] Not everybody ranks the two mistakes: in polls in the United States, a majority said that they are equally bad.[1]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Blackstone’s ratio",
+        "url": "https://en.wikipedia.org/wiki/Blackstone's_ratio",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Rate of false conviction of criminal defendants who are sentenced to death",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4034186",
+        "from": "PNAS",
+        "date": "2014"
+      },
+      {
+        "kind": "news",
+        "title": "Japan: ‘Record’ payout for world’s longest-serving death row inmate",
+        "url": "https://www.bbc.com/news/articles/cx2gwelynkyo",
+        "from": "BBC News",
+        "date": "2025-03-25"
+      },
+      {
+        "kind": "news",
+        "title": "Cheney: ‘No problem’ with detaining innocents",
+        "url": "https://www.bbc.com/news/blogs-echochambers-30485999",
+        "from": "BBC News",
+        "date": "2014-12-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "National Registry of Exonerations",
+        "url": "https://en.wikipedia.org/wiki/National_Registry_of_Exonerations",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Innocence Project: By the Numbers",
+        "url": "https://innocenceproject.org/exonerations-data/",
+        "from": "Innocence Project",
+        "date": "2026"
+      }
+    ]
+  },
+  "justice-6": {
+    "about": "Tougher punishment mostly means more people in prison, and for longer. It can prevent crime in two ways. It may scare people off, and whoever is locked up cannot commit crimes outside. The question is how well that works, and what else it does.",
+    "origin": "In the 18th century, the thinkers Cesare Beccaria and Jeremy Bentham argued that punishment is there to prevent crime, because people weigh what they gain against what they risk.[4] People have argued ever since about whether a harder punishment, or a surer one, does more.",
+    "agree": "People think twice when the price is high. While dangerous offenders are in prison, they cannot hurt anybody outside. Light sentences tell victims that they do not count, and tell criminals that it is worth the risk.",
+    "disagree": "Most people who commit a crime do not expect to be caught, so a longer sentence does not stop them. Prison can cut them off from work and family and make things worse. More police and more help would do more for the money.",
+    "facts": "Studies mostly find that the risk of being caught deters more than a harsh sentence.[1] Under a tough California law, repeat offenders committed fewer crimes, but those were more often violent.[3] El Salvador’s government counted 57% fewer killings in 2022, when mass arrests began and some rights were suspended.[2] The number had been falling before.[2] In 2026, England and Wales replaced most jail terms of up to a year with suspended ones.[5]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Five Things About Deterrence",
+        "url": "https://nij.ojp.gov/topics/articles/five-things-about-deterrence",
+        "from": "US National Institute of Justice"
+      },
+      {
+        "kind": "wiki",
+        "title": "Salvadoran gang crackdown",
+        "url": "https://en.wikipedia.org/wiki/Salvadoran_gang_crackdown",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "I’d rather be Hanged for a Sheep than a Lamb: The Unintended Consequences of ‘Three-Strikes’ Laws",
+        "url": "https://www.nber.org/papers/w13784",
+        "from": "NBER",
+        "date": "2008-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "Deterrence (penology)",
+        "url": "https://en.wikipedia.org/wiki/Deterrence_(penology)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Plan to scrap most short jail terms comes into effect",
+        "url": "https://www.bbc.co.uk/news/articles/cdxk6dqqp1qo",
+        "from": "BBC News",
+        "date": "2026-03-23"
+      }
+    ]
+  },
+  "justice-7": {
+    "about": "No car in sight, but the light for walkers is red. Some people go, and some wait. In some countries, crossing then is against the law. In others, it is up to you as long as you do not get in the way of traffic.",
+    "origin": "Kansas City in the United States banned walking diagonally across a street in 1911.[1] In the years after that, the American car lobby helped to spread the word “jaywalker” for people who cross where they should not.[1]",
+    "agree": "The light is there to keep people and cars apart. If there are no cars, waiting protects nobody. Grown-ups can look left and right and judge for themselves, and a rule should serve people, not the other way around.",
+    "disagree": "A street can look empty when it is not, because cars come fast and around corners. Children copy what they see. And if everybody picks which rules to follow, rules stop working for the people who rely on them.",
+    "facts": "In Germany, walking on red costs a fine of 5 euros.[3] In Norway, you may do it if no cars are near.[1] New York City made it legal in a law passed in 2024.[2] The city had counted 200 people killed in five years while crossing against the light or away from a crossing, about 34% of all walkers killed.[2] That count does not say how many of those streets had looked empty.",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Jaywalking",
+        "url": "https://en.wikipedia.org/wiki/Jaywalking",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Jaywalking is now legal in New York City, but it’s not any less dangerous",
+        "url": "https://www.cnn.com/travel/jaywalking-legalized-new-york-city",
+        "from": "CNN",
+        "date": "2024-11-01"
+      },
+      {
+        "kind": "read",
+        "title": "Fußgänger besonders geschützt – Neuer Bußgeldkatalog 2026 / 2027",
+        "url": "https://www.bussgeldkatalog.de/fussgaenger",
+        "from": "Bussgeldkatalog.de (in German)"
+      },
+      {
+        "kind": "opinion",
+        "title": "A defense of jaywalking.",
+        "url": "https://slate.com/human-interest/2009/11/a-defense-of-jaywalking.html",
+        "from": "Slate",
+        "date": "2009-11-02"
+      },
+      {
+        "kind": "read",
+        "title": "Pedestrian Injuries & Fatalities",
+        "url": "https://www.popcenter.org/problems/pedestrian_injuries/",
+        "from": "ASU Center for Problem-Oriented Policing"
+      }
+    ]
+  },
+  "justice-8": {
+    "about": "In most courts, a judge or a jury decides on the punishment. In many countries, victims may tell the court what the crime did to them. Some places also let them say which punishment they want, and others forbid that.",
+    "origin": "In the United States, a victim first gave such a statement to a court in 1976, in Fresno, California.[1] The state made it law in 1982.[1] Behind that was Doris Tate, who feared that the killers of her daughter, the actress Sharon Tate, might be let out early.[1]",
+    "agree": "The crime happened to them, not to the state. Nobody knows better what it did. Being heard can help people heal, and a judge who listens to them can find a punishment that fits the harm.",
+    "disagree": "The same crime should bring the same punishment, whether the victim is angry or forgiving, well spoken or silent. Judges have to stay calm and fair. And the choice can weigh on people who are already hurting.",
+    "facts": "In England and Wales, judges take a victim’s statement into account.[5] A 2026 law there gives victims up to six months, not 28 days, to ask for a review of a sentence they find too light.[2] In Finland, victims may recommend a punishment.[1] In Saudi Arabia, the family of someone who was killed can pardon the killer.[4] There is little research on whether victims’ statements achieve what they are meant to.[1]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Victim impact statement",
+        "url": "https://en.wikipedia.org/wiki/Victim_impact_statement",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Victims come first in new justice law",
+        "url": "https://www.gov.uk/government/news/victims-come-first-in-new-justice-law",
+        "from": "UK Government",
+        "date": "2026-04-30"
+      },
+      {
+        "kind": "opinion",
+        "title": "‘Victims’ Rights’ Proposals Like Marsy’s Law Undermine Due Process",
+        "url": "https://www.aclu.org/blog/criminal-law-reform/victims-rights-proposals-marsys-law-undermine-due-process",
+        "from": "ACLU",
+        "date": "2018-05-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Qisas",
+        "url": "https://en.wikipedia.org/wiki/Qisas",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Victim Personal Statement",
+        "url": "https://www.gov.uk/government/publications/victim-personal-statement",
+        "from": "UK Ministry of Justice",
+        "date": "2025-06-25"
+      },
+      {
+        "kind": "study",
+        "title": "Victims’ Experiences with, Expectations and Perceptions of Restorative Justice",
+        "url": "https://www.justice.gc.ca/eng/rp-pr/cj-jp/victim/rr01_9/p5.html",
+        "from": "Department of Justice Canada",
+        "date": "2002"
+      }
+    ]
+  }
+}

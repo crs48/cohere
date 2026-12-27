@@ -1,0 +1,875 @@
+{
+  "wildlife-1": {
+    "about": "Elephants live wild in parts of Africa and Asia. They need a lot of land, food and water, and they often share it with villages and farms. Most people who care about them will never see one in the wild.",
+    "origin": "In 1956 the French writer Romain Gary published “The Roots of Heaven”, a novel about a man who fights to save Africa’s elephants.[5] In 1967 the economist John Krutilla argued that people can value a thing simply because it exists, even if they never use it.[6]",
+    "agree": "A world where elephants live only in zoos would be a poorer one. They are clever, they live in close families, and they were here long before our borders and fences. Once the wild herds are gone, nobody can bring them back.",
+    "disagree": "It is easy to love elephants from far away. The people who live beside them can lose a harvest in one night, or a relative. Others simply feel no tie to an animal they will never meet, and care more about problems close to home.",
+    "facts": "Africa had about 415,000 elephants in 2015, and Asia has 40,000 to 50,000.[1] Asia’s number has more than halved in a century.[1] Trends differ by place. In Botswana, herds had grown to about 130,000 by 2024, and its president spoke of eaten crops and trampled people.[3] In India, 624 people were killed in encounters with elephants in the 2024-2025 fiscal year.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "The state of the world’s elephant populations",
+        "url": "https://ourworldindata.org/elephant-populations",
+        "from": "Our World in Data",
+        "date": "2024"
+      },
+      {
+        "kind": "news",
+        "title": "Broken corridors, shrinking forests leave India’s elephants under pressure",
+        "url": "https://news.mongabay.com/2026/12/broken-corridors-shrinking-forests-leave-indias-elephants-under-pressure/",
+        "from": "Mongabay",
+        "date": "2026-12-01"
+      },
+      {
+        "kind": "news",
+        "title": "Botswana threatens to send 20,000 elephants to Germany",
+        "url": "https://www.aljazeera.com/news/2024/4/3/botswana-threatens-to-send-20000-elephants-to-germany-in-conservation-row",
+        "from": "Al Jazeera",
+        "date": "2024-04-03"
+      },
+      {
+        "kind": "video",
+        "title": "Yankari Game Reserve: How conflict with humans endangers Nigeria’s wild elephants",
+        "url": "https://www.youtube.com/watch?v=uYYbQLtwP28",
+        "from": "Premium Times",
+        "date": "2025-03-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "The Roots of Heaven (novel)",
+        "url": "https://en.wikipedia.org/wiki/The_Roots_of_Heaven_(novel)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Existence value",
+        "url": "https://en.wikipedia.org/wiki/Existence_value",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Poaching down but threats remain for forest elephants, recent population assessment finds",
+        "url": "https://news.mongabay.com/2026/01/poaching-down-but-threats-remain-for-forest-elephants-recent-population-assessment-finds/",
+        "from": "Mongabay",
+        "date": "2026-01-05"
+      }
+    ]
+  },
+  "wildlife-2": {
+    "about": "There are about 3,500 kinds of mosquito, and only around 100 of them bite people.[2] Some carry malaria, dengue and other diseases. Others never touch us, and are food for fish, insects and other animals.[2]",
+    "origin": "In 2010 the journal Nature asked what a world without mosquitoes would be like, and found that nature might cope.[5] The idea became less far-fetched with “gene drives”. These are changed genes that spread through a species, and in a lab they have wiped out a whole group of malaria mosquitoes.[2]",
+    "agree": "No other animal kills so many people, and most who die of malaria are small children in Africa. If we could end that suffering for good, a few hungry fish or frogs would be a small price. Other insects would soon fill the gap.",
+    "disagree": "Most mosquitoes do us no harm, so why kill them all? They feed other animals, and nobody knows for sure what would follow. We could go after the few dangerous kinds, or the disease itself. Extinction cannot be undone.",
+    "facts": "Malaria, which only some mosquitoes carry, killed an estimated 634,000 people in 2025.[3] Just five species cause about 95% of human infections, one expert says.[2] Losing only those would probably do little harm to nature, but scientists disagree about losing all.[2][6] In 2025 a group of ethics scholars wrote in Science that wiping out a species on purpose may be acceptable, but only extremely rarely.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Mosquito",
+        "url": "https://en.wikipedia.org/wiki/Mosquito",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "What if we killed all mosquitoes?",
+        "url": "https://citizen.digital/article/what-if-we-killed-all-mosquitoes-n382508",
+        "from": "AFP on Citizen Digital",
+        "date": "2026-05-12"
+      },
+      {
+        "kind": "data",
+        "title": "World malaria report 2026",
+        "url": "https://who.int/publications/i/item/9789240127111",
+        "from": "World Health Organization",
+        "date": "2026-12-09"
+      },
+      {
+        "kind": "news",
+        "title": "We finally may be able to rid the world of mosquitoes. But should we?",
+        "url": "https://www.adn.com/nation-world/2025/06/03/we-finally-may-be-able-to-rid-the-world-of-mosquitoes-but-should-we/",
+        "from": "Anchorage Daily News",
+        "date": "2025-06-03"
+      },
+      {
+        "kind": "read",
+        "title": "Ecology: A world without mosquitoes",
+        "url": "https://ideas.repec.org/a/nat/nature/v466y2010i7305d10.1038_466432a.html",
+        "from": "Nature, summary on IDEAS",
+        "date": "2010-07"
+      },
+      {
+        "kind": "read",
+        "title": "What would a world without mosquitoes look like?",
+        "url": "https://www.popsci.com/environment/a-world-without-mosquitos/",
+        "from": "Popular Science",
+        "date": "2025-05-02"
+      },
+      {
+        "kind": "video",
+        "title": "Ethical dilemma: Should we get rid of mosquitoes? - Talya Hackett",
+        "url": "https://www.youtube.com/watch?v=H7i9Anh0_Dg",
+        "from": "TED-Ed",
+        "date": "2023-01-31"
+      }
+    ]
+  },
+  "wildlife-3": {
+    "about": "Cats hunt by instinct, even when they are well fed. Some owners let them roam, others keep them inside or in a fenced yard. What is normal differs a lot from country to country.",
+    "origin": "Cats have helped to wipe out birds on islands, such as Lyall’s wren in New Zealand.[1] In 2013 a study estimated that cats kill 1.3 to 4 billion birds a year in the United States.[3] In 2022 the German town of Walldorf ordered cats indoors for the summer to save a rare lark.[2]",
+    "agree": "Birds already have enough to cope with, and this is one danger we can take away at home. An indoor cat is also safe from cars, fights and disease. With toys, places to climb and time to play, it can have a good life.",
+    "disagree": "Roaming, climbing and hunting are part of being a cat, and some get bored, fat or stressed indoors. Birds suffer far more from lost habitat and farming. A bell, or keeping cats in at dawn and dusk, may be enough.",
+    "facts": "How much pet cats matter depends on the place. In the US, strays and feral cats do most of the killing.[1] In Britain, the bird charity RSPB said in 2022 that farming, warming and lost habitat drive bird declines, with no evidence that cats do the same.[2] In a 2023 survey in Australia, 66% wanted owners to have to keep cats on their property, and 8% were against.[4] In 2026 Western Australia let local councils make such rules.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Cat predation on wildlife",
+        "url": "https://en.wikipedia.org/wiki/Cat_predation_on_wildlife",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Is it time to end cats’ right to roam?",
+        "url": "https://uk.news.yahoo.com/time-end-cats-roam-140011203.html",
+        "from": "Yahoo News UK",
+        "date": "2022-08-14"
+      },
+      {
+        "kind": "study",
+        "title": "The impact of free-ranging domestic cats on wildlife of the United States",
+        "url": "https://ideas.repec.org/a/nat/natcom/v4y2013i1d10.1038_ncomms2380.html",
+        "from": "Nature Communications, summary on IDEAS",
+        "date": "2013"
+      },
+      {
+        "kind": "data",
+        "title": "Two-thirds of Australians think pet owners should be required to keep cats contained",
+        "url": "https://biodiversitycouncil.org.au/news/two-thirds-of-australians-think-pet-owners-should-be-required-to-keep-cats-contained",
+        "from": "Biodiversity Council Australia",
+        "date": "2024"
+      },
+      {
+        "kind": "law",
+        "title": "Cat Amendment Bill changes pass Parliament",
+        "url": "https://www.wa.gov.au/government/announcements/cat-amendment-bill-changes-pass-parliament",
+        "from": "Government of Western Australia",
+        "date": "2026-11-27"
+      },
+      {
+        "kind": "read",
+        "title": "Keeping kitty indoors is not the cat-astrophe that owners fear",
+        "url": "https://adelaide.edu.au/about/news/2026/keeping-kitty-indoors-is-not-the-cat-astrophe-that-owners-fear/",
+        "from": "Adelaide University",
+        "date": "2026"
+      },
+      {
+        "kind": "video",
+        "title": "Why your pet cat is probably a mass killer – and you don’t even know it",
+        "url": "https://www.youtube.com/watch?v=WZ-CSGA5scQ",
+        "from": "The Nature of Things",
+        "date": "2024-03-28"
+      }
+    ]
+  },
+  "wildlife-4": {
+    "about": "New homes need land, and that land is often a field, a wood or a wetland where animals live. Many countries have laws that protect rare animals, and these can slow a building project down, change it or stop it.",
+    "origin": "A famous case is from Tennessee. In 1978 the US Supreme Court stopped a dam that was being built, because it would have wiped out the only known group of a small fish.[1] In 1979 Congress ordered the dam to be completed anyway.[1] People have argued about such choices ever since.",
+    "agree": "A safe home is a basic need, and families should not wait years because of a newt or a bat. When homes are scarce, rents rise and the poorest suffer most. Animals can often be moved, or given a new place elsewhere.",
+    "disagree": "People can build up, or reuse empty land in towns, but a rare animal often has nowhere else to go. Healthy nature also gives us clean water and protects us from floods. With good planning, there is room for both.",
+    "facts": "The UN said in 2025 that 2.8 billion people lack adequate housing.[2] A 2022 study found that growing cities could directly threaten up to 855 animal species by 2050.[3] Laws are shifting. In 2026 the US stopped counting damage to habitat alone as “harm” to protected animals.[4] In England, builders in Norfolk may pay into a nature fund instead of fixing each site, under a 2026 draft plan.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Tennessee Valley Authority v. Hill",
+        "url": "https://en.wikipedia.org/wiki/Tennessee_Valley_Authority_v._Hill",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "UN searches for solutions to global housing crisis",
+        "url": "https://news.un.org/en/story/2025/05/1163851",
+        "from": "UN News",
+        "date": "2025-05-29"
+      },
+      {
+        "kind": "study",
+        "title": "Biodiversity impacts and conservation implications of urban land expansion projected to 2050",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8944667",
+        "from": "PNAS",
+        "date": "2022"
+      },
+      {
+        "kind": "news",
+        "title": "Trump administration rolls back a key protection for imperiled wildlife",
+        "url": "https://www.npr.org/2026/07/11/nx-s1-5890025/trump-administration-imperiled-wildlife",
+        "from": "NPR",
+        "date": "2026-07-11"
+      },
+      {
+        "kind": "law",
+        "title": "Government unveils plans to unlock over 15,000 new homes",
+        "url": "https://www.gov.uk/government/news/government-unveils-plans-to-unlock-over-15000-new-homes",
+        "from": "UK Government",
+        "date": "2026-09-17"
+      },
+      {
+        "kind": "read",
+        "title": "Making a Splash: The UK’s First Draft Environmental Delivery Plan Divides Opinion",
+        "url": "https://www.jonesday.com/en/insights/2026/10/making-a-splash--the-first-draft-environmental-delivery-plan-divides-opinion",
+        "from": "Jones Day",
+        "date": "2026-10-13"
+      },
+      {
+        "kind": "data",
+        "title": "New report shows people don’t want new homes to be built at nature’s expense",
+        "url": "https://www.rspb.org.uk/whats-happening/news/new-report-shows-people-dont-want-new-homes-to-be-built-at-natures-expense",
+        "from": "RSPB",
+        "date": "2025"
+      }
+    ]
+  },
+  "wildlife-5": {
+    "about": "Money and attention for endangered animals are limited, so somebody has to choose. Big, cute animals such as pandas get a lot of both. Most animal species are insects, and few people would notice if one disappeared.",
+    "origin": "The biologist E. O. Wilson called insects and their kin “the little things that run the world”.[5] In Britain, the biologist Simon Watt founded the Ugly Animal Preservation Society, a comedy night for animals that are not pretty.[1] In 2013 its voters picked the blobfish as their mascot.[4]",
+    "agree": "Looks say nothing about worth. A plain beetle is the result of millions of years of life, just as a panda is, and once lost it is gone for good. Insects also pollinate plants, clear away the dead and feed other animals.",
+    "disagree": "Pandas move people to give, and the forests saved for them shelter many other animals too. A panda can also feel and suffer in ways a bug probably cannot. With so many insects, losing one kind may change very little.",
+    "facts": "A 2025 study of nearly 15,000 projects found that insects got about 6% of the money, and almost 94% of threatened species got none.[2] Only about 1.2% of known insect species have been checked for their risk of extinction.[6] But pandas do help others. A 2015 study found that 96% of their range overlaps with the areas richest in birds, mammals and amphibians found only in China.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Ugly Animal Preservation Society",
+        "url": "https://en.wikipedia.org/wiki/Ugly_Animal_Preservation_Society",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Who gets the lion’s share? Ecologists highlight disparities in global biodiversity conservation funding",
+        "url": "https://www.sciencedaily.com/releases/2025/03/250303215428.htm",
+        "from": "University of Hong Kong on ScienceDaily",
+        "date": "2025"
+      },
+      {
+        "kind": "news",
+        "title": "Protecting pandas shields other species in China",
+        "url": "https://news.mongabay.com/2015/11/protecting-pandas-shields-other-species-in-china/",
+        "from": "Mongabay",
+        "date": "2015-11-17"
+      },
+      {
+        "kind": "news",
+        "title": "Blobfish voted world’s ugliest animal",
+        "url": "https://www.cbc.ca/news/science/blobfish-voted-world-s-ugliest-animal-1.1699135",
+        "from": "CBC News",
+        "date": "2013-09-12"
+      },
+      {
+        "kind": "opinion",
+        "title": "The Perils of Playing Favorites",
+        "url": "https://www.hcn.org/blogs/goat/the-perils-of-playing-favorites/",
+        "from": "High Country News",
+        "date": "2011-08-25"
+      },
+      {
+        "kind": "read",
+        "title": "Insect conservation stalled by absence of risk assessments",
+        "url": "https://www.helsinki.fi/en/news/biodiversity-loss/insect-conservation-stalled-absence-risk-assessments",
+        "from": "University of Helsinki",
+        "date": "2025-08-20"
+      },
+      {
+        "kind": "post",
+        "title": "Euronews on a study: almost 90% of insects and arachnids in the US have no conservation status",
+        "url": "https://x.com/euronews/status/2028688348110315743",
+        "from": "euronews on X",
+        "date": "2026-03-03"
+      }
+    ]
+  },
+  "wildlife-6": {
+    "about": "Pets such as dogs and cats come from thousands of years of living and breeding with people. A wild animal, such as a monkey, a parrot or a python, keeps the needs of its wild relatives, even if it was born in a cage.",
+    "origin": "Unusual pets, some of them dangerous, came into fashion in Britain in the late 1960s and early 1970s.[1] A law of 1976 answered with licenses for keeping dangerous wild animals.[1] Several countries have since gone further, with lists of the only kinds of animals that may be kept at home.[4]",
+    "agree": "What counts is how an animal lives, not what kind it is. A skilled keeper can offer food, safety and a vet, and small species can do well. People who live with such animals often come to care about them in the wild.",
+    "disagree": "Love cannot replace space, a climate or a group of its own kind. Many needs are hard to see until an animal falls ill. Some are dangerous, some escape and harm local wildlife, and demand can lead to capture in the wild.",
+    "facts": "The evidence on welfare is thin and disputed. A British study from 2015 found that 3.6% of pet reptiles died in their first year at home.[2] Critics said that it relied on the word of people at reptile markets.[3] In 2025, a report by an animal rescue group counted eight European Union countries with some list of allowed pets.[4] The Canadian province of British Columbia banned new ownership of exotic cats such as servals in May 2026.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Dangerous Wild Animals Act 1976",
+        "url": "https://en.wikipedia.org/wiki/Dangerous_Wild_Animals_Act_1976",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Captive Reptile Mortality Rates in the Home and Implications for the Wildlife Trade",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4640569/",
+        "from": "PLOS ONE",
+        "date": "2015"
+      },
+      {
+        "kind": "news",
+        "title": "Experts criticise study into pet reptile deaths",
+        "url": "https://mrcvs.co.uk/en/news-story.php?id=13997",
+        "from": "MRCVS",
+        "date": "2015"
+      },
+      {
+        "kind": "read",
+        "title": "The Case For A European Union-Wide “Positive List”",
+        "url": "https://faunalytics.org/the-case-for-a-european-union-wide-positive-list/",
+        "from": "Faunalytics",
+        "date": "2025-11-27"
+      },
+      {
+        "kind": "law",
+        "title": "Banning breeding, future ownership of exotic cats",
+        "url": "https://news.gov.bc.ca/releases/2026WLRS0025-000486",
+        "from": "Government of British Columbia",
+        "date": "2026"
+      },
+      {
+        "kind": "video",
+        "title": "When wild animals escape: could the exotic pet trade be our downfall?",
+        "url": "https://www.youtube.com/watch?v=crn7KVv3gGE",
+        "from": "The Guardian",
+        "date": "2021-12-01"
+      }
+    ]
+  },
+  "wildlife-7": {
+    "about": "Most nature reserves let visitors in, at least on marked paths. A few keep everybody out except some scientists and rangers. One is Surtsey, a young volcanic island off Iceland, which is closed to the public.[4]",
+    "origin": "In 1916, Russia opened a state reserve at Lake Baikal to save the sable, an animal hunted for its fur.[1] It was the first of many Russian state reserves meant to keep out everybody but scientists and rangers.[1] Northern Europe has an opposite tradition, an old right to walk freely in nature.[5]",
+    "agree": "Even quiet visitors can scare animals away from food and young, and carry in seeds and diseases. We have taken most of the Earth for ourselves. A few places can be left alone, and they show us how nature works without us.",
+    "disagree": "People protect what they know and love, and a place that nobody sees is easily forgotten. Some people have lived in wild places for ages. Marked trails, small groups and closed seasons can protect animals without shutting everybody out.",
+    "facts": "It depends on the animal and the place. A 2025 study tracked 229 animals in 14 American parks and reserves.[2] On the whole they avoided roads and buildings, but some deer and elk stayed near people.[2] Its lead author said that a little recreation is fine, but some areas should be for wildlife only.[2] A 2026 study of busy trails in Wyoming found little avoidance overall, though elk kept away.[3] Some parks close areas only for a season.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Zapovednik",
+        "url": "https://en.wikipedia.org/wiki/Zapovednik",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Wildlife shows wide range of responses to human presence in U.S. national parks",
+        "url": "https://news.unl.edu/article/wildlife-shows-wide-range-of-responses-to-human-presence-in-us-national-parks",
+        "from": "University of Nebraska–Lincoln",
+        "date": "2025-07-30"
+      },
+      {
+        "kind": "news",
+        "title": "Do Jackson Hole’s busiest trails create a wildlife ‘sacrifice zone’? Study finds coexistence.",
+        "url": "https://wtop.com/animals-pets/2026/05/do-jackson-holes-busiest-trails-create-a-wildlife-sacrifice-zone-study-finds-coexistence/",
+        "from": "WTOP News",
+        "date": "2026-05-21"
+      },
+      {
+        "kind": "read",
+        "title": "Protected Areas",
+        "url": "https://ust.is/english/visiting-iceland/protected-areas",
+        "from": "Environment Agency of Iceland"
+      },
+      {
+        "kind": "wiki",
+        "title": "Freedom to roam",
+        "url": "https://en.wikipedia.org/wiki/Freedom_to_roam",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Bulletins",
+        "url": "https://parks.canada.ca/pn-np/nl/grosmorne/bulletins/63c66723-f6e2-42c0-829a-ed3ade8bd92a",
+        "from": "Gros Morne National Park, Canada",
+        "date": "2026-05-01"
+      }
+    ]
+  },
+  "wildlife-8": {
+    "about": "Hunting can pay for nature through licenses, taxes and fees, and can keep down animals such as deer where wolves and other predators are gone. It can also wipe out a species if too many animals are killed.",
+    "origin": "In 1887, Theodore Roosevelt helped found a club of American hunters that worked to protect wild land and end the hunting of wild animals for sale.[1] Since a law of 1937, a tax on guns and ammunition in the United States has paid for wildlife projects.[5]",
+    "agree": "Hunters have a reason to keep forests and wetlands wild, and their money helps to pay for it. Where land earns nothing from wildlife, it may become a farm. Without predators, too many deer can eat a young forest bare.",
+    "disagree": "Nature can be paid for without killing, through taxes, gifts and visitors. Hunters often want the strongest animals, or more of the kinds they like to shoot. Quotas can be set too high, and local people may see little of the money.",
+    "facts": "The evidence is mixed, and mostly about hunting for trophies. A 2026 report by experts of the conservation body IUCN found real or possible benefits for 23 mammal species, and possible harm to some populations of nine.[2] Much depends on the rules and on who gets the money.[2] A 2026 review of African studies found more land under conservation in 92% of cases.[3] In a 2025 poll, 73% of Americans supported hunting for food and 23% for recreation.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Boone and Crockett Club",
+        "url": "https://en.wikipedia.org/wiki/Boone_and_Crockett_Club",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Major analysis examines scope, scale and impacts of trophy hunting",
+        "url": "https://iucn.org/story/202612/major-analysis-examines-scope-scale-and-impacts-trophy-hunting",
+        "from": "IUCN",
+        "date": "2026-12"
+      },
+      {
+        "kind": "news",
+        "title": "‘Trophy’ Hunting Boosts Habitat Conservation in Africa 92 Percent of the Time, Study Shows",
+        "url": "https://www.outdoorlife.com/conservation/trophy-hunting-benefits/",
+        "from": "Outdoor Life, a hunting magazine",
+        "date": "2026-09-28"
+      },
+      {
+        "kind": "data",
+        "title": "Which animals do Americans think are fair game for hunters?",
+        "url": "https://yougov.com/en-us/articles/52875-which-animals-do-americans-think-are-fair-game-for-hunters",
+        "from": "YouGov",
+        "date": "2025"
+      },
+      {
+        "kind": "wiki",
+        "title": "Pittman–Robertson Federal Aid in Wildlife Restoration Act",
+        "url": "https://en.wikipedia.org/wiki/Pittman%E2%80%93Robertson_Federal_Aid_in_Wildlife_Restoration_Act",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Why trophy hunting helps protect animals",
+        "url": "https://www.youtube.com/watch?v=9y7YFjisSTg",
+        "from": "The Economist",
+        "date": "2021-05-29"
+      },
+      {
+        "kind": "video",
+        "title": "Trophy hunting: an unnecessary evil",
+        "url": "https://www.youtube.com/watch?v=DBjEq8CkJTo",
+        "from": "Humane World for Animals",
+        "date": "2023-09-08"
+      }
+    ]
+  },
+  "wildlife-9": {
+    "about": "Insects pollinate many crops, soil life feeds plants, and forests and wetlands store and filter water. Scientists call such benefits “ecosystem services”, the work that nature does for people without a bill.",
+    "origin": "The idea is old. Around 400 BC, Plato saw that cutting down forests could wash away soil and dry up springs.[1] A large United Nations study in the early 2000s made the term “ecosystem services” widely known.[1]",
+    "agree": "Everything we eat begins with soil, water, plants and animals. Machines can replace some of what nature does, but at a high cost and rarely as well. If we wear these systems out, we harm ourselves and those who come after us.",
+    "disagree": "People have become healthier and richer while much of nature shrank. Farming, water treatment and clean energy protect us better than wild nature did. We need some working ecosystems, but not every species or every wild place.",
+    "facts": "Scientists broadly agree that people depend on nature for food, water and clean air.[2] How much varies. About three quarters of crop types need pollinators to some extent, but without them total harvests would fall by an estimated 5 to 8%.[3] Forests do not supply our oxygen, because they use up nearly all they make.[4] A 2010 study noted that human welfare rose while ecosystems declined, and said that some harm may come later.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Ecosystem service",
+        "url": "https://en.wikipedia.org/wiki/Ecosystem_service",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "National security assessment on global ecosystems",
+        "url": "https://www.gov.uk/government/publications/nature-security-assessment-on-global-biodiversity-loss-ecosystem-collapse-and-national-security/national-security-assessment-on-global-ecosystems-accessible-version",
+        "from": "UK government",
+        "date": "2026"
+      },
+      {
+        "kind": "data",
+        "title": "How much of the world’s food production is dependent on pollinators?",
+        "url": "https://ourworldindata.org/pollinator-dependence",
+        "from": "Our World in Data",
+        "date": "2021-08-02"
+      },
+      {
+        "kind": "read",
+        "title": "Rainforests are not the lungs of our planet",
+        "url": "https://nature.ox.ac.uk/research_stories/rainforests-are-not-the-lungs-of-our-planet/",
+        "from": "Oxford Nature Network"
+      },
+      {
+        "kind": "news",
+        "title": "Why Human Welfare Improves Even As Global Ecosystems Are Degraded",
+        "url": "https://e360.yale.edu/digest/why-human-welfare-improves-even-as-global-ecosystems-are-degraded",
+        "from": "Yale E360",
+        "date": "2010"
+      },
+      {
+        "kind": "news",
+        "title": "IPBES: Four key takeaways on how nature loss threatens the global economy",
+        "url": "https://www.carbonbrief.org/ipbes-four-key-takeaways-on-how-nature-loss-threatens-the-global-economy/",
+        "from": "Carbon Brief",
+        "date": "2026-02-09"
+      },
+      {
+        "kind": "video",
+        "title": "Why is biodiversity important - with Sir David Attenborough",
+        "url": "https://www.youtube.com/watch?v=GlWNuzrqe7U",
+        "from": "The Royal Society",
+        "date": "2021-10-11"
+      }
+    ]
+  },
+  "wildlife-10": {
+    "about": "Indigenous peoples are the descendants of those who lived in a place before settlers or modern states came. Many still live on that land and care for it, but often the law does not fully recognize it as theirs.",
+    "origin": "Indigenous peoples have fought for their land since colonial times. In 2007, the United Nations adopted a declaration on their rights, including rights to land.[1] The vote was 143 to 4.[1] It is not binding, and the four countries against it later came to support it.[1]",
+    "agree": "They were there first, and much of this land was taken by force. They know it well and have good reason to keep it healthy. With secure rights, they can stop loggers and miners, and decide about their own future.",
+    "disagree": "Others may have lived on or bought the same land in good faith, and they need certainty too. A country may need its farmland, minerals and roads for everybody. Rights to land should not depend on ancestry.",
+    "facts": "A 2021 study found about a fifth less deforestation on Indigenous lands across the tropics than on unprotected land.[3] In the Americas, state-protected areas did better.[3] Researchers said in 2024 that a popular claim, that these lands hold 80% of all biodiversity, has no solid basis.[4] In December 2025, Brazil’s Supreme Court again rejected a 1988 cutoff for land claims, which farm groups want.[2] It was still hearing appeals in August 2026.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Declaration on the Rights of Indigenous Peoples",
+        "url": "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Brazil’s Supreme Court votes to affirm Indigenous land rights in defiance of Congress",
+        "url": "https://www.thestar.com.my/news/world/2025/12/18/brazil039s-supreme-court-votes-to-affirm-indigenous-land-rights-in-defiance-of-congress",
+        "from": "Reuters, in The Star",
+        "date": "2025-12-18"
+      },
+      {
+        "kind": "news",
+        "title": "Global study reveals that Indigenous lands protect tropical forests from deforestation",
+        "url": "https://sheffield.ac.uk/news/global-study-reveals-indigenous-lands-protect-tropical-forests-deforestation",
+        "from": "University of Sheffield",
+        "date": "2021-11-26"
+      },
+      {
+        "kind": "news",
+        "title": "Do Indigenous peoples really conserve 80% of the world’s biodiversity?",
+        "url": "https://news.mongabay.com/2024/09/do-indigenous-peoples-really-conserve-80-of-the-worlds-biodiversity",
+        "from": "Mongabay",
+        "date": "2024-09-26"
+      },
+      {
+        "kind": "news",
+        "title": "STF volta a julgar recursos sobre marco temporal",
+        "url": "https://www.migalhas.com.br/quentes/461936/stf-volta-a-julgar-recursos-sobre-marco-temporal",
+        "from": "Migalhas, in Portuguese",
+        "date": "2026-08-08"
+      },
+      {
+        "kind": "video",
+        "title": "The Indigenous Guardians of the Amazon Rainforest",
+        "url": "https://www.youtube.com/watch?v=jRBUjLETEfQ",
+        "from": "Thomson Reuters Foundation",
+        "date": "2019-05-13"
+      },
+      {
+        "kind": "post",
+        "title": "IUCN’s forest team shares a call to respect the rights of Indigenous communities",
+        "url": "https://x.com/IUCN_forests/status/2135002849633247552",
+        "from": "IUCN Forest and Grasslands on X",
+        "date": "2026-12-21"
+      }
+    ]
+  },
+  "wildlife-11": {
+    "about": "A species is endangered when it is at high risk of dying out. Protection can mean a ban on hunting, a safe place to live, fewer invading species, or breeding in zoos and release into the wild.",
+    "origin": "One famous test was the Arabian oryx, a white desert antelope. Zoos and conservation groups began a breeding herd in 1962.[1] Hunters had wiped it out in the wild by the early 1970s, and the first animals were set free in Oman from 1980.[1]",
+    "agree": "It has worked for whales, turtles, eagles and antelopes. Once the main danger is gone, many animals can come back on their own. The earlier we begin, the cheaper it is and the better the chances are.",
+    "disagree": "Some species are down to too few animals, or their home is gone. Climate change does not stop at the fence of a reserve. Many need costly help forever, and that money might save more species somewhere else.",
+    "facts": "A 2024 review of 186 studies found that in two thirds of cases, conservation helped nature or at least slowed its decline.[3] In December 2026, the Arabian oryx and the sei whale both moved to a lower risk level on the global Red List.[2] On the same list, 50,633 of 180,090 species were threatened.[2] Recovery is often slow. In 2026, the American government said that 97% of the species it had ever protected were still on its list.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Arabian oryx",
+        "url": "https://en.wikipedia.org/wiki/Arabian_oryx",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Sei whale and Arabian oryx recoveries highlight conservation wins – IUCN Red List",
+        "url": "https://iucn.org/node/48190",
+        "from": "IUCN",
+        "date": "2026-12-03"
+      },
+      {
+        "kind": "study",
+        "title": "The positive impact of conservation action",
+        "url": "https://ora.ox.ac.uk/objects/uuid:c8a8a07a-8a40-47bc-a434-1aa40db46ae3",
+        "from": "Science, via Oxford University",
+        "date": "2024-04-25"
+      },
+      {
+        "kind": "news",
+        "title": "U.S. cancels automatic protections for imperiled animals as critics warn of extinctions",
+        "url": "https://www.pbs.org/newshour/science/u-s-cancels-automatic-protections-for-imperiled-animals-as-critics-warn-of-extinctions",
+        "from": "AP, on PBS News",
+        "date": "2026-07-18"
+      },
+      {
+        "kind": "news",
+        "title": "Green sea turtle conservation success story making waves across the globe and along the North Carolina coast",
+        "url": "https://www.wunc.org/2026-05-04/green-sea-turtle-conservation-success-story-making-waves-across-the-globe-and-along-the-north-carolina-coast",
+        "from": "WUNC News",
+        "date": "2026-05-04"
+      },
+      {
+        "kind": "video",
+        "title": "Success stories in conservation",
+        "url": "https://www.youtube.com/watch?v=R5suxaFymSs",
+        "from": "Threatened Species Recovery Hub",
+        "date": "2021-12-23"
+      }
+    ]
+  },
+  "wildlife-12": {
+    "about": "Protected areas range from strict reserves, where nature is left almost alone, to places where people still farm, fish or cut wood under rules. How strict the rules are matters as much as how big the area is.",
+    "origin": "In 2016, the biologist Edward Wilson proposed leaving half the Earth to nature.[5] A 2019 scientific article set out the goal of 30 percent by 2030, and countries agreed to it at a UN meeting in December 2022.[1] That deal still allows sustainable use in such areas.[1]",
+    "agree": "Wild animals and plants need large places where nobody digs, logs or fishes. Weak rules can leave an area protected only on paper, while strict ones give nature time to recover.",
+    "disagree": "Many of these places are home to people who live from the land or the sea. Strict rules can push them out, although some have cared for nature there for generations. Careful use can protect it too.",
+    "facts": "In October 2026, 18.7 percent of land and 10 percent of the sea were protected in some way.[2] A 2026 report found only 3.5 percent of the sea effectively protected.[4] In the Mediterranean, fully protected areas held more fish than unprotected waters, while partly protected ones showed no clear gain.[6] One way of reaching 30 percent would put 46 percent of all people in or within 10 kilometers of a conservation area.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "30 by 30",
+        "url": "https://en.wikipedia.org/wiki/30_by_30",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "EXPLAINER - Can the world still protect 30% of the planet by 2030?",
+        "url": "https://aa.com.tr/en/features/explainer-can-the-world-still-protect-30-of-the-planet-by-2030/4093692",
+        "from": "Anadolu Agency",
+        "date": "2026-10-19"
+      },
+      {
+        "kind": "news",
+        "title": "Support local people to protect world’s nature, new report urges, as deadline for global conservation target looms",
+        "url": "https://www.cam.ac.uk/research/news/support-local-people-to-protect-worlds-nature-new-report-urges-as-deadline-for-global-conservation",
+        "from": "University of Cambridge",
+        "date": "2026-05-12"
+      },
+      {
+        "kind": "news",
+        "title": "Land Nears the 30×30 Goal as Ocean Protection Sinks Further Behind",
+        "url": "https://www.devdiscourse.com/article/science-environment/3981126-land-nears-the-3030-goal-as-ocean-protection-sinks-further-behind",
+        "from": "Devdiscourse",
+        "date": "2026-09-24"
+      },
+      {
+        "kind": "wiki",
+        "title": "Half-Earth",
+        "url": "https://en.wikipedia.org/wiki/Half-Earth",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Ecological effects of full and partial protection in the crowded Mediterranean Sea: a regional meta-analysis",
+        "url": "https://link.springer.com/10.1038/s41598-017-08850-w",
+        "from": "Scientific Reports",
+        "date": "2017"
+      }
+    ]
+  },
+  "wildlife-13": {
+    "about": "A company is not a human being, but the law lets it own things and go to court. Some countries have given rivers or forests a similar standing, so that people can speak up for them before a judge.",
+    "origin": "In 1972, the American law professor Christopher Stone asked in an essay whether trees should be able to go to court.[1] Ecuador wrote rights of nature into its constitution in 2008.[2] New Zealand made the Whanganui River a legal person in 2017, following an agreement with Māori people.[2]",
+    "agree": "If a company can defend itself in court, a living river should be able to as well. Then harm to the river itself counts, even when no person can show a loss, and somebody has the duty to speak for it.",
+    "disagree": "A river cannot say what it wants, so people will argue in its name. Rights this vague leave farmers, towns and courts guessing. Clear environmental laws that are enforced can protect it better.",
+    "facts": "In 2021, Ecuador’s top court blocked mining in the Los Cedros forest because of nature’s rights,[3] and legal researchers from New York later found that the mining had stopped.[4] A 2026 report on rivers in Colombia and Bangladesh found that legal rights are only a first step, held back by missing money and weak enforcement.[5] Lawmakers in the US state of Utah voted in 2024 to bar legal personhood for land, water, plants and animals.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Rights of nature",
+        "url": "https://en.wikipedia.org/wiki/Rights_of_nature",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Rights of nature law",
+        "url": "https://en.wikipedia.org/wiki/Rights_of_nature_law",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Landmark Ruling Blocks Mining in Ecuadorian Forest, Citing Rights of Nature",
+        "url": "https://e360.yale.edu/digest/landmark-ruling-blocks-mining-in-ecuadorian-forest-citing-rights-of-nature",
+        "from": "Yale E360",
+        "date": "2021"
+      },
+      {
+        "kind": "study",
+        "title": "Are Rights of Nature Working?",
+        "url": "https://verfassungsblog.de/rights-of-nature-implementation/",
+        "from": "Verfassungsblog",
+        "date": "2024-08-08"
+      },
+      {
+        "kind": "news",
+        "title": "Rights of Nature Laws Are Coming Up Against Legal Systems Designed for Destruction",
+        "url": "https://insideclimatenews.org/news/02072026/colombia-bangladesh-rights-of-nature-laws-protect-rivers/",
+        "from": "Inside Climate News",
+        "date": "2026-07-02"
+      },
+      {
+        "kind": "news",
+        "title": "Utah passes new bill to define personhood amid environmentalist pushback",
+        "url": "https://www.ksl.com/article/news/utah/environment/utah-passes-new-bill-to-define-personhood-amid-environmentalist-pushback/50880504",
+        "from": "KSL",
+        "date": "2024-02-16"
+      },
+      {
+        "kind": "post",
+        "title": "RNZ on how people along the Whanganui River see its legal personhood",
+        "url": "https://x.com/RNZTeAoMaori/status/1855431750517932226",
+        "from": "RNZ Te Ao Māori on X",
+        "date": "2024-11-10"
+      }
+    ]
+  },
+  "wildlife-14": {
+    "about": "Forests clean water, insects pollinate crops and mangroves soften storms, mostly without a bill. Economists try to work out what such services are worth, so that they count when somebody decides what to build or cut down.",
+    "origin": "The economist E. F. Schumacher wrote of “natural capital” in his 1973 book Small Is Beautiful.[5] In 1997, Robert Costanza and colleagues put the first price on what nature does for people worldwide, about 33 trillion dollars a year.[1]",
+    "agree": "What has no price is easily treated as worth nothing. A figure in money speaks to the ministers and companies who decide, and it can show that a living forest is worth more than a cleared one.",
+    "disagree": "Much of what matters about nature cannot be put in money. Once it has a price, it can be outbid, and a species that earns nothing looks useless. Laws and love of nature protect it for its own sake.",
+    "facts": "In a trial in Uganda, forest owners in some villages were paid to keep their trees. Tree cover fell by 2 to 5 percent there, and by 7 to 10 percent in the other villages.[4] That shows that payments can help, not that they work best. A UN-backed report approved by 139 countries in 2022 found that decisions lean too much on market values and overlook others, such as cultural identity.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Ecosystem valuation",
+        "url": "https://en.wikipedia.org/wiki/Ecosystem_valuation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Pavan Sukhdev: Put a value on nature!",
+        "url": "https://www.youtube.com/watch?v=A-QpKiU-NHo",
+        "from": "TED",
+        "date": "2011-12-14"
+      },
+      {
+        "kind": "opinion",
+        "title": "The Pricing of Everything",
+        "url": "https://www.monbiot.com/2014/07/24/the-pricing-of-everything/",
+        "from": "George Monbiot",
+        "date": "2014-07-24"
+      },
+      {
+        "kind": "study",
+        "title": "Cash for Carbon: A Randomized Controlled Trial of Payments for Ecosystem Services to Reduce Deforestation",
+        "url": "https://www.nber.org/papers/w22378",
+        "from": "NBER",
+        "date": "2016"
+      },
+      {
+        "kind": "wiki",
+        "title": "Natural capital",
+        "url": "https://en.wikipedia.org/wiki/Natural_capital",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "UN report: Value of nature must not be overridden by pursuit of short-term profit",
+        "url": "https://news.un.org/en/story/2022/07/1122322",
+        "from": "UN News",
+        "date": "2022-07-11"
+      },
+      {
+        "kind": "read",
+        "title": "Dasgupta Review: Nature’s value must be included in economics to preserve biodiversity",
+        "url": "https://www.cam.ac.uk/stories/dasguptareview",
+        "from": "University of Cambridge"
+      }
+    ]
+  },
+  "wildlife-15": {
+    "about": "Letting farmland go wild is often called rewilding. Fields are no longer plowed, and trees, wetlands and animals come back, sometimes with a little help. The land then grows much less food, or none.",
+    "origin": "The word “rewilding” first appeared in print in 1990, among American environmental activists.[1] A well-known example is Knepp in England, a farm that struggled to make money and began to turn its fields over to roaming animals in 2001.[5]",
+    "agree": "Farming has taken the place of many wild plants and animals. Poor soils grow little food anyway, and there nature can return, store carbon and hold back floods. Farmers can be paid for that.",
+    "disagree": "People need food, and good soil is precious. If one country grows less, it buys more from elsewhere, and forests may be cleared there instead. Farming families also lose work and a way of life.",
+    "facts": "It depends on where. A 2025 analysis suggests that giving up typical UK cropland could do five times more harm to species abroad than good at home.[2] For Brazilian soy farms, the gain at home would be larger.[2] Other scientists argued in 2025 that 20 percent of farmland could go wild while food production holds up.[3] England’s 2026 plan shifts about 9 percent of farmland toward nature and climate by 2050, and counts on higher yields.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Rewilding",
+        "url": "https://en.wikipedia.org/wiki/Rewilding",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Rewilding in wealthy nations could drive extinctions in species-rich regions, experts warn",
+        "url": "https://www.cam.ac.uk/research/news/restoring-wildlife-habitats-in-wealthy-nations-could-drive-extinctions-in-species-rich-regions",
+        "from": "University of Cambridge",
+        "date": "2025-02-13"
+      },
+      {
+        "kind": "news",
+        "title": "Scientists’ new blueprint integrates rewilding and agriculture to tackle biodiversity crisis",
+        "url": "https://esa.org/blog/2025/06/17/scientists-new-blueprint-integrates-rewilding-and-agriculture-to-tackle-biodiversity-crisis/",
+        "from": "Ecological Society of America",
+        "date": "2025-06-17"
+      },
+      {
+        "kind": "read",
+        "title": "What does Defra’s Land Use Framework mean for farmers?",
+        "url": "https://www.nfuonline.com/news/10-things-you-need-to-know-about-the-land-use-framework/",
+        "from": "National Farmers’ Union"
+      },
+      {
+        "kind": "wiki",
+        "title": "Knepp Wildland",
+        "url": "https://en.wikipedia.org/wiki/Knepp_Wildland",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "This farm in England is run by its animals | Pioneers for Our Planet",
+        "url": "https://www.youtube.com/watch?v=2DnLOzdFsEY",
+        "from": "World Economic Forum",
+        "date": "2019-10-09"
+      },
+      {
+        "kind": "law",
+        "title": "The Land Use Framework for England (accessible)",
+        "url": "https://www.gov.uk/government/publications/land-use-framework/the-land-use-framework-for-england-accessible",
+        "from": "GOV.UK",
+        "date": "2026"
+      }
+    ]
+  },
+  "wildlife-16": {
+    "about": "People wiped out wolves and bears in many regions, mostly to protect their animals and themselves. In some places they are coming back on their own, and in others people have brought them back.",
+    "origin": "Wolves were wiped out in Yellowstone, a US national park, in the 1920s.[5] They were brought back from 1995 on, after lawsuits by a farmers’ group and by environmental groups.[1] In 2020, voters in Colorado narrowly chose to bring wolves back there too.[1]",
+    "agree": "They belonged there long before we drove them out. They keep deer in check and leave food for other animals. With fences, guard dogs and fair payment for losses, people can live beside them.",
+    "disagree": "The land has changed, and far more people live and farm there. Shepherds lose animals and sleep, while those who cheer from the city lose nothing. A bear near a village can be a real danger.",
+    "facts": "Europe had at least 21,500 wolves in 2022, up 58 percent in ten years.[2] In the EU they kill about 56,000 farm animals a year, 0.02 percent of the total.[2] The EU loosened their protection in 2025.[4] Brown bears attacked about 18 people a year in Europe from 2000 to 2015, and most survived.[6] Scientists disagree on how much wolves helped Yellowstone’s trees.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Wolf reintroduction",
+        "url": "https://en.wikipedia.org/wiki/Wolf_reintroduction",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Wolves make a rapid recovery in Europe",
+        "url": "https://www.eurekalert.org/news-releases/1077165",
+        "from": "PLOS",
+        "date": "2025"
+      },
+      {
+        "kind": "video",
+        "title": "Wolves are back in the Netherlands and testing modern society",
+        "url": "https://www.youtube.com/watch?v=fMhbtAk77Ao",
+        "from": "Associated Press",
+        "date": "2026-11-25"
+      },
+      {
+        "kind": "news",
+        "title": "EU gives green light for possible culling of wolves",
+        "url": "https://www.yahoo.com/news/eu-gives-green-light-possible-110639292.html",
+        "from": "dpa",
+        "date": "2025-06-05"
+      },
+      {
+        "kind": "news",
+        "title": "Yellowstone Wolves’ Forest Revival Was Overstated, Scientists Say",
+        "url": "https://www.sciencealert.com/yellowstone-wolves-forest-revival-was-overstated-scientists-say",
+        "from": "ScienceAlert",
+        "date": "2026-06-21"
+      },
+      {
+        "kind": "study",
+        "title": "Brown bear attacks on humans: a worldwide perspective",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6562097",
+        "from": "Scientific Reports",
+        "date": "2019"
+      },
+      {
+        "kind": "post",
+        "title": "Ursula von der Leyen welcomes looser protection of wolves, for the sake of farmers",
+        "url": "https://x.com/vonderleyen/status/1863893614600003801",
+        "from": "Ursula von der Leyen on X",
+        "date": "2024-12-03"
+      }
+    ]
+  }
+}

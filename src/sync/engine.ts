@@ -302,11 +302,16 @@ export class Engine {
     return { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }
   }
 
-  /** Asks the server in the name of whoever this page belongs to. Throws if it does not work out. */
+  /** Nobody is signed in here, or nobody is any more. */
+  get #isVisitor(): boolean {
+    return !this.store.who || this.store.connection.signedOut
+  }
+
+  /** Asks the server in the name of whoever is signed in. Throws if it does not work out. */
   async request(path: string, init: RequestInit = {}): Promise<Response> {
     const headers = new Headers(init.headers)
     headers.set(PROTOCOL_HEADER, String(PROTOCOL))
-    if (this.store.who) headers.set(WHO_HEADER, this.store.who)
+    if (this.store.who && !this.#isVisitor) headers.set(WHO_HEADER, this.store.who)
     const response = await this.#options.fetch(path, { signal: after(TIMEOUT_MS), ...init, headers })
     if (!response.ok) throw new HttpError(response.status, Number(response.headers.get("retry-after")) || 0)
     return response
@@ -314,15 +319,26 @@ export class Engine {
 
   /**
    * Asks for something that is not kept in step here, such as who somebody is. If it `dependsOnYou`, the server first
-   * gets to hear what you have just said, unless there is no way to tell it now. Throws if there is no answer.
+   * gets to hear what you have just said, unless there is no way to tell it now. Throws if there is no answer, and also
+   * if nobody is signed in, unless it is `forVisitors` as well.
    */
-  async read<T>(path: string, { dependsOnYou = false } = {}): Promise<T> {
-    // The server would say the same.
-    if (this.#stopped || !this.store.who) throw new HttpError(401, 0)
+  async read<T>(path: string, { dependsOnYou = false, forVisitors = false } = {}): Promise<T> {
     const listens = this.store.connection.online && Date.now() >= this.#notBefore
     if (dependsOnYou && listens && this.store.pending > 0) await this.flush()
+    return this.#converse(path, {}, forVisitors)
+  }
+
+  /** Says something that is not kept in step here either, such as a report. Throws if it may not have got there. */
+  async send<T>(path: string, method: "POST" | "DELETE", body?: object): Promise<T> {
+    const what = body && { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }
+    return this.#converse(path, { method, ...what })
+  }
+
+  async #converse<T>(path: string, init: RequestInit, forVisitors = false): Promise<T> {
+    // The server would say the same.
+    if (this.#isVisitor ? !forVisitors : this.#stopped) throw new HttpError(401, 0)
     try {
-      const response = await this.request(path)
+      const response = await this.request(path, init)
       return (await response.json()) as T
     } catch (error) {
       const status = error instanceof HttpError ? error.status : 0

@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test"
-import { button, idsOf, look, question, REVIEW_KEY, review, rows, somebody, tally, test } from "./helpers.ts"
+import { button, enter, idsOf, look, question, REVIEW_KEY, review, rows, somebody, tally, test } from "./helpers.ts"
 
 // What people ask waits for an owner. Each test keeps to a topic of its own here as well.
 
@@ -18,7 +18,7 @@ async function open(page: Page): Promise<void> {
   await page.goto("/review")
   await page.getByLabel("Key").fill(REVIEW_KEY)
   await page.getByRole("button", { name: "Open" }).click()
-  await expect(title(page)).toHaveText("Questions to review")
+  await expect(title(page)).toHaveText("To review")
 }
 
 const title = (page: Page): Locator => page.getByRole("heading", { level: 1 })
@@ -217,6 +217,91 @@ for (const [what, width, size] of [
     await review(id, { action: "decline" })
   })
 }
+
+test("a post that several people have reported is out of sight until an owner has looked at it", async ({
+  page,
+  browser,
+}, testInfo) => {
+  const id = "manners-3"
+  const post = (page: Page, text: string) => page.locator("#talk").getByRole("article").filter({ hasText: text })
+  const reported = (page: Page, text: string) =>
+    page.getByRole("article", { name: "Reported post by Eve" }).filter({ hasText: text })
+  const toReview = async (page: Page) => {
+    await page.goto("/you")
+    await page.getByRole("link", { name: /^(Posts|Questions and posts) to review/ }).click()
+  }
+  const [eve, ruth, tom, sue] = [somebody({ name: "Eve" }), somebody(), somebody(), somebody()]
+  const bad = "Whoever says no to this is an idiot."
+  const first = eve.say(bad, id)
+  await page.goto(`/q/${id}`)
+  await expect(post(page, bad)).toBeVisible()
+
+  await ruth.report(first, id)
+  // The same person cannot do that more than once.
+  await ruth.report(first, id)
+  await tom.report(first, id)
+  await page.reload()
+  await expect(post(page, bad)).toBeVisible()
+  await sue.report(first, id)
+  // It goes away while others look at it.
+  await expect(post(page, bad)).toHaveCount(0)
+
+  const owner = await browser.newPage()
+  await enter(owner.context())
+  await open(owner)
+  await expect(reported(owner, bad)).toContainText(
+    "Reported by 3 people. Nobody else can see it here until you decide.",
+  )
+  await reported(owner, bad).getByRole("button", { name: "Keep it" }).click()
+  await expect(message(owner, "It stays.")).toBeVisible()
+  await expect(reported(owner, bad)).toHaveCount(0)
+  await expect(post(page, bad)).toBeVisible()
+  // That was the last word, whoever else reports it.
+  await somebody().report(first, id)
+  await message(owner, "It stays.").getByRole("button", { name: "See it" }).click()
+  await expect(owner).toHaveURL(`/q/${id}#talk`)
+  await expect(post(owner, bad)).toBeVisible()
+
+  // One report is enough for an owner to see it, and to take it away.
+  const worse = "And here is where they live."
+  const second = eve.say(worse, id)
+  await expect(post(page, worse)).toBeVisible()
+  await ruth.report(second, id)
+  await toReview(owner)
+  await expect(reported(owner, worse)).toContainText("Reported by 1 person. Everybody else can still see it.")
+  await expect(reported(owner, bad)).toHaveCount(0)
+  // While they are reading it, others say the same. This page asks again now and then, and whenever there is news.
+  for (const one of [tom, sue]) await one.report(second, id)
+  await somebody().ask(`Does it hear of news on ${testInfo.project.name}?`, id.replace(/-\d+$/, ""))
+  await expect(reported(owner, worse)).toContainText(
+    "Reported by 3 people. Nobody else can see it here until you decide.",
+  )
+  await reported(owner, worse).getByRole("button", { name: "Remove" }).click()
+  await expect(owner.getByRole("alertdialog")).toContainText("Nobody sees it here any more. On Bluesky, it stays.")
+  await confirm(owner, "Remove it")
+  await expect(message(owner, "Removed.")).toBeVisible()
+  await expect(reported(owner, worse)).toHaveCount(0)
+  await expect(post(page, worse)).toHaveCount(0)
+  await expect(post(page, bad)).toBeVisible()
+
+  // Whoever goes on like that is kept out, with everything that is here already.
+  const [third, fourth] = [eve.say("Me again.", id), eve.say("And again.", id)]
+  await expect(post(page, "And again.")).toBeVisible()
+  for (const uri of [third, fourth]) await ruth.report(uri, id)
+  await toReview(owner)
+  await expect(reported(owner, "And again.")).toBeVisible()
+  await reported(owner, "Me again.").getByRole("button", { name: "Keep them out" }).click()
+  await expect(owner.getByRole("alertdialog", { name: "Keep Eve out?" })).toBeVisible()
+  await confirm(owner, "Keep them out")
+  await expect(message(owner, "Nothing by them shows up here any more.")).toBeVisible()
+  await expect(owner.getByRole("article", { name: "Reported post by Eve" })).toHaveCount(0)
+  await expect(page.locator("#talk").getByRole("article")).toHaveCount(0)
+  eve.say("You can’t stop me.", id)
+  somebody().say("Good riddance.", id)
+  await expect(post(page, "Good riddance.")).toBeVisible()
+  await expect(page.locator("#talk").getByRole("article")).toHaveCount(1)
+  await owner.close()
+})
 
 test("what visitors have asked is a list of its own", async ({ page }, testInfo) => {
   const text = `Every ${testInfo.project.name} should come with instructions that people can read`

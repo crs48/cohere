@@ -1,20 +1,25 @@
-import { Share } from "lucide-react"
+import { MessageCircle, Share } from "lucide-react"
 import { type ReactNode, useMemo, useRef } from "react"
 import { Answers } from "@/components/answers"
 import { AroundYou } from "@/components/around"
 import { AskedBy } from "@/components/asked-by"
+import { Everything } from "@/components/background"
 import { Caring } from "@/components/caring"
 import { Column, Header } from "@/components/chrome"
 import { Nowhere } from "@/components/nowhere"
 import { SkeletonRows } from "@/components/question-list"
 import { Count, QuestionRow } from "@/components/question-row"
 import { SitButton } from "@/components/sit-sign"
+import { Talk } from "@/components/talk"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Waiting } from "@/components/waiting"
 import { TopicPath } from "@/components/where"
 import { takeBack, useStart } from "@/lib/answering"
 import { arrange } from "@/lib/arrange"
+import { formatCount, plural } from "@/lib/numbers"
+import { goTo } from "@/lib/part"
 import { titleOf } from "@/lib/parts"
+import { hasBackground } from "@/lib/peek"
 import { type Look, usePresence } from "@/lib/presence"
 import { Link, usePlace } from "@/lib/router"
 import { shareQuestion } from "@/lib/sharing"
@@ -72,7 +77,10 @@ export function QuestionPage({ id }: { id: string }) {
               <span className="lg:hidden">
                 <TopicPath topicId={question.topicId} />
               </span>
-              <Count id={id} />
+              <span className="flex items-center gap-3">
+                <Count id={id} />
+                {!waiting && <ToTalk id={id} />}
+              </span>
             </div>
             <h1
               id={titleOf(id)}
@@ -92,9 +100,38 @@ export function QuestionPage({ id }: { id: string }) {
           </div>
           {!waiting && store.contact && <Report id={id} text={question.body} to={store.contact} />}
         </article>
+        {hasBackground(id) && (
+          <section
+            id="background"
+            tabIndex={-1}
+            aria-labelledby={`${id}-background`}
+            data-moves
+            data-rise
+            className="scroll-mt-14 outline-none"
+          >
+            <h2 id={`${id}-background`} className="section-title ruled">
+              Background
+            </h2>
+            <Everything id={id} className="px-5 pt-1.5 pb-9 lg:max-w-2xl" />
+          </section>
+        )}
+        {!waiting && <Talk id={id} />}
         {more.length > 0 && <More ids={more} />}
       </Column>
     </>
+  )
+}
+
+/** What people say about it is further down, below what there is to know about it. */
+function ToTalk({ id }: { id: string }) {
+  const { posts } = useView(id)
+  const text = posts > 0 ? plural(posts, "post") : "Talk about it"
+  return (
+    <button type="button" className="to-talk" aria-label={text} onClick={() => goTo("talk")}>
+      <MessageCircle strokeWidth={1.75} aria-hidden />
+      <span className="max-lg:hidden">{text}</span>
+      <span className="lg:hidden">{posts > 0 && formatCount(posts)}</span>
+    </button>
   )
 }
 

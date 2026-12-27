@@ -6,18 +6,48 @@ import type { Sql } from "./db.ts"
 /** Whoever blocks somebody expects it to work soon, but not that we ask Bluesky with every page. */
 const REMEMBER_MS = 10 * 60_000
 
-/** Whether one of two people blocks the other. It is an error if Bluesky does not say. */
+/** For more pairs than this it is cheaper to ask again. */
+const MOST_PAIRS = 100_000
+
+export type Blocks = ReturnType<typeof createBlocks>
+
+/** Who blocks whom, whichever of the two it is. */
 export function createBlocks(bluesky: Pick<Bluesky, "blocks">, now: () => number = Date.now) {
+  // The oldest come first, because every one is put in at the end.
   const known = new Map<string, { blocked: boolean; until: number }>()
-  return async (one: string, other: string): Promise<boolean> => {
-    const pair = [one, other].sort().join(" ")
-    const remembered = known.get(pair)
-    if (remembered && remembered.until > now()) return remembered.blocked
-    const blocks = await bluesky.blocks(one, [other], { tries: 1, signal: AbortSignal.timeout(5_000) })
-    const blocked = blocks.length > 0
-    if (known.size > 10_000) for (const [key, { until }] of known) if (until <= now()) known.delete(key)
-    known.set(pair, { blocked, until: now() + REMEMBER_MS })
+  const pair = (one: string, other: string) => [one, other].sort().join(" ")
+  const recall = (one: string, other: string): boolean | undefined => {
+    const remembered = known.get(pair(one, other))
+    return remembered && remembered.until > now() ? remembered.blocked : undefined
+  }
+  const ask = async (one: string, others: string[]): Promise<Set<string>> => {
+    const blocked = new Set(await bluesky.blocks(one, others, { tries: 1, signal: AbortSignal.timeout(5_000) }))
+    for (const other of others) {
+      known.delete(pair(one, other))
+      known.set(pair(one, other), { blocked: blocked.has(other), until: now() + REMEMBER_MS })
+    }
+    for (const [key, { until }] of known) {
+      if (until > now() && known.size <= MOST_PAIRS) break
+      known.delete(key)
+    }
     return blocked
+  }
+  return {
+    /** Whether one of two people blocks the other. It is an error if Bluesky does not say. */
+    async between(one: string, other: string): Promise<boolean> {
+      return recall(one, other) ?? (await ask(one, [other])).has(other)
+    },
+    /** Those of the others with whom somebody has nothing to do, and those of whom Bluesky does not say. */
+    async among(one: string, others: string[]): Promise<{ blocked: Set<string>; unknown: Set<string> }> {
+      const blocked = new Set(others.filter((other) => recall(one, other)))
+      const open = others.filter((other) => recall(one, other) === undefined)
+      if (open.length === 0) return { blocked, unknown: new Set() }
+      try {
+        return { blocked: new Set([...blocked, ...(await ask(one, open))]), unknown: new Set() }
+      } catch {
+        return { blocked, unknown: new Set(open) }
+      }
+    },
   }
 }
 

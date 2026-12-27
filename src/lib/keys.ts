@@ -1,14 +1,18 @@
+import { store } from "@/sync/client"
 import type { Choice } from "../../shared/protocol.ts"
 import { answer, goTo, goToEnd, idOf, isOpen, lastAnswered, onHand, questions, undo, wayOn } from "./answering"
 import { askPath } from "./asking"
 import { care, revisit } from "./caring"
 import { cursor, used } from "./cursor"
 import { overlay } from "./overlay"
+import { goTo as goFurther } from "./part"
 import { listEnd, placeOf } from "./parts"
+import { toggle } from "./peek"
 import { openUp } from "./pull-out"
 import { giveWay } from "./reveal"
 import { back, navigate } from "./router"
 import { sitting } from "./sitting"
+import { talkAbout } from "./talking"
 
 /** What the keys do, as it says in the list of shortcuts. */
 export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string }[] }[] = [
@@ -20,6 +24,8 @@ export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string 
       { keys: [["D"]], does: "Disagree" },
       { keys: [["W"]], does: "Care a lot, or a little" },
       { keys: [["R"]], does: "Revisit later" },
+      { keys: [["I"]], does: "Background" },
+      { keys: [["T"]], does: "Talk about it" },
       { keys: [["M"]], does: "Sit with it" },
       { keys: [["⇧", "A"]], does: "Agree and care a lot" },
       { keys: [["⇧", "S"]], does: "Pass and revisit" },
@@ -152,6 +158,17 @@ function press(key: string, { repeat, target, shiftKey }: KeyboardEvent): boolea
       return sayMore(care)
     case "r":
       return sayMore(revisit)
+    case "i":
+      return lookInto((here) => {
+        if (here.matches(".question-row")) toggle(idOf(here))
+        // On a page of its own, all of it is there already.
+        else if (!goFurther("background")) giveWay(here, 1)
+      })
+    case "t":
+      return lookInto((here) => {
+        if (store.isWaiting(idOf(here))) giveWay(here, 1)
+        else talkAbout(idOf(here))
+      })
     case "m": {
       const here = isAtEnd() ? null : onHand()
       if (!here) return false
@@ -244,6 +261,18 @@ export function step(by: 1 | -1, hurried = false): boolean {
 
 /** Whether the keys are on what comes after the last question. */
 const isAtEnd = (): boolean => listEnd()?.contains(document.activeElement) ?? false
+
+/** On its own page, it is about that question wherever you are, unless you have gone on to one of those at the end. */
+function lookInto(what: (here: HTMLElement) => void): boolean {
+  const own = document.getElementById("question")
+  const near = isAtEnd() ? null : onHand()
+  const here = own && (!near || idOf(near) !== cursor.id) ? own : near
+  if (!here) return false
+  if (here !== own && !isOnIt(here)) return true
+  used("keys")
+  what(here)
+  return true
+}
 
 /** With the shift key, an answer comes with what is said most often about it. */
 function choose(choice: Choice, withMore: boolean): boolean {

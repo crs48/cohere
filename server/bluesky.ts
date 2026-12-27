@@ -1,11 +1,15 @@
 import { setTimeout as sleep } from "node:timers/promises"
 import { tidyBody } from "../shared/ask.ts"
 import type { Person } from "../shared/protocol.ts"
+import type { Post } from "../shared/talk.ts"
 import { takeTurns } from "./ratelimit.ts"
 import { reasonOf } from "./reason.ts"
+import { isPage, languageOf, linksIn, type PostRecord, wordsOf, writtenAt } from "./record.ts"
 
 /** Here anybody may ask about anybody, without a key. */
 const PUBLIC = "https://public.api.bsky.app"
+/** And here anybody may listen to everything that is posted. Either will do. */
+const STREAMS = ["wss://jetstream.us-east.bsky.network", "wss://jetstream.us-west.bsky.network"]
 /** However many people come at once, Bluesky never gets more requests from us at the same time. */
 const AT_ONCE = 4
 /** Whoever follows more people than this is one in fifty. The ones they have followed the longest are left out. */
@@ -15,6 +19,17 @@ const MOST_PAGES = 200
 /** The most people that Bluesky says something about in one reply. */
 export const PROFILES_AT_ONCE = 25
 const RELATIONS_AT_ONCE = 30
+export const POSTS_AT_ONCE = 25
+
+/**
+ * A post takes some 5 kB, and the longest of fifty thousand took 18. But anybody can put a megabyte of something into
+ * one that nobody gets to see, and whoever quotes that brings it along. Those are not there to be read.
+ */
+const LONGEST_POST = 250_000
+/** More than this is never read of one reply, or a few of those would fill up the server. */
+const LONGEST_REPLY = 2_500_000
+/** Nobody needs more to know what is behind it. */
+const LONGEST_TITLE = 300
 
 /** Bluesky's own moderators. Anybody can put a label on anybody, but only theirs count here. */
 const MODERATORS = "did:plc:ar7c4by46qjdydhdevvrndac"
@@ -32,6 +47,21 @@ export interface Account extends Omit<Person, "handle"> {
   follows: number
 }
 
+/** What Bluesky says about a post. */
+export interface Posted extends Pick<Post, "uri" | "at" | "words" | "likes"> {
+  by: Account
+  /** Every address that it leads to. */
+  links: string[]
+  lang: string | null
+  link: Post["link"] | null
+  media: Post["media"] | null
+  quotes: Post["quotes"] | null
+  /** It quotes a post whose author does not want that, or has nothing to do with its own. */
+  torn: boolean
+  /** The answers that its author does not want to have below it. */
+  hides: string[]
+}
+
 interface Label {
   src: string
   val: string
@@ -45,6 +75,26 @@ interface Profile {
   labels?: Label[]
   followsCount?: number
 }
+interface PostView {
+  uri: string
+  author: Profile
+  record: PostRecord
+  embed?: Embedded & { media?: Embedded }
+  labels?: Label[]
+  likeCount?: number
+  indexedAt: string
+  threadgate?: { record?: { hiddenReplies?: string[] } }
+}
+interface Embedded {
+  $type?: string
+  external?: { uri: string; title?: string }
+  record?: QuotedView & { record?: QuotedView }
+}
+interface QuotedView {
+  $type?: string
+  uri?: string
+  author?: Profile
+}
 
 /**
  * Bluesky answered, and the answer was no. Everything else, like no answer at all, says nothing about
@@ -57,6 +107,9 @@ export class Refused extends Error {
     this.code = code
   }
 }
+
+/** Bluesky said more than anybody could want to know. */
+class TooLong extends Error {}
 
 interface Asking {
   signal?: AbortSignal
@@ -76,7 +129,7 @@ export function createBluesky(standIn: string | null = null, { retryMs = 1_000, 
   async function send(address: string, signal?: AbortSignal) {
     const limits = [AbortSignal.timeout(10_000), ...(signal ? [signal] : [])]
     const response = await fetch(address, { signal: AbortSignal.any(limits) })
-    const body = (await response.json()) as { error?: string; message?: string }
+    const body = (await read(response)) as { error?: string; message?: string }
     return { ok: response.ok, status: response.status, body, after: Number(response.headers.get("retry-after")) || 0 }
   }
 
@@ -98,7 +151,7 @@ export function createBluesky(standIn: string | null = null, { retryMs = 1_000, 
         // Everybody whose turn comes later waits as well, so an hour is out of the question.
         wait = Math.max(wait, Math.min(longestMs, after * 1000))
       } catch (error) {
-        if (error instanceof Refused) throw error
+        if (error instanceof Refused || error instanceof TooLong) throw error
         problem = reasonOf(error)
       }
       if (attempt >= tries || signal?.aborted) throw new Error(`Bluesky did not answer ${method}: ${problem}`)
@@ -106,8 +159,25 @@ export function createBluesky(standIn: string | null = null, { retryMs = 1_000, 
     }
   }
 
+  async function posts(uris: string[], asking?: Asking): Promise<Map<string, Posted>> {
+    const params = uris.map((uri): [string, string] => ["uris", uri])
+    try {
+      const reply = await ask<{ posts: PostView[] }>("feed.getPosts", params, asking)
+      const fine = reply.posts.filter((view) => isForEverybody(view) && JSON.stringify(view).length <= LONGEST_POST)
+      return new Map(fine.map((view) => [view.uri, toPost(view)]))
+    } catch (error) {
+      if (!(error instanceof TooLong)) throw error
+      // The others must not have to do without an answer because of some that are too long.
+      if (uris.length === 1) return new Map()
+      const half = Math.ceil(uris.length / 2)
+      const both = await Promise.all([posts(uris.slice(0, half), asking), posts(uris.slice(half), asking)])
+      return new Map(both.flatMap((some) => [...some]))
+    }
+  }
+
   return {
     standIn,
+    streams: standIn ? [standIn.replace(/^http/, "ws")] : STREAMS,
 
     /** Up to PROFILES_AT_ONCE people. Somebody who is not in the reply may be gone, and `profile` knows for sure. */
     async profiles(dids: string[], asking?: Asking): Promise<Account[]> {
@@ -151,6 +221,9 @@ export function createBluesky(standIn: string | null = null, { retryMs = 1_000, 
       return [...people].slice(0, MOST_FOLLOWS)
     },
 
+    /** Up to POSTS_AT_ONCE posts, except for those that Bluesky does not show to everybody. */
+    posts,
+
     /** Those of the others whom somebody blocks, or who block them, themselves or with a list. */
     async blocks(did: string, others: string[], asking?: Asking): Promise<string[]> {
       type Block = "blocking" | "blockedBy" | "blockingByList" | "blockedByList"
@@ -168,6 +241,18 @@ export function createBluesky(standIn: string | null = null, { retryMs = 1_000, 
   }
 }
 
+/** What a reply says. If it is too long, the rest does not even get here. */
+async function read(response: Response): Promise<unknown> {
+  const parts: Uint8Array[] = []
+  let size = 0
+  for await (const part of response.body ?? []) {
+    size += part.length
+    if (size > LONGEST_REPLY) throw new TooLong(`more than ${LONGEST_REPLY} bytes`)
+    parts.push(part)
+  }
+  return JSON.parse(Buffer.concat(parts).toString())
+}
+
 /** Whoever is waiting for this stops waiting when the signal says so, even if it has not had its turn yet. */
 function orGiveUp<T>(work: Promise<T>, signal?: AbortSignal): Promise<T> {
   if (!signal) return work
@@ -180,6 +265,38 @@ function orGiveUp<T>(work: Promise<T>, signal?: AbortSignal): Promise<T> {
   // The signal may last as long as the server does, and would keep every reply in memory until then.
   return Promise.race([work, over]).finally(() => signal.removeEventListener("abort", giveUp))
 }
+
+/** There are labels for spam, for hate and for much else. Whatever has one, or is by somebody who does, stays out. */
+const isForEverybody = ({ author, labels = [] }: PostView): boolean =>
+  ![...labels, ...(author.labels ?? [])].some(({ src, neg }) => src === MODERATORS && !neg)
+
+function toPost({ uri, author, record, embed, likeCount = 0, indexedAt, threadgate }: PostView): Posted {
+  const media = embed?.media ?? embed
+  const card = media?.external
+  // With pictures it is one level deeper. A list or a feed can be in the same place, and those have no author.
+  const quoted = embed?.record?.record ?? embed?.record
+  const whom = quoted?.uri && quoted.author?.handle ? toAccount(quoted.author) : null
+  const kind = media?.$type ?? ""
+  return {
+    uri,
+    by: toAccount(author),
+    at: writtenAt(record, Date.parse(indexedAt)),
+    words: wordsOf(record),
+    links: linksIn(record),
+    lang: languageOf(record),
+    link: card && isPage(card.uri) ? { url: card.uri, title: titleOf(card.title) } : null,
+    media: /images|gallery/.test(kind) ? "picture" : /video/.test(kind) ? "video" : null,
+    // Visitors read this too, so it does not name anybody who only wants to be seen by whoever is signed in.
+    quotes: whom && !whom.private ? { uri: quoted!.uri!, name: nameOf(whom) } : null,
+    torn: /#view(Detached|Blocked)$/.test(quoted?.$type ?? ""),
+    likes: likeCount,
+    hides: threadgate?.record?.hiddenReplies ?? [],
+  }
+}
+const nameOf = ({ name, handle, did }: Account): string => name ?? handle ?? did
+/** If it has to be cut, then not in the middle of a character. */
+const titleOf = (title = ""): string =>
+  tidyBody(title.length > LONGEST_TITLE ? title.slice(0, LONGEST_TITLE).replace(/[\ud800-\udbff]?$/, "…") : title)
 
 function toAccount({ did, handle, displayName, avatar, labels = [], followsCount = 0 }: Profile): Account {
   const says = (who: string, ...what: string[]) =>

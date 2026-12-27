@@ -10,13 +10,16 @@ import { moveDraft } from "./lib/asking.ts"
 import { follow } from "./lib/follow.ts"
 import { listenToKeys } from "./lib/keys.ts"
 import { notify } from "./lib/notice.ts"
+import { listenToRest } from "./lib/peek.ts"
 import { navigate } from "./lib/router.tsx"
 import { asking, comeBack, readProblem, signInProblem } from "./lib/signin.ts"
 import { listenToTime } from "./lib/sitting.ts"
 import { listenToSwipes } from "./lib/swipe.ts"
 import { ignoreSecondTaps } from "./lib/twice.ts"
 import { keepCopy } from "./lib/updates.ts"
-import { before, circle, engine, store } from "./sync/client.ts"
+import { keepBackgrounds } from "./sync/backgrounds.ts"
+import { backgrounds, before, circle, engine, store } from "./sync/client.ts"
+import { whenIdle } from "./sync/engine.ts"
 
 /** Why somebody who is back from Bluesky is not signed in. They hear of it first of all, so this has to come first. */
 const PROBLEMS = {
@@ -39,6 +42,7 @@ createRoot(document.getElementById("root")!).render(
   </StrictMode>,
 )
 follow()
+listenToRest()
 listenToKeys()
 listenToSwipes()
 ignoreSecondTaps()
@@ -47,6 +51,7 @@ listenToTime()
 engine.start()
 circle.start(inPlace)
 keepCopy()
+keepBackgrounds(backgrounds, whenIdle)
 
 /** Somebody may have just been to Bluesky to sign in. */
 function welcomeBack(): void {

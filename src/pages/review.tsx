@@ -2,6 +2,7 @@ import { type FormEvent, useEffect, useId, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { Column, Header, PAGE_TITLE, PageTitle, Title } from "@/components/chrome"
 import { SkeletonRows } from "@/components/question-list"
+import { ReportedCard } from "@/components/reported-card"
 import { ReviewCard } from "@/components/review-card"
 import { Button } from "@/components/ui/button"
 import { useMakingRoom } from "@/lib/making-room"
@@ -11,11 +12,15 @@ import { useSignal } from "@/lib/signal"
 import { useTitle } from "@/lib/title"
 import { cn } from "@/lib/utils"
 import { store, useConnection, useSubject } from "@/sync/client"
+import type { Question } from "../../shared/protocol.ts"
+import type { Reported } from "../../shared/review.ts"
 
 /** Each of them comes with every topic to pick from, so not too many at a time. */
 const BATCH = 10
+/** Nobody tells this page when somebody reports a post, so it asks. */
+const AGAIN_MS = 60_000
 
-/** For the owners only: what people have asked, to edit, to join with others or to turn down. */
+/** For the owners only: what people have asked, to edit, to join with others or to turn down, and what was reported. */
 export function Review() {
   const key = useSignal(reviewKey)
   useTitle("Review")
@@ -53,7 +58,8 @@ function KeyForm() {
     <form onSubmit={submit} data-rise className="px-5 pt-1 pb-6" noValidate>
       <PageTitle>Review</PageTitle>
       <p className="mt-1 mb-5 text-sm text-pretty text-muted-foreground">
-        This is where the people who run Cohere read new questions before everybody else gets to see them.
+        This is where the people who run Cohere read new questions before everybody else gets to see them, and look at
+        posts that somebody has reported.
       </p>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
         Key
@@ -77,53 +83,81 @@ function KeyForm() {
   )
 }
 
+const Intro = ({ children, className }: { children: string; className?: string }) => (
+  <p className={cn("text-sm text-pretty text-muted-foreground", className)}>{children}</p>
+)
+
+function aboutQuestions(total: number): string {
+  if (total > 0)
+    return `${plural(total, "question")} waiting${total > 1 ? ", the oldest first" : ""}. You can change the words. Then whoever asked is told, and can answer it again.`
+  if (store.review) return "Nothing is waiting. New questions and reported posts show up here by themselves."
+  return "Nothing is waiting. New questions go live at once, because the server is set up that way. Reported posts show up here by themselves."
+}
+
 /** The form and the list take each other's place. Whoever uses the keyboard goes on from the top. */
 const toTheTop = () => document.querySelector("main")?.focus({ preventScroll: true })
+
+/**
+ * New ones join at the end. One that somebody else has just dealt with stays where it is, or the next one would slip
+ * under your finger. If you decide about it as well, you hear that it is done.
+ */
+function useCards<T>(idOf: (card: T) => string, waiting: T[] = []) {
+  const [cards, setCards] = useState(waiting)
+  // Whatever there is news about stays in its place as well: in a map, only what it says there changes.
+  const latest = [...new Map([...cards, ...waiting].map((card) => [idOf(card), card])).values()]
+  if (latest.some((card, at) => card !== cards[at])) setCards(latest)
+  /** The focus goes on to the next one that is left. */
+  const remove = (isDone: (id: string) => boolean) => {
+    const at = cards.findIndex((card) => isDone(idOf(card)))
+    const next = cards.slice(at + 1).find((card) => !isDone(idOf(card))) ?? cards[at - 1]
+    flushSync(() => setCards((cards) => cards.filter((card) => !isDone(idOf(card)))))
+    const place = next && document.getElementById(idOf(next))
+    ;(place ?? document.querySelector<HTMLElement>("main h1"))?.focus()
+  }
+  return [cards, setCards, remove] as const
+}
+
+const idOf = ({ id }: Question): string => id
+const uriOf = ({ uri }: Reported): string => uri
 
 function Queue() {
   const catalogue = useSubject("catalogue")
   const { online } = useConnection()
   const known = useSignal(queue)
   const problem = useSignal(trouble)
-  const [cards, setCards] = useState(known?.waiting ?? [])
+  const [cards, setCards, remove] = useCards(idOf, known?.waiting)
+  const [reported, setReported, removeReported] = useCards(uriOf, known?.reported)
   const [shown, setShown] = useState(BATCH)
-  const heading = useRef<HTMLHeadingElement>(null)
-  const list = useRef<HTMLOListElement>(null)
+  const [list, talk] = [useRef<HTMLOListElement>(null), useRef<HTMLOListElement>(null)]
   useMakingRoom(list)
-
-  // New ones join at the end. One that somebody else has just dealt with stays where it is, or the
-  // next one would slip under your finger. If you decide about it as well, you hear that it is done.
-  const added = (known?.waiting ?? []).filter(({ id }) => !cards.some((card) => card.id === id))
-  if (added.length > 0) setCards([...cards, ...added])
+  useMakingRoom(talk)
 
   // Whoever asks something, or decides about it, sets off a small change that every page hears of.
   // biome-ignore lint/correctness/useExhaustiveDependencies: again whenever something has changed
   useEffect(() => void refresh(), [catalogue, online])
   // When you arrive, or come back later, the list is the way it is by then.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: what sets the cards is always the same
   useEffect(() => {
     const begin = async () => {
       if (document.hidden) return
       await refresh()
       setCards(queue.get()?.waiting ?? [])
+      setReported(queue.get()?.reported ?? [])
     }
     void begin()
+    const timer = setInterval(() => !document.hidden && void refresh(), AGAIN_MS)
     document.addEventListener("visibilitychange", begin)
-    return () => document.removeEventListener("visibilitychange", begin)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener("visibilitychange", begin)
+    }
   }, [])
-
-  const remove = (id: string) => {
-    const at = cards.findIndex((card) => card.id === id)
-    const next = cards[at + 1] ?? cards[at - 1]
-    flushSync(() => setCards((cards) => cards.filter((card) => card.id !== id)))
-    const place = next && document.getElementById(next.id)
-    ;(place ?? heading.current)?.focus()
-  }
 
   return (
     <>
       <div data-rise className="px-5 pt-1 pb-5">
-        <h1 ref={heading} tabIndex={-1} className={cn(PAGE_TITLE, "mb-1 outline-none lg:sr-only")}>
-          Questions to review
+        <h1 tabIndex={-1} className={cn(PAGE_TITLE, "mb-1 outline-none lg:sr-only")}>
+          To review
         </h1>
         {problem && (
           <p role="alert" className="mb-1 text-sm text-destructive">
@@ -133,20 +167,30 @@ function Queue() {
             </button>
           </p>
         )}
-        {known && (
-          <p className="text-sm text-pretty text-muted-foreground">
-            {known.total > 0
-              ? `${plural(known.total, "question")} waiting${known.total > 1 ? ", the oldest first" : ""}. You can change the words. Then whoever asked is told, and can answer it again.`
-              : store.review
-                ? "Nothing is waiting. New questions show up here by themselves."
-                : "Nothing is waiting. New questions go live at once, because the server is set up that way."}
-          </p>
-        )}
+        {known && reported.length === 0 && <Intro>{aboutQuestions(known.total)}</Intro>}
       </div>
       {!known && !problem && <SkeletonRows />}
+      {/* Everybody may still be able to see these, so they come first. */}
+      {reported.length > 0 && (
+        <section className="pb-3">
+          <h2 className="section-title">Reported posts</h2>
+          <Intro className="px-5 pt-1 pb-3.5">
+            {reported.length === 1
+              ? "Somebody thinks that this one should not be here. May it stay?"
+              : "Somebody thinks that these should not be here. May they stay?"}
+          </Intro>
+          <ol ref={talk}>
+            {reported.map((card) => (
+              <ReportedCard key={card.uri} reported={card} onDone={removeReported} />
+            ))}
+          </ol>
+          <h2 className="section-title mt-2">New questions</h2>
+          {known && <Intro className="px-5 pt-1 pb-0.5">{aboutQuestions(known.total)}</Intro>}
+        </section>
+      )}
       <ol ref={list}>
         {cards.slice(0, shown).map((question) => (
-          <ReviewCard key={question.id} question={question} onDone={() => remove(question.id)} />
+          <ReviewCard key={question.id} question={question} onDone={() => remove((id) => id === question.id)} />
         ))}
       </ol>
       <div className="px-5 pt-1 pb-6">

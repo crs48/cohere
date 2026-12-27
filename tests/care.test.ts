@@ -39,7 +39,7 @@ const known = ({ stats }: Pick<SyncResponse, "stats">, id: string) => {
   const row = stats.find((row) => row[0] === id)
   return row && [...row.slice(1, 4), ...row.slice(6)]
 }
-const everybodySees = async (id: string) => known(await person(server.app, null).sync(), id)
+const everybodySees = async (id: string) => known(await person(server.app, null).sync(), id)?.slice(0, 5)
 /** So many people who all say the same. */
 const crowd = (count: number, id: string, choice: Choice, care: Care = 0) =>
   Promise.all(Array.from({ length: count }, () => person(server.app).push([said(id, choice, Date.now(), care)])))

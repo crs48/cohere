@@ -1,0 +1,434 @@
+{
+  "ai-creativity-1": {
+    "about": "AI that writes or draws is trained on huge numbers of books, songs and pictures made by people. Often nobody asked the makers or paid them. The question is whether that is like a student learning in a library, or like a company using somebody’s work.",
+    "origin": "In June 2025, a US judge likened AI training to teaching schoolchildren to write well.[3] Days later, another judge rejected that comparison, because one person with an AI could make countless competing works.[3] The composer Ed Newton-Rex, who campaigns for licenses, also disputes it.[7]",
+    "agree": "Every artist has learned by looking at others, and nobody pays for being inspired. An AI also picks up patterns and styles, which belong to no one. What should matter is whether the result copies somebody’s work.",
+    "disagree": "A person learns slowly and makes a few works. An AI takes in millions and can flood the market its teachers live from. Artists shared their work with people, not with companies that build a rival product from it.",
+    "facts": "The law is unsettled. In 2026, the first US appeals court to rule on AI training decided against a legal search tool, but left open the case of AI that creates new works.[5] The European Union, Japan and Singapore allow some copying for this, with conditions.[6] In a 2026 Australian poll for the music industry, 78% wanted to keep the rule that AI companies need permission, and 9% wanted to drop it.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Artificial intelligence and copyright",
+        "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_and_copyright",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Federal judge rules copyrighted books are fair use for AI training",
+        "url": "https://www.nbcnews.com/tech/tech-news/federal-judge-rules-copyrighted-books-are-fair-use-ai-training-rcna214766",
+        "from": "NBC News",
+        "date": "2025-06-24"
+      },
+      {
+        "kind": "read",
+        "title": "In Copyright ‘Wins’ for Anthropic and Meta, Judges Leave Ample Room for Future Defeats",
+        "url": "https://techpolicy.press/in-copyright-wins-for-anthropic-and-meta-judges-leave-ample-room-for-future-defeats",
+        "from": "Tech Policy Press",
+        "date": "2025-06-26"
+      },
+      {
+        "kind": "data",
+        "title": "Australians oppose copyright changes for AI training",
+        "url": "https://itbrief.com.au/story/australians-oppose-copyright-changes-for-ai-training",
+        "from": "IT Brief Australia",
+        "date": "2026-11-09"
+      },
+      {
+        "kind": "read",
+        "title": "Third Circuit Addresses Fair Use in AI Training, But Leaves Generative AI Questions Unresolved",
+        "url": "https://www.ballardspahr.com/insights/alerts-and-articles/2026/10/third-circuit-addresses-fair-use-in-ai-training-but-leaves-generative-ai-questions-unresolved",
+        "from": "Ballard Spahr",
+        "date": "2026-10-02"
+      },
+      {
+        "kind": "law",
+        "title": "Report on Copyright and Artificial Intelligence",
+        "url": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence",
+        "from": "UK Government",
+        "date": "2026"
+      },
+      {
+        "kind": "post",
+        "title": "Ed Newton-Rex on why “if people can learn from it, why can’t AI?” does not convince him",
+        "url": "https://x.com/ednewtonrex/status/1991442778954289514",
+        "from": "Ed Newton-Rex on X",
+        "date": "2025-11-20"
+      }
+    ]
+  },
+  "ai-creativity-2": {
+    "about": "Chatbots can turn a few notes about somebody you love into a tender letter within seconds. Help can mean fixing the spelling, finding better words or writing the whole thing. The person who gets the letter may not know.",
+    "origin": "Borrowed words of love are an old story. In the French play Cyrano de Bergerac from 1897, a poet writes love letters for another man.[1] In Mexico City, a 2002 report met a man who wrote letters for customers at a desk in the old center, love letters among them.[6]",
+    "agree": "What counts is that the feeling is true and that you chose to say it. Not everybody finds words easily. People have always borrowed from poems, songs and cards, and nobody says that those do not count.",
+    "disagree": "A love letter is precious because somebody sat down and searched for the words. Clumsy lines of your own say more than smooth ones from a machine. And whoever finds out later may wonder what else was not yours.",
+    "facts": "In six British studies with nearly 4,000 people, reported in 2026, those who used AI for personal messages seemed less caring and more lazy, even if they were open about it.[2] In a 2023 US study, help from another person with a message to a friend was judged just as badly.[5] In a 2025 experiment, 307 people rated answers for a dating profile.[3] Believing that they came from an AI made no clear difference to how close they felt.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Cyrano de Bergerac (play)",
+        "url": "https://en.wikipedia.org/wiki/Cyrano_de_Bergerac_(play)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Using AI for love letters can backfire, new study finds",
+        "url": "https://www.kent.ac.uk/news/cyber-security-digital-technology-and-communication/37611/using-ai-for-love-letters-can-backfire-new-study-finds",
+        "from": "University of Kent",
+        "date": "2026-02-05"
+      },
+      {
+        "kind": "study",
+        "title": "10 Questions to Fall in Love with ChatGPT",
+        "url": "https://arxiv.org/abs/2504.13860",
+        "from": "arXiv",
+        "date": "2025-03-24"
+      },
+      {
+        "kind": "video",
+        "title": "Cyrano De Bergerac | What is the play about?",
+        "url": "https://www.youtube.com/watch?v=Di3xizmD0yw",
+        "from": "Royal Shakespeare Company",
+        "date": "2025-06-11"
+      },
+      {
+        "kind": "study",
+        "title": "AI can help write a message to a friend – but don’t do it",
+        "url": "https://news.osu.edu/ai-can-help-write-a-message-to-a-friend--but-dont-do-it/",
+        "from": "Ohio State News",
+        "date": "2023-09-11"
+      },
+      {
+        "kind": "news",
+        "title": "Love-letter writer gets handsome fee for Cupid-like prose",
+        "url": "https://www.taipeitimes.com/News/biz/archives/2002/11/17/0000179940",
+        "from": "Taipei Times",
+        "date": "2002-11-17"
+      },
+      {
+        "kind": "read",
+        "title": "Should You Tell Your Partner AI Wrote Your Wedding Vows?",
+        "url": "https://www.theknot.com/content/ai-wedding-vows",
+        "from": "The Knot",
+        "date": "2025-08-13"
+      }
+    ]
+  },
+  "ai-creativity-3": {
+    "about": "AI can make pictures, songs and stories that many people take for human work. Whether they are art depends on what you think art is: something that moves whoever sees it, or something that a being with feelings wants to say.",
+    "origin": "In 1957, the zoologist Desmond Morris put on a London show of paintings by chimpanzees.[6] The painter Harold Cohen began a drawing program called AARON in the late 1960s.[1] In 2024, the writer Ted Chiang argued that art comes from making many choices, and that what AI puts out will never be art.[3]",
+    "agree": "Art is somebody telling us what it is like to be alive. A machine has never loved, lost or feared anything, so it has nothing to tell. It can copy the look of art, but there is nobody behind it.",
+    "disagree": "Art happens in whoever looks or listens. If a picture moves you to tears, that is real, whatever made it. People once said that photographs could not be art, because a machine took them.",
+    "facts": "There is no agreed definition of art, so no test can settle this. In a 2023 study, people rated AI pictures higher if told that a human had made them.[5] In a 2025 US survey, 49% said they would like a painting less if they learned that AI had made it, and 48% said nothing would change.[2] US copyright needs a human author. A court confirmed that in 2025, and in 2026 the Supreme Court declined to hear the case.[7]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "AI art",
+        "url": "https://en.wikipedia.org/wiki/AI_art",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "From political speeches to songs, how would Americans react if they found out AI was involved?",
+        "url": "https://www.pewresearch.org/short-reads/2025/09/17/from-political-speeches-to-songs-how-would-americans-react-if-they-found-out-ai-was-involved/",
+        "from": "Pew Research Center",
+        "date": "2025-09-17"
+      },
+      {
+        "kind": "read",
+        "title": "The case against AI art",
+        "url": "https://techcrunch.com/2024/09/01/the-case-against-ai-art",
+        "from": "TechCrunch",
+        "date": "2024-09-01"
+      },
+      {
+        "kind": "news",
+        "title": "‘Machines are collaborators’ at this new museum of AI art",
+        "url": "https://npr.org/2026/07/29/nx-s1-5894941/ai-art-dataland-refik-anadol",
+        "from": "NPR",
+        "date": "2026-07-29"
+      },
+      {
+        "kind": "study",
+        "title": "New psychology research reveals why people prefer human-created artwork to AI-created artwork",
+        "url": "https://www.psypost.org/2023/08/new-psychology-research-reveals-why-people-prefer-human-created-artwork-to-ai-created-artwork-167429",
+        "from": "PsyPost",
+        "date": "2023-08-03"
+      },
+      {
+        "kind": "news",
+        "title": "No Chump Change for Chimp Art",
+        "url": "https://www.npr.org/2005/06/21/4712948/no-chump-change-for-chimp-art",
+        "from": "NPR",
+        "date": "2005-06-21"
+      },
+      {
+        "kind": "read",
+        "title": "Supreme Court denies artificial intelligence authorship claim for artwork copyright",
+        "url": "https://constitutioncenter.org/blog/supreme-court-denies-artificial-intelligence-authorship-claim-for-artwork-copyright",
+        "from": "National Constitution Center",
+        "date": "2026-03-11"
+      }
+    ]
+  },
+  "ai-creativity-4": {
+    "about": "Image generators turn a written description, called a prompt, into a picture. Some people type a few words and take what comes. Others try hundreds of versions, changing the light, the style and the mood until it fits.",
+    "origin": "In 2022, Jason Allen won a digital art prize at the Colorado State Fair with a picture made with the AI Midjourney.[1] He said that it took at least 624 prompts and revisions.[1] Some artists criticized it online, and the US Copyright Office later refused to register it.[1]",
+    "agree": "Two people with the same AI get very different pictures. It takes an idea, an eye for what works and the patience to try again. Film directors do not hold the camera either, and we still call them creative.",
+    "disagree": "Ordering a dish does not make you a cook. The machine decides on every line and color, and the same words can bring a different picture each time. What helps is knowing about art, and that is an older skill.",
+    "facts": "In a 2025 study, pictures from prompts by 15 professional artists were rated more creative than those from 15 people with little or no art training.[2] None had used image generators before, so art experience seems to carry over. Another study found that good prompting has to be learned.[5] The US Copyright Office says prompts alone do not make you the author.[3] Chinese courts have ruled both ways.[4][6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Théâtre D’opéra Spatial",
+        "url": "https://en.wikipedia.org/wiki/Th%C3%A9%C3%A2tre_D'op%C3%A9ra_Spatial",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Professional artists viewed as more creative than AI programs",
+        "url": "https://www.sciencedaily.com/releases/2025/02/250227125234.htm",
+        "from": "ScienceDaily",
+        "date": "2025"
+      },
+      {
+        "kind": "news",
+        "title": "Why the US Copyright Office report is a big deal for AI art",
+        "url": "https://www.creativebloq.com/ai/us-copyright-ruling-finally-provides-clarity-on-ai-art-kind-of",
+        "from": "Creative Bloq",
+        "date": "2025-02-03"
+      },
+      {
+        "kind": "read",
+        "title": "Beijing Internet Court Grants Copyright to AI-Generated Image for the First Time",
+        "url": "https://legalblogs.wolterskluwer.com/copyright-blog/beijing-internet-court-grants-copyright-to-ai-generated-image-for-the-first-time/",
+        "from": "Kluwer Copyright Blog"
+      },
+      {
+        "kind": "study",
+        "title": "Prompting AI Art: An Investigation into the Creative Skill of Prompt Engineering",
+        "url": "https://arxiv.org/abs/2303.13534",
+        "from": "arXiv",
+        "date": "2023-03-13"
+      },
+      {
+        "kind": "news",
+        "title": "“AI Prompt-Generated Images Not Protected by Copyright”… First Ruling in China",
+        "url": "https://www.asiae.co.kr/en/article/2025042413433029947",
+        "from": "The Asia Business Daily",
+        "date": "2025-04-24"
+      },
+      {
+        "kind": "read",
+        "title": "AI may take jobs - but not our creativity with artist Claire Silver (Transcript)",
+        "url": "https://www.ted.com/pages/ai-may-take-jobs---but-not-our-creativity",
+        "from": "The TED AI Show",
+        "date": "2024-06-04"
+      }
+    ]
+  },
+  "ai-creativity-5": {
+    "about": "Some paintings take years, and others an afternoon. You often cannot see which is which. The question is whether beauty lies only in what the eye sees, or also in what we know about how a picture was made.",
+    "origin": "It is an old quarrel. In 1877 the critic John Ruskin mocked the price of a loosely painted night scene by James McNeill Whistler, who sued him.[2] Asked in court in 1878 about charging so much for two days of work, Whistler said he asked it for the knowledge of a lifetime.[3]",
+    "agree": "A painting is something a person did, not only something to look at. Knowing about the years of practice and the patient hours lets us see care in every brushstroke. That care is part of what moves us.",
+    "disagree": "Beauty is in the picture itself. A quick sketch by a master can be lovelier than a dull canvas that took ten years. If you need to be told how long it took, you are admiring the worker and not the work.",
+    "facts": "In a study published in 2004, people tended to prefer whichever of two paintings they were told had taken longer.[1] A 2023 repeat found this again for paintings, but its results for a poem were mixed.[5] In another 2023 study, people rated pictures as more beautiful when told that a human and not AI had made them, though that difference was modest.[4] Such studies show what sways us, not what beauty is.",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Effort heuristic",
+        "url": "https://en.wikipedia.org/wiki/Effort_heuristic",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Whistler’s Effort, Ruskin’s Finish",
+        "url": "https://www.tate.org.uk/research/tate-papers/39/whistlers-effort-ruskins-finish",
+        "from": "Tate Papers"
+      },
+      {
+        "kind": "read",
+        "title": "“The Labour of Two Days, Is That for Which You Ask Two Hundred Guineas!” “No; I Ask It for the Knowledge of a Lifetime.”",
+        "url": "https://quoteinvestigator.com/2018/01/12/lifetime/",
+        "from": "Quote Investigator",
+        "date": "2018-01-12"
+      },
+      {
+        "kind": "study",
+        "title": "Humans versus AI: whether and why we prefer human-created compared to AI-created artwork",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10319694/",
+        "from": "Cognitive Research",
+        "date": "2023-07-04"
+      },
+      {
+        "kind": "study",
+        "title": "The effort heuristic — replicated: mixed",
+        "url": "https://forrt.org/flora-replication-atlas/doi/10.1016/s0022-1031(03)00065-9/",
+        "from": "FLoRA Replication Atlas",
+        "date": "2023"
+      },
+      {
+        "kind": "video",
+        "title": "I Could Do That | The Art Assignment | PBS Digital Studios",
+        "url": "https://www.youtube.com/watch?v=67EKAIY43kg",
+        "from": "The Art Assignment",
+        "date": "2015-08-20"
+      }
+    ]
+  },
+  "ai-creativity-6": {
+    "about": "AI can learn how somebody sang from old recordings, and then make that voice sing words the person never sang. The singer can no longer say yes or no. Often the family, or whoever holds the rights, decides.",
+    "origin": "In 2021 Reuters reported that AI had brought back the voice of a late South Korean singer.[4] The argument grew louder in April 2024, when Drake released a song with an AI voice of Tupac Shakur.[1] Shakur’s estate objected, and Drake took it down.[1]",
+    "agree": "Music keeps people close to those they have lost. If the family agrees and listeners are told, a new song can honor a singer and reach new fans. Musicians have always finished and reworked the songs of the dead.",
+    "disagree": "A voice is part of a person. The dead cannot refuse a song they would have hated, and even a loving family can only guess. It can also turn a life’s work into a product that never stops selling.",
+    "facts": "In a 2025 survey of 2,000 UK adults for the Royal Philharmonic Orchestra, 58% liked the idea of AI making new music from great artists of the past.[3] But 56% thought AI could make music less inventive.[3] In 2026 a rapper’s mother helped make an AI album from the lyrics he left behind.[2] New York widened its law in December 2025.[5] Commercial use of a dead performer’s voice needs the consent of the heirs, with some exceptions.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Taylor Made Freestyle",
+        "url": "https://en.wikipedia.org/wiki/Taylor_Made_Freestyle",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Iconic Twin Cities rapper Eyedea finds new life with AI-generated album",
+        "url": "https://cbsnews.com/minnesota/news/eyedea-ai-twin-cities-hip-hop-album",
+        "from": "CBS News",
+        "date": "2026-06-17"
+      },
+      {
+        "kind": "news",
+        "title": "Many in favour of AI being used to create new work from musicians who have died",
+        "url": "https://www.echolive.ie/nationalentertainment/arid-41767955.html",
+        "from": "Echo Live",
+        "date": "2025-12-31"
+      },
+      {
+        "kind": "video",
+        "title": "AI brings back voice of late South Korean singer",
+        "url": "https://www.youtube.com/watch?v=1dfs1TW5XNk",
+        "from": "Reuters",
+        "date": "2021-02-06"
+      },
+      {
+        "kind": "read",
+        "title": "New York State of Mind: Recent Laws in the Empire State Reshape How Content Creators and Advertisers May Use AI",
+        "url": "https://www.dwt.com/blogs/artificial-intelligence-law-advisor/2026/01/ny-state-consumer-facing-ai-regulation",
+        "from": "Davis Wright Tremaine",
+        "date": "2026-01"
+      },
+      {
+        "kind": "news",
+        "title": "Steve Marriott’s Children and Bandmates Fight to Stop AI-Generated Recordings of Small Faces/ Humble Pie Singer’s Vocals",
+        "url": "https://variety.com/2024/music/news/steve-marriott-children-fight-stop-ai-generated-songs-small-faces-humble-pie-1235996140",
+        "from": "Variety",
+        "date": "2024-05-08"
+      }
+    ]
+  },
+  "ai-creativity-7": {
+    "about": "AI programs can write whole stories in seconds, and the page itself may not tell you. Many readers feel that a story connects them with the person who wrote it. Here there would be no such person.",
+    "origin": "Roald Dahl imagined it in 1954, in a short story about a machine that turns out fiction for magazines.[1] In spring 2026 the worry became real for many readers.[2] The publisher Hachette canceled the horror novel “Shy Girl” after rumors of AI use. Its author denied using AI herself.[2]",
+    "agree": "When a story moves me, I trust that somebody felt or imagined it and wanted to share it. If nobody did, I was led to believe in a bond that was not there. I would at least want to be told beforehand.",
+    "disagree": "The story made me laugh and cry, and that was real. Not one word changes when I learn how it was made. I love many stories without knowing a thing about the author, so why should this one be different?",
+    "facts": "In a 2025 YouGov survey in the United States, 61% said they would feel less fulfilled if they learned that AI wrote a book they had read.[4] In a study published in 2026, readers could not tell ChatGPT’s short stories from human ones, and rated them higher on average.[3] Yet they gave any story better marks when told that a human wrote it.[3] The study used six short texts, not anybody’s favorite.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "When Roald Dahl Wrote a Story Predicting the Rise of ChatGPT and Other AI Large Language Models (1954)",
+        "url": "https://www.openculture.com/2026/06/when-roald-dahl-wrote-a-story-predicting-the-rise-of-chatgpt.html",
+        "from": "Open Culture",
+        "date": "2026-06-12"
+      },
+      {
+        "kind": "news",
+        "title": "Book publishers face rising scrutiny over AI usage by authors",
+        "url": "https://csmonitor.com/Arts-Culture/Books/2026/0812/ai-publishing-commonwealth-prize-shy-girl",
+        "from": "The Christian Science Monitor",
+        "date": "2026-08-12"
+      },
+      {
+        "kind": "study",
+        "title": "Bot or not: Can people tell the difference between stories written by a human or by an AI system?",
+        "url": "https://www.cambridge.org/core/journals/judgment-and-decision-making/article/bot-or-not-can-people-tell-the-difference-between-stories-written-by-a-human-or-by-an-ai-system/45E6DC0BB90AA648654D5AE243F6C667",
+        "from": "Judgment and Decision Making",
+        "date": "2026"
+      },
+      {
+        "kind": "data",
+        "title": "Do Americans want to read AI books?",
+        "url": "https://yougov.com/en-us/articles/52728-reality-checks-talkshow-ai-books-desiree-duffy",
+        "from": "YouGov",
+        "date": "2025"
+      },
+      {
+        "kind": "wiki",
+        "title": "The Great Automatic Grammatizator",
+        "url": "https://en.wikipedia.org/wiki/The_Great_Automatic_Grammatizator",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "The Authors Guild, a writers’ group, on its “Human Authored” mark for books",
+        "url": "https://x.com/AuthorsGuild/status/1892976636615590306",
+        "from": "The Authors Guild on X",
+        "date": "2025-02-21"
+      }
+    ]
+  },
+  "ai-creativity-8": {
+    "about": "With AI tools, you describe what you have in mind and get a picture, a song or a story back. You do not need to know how to draw, play or rhyme. Whether that makes you an artist is the question.",
+    "origin": "The German artist Joseph Beuys, who worked out his main ideas in the 1960s, believed that everybody is an artist.[5] AI gave that thought a new turn in 2022, when picture makers such as Midjourney and Stable Diffusion came out.[1]",
+    "agree": "Many people are full of ideas but were told early on that they cannot draw or sing. A tool that takes care of the technique lets them finally show what is in their heads. A first success can give them the courage to go on.",
+    "disagree": "You find the artist in yourself by trying, failing and getting better. If a machine makes most of the choices, you are closer to a customer who places an order. The feeling of having no talent may even grow.",
+    "facts": "In a 2024 study of 293 short stories, AI ideas helped the less creative writers most, but made the stories more alike.[2] In a survey of 273 people published in 2025, they rated themselves less creative with AI than in general.[3] In a 2026 Pew survey in the United States, 21% said chatbots help their creativity, and 11% said they hurt it.[4] About half did not use them.[4] Whether AI awakens a lasting love of making art is not yet known.",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "AI art",
+        "url": "https://en.wikipedia.org/wiki/AI_art",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Generative AI enhances individual creativity but reduces the collective diversity of novel content",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532",
+        "from": "Science Advances",
+        "date": "2024-07"
+      },
+      {
+        "kind": "news",
+        "title": "Do AI tools undermine our sense of creativity? New study says yes",
+        "url": "https://www.psypost.org/do-ai-tools-undermine-our-sense-of-creativity-new-study-says-yes/",
+        "from": "PsyPost",
+        "date": "2025-06-19"
+      },
+      {
+        "kind": "data",
+        "title": "Unlike older Americans, adults under 30 are just as likely to think chatbots hurt their creativity as help it",
+        "url": "https://www.pewresearch.org/chart/unlike-older-americans-adults-under-30-are-just-as-likely-to-think-chatbots-hurt-their-creativity-as-help-it/",
+        "from": "Pew Research Center",
+        "date": "2026-06-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "Social sculpture",
+        "url": "https://en.wikipedia.org/wiki/Social_sculpture",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How AI unleashed (not replaced) my creativity",
+        "url": "https://www.ted.com/talks/kelly_a_boesch_how_ai_unleashed_not_replaced_my_creativity",
+        "from": "TED",
+        "date": "2026"
+      },
+      {
+        "kind": "news",
+        "title": "Research shows AI can boost creativity for some, but at a cost",
+        "url": "https://www.npr.org/2024/07/12/nx-s1-5033988/research-ai-chatbots-creativity-writing",
+        "from": "NPR",
+        "date": "2024-07-12"
+      }
+    ]
+  }
+}

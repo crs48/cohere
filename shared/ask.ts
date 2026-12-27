@@ -15,15 +15,17 @@ const JOINER = /([\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Zs}])(?:
 
 /** Tidy what someone typed: one line, single spaces, nothing invisible and no towers of accents. */
 export function tidyBody(text: string): string {
-  return text
-    .normalize("NFC")
-    .replace(/[\p{Cc}\p{Zl}\p{Zp}]+/gu, " ")
-    .replace(INVISIBLE, "")
-    .replace(JOINER, "$1")
-    .replace(/(\p{M}{4})\p{M}+/gu, "$1")
+  return onlyVisible(text.normalize("NFC").replace(/[\p{Cc}\p{Zl}\p{Zp}]+/gu, " "))
     .replace(/\s+/g, " ")
     .trim()
 }
+
+/** Leaves out what shows nothing, turns the text around, or towers over the lines above. */
+export const onlyVisible = (text: string): string =>
+  text
+    .replace(INVISIBLE, "")
+    .replace(JOINER, "$1")
+    .replace(/(\p{M}{4})\p{M}+/gu, "$1")
 
 /** Characters as people count them, and as Postgres's char_length does. */
 export const bodyLength = (body: string): number => [...body].length

@@ -1,5 +1,13 @@
 import { PROTOCOL, PROTOCOL_HEADER } from "../../shared/protocol.ts"
-import { MIN_REVIEW_KEY, type Queue, REVIEW_HEADER, type Settled, type Verdict } from "../../shared/review.ts"
+import {
+  MIN_REVIEW_KEY,
+  type PostSettled,
+  type PostVerdict,
+  type Queue,
+  REVIEW_HEADER,
+  type Settled,
+  type Verdict,
+} from "../../shared/review.ts"
 import { after } from "../sync/engine.ts"
 import { Signal } from "./signal.ts"
 import { updateNow } from "./updates.ts"
@@ -14,7 +22,7 @@ function saved(): string | null {
   }
 }
 
-/** Whoever has this decides which questions everybody gets to see. It stays in this browser. */
+/** Whoever has this decides which questions and posts everybody gets to see. It stays in this browser. */
 export const reviewKey = new Signal(saved())
 reviewKey.watch(() => {
   const key = reviewKey.get()
@@ -26,7 +34,7 @@ reviewKey.watch(() => {
   }
 })
 
-/** The questions that wait, once we have heard of them. */
+/** The questions that wait, and the posts somebody has reported, once we have heard of them. */
 export const queue = new Signal<Queue | null>(null)
 /** Why we have not, in words for whoever is waiting. */
 export const trouble = new Signal<string | null>(null)
@@ -51,10 +59,28 @@ export async function refresh(key = reviewKey.get()): Promise<void> {
 export async function settle(id: string, verdict: Verdict): Promise<Settled> {
   const settled = await request<Settled>(reviewKey.get() ?? "", `/${id}`, verdict)
   if ("problem" in settled) return settled
-  const { waiting = [], total = 0 } = queue.get() ?? {}
+  const { waiting = [], total = 0, reported = [] } = queue.get() ?? {}
   const left = waiting.filter((question) => question.id !== id)
-  queue.set({ waiting: left, total: total - (waiting.length - left.length) })
+  queue.set({ waiting: left, total: total - (waiting.length - left.length), reported })
   // Any reply that is still on its way may be from before this. The next one is not.
+  void refresh()
+  return settled
+}
+
+type Action = PostVerdict["action"]
+const authorOf = (uri: string): string | undefined => uri.split("/")[2]
+
+/** Whoever is kept out goes with everything they have written. Otherwise, it is about this one post. */
+export const goesFor =
+  (uri: string, action: Action) =>
+  (other: string): boolean =>
+    other === uri || (action === "keep out" && authorOf(other) === authorOf(uri))
+
+export async function settlePost(uri: string, action: Action): Promise<PostSettled> {
+  const settled = await request<PostSettled>(reviewKey.get() ?? "", "/posts", { uri, action })
+  const { waiting = [], total = 0, reported = [] } = queue.get() ?? {}
+  const isDone = goesFor(uri, action)
+  queue.set({ waiting, total, reported: reported.filter((other) => !isDone(other.uri)) })
   void refresh()
   return settled
 }
@@ -67,7 +93,7 @@ export function forgetKey(problem: string | null = null): void {
   trouble.set(problem)
 }
 
-async function request<T>(key: string, path = "", verdict?: Verdict): Promise<T> {
+async function request<T>(key: string, path = "", verdict?: Verdict | PostVerdict): Promise<T> {
   const headers = {
     [PROTOCOL_HEADER]: String(PROTOCOL),
     [REVIEW_HEADER]: encodeURIComponent(key),

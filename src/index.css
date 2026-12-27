@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 @import "@fontsource-variable/inter";
 @import "./components/ui/shadcn.css";
+@import "./styles/background.css";
+@import "./styles/talk.css";
 @import "./styles/form.css";
 @import "./styles/frame.css";
 @import "./styles/overlay.css";

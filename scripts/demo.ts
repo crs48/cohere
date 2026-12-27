@@ -2,6 +2,7 @@
  * Fills the database on this computer with made-up people and their answers, and then plays a Bluesky
  * where you can be any of them, so that there is something to look at while developing:  npm run demo
  */
+import { createHash } from "node:crypto"
 import { join } from "node:path"
 import { connect } from "../server/db.ts"
 import { migrate, seed } from "../server/migrate.ts"
@@ -80,10 +81,54 @@ const count = await sql.begin(async (tx) => {
     on conflict do nothing`
   return count
 })
+
+/** It has to fit any question. */
+const SAYINGS = [
+  "I went back and forth on this one. In the end, a long talk with my sister settled it for me.",
+  "It depends on who has to pay for it, and nobody ever says that out loud.",
+  "Ten years ago I would have said the opposite.",
+  "I agree with the idea, but not with how sure it sounds.",
+  "Where I live, this is not a question at all. People just do it.",
+  "This is a good read on how others have dealt with it: https://en.wikipedia.org/wiki/Consensus_decision-making",
+  "I passed the first time I saw this. Then I sat with it for five minutes, and it turned out that I do care.",
+  "My father would disagree with me here, and we would both be right about something.",
+  "Who decides, though? That is the part I keep coming back to.",
+  "I have worked in this field for years. It is less simple than either side makes it look.\n\nAsk me anything.",
+  "Most of us would say yes, and then go on as before.",
+  "Does anybody here have numbers on this? I could not find any that I trust.",
+]
+const everything = await sql<{ id: string }[]>`select id from questions where status = 'live' order by id`
+const talk = everything.flatMap(({ id: question }, at) =>
+  Array.from({ length: at % 4 === 0 ? 1 + ((at * 7) % 11) : 0 }, (_, n) => {
+    const uri = (n: number) => {
+      const key = createHash("md5").update(`${question} ${n}`).digest("hex").slice(0, 13)
+      return `at://${people[(at * 37 + n * 101) % people.length]!.did}/app.bsky.feed.post/${key}`
+    }
+    // Two out of three answer the one before them.
+    const root = n % 3 === 0 ? null : uri(n - (n % 3))
+    const minutes = 3 + ((at * 13) % 50) + (11 - n) ** 2 * 170
+    return { question, uri: uri(n), root, minutes, text: SAYINGS[(at + n * 5) % SAYINGS.length]!, likes: (at * n) % 7 }
+  }),
+)
+const said = await sql`
+  insert into posts (question_id, uri, author, root, away_since, look_at, posted_at, heard_at)
+  select question, uri, split_part(uri, '/', 3), root, null, 'infinity', at, at
+  from jsonb_to_recordset(${JSON.stringify(talk)}::text::jsonb)
+    as each (question text, uri text, root text, minutes int), lateral (select now() - minutes * interval '1 minute') now (at)
+  on conflict do nothing`
 await sql.end()
-console.log(`${count} made-up answers added.`)
+console.log(`${count} made-up answers and ${said.count} posts about the questions added.`)
 
 const newcomer = somebody("New", "Here", people[190]!.follows)
 const bluesky = await startBluesky([newcomer, ...people], PORT)
+for (const { uri, text, minutes, likes } of talk) {
+  const at = Date.now() - minutes * 60_000
+  const [link] = text.match(/https:\S+/) ?? []
+  // Bluesky counts in bytes, but there is nothing but plain English in here.
+  const index = link && { byteStart: text.indexOf(link), byteEnd: text.indexOf(link) + link.length }
+  const facets = index ? [{ index, features: [{ $type: "app.bsky.richtext.facet#link", uri: link }] }] : []
+  const record = { text, createdAt: new Date(at).toISOString(), langs: ["en"], facets }
+  bluesky.posts.set(uri, { uri, did: uri.split("/")[2]!, record, at, likes })
+}
 console.log(`A made-up Bluesky is at ${bluesky.url}. Everybody follows ${people[0]!.handle}. Sign in as her,`)
 console.log(`as anybody else from Ada Adler to Tara Voss, or as ${newcomer.handle}, who has never been here.`)

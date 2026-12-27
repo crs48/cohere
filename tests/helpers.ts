@@ -7,6 +7,7 @@ import { connect, type Sql, type Transaction } from "../server/db.ts"
 import { type Live, startLive } from "../server/live.ts"
 import { migrate } from "../server/migrate.ts"
 import { createRefresher, type Refresher } from "../server/refresh.ts"
+import { createTalk, type Talk } from "../server/talk.ts"
 import {
   type Care,
   type Choice,
@@ -20,7 +21,14 @@ import {
   WHO_HEADER,
   whoIs,
 } from "../shared/protocol.ts"
-import { type Queue, REVIEW_HEADER, type Settled, type Verdict } from "../shared/review.ts"
+import {
+  type PostSettled,
+  type PostVerdict,
+  type Queue,
+  REVIEW_HEADER,
+  type Settled,
+  type Verdict,
+} from "../shared/review.ts"
 
 export const root = join(import.meta.dirname, "..")
 /** Nobody answers there. No test ever asks the real Bluesky, and most have no need for the fake one. */
@@ -51,6 +59,8 @@ export interface TestServer {
   sql: Sql
   live: Live
   refresher: Refresher
+  /** It only begins to listen to what is being posted on Bluesky once a test says so. */
+  talk: Talk
   app: Hono
   /** Another app on the same database, as if a second server were running. */
   another(options?: Partial<AppOptions>): Hono
@@ -83,9 +93,10 @@ async function serve(sql: Sql, options: Partial<AppOptions>, end: () => Promise<
   await sql`create or replace view sync_meta as select epoch from test_epoch`
   await sql`insert into topics (id, parent_id, name) values ('area', null, 'Area'), ('topic-a', 'area', 'Topic A'), ('topic-b', 'area', 'Topic B')`
   const live = await startLive(sql, { gatherMs: 20 })
-  const { bluesky = createBluesky(NOWHERE, { retryMs: 1 }) } = options
+  const { bluesky = createBluesky(NOWHERE, { retryMs: 1 }), origin = () => ORIGIN } = options
   const refresher = createRefresher(sql, bluesky, { pauseMs: 0 })
-  const base = { sql, live, bluesky, refresher, origin: () => ORIGIN, reviewQuestions: false, ...options }
+  const talk = createTalk({ sql, bluesky, origin, noteMs: 20, retryMs: 10 })
+  const base = { sql, live, bluesky, refresher, talk, origin, reviewQuestions: false, ...options }
   const another = (more: Partial<AppOptions> = {}) => {
     const app = createApp({ ...base, ...more })
     databases.set(app, sql)
@@ -95,11 +106,12 @@ async function serve(sql: Sql, options: Partial<AppOptions>, end: () => Promise<
     sql,
     live,
     refresher,
+    talk,
     app: another(),
     another,
     async close() {
       await live.close()
-      await refresher.close()
+      await Promise.all([refresher.close(), talk.close()])
       await end()
     },
   }
@@ -286,6 +298,8 @@ export function owner(app: Hono, key: string) {
     request,
     queue: async () => (await reply(await request())) as Queue,
     settle: async (id: string, verdict: Verdict) => (await reply(await request(id, verdict))) as Settled,
+    settlePost: async (uri: string, action: PostVerdict["action"]) =>
+      (await reply(await request("posts", { uri, action }))) as PostSettled,
   }
 }
 
@@ -305,9 +319,16 @@ export async function countMismatches(sql: Sql): Promise<number> {
              count(*) filter (where choice = -1 and care = 1)::int as disagree_care
       from votes group by question_id
     ) v using (question_id)
-    where (s.agree, s.pass, s.disagree, s.agree_care, s.disagree_care) is distinct from
+    left join (
+      select p.question_id, count(*)::int as posts
+      from posts p left join posts top on top.question_id = p.question_id and top.uri = p.root
+      where p.status = 'live' and p.away_since is null
+        and (p.root is null or top.status = 'live' and top.away_since is null)
+      group by p.question_id
+    ) p using (question_id)
+    where (s.agree, s.pass, s.disagree, s.agree_care, s.disagree_care, s.posts) is distinct from
           (coalesce(v.agree, 0), coalesce(v.pass, 0), coalesce(v.disagree, 0),
-           coalesce(v.agree_care, 0), coalesce(v.disagree_care, 0))`
+           coalesce(v.agree_care, 0), coalesce(v.disagree_care, 0), coalesce(p.posts, 0))`
   return row!.wrong
 }
 

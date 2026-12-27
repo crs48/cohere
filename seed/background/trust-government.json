@@ -1,0 +1,286 @@
+{
+  "trust-government-8": {
+    "about": "Governments set rules, collect taxes and run things like schools, pensions and health care. Some people want them to keep order and leave most of the rest to families, businesses and charities. Others want them to do much more.",
+    "origin": "An old motto says that the best government is the one that governs least. An American magazine used it, and Henry David Thoreau took it up in his 1849 essay “Civil Disobedience”.[1] Many people credit Thomas Jefferson with it, but that is a mistake.[1]",
+    "agree": "People know their own lives best. Every new rule or tax takes away some choice and some money, and big offices far away are slow to notice when they get things wrong.",
+    "disagree": "Much of what makes life good is hard to get alone: clean water, schools, safe streets, help when you are ill. Where government steps back, those with little money lose the most.",
+    "facts": "The evidence is mixed. A 2007 study of 74 countries found people less satisfied with life where governments spent more on their own running and services, while social spending made no clear difference.[3] A 2023 textbook sums up the wider research the other way: bigger government mostly goes along with higher well-being.[4] In a 2026 Gallup poll in the United States, 48% said the government tries to do too much and 45% said it should do more.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Civil Disobedience (essay)",
+        "url": "https://en.wikipedia.org/wiki/Civil_Disobedience_(essay)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Americans Want Change but Distrust Government",
+        "url": "https://news.gallup.com/opinion/polling-matters/716783/americans-change-distrust-government.aspx",
+        "from": "Gallup",
+        "date": "2026-11-13"
+      },
+      {
+        "kind": "study",
+        "title": "The bigger the better? Evidence of the effect of government size on life satisfaction around the world",
+        "url": "https://econpapers.repec.org/RePEc:kap:pubcho:v:130:y:2007:i:3:p:267-292",
+        "from": "Public Choice",
+        "date": "2007"
+      },
+      {
+        "kind": "read",
+        "title": "How Government Affects Wellbeing",
+        "url": "https://www.cambridge.org/core/product/940FB6DE9F2AA99A87D3F22278128D90/core-reader",
+        "from": "Cambridge University Press",
+        "date": "2023"
+      },
+      {
+        "kind": "video",
+        "title": "TEDxSwarthmore - Mark Kuperberg -The Case for Big Government: The Case Americans Don’t Want to Hear",
+        "url": "https://www.youtube.com/watch?v=0qq84IhZxRM",
+        "from": "TEDx Talks",
+        "date": "2012-04-03"
+      },
+      {
+        "kind": "read",
+        "title": "First Inaugural Address of Ronald Reagan",
+        "url": "https://avalon.law.yale.edu/20th_century/reagan1.asp",
+        "from": "Yale Law School",
+        "date": "1981"
+      }
+    ]
+  },
+  "trust-government-9": {
+    "about": "When a government gets something badly wrong, it can stay silent, defend itself, or say openly what happened and apologize. The question is whether people can trust it again without that.",
+    "origin": "In Britain, a push for such openness grew out of the 1989 Hillsborough stadium disaster, in which 97 football fans lost their lives.[2] Police leaders spread a false story that blamed the fans.[2] The families’ long campaign led to a bill that would make officials tell the truth to inquiries.[2]",
+    "agree": "You cannot trust someone who hides what went wrong. Saying it openly shows respect for the people who were harmed, and it is the first step to making sure that it does not happen again.",
+    "disagree": "Words are cheap. What wins people back is fixing the problem and doing better for years. A public confession can also make a government look weak, or give its opponents a weapon.",
+    "facts": "The evidence is mixed. A 2018 Dutch study found that an agency’s press release about its own error, with an apology, did not lower trust.[3] In a Danish experiment published in 2025, silence did worse than speaking up.[4] But giving reasons or a repair plan worked best, and admitting responsibility did not seem to be the key.[4] Britain’s bill passed the House of Commons in July 2026 and was before the House of Lords that December.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Hillsborough Law",
+        "url": "https://en.wikipedia.org/wiki/Hillsborough_Law",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Starmer and Burnham hail Hillsborough Law as MPs give approval",
+        "url": "https://www.bbc.com/news/articles/c9q2qwnvd75o",
+        "from": "BBC News",
+        "date": "2026-07-14"
+      },
+      {
+        "kind": "study",
+        "title": "Breaking bad news without breaking trust: The effects of a press release and newspaper coverage",
+        "url": "https://dspace.library.uu.nl/handle/1874/374813",
+        "from": "Utrecht University",
+        "date": "2018"
+      },
+      {
+        "kind": "study",
+        "title": "Damage control: an experimental study on the impact of regulatory communication strategies",
+        "url": "https://documentserver.uhasselt.be/handle/1942/47951",
+        "from": "Public Management Review",
+        "date": "2025"
+      },
+      {
+        "kind": "news",
+        "title": "Peers reject call for Hillsborough Law duty of candour to cover MPs and Lords",
+        "url": "https://www.bbc.co.uk/news/articles/cwe854ze5pgmo",
+        "from": "BBC News",
+        "date": "2026-12-07"
+      },
+      {
+        "kind": "video",
+        "title": "What we don’t understand about trust",
+        "url": "https://www.ted.com/talks/onora_o_neill_what_we_don_t_understand_about_trust",
+        "from": "TED",
+        "date": "2013"
+      }
+    ]
+  },
+  "trust-government-10": {
+    "about": "Hospitals, schools, benefit offices and the police are public services. You can judge them by cost, speed or results. Or you can ask how they treat people who come to them because they need help.",
+    "origin": "In 1991 the British prime minister John Major launched the Citizen’s Charter.[1] Services from hospitals to fire brigades had to publish clear targets, and to think more about the people who use them.[1] Critics said it led to ticking boxes and measuring only what is easy to count.[1]",
+    "agree": "A service exists for the people who need it. If they are met with suspicion, long waits or forms that nobody can understand, it has failed, however good its numbers look.",
+    "disagree": "Kindness is not enough. A service also has to cure, teach or protect, be fair to everyone, and use tax money well. Friendly staff can hide poor results, and a fair “no” can feel unkind.",
+    "facts": "In Australia, the Robodebt scheme used computers to claim money back from people on benefits. Some 470,000 of its debts were wrong,[2] and an official inquiry called it crude and cruel.[3] A survey in six countries, published in 2026, linked satisfaction with services to trust in institutions, but it is debated which causes which.[4] In the United States, a yearly rating of federal services fell from 70.4 to 68.6 out of 100 in 2026.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Citizen’s Charter",
+        "url": "https://en.wikipedia.org/wiki/Citizen's_Charter",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Robodebt scheme",
+        "url": "https://en.wikipedia.org/wiki/Robodebt_scheme",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Two found corrupt over robodebt but Morrison cleared",
+        "url": "https://www.abc.net.au/news/2026-03-11/anti-corruption-investigation-into-robodebt-findings/106440278",
+        "from": "ABC News (Australia)",
+        "date": "2026-03-11"
+      },
+      {
+        "kind": "study",
+        "title": "What explains trust in institutions? Multi-disciplinary evidence from an international survey",
+        "url": "https://www.cambridge.org/core/product/F927BA1C11E5EC275C910E037FF0696C/core-reader",
+        "from": "European Journal of Political Research",
+        "date": "2026-04-20"
+      },
+      {
+        "kind": "news",
+        "title": "Survey shows falling satisfaction with government services amid DOGE hangover",
+        "url": "https://fedscoop.com/government-services-satisfaction-declines-doge/",
+        "from": "FedScoop",
+        "date": "2026-10-20"
+      }
+    ]
+  },
+  "trust-government-11": {
+    "about": "A government can make people obey its laws, but trust is something they give freely. The question is whether it always has to be earned first, or whether a government may also ask for some in advance.",
+    "origin": "The thought is very old. In the Analects, the collected sayings of Confucius, he says that a state can give up its weapons and even its food sooner than the trust of its people.[2] In 1689 John Locke argued that people owe nothing more to a state that attacks their basic rights.[1]",
+    "agree": "Trust that is ordered is only obedience. People trust those who keep promises, tell the truth and use power fairly. A government that asks for trust without showing this gives a reason for doubt.",
+    "disagree": "Trust has to start somewhere. A new government needs some of it before it can show what it can do, and in an emergency there is no time to prove everything first. Living together also asks for some good faith.",
+    "facts": "In a 2025 survey in 33 mostly wealthy countries, 40% of people had high or fairly high trust in their national government and 43% low or none.[3] In experiments in five countries, acting in people’s interest won the most trust, ahead of skill and honesty.[4] But party matters too. When the presidency changed in the United States, trust fell from 35% to 9% among Democrats and rose from 11% to 26% among Republicans by September 2025.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Social contract",
+        "url": "https://en.wikipedia.org/wiki/Social_contract",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "The Chinese Classics — Volume 1: Confucian Analects",
+        "url": "https://gutenberg.org/cache/epub/4094/pg4094-images.html",
+        "from": "Project Gutenberg"
+      },
+      {
+        "kind": "data",
+        "title": "Drivers of trust over time: Lessons from the third wave of the OECD Trust Survey",
+        "url": "https://www.oecd.org/en/publications/oecd-survey-on-drivers-of-trust-in-public-institutions-2026-results_9eb63fec-en/full-report/drivers-of-trust-over-time-lessons-from-the-third-wave-of-the-oecd-trust-survey_440749ab.html",
+        "from": "OECD",
+        "date": "2026-06"
+      },
+      {
+        "kind": "study",
+        "title": "The causes of perceived government trustworthiness",
+        "url": "https://www.cambridge.org/core/product/8F0F4844127CD8FD4DF0DA9F62F300CC/core-reader",
+        "from": "European Journal of Political Research",
+        "date": "2025"
+      },
+      {
+        "kind": "data",
+        "title": "Public Trust in Government: 1958-2025",
+        "url": "https://www.pewresearch.org/politics/2025/12/04/public-trust-in-government-1958-2025/",
+        "from": "Pew Research Center",
+        "date": "2025-12-04"
+      },
+      {
+        "kind": "video",
+        "title": "What we don’t understand about trust",
+        "url": "https://www.ted.com/talks/onora_o_neill_what_we_don_t_understand_about_trust",
+        "from": "TED",
+        "date": "2013"
+      }
+    ]
+  },
+  "trust-government-12": {
+    "about": "In many countries, large parts of the public do not trust their government. That may be because of what it does, such as broken promises or scandals. It may also come from party loyalty, the news or hard times.",
+    "origin": "In the 1960s, Americans began to speak of a “credibility gap” between what their government said about the Vietnam War and what was really happening.[1] Trust started to slide in those years, and fell further with the Watergate scandal in the 1970s.[2]",
+    "agree": "People are not born suspicious. They have seen lies, waste, scandals and promises that came to nothing. If a government were honest and did its job well, most people would notice.",
+    "disagree": "Many people distrust any government that their own party does not lead, whatever it does. Bad news travels faster than good news, and governments get blamed for things that they cannot control.",
+    "facts": "Both sides have evidence. In a survey in six countries, trust in government depended most on whether people saw it as reliable and its leaders as honest. Party had a smaller effect.[3] In the United States, though, Gallup finds that much of the long decline comes from supporters of the party that is out of power.[4] In democracies worldwide, trust in parliaments fell by about 9 points from 1990 to 2019, while trust in the police rose.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Credibility gap",
+        "url": "https://en.wikipedia.org/wiki/Credibility_gap",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Public Trust in Government: 1958-2025",
+        "url": "https://www.pewresearch.org/politics/2025/12/04/public-trust-in-government-1958-2025/",
+        "from": "Pew Research Center",
+        "date": "2025-12-04"
+      },
+      {
+        "kind": "study",
+        "title": "What explains trust in institutions? Multi-disciplinary evidence from an international survey",
+        "url": "https://www.cambridge.org/core/product/F927BA1C11E5EC275C910E037FF0696C/core-reader",
+        "from": "European Journal of Political Research",
+        "date": "2026-04-20"
+      },
+      {
+        "kind": "news",
+        "title": "Trust in Federal Government Sinks to New Depths",
+        "url": "https://news.gallup.com/poll/715361/trust-federal-government-sinks-new-depths.aspx",
+        "from": "Gallup",
+        "date": "2026-10-13"
+      },
+      {
+        "kind": "study",
+        "title": "A Crisis of Political Trust? Global Trends in Institutional Trust from 1958 to 2019",
+        "url": "https://www.cambridge.org/core/journals/british-journal-of-political-science/article/crisis-of-political-trust-global-trends-in-institutional-trust-from-1958-to-2019/7EF4EDA709F27C691380CFC1BCECF6B8",
+        "from": "British Journal of Political Science",
+        "date": "2025"
+      }
+    ]
+  },
+  "trust-government-13": {
+    "about": "Politicians often run against “the system”: the capital, the officials, the elite. The question is whether such talk creates much of people’s distrust, or only puts into words what they already feel.",
+    "origin": "In 1981 President Ronald Reagan said in his first speech in office that, in the crisis of the time, government was the problem.[6] In a 2021 book, the political scientists Amy Fried and Douglas Harris argued that Republican leaders had built up distrust for decades, partly to win elections.[2]",
+    "agree": "Anger brings out voters. If candidates say year after year that everyone in charge is corrupt, people come to believe it, even where things work. Those who spread the message gain from it.",
+    "disagree": "Voters are not puppets. They distrust governments because of wars, crises, scandals and broken promises that they have seen themselves. Politicians who say so are listening, and criticism is part of democracy.",
+    "facts": "How much of the distrust comes from campaigns is hard to measure. In the United States, both Republicans and Democrats have promised to “drain the swamp”.[1] The scholar Paul Sabin points to liberal reformers of the 1970s as well.[2] But trust there began to fall with the Vietnam War and Watergate.[3] Across the world’s democracies, trust in parliaments and governments dropped after the financial crash of 2008.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Drain the swamp",
+        "url": "https://en.wikipedia.org/wiki/Drain_the_swamp",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "How the Left and Right Undermined Trust in Government",
+        "url": "https://www.niskanencenter.org/how-the-left-and-right-undermined-trust-in-government/",
+        "from": "Niskanen Center",
+        "date": "2021-09-22"
+      },
+      {
+        "kind": "data",
+        "title": "Public Trust in Government: 1958-2025",
+        "url": "https://www.pewresearch.org/politics/2025/12/04/public-trust-in-government-1958-2025/",
+        "from": "Pew Research Center",
+        "date": "2025-12-04"
+      },
+      {
+        "kind": "study",
+        "title": "A Crisis of Political Trust? Global Trends in Institutional Trust from 1958 to 2019",
+        "url": "https://www.cambridge.org/core/journals/british-journal-of-political-science/article/crisis-of-political-trust-global-trends-in-institutional-trust-from-1958-to-2019/7EF4EDA709F27C691380CFC1BCECF6B8",
+        "from": "British Journal of Political Science",
+        "date": "2025"
+      },
+      {
+        "kind": "news",
+        "title": "Trust in Federal Government Sinks to New Depths",
+        "url": "https://news.gallup.com/poll/715361/trust-federal-government-sinks-new-depths.aspx",
+        "from": "Gallup",
+        "date": "2026-10-13"
+      },
+      {
+        "kind": "read",
+        "title": "First Inaugural Address of Ronald Reagan",
+        "url": "https://avalon.law.yale.edu/20th_century/reagan1.asp",
+        "from": "Yale Law School",
+        "date": "1981"
+      }
+    ]
+  }
+}

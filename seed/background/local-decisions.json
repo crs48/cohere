@@ -1,0 +1,246 @@
+{
+  "local-decisions-6": {
+    "about": "Planners, engineers and doctors know a lot about towns in general. People who live in one know which corner floods and where children really cross the street. The question is whose knowledge should weigh more when a place decides what to build or repair.",
+    "origin": "In a famous book from 1961, the writer Jane Jacobs argued that city planners ignored how people really live on their streets.[1] The scholar James Scott argued in a 1998 book that big state plans fail when they overlook what local people know.[2]",
+    "agree": "Residents live with a problem every day, and with whatever is done about it. Experts come for a while, look at averages and leave again. Many costly plans have failed because nobody asked the people they were meant for.",
+    "disagree": "Living somewhere does not tell you if a bridge is safe or what is in the water. Neighbors often want different things, and the loudest are not the wisest. Experts have seen what worked and what failed in many other towns.",
+    "facts": "In Flint, Michigan, residents complained about their water soon after a switch in 2014.[3] Tests by scientists in 2015 found dangerous levels of lead.[3] So residents noticed first, and experts found the cause. A World Bank review of projects shaped by local people found that they did fairly well at bringing basic services.[4] There was far less evidence that they raised incomes.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "The Death and Life of Great American Cities",
+        "url": "https://en.wikipedia.org/wiki/The_Death_and_Life_of_Great_American_Cities",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Seeing Like a State",
+        "url": "https://en.wikipedia.org/wiki/Seeing_Like_a_State",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Flint Water Crisis Fast Facts",
+        "url": "https://www.cnn.com/2016/03/04/us/flint-water-crisis-fast-facts/",
+        "from": "CNN",
+        "date": "2016-03-04"
+      },
+      {
+        "kind": "study",
+        "title": "Localizing Development (Open Knowledge Repository)",
+        "url": "https://openknowledge.worldbank.org/handle/10986/11859",
+        "from": "World Bank",
+        "date": "2012-11-15"
+      },
+      {
+        "kind": "video",
+        "title": "My architectural philosophy? Bring the community into the process",
+        "url": "https://www.ted.com/talks/alejandro_aravena_my_architectural_philosophy_bring_the_community_into_the_process",
+        "from": "TED",
+        "date": "2014"
+      },
+      {
+        "kind": "opinion",
+        "title": "Have-not neighbourhoods hurt by about-face on engaging with the community in urban planning",
+        "url": "https://theconversation.com/have-not-neighbourhoods-hurt-by-about-face-on-engaging-with-the-community-in-urban-planning-232876",
+        "from": "The Conversation",
+        "date": "2024"
+      }
+    ]
+  },
+  "local-decisions-7": {
+    "about": "People move for work, love, safety or a cheaper home. Some places let them vote on local matters almost at once. Others make them wait, or ask for citizenship first. And a vote is not everything: old families may be listened to more, whatever the law says.",
+    "origin": "Tennessee once let people register to vote only after a year in the state and three months in the county. The Supreme Court of the United States struck that down in 1972.[1] It said that newcomers can be well informed, and that many longtime residents are not.[1]",
+    "agree": "Newcomers pay the same taxes, use the same schools and live with the same decisions. What counts is that you will live there, not where you were born. They also bring fresh eyes and ideas from other places.",
+    "disagree": "People who have spent their lives in a town know its history and have cared for it for decades. Someone who has just arrived may soon move on. It is fair to get to know a place before you help to change it.",
+    "facts": "For citizens who move within the United States, the top court found 30 days enough to check voters.[1] For foreigners, rules differ. EU citizens can vote locally across the EU.[2] Belgium asks others to have lived there for five years.[2] In 2026, Slovenia’s parliament voted to end the local vote for about 103,900 non-EU residents.[2] In 2025, New York’s highest court struck down a city law that let many noncitizens vote.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Dunn v. Blumstein, 405 U.S. 330: Winfield Dunn, Governor of the State of Tennessee, v. James F. Blumstein",
+        "url": "https://www.law.cornell.edu/supremecourt/text/405/330",
+        "from": "Cornell Law School",
+        "date": "1972"
+      },
+      {
+        "kind": "wiki",
+        "title": "Non-citizen suffrage",
+        "url": "https://en.wikipedia.org/wiki/Non-citizen_suffrage",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Noncitizen voting",
+        "url": "https://ballotpedia.org/Laws_permitting_noncitizens_to_vote_in_the_United_States",
+        "from": "Ballotpedia"
+      },
+      {
+        "kind": "news",
+        "title": "Some cities allow noncitizens to vote in local elections. Their turnout is quite low",
+        "url": "https://www.npr.org/2024/05/04/1248787453/noncitizen-voting-local-elections-vermont",
+        "from": "NPR",
+        "date": "2024-05-04"
+      }
+    ]
+  },
+  "local-decisions-8": {
+    "about": "Many neighborhoods have a council, a residents’ group or a tenants’ association. Volunteers meet there, often in the evening, to talk about things like traffic, parks, safety and new buildings, and to speak with the town hall.",
+    "origin": "In New England, in the United States, residents have met to run their towns since the 1600s.[1] In 1835, the French writer Alexis de Tocqueville praised these town meetings as a school for democracy.[1] In Spain, neighborhood associations began to form in 1968, under a dictatorship.[2]",
+    "agree": "One evening a month is not much, and it can get a crossing painted or a park saved. You meet the people next door. If nobody shows up, a few others will decide for you.",
+    "disagree": "After work, children and chores, a free evening is precious. Meetings can be long, and a few loud voices may run them. We pay taxes and elect a council so that somebody does this job.",
+    "facts": "In England in 2024/25, 17% of adults volunteered through a group at least once a month, down from 27% in 2013/14.[3] Only 8% had taken a local role or joined a decision-making group in the past year, and 24% felt that they could influence local decisions.[4] A review by a US health program links neighborhood groups to closer ties among neighbors, but says that more proof is needed.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Town meeting",
+        "url": "https://en.wikipedia.org/wiki/Town_meeting",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Neighborhood association",
+        "url": "https://en.wikipedia.org/wiki/Neighborhood_association",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Community Life Survey 2024/25: Headline findings",
+        "url": "https://www.gov.uk/government/statistics/community-life-survey-202425-annual-publication/community-life-survey-202425-headline-findings",
+        "from": "UK Government",
+        "date": "2025-12-10"
+      },
+      {
+        "kind": "data",
+        "title": "Community Life Survey 2024/25: Civic engagement and social action",
+        "url": "https://www.gov.uk/government/statistics/community-life-survey-202425-annual-publication/community-life-survey-202425-civic-engagement-and-social-action",
+        "from": "UK Government",
+        "date": "2025-12-10"
+      },
+      {
+        "kind": "read",
+        "title": "Neighborhood associations",
+        "url": "https://www.countyhealthrankings.org/strategies-and-solutions/what-works-for-health/strategies/neighborhood-associations",
+        "from": "County Health Rankings & Roadmaps"
+      },
+      {
+        "kind": "video",
+        "title": "The antidote to apathy",
+        "url": "https://www.ted.com/talks/dave_meslin_the_antidote_to_apathy",
+        "from": "TED",
+        "date": "2011-04-12"
+      },
+      {
+        "kind": "opinion",
+        "title": "Building a better residents association",
+        "url": "https://spacing.ca/toronto/2020/09/15/lorinc-building-a-better-residents-association/",
+        "from": "Spacing Toronto",
+        "date": "2020-09-15"
+      }
+    ]
+  },
+  "local-decisions-9": {
+    "about": "Experts such as scientists, doctors and planners advise governments and the public. Often the advice goes one way, from them to everybody else. Listening means asking first what people see, need and worry about, and letting that shape the advice.",
+    "origin": "In 1985, a report by Britain’s Royal Society led scientists there to do more to explain their work to the public.[1] Many researchers have since turned away from the idea that people only lack facts. They call for a real conversation, or for including people in the science itself.[1]",
+    "agree": "People know things about their own lives that no study shows. Advice that ignores them often fails, because it does not fit or nobody trusts it. Listening also helps experts to notice their own mistakes.",
+    "disagree": "We ask experts because they know what most of us do not. Facts do not change with opinions, and in an emergency there is no time for long talks. If experts try to please everybody, their advice gets worse.",
+    "facts": "In a US survey in 2024, 48% said that public opinion should play an important role in policy on scientific issues.[2] 51% said no, because the issues are too complex for the average person.[2] In Flint, Michigan, residents complained about their water, but officials denied a serious problem for months. It contained lead.[3] The OECD counted 733 citizens’ assemblies, where ordinary people discuss an issue and give advice, from 1979 to 2023.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Public awareness of science",
+        "url": "https://en.wikipedia.org/wiki/Public_awareness_of_science",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Public Trust in Scientists and Views on Their Role in Policymaking",
+        "url": "https://www.pewresearch.org/science/2024/11/14/public-trust-in-scientists-and-views-on-their-role-in-policymaking/",
+        "from": "Pew Research Center",
+        "date": "2024-11-14"
+      },
+      {
+        "kind": "news",
+        "title": "Lead-Laced Water In Flint: A Step-By-Step Look At The Makings Of A Crisis",
+        "url": "https://www.npr.org/sections/thetwo-way/2016/04/20/465545378/lead-laced-water-in-flint-a-step-by-step-look-at-the-makings-of-a-crisis",
+        "from": "NPR",
+        "date": "2016-04-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "Citizens’ assembly",
+        "url": "https://en.wikipedia.org/wiki/Citizens'_assembly",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Want to help someone? Shut up and listen!",
+        "url": "https://www.ted.com/talks/ernesto_sirolli_want_to_help_someone_shut_up_and_listen",
+        "from": "TED",
+        "date": "2012-11-26"
+      },
+      {
+        "kind": "data",
+        "title": "Americans’ confidence in scientists",
+        "url": "https://www.pewresearch.org/science/2026/01/15/americans-confidence-in-scientists/",
+        "from": "Pew Research Center",
+        "date": "2026-01-15"
+      }
+    ]
+  },
+  "local-decisions-10": {
+    "about": "Countries share out the work of government differently. In some, towns run schools, job centers and care for the old. In others, the capital decides nearly everything. Moving tasks and money from the nation to regions and towns is called decentralization.",
+    "origin": "In 1931, Pope Pius XI wrote that a higher body should not take over what a smaller one can do itself.[1] This idea is called subsidiarity. In 1985, it went into a European treaty on local self-government, which all 46 countries of the Council of Europe have joined.[2]",
+    "agree": "A town hall is closer to the people it serves. It sees what is needed, can try things out, and is easier to hold to account than a distant ministry. If an idea fails, it fails in one town and not in the whole country.",
+    "disagree": "Small towns often lack the money and the staff for big tasks. Rich places would offer good schools and care, and poor ones would fall behind. What you get should not depend on your address, and some problems do not stop at the town line.",
+    "facts": "In 2020, regions and towns did 61.4% of public spending in Denmark.[3] The average in the OECD, a club of mostly rich countries, was 36.6%.[3] In Greece, it was 6.6%.[4] Evidence on the results is mixed. One study across countries tied more local spending to less corruption.[5] Another found more corruption where there are more layers of government.[6] In 2026, a new law in England set out which powers regional mayors get.[7]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Quadragesimo Anno (May 15, 1931)",
+        "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19310515_quadragesimo-anno.html",
+        "from": "The Vatican",
+        "date": "1931-05-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "European Charter of Local Self-Government",
+        "url": "https://en.wikipedia.org/wiki/European_Charter_of_Local_Self-Government",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Country and territory profiles: Denmark",
+        "url": "https://www.sng-wofi.org/country_profiles/denmark.html",
+        "from": "SNG-WOFI, by the OECD and UCLG",
+        "date": "2022"
+      },
+      {
+        "kind": "data",
+        "title": "Country and territory profiles: Greece",
+        "url": "https://www.sng-wofi.org/country_profiles/greece.html",
+        "from": "SNG-WOFI, by the OECD and UCLG",
+        "date": "2022"
+      },
+      {
+        "kind": "study",
+        "title": "Decentralization and Corruption (Open Knowledge Repository)",
+        "url": "https://openknowledge.worldbank.org/handle/10986/19852",
+        "from": "World Bank",
+        "date": "2000"
+      },
+      {
+        "kind": "wiki",
+        "title": "Decentralization",
+        "url": "https://en.wikipedia.org/wiki/Decentralization",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Regional mayors",
+        "url": "https://www.instituteforgovernment.org.uk/explainer/regional-mayors-devolution",
+        "from": "Institute for Government",
+        "date": "2026-08"
+      }
+    ]
+  }
+}

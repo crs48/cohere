@@ -1,0 +1,448 @@
+{
+  "ai-jobs-1": {
+    "about": "Some software already does parts of a manager’s job. It hands out tasks, plans shifts, rates people and even helps decide who is hired or let go. A program has no bad days, but it learns from data that can carry old biases.",
+    "origin": "Machines have helped to direct factory work since the 1970s.[1] In 2015, researchers who studied the ride apps Uber and Lyft gave the idea a name, “algorithmic management”.[1] It has since spread to many other kinds of work.[1]",
+    "agree": "A moody boss can spoil your days and play favorites. A fair program would treat everyone by the same rules, whatever its mood or yours. If the decisions are just, it matters less who makes them.",
+    "disagree": "A boss is more than a judge. A person can see that you are grieving, bend a rule, stand up for you or change their mind when you talk to them. Even a moody human can be held to account. A program cannot.",
+    "facts": "In a 2026 US poll, 15% were willing to have an AI as their direct supervisor, and 80% were not.[2] Yet in a 2026 survey by Glean, which sells AI for work, 44% of workers called AI fairer than their manager.[3] In six experiments published in 2024, people found bad news about themselves fairer when it came from an AI.[5] A European Union law for app workers bans firing by algorithm.[6] Most member states missed its December 2026 deadline.[7]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Algorithmic management",
+        "url": "https://en.wikipedia.org/wiki/Algorithmic_management",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "The Age Of Artificial Intelligence: Americans’ AI Use Increases While Views On It Sour",
+        "url": "https://poll.qu.edu/poll-release?releaseid=3955",
+        "from": "Quinnipiac University Poll",
+        "date": "2026-03-30"
+      },
+      {
+        "kind": "news",
+        "title": "Boss vs. bot: Half of workers with stretched-thin managers say AI is fairer",
+        "url": "https://fortune.com/2026/12/14/managers-ai-bosses-what-to-automate-augment-glean-work-ai/",
+        "from": "Fortune",
+        "date": "2026-12-14"
+      },
+      {
+        "kind": "video",
+        "title": "Pros & Cons of Gig Work & Algorithms Managing Employees",
+        "url": "https://www.youtube.com/watch?v=DBxwFwhxGDs",
+        "from": "Knowledge at Wharton",
+        "date": "2025-02-25"
+      },
+      {
+        "kind": "study",
+        "title": "For Me or Against Me? Reactions to AI (vs. Human) Decisions That Are Favorable or Unfavorable to the Self",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12804407/",
+        "from": "PubMed Central",
+        "date": "2024-10-02"
+      },
+      {
+        "kind": "read",
+        "title": "EU: Act Now on Gig Worker Protections",
+        "url": "https://hrw.org/news/2026/11/30/eu-act-now-on-gig-worker-protections",
+        "from": "Human Rights Watch",
+        "date": "2026-11-30"
+      },
+      {
+        "kind": "news",
+        "title": "Only four EU countries meet deadline to implement law protecting delivery drivers",
+        "url": "https://euobserver.com/253585/only-four-eu-countries-meet-deadline-to-implement-law-protecting-delivery-drivers/",
+        "from": "EUobserver",
+        "date": "2026-12-03"
+      }
+    ]
+  },
+  "ai-jobs-2": {
+    "about": "Some work could be kept for people by law or by custom, even where a machine would do it faster, cheaper or with fewer mistakes. Examples that often come up are caring for children, leading prayers and serving on a jury.",
+    "origin": "In 1976, the computer scientist Joseph Weizenbaum argued in a book that important decisions should never be left to computers, because they lack compassion and wisdom.[1] In August 2026, Bill Gates proposed “Human Reserved” jobs, and compared them to nature reserves.[2]",
+    "agree": "Some work is worth doing because a person does it. A child, a patient or someone on trial needs a human who cares and can answer for it. Jobs also give people income, pride and a place in the world.",
+    "disagree": "If a machine makes fewer mistakes, keeping it out can cost health, money or even lives. Those who want a human can still choose one. And somebody would have to decide whose job is protected and whose is not.",
+    "facts": "In a Harvard survey of 2,357 US adults, there was support for handing 30% of occupations to AI as it was.[3] That rose to 58% if AI clearly did better.[3] For about 12% of occupations, people had strong moral objections.[4] Clergy and childcare workers were among the jobs seen as off limits.[4] Illinois banned AI from making therapy decisions in 2025, but lets therapists use it for office work and other support.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Computer Power and Human Reason",
+        "url": "https://en.wikipedia.org/wiki/Computer_Power_and_Human_Reason",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Bill Gates proposes ‘Human Reserved’ jobs and a tax on AI tokens",
+        "url": "https://thenextweb.com/news/bill-gates-human-reserved-jobs-ai",
+        "from": "The Next Web",
+        "date": "2026-08-26"
+      },
+      {
+        "kind": "read",
+        "title": "Drawing the Line on AI Usage in the Workplace",
+        "url": "https://aiinstitute.hbs.edu/drawing-the-line-on-ai-usage-in-the-workplace/",
+        "from": "Harvard Business School AI Institute",
+        "date": "2025-11-13"
+      },
+      {
+        "kind": "read",
+        "title": "People Are Mostly OK With AI Taking Over Many Jobs—Up to a Point",
+        "url": "https://www.library.hbs.edu/working-knowledge/riley-performance-resistance-2026",
+        "from": "Harvard Business School",
+        "date": "2026-02-05"
+      },
+      {
+        "kind": "video",
+        "title": "Bill Gates says we must decide which jobs to reserve for humans",
+        "url": "https://www.youtube.com/watch?v=cHRCt8YCYPM",
+        "from": "CNN",
+        "date": "2026-10-11"
+      },
+      {
+        "kind": "law",
+        "title": "Gov Pritzker Signs Legislation Prohibiting AI Therapy in Illinois",
+        "url": "https://idfpr.illinois.gov/news/2025/gov-pritzker-signs-state-leg-prohibiting-ai-therapy-in-il.html",
+        "from": "State of Illinois",
+        "date": "2025-08-04"
+      }
+    ]
+  },
+  "ai-jobs-3": {
+    "about": "AI can write code, answer customers and draft reports, so a company may need fewer people. The question is whether that is the company’s own choice, or whether the law should set limits, such as rules on layoffs or a tax on automation.",
+    "origin": "The quarrel is older than computers. From 1811, English textile workers known as Luddites smashed machines that they blamed for lower pay and lost work.[1] In 2026, courts in China had to decide whether a company may dismiss somebody because AI does the job.[2]",
+    "agree": "Whoever runs a business carries the risk and should choose the tools. Machines have long made goods cheaper and led to new kinds of work. A company that may not use them can lose to one that does, and then every job there is gone.",
+    "disagree": "The company keeps the savings, while the workers and their towns carry the loss. If every firm cuts staff at once, fewer people can afford to buy anything. Limits give people time to adapt and a share of the gains.",
+    "facts": "In a 2017 US survey, 58% wanted limits on how many jobs firms can hand to machines, even better and cheaper ones.[5] 41% found such a switch justified.[5] In 2026, a Chinese court ruled it unlawful to dismiss a man because AI took over his work.[2] Stanford economists saw no widespread job losses from AI by August 2026.[4] But at ages 22 to 25, employment in the most exposed US jobs had fallen 19% behind that in less exposed ones.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Luddites",
+        "url": "https://en.wikipedia.org/wiki/Luddites",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "A tech worker in China is laid off and replaced by AI. Is it legal?",
+        "url": "https://www.opb.org/article/2026/05/02/a-tech-worker-in-china-is-laid-off-and-replaced-by-ai-is-it-legal/",
+        "from": "OPB",
+        "date": "2026-05-02"
+      },
+      {
+        "kind": "opinion",
+        "title": "Labor-Displacing Technology Is Good for Labor",
+        "url": "https://itif.org/publications/2026/08/14/labor-displacing-technology-is-good-for-labor/",
+        "from": "ITIF, a technology think tank",
+        "date": "2026-08-14"
+      },
+      {
+        "kind": "post",
+        "title": "A Stanford economist on what his team’s updated study of AI and jobs found",
+        "url": "https://x.com/erikbryn/status/2087553309926416887",
+        "from": "Erik Brynjolfsson on X",
+        "date": "2026-08-12"
+      },
+      {
+        "kind": "data",
+        "title": "Automation in Everyday Life",
+        "url": "https://www.pewresearch.org/internet/2017/10/04/automation-in-everyday-life/",
+        "from": "Pew Research Center",
+        "date": "2017-10-04"
+      },
+      {
+        "kind": "news",
+        "title": "AI is closing the door on entry-level jobs, study finds",
+        "url": "https://www.computing.co.uk/news/2026/ai/ai-is-closing-the-door-on-entry-level-jobs-study-finds",
+        "from": "Computing",
+        "date": "2026"
+      },
+      {
+        "kind": "video",
+        "title": "Will AI Actually Replace Jobs?",
+        "url": "https://www.youtube.com/watch?v=pGBkP9jNz-U",
+        "from": "Knowledge at Wharton",
+        "date": "2026-05-15"
+      }
+    ]
+  },
+  "ai-jobs-4": {
+    "about": "Help can mean paying for a course, coaching people through applications, or training them for another job in the same company. The question is whether the employer owes this, or whether it is up to the state and the workers themselves.",
+    "origin": "Sweden has done something like this for decades. Its first job security council, set up in 1974, helps people who lose their jobs in mass layoffs.[2] Employers pay a small part of their payroll into such councils, which came out of deals with the unions.[3]",
+    "agree": "The company gains from the change, so it should carry some of the cost. The people it lets go helped to build it, and did nothing wrong. With a little help they can be back at work sooner, which is good for everyone.",
+    "disagree": "A company owes fair pay and proper notice, not a new career. Small firms may not be able to afford more, and extra costs can make them hire fewer people. Schools and job centers can help everyone, whatever cost them their job.",
+    "facts": "In a 2017 US survey, 61% said employers should pay for retraining when automation takes jobs, and 50% named the federal government.[4] In Sweden, over 85% of laid-off workers found new jobs within a year, a 2017 article said, mainly thanks to the councils.[3] Studies of public retraining in the US show mixed results.[5] From January 2027, California makes larger employers say when AI is behind mass layoffs.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Outplacement",
+        "url": "https://en.wikipedia.org/wiki/Outplacement",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Job security councils",
+        "url": "https://static.eurofound.europa.eu/covid19db/cases/SE-1974-43_2484.html",
+        "from": "Eurofound"
+      },
+      {
+        "kind": "news",
+        "title": "What If Getting Laid Off Wasn’t Something to Be Afraid Of?",
+        "url": "https://www.govexec.com/management/2017/10/what-if-getting-laid-wasnt-something-be-afraid/142047",
+        "from": "Government Executive",
+        "date": "2017-10-25"
+      },
+      {
+        "kind": "data",
+        "title": "Higher education must change to prepare Americans for artificial intelligence revolution",
+        "url": "https://news.northeastern.edu/2018/01/higher-education-must-change-to-prepare-americans-for-artificial-intelligence-revolution/",
+        "from": "Northeastern University and Gallup",
+        "date": "2018-01-31"
+      },
+      {
+        "kind": "read",
+        "title": "AI labor displacement and the limits of worker retraining",
+        "url": "https://www.brookings.edu/articles/ai-labor-displacement-and-the-limits-of-worker-retraining/",
+        "from": "Brookings",
+        "date": "2025-05-16"
+      },
+      {
+        "kind": "news",
+        "title": "California Will Soon Require Employers to State It Plainly When AI Replaces Workers",
+        "url": "https://www.kqed.org/news/12113123/california-will-soon-require-employers-to-state-it-plainly-when-ai-replaces-workers",
+        "from": "KQED",
+        "date": "2026-12-09"
+      },
+      {
+        "kind": "video",
+        "title": "Rise of the machines: Swedish employees trust state to protect, retrain them",
+        "url": "https://www.youtube.com/watch?v=Ueytp5KhguE",
+        "from": "Al Jazeera English",
+        "date": "2021-05-31"
+      }
+    ]
+  },
+  "ai-jobs-5": {
+    "about": "AI can write, sort, count and answer questions, which are parts of many jobs. Adapting may mean learning new tools, doing other tasks, or finding a new job when the old one goes.",
+    "origin": "The argument is older than computers. From 1811, English textile workers known as the Luddites broke machines they saw as a threat to their pay and working conditions.[1] In 1930 the economist John Maynard Keynes called job losses from new technology a passing phase of adjustment.[2]",
+    "agree": "People learned to work with electricity, computers and the internet, and new kinds of jobs appeared. AI tools are often easier to learn than older software, because you can simply ask them in your own words.",
+    "disagree": "AI may change many jobs at once, and faster than people can retrain. Someone with little savings, or near the end of a career, cannot easily start over. Even those who cope may lose pay or security on the way.",
+    "facts": "Of 37.1 million Americans in the jobs most exposed to AI, a 2026 study rated 26.5 million as fairly well placed to change jobs.[3] It rated 6.1 million, mostly office staff, as badly placed.[3] By mid-2026, Stanford researchers saw no widespread job losses, but a growing shortage of such jobs for the young.[4] How much of it AI caused is unsettled.[4] In a 2026 U.S. poll, 50% of workers were very confident of adapting their skills to their job.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Luddites",
+        "url": "https://en.wikipedia.org/wiki/Luddites",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Economic Possibilities for our Grandchildren",
+        "url": "https://www.marxists.org/reference/subject/economics/keynes/1930/our-grandchildren.htm",
+        "from": "John Maynard Keynes",
+        "date": "1930"
+      },
+      {
+        "kind": "study",
+        "title": "Measuring US workers’ capacity to adapt to AI-driven job displacement",
+        "url": "https://www.brookings.edu/articles/measuring-us-workers-capacity-to-adapt-to-ai-driven-job-displacement",
+        "from": "Brookings",
+        "date": "2026-01-21"
+      },
+      {
+        "kind": "study",
+        "title": "No Widespread Displacement, but the AI Employment Gap for Young Workers Has Widened to 19%",
+        "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/",
+        "from": "Stanford Digital Economy Lab",
+        "date": "2026-08-12"
+      },
+      {
+        "kind": "data",
+        "title": "Elon survey finds Americans fear AI will hollow out the meaning of work",
+        "url": "https://elon.edu/u/news/2026/10/13/elon-survey-finds-americans-fear-ai-will-hollow-out-the-meaning-of-work",
+        "from": "Elon University",
+        "date": "2026-10-13"
+      },
+      {
+        "kind": "news",
+        "title": "AI threatens one in four jobs – but transformation, not replacement, is the real risk",
+        "url": "https://news.un.org/en/story/2025/05/1163486",
+        "from": "UN News",
+        "date": "2025-05-20"
+      },
+      {
+        "kind": "video",
+        "title": "How the next wave of workers will adapt as artificial intelligence reshapes jobs",
+        "url": "https://www.youtube.com/watch?v=eJ4Gs9yfaPc",
+        "from": "PBS NewsHour",
+        "date": "2025-09-03"
+      }
+    ]
+  },
+  "ai-jobs-6": {
+    "about": "AI can finish some tasks in minutes that used to take an hour. Somebody then decides what happens with the time: more work, higher profits, better pay, lower prices or a shorter day.",
+    "origin": "By 1817 the British factory owner Robert Owen was calling for eight hours of work, eight of recreation and eight of rest.[5] In 1930 the economist John Maynard Keynes expected that technology would bring a 15-hour week.[4] With AI in mind, U.S. lawmakers brought back a bill for a 32-hour week in September 2026.[1]",
+    "agree": "If the work is done and it is good, the job is done. Learning the tool took your effort, and your pay should not depend on looking busy. Rest also keeps people healthy and makes them better at their work.",
+    "disagree": "You are usually paid for your time, and your employer often pays for the AI. The saved hour can go into better service, lower prices or higher wages. And nurses or bus drivers, whom AI saves little time, would get nothing.",
+    "facts": "In a Danish study of 7,000 workplaces, AI saved its users about 3% of their time.[2] More than 80% of that went into other tasks, and less than 10% into breaks or leisure.[2] Shorter hours can work in some places. In trials in Iceland from 2015 to 2019, people worked 35 or 36 hours for the same pay.[3] A think tank’s report found that most workplaces got as much done as before, or more.[3] Those trials were not about AI.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Bernie Sanders says if AI is coming for workers, it should bring a four-day workweek with it",
+        "url": "https://fortune.com/2026/09/15/bernie-sanders-ai-four-day-workweek-bill/",
+        "from": "Fortune",
+        "date": "2026-09-15"
+      },
+      {
+        "kind": "news",
+        "title": "Study looking at AI chatbots in 7,000 workplaces finds ‘no significant impact on earnings or recorded hours’",
+        "url": "https://fortune.com/2025/05/18/ai-chatbots-study-impact-earnings-hours-worked-any-occupation/",
+        "from": "Fortune",
+        "date": "2025-05-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "Four-day workweek",
+        "url": "https://en.wikipedia.org/wiki/Four-day_workweek",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "opinion",
+        "title": "AI will not give you Fridays off",
+        "url": "https://fortune.com/2026/08/21/ai-4-day-workweek-fridays-dimon-gates-keynes/",
+        "from": "Fortune",
+        "date": "2026-08-21"
+      },
+      {
+        "kind": "wiki",
+        "title": "Eight-hour day movement",
+        "url": "https://en.wikipedia.org/wiki/Eight-hour_day_movement",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "4-day workweek in the U.S.: Impossible or inevitable? | About That",
+        "url": "https://www.youtube.com/watch?v=cTlFcdw7t2g",
+        "from": "CBC News",
+        "date": "2024-03-20"
+      },
+      {
+        "kind": "post",
+        "title": "Senator Bernie Sanders says workers should gain from AI through a 32-hour week",
+        "url": "https://x.com/SenSanders/status/1767966355091812580",
+        "from": "Sen. Bernie Sanders on X",
+        "date": "2024-03-13"
+      }
+    ]
+  },
+  "ai-jobs-7": {
+    "about": "Chatbots can write reports, emails and plans that read as if a person wrote them. Often the boss cannot tell. Some workplaces allow this, some forbid it, and some have no rule at all.",
+    "origin": "Putting your name on words that somebody else wrote is an old custom. Ghostwriters have long written speeches and books for politicians and celebrities.[1] Since ChatGPT came out in November 2022, almost anyone can have a text written in seconds.[2]",
+    "agree": "A boss needs a good result, and nobody asks whether you used a calculator or a spell checker. If you checked the work and stand behind it, it is yours. Knowing how to get good work out of AI is a skill too.",
+    "disagree": "Your boss may think that you did the thinking, and may judge and promote you on that. Mistakes made by AI can look convincing, so “good” is hard to see. And private data may have gone into a tool nobody approved.",
+    "facts": "In an experiment at a consulting firm, managers rated briefs made with ChatGPT higher than others, but only if they were not told about it.[3] In 13 experiments with more than 5,000 people, those who said they had used AI were trusted less.[4] Being found out was worse still.[4] In a 2026 survey by a company that sells AI tools, 46% would not reveal AI’s part in their work, while 54% said others should.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Ghostwriter",
+        "url": "https://en.wikipedia.org/wiki/Ghostwriter",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Generative AI",
+        "url": "https://en.wikipedia.org/wiki/Generative_AI",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "When Employees Hide ChatGPT Use, Managers Rate Work Higher",
+        "url": "https://www.hec.edu/en/dare/tech-ai/when-employees-hide-chatgpt-use-managers-rate-work-higher",
+        "from": "HEC Paris",
+        "date": "2026-11-20"
+      },
+      {
+        "kind": "study",
+        "title": "Disclosing AI use can backfire, research shows",
+        "url": "https://news.arizona.edu/news/disclosing-ai-use-can-backfire-research-shows",
+        "from": "University of Arizona",
+        "date": "2025-05-22"
+      },
+      {
+        "kind": "news",
+        "title": "Nearly half of adults would hide AI use in their work, even though most say others should not",
+        "url": "https://thenextweb.com/news/use-ai-survey-ai-disclosure-hypocrisy-workplace",
+        "from": "TNW",
+        "date": "2026-08-02"
+      },
+      {
+        "kind": "news",
+        "title": "Deloitte to partially refund Australian government for report with apparent AI-generated errors",
+        "url": "https://www.yahoo.com/news/articles/deloitte-partially-refund-australian-government-070855665.html",
+        "from": "AP on Yahoo News",
+        "date": "2025-10-07"
+      },
+      {
+        "kind": "news",
+        "title": "UK workers hide AI use from their bosses, Deloitte survey finds",
+        "url": "https://www.thestar.com.my/tech/tech-news/2026/09/17/uk-workers-hide-ai-use-from-their-bosses-deloitte-survey-finds",
+        "from": "The Star",
+        "date": "2026-09-17"
+      }
+    ]
+  },
+  "ai-jobs-8": {
+    "about": "Imagine that machines did every job, and everyone still had enough to live on. Work gives many people more than money: a daily rhythm, company, and the feeling of being needed.",
+    "origin": "In 1930 the economist John Maynard Keynes foresaw an age of plenty, and dreaded how people would fill their free time.[1] Soon after, Marie Jahoda and her colleagues studied Marienthal, an Austrian village whose factory had closed.[3] She concluded that work also gives people structure, contact and purpose.[2]",
+    "agree": "Being needed is part of feeling that your life matters. Effort makes rest sweet and success worth having. If a machine can do everything better, it is hard to know why you should get up and try.",
+    "disagree": "Children, retired people and many others live full lives without a job. Love, friendship, sport, music and learning do not lose their worth because a machine could do the work. Many jobs are what keeps people from them.",
+    "facts": "No society has tried it, so the evidence is indirect. Unemployed people tend to have worse mental health, but lack of money is part of the reason.[3] In a British study, up to eight hours of paid work a week was enough for the mental health benefit.[4] In 17 places surveyed in 2021, a median of 25% named work as a source of meaning.[5] In a 2013 U.S. poll, two-thirds of workers would keep working after winning $10 million, and 31% would stop.[6]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Economic Possibilities for our Grandchildren",
+        "url": "https://www.marxists.org/reference/subject/economics/keynes/1930/our-grandchildren.htm",
+        "from": "John Maynard Keynes",
+        "date": "1930"
+      },
+      {
+        "kind": "wiki",
+        "title": "Marie Jahoda",
+        "url": "https://en.wikipedia.org/wiki/Marie_Jahoda",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Employment status, psychological needs, and mental health: Meta-analytic findings",
+        "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2023.1017358/full",
+        "from": "Frontiers in Psychology",
+        "date": "2023-03-02"
+      },
+      {
+        "kind": "study",
+        "title": "One day of paid work a week is all we need to get mental health benefits of employment",
+        "url": "https://www.cam.ac.uk/stories/employment-dosage",
+        "from": "University of Cambridge",
+        "date": "2019-06"
+      },
+      {
+        "kind": "data",
+        "title": "Finding meaning in what one does",
+        "url": "https://www.pewresearch.org/global/2021/11/18/finding-meaning-in-what-one-does/",
+        "from": "Pew Research Center",
+        "date": "2021-11-18"
+      },
+      {
+        "kind": "data",
+        "title": "In U.S., Most Would Still Work Even if They Won Millions",
+        "url": "https://news.gallup.com/poll/163973/work-even-won-millions.aspx",
+        "from": "Gallup",
+        "date": "2013-08-14"
+      },
+      {
+        "kind": "video",
+        "title": "A World Without Work - Daniel Susskind",
+        "url": "https://www.youtube.com/watch?v=U8XmcJ74wT0",
+        "from": "Gresham College",
+        "date": "2026-05-01"
+      }
+    ]
+  }
+}

@@ -256,7 +256,7 @@ function DeleteEverything() {
       onConfirm={forget}
     >
       Your account and your answers disappear, from here and from everybody’s totals. This can’t be undone. The
-      questions you asked stay, without your name.
+      questions you asked stay, without your name. What you’ve posted on Bluesky stays until you delete it there.
     </Confirm>
   )
 }

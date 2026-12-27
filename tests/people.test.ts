@@ -486,7 +486,7 @@ describe("a profile", () => {
 
   test("asks Bluesky about two people once in ten minutes", async () => {
     let [now, asked, blocked] = [0, 0, false]
-    const isBlocked = createBlocks(
+    const { between, among } = createBlocks(
       {
         blocks: async (_, others) => {
           asked++
@@ -495,15 +495,20 @@ describe("a profile", () => {
       },
       () => now,
     )
-    assert.equal(await isBlocked("a", "b"), false)
+    assert.equal(await between("a", "b"), false)
     blocked = true
     now = 10 * 60_000 - 1
-    assert.equal(await isBlocked("b", "a"), false)
+    assert.equal(await between("b", "a"), false)
     assert.equal(asked, 1)
     now += 1
-    assert.equal(await isBlocked("a", "b"), true)
-    assert.equal(await isBlocked("a", "c"), true)
+    assert.equal(await between("a", "b"), true)
+    assert.equal(await between("a", "c"), true)
     assert.equal(asked, 3)
+    assert.deepEqual(await among("a", ["b", "c"]), { blocked: new Set(["b", "c"]), unknown: new Set() })
+    assert.equal(asked, 3, "it knows both of them already")
+    blocked = false
+    assert.deepEqual(await among("a", ["b", "d"]), { blocked: new Set(["b"]), unknown: new Set() })
+    assert.equal(asked, 4)
   })
 
   test("nobody can go through everybody", async () => {

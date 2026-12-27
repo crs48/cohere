@@ -12,12 +12,14 @@ export default defineConfig({
     ? "live.spec.ts"
     : [
         "app.spec.ts",
+        "background.spec.ts",
         "care.spec.ts",
         "feel.spec.ts",
         "people.spec.ts",
         "review.spec.ts",
         "signin.spec.ts",
         "sit.spec.ts",
+        "talk.spec.ts",
       ],
   fullyParallel: true,
   workers: 4,

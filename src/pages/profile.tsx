@@ -8,6 +8,7 @@ import { QuestionRow } from "@/components/question-row"
 import { SignedOut } from "@/components/signed-out"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { useStart } from "@/lib/answering"
+import { profileOn } from "@/lib/bluesky"
 import { CompanionContext } from "@/lib/companion"
 import { match } from "@/lib/match"
 import { formatCount, plural } from "@/lib/numbers"
@@ -88,12 +89,7 @@ function Head({ person, children }: { person: Person; children: ReactNode }) {
           {nameOf(person)}
         </h1>
         <p className="flex flex-wrap gap-x-1.5 text-sm text-muted-foreground lg:text-2sm">
-          <a
-            href={`https://bsky.app/profile/${did}`}
-            target="_blank"
-            rel="noreferrer"
-            className="wrap-anywhere hover:text-foreground"
-          >
+          <a href={profileOn(did)} target="_blank" rel="noreferrer" className="wrap-anywhere hover:text-foreground">
             {`@${handle}`}
           </a>
           {children}

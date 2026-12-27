@@ -10,8 +10,8 @@
  *   GET    /api/before   how much this browser answered when nobody had to sign in
  *   DELETE /api/before   forget that
  *
- * What it says about the people around you is in people.ts, and what the owners say to it about new
- * questions is in review.ts.
+ * What it says about the people around you is in people.ts, what there is to know about a question in
+ * background.ts, what people say about it on Bluesky in talk.ts, and what the owners decide in review.ts.
  */
 
 /** Raise this when an old browser tab could misread a new response. It will reload itself. */
@@ -98,8 +98,10 @@ export type SignInProblem = "cancelled" | "failed" | "other-browser"
  * none while there are only a few of them. `rev` counts up on every change, so a late message is never applied
  * over a newer one. It begins anywhere, because it is nobody's business how many changes there were.
  *
- * The last two say how many of those who agree care a lot, and of those who disagree: in percent, in steps
+ * The two after that say how many of those who agree care a lot, and of those who disagree: in percent, in steps
  * of ten, and only once there are enough of them that this says nothing about any one of them.
+ *
+ * `posts` says how many there are about it on Bluesky. A browser may still have rows from when nobody counted them.
  */
 export type StatsRow = [
   id: string,
@@ -110,6 +112,7 @@ export type StatsRow = [
   rev: number,
   agreeCare: number | null,
   disagreeCare: number | null,
+  posts?: number,
 ]
 
 /**
