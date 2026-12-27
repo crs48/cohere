@@ -71,38 +71,95 @@ test.describe("with a mouse", () => {
     const ids = await idsOf(rows(page))
     const id = ids[3]!
     const { about, agree, disagree, origin, links } = backgroundOf(id)
+    const next = ids[4]!
     // Going by is not enough.
     for (const each of ids.slice(0, 3)) await rest(page, each)
     await page.mouse.move(2, 300)
     await page.waitForTimeout(700)
     await expect(card(page)).toHaveCount(0)
 
-    const words = await rest(page, id)
+    await rest(page, id)
     await expect(card(page)).toBeVisible()
-    for (const text of [about, agree, disagree, origin]) await expect(card(page)).toContainText(written(text))
+    await expect(sign(question(page, id))).toHaveAttribute("aria-expanded", "true")
+    for (const text of [about, agree, disagree, origin]) await expect(card(page)).toContainText(plain(text))
+    for (const { from } of links) await expect(card(page).getByRole("list", { name: "Sources" })).toContainText(from)
     await expect(card(page)).toContainText("Researched and written by AI. It can be wrong.")
-    const chips = card(page).locator(".peek-links a")
-    await expect(chips).toHaveCount(Math.min(links.length, 4))
-    for (const [at, chip] of (await chips.all()).entries()) {
-      await expect(chip).toHaveAttribute("href", links[at]!.url)
-      await expect(chip).toHaveAttribute("target", "_blank")
-      await expect(chip).toHaveAttribute("rel", "noopener noreferrer")
-    }
+    await expect(card(page)).toContainText("Click or press O for all of it")
+    // It is only there to be read.
+    await expect(card(page).locator("a, button")).toHaveCount(0)
 
-    // The question and its answers are never under it.
-    await still(page)
-    const [over, row] = [(await card(page).boundingBox())!, (await question(page, id).boundingBox())!]
-    expect(over.y + over.height <= row.y || over.y >= row.y + row.height, "it is beside the question").toBe(true)
-    expect(over.y).toBeGreaterThanOrEqual(0)
-    expect(over.y + over.height).toBeLessThanOrEqual(page.viewportSize()!.height)
-
-    // The way there is a part of it, and so is all of the question.
-    const isAbove = over.y < row.y
-    await page.mouse.move(words.x + 40, isAbove ? over.y + over.height - 10 : over.y + 10, { steps: 8 })
-    await page.waitForTimeout(500)
+    // It stays while the mouse is on its way to the answers, and is gone as soon as that is somewhere else.
+    await button(question(page, id), "Agree").hover()
+    await page.waitForTimeout(300)
     await expect(card(page)).toBeVisible()
+    await rest(page, next)
+    await expect(question(page, next)).toHaveAttribute("data-current")
+    await expect(card(page)).not.toContainText(plain(about))
     await page.mouse.move(2, 5, { steps: 3 })
     await expect(card(page)).toHaveCount(0)
+  })
+
+  test("it is never in the way: a mouse goes right through it, on to the next question", async ({ page }) => {
+    await page.goto("/t/protecting-democracy?show=all")
+    await still(page)
+    const [first, second, third] = (await idsOf(rows(page))) as [string, string, string]
+    await rest(page, first)
+    await expect(card(page)).toContainText(plain(backgroundOf(first).about))
+    await still(page)
+    // There is no room above the first one, so it covers those that come next.
+    const over = (await card(page).boundingBox())!
+    for (const id of [second, third]) {
+      const { y, height } = (await question(page, id).boundingBox())!
+      expect([over.y < y + height, over.y + over.height > y], "it covers it").toEqual([true, true])
+    }
+    await rest(page, second)
+    await expect(question(page, second)).toHaveAttribute("data-current")
+    await expect(card(page)).toContainText(plain(backgroundOf(second).about))
+    // A click goes to whatever is below it as well.
+    const { x, y } = await rest(page, third)
+    await page.mouse.click(x, y)
+    await expect(page).toHaveURL(`/q/${third}`)
+  })
+
+  test("all of it is there at once, beside its question, wherever that is and however low the window", async ({
+    page,
+  }) => {
+    for (const [width, height] of [
+      [1440, 900],
+      [1280, 720],
+      [1280, 600],
+      [1024, 700],
+    ] as const) {
+      await page.setViewportSize({ width, height })
+      await page.goto("/t/climate-action?show=all")
+      await still(page)
+      const ids = await idsOf(rows(page))
+      for (const id of [ids[0]!, ids[4]!, ids[7]!]) {
+        await question(page, id).evaluate((row) => row.scrollIntoView({ block: "center" }))
+        await rest(page, id)
+        await expect(card(page)).toContainText(plain(backgroundOf(id).about))
+        await still(page)
+        const [over, row] = [(await card(page).boundingBox())!, (await question(page, id).boundingBox())!]
+        expect(over.y + over.height <= row.y || over.y >= row.y + row.height, "it is beside the question").toBe(true)
+        expect(over.y).toBeGreaterThanOrEqual(0)
+        expect(over.x + over.width).toBeLessThanOrEqual(width)
+        expect(over.y + over.height).toBeLessThanOrEqual(height)
+        // Right in the middle of a low window it may leave out who says so, but nothing else.
+        const mayBeHidden = height < 720 ? "li" : ""
+        const [hidden, clipped] = await card(page).evaluate(
+          (it, mayBeHidden) => [
+            [...it.querySelectorAll("p, li")]
+              .filter((each) => each.getClientRects().length === 0 && !(mayBeHidden && each.matches(mayBeHidden)))
+              .map((each) => each.textContent),
+            it.scrollHeight - it.clientHeight,
+          ],
+          mayBeHidden,
+        )
+        expect([hidden, clipped]).toEqual([[], 0])
+        await page.mouse.move(2, 5)
+        await expect(card(page)).toHaveCount(0)
+      }
+    }
   })
 
   test("it does not get in the way of an answer, and Escape sends away the card and nothing else", async ({ page }) => {
@@ -154,20 +211,17 @@ test.describe("with a keyboard", () => {
     await rows(page).first().waitFor()
     const [first, second, third] = (await idsOf(rows(page))) as [string, string, string]
     await page.keyboard.press("i")
-    await expect(card(page)).toContainText(written(backgroundOf(first).about))
+    await expect(card(page)).toContainText(plain(backgroundOf(first).about))
     // It does not come up where the focus is, so whoever listens is told.
     await expect(page.locator("p[aria-live=polite]")).toContainText(plain(backgroundOf(first).about))
     await page.keyboard.press("j")
-    await expect(card(page)).toContainText(written(backgroundOf(second).about))
+    await expect(card(page)).toContainText(plain(backgroundOf(second).about))
     await expect(card(page)).toHaveCount(1)
     // An answer leads on to the next one as well.
     await page.keyboard.press("a")
     await expect(button(question(page, second), "Agree")).toHaveAttribute("aria-pressed", "true")
-    await expect(card(page)).toContainText(written(backgroundOf(third).about))
+    await expect(card(page)).toContainText(plain(backgroundOf(third).about))
 
-    // The links are one key away, and from there it goes back to the question.
-    await page.keyboard.press("Tab")
-    await expect(card(page).getByRole("link").first()).toBeFocused()
     await page.keyboard.press("Escape")
     await expect(card(page)).toHaveCount(0)
     await expect(question(page, third).getByRole("heading").getByRole("link")).toBeFocused()
@@ -175,6 +229,18 @@ test.describe("with a keyboard", () => {
     await expect(card(page)).toBeVisible()
     await page.keyboard.press("i")
     await expect(card(page)).toHaveCount(0)
+
+    // It only goes along with the keys. Whoever takes the mouse wants to go on without it.
+    await page.keyboard.press("i")
+    await expect(card(page)).toBeVisible()
+    const { x, y } = (await question(page, first).boundingBox())!
+    await page.mouse.move(x + 4, y + 4)
+    await page.mouse.move(x + 6, y + 24, { steps: 3 })
+    await expect(question(page, first)).toHaveAttribute("data-current")
+    await expect(card(page)).toHaveCount(0)
+    await page.keyboard.press("j")
+    await page.keyboard.press("j")
+    await expect(question(page, third)).toHaveAttribute("data-current")
 
     // On its own page, all of it is there already, and I leads to it.
     await page.keyboard.press("o")
@@ -193,7 +259,7 @@ test.describe("with a keyboard", () => {
     await page.keyboard.press("i")
     for (const [at, id] of ids.entries()) {
       if (at > 0) await page.keyboard.press("j")
-      await expect(card(page).locator(".about")).toHaveText(written(backgroundOf(id).about))
+      await expect(card(page).locator(".about")).toHaveText(plain(backgroundOf(id).about))
       await expect(card(page).locator(".about")).toHaveCount(1)
     }
   })
@@ -241,6 +307,8 @@ test.describe("with a finger", () => {
       await look(page)
       await press(sheet(page).getByRole("button", { name: "Close" }))
       await expect(sheet(page)).toHaveCount(0)
+      // Whoever listens to the page goes on where they were.
+      await expect(sign(row)).toBeFocused()
 
       // The next one says what belongs to that one.
       await reach(question(page, first))
@@ -256,6 +324,41 @@ test.describe("with a finger", () => {
       await expect(page.getByRole("region", { name: "1 post on Bluesky" })).toBeInViewport()
     })
   }
+})
+
+test.describe("with a finger on a large screen", () => {
+  test.use({ hasTouch: true, viewport: { width: 1180, height: 820 } })
+  test.skip(({ isMobile }) => isMobile, "a phone has a small one")
+
+  test("all of it comes up in the middle, and stays there if the screen is turned", async ({ page }) => {
+    await page.goto("/t/water")
+    await still(page)
+    const id = (await idsOf(rows(page)))[2]!
+    const { about, facts, links } = backgroundOf(id)
+    const row = question(page, id)
+    await row.getByRole("heading").tap()
+    await expect(row).toHaveAttribute("data-current")
+    // A finger that rests on the words has not asked for anything.
+    await expect(card(page)).toHaveCount(0)
+    await look(page)
+    await sign(row).tap()
+    await expect(sheet(page)).toContainText(written(about))
+    await expect(sheet(page)).toContainText(written(facts))
+    await expect(sheet(page).locator(".links a")).toHaveCount(links.length)
+    await expect(card(page)).toHaveCount(0)
+    await still(page)
+    const box = (await sheet(page).boundingBox())!
+    expect(Math.abs(box.x + box.width / 2 - 590)).toBeLessThan(2)
+    expect([box.y >= 0, box.y + box.height <= 820]).toEqual([true, true])
+
+    await page.setViewportSize({ width: 820, height: 1180 })
+    await still(page)
+    await expect(sheet(page)).toContainText(written(about))
+    await page.setViewportSize({ width: 1180, height: 820 })
+    await sheet(page).getByRole("button", { name: "Close" }).tap()
+    await expect(sheet(page)).toHaveCount(0)
+    await expect(sign(row)).toBeFocused()
+  })
 })
 
 test("on its own page there is all of it, and every number leads to where it is from", async ({ page }) => {
@@ -360,7 +463,10 @@ test.describe("for whoever is not signed in", () => {
     const [, id] = (await idsOf(rows(page))) as [string, string]
     await reach(row)
     await press(sign(row))
-    await expect(isMobile ? sheet(page) : card(page)).toContainText(written(backgroundOf(id).about))
+    const { about } = backgroundOf(id)
+    await (isMobile
+      ? expect(sheet(page)).toContainText(written(about))
+      : expect(card(page)).toContainText(plain(about)))
     await page.goto(`/q/${id}`)
     await expect(page.getByRole("region", { name: "Background" })).toContainText(written(backgroundOf(id).facts))
   })

@@ -1,23 +1,24 @@
 import { Dialog } from "@base-ui/react/dialog"
 import { ArrowRight, ArrowUpRight, MessageCircle, X } from "lucide-react"
-import { Fragment, useEffect, useLayoutEffect, useRef } from "react"
-import { Chip, Cited, Everything, Part, Sides, Unknown } from "@/components/background"
+import { useEffect, useLayoutEffect, useRef } from "react"
+import { Everything, From, Part, Sides, Unknown, whyUnknown } from "@/components/background"
 import { Keys } from "@/components/kbd"
 import { Out } from "@/components/talk"
 import { Button } from "@/components/ui/button"
-import { focusOn } from "@/lib/answering"
 import { composerFor } from "@/lib/bluesky"
 import { plain } from "@/lib/citing"
+import { isWide } from "@/lib/cursor"
 import { play, still } from "@/lib/motion"
 import { say } from "@/lib/notice"
 import { plural } from "@/lib/numbers"
 import { depthOf, placeOf } from "@/lib/parts"
-import { close, isSheet, type Peek as Peeking, peek } from "@/lib/peek"
+import { close, isAsked, isSheet, type Peek as Peeking, peek } from "@/lib/peek"
 import { type Look, useComing, usePresence } from "@/lib/presence"
 import { usePullDown } from "@/lib/pull-down"
 import { cover, Link, usePlace } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
 import { useBackground, useQuestion, useView } from "@/sync/client"
+import type { Background } from "../../shared/background.ts"
 
 /** What there is to know about a question, beside the question. When it comes and goes is told in src/lib/peek.ts. */
 export function Peek() {
@@ -34,9 +35,11 @@ export function Peek() {
   )
 }
 
-/** Between the card and the edge of the screen, and between the card and its question, in pixels. */
+/** Between the card and the edges of the window, and between the card and its question, in pixels. */
 const MARGIN = 8
 const GAP = 6
+/** Wide rather than high, so that there is room for all of it, and that it covers only a few questions. In pixels. */
+const WIDEST = 960
 /** From one question to the next, the card goes along. Any further, in pixels, and it is there at once. */
 const BESIDE = 160
 
@@ -44,6 +47,8 @@ interface Spot {
   left: number
   top: number
   isAbove: boolean
+  /** There is no room beside its question, so it covers some of it. */
+  covers?: true
 }
 
 function Card({ now }: { now: Peeking | null }) {
@@ -62,8 +67,10 @@ function Card({ now }: { now: Peeking | null }) {
     if (now && !question) close()
     if (!question || !place.current || !card.current) return
     const before = spot.current
-    spot.current = findPlace(question, card.current)
-    const { left, top, isAbove } = spot.current
+    spot.current = findPlace(question, place.current, card.current)
+    const { left, top, isAbove, covers } = spot.current
+    // Nobody has asked for it, and it would lie over the very words that they are reading.
+    if (covers && !isAsked(now)) close()
     Object.assign(place.current.style, { left: `${left}px`, top: `${top}px` })
     place.current.toggleAttribute("data-above", isAbove)
     still(place.current)
@@ -84,93 +91,78 @@ function Card({ now }: { now: Peeking | null }) {
     if (!present) spot.current = null
   }, [present])
 
-  // Whoever listens to the page has to be told, because it has not come up where they are.
-  const spoken = now?.by === "keys" ? background : undefined
+  // Whoever listens to the page has to be told what they have asked for, because it has not come up where they are.
+  const aloud = now === null || !isAsked(now) ? "" : background ? inShort(background) : whyUnknown(state)
   useEffect(() => {
-    if (spoken) say(plain(`${spoken.about} Why people agree: ${spoken.agree} Why people disagree: ${spoken.disagree}`))
-  }, [spoken])
-  // The focus goes back to the question if it was in here.
-  const shown = now !== null
-  useLayoutEffect(() => {
-    const question = placeOf(last.current?.id ?? "")
-    if (!shown && question && document.activeElement?.closest(".peek")) focusOn(question)
-  }, [shown])
+    if (aloud) say(aloud)
+  }, [aloud])
 
   if (!present) return null
   return (
-    <div ref={place} className="peek" inert={!shown}>
+    <div ref={place} className="peek">
       <aside ref={card} aria-label="Background" className="floating" data-by={by}>
-        {background ? (
-          // A browser that translates the page takes the words apart. So those of another question are not put into them.
-          <Fragment key={id}>
-            <p className="about">
-              <Cited text={background.about} links={background.links} />
-            </p>
-            <Sides background={background} />
-            <Part title="Where it comes from">
-              <p>
-                <Cited text={background.origin} links={background.links} />
-              </p>
-            </Part>
-          </Fragment>
-        ) : (
-          <Unknown state={state} />
-        )}
-        {background && (
-          <div className="peek-links">
-            {background.links.slice(0, 4).map((source) => (
-              <Chip key={source.url} source={source} />
-            ))}
-          </div>
-        )}
-        <div className="peek-foot">
-          <p>{background && "Researched and written by AI. It can be wrong."}</p>
-          <More id={id} />
-        </div>
+        {/* A browser that translates the page takes the words apart. So those of another question are not put into them. */}
+        {background ? <Summary key={id} id={id} background={background} /> : <Unknown state={state} />}
       </aside>
     </div>
   )
 }
 
+const inShort = ({ about, agree, disagree }: Background): string =>
+  plain(`${about} Why people agree: ${agree} Why people disagree: ${disagree}`)
+
+/** Nobody can press anything on the card, so the numbers that lead to the sources are left out, and those are named. */
+function Summary({ id, background }: { id: string; background: Background }) {
+  const { about, agree, disagree, origin, links } = background
+  const { posts } = useView(id)
+  return (
+    <>
+      <p className="about">{plain(about)}</p>
+      <div className="columns">
+        <Sides background={{ ...background, agree: plain(agree), disagree: plain(disagree) }} />
+        <Part title="Where it comes from" className="origin">
+          <p>{plain(origin)}</p>
+        </Part>
+      </div>
+      <footer>
+        <From links={links} />
+        <div className="foot">
+          <p>Researched and written by AI. It can be wrong.</p>
+          {/* In a narrow window, a click on a question only shows its answers at first. */}
+          <p className="max-lg:hidden">
+            Click or press <Keys of={["O"]} /> for all of it
+            {posts > 0 && ` and ${plural(posts, "post")} on Bluesky`}
+          </p>
+        </div>
+      </footer>
+    </>
+  )
+}
+
+/** What the card leaves out if the window is so low that there is no room for all of it: the sources first. */
+const LESS = ["", "from", "origin"]
+
 /**
- * Above the question, because whoever goes through a list goes down. Without enough room there, it is below. The
- * question itself and its answers are never covered.
+ * Above the question, because whoever goes through a list goes down. Without enough room there, it is below. Whatever
+ * is on the card can be seen at once. The mouse goes right through it, so nobody could scroll there.
  */
-function findPlace(question: HTMLElement, card: HTMLElement): Spot {
-  card.style.removeProperty("max-height")
-  const { offsetWidth: width, offsetHeight: height } = card
+function findPlace(question: HTMLElement, place: HTMLElement, card: HTMLElement): Spot {
+  const words = question.querySelector("h3")?.getBoundingClientRect() ?? question.getBoundingClientRect()
+  // Its words begin where those of the question do.
+  const left = Math.max(MARGIN, words.left - Number.parseFloat(getComputedStyle(card).paddingLeft))
+  place.style.width = `${Math.min(WIDEST, innerWidth - left - 2 * MARGIN)}px`
   // Once it has got there, if the list is still on its way.
   const top = depthOf(question) - scrollY
   const bottom = top + question.offsetHeight
   const room = { above: top - GAP - MARGIN, below: innerHeight - bottom - GAP - MARGIN }
-  const isAbove = room.above >= height || (room.below < height && room.above > room.below)
-  const high = Math.min(height, Math.max(isAbove ? room.above : room.below, 120))
-  if (high < height) card.style.maxHeight = `${high}px`
-  const words = question.querySelector("h3")?.getBoundingClientRect() ?? question.getBoundingClientRect()
-  // Its words begin where those of the question do.
-  const inset = Number.parseFloat(getComputedStyle(card).paddingLeft)
-  const left = Math.max(MARGIN, Math.min(words.left - inset, innerWidth - width - MARGIN))
-  // The gap is a part of it, so that a mouse on its way there does not leave.
-  return { left, top: isAbove ? top - GAP - high : bottom, isAbove }
-}
-
-/** The way to everything else about a question, and to what people say about it. */
-function More({ id }: { id: string }) {
-  const { posts } = useView(id)
-  return (
-    <span className="-mr-2 ml-auto flex flex-none items-center gap-1">
-      {posts > 0 && (
-        <Link to={`/q/${id}#talk`} className="chip-link">
-          <MessageCircle strokeWidth={1.75} aria-hidden />
-          <span>{plural(posts, "post")}</span>
-        </Link>
-      )}
-      <Link to={`/q/${id}`} className="chip-link" data-plain>
-        More
-        <Keys of={["O"]} className="max-lg:hidden pointer-coarse:hidden" />
-      </Link>
-    </span>
-  )
+  for (const less of LESS) {
+    card.dataset.without = less
+    const height = card.offsetHeight
+    if (height <= room.above) return { left, top: top - GAP - height, isAbove: true }
+    if (height <= room.below) return { left, top: bottom + GAP, isAbove: false }
+  }
+  const isAbove = room.above > room.below
+  return { left, top: isAbove ? MARGIN : innerHeight - card.offsetHeight - MARGIN, isAbove, covers: true }
 }
 
 const ON = "mt-4 -mb-1 flex min-h-11 items-center gap-2 text-sm font-medium outline-none"
@@ -179,8 +171,17 @@ const ARROW = "ml-auto size-4 text-muted-foreground"
 
 const VEIL: Look = { opacity: (out) => 1 - out }
 const SHEET: Look = { transform: (out) => `translateY(${out * 100}%)` }
+const CARD: Look = {
+  opacity: (out) => 1 - out,
+  transform: (out) => `translateY(${out * 8}px) scale(${1 - out * 0.03})`,
+}
 
-/** On a small screen, all of it comes up from below. */
+/** What has the focus. Safari does not put it on a button that is pressed, but leaves it on the page as a whole. */
+const whereFrom = (id: string): Element | null =>
+  (document.activeElement?.matches("body, main") && placeOf(id)?.querySelector("[data-sign=background]")) ||
+  document.activeElement
+
+/** For a finger, all of it comes up from below. */
 function Sheet({ id }: { id: string | null }) {
   const shown = id !== null
   useEffect(() => (shown ? cover(close) : undefined), [shown])
@@ -201,14 +202,22 @@ function Pages({ id }: { id: string | null }) {
   const about = last.current ?? ""
   const question = useQuestion(about)
   const { posts } = useView(about)
-  const from = usePullDown({ sheet, veil, shown, close })
-  const way = { coming: "glide", going: "swift", from } as const
+  // On a large screen it is in the middle, and has not come from below.
+  const wide = isWide()
+  const from = usePullDown({ sheet, veil, shown: shown && !wide, close })
+  const way = wide ? {} : ({ coming: "glide", going: "swift", from } as const)
   useComing(shown, veil, VEIL, way)
-  useComing(shown, sheet, SHEET, way)
+  useComing(shown, sheet, wide ? CARD : SHEET, way)
+  const before = useRef<Element | null>(null)
+  useLayoutEffect(() => {
+    if (shown) before.current = whereFrom(id)
+    else if (before.current instanceof HTMLElement) before.current.focus({ preventScroll: true })
+  }, [shown, id])
   return (
     <>
       <Dialog.Backdrop ref={veil} className="veil" />
-      <Dialog.Popup ref={sheet} initialFocus={sheet} className="floating sheet">
+      {/* By then the focus is where it was, unless a link has led to another page, which takes care of it by itself. */}
+      <Dialog.Popup ref={sheet} initialFocus={sheet} finalFocus={false} className="floating sheet" data-wide>
         <Dialog.Title className="pr-10 text-lg leading-6 font-semibold text-pretty">{question?.body}</Dialog.Title>
         <Dialog.Close
           render={<Button variant="ghost" size="icon-lg" aria-label="Close" />}

@@ -129,5 +129,10 @@
       border-radius: 0.75rem;
       box-shadow: var(--floating-edge);
     }
+    /* There is something to read on it. */
+    .sheet[data-wide] {
+      width: min(40rem, calc(100vw - 1.5rem));
+      max-width: none;
+    }
   }
 }

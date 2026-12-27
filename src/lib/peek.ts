@@ -9,18 +9,21 @@ import { sitting } from "./sitting"
 import { openQuestions } from "./texts"
 
 /**
- * What there is to know about a question comes up beside it, so that nobody has to leave the list for it: on a card,
- * for a mouse that rests on its words and for the key I, and on a sheet, for a finger on a small screen.
+ * What there is to know about a question comes up beside it, so that nobody has to leave the list for it. For a mouse
+ * and for the keys it is a card, which is only there to be read. It never gets in the way: the mouse goes right through
+ * it, and as soon as that is on another question, the card is gone. For a finger it is a sheet, with all that the
+ * question's own page has as well.
  */
 export interface Peek {
   id: string
-  /** A card for the mouse is gone once that moves on. One for the keys goes along to the next question. */
-  by: "mouse" | "keys" | "hand"
+  /** A mouse that rests on the words, the sign beside them, the key I, or a finger. */
+  by: "mouse" | "sign" | "keys" | "hand"
 }
 export const peek = new Signal<Peek | null>(null)
 
-/** On a small screen there is no room beside a question for whoever taps. */
-export const isSheet = ({ by }: Peek): boolean => by === "hand" && !isWide()
+export const isSheet = ({ by }: Peek): boolean => by === "hand"
+/** Whoever has only come to rest on the words has not asked for anything. */
+export const isAsked = ({ by }: Peek): boolean => by !== "mouse"
 /** Nobody has looked into the questions that visitors ask, nor into some of the others yet. */
 export const hasBackground = (id: string): boolean => !askedByVisitor(id) && !openQuestions.has(id)
 
@@ -28,8 +31,6 @@ export const hasBackground = (id: string): boolean => !askedByVisitor(id) && !op
 const REST_MS = 450
 /** No hand is quite still. In pixels. */
 const STILL = 5
-/** On its way from the question to its card, a mouse may cut a corner. */
-const GRACE_MS = 240
 /** Nobody has seen yet that it is there. Whoever taps on its sign by then wants to see it, or has tapped twice. */
 const UNSEEN_MS = 400
 
@@ -38,7 +39,6 @@ let resting: { id: string; x: number; y: number } | null = null
 /** Its card has just been sent away, and the mouse is still on its words. That is no reason to bring it back. */
 let spent: string | null = null
 let rest = 0
-let leave = 0
 let shownAt = Number.NEGATIVE_INFINITY
 
 export function listenToRest(): void {
@@ -48,8 +48,10 @@ export function listenToRest(): void {
   addEventListener("pointerdown", pressed, passive)
   addEventListener("scroll", scrolled, passive)
   addEventListener("keydown", typed, true)
-  addEventListener("resize", () => peek.get() && !isSheet(peek.get()!) && close())
-  document.documentElement.addEventListener("pointerleave", () => peek.get()?.by === "mouse" && closeSoon())
+  addEventListener("resize", () => peek.get()?.by !== "hand" && close())
+  document.documentElement.addEventListener("pointerleave", () => {
+    if (["mouse", "sign"].includes(peek.get()?.by ?? "")) close()
+  })
   peek.watch(goAlong)
 }
 
@@ -59,19 +61,16 @@ export function toggle(id: string): void {
   else show(id, "keys")
 }
 
-/** For the sign beside a question. */
+/** For the sign beside a question. In a small window there is hardly any room for a card, so there it is a sheet too. */
 export function tap(id: string): void {
-  if (peek.get()?.id !== id) show(id, !isWide() || lastInput() === "touch" ? "hand" : (lastInput() as "mouse" | "keys"))
+  const input = lastInput()
+  if (peek.get()?.id !== id) show(id, input === "touch" || !isWide() ? "hand" : input === "keys" ? "keys" : "sign")
   else if (performance.now() - shownAt > UNSEEN_MS) dismiss()
 }
 
-export function close(): void {
-  stay()
-  peek.set(null)
-}
+export const close = (): void => peek.set(null)
 
 function show(id: string, by: Peek["by"]): void {
-  stay()
   forget()
   void backgrounds.look(id)
   shownAt = performance.now()
@@ -85,7 +84,6 @@ function dismiss(): void {
 
 const questionAt = (target: Element | null): string | null =>
   target?.closest<HTMLElement>("[data-question]")?.dataset.question ?? null
-const isInside = (target: EventTarget | null): boolean => target instanceof Element && target.closest(".peek") !== null
 
 /** The question on whose words the mouse is. On a wide screen their link covers the whole line, so that is not enough. */
 function wordsAt(target: Element | null, { x, y }: { x: number; y: number }): string | null {
@@ -104,8 +102,7 @@ function moved({ pointerType, buttons, clientX: x, clientY: y, target }: Pointer
   mouse = { x, y }
   const open = peek.get()
   if (open && isSheet(open)) return
-  if (open && (isInside(target) || questionAt(target as Element) === open.id)) stay()
-  else if (open) closeSoon()
+  if (open && questionAt(target as Element) !== open.id) close()
 
   const id = buttons === 0 ? wordsAt(target as Element, mouse) : null
   if (id !== spent) spent = null
@@ -132,27 +129,17 @@ function forget(): void {
   resting = null
 }
 
-function stay(): void {
-  clearTimeout(leave)
-  leave = 0
-}
-
-function closeSoon(): void {
-  leave ||= window.setTimeout(close, GRACE_MS)
-}
-
 function pressed({ target }: PointerEvent): void {
   forget()
   spent = questionAt(target as Element)
   const open = peek.get()
-  if (!open || isSheet(open) || isInside(target)) return
+  if (!open || isSheet(open)) return
   // The sign beside it sends it away by itself.
-  if (questionAt(target as Element) === open.id && (target as Element).closest("[data-sign=background]")) return
+  if (spent === open.id && (target as Element).closest("[data-sign=background]")) return
   close()
 }
 
-function scrolled({ target }: Event): void {
-  if (isInside(target)) return
+function scrolled(): void {
   forget()
   const open = peek.get()
   if (!open || isSheet(open)) return
@@ -166,24 +153,17 @@ const HELD = ["Shift", "Meta", "Control", "Alt"]
 function typed(event: KeyboardEvent): void {
   forget()
   const open = peek.get()
-  // Whoever holds one of these down may want to copy something.
+  // Whoever holds one of these down may want to take a picture of it.
   if (!open || isSheet(open) || HELD.includes(event.key) || event.metaKey || event.ctrlKey) return
   if (event.key === "Escape") {
     // It sends away this card, and nothing else.
     event.preventDefault()
     event.stopPropagation()
     dismiss()
-    return
-  }
-  if (isInside(event.target)) return
-  const link = open.by === "keys" && document.querySelector<HTMLElement>(".peek a")
-  if (event.key === "Tab" && !event.shiftKey && link) {
-    event.preventDefault()
-    link.focus()
   } else if (open.by !== "keys") close()
 }
 
-/** Whoever goes on to another question with the keys gets to see what there is to know about that one. */
+/** Whoever goes on to another question with the keys gets to see what there is to know about that one as well. */
 let unwatch = (): void => {}
 function goAlong(): void {
   unwatch()
@@ -194,6 +174,6 @@ function catchUp(): void {
   const open = peek.get()
   if (!open || cursor.id === open.id) return
   // By now the list has taken its new place.
-  if (open.by === "keys" && cursor.id !== null) show(cursor.id, "keys")
+  if (open.by === "keys" && lastInput() === "keys" && cursor.id !== null) show(cursor.id, "keys")
   else close()
 }

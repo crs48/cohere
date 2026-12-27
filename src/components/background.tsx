@@ -89,14 +89,21 @@ export function Sides({ background: { agree, disagree, links } }: { background: 
   )
 }
 
-/** Where to read on, in a few words. */
-export function Chip({ source: { kind, title, url, from } }: { source: Source }) {
-  const [Icon, name] = KINDS[kind]
+/** Who says so, each of them once. */
+export function From({ links }: { links: Source[] }) {
+  const kinds = new Map(links.map(({ from, kind }) => [from, kind]))
   return (
-    <a href={url} {...AWAY} className="chip-link" aria-label={`${name}: ${title}, ${from}`} data-tip={title}>
-      <Icon strokeWidth={1.75} aria-hidden />
-      <span className="truncate">{from}</span>
-    </a>
+    <ul className="from" aria-label="Sources">
+      {[...kinds].map(([from, kind]) => {
+        const [Icon] = KINDS[kind]
+        return (
+          <li key={from}>
+            <Icon strokeWidth={1.75} aria-hidden />
+            {from}
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -157,6 +164,14 @@ export function Everything({ id, className }: { id: string; className?: string }
   )
 }
 
+const WHY_UNKNOWN: Record<Known["state"], string> = {
+  loading: "",
+  ready: "",
+  none: "Nobody has looked into this question yet.",
+  offline: "This can’t be loaded right now. It comes up by itself once there is a connection.",
+}
+export const whyUnknown = (state: Known["state"]): string => WHY_UNKNOWN[state]
+
 export function Unknown({ state, className }: { state: Known["state"]; className?: string }) {
   if (state === "loading") {
     return (
@@ -167,11 +182,5 @@ export function Unknown({ state, className }: { state: Known["state"]; className
       </div>
     )
   }
-  return (
-    <p className={cn("text-sm text-pretty text-muted-foreground lg:text-2sm", className)}>
-      {state === "offline"
-        ? "This can’t be loaded right now. It comes up by itself once there is a connection."
-        : "Nobody has looked into this question yet."}
-    </p>
-  )
+  return <p className={cn("text-sm text-pretty text-muted-foreground lg:text-2sm", className)}>{whyUnknown(state)}</p>
 }

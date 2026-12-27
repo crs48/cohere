@@ -1,6 +1,7 @@
 import { BookOpen } from "lucide-react"
-import { hasBackground, tap } from "@/lib/peek"
+import { hasBackground, peek, tap } from "@/lib/peek"
 import { openUp, pullOut } from "@/lib/pull-out"
+import { useSignal } from "@/lib/signal"
 import { cn } from "@/lib/utils"
 
 /** Something has dropped into still water. What has dropped can be pulled out again. */
@@ -18,22 +19,25 @@ export const Drop = () => (
  */
 export const Unsure = ({ id }: { id: string }) => (
   <div className="signs">
-    {hasBackground(id) && (
-      <button
-        type="button"
-        className="sign"
-        data-sign="background"
-        aria-label="Background"
-        data-tip="Background"
-        data-tip-above
-        data-keys="I"
-        onClick={() => tap(id)}
-      >
-        <BookOpen className="size-(--sign)" strokeWidth={1.75} aria-hidden />
-      </button>
-    )}
+    {hasBackground(id) && <BackgroundSign id={id} />}
     <SitSign id={id} />
   </div>
+)
+
+const BackgroundSign = ({ id }: { id: string }) => (
+  <button
+    type="button"
+    className="sign"
+    data-sign="background"
+    aria-label="Background"
+    aria-expanded={useSignal(peek)?.id === id}
+    data-tip="Background"
+    data-tip-above
+    data-keys="I"
+    onClick={() => tap(id)}
+  >
+    <BookOpen className="size-(--sign)" strokeWidth={1.75} aria-hidden />
+  </button>
 )
 
 /** A tap on it asks how long you would like to sit with this question. Whoever pulls it out has said so by the time they let go. */

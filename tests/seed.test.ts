@@ -43,6 +43,9 @@ test("every starter question follows the rules everybody else has to follow", as
   assert.equal(new Set(questions.map((q) => q.id)).size, questions.length)
 })
 
+/** So many letters there is room for on the card beside a question. What is known has a place only on its own page. */
+const ROOM = { about: 270, agree: 245, disagree: 245, origin: 330, facts: 500 }
+
 test("whatever it says about a starter question is complete, and every number in it leads somewhere", async () => {
   const kinds: Record<SourceKind, true> = {
     wiki: true,
@@ -69,6 +72,9 @@ test("whatever it says about a starter question is complete, and every number in
       assert.deepEqual(Object.keys(about).sort(), ["about", "agree", "disagree", "facts", "origin"], id)
       for (const [name, text] of Object.entries(about)) {
         assert.ok(text.trim() === text && text.length >= 40 && text.length <= 600, `${id}: how long ${name} is`)
+        // The card beside a question shows all of it at once, and nobody can scroll there (see src/components/peek.tsx).
+        const { length } = text.replace(/\[\d+\]/g, "")
+        assert.ok(length <= ROOM[name as keyof typeof ROOM], `${id}: ${name} has ${length} letters`)
         for (const [mark, number] of text.matchAll(/\[(\d+)\]/g))
           assert.ok(links[Number(number) - 1], `${id}: ${mark} in ${name} leads nowhere`)
       }
