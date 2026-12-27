@@ -80,6 +80,9 @@ function readDraft(): Draft | null {
   }
 }
 
+/** Whether something that somebody was writing is still kept here. */
+export const hasDraft = (): boolean => Boolean(readDraft()?.text?.trim())
+
 /** Whoever leaves for Bluesky comes back to the same address, but not to the same place in the history. */
 export function moveDraft(place: string): void {
   const draft = readDraft()

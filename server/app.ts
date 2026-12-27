@@ -5,13 +5,14 @@ import { serveStatic } from "@hono/node-server/serve-static"
 import { type Context, Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { compress } from "hono/compress"
+import { getCookie } from "hono/cookie"
 import { HTTPException } from "hono/http-exception"
 import { secureHeaders } from "hono/secure-headers"
 import type { Background, BackgroundsResponse } from "../shared/background.ts"
 import type { CircleResponse, PeopleResponse, Profile } from "../shared/people.ts"
-import { HOME_HEADER, type Me, PROTOCOL, PROTOCOL_HEADER, type SyncResponse } from "../shared/protocol.ts"
+import { HOME_HEADER, type Me, PROTOCOL, PROTOCOL_HEADER, type SyncResponse, WHO_COOKIE } from "../shared/protocol.ts"
 import { createBackgrounds } from "./backgrounds.ts"
-import { countBefore, forgetBefore } from "./before.ts"
+import { countBefore, forgetBefore, hasOldKey } from "./before.ts"
 import type { Bluesky } from "./bluesky.ts"
 import { createPeople, readCircle } from "./circle.ts"
 import { createConversations } from "./conversation.ts"
@@ -136,6 +137,11 @@ export function createApp(options: AppOptions) {
     const { host } = new URL(c.req.url)
     return others.includes(host) && host !== new URL(origin()).host ? origin() : null
   }
+  /**
+   * Whether this browser may have something of its own here: it is signed in, or has answers from before there were
+   * accounts. It is given its page under whatever name it asks for it, and the page goes once nothing stays behind.
+   */
+  const known = (c: Context): boolean => Boolean(getCookie(c, WHO_COOKIE)) || hasOldKey(c)
   // A page that is still open under the old name keeps working there, and hears with every answer where to go.
   app.use("/api/*", async (c, next) => {
     await next()
@@ -350,10 +356,11 @@ export function createApp(options: AppOptions) {
      */
     const page = (render: (c: Context, reader: Reader) => Promise<Response>) => async (c: Context) => {
       const home = elsewhere(c)
-      if (home) {
+      if (home && !known(c)) {
         const { pathname, search } = new URL(c.req.url)
         // Not for good. A browser that knows a move by heart never asks again, whatever becomes of the old name.
-        c.header("Cache-Control", "public, max-age=3600")
+        // And for this browser only: another one may have something here, and is then given its page.
+        c.header("Cache-Control", "private, max-age=3600")
         return c.redirect(home + pathname + search, 308)
       }
       if (!work.take(caller(c))) return pages.shell(c)

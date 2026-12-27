@@ -5,7 +5,7 @@ import { join } from "node:path"
 import { after, before, test } from "node:test"
 import { brotliDecompressSync } from "node:zlib"
 import { connect } from "../server/db.ts"
-import { HOME_HEADER, PROTOCOL, type SyncResponse } from "../shared/protocol.ts"
+import { HOME_HEADER, PROTOCOL, type SyncResponse, WHO_COOKIE } from "../shared/protocol.ts"
 import { addQuestions, handleOf, newDid, newQuestion, ORIGIN, person, startServer, type TestServer } from "./helpers.ts"
 
 let server: TestServer
@@ -344,7 +344,7 @@ test("under another of its names the site sends pages on, and tells a page that 
   for (const path of ["/", "/topics?sort=new", `/q/${id}`, "/t/nothing", "/u/did:plc:somebody", "/privacy"]) {
     const sent = await moved.request(`https://old.cohere.test${path}`)
     assert.deepEqual([sent.status, sent.headers.get("location")], [308, ORIGIN + path], path)
-    assert.equal(sent.headers.get("cache-control"), "public, max-age=3600", "not for good")
+    assert.equal(sent.headers.get("cache-control"), "private, max-age=3600", "not for good, and for nobody else")
   }
   // What the copy of the app in a browser is made of stays where it is. Sent elsewhere, it could never be renewed,
   // and the page it opens would never hear that the site has moved.
@@ -352,6 +352,12 @@ test("under another of its names the site sends pages on, and tells a page that 
     assert.equal((await moved.request(`https://www.cohere.test${path}`)).status, 200, path)
   for (const path of ["/api/sync", "/api/nothing"])
     assert.equal((await moved.request(`https://old.cohere.test${path}`)).headers.get(HOME_HEADER), ORIGIN, path)
+
+  // Whoever may have something of their own here is given the page. It goes by itself once nothing stays behind.
+  for (const cookie of [`${WHO_COOKIE}=somebody`, "cohere_key=from-before"]) {
+    const given = await moved.request("https://old.cohere.test/topics", { headers: { cookie } })
+    assert.equal(given.status, 200, cookie)
+  }
 
   // At its own address none of that happens, whatever the settings say, and no other name is sent anywhere.
   for (const site of [ORIGIN, "https://elsewhere.test"]) {

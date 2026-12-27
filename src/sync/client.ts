@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
-import { askPath, explain, welcome } from "@/lib/asking"
+import { askPath, explain, hasDraft, welcome } from "@/lib/asking"
 import { createMove, leaveFor } from "@/lib/moved"
 import { notify } from "@/lib/notice"
 import { navigate } from "@/lib/router"
@@ -25,17 +25,48 @@ const local = new Local(name, who)
 /** This page's store, and the engine that keeps it in step with the server. */
 export const store = new Store(who)
 
+/** Whether this browser still has answers from before there were accounts. Not known until it has looked. */
+let fromBefore: boolean | null = null
+/** When it last looked. Looking means opening a database, and the question comes every second. */
+let looked = Number.NEGATIVE_INFINITY
+
+/** Whether something is written on this page that has not been sent. It would stay behind. */
+const writing = (): boolean =>
+  hasDraft() ||
+  Array.from(
+    document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("textarea, input:not([type]), input[type=text]"),
+  ).some((field) => field.value.trim() !== "")
+
 /**
- * If the site has moved, this page goes along (see lib/moved.ts): once nothing that was said here is still on its way
- * to the server, or nobody is signed in who could send it, and at a moment when that disturbs nobody, which is right
- * after the page has opened or when nobody is looking at it.
+ * What a browser keeps stays with the address it was kept under. So a page may only leave if none of it is still
+ * needed: no answer that the server does not have yet, also if nobody is signed in just now, no question that was
+ * turned down and waits to be reworded, nothing half written, and no answers from before there were accounts.
+ */
+function nothingStays(): boolean {
+  if (store.pending > 0 || store.rejected || writing()) return false
+  // A database from before does not come back once it is gone, so this is asked until the answer is no.
+  if (fromBefore !== false && performance.now() - looked > 5_000) {
+    looked = performance.now()
+    void before().then((found) => {
+      fromBefore = found !== null
+    })
+  }
+  return fromBefore === false
+}
+
+/**
+ * If the site has moved, this page goes along (see lib/moved.ts): only if nothing stays behind, only while the new
+ * address can be reached, and at a moment when that disturbs nobody, which is right after the page has opened or
+ * when nobody is looking at it.
  */
 const follow = createMove({
   here: () => location,
   mayGo: () =>
-    (store.pending === 0 || !store.who || store.connection.signedOut) &&
+    navigator.onLine &&
+    store.connection.online &&
     !undisturbed.get() &&
-    (document.hidden || performance.now() < 10_000),
+    (document.hidden || performance.now() < 10_000) &&
+    nothingStays(),
   go: (address) => void leaveFor(address),
 })
 
