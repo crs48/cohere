@@ -4,7 +4,7 @@ import { after, afterEach, before, describe, mock, test } from "node:test"
 import { deleteDB, openDB } from "idb"
 import type { Choice } from "../shared/protocol.ts"
 import { createBefore } from "../src/sync/before.ts"
-import { keptElsewhere } from "../src/sync/kept.ts"
+import { keptHere } from "../src/sync/kept.ts"
 import { Local } from "../src/sync/local.ts"
 import { closeAll, offline, online, browser as openBrowser, type Tab } from "./browser.ts"
 import {
@@ -266,10 +266,9 @@ describe("what a browser has answered without a name", () => {
   })
 })
 
-test("a page can tell what else this browser keeps: answers from before, and what an account could not send", async () => {
+test("a page can find out what this browser still keeps: answers from before, and what an account could not send", async () => {
   const mark = randomUUID()
   const copies = { before: mark, accounts: `${mark}:did:` }
-  const mine = `${copies.accounts}me`
   const make = async (name: string, unsent: boolean[], asked: string[] = []) => {
     const database = await openDB(name, 1, {
       upgrade(database) {
@@ -283,29 +282,29 @@ test("a page can tell what else this browser keeps: answers from before, and wha
     for (const [index, status] of asked.entries()) await database.put("asked", { status }, `a${index}`)
     database.close()
   }
-  assert.equal(await keptElsewhere(mine, copies), false, "a browser with nothing in it")
-  await make(mine, [true], ["rejected"])
-  assert.equal(await keptElsewhere(mine, copies), false, "what is in the copy that is open, the page knows itself")
-  await make(`${copies.accounts}sent`, [false, false], ["review"])
-  assert.equal(await keptElsewhere(mine, copies), false, "an account that has sent everything")
-  await make(`${copies.accounts}unsent`, [false, true])
-  assert.equal(await keptElsewhere(mine, copies), true, "an answer that was never sent")
-  await deleteDB(`${copies.accounts}unsent`)
-  await make(`${copies.accounts}waiting`, [], ["sending"])
-  assert.equal(await keptElsewhere(mine, copies), true, "a question that was never sent")
-  await deleteDB(`${copies.accounts}waiting`)
-  await make(`${copies.accounts}turned-down`, [], ["rejected"])
-  assert.equal(await keptElsewhere(mine, copies), true, "a question that was turned down")
-  await deleteDB(`${copies.accounts}turned-down`)
+  const account = (name: string) => `${copies.accounts}${name}`
+  assert.equal(await keptHere(copies), false, "a browser with nothing in it")
+  await make(account("sent"), [false, false], ["review"])
+  await make(`${mark}:nobody`, [true], ["sending"])
+  assert.equal(await keptHere(copies), false, "an account that has sent everything, and a database that is no copy")
+  await make(account("unsent"), [false, true])
+  assert.equal(await keptHere(copies), true, "an answer that was never sent")
+  await deleteDB(account("unsent"))
+  await make(account("waiting"), [], ["sending"])
+  assert.equal(await keptHere(copies), true, "a question that was never sent")
+  await deleteDB(account("waiting"))
+  await make(account("turned-down"), [], ["rejected"])
+  assert.equal(await keptHere(copies), true, "a question that was turned down")
+  await deleteDB(account("turned-down"))
   await make(copies.before, [false])
-  assert.equal(await keptElsewhere(mine, copies), true, "answers from before there were accounts, sent or not")
+  assert.equal(await keptHere(copies), true, "answers from before there were accounts, sent or not")
   await deleteDB(copies.before)
-  assert.equal(await keptElsewhere(mine, copies), false, "all of it dealt with")
+  assert.equal(await keptHere(copies), false, "all of it dealt with")
 
   // If it cannot look, it says so, and nobody takes that for a no.
   const broken = mock.method(indexedDB, "databases", () => Promise.reject(new Error("the storage has gone away")))
   try {
-    await assert.rejects(keptElsewhere(mine, copies))
+    await assert.rejects(keptHere(copies))
   } finally {
     broken.mock.restore()
   }

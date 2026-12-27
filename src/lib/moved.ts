@@ -3,8 +3,11 @@ import { HOME_HEADER } from "../../shared/protocol.ts"
 export interface MoveOptions {
   /** Where this page is. */
   here: () => Pick<Location, "origin" | "pathname" | "search" | "hash">
-  /** Whether this is a moment to leave: the server has what was said here, and nobody is in the middle of something. */
-  mayGo: () => boolean
+  /**
+   * Whether this is a moment to leave: the server has what was said here, and nobody is in the middle of something.
+   * Finding that out can take a look into what the browser keeps. If the look fails, nothing is known, and it stays.
+   */
+  mayGo: () => boolean | Promise<boolean>
   /** Leaves for an address. */
   go: (address: string) => void
   /** Asks again a little later. */
@@ -24,10 +27,16 @@ export function createMove({ here, mayGo, go, later = (again) => void setTimeout
     const home = originOf(answer.headers.get(HOME_HEADER))
     if (leaving || !home || home === here().origin) return
     leaving = true
-    const leave = () => {
-      if (!mayGo()) return later(leave)
-      const { pathname, search, hash } = here()
-      go(home + pathname + search + hash)
+    const decide = (may: boolean): void => {
+      if (may) {
+        const { pathname, search, hash } = here()
+        go(home + pathname + search + hash)
+      } else later(leave)
+    }
+    const leave = (): void => {
+      const may = mayGo()
+      if (typeof may === "boolean") decide(may)
+      else may.then(decide, () => decide(false))
     }
     leave()
   }

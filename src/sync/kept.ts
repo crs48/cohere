@@ -9,18 +9,19 @@ export interface Copies {
 const COPIES: Copies = { before: "cohere", accounts: "cohere:did:" }
 
 /**
- * Whether this browser keeps something that is still needed in a copy that this page has not open: answers from
- * before there were accounts, which only this browser can hand over or delete (see before.ts), or what an account
- * said that the server never got, because it was signed out first. A page only knows the copy of whoever is signed
- * in, so without this look it would take a browser that somebody was signed out of for one with nothing in it.
+ * Whether this browser keeps something under this address that is still needed: answers from before there were
+ * accounts, which only this browser can hand over or delete (see before.ts), or what an account said that the server
+ * never got. A page cannot tell that by what it has in mind. It only knows the copy of whoever is signed in, so it
+ * would take a browser that somebody was signed out of for one with nothing in it. And of its own copy it does not
+ * know what another tab has put there, like a question that was asked in a tab that is closed by now.
  *
  * It throws if it could not look. Nobody may take that for a no.
  */
-export async function keptElsewhere(open: string, { before, accounts }: Copies = COPIES): Promise<boolean> {
+export async function keptHere({ before, accounts }: Copies = COPIES): Promise<boolean> {
   // A browser that cannot say which databases it has shows nothing of them anywhere else in the app either.
   if (typeof indexedDB.databases !== "function") return false
   for (const { name } of await indexedDB.databases()) {
-    if (!name || name === open || (name !== before && !name.startsWith(accounts))) continue
+    if (!name || (name !== before && !name.startsWith(accounts))) continue
     // Opening a database that has gone in the meantime would make an empty one, which nothing could use.
     let gone = false
     const database = await openDB(name, undefined, {

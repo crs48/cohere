@@ -80,13 +80,35 @@ function readDraft(): Draft | null {
   }
 }
 
-/**
- * Whether something that somebody was writing is still kept here. What they have sent since is no draft any more,
- * though it stays where it was kept for as long as the tab is open.
- */
-export function hasDraft(sent: (body: string) => boolean): boolean {
+const SENT = "cohere:sent"
+
+/** These words have been sent as a question. What is still kept of them is no draft any more. */
+export function markSent(body: string): void {
+  try {
+    sessionStorage.setItem(SENT, body)
+  } catch {
+    // Then they count as half written for as long as the tab is open.
+  }
+}
+
+/** A question has come back to its writer, so its words are theirs to work on again. */
+export function unmarkSent(body: string): void {
+  try {
+    if (sessionStorage.getItem(SENT) === body) sessionStorage.removeItem(SENT)
+  } catch {
+    // Then nothing was marked either.
+  }
+}
+
+/** Whether something that somebody was writing is still kept here, and has not been sent just as it is. */
+export function hasDraft(): boolean {
   const text = readDraft()?.text ?? ""
-  return text.trim() !== "" && !sent(tidyBody(text))
+  if (text.trim() === "") return false
+  try {
+    return sessionStorage.getItem(SENT) !== tidyBody(text)
+  } catch {
+    return true
+  }
 }
 
 /** Whoever leaves for Bluesky comes back to the same address, but not to the same place in the history. */

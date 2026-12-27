@@ -15,7 +15,7 @@ import { QuestionRow } from "@/components/question-row"
 import { leafTopic } from "@/components/topic-select"
 import { Button } from "@/components/ui/button"
 import { similar, simplify } from "@/lib/arrange"
-import { explain, keepDraft, newQuestionId, savedDraft } from "@/lib/asking"
+import { explain, keepDraft, markSent, newQuestionId, savedDraft } from "@/lib/asking"
 import { useIsCovered } from "@/lib/keyboard"
 import { useMakingRoom } from "@/lib/making-room"
 import { Link, navigate, usePlace } from "@/lib/router"
@@ -61,6 +61,7 @@ export function Ask() {
     const question = { id: newId, topicId, body, createdAt: Date.now() }
     // Whoever is not signed in finds it where it belongs when they are back.
     if (!engine.ask(question)) return asking.set({ question })
+    markSent(body)
     navigate(`/q/${newId}`, { replace: true })
   }
 

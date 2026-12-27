@@ -2,14 +2,14 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { tidyBody } from "../shared/ask.ts"
 import { HOME_HEADER } from "../shared/protocol.ts"
-import { hasDraft, keepDraft } from "../src/lib/asking.ts"
+import { hasDraft, keepDraft, markSent, unmarkSent } from "../src/lib/asking.ts"
 import { createMove } from "../src/lib/moved.ts"
 
 const OLD = { origin: "https://old.test", pathname: "/q/oceans-1", search: "?sort=new", hash: "#talk" }
 /** What the server answers, with where the site lives now if it says so. */
 const answer = (home?: string) => ({ headers: new Headers(home === undefined ? {} : { [HOME_HEADER]: home }) })
 
-function page(mayGo: () => boolean = () => true) {
+function page(mayGo: () => boolean | Promise<boolean> = () => true) {
   const went: string[] = []
   const waiting: (() => void)[] = []
   const follow = createMove({
@@ -52,27 +52,52 @@ test("it waits until the server has everything that was said here", () => {
   assert.equal(waiting.length, 0)
 })
 
-test("what somebody was writing counts as half written, until they have sent it", () => {
+test("it can take its time to find out whether it may go, and stays if it could not find out", async () => {
+  const found: (boolean | Error)[] = [new Error("could not look"), false, true]
+  const { follow, went, waiting } = page(async () => {
+    const next = found.shift()
+    if (next instanceof Error) throw next
+    return next ?? true
+  })
+  const settled = () => new Promise((done) => setImmediate(done))
+  follow(answer("https://new.test"))
+  await settled()
+  assert.deepEqual(went, [], "not knowing is not a yes")
+  assert.equal(waiting.length, 1, "it asks again")
+  waiting.shift()?.()
+  await settled()
+  assert.deepEqual(went, [], "something is still kept here")
+  waiting.shift()?.()
+  await settled()
+  assert.deepEqual(went, ["https://new.test/q/oceans-1?sort=new#talk"])
+  assert.equal(waiting.length, 0)
+})
+
+test("what somebody was writing counts as half written, until just these words have been sent", () => {
   const kept = new Map<string, string>()
   Object.defineProperty(globalThis, "sessionStorage", {
     configurable: true,
     value: {
       getItem: (key: string) => kept.get(key) ?? null,
       setItem: (key: string, value: string) => void kept.set(key, value),
+      removeItem: (key: string) => void kept.delete(key),
     },
   })
   try {
-    const nothing = () => false
-    assert.equal(hasDraft(nothing), false, "nothing was written")
-    keepDraft({ place: "here", text: "  Cats are fine.  ", topicId: "culture" })
-    assert.equal(hasDraft(nothing), true, "half written")
-    assert.equal(
-      hasDraft((body) => body === tidyBody("  Cats are fine.  ")),
-      false,
-      "it has been sent as a question",
-    )
+    const [text, other] = ["  Cats are fine.  ", "Dogs are fine too."]
+    assert.equal(hasDraft(), false, "nothing was written")
+    keepDraft({ place: "here", text, topicId: "culture" })
+    assert.equal(hasDraft(), true, "half written")
+    markSent(tidyBody(other))
+    assert.equal(hasDraft(), true, "other words were sent")
+    markSent(tidyBody(text))
+    assert.equal(hasDraft(), false, "these words have been sent, though the tab still keeps them")
+    unmarkSent(tidyBody(other))
+    assert.equal(hasDraft(), false, "another question came back")
+    unmarkSent(tidyBody(text))
+    assert.equal(hasDraft(), true, "the question came back to be reworded")
     keepDraft({ place: "here", text: "   ", topicId: "culture" })
-    assert.equal(hasDraft(nothing), false, "only blanks")
+    assert.equal(hasDraft(), false, "only blanks")
   } finally {
     Reflect.deleteProperty(globalThis, "sessionStorage")
   }
