@@ -152,7 +152,8 @@ describe("older ones", () => {
 
 test("what somebody deletes is gone, and what they change is different", async () => {
   const ann = await somebody()
-  const [first, second] = [await post("Yes!"), await post("No!")]
+  // A second apart. Two posts of the same moment come in no order that anybody could expect.
+  const [first, second] = [await post("Yes!", Date.now() - 1_000), await post("No!")]
   await ann.look()
   assert.deepEqual(ann.shown(), ["No!", "Yes!"])
   await server.sql`delete from posts where uri = ${second}`
@@ -247,7 +248,7 @@ test("whoever is not signed in any more hears of it here, too, and then reads wh
   const quiet = newDid()
   const labels = [{ src: quiet, val: "!no-unauthenticated" }]
   fake.people.push({ did: quiet, handle: handleOf(quiet), follows: [], labels })
-  await post("Anybody?")
+  await post("Anybody?", Date.now() - 1_000)
   await post("Only for members", Date.now(), quiet)
   await ann.look()
   assert.deepEqual(ann.shown(), ["Only for members", "Anybody?"])
