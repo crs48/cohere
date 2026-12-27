@@ -8,7 +8,7 @@ import type { Posted } from "./bluesky.ts"
 import type { Sql } from "./db.ts"
 import type { Blocks } from "./profiles.ts"
 import { rateLimit } from "./ratelimit.ts"
-import { isPost, questionAt, wordsOn } from "./record.ts"
+import { type Hosts, hostsOf, isPost, questionAt, wordsOn } from "./record.ts"
 import type { Talk } from "./talk.ts"
 
 /** Threads at a time. */
@@ -39,6 +39,8 @@ export interface ConversationOptions {
   talk: Pick<Talk, "look" | "settle">
   blocks: Blocks
   origin: () => string
+  /** Other names that lead to the site. */
+  others?: readonly string[]
   /** Who is asking, or null for a visitor. If they are no longer signed in, it is the reply to that. */
   check: (c: Context) => Promise<Me | null | Response>
   /** Answers only whoever is signed in. */
@@ -47,7 +49,8 @@ export interface ConversationOptions {
 }
 
 /** What people say about a question on Bluesky, for its page here. */
-export function createConversations({ sql, origin, check, forMe, slowDown, ...asking }: ConversationOptions): Hono {
+export function createConversations(options: ConversationOptions): Hono {
+  const { sql, origin, others, check, forMe, slowDown, ...asking } = options
   const api = new Hono()
   const reporting = rateLimit({ burst: 20, perSecond: 20 / 3600 })
   const invalid = (c: Context) => c.json({ error: "invalid" }, 400)
@@ -59,7 +62,7 @@ export function createConversations({ sql, origin, check, forMe, slowDown, ...as
     const written = c.req.query("before")
     const before = written === undefined ? null : toPlace(written)
     if (!isQuestion(question) || (written !== undefined && !before)) return invalid(c)
-    const reply = await read({ sql, host: new URL(origin()).host, ...asking }, question, before, me)
+    const reply = await read({ sql, host: hostsOf(origin(), others), ...asking }, question, before, me)
     return c.json(reply satisfies TalkResponse)
   })
 
@@ -81,7 +84,7 @@ export function createConversations({ sql, origin, check, forMe, slowDown, ...as
 }
 
 interface Reading extends Pick<ConversationOptions, "sql" | "talk" | "blocks"> {
-  host: string
+  host: Hosts
 }
 interface PostRow {
   uri: string
@@ -164,7 +167,7 @@ async function read(
   return { threads, next, incomplete, forMembers }
 }
 
-function asPost({ here, reported }: Partial<PostRow>, post: Posted, question: string, host: string): Post {
+function asPost({ here, reported }: Partial<PostRow>, post: Posted, question: string, host: Hosts): Post {
   const { uri, by, at, words, lang, link, media, quotes, likes } = post
   const { did, handle, name, avatar } = by
   return {

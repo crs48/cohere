@@ -275,6 +275,14 @@ test("an accent that stays a letter of its own stands over its letter and takes 
   // Two on one letter are written in some languages. A tower of them would reach the name of the site.
   assert.ok(draw(card("A\u0300\u0301ll the open ocean belongs to everybody.")))
   assert.equal(draw(card("A\u0301\u0301\u0301ll the open ocean belongs to everybody.")), null)
+
+  // On some letters the font has no place for an accent, and would leave it beside them. The я is one.
+  assert.ok(draw(card("Демокра\u0301тии нужен спор.")), "an accent that finds its letter is drawn")
+  assert.equal(
+    draw(card("Моя\u0301 земля — моя свобода.")),
+    null,
+    "one that does not leaves it to the picture of the site",
+  )
 })
 
 test("a question in letters that the font lacks gets no picture of its own", () => {

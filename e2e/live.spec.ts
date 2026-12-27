@@ -6,7 +6,7 @@ import { backgroundOf, idsOf, installed, press, question, rows, still, test } fr
  * nothing is answered and nothing is left behind.
  * Start it on GitHub under Actions, Live, or from here:
  *
- *   LIVE_URL=https://cohere-cc.up.railway.app npm run e2e
+ *   LIVE_URL=https://cohere.fyi npm run e2e
  */
 
 // A topic for each device, because they run at the same time.

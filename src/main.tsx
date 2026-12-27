@@ -6,7 +6,7 @@ import { App } from "./app.tsx"
 import { Recover } from "./components/recover.tsx"
 import { listenToAim } from "./lib/aim.ts"
 import { inPlace, landLater } from "./lib/answering.ts"
-import { moveDraft } from "./lib/asking.ts"
+import { markSent, moveDraft } from "./lib/asking.ts"
 import { follow } from "./lib/follow.ts"
 import { listenToKeys } from "./lib/keys.ts"
 import { notify } from "./lib/notice.ts"
@@ -72,7 +72,7 @@ function welcomeBack(): void {
   if (!back) return
   if (back.answer) landLater(back.answer)
   if (back.question) {
-    engine.ask(back.question)
+    if (engine.ask(back.question)) markSent(back.question.body)
     navigate(`/q/${back.question.id}`, { replace: true })
   }
   void greet()

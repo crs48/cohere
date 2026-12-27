@@ -9,6 +9,7 @@ import { postAddress, readReported, settlePost } from "./conversation.ts"
 import type { Sql, Transaction } from "./db.ts"
 import { type AskedRecord, mergedInto } from "./push.ts"
 import { rateLimit } from "./ratelimit.ts"
+import { hostsOf } from "./record.ts"
 import { askedBy } from "./sync.ts"
 import type { Talk } from "./talk.ts"
 
@@ -31,10 +32,12 @@ export interface ReviewOptions {
   caller: (c: Context) => string
   talk: Pick<Talk, "look" | "settle">
   origin: () => string
+  /** Other names that lead to the site. */
+  others?: readonly string[]
 }
 
 /** What the owners' page asks for. See shared/review.ts. */
-export function createReview({ sql, key, caller, talk, origin }: ReviewOptions): Hono {
+export function createReview({ sql, key, caller, talk, origin, others }: ReviewOptions): Hono {
   const api = new Hono()
   const tries = rateLimit({ burst: 10, perSecond: 10 / 3600 })
 
@@ -51,7 +54,7 @@ export function createReview({ sql, key, caller, talk, origin }: ReviewOptions):
   })
 
   api.get("/", async (c) => {
-    const reading = { sql, talk, host: new URL(origin()).host }
+    const reading = { sql, talk, host: hostsOf(origin(), others) }
     const [queue, reported] = await Promise.all([readQueue(sql), readReported(reading, POSTS_AT_ONCE)])
     return c.json({ ...queue, reported } satisfies Queue)
   })

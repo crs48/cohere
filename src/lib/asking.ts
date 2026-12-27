@@ -1,4 +1,4 @@
-import { ASKED, MAX_BODY } from "../../shared/ask.ts"
+import { ASKED, MAX_BODY, tidyBody } from "../../shared/ask.ts"
 import type { AskProblem } from "../../shared/protocol.ts"
 import type { Accepted } from "../sync/store.ts"
 
@@ -77,6 +77,47 @@ function readDraft(): Draft | null {
     return JSON.parse(sessionStorage.getItem(DRAFT) ?? "null")
   } catch {
     return null
+  }
+}
+
+const SENT = "cohere:sent"
+
+/** These words have been sent as a question. What is still kept of them is no draft any more. */
+export function markSent(body: string): void {
+  try {
+    sessionStorage.setItem(SENT, body)
+  } catch {
+    // Then they count as half written for as long as the tab is open.
+  }
+}
+
+/** A question has come back to its writer, so its words are theirs to work on again. */
+export function unmarkSent(body: string): void {
+  try {
+    if (sessionStorage.getItem(SENT) === body) sessionStorage.removeItem(SENT)
+  } catch {
+    // Then nothing was marked either.
+  }
+}
+
+/** Somebody has thrown these words away. What the tab still keeps of them is no draft any more. */
+export function dropDraft(body: string): void {
+  if (tidyBody(readDraft()?.text ?? "") !== body) return
+  try {
+    sessionStorage.removeItem(DRAFT)
+  } catch {
+    // Then they count as half written for as long as the tab is open.
+  }
+}
+
+/** Whether something that somebody was writing is still kept here, and has not been sent just as it is. */
+export function hasDraft(): boolean {
+  const text = readDraft()?.text ?? ""
+  if (text.trim() === "") return false
+  try {
+    return sessionStorage.getItem(SENT) !== tidyBody(text)
+  } catch {
+    return true
   }
 }
 

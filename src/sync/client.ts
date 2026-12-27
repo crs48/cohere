@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
-import { askPath, explain, welcome } from "@/lib/asking"
+import { askPath, explain, hasDraft, unmarkSent, welcome } from "@/lib/asking"
+import { createMove, leaveFor } from "@/lib/moved"
 import { notify } from "@/lib/notice"
 import { navigate } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
 import { lastHandle } from "@/lib/signin"
-import { loadAgain, updateNow } from "@/lib/updates"
+import { loadAgain, undisturbed, updateNow } from "@/lib/updates"
 import type { Me, Question } from "../../shared/protocol.ts"
 import { edition } from "../lib/texts.ts"
 import { Backgrounds, type Known } from "./backgrounds.ts"
@@ -12,6 +13,7 @@ import { createBefore } from "./before.ts"
 import { type Around, CircleKeeper, type CircleSize } from "./circle.ts"
 import { type Conversation, Conversations } from "./conversations.ts"
 import { Engine } from "./engine.ts"
+import { keptHere } from "./kept.ts"
 import { Local } from "./local.ts"
 import { type Neighbors, People, type Portrait } from "./people.ts"
 import { type Asked, Store, type Subject, type View } from "./store.ts"
@@ -24,12 +26,58 @@ const local = new Local(name, who)
 /** This page's store, and the engine that keeps it in step with the server. */
 export const store = new Store(who)
 
+/** Whether something is written on this page that has not been sent. It would stay behind. */
+const writing = (): boolean =>
+  hasDraft() ||
+  Array.from(
+    document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("textarea, input:not([type]), input[type=text]"),
+  ).some((field) => field.value.trim() !== "")
+
+/**
+ * Whether this is a moment to leave, as far as this page can tell by itself: the new address can be reached, that
+ * disturbs nobody, which is right after the page has opened or when nobody is looking at it, and the page has
+ * nothing in mind that would stay behind.
+ */
+const calm = (): boolean =>
+  navigator.onLine &&
+  store.connection.online &&
+  !undisturbed.get() &&
+  (document.hidden || performance.now() < 10_000) &&
+  store.pending === 0 &&
+  !store.rejected &&
+  !writing()
+
+/** Until when nobody needs to look again. What was found does not go away by itself, and looking opens databases. */
+let keptUntil = 0
+
+/**
+ * If the site has moved, this page goes along (see lib/moved.ts). What a browser keeps stays with the address it was
+ * kept under, so the page only leaves if none of it is still needed: no answer that the server does not have yet, no
+ * question that was turned down and waits to be reworded, nothing half written, and nothing in what the browser has
+ * stored (see kept.ts). That is looked at afresh each time, because another tab can have left something there.
+ */
+async function mayGo(): Promise<boolean> {
+  if (!calm() || performance.now() < keptUntil) return false
+  // Not having been able to look is not a no.
+  const kept = await keptHere().catch(() => true)
+  if (kept) keptUntil = performance.now() + 5_000
+  // The look took a moment, in which somebody may have begun something.
+  return !kept && calm()
+}
+
+const follow = createMove({ here: () => location, mayGo, go: (address) => void leaveFor(address) })
+
 export const engine = new Engine({
   store,
   local,
   channel: "BroadcastChannel" in globalThis ? new BroadcastChannel(name) : undefined,
-  fetch: (path, init) => fetch(path, init),
+  fetch: async (path, init) => {
+    const answer = await fetch(path, init)
+    follow(answer)
+    return answer
+  },
   onRejected: (rejected) => {
+    for (const { question } of rejected) unmarkSent(question.body)
     // Whoever is still looking at one gets their words back at once. The rest can wait (see Status).
     const open = rejected.find(({ question }) => location.pathname === `/q/${question.id}`)
     if (!open) return

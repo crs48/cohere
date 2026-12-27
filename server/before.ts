@@ -11,6 +11,9 @@ import { forget } from "./forget.ts"
  * whoever has it can ask how much there is, and can have it deleted. That is all it is good for now.
  */
 const COOKIE = "cohere_key"
+
+/** Whether this browser says that it has answers from before there were accounts. */
+export const hasOldKey = (c: Context): boolean => Boolean(getCookie(c, COOKIE))
 const VALID_KEY = /^[A-Za-z0-9_-]{22,64}$/
 
 const hashesOf = (c: Context): string[] =>

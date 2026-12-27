@@ -5,13 +5,14 @@ import { serveStatic } from "@hono/node-server/serve-static"
 import { type Context, Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { compress } from "hono/compress"
+import { getCookie } from "hono/cookie"
 import { HTTPException } from "hono/http-exception"
 import { secureHeaders } from "hono/secure-headers"
 import type { Background, BackgroundsResponse } from "../shared/background.ts"
 import type { CircleResponse, PeopleResponse, Profile } from "../shared/people.ts"
-import { type Me, PROTOCOL, PROTOCOL_HEADER, type SyncResponse } from "../shared/protocol.ts"
+import { HOME_HEADER, type Me, PROTOCOL, PROTOCOL_HEADER, type SyncResponse, WHO_COOKIE } from "../shared/protocol.ts"
 import { createBackgrounds } from "./backgrounds.ts"
-import { countBefore, forgetBefore } from "./before.ts"
+import { countBefore, forgetBefore, hasOldKey } from "./before.ts"
 import type { Bluesky } from "./bluesky.ts"
 import { createPeople, readCircle } from "./circle.ts"
 import { createConversations } from "./conversation.ts"
@@ -42,6 +43,11 @@ export interface AppOptions {
    * settings. Whoever sends a request can write any address into it.
    */
   origin: () => string
+  /**
+   * Other names that lead here, like "www.example.com" or the name the site had before. Whoever asks for a page
+   * there is sent on to `origin`, and a link to a question there counts like one to the site itself.
+   */
+  others?: readonly string[]
   /** The folder with the built website. Left out in development, where Vite serves it. */
   site?: string
   /** Hold new questions back until somebody approves them. That is what happens unless somebody says no. */
@@ -68,6 +74,7 @@ if (tried < 3) setTimeout(() => location.reload(), tried * 1000)
 export function createApp(options: AppOptions) {
   const { sql, live, bluesky, refresher, talk, origin, site } = options
   const { reviewQuestions: review = true, reviewKey = null, behindProxy = false, contact = null } = options
+  const { others = [] } = options
   const app = new Hono()
 
   // Generous, because everybody at a conference can share one address. A browser that is turned
@@ -124,6 +131,23 @@ export function createApp(options: AppOptions) {
   // Nothing here is for other sites to load, except what is made to be shown there with a link to us.
   const forEverybody = secureHeaders({ ...careful, crossOriginResourcePolicy: "cross-origin" })
   app.use((c, next) => (SHOWN_ELSEWHERE.test(c.req.path) ? forEverybody : forUs)(c, next))
+
+  /** Where the site is, if this request found it under another of its names. */
+  const elsewhere = (c: Context): string | null => {
+    const { host } = new URL(c.req.url)
+    return others.includes(host) && host !== new URL(origin()).host ? origin() : null
+  }
+  /**
+   * Whether this browser may have something of its own here: it is signed in, or has answers from before there were
+   * accounts. It is given its page under whatever name it asks for it, and the page goes once nothing stays behind.
+   */
+  const known = (c: Context): boolean => Boolean(getCookie(c, WHO_COOKIE)) || hasOldKey(c)
+  // A page that is still open under the old name keeps working there, and hears with every answer where to go.
+  app.use("/api/*", async (c, next) => {
+    await next()
+    const home = elsewhere(c)
+    if (home) c.header(HOME_HEADER, home)
+  })
 
   app.onError((error, c) => {
     if (error instanceof HTTPException) return error.getResponse()
@@ -307,8 +331,8 @@ export function createApp(options: AppOptions) {
     work.charge(caller(c), 5)
     return next()
   })
-  api.route("/talk", createConversations({ sql, talk, blocks, origin, check, forMe, slowDown }))
-  api.route("/review", createReview({ sql, key: reviewKey, caller, talk, origin }))
+  api.route("/talk", createConversations({ sql, talk, blocks, origin, others, check, forMe, slowDown }))
+  api.route("/review", createReview({ sql, key: reviewKey, caller, talk, origin, others }))
 
   api.all("*", (c) => c.json({ error: "not found" }, 404))
   app.route("/api", api)
@@ -331,6 +355,14 @@ export function createApp(options: AppOptions) {
      * The app shows what the browser has, and keeps asking for the rest.
      */
     const page = (render: (c: Context, reader: Reader) => Promise<Response>) => async (c: Context) => {
+      const home = elsewhere(c)
+      if (home && !known(c)) {
+        const { pathname, search } = new URL(c.req.url)
+        // Not for good. A browser that knows a move by heart never asks again, whatever becomes of the old name.
+        // And for this browser only: another one may have something here, and is then given its page.
+        c.header("Cache-Control", "private, max-age=3600")
+        return c.redirect(home + pathname + search, 308)
+      }
       if (!work.take(caller(c))) return pages.shell(c)
       try {
         const me = await sessions.find(c)

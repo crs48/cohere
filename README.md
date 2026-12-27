@@ -1,6 +1,6 @@
 # Cohere
 
-Agree, disagree or pass. See where everyone stands: **[cohere-cc.up.railway.app](https://cohere-cc.up.railway.app)**
+Agree, disagree or pass. See where everyone stands: **[cohere.fyi](https://cohere.fyi)**
 
 Cohere is a fast, phone-first site for going through a lot of questions and finding out what people have in common. You sign in with [Bluesky](https://bsky.app), answer in public, and see how you compare with the people you follow and with your followers. If you are not sure what to say, there is something to read about many of the questions: where they come from, and what speaks for them and against them. And below each question is what people say about it on Bluesky. Everything happens in the browser first, so there is nothing to wait for between one answer and the next.
 
@@ -102,7 +102,7 @@ One small Node server, one Postgres database, and a browser that does most of th
 
 ### People
 
-- **They sign in with Bluesky**, and the only thing that needs from you is a fixed address with https, because Bluesky sends people back there. On Railway the server knows its domain by itself, but only until you rename it: Railway goes on telling it the old name, and then nobody can sign in. After that, or if you use a domain of your own, set `PUBLIC_URL` to it.
+- **They sign in with Bluesky**, and the only thing that needs from you is a fixed address with https, because Bluesky sends people back there. On Railway the server knows its domain by itself, but only until you rename it: Railway goes on telling it the old name, and then nobody can sign in. After that, or if you use a domain of your own, set `PUBLIC_URL` to it. If the site had another address before, keep that one and name it in `OTHER_URLS`: whoever comes there is sent on, the links to questions that people have posted on Bluesky stay good, and everybody signs in once more at the new address, where their answers wait for them. A browser that still keeps something of its own under the old address stays there until that is dealt with: an answer that was not sent yet, a question that was turned down, or answers from before there were accounts.
 - **The rest looks after itself.** Once an hour the server asks Bluesky for everybody's name and picture, and for whom they follow if that has changed. Whoever has left Bluesky, or is hidden there, disappears here as well, together with their name on questions. If they have deleted their account, their answers are deleted 30 days later. If they are still signed in here and keep visiting, that waits until 30 days after their last visit. If they have only deactivated it, or if Bluesky has suspended or hidden them, their answers wait for them, however long that takes. Whoever has no valid handle is shown with their DID, because the last one may belong to somebody else by now.
 - **Take somebody out**: in Railway, open the Postgres service, then Data, then `users`, and delete their row. All their answers go with it. Nothing keeps them from signing in again, but then they begin from zero. What they post on Bluesky is another matter: see above. Do the same if somebody who cannot sign in any more asks you to delete everything, once you are sure that it is them.
 - **Answers from before there were accounts** stay in the totals and belong to nobody. Whoever comes back with the browser that they gave them in can take them over or delete them.
@@ -119,16 +119,17 @@ One small Node server, one Postgres database, and a browser that does most of th
 
 ### Settings
 
-| Variable        | Default                |                                                                                                               |
-| --------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`  | none                   | Postgres 14 or newer                                                                                          |
-| `REVIEW_KEY`    | none                   | Opens `/review`, for new questions and reported posts. At least 20 characters, as from `openssl rand -hex 16` |
-| `NEW_QUESTIONS` | `review`               | `live` shows new questions to everybody at once                                                               |
-| `PUBLIC_URL`    | on Railway, its domain | Where people find the site, like `https://example.com`. Bluesky sends them back there                         |
-| `CONTACT`       | none                   | An email address that everybody can see on the site                                                           |
-| `PORT`          | `3000`                 | Railway sets it                                                                                               |
-| `BEHIND_PROXY`  | on for Railway         | `1` if a proxy sets `X-Real-IP` and `X-Forwarded-Proto`                                                       |
-| `BLUESKY_API`   | none                   | For development: something that plays Bluesky, as in `npm run demo`. **There, anybody can be anybody**        |
+| Variable        | Default                |                                                                                                                |
+| --------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`  | none                   | Postgres 14 or newer                                                                                           |
+| `REVIEW_KEY`    | none                   | Opens `/review`, for new questions and reported posts. At least 20 characters, as from `openssl rand -hex 16`  |
+| `NEW_QUESTIONS` | `review`               | `live` shows new questions to everybody at once                                                                |
+| `PUBLIC_URL`    | on Railway, its domain | Where people find the site, like `https://example.com`. Bluesky sends them back there                          |
+| `OTHER_URLS`    | none                   | Other addresses that lead to the site, with spaces between them: the same with `www`, or the one it had before |
+| `CONTACT`       | none                   | An email address that everybody can see on the site                                                            |
+| `PORT`          | `3000`                 | Railway sets it                                                                                                |
+| `BEHIND_PROXY`  | on for Railway         | `1` if a proxy sets `X-Real-IP` and `X-Forwarded-Proto`                                                        |
+| `BLUESKY_API`   | none                   | For development: something that plays Bluesky, as in `npm run demo`. **There, anybody can be anybody**         |
 
 ## Host it on Railway
 
@@ -156,7 +157,7 @@ railway variable set "REVIEW_KEY=$(openssl rand -hex 16)" --service cohere
 
 It runs anywhere else that takes a Dockerfile and has a Postgres. The server brings the database up to date and adds the starter questions every time it starts.
 
-To see whether the live site works with real browsers, start the [Live](https://github.com/crs48/cohere-cc/actions/workflows/live.yml) workflow on GitHub. It reads some questions, with a connection and without one. It cannot sign in, because that takes a real account, so try that part yourself.
+To see whether the live site works with real browsers, start the [Live](https://github.com/crs48/cohere/actions/workflows/live.yml) workflow on GitHub. It reads some questions, with a connection and without one. It cannot sign in, because that takes a real account, so try that part yourself.
 
 ### Backups
 

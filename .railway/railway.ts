@@ -16,7 +16,7 @@ export default defineRailway(() => {
 
   const web = service("cohere", {
     // Whatever lands on main goes live as soon as the tests have passed.
-    source: github("crs48/cohere-cc", { branch: "main", checkSuites: true }),
+    source: github("crs48/cohere", { branch: "main", checkSuites: true }),
     // The old version keeps answering until the new one says it is healthy.
     healthcheck: "/healthz",
     healthcheckTimeout: 120,
@@ -25,6 +25,7 @@ export default defineRailway(() => {
       DATABASE_URL: db.env.DATABASE_URL,
       // Set by hand when they are needed. Applying this file must not take them away again.
       PUBLIC_URL: preserve(),
+      OTHER_URLS: preserve(),
       NEW_QUESTIONS: preserve(),
       REVIEW_KEY: preserve(),
       CONTACT: preserve(),

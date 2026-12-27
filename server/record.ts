@@ -63,14 +63,21 @@ export function linksIn(record: PostRecord): string[] {
   return [...new Set(card !== null && isPage(card) ? [card, ...words] : words)]
 }
 
+/** The names that the site answers to: its own, and with it any that it had before or has besides. */
+export type Hosts = string | readonly string[]
+
+/** All of them, for a site at `origin` that `others` lead to as well. */
+export const hostsOf = (origin: string, others: readonly string[] = []): string[] => [new URL(origin).host, ...others]
+
 /** The question whose page an address leads to, if it is one of ours. */
-export function questionAt(address: string, host: string): string | null {
+export function questionAt(address: string, hosts: Hosts): string | null {
   const url = isReadable(address) ? URL.parse(address) : null
-  return url?.host === host ? (url.pathname.match(/^\/q\/([\w-]{4,64})\/?$/)?.[1] ?? null) : null
+  if (!url || !(typeof hosts === "string" ? hosts === url.host : hosts.includes(url.host))) return null
+  return url.pathname.match(/^\/q\/([\w-]{4,64})\/?$/)?.[1] ?? null
 }
 
 /** All the questions that a post links to. It can hide a great many links behind a few words, and nobody means that. */
-export const questionsIn = (links: string[], host: string): string[] =>
+export const questionsIn = (links: string[], host: Hosts): string[] =>
   [...new Set(links.flatMap((link) => questionAt(link, host) ?? []))].slice(0, 4)
 
 /**
@@ -168,7 +175,7 @@ const tidy = (part: string): string =>
  * The same, for the page of a question. Whoever writes about it has a link to it in there, mostly at the beginning,
  * where Bluesky puts it. On the page that it leads to, it says nothing.
  */
-export function wordsOn(question: string, words: Words, host: string): Words {
+export function wordsOn(question: string, words: Words, host: Hosts): Words {
   const isBlank = (part: Words[number] | undefined): boolean =>
     part !== undefined && (typeof part === "string" ? part.trim() === "" : questionAt(part[1], host) === question)
   let [from, to] = [0, words.length]

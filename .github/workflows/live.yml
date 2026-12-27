@@ -6,7 +6,7 @@ on:
     inputs:
       url:
         description: The site to check
-        default: https://cohere-cc.up.railway.app
+        default: https://cohere.fyi
 
 permissions:
   contents: read
