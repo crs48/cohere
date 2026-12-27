@@ -9,11 +9,12 @@ export interface Known {
   background?: Background
 }
 
-/** How far this copy goes, and when the server was asked last. */
+/** How far this copy goes, when the server was asked last, and which edition the site had by then. */
 interface Position {
   epoch: string
   cursor: number
   askedAt: number
+  edition: string
 }
 interface Schema extends DBSchema {
   rows: { key: string; value: Background }
@@ -21,7 +22,7 @@ interface Schema extends DBSchema {
 }
 
 const NAME = "cohere:backgrounds"
-/** Only an update of the site changes anything, so there is no need to ask more often than this. */
+/** Hardly anything but an update of the site changes them, so there is no need to ask more often than this. */
 const FRESH_MS = 60 * 60_000
 /** All of it is about as much as one large picture. On a slow line, that may take a while. */
 const PATIENCE_MS = 120_000
@@ -41,12 +42,15 @@ const sleep = (ms: number) => new Promise<undefined>((done) => setTimeout(done, 
  */
 export class Backgrounds {
   readonly #engine: Engine
+  readonly #edition: string
   readonly #now: () => number
   readonly #questions = new Map<string, { now: Signal<Known>; asked: Promise<void> | null }>()
   #database: Promise<IDBPDatabase<Schema>> | undefined
 
-  constructor(engine: Engine, now: () => number = Date.now) {
+  /** The `edition` is another one whenever an update of the site changes any of them. */
+  constructor(engine: Engine, edition: string, now: () => number = Date.now) {
     this.#engine = engine
+    this.#edition = edition
     this.#now = now
   }
 
@@ -92,7 +96,8 @@ export class Backgrounds {
     try {
       const database = await this.#open()
       const saved = await database.get("meta", "position")
-      if (saved ? this.#now() - saved.askedAt < FRESH_MS : sparing) return
+      const isFresh = saved?.edition === this.#edition && this.#now() - saved.askedAt < FRESH_MS
+      if (saved ? isFresh : sparing) return
       const query = saved ? `?${new URLSearchParams({ epoch: saved.epoch, since: String(saved.cursor) })}` : ""
       const response = await this.#engine.request(`/api/background${query}`, { signal: after(PATIENCE_MS) })
       const changes = (await response.json()) as BackgroundsResponse
@@ -108,7 +113,7 @@ export class Backgrounds {
     const saved = tx.objectStore("rows")
     if (reset) void saved.clear()
     for (const [id, background] of rows) void (background ? saved.put(background, id) : saved.delete(id))
-    void tx.objectStore("meta").put({ epoch, cursor, askedAt: this.#now() }, "position")
+    void tx.objectStore("meta").put({ epoch, cursor, askedAt: this.#now(), edition: this.#edition }, "position")
     await tx.done
   }
 
@@ -130,7 +135,8 @@ export class Backgrounds {
         tx.objectStore("rows").get(id),
         tx.objectStore("meta").get("position"),
       ])
-      return background ?? (position ? null : undefined)
+      // There may be one since the update.
+      return background ?? (position?.edition === this.#edition ? null : undefined)
     } catch {
       this.#database = undefined
       return undefined

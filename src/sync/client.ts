@@ -6,6 +6,7 @@ import { useSignal } from "@/lib/signal"
 import { lastHandle } from "@/lib/signin"
 import { loadAgain, updateNow } from "@/lib/updates"
 import type { Me, Question } from "../../shared/protocol.ts"
+import { edition } from "../lib/texts.ts"
 import { Backgrounds, type Known } from "./backgrounds.ts"
 import { createBefore } from "./before.ts"
 import { type Around, CircleKeeper, type CircleSize } from "./circle.ts"
@@ -56,7 +57,7 @@ export const engine = new Engine({
 })
 export const circle = new CircleKeeper({ store, engine, local })
 export const people = new People(engine)
-export const backgrounds = new Backgrounds(engine)
+export const backgrounds = new Backgrounds(engine, edition)
 export const conversations = new Conversations(engine)
 export const { before, adopt, discard } = createBefore(engine)
 

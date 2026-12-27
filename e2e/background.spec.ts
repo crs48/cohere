@@ -19,7 +19,7 @@ import {
 } from "./helpers.ts"
 
 // What there is to know about a question: on a card beside it for a mouse and for the keys, on a sheet for a finger, and
-// all of it on its own page. Nothing here changes anything, so these tests can share their topics with others.
+// all of it on its own page. Hardly any of this changes anything, so these tests can share their topics with others.
 
 const card = (page: Page): Locator => page.getByRole("complementary", { name: "Background" })
 const sheet = (page: Page): Locator => page.getByRole("dialog")
@@ -205,7 +205,9 @@ test.describe("with a finger", () => {
   for (const old of [false, true]) {
     test(`the small book brings up all of it${old ? ", on an old phone too" : ""}`, async ({ page }) => {
       if (old) await growOld(page)
-      await page.goto("/t/oceans")
+      // Somebody posts something in the end, so each has a topic of its own.
+      const topic = old ? "/t/pollution" : "/t/oceans"
+      await page.goto(topic)
       await still(page)
       const [first, second] = (await idsOf(rows(page))) as [string, string]
       const { about, agree, disagree, origin, facts, links } = backgroundOf(second)
@@ -231,7 +233,7 @@ test.describe("with a finger", () => {
       // Going back takes away the sheet, and not the list.
       await page.goBack()
       await expect(sheet(page)).toHaveCount(0)
-      await expect(page).toHaveURL("/t/oceans")
+      await expect(page).toHaveURL(topic)
       await expect(row).toHaveAttribute("data-current")
       await look(page)
       await press(sign(row))

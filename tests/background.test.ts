@@ -228,7 +228,7 @@ describe("a browser", () => {
   })
 
   /** It notes what it asks for. Pages opened later share what the first one has kept. */
-  function reader() {
+  function reader(edition = "the first") {
     // The server from before may still have what was there before.
     const { engine, state } = openBrowser(app)
     const asked: string[] = []
@@ -237,7 +237,7 @@ describe("a browser", () => {
       asked.push(path.replace(/epoch=[^&]+&/, "").replace(/since=\d+/, "since"))
       return network(path, init, go)
     }
-    const backgrounds = new Backgrounds(engine, () => now)
+    const backgrounds = new Backgrounds(engine, edition, () => now)
     return {
       asked,
       backgrounds,
@@ -328,6 +328,21 @@ describe("a browser", () => {
     assert.equal(page.backgrounds.of("sea-1").get().background?.about, "This is about one, but better.")
     assert.deepEqual([await page.read("sea-2"), await page.read("sea-3")], ["none", "This is about three."])
     assert.deepEqual(page.asked, [])
+  })
+
+  test("asks at once if an update of the site has changed them", async () => {
+    await reader().backgrounds.keep()
+    await deploy({ x: { "sea-1": about("one, but better"), "sea-2": about("two"), "sea-3": about("three") } })
+    const page = reader("the second")
+    // What it has is still something to read, but it can’t say any more that there is none.
+    assert.deepEqual(
+      [await page.read("sea-1"), await page.read("sea-3")],
+      ["This is about one.", "This is about three."],
+    )
+    await page.backgrounds.keep()
+    assert.equal(page.backgrounds.of("sea-1").get().background?.about, "This is about one, but better.")
+    await page.backgrounds.keep()
+    assert.deepEqual(page.asked, ["/api/background/sea-3", "/api/background?since"])
   })
 
   test("begins anew after a restore", async () => {
