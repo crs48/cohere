@@ -3,8 +3,13 @@ import { brotliCompress, constants, gzip } from "node:zlib"
 
 export type Encoding = "br" | "gzip" | "identity"
 
+/** Whoever asks says what they can take, and may add how much they like it: "gzip;q=0.8". With "q=0", they cannot. */
 export function preferredEncoding(accepted = ""): Encoding {
-  const names = accepted.split(",").map((part) => part.trim())
+  const names = accepted
+    .toLowerCase()
+    .split(",")
+    .filter((part) => !/;\s*q=0(\.0*)?\s*$/.test(part))
+    .map((part) => part.split(";")[0]!.trim())
   return names.includes("br") ? "br" : names.includes("gzip") ? "gzip" : "identity"
 }
 

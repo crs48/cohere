@@ -19,6 +19,18 @@ const ANSWERS = 4
 const SPARE = 4
 
 const isQuestion = (id: string) => /^[A-Za-z0-9_-]{4,64}$/.test(id)
+
+/** Where the older ones begin: when that one was written, and which one it is. Many can be from the same instant. */
+interface Place {
+  time: string
+  uri: string
+}
+const write = ({ time, uri }: Place): string => `${time},${uri}`
+function toPlace(written: string): Place | null {
+  const [, time, uri] = written.match(/^(\d{1,12}(?:\.\d{1,6})?),(.+)$/) ?? []
+  return time !== undefined && uri !== undefined && isPost(uri) ? { time, uri } : null
+}
+
 export const postAddress = z.string().refine(isPost)
 const request = z.object({ uri: postAddress })
 
@@ -44,8 +56,9 @@ export function createConversations({ sql, origin, check, forMe, slowDown, ...as
     const me = await check(c)
     if (me instanceof Response) return me
     const question = c.req.param("question")
-    const before = c.req.query("before") ?? null
-    if (!isQuestion(question) || (before !== null && !/^\d{1,12}(\.\d{1,6})?$/.test(before))) return invalid(c)
+    const written = c.req.query("before")
+    const before = written === undefined ? null : toPlace(written)
+    if (!isQuestion(question) || (written !== undefined && !before)) return invalid(c)
     const reply = await read({ sql, host: new URL(origin()).host, ...asking }, question, before, me)
     return c.json(reply satisfies TalkResponse)
   })
@@ -81,24 +94,25 @@ interface PostRow {
 async function read(
   { sql, talk, blocks, host }: Reading,
   question: string,
-  before: string | null,
+  before: Place | null,
   me: Me | null,
 ): Promise<TalkResponse> {
   /** What there is to know here about a post `p`. Who else is here is nothing that visitors get to know. */
   const columns = sql`
     p.uri, p.author,
     ${me !== null}::boolean and exists (select from users u where u.did = p.author and u.gone_at is null) as here,
-    exists (select from reports r where r.question_id = p.question_id and r.uri = p.uri
-      and r.user_id = ${me?.id ?? null}::bigint) as reported`
+    exists (select from reports r where r.uri = p.uri and r.user_id = ${me?.id ?? null}::bigint) as reported`
   const isThere = sql`p.question_id = ${question} and p.status = 'live' and p.away_since is null`
-  const tops = await sql<(PostRow & { time: string })[]>`
-    select ${columns}, extract(epoch from p.posted_at)::text as time
+  const time = sql`extract(epoch from p.posted_at)`
+  const isNext = before
+    ? sql`and (${time} < ${before.time}::numeric or ${time} = ${before.time}::numeric and p.uri >= ${before.uri})`
+    : sql``
+  const tops = await sql<(PostRow & Place)[]>`
+    select ${columns}, ${time}::text as time
     from posts p join questions q on q.id = p.question_id and q.status = 'live'
-    where ${isThere} and p.root is null
-      -- Two can have been written in the same instant. So it begins with the last one of before, and not after it.
-      and (${before}::numeric is null or extract(epoch from p.posted_at) <= ${before}::numeric)
+    where ${isThere} and p.root is null ${isNext}
     order by p.posted_at desc, p.uri limit ${AT_ONCE + 1}`
-  const next = tops.length > AT_ONCE ? tops.pop()!.time : null
+  const next = tops.length > AT_ONCE ? write(tops.pop()!) : null
   const answers = await sql<(PostRow & { root: string; total: number })[]>`
     select * from (
       select ${columns}, p.root, count(*) over (partition by p.root)::int as total,
@@ -107,10 +121,10 @@ async function read(
     ) each where place <= ${ANSWERS + SPARE} order by root, place`
 
   const all = [...tops, ...answers]
-  const uris = all.map(({ uri }) => uri)
-  const seen = await talk.look(uris)
+  const seen = await talk.look(all.map(({ uri }) => uri))
   // What Bluesky does not show any more is no longer counted either.
-  const away = uris.filter((uri) => !seen.posts.has(uri))
+  const gone = [...all.filter(({ uri }) => !seen.posts.has(uri)), ...tops.filter(({ uri }) => seen.torn.has(uri))]
+  const away = gone.map(({ uri }) => uri)
   if (away.length > 0) void talk.settle(away, seen).catch(() => {})
 
   // Nobody gets to see anything by somebody whom they block, or who blocks them. And if one of them has written below
@@ -138,7 +152,7 @@ async function read(
   }
   const toPost = (row: PostRow) => asPost(row, seen.posts.get(row.uri)!, question, host)
   const threads = tops
-    .filter((top) => isFor(top, mine))
+    .filter((top) => !seen.torn.has(top.uri) && isFor(top, mine))
     .map((top): Thread => {
       const { hides } = seen.posts.get(top.uri)!
       const all = answers.filter(({ root }) => root === top.uri)
@@ -169,10 +183,12 @@ function asPost({ here, reported }: Partial<PostRow>, post: Posted, question: st
   }
 }
 
+/** One post can be about several questions. Whichever of them it is reported about, it is the same post. */
 async function report(sql: Sql, me: Me, question: string, uri: string): Promise<void> {
   await sql.begin(async (tx) => {
-    const [post] = await tx<{ status: string; author: string }[]>`
-      select status, author from posts where question_id = ${question} and uri = ${uri} for update`
+    const posts = await tx<{ question: string; status: string; author: string }[]>`
+      select question_id as question, status, author from posts where uri = ${uri} order by question_id for update`
+    const post = posts.find((each) => each.question === question)
     if (!post || post.status === "hidden" || post.author === me.did) return
     // Whoever is deleting everything in another tab either waits for this, or there is nobody here any more.
     await tx`
@@ -180,21 +196,26 @@ async function report(sql: Sql, me: Me, question: string, uri: string): Promise<
       select ${question}, ${uri}, id from users where id = ${me.id}::bigint for key share on conflict do nothing`
     await tx`
       update posts set status = 'held'
-      where question_id = ${question} and uri = ${uri} and status = 'live' and not kept
-        and (select count(*) from reports where question_id = ${question} and uri = ${uri}) >= ${ENOUGH_REPORTS}`
+      where uri = ${uri} and status = 'live' and not kept
+        and (select count(distinct user_id) from reports where uri = ${uri}) >= ${ENOUGH_REPORTS}`
   })
 }
 
 // ---------------------------------------------------------------- what the owners do about it
 
-/** What somebody has reported, and no owner has looked at yet. What nobody sees until then comes first. */
+/**
+ * What somebody has reported, and no owner has looked at yet. What nobody sees until then comes first, and stays here
+ * even if whoever has reported it deletes their account, and their reports go with it.
+ */
 export async function readReported({ sql, talk, host }: Omit<Reading, "blocks">, atOnce: number): Promise<Reported[]> {
   // One that is about several questions is there once, since the verdict goes for all of them.
   const rows = await sql<Omit<Reported, "post">[]>`
     select p.uri, bool_or(p.status = 'held') as held, count(distinct r.user_id)::int as reports,
-           (array_agg(p.question_id order by p.status = 'held' desc, p.question_id))[1] as "questionId"
-    from posts p join reports r using (question_id, uri)
+           (array_agg(p.question_id order by p.status = 'held' desc, r.question_id = p.question_id desc nulls last,
+             p.question_id))[1] as "questionId"
+    from posts p left join reports r using (uri)
     where p.status <> 'hidden' and not p.kept and p.away_since is null
+      and (p.status = 'held' or r.user_id is not null)
     group by p.uri order by held desc, reports desc, min(p.heard_at), p.uri limit ${atOnce}`
   const seen = await talk.look(rows.map(({ uri }) => uri))
   return rows

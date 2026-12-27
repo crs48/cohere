@@ -267,6 +267,8 @@ export function createApp(options: AppOptions) {
   api.get("/background", async (c) => {
     const known = { epoch: c.req.query("epoch") ?? null, since: toCursor(c.req.query("since")) }
     const changed = await backgrounds.since(known)
+    // Everything is only put together once, but what has changed since then is looked up and packed for each of them.
+    if (changed && changed.rows.length > 20) work.charge(caller(c), EVERYTHING - 1)
     if (changed) return c.json(changed satisfies BackgroundsResponse)
     const encoding = preferredEncoding(c.req.header("accept-encoding"))
     const body = await backgrounds.everything(encoding)

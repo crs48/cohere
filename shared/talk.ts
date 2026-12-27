@@ -5,7 +5,7 @@ import type { Person } from "./protocol.ts"
  * answers or quotes such a post. Only where they are is kept here. What they say comes from Bluesky each time, so
  * whatever somebody deletes there is gone here as well.
  *
- *   GET  /api/talk/:question          the newest ones with the first replies to each, or those from `before` and earlier
+ *   GET  /api/talk/:question          the newest ones with the first replies to each, or older ones from `before` on
  *   POST /api/talk/:question/report   somebody should have a look at one of them
  *
  * Anybody can read them, as they can on Bluesky. How many there are is in the tallies (see StatsRow in protocol.ts).
@@ -45,7 +45,7 @@ export interface Thread extends Post {
 export interface TalkResponse {
   /** The newest first. */
   threads: Thread[]
-  /** If there are older ones: send this as `before` to get them. One of these may come along once more. */
+  /** If there are older ones: send this as `before` to get them. */
   next: string | null
   /** Bluesky did not say enough about some of them, so they are missing. */
   incomplete: boolean

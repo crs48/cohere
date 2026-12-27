@@ -17,6 +17,11 @@ const MOST_REST_MS = 60_000
 export interface Seen {
   /** What they say, except for those that Bluesky does not show to everybody. */
   posts: Map<string, Posted>
+  /**
+   * Those of them that have nothing to do with a question except for what they quote, and whoever is quoted does not
+   * want that. They can only stay as an answer to something else.
+   */
+  torn: Set<string>
   /** Bluesky has not said anything about these. */
   unknown: Set<string>
 }
@@ -73,12 +78,12 @@ export function createTalk({ sql, bluesky, origin, noteMs = NOTE_MS, retryMs = 1
       if (until > now && remembered.size <= MOST_REMEMBERED) break
       remembered.delete(uri)
     }
-    const seen: Seen = { posts: new Map(), unknown: new Set() }
+    const seen: Seen = { posts: new Map(), torn: new Set(), unknown: new Set() }
     for (const [uri, reply] of replies) {
       const post = await reply.catch(() => undefined)
       if (post === undefined) seen.unknown.add(uri)
-      // If it is here for nothing but a quote, and whoever has been quoted does not want that, it goes.
-      else if (post && !(post.torn && questionsIn(post.links, host()).length === 0)) seen.posts.set(uri, post)
+      if (post) seen.posts.set(uri, post)
+      if (post?.torn && questionsIn(post.links, host()).length === 0) seen.torn.add(uri)
     }
     return seen
   }
@@ -87,22 +92,25 @@ export function createTalk({ sql, bluesky, origin, noteMs = NOTE_MS, retryMs = 1
    * Makes a note of whether Bluesky shows these. As long as it does not, they count nowhere here. It can take a moment
    * until it shows a new one, so that is looked at again soon, and then less and less often.
    */
-  async function settle(uris: string[], { posts, unknown }: Seen): Promise<void> {
+  async function settle(uris: string[], { posts, torn, unknown }: Seen): Promise<void> {
     const certain = uris.filter((uri) => !unknown.has(uri)).sort()
     if (certain.length === 0) return
-    const there = certain.map((uri) => posts.has(uri))
+    const [there, alone] = [certain.map((uri) => posts.has(uri)), certain.map((uri) => torn.has(uri))]
     await sql`
       with
-        each as (select * from unnest(${certain}::text[], ${there}::boolean[]) as each (uri, there)),
+        each as (
+          select * from unnest(${certain}::text[], ${there}::boolean[], ${alone}::boolean[]) as each (uri, there, torn)
+        ),
         mine as (
-          select question_id, uri, there from posts join each using (uri) order by question_id, uri for update of posts
+          select question_id, uri, there and not (torn and root is null) as there
+          from posts join each using (uri) order by question_id, uri for update of posts
         )
       update posts set
         away_since = case when not there then coalesce(away_since, now()) end,
         look_at = now() + case when there then interval '1 day'
           else least(interval '1 day', greatest(interval '1 second', now() - coalesce(away_since, now()))) end
       from mine where posts.question_id = mine.question_id and posts.uri = mine.uri`
-    if (!there.includes(false)) return
+    if (!there.includes(false) && !alone.includes(true)) return
     wake()
     await sql.begin((tx) => remove(tx, tx`uri = any(${certain}::text[]) and away_since < now() - interval '30 days'`))
   }
@@ -187,11 +195,13 @@ export function createTalk({ sql, bluesky, origin, noteMs = NOTE_MS, retryMs = 1
    * says so each time. Null if it did not work out.
    */
   async function insist<T>(work: () => Promise<T>): Promise<T | null> {
+    let refusals = 0
     for (let tries = 1; !stop.signal.aborted; tries++) {
       try {
         return await work()
       } catch (error) {
-        const isNo = (error as Error).name === "PostgresError" && tries >= 5
+        if (isRefusal(error)) refusals++
+        const isNo = refusals === 5
         if (isNo || tries === 1) log("Could not make a note of what is on Bluesky", error)
         if (isNo) return null
         await sleep(Math.min(MOST_REST_MS, retryMs * 2 ** tries), undefined, { signal: stop.signal }).catch(() => {})
@@ -212,16 +222,20 @@ export function createTalk({ sql, bluesky, origin, noteMs = NOTE_MS, retryMs = 1
     await sql.begin(async (tx) => {
       // Somebody may be kept out right now: see settlePost. Either that is done by now, or it waits for this.
       await tx`lock table kept_out in share mode`
+      const before = await tx<{ status: string }[]>`
+        select status from posts where uri = ${uri} order by question_id for update`
+      // Whatever nobody gets to see stays out of sight, whichever question it is about now.
+      const status = ["hidden", "held"].find((each) => before.some((row) => row.status === each)) ?? "live"
       if (what === "update") await takeBack(tx, uri, questions, quoted)
       // An answer belongs to the thread that it is in, even if it has a link as well.
       await tx`
-        insert into posts (question_id, uri, author, root, posted_at, heard_at)
-        select question_id, ${uri}, ${did}, coalesce(root, uri), ${times[0]}, ${times[1]} from posts
+        insert into posts (question_id, uri, author, root, status, posted_at, heard_at)
+        select question_id, ${uri}, ${did}, coalesce(root, uri), ${status}, ${times[0]}, ${times[1]} from posts
         where uri = ${answered} and status <> 'hidden' and ${isWelcome(tx, did, times[1])}
         on conflict do nothing`
       await tx`
-        insert into posts (question_id, uri, author, posted_at, heard_at)
-        select id, ${uri}, ${did}, ${times[0]}, ${times[1]} from questions
+        insert into posts (question_id, uri, author, status, posted_at, heard_at)
+        select id, ${uri}, ${did}, ${status}, ${times[0]}, ${times[1]} from questions
         where status = 'live' and ${isWelcome(tx, did, times[1])}
           and (id = any(${questions}::text[])
             or id in (select question_id from posts where uri = ${quoted} and status <> 'hidden'))
@@ -230,12 +244,14 @@ export function createTalk({ sql, bluesky, origin, noteMs = NOTE_MS, retryMs = 1
     wake()
   }
 
-  /** What it says now can be about something else, and whatever an owner has said was about what it said before. */
+  /**
+   * What it says now can be about something else, and whatever an owner has said was about what it said before. But one
+   * that they have taken away is kept in mind, or it would be back as soon as it is about this question again.
+   */
   async function takeBack(tx: Transaction, uri: string, questions: string[], quoted: string | null): Promise<void> {
-    await tx`select from posts where uri = ${uri} order by question_id for update`
     await remove(
       tx,
-      tx`uri = ${uri} and root is null and question_id <> all(${questions}::text[])
+      tx`uri = ${uri} and root is null and status <> 'hidden' and question_id <> all(${questions}::text[])
         and question_id not in (select question_id from posts where uri = ${quoted})`,
     )
     await tx`update posts set kept = false, look_at = now() where uri = ${uri}`
@@ -296,4 +312,13 @@ export function createTalk({ sql, bluesky, origin, noteMs = NOTE_MS, retryMs = 1
       await writing
     },
   }
+}
+
+/**
+ * Whether the database says no to what it has been asked. If it is only starting up, is full, or has to keep two of its
+ * clients apart, it is worth asking again. The first letters of its code tell which it is ("PostgreSQL Error Codes").
+ */
+const isRefusal = (error: unknown): boolean => {
+  const { name, code = "" } = error as Error & { code?: string }
+  return name === "PostgresError" && !/^(08|40|53|55|57P|58)/.test(code)
 }

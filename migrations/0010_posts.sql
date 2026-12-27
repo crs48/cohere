@@ -40,6 +40,7 @@ create table if not exists reports (
   primary key (question_id, uri, user_id),
   foreign key (question_id, uri) references posts (question_id, uri) on delete cascade
 );
+create index if not exists reports_uri on reports (uri);
 create index if not exists reports_user on reports (user_id);
 
 -- Whoever an owner does not want to hear from here any more.

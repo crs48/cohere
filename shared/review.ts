@@ -23,13 +23,13 @@ export interface Queue {
   reported: Reported[]
 }
 
-/** A post on Bluesky that somebody has reported here, and that no owner has looked at yet. */
+/** A post on Bluesky that somebody has reported here, whichever question it is about, and no owner has looked at yet. */
 export interface Reported {
   uri: string
   questionId: string
   /** What it says, unless Bluesky does not answer right now. */
   post: Post | null
-  /** How many people have reported it. */
+  /** How many people have reported it, as far as that is still known. Reports go with the account of whoever made them. */
   reports: number
   /** They are so many that nobody gets to see it until an owner has. */
   held: boolean

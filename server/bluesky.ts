@@ -21,6 +21,16 @@ export const PROFILES_AT_ONCE = 25
 const RELATIONS_AT_ONCE = 30
 export const POSTS_AT_ONCE = 25
 
+/**
+ * A post takes some 5 kB, and the longest of fifty thousand took 18. But anybody can put a megabyte of something into
+ * one that nobody gets to see, and whoever quotes that brings it along. Those are not there to be read.
+ */
+const LONGEST_POST = 250_000
+/** More than this is never read of one reply, or a few of those would fill up the server. */
+const LONGEST_REPLY = 2_500_000
+/** Nobody needs more to know what is behind it. */
+const LONGEST_TITLE = 300
+
 /** Bluesky's own moderators. Anybody can put a label on anybody, but only theirs count here. */
 const MODERATORS = "did:plc:ar7c4by46qjdydhdevvrndac"
 const NOT_A_PICTURE_TO_SHOW = ["!warn", "porn", "sexual", "graphic-media"]
@@ -98,6 +108,9 @@ export class Refused extends Error {
   }
 }
 
+/** Bluesky said more than anybody could want to know. */
+class TooLong extends Error {}
+
 interface Asking {
   signal?: AbortSignal
   /** How often to try. For somebody who is waiting, once is enough. */
@@ -116,7 +129,7 @@ export function createBluesky(standIn: string | null = null, { retryMs = 1_000, 
   async function send(address: string, signal?: AbortSignal) {
     const limits = [AbortSignal.timeout(10_000), ...(signal ? [signal] : [])]
     const response = await fetch(address, { signal: AbortSignal.any(limits) })
-    const body = (await response.json()) as { error?: string; message?: string }
+    const body = (await read(response)) as { error?: string; message?: string }
     return { ok: response.ok, status: response.status, body, after: Number(response.headers.get("retry-after")) || 0 }
   }
 
@@ -138,11 +151,27 @@ export function createBluesky(standIn: string | null = null, { retryMs = 1_000, 
         // Everybody whose turn comes later waits as well, so an hour is out of the question.
         wait = Math.max(wait, Math.min(longestMs, after * 1000))
       } catch (error) {
-        if (error instanceof Refused) throw error
+        if (error instanceof Refused || error instanceof TooLong) throw error
         problem = reasonOf(error)
       }
       if (attempt >= tries || signal?.aborted) throw new Error(`Bluesky did not answer ${method}: ${problem}`)
       await sleep(wait, undefined, { signal })
+    }
+  }
+
+  async function posts(uris: string[], asking?: Asking): Promise<Map<string, Posted>> {
+    const params = uris.map((uri): [string, string] => ["uris", uri])
+    try {
+      const reply = await ask<{ posts: PostView[] }>("feed.getPosts", params, asking)
+      const fine = reply.posts.filter((view) => isForEverybody(view) && JSON.stringify(view).length <= LONGEST_POST)
+      return new Map(fine.map((view) => [view.uri, toPost(view)]))
+    } catch (error) {
+      if (!(error instanceof TooLong)) throw error
+      // The others must not have to do without an answer because of some that are too long.
+      if (uris.length === 1) return new Map()
+      const half = Math.ceil(uris.length / 2)
+      const both = await Promise.all([posts(uris.slice(0, half), asking), posts(uris.slice(half), asking)])
+      return new Map(both.flatMap((some) => [...some]))
     }
   }
 
@@ -193,11 +222,7 @@ export function createBluesky(standIn: string | null = null, { retryMs = 1_000, 
     },
 
     /** Up to POSTS_AT_ONCE posts, except for those that Bluesky does not show to everybody. */
-    async posts(uris: string[], asking?: Asking): Promise<Map<string, Posted>> {
-      const params = uris.map((uri): [string, string] => ["uris", uri])
-      const { posts } = await ask<{ posts: PostView[] }>("feed.getPosts", params, asking)
-      return new Map(posts.filter(isForEverybody).map((view) => [view.uri, toPost(view)]))
-    },
+    posts,
 
     /** Those of the others whom somebody blocks, or who block them, themselves or with a list. */
     async blocks(did: string, others: string[], asking?: Asking): Promise<string[]> {
@@ -214,6 +239,18 @@ export function createBluesky(standIn: string | null = null, { retryMs = 1_000, 
       return blocked
     },
   }
+}
+
+/** What a reply says. If it is too long, the rest does not even get here. */
+async function read(response: Response): Promise<unknown> {
+  const parts: Uint8Array[] = []
+  let size = 0
+  for await (const part of response.body ?? []) {
+    size += part.length
+    if (size > LONGEST_REPLY) throw new TooLong(`more than ${LONGEST_REPLY} bytes`)
+    parts.push(part)
+  }
+  return JSON.parse(Buffer.concat(parts).toString())
 }
 
 /** Whoever is waiting for this stops waiting when the signal says so, even if it has not had its turn yet. */
@@ -247,7 +284,7 @@ function toPost({ uri, author, record, embed, likeCount = 0, indexedAt, threadga
     words: wordsOf(record),
     links: linksIn(record),
     lang: languageOf(record),
-    link: card && isPage(card.uri) ? { url: card.uri, title: tidyBody(card.title ?? "") } : null,
+    link: card && isPage(card.uri) ? { url: card.uri, title: titleOf(card.title) } : null,
     media: /images|gallery/.test(kind) ? "picture" : /video/.test(kind) ? "video" : null,
     // Visitors read this too, so it does not name anybody who only wants to be seen by whoever is signed in.
     quotes: whom && !whom.private ? { uri: quoted!.uri!, name: nameOf(whom) } : null,
@@ -257,6 +294,9 @@ function toPost({ uri, author, record, embed, likeCount = 0, indexedAt, threadga
   }
 }
 const nameOf = ({ name, handle, did }: Account): string => name ?? handle ?? did
+/** If it has to be cut, then not in the middle of a character. */
+const titleOf = (title = ""): string =>
+  tidyBody(title.length > LONGEST_TITLE ? title.slice(0, LONGEST_TITLE).replace(/[\ud800-\udbff]?$/, "…") : title)
 
 function toAccount({ did, handle, displayName, avatar, labels = [], followsCount = 0 }: Profile): Account {
   const says = (who: string, ...what: string[]) =>

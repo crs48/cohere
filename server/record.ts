@@ -28,9 +28,19 @@ interface Facet {
   features?: { $type?: unknown; uri?: unknown; did?: unknown; tag?: unknown }[]
 }
 
-/** Whether this can be the address of a post. The database need not hear of anything else. */
+/** Longer than any that leads to something to read. */
+const LONGEST_ADDRESS = 2_000
+/** For everything in a text that leads somewhere, written out. Of fifty thousand posts, none needed more than 3,400. */
+const MOST_PLACES = 10_000
+/** The end of it says whose site it is. */
+const LONGEST_SITE = 50
+
+/**
+ * Whether this can be the address of a post. The database need not hear of anything else. And if Bluesky is asked about
+ * one that it does not take for an address, it says nothing about the others either.
+ */
 export const isPost = (uri: string): boolean =>
-  /^at:\/\/did:[a-z]+:[\w.:%-]{1,300}\/app\.bsky\.feed\.post\/[\w.:~-]{1,100}$/.test(uri)
+  /^at:\/\/did:[a-z]{1,10}:[\w.:%-]{0,99}[\w.-]\/app\.bsky\.feed\.post\/(?!\.{1,2}$)[\w.:~-]{1,20}$/.test(uri)
 
 /** Half a character is replaced, because an address with one in it cannot be written. */
 const text = (value: unknown): string | null => (typeof value === "string" ? value.toWellFormed() : null)
@@ -50,15 +60,13 @@ export const quotedBy = ({ embed }: PostRecord): string | null =>
 export function linksIn(record: PostRecord): string[] {
   const card = text(record.embed?.external?.uri) ?? text(record.embed?.media?.external?.uri)
   const words = placesIn(record).map(({ url }) => url)
-  return [...new Set(card === null ? words : [card, ...words])]
+  return [...new Set(card !== null && isPage(card) ? [card, ...words] : words)]
 }
 
 /** The question whose page an address leads to, if it is one of ours. */
 export function questionAt(address: string, host: string): string | null {
-  if (!URL.canParse(address)) return null
-  const url = new URL(address)
-  if (url.host !== host || !/^https?:$/.test(url.protocol)) return null
-  return url.pathname.match(/^\/q\/([\w-]{4,64})\/?$/)?.[1] ?? null
+  const url = isReadable(address) ? URL.parse(address) : null
+  return url?.host === host ? (url.pathname.match(/^\/q\/([\w-]{4,64})\/?$/)?.[1] ?? null) : null
 }
 
 /** All the questions that a post links to. It can hide a great many links behind a few words, and nobody means that. */
@@ -70,7 +78,7 @@ export const questionsIn = (links: string[], host: string): string[] =>
  * of another place leads nowhere, as in Bluesky's own app.
  */
 function placesIn({ text: words, facets }: PostRecord): { from: number; to: number; url: string }[] {
-  if (typeof words !== "string" || !Array.isArray(facets)) return []
+  if (typeof words !== "string" || !Array.isArray(facets) || JSON.stringify(facets).length > MOST_PLACES) return []
   const length = Buffer.byteLength(words)
   const places = (facets as (Facet | null)[]).flatMap((facet) => {
     const { byteStart: from, byteEnd: to } = facet?.index ?? {}
@@ -91,13 +99,22 @@ function placesIn({ text: words, facets }: PostRecord): { from: number; to: numb
 
 function addressOf(feature: NonNullable<Facet["features"]>[number] | null): string | null {
   const [link, did, tag] = [text(feature?.uri), text(feature?.did), text(feature?.tag)]
-  if (did) return `https://bsky.app/profile/${encodeURIComponent(did).replaceAll("%3A", ":")}`
-  if (tag) return `https://bsky.app/hashtag/${encodeURIComponent(tag)}`
-  return link && isPage(link) ? link : null
+  const address = did
+    ? `https://bsky.app/profile/${encodeURIComponent(did).replaceAll("%3A", ":")}`
+    : tag
+      ? `https://bsky.app/hashtag/${encodeURIComponent(tag)}`
+      : link
+  return address !== null && isPage(address) ? address : null
 }
 /** Nothing else is safe to open. */
-export const isPage = (address: string): boolean =>
-  URL.canParse(address) && ["http:", "https:"].includes(new URL(address).protocol)
+export const isPage = (address: string): boolean => isReadable(address) && URL.canParse(address)
+
+/**
+ * Every post on Bluesky comes through here. The name of a site can be so long that it takes seconds to take apart, and
+ * nobody else is served until then. Of fifty thousand posts, none led to one with more than 35 letters.
+ */
+const isReadable = (address: string): boolean =>
+  address.length <= LONGEST_ADDRESS && /^https?:\/\/[^/\\?#]{1,100}(?:[/\\?#]|$)/i.test(address)
 
 /** What a post says. Its paragraphs stay, but no more than one empty line in between. */
 export function wordsOf(record: PostRecord): Words {
@@ -107,7 +124,9 @@ export function wordsOf(record: PostRecord): Words {
   let done = 0
   const add = (to: number, url?: string) => {
     const said = tidy(bytes.toString("utf8", done, to))
-    if (said) words.push(url === undefined ? said : [honest(said, url), url])
+    // Where there is nothing to be seen, nobody expects to be led anywhere.
+    const isPlain = url === undefined || said.trim() === ""
+    if (said) words.push(isPlain ? said : [honest(said, url), url])
     done = to
   }
   for (const { from, to, url } of placesIn(record)) {
@@ -119,20 +138,22 @@ export function wordsOf(record: PostRecord): Words {
 }
 
 /**
- * If the words that lead somewhere look like an address, it has to be that one. Otherwise somebody could write the
- * address of a bank there, and send people to a page of their own.
+ * What is shown for the words that lead somewhere. Anybody can write anything there, such as the address of a bank, and
+ * send people to a page of their own. So words that begin like an address have to be that one, letter for letter. And
+ * unless they are nothing else, the site that they lead to comes after them.
  */
 function honest(words: string, url: string): string {
-  const [, claim] = words.trim().match(/^(?:https?:\/\/)?((?:[\p{L}\p{N}-]+\.)+\p{L}{2,})(?=$|[\s/:?#@.…])/iu) ?? []
-  if (!claim || !URL.canParse(`https://${claim}`)) return words
-  const { host, hostname, pathname, search } = new URL(url)
-  const [said, real] = [new URL(`https://${claim}`).hostname, hostname].map((it) => it.replace(/^www\./, "")) as [
-    string,
-    string,
-  ]
-  if (said === real || said.endsWith(`.${real}`) || real.endsWith(`.${said}`)) return words
+  const { host, pathname, search } = new URL(url)
+  // That is what people and tags look like, and from there it only goes on to Bluesky.
+  if (host === "bsky.app" && /^[@#$＃]/.test(words)) return words
+  const site = host.length > LONGEST_SITE ? `…${host.slice(-LONGEST_SITE)}` : host
+  const said = words.trim()
+  const [, claim] = said.match(/^(?:https?:\/\/)?((?:[\p{L}\p{N}-]+\.)+\p{L}{2,})(?=$|[\s/:?#@.…])/iu) ?? []
+  const isTrue = claim?.toLowerCase().replace(/^www\./, "") === host.replace(/^www\./, "")
+  if (isTrue && !/[\s@]/.test(said)) return words
+  if (claim === undefined || isTrue) return words.replace(said, () => `${said} (${site})`)
   const rest = pathname.replace(/\/$/, "") + search
-  return host + (rest.length > 24 ? `${rest.slice(0, 24)}…` : rest)
+  return words.replace(said, () => site + (rest.length > 24 ? `${rest.slice(0, 24)}…` : rest))
 }
 
 const tidy = (part: string): string =>
@@ -169,5 +190,5 @@ export function writtenAt({ createdAt }: PostRecord, heardAt: number): number {
 /** The language that a post says it is written in. */
 export function languageOf({ langs }: PostRecord): string | null {
   const first = Array.isArray(langs) ? text(langs[0]) : null
-  return first && /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i.test(first) ? first : null
+  return first && /^[a-z]{2,3}(-[a-z0-9]{2,8}){0,4}$/i.test(first) ? first : null
 }

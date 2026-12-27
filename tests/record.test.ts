@@ -54,6 +54,7 @@ describe("the page of a question", () => {
       "https://cohere.test:8443/q/ai-governance-1",
       "javascript://cohere.test/q/ai-governance-1",
       "cohere.test/q/ai-governance-1",
+      `https://cohere.test/q/ai-governance-1?${"x".repeat(2_000)}`,
       "",
     ])
       assert.equal(questionAt(address, HOST), null, address)
@@ -71,6 +72,30 @@ describe("the page of a question", () => {
     assert.equal(questionsIn(many, HOST).length, 4)
     assert.deepEqual(linksIn({ text: `Only typed: ${page("water-1")}` }), [], "as on Bluesky, it leads nowhere")
   })
+
+  test("is looked for in no time, whatever somebody has put into a post", () => {
+    // Every post on Bluesky comes by here, and nobody else is served until it has. Such names took seconds to read.
+    const endless = (count: number, first: number) =>
+      Array.from({ length: count }, (_, i) => String.fromCodePoint(first + ((i * 7) % 5000))).join("")
+    const facet = (at: number, uri: string) => ({ index: { byteStart: at, byteEnd: at + 1 }, features: [{ uri }] })
+    const places = (count: number, uri: (at: number) => string) =>
+      Array.from({ length: count }, (_, at) => facet(at, uri(at)))
+    const text = "x".repeat(300)
+    const last = facet(299, page("water-1"))
+    const posts: PostRecord[] = [
+      { text, facets: [last], embed: { external: { uri: `https://${endless(300_000, 0x4e00)}.example/` } } },
+      { text, facets: [last, ...places(10, (at) => `https://${endless(30_000, 0x4e00 + at)}.example/`)] },
+      { text, facets: [last, ...places(12_000, (at) => `https://a${at}.example/`)] },
+      { text, facets: [last, ...places(50, (at) => `https://${endless(92, 0x4e00 + at)}.example/`)] },
+      { text, facets: [last], langs: [`aa${"-bbbbbbbb".repeat(100_000)}`] },
+    ]
+    const began = performance.now()
+    const found = posts.map((post) => [questionsIn(linksIn(post), HOST), languageOf(post)])
+    assert.ok(performance.now() - began < 1_000, `it took ${Math.round(performance.now() - began)} ms`)
+    // What leads to so much that nobody can have written it leads nowhere at all.
+    const about = [["water-1"], null]
+    assert.deepEqual(found, [about, [[], null], [[], null], about, about])
+  })
 })
 
 describe("what a post says", () => {
@@ -84,7 +109,7 @@ describe("what a post says", () => {
       "Grüße 🌍 an ",
       ["@ann.test", "https://bsky.app/profile/did:plc:abc"],
       ": siehe ",
-      ["hier", "https://example.org/ä"],
+      ["hier (example.org)", "https://example.org/ä"],
       " ",
       ["#Wälder", "https://bsky.app/hashtag/W%C3%A4lder"],
       "!",
@@ -102,27 +127,49 @@ describe("what a post says", () => {
     }
   })
 
-  test("says where it leads if it looks like an address, and nobody can pretend that it is another one", () => {
+  describe("always shows where it leads", () => {
     const shown = (words: string, uri: string) => wordsOf(record(words, [[words, link(uri)]]))[0]![0]
-    const real = "https://my-bank.com.evil.example/login?for=my-bank.com&and=you"
-    for (const words of [
-      "my-bank.com",
-      "https://my-bank.com/login",
-      "MY-BANK.COM:",
-      "my-bank.com log in",
-      "www.my-bank.com.",
-    ])
-      assert.equal(shown(words, real), "my-bank.com.evil.example/login?for=my-bank.com&a…", words)
-    assert.equal(shown("https://my-bank.com@evil.example/", "https://my-bank.com@evil.example/"), "evil.example")
-    const honest = [
-      "en.wikipedia.org/wiki/Oce...",
-      "wikipedia.org",
-      "https://www.en.Wikipedia.org",
-      "this",
-      "@ann.test",
-    ]
-    for (const words of honest) assert.equal(shown(words, "https://en.wikipedia.org/wiki/Ocean"), words)
-    assert.equal(shown("müller.example", "https://xn--mller-kva.example/a"), "müller.example")
+    const ocean = "https://en.wikipedia.org/wiki/Ocean"
+
+    test("which is nothing new if it is that address anyway", () => {
+      for (const words of ["en.wikipedia.org/wiki/Oce...", "https://www.en.Wikipedia.org", " en.wikipedia.org…"])
+        assert.equal(shown(words, ocean), words)
+      assert.equal(shown("www.example.org", "https://example.org/"), "www.example.org")
+    })
+
+    test("behind whatever else it says", () => {
+      assert.equal(shown("this", ocean), "this (en.wikipedia.org)")
+      assert.equal(shown(" this one ", ocean), " this one (en.wikipedia.org) ")
+      assert.equal(shown("en.wikipedia.org is great", ocean), "en.wikipedia.org is great (en.wikipedia.org)")
+      const long = `https://my-bank.com.${"a-very-long-name.".repeat(4)}evil.example/`
+      assert.equal(shown("my bank", long), "my bank (…ame.a-very-long-name.a-very-long-name.evil.example)")
+      // Where nothing is to be seen, there is nothing to press.
+      assert.deepEqual(wordsOf(record("a \u200B b", [["\u200B", link(ocean)]])), ["a ", " b"])
+    })
+
+    test("and nobody can pretend that it is another address", () => {
+      const evil = "https://my-bank.com.evil.example/login?for=my-bank.com&and=you"
+      for (const words of [
+        ...["my-bank.com", "https://my-bank.com/login", "MY-BANK.COM:", "my-bank.com log in", "www.my-bank.com."],
+        // These two are not quite the same site.
+        ...["evil.example", "com.evil.example/login"],
+      ])
+        assert.equal(shown(words, evil), "my-bank.com.evil.example/login?for=my-bank.com&a…", words)
+      for (const words of ["Log in at https://my-bank.com/login", "(my-bank.com)", "→ my-bank.com", "my-bank .com"])
+        assert.equal(shown(words, evil), `${words} (my-bank.com.evil.example)`)
+      const inside = "https://my-bank.com@evil.example/"
+      assert.equal(shown(inside, inside), "evil.example")
+      const other = "evil.example@my-bank.com/login"
+      assert.equal(shown(other, "https://evil.example/"), `${other} (evil.example)`)
+      // Some letters look the same and are not, so an address in others than these is written out.
+      assert.equal(shown("müller.example", "https://xn--mller-kva.example/a"), "xn--mller-kva.example/a")
+    })
+
+    test("except for people and tags, which stay on Bluesky", () => {
+      assert.equal(shown("@ann.test", "https://bsky.app/profile/did:plc:abc"), "@ann.test")
+      assert.equal(shown("@ann.test", ocean), "@ann.test (en.wikipedia.org)")
+      assert.equal(shown("#ocean", ocean), "#ocean (en.wikipedia.org)")
+    })
   })
 
   test("is read even if somebody has made a mess of it", () => {
@@ -139,7 +186,12 @@ describe("what a post says", () => {
       facet(6, 8, "https://example.org/b"),
     ]
     const post = { text: "Hello you", facets: mess } as PostRecord
-    assert.deepEqual(wordsOf(post), [["Hello", "https://example.org/a"], " ", ["yo", "https://example.org/b"], "u"])
+    assert.deepEqual(wordsOf(post), [
+      ["Hello (example.org)", "https://example.org/a"],
+      " ",
+      ["yo (example.org)", "https://example.org/b"],
+      "u",
+    ])
     for (const text of [undefined, null, 7, {}, []]) assert.deepEqual(wordsOf({ text, facets: mess } as PostRecord), [])
     assert.deepEqual(wordsOf({ text: "Hi", facets: "none" }), ["Hi"])
     const odd = [
@@ -179,7 +231,11 @@ describe("what a post says", () => {
     assert.deepEqual(here("cohere.test/q/water-1\n\nI agree.\n"), ["I agree."])
     assert.deepEqual(here("I agree.\n\ncohere.test/q/water-1"), ["I agree."])
     assert.deepEqual(here("cohere.test/q/water-1"), [], "nothing is left")
-    assert.deepEqual(here("I think this is right.", "this"), ["I think ", ["this", page("water-1")], " is right."])
+    assert.deepEqual(here("I think this is right.", "this"), [
+      "I think ",
+      ["this (cohere.test)", page("water-1")],
+      " is right.",
+    ])
     const other = wordsOf(record("cohere.test/q/water-2 as well", [["cohere.test/q/water-2", link(page("water-2"))]]))
     assert.deepEqual(wordsOn("water-1", other, HOST), [["cohere.test/q/water-2", page("water-2")], " as well"])
   })
@@ -196,12 +252,14 @@ test("a post is from when it says, but never from after Bluesky heard of it", ()
 
 test("a post says its language, if it is one", () => {
   assert.equal(languageOf({ langs: ["pt-BR", "en"] }), "pt-BR")
+  assert.equal(languageOf({ langs: ["zh-Hant-TW"] }), "zh-Hant-TW")
   for (const langs of [undefined, [], [""], ['"><script>'], [7], "en"]) assert.equal(languageOf({ langs }), null)
 })
 
 test("only what looks like the address of a post is one", () => {
   assert.ok(isPost("at://did:plc:abc234/app.bsky.feed.post/3kabc"))
   assert.ok(isPost("at://did:web:ann.example%3A8443/app.bsky.feed.post/3kabc"))
+  assert.ok(isPost("at://did:plc:abc-_.x/app.bsky.feed.post/3k.:~-_x"))
   for (const uri of [
     "at://ann.test/app.bsky.feed.post/3kabc",
     "at://did:plc:abc234/app.bsky.feed.like/3kabc",
@@ -210,6 +268,10 @@ test("only what looks like the address of a post is one", () => {
     "at://did:plc:abc234/app.bsky.feed.post/3k\nabc",
     `at://did:plc:abc234/app.bsky.feed.post/${"x".repeat(101)}`,
     "https://bsky.app/profile/ann.test/post/3kabc",
+    // Whoever asks Bluesky about one of these gets no answer at all, not even about the others.
+    "at://did:web:ann.example:/app.bsky.feed.post/3kabc",
+    "at://did:plc:abc234/app.bsky.feed.post/..",
+    "at://did:plc:abc234/app.bsky.feed.post/.",
   ])
     assert.ok(!isPost(uri), uri)
 })

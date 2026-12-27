@@ -231,7 +231,10 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
         ? { $type: "app.bsky.embed.record#viewDetached", uri: quoted.uri, detached: true }
         : blocks(did, quoted.did) || blocks(quoted.did, did)
           ? { $type: "app.bsky.embed.record#viewBlocked", uri: quoted.uri, blocked: true, author: { did: quoted.did } }
-          : { $type: "app.bsky.embed.record#viewRecord", uri: quoted.uri, author: profile(quoted.did) }
+          : {
+              ...{ $type: "app.bsky.embed.record#viewRecord", uri: quoted.uri },
+              ...{ author: profile(quoted.did), value: quoted.record },
+            }
       : embed?.record && { $type: "app.bsky.embed.record#viewNotFound", uri: embed.record.uri, notFound: true }
     return {
       ...{ uri, author: profile(did), record, labels, likeCount: likes, indexedAt: new Date(at).toISOString() },
@@ -454,8 +457,11 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
 /** A line of text, the way that a server sends it over a WebSocket. */
 function frame(text: string): Buffer {
   const body = Buffer.from(text)
-  const size = body.length < 126 ? [body.length] : [126, body.length >> 8, body.length & 255]
-  return Buffer.concat([Buffer.from([0x81, ...size]), body])
+  const length = Buffer.alloc(8)
+  length.writeBigUInt64BE(BigInt(body.length))
+  const size = body.length < 126 ? length.subarray(7) : body.length < 65_536 ? length.subarray(6) : length
+  const kind = size.length === 1 ? [] : [size.length === 2 ? 126 : 127]
+  return Buffer.concat([Buffer.from([0x81, ...kind]), size, body])
 }
 
 function isSigned(head: string, body: string, signature: string, jwk: webcrypto.JsonWebKey): boolean {

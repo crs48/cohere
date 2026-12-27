@@ -86,7 +86,7 @@ function asking(browser: ReturnType<typeof person>) {
     browser,
     request,
     read: async (question: string, before?: string): Promise<TalkResponse> => {
-      const response = await request(`${question}${before ? `?before=${before}` : ""}`)
+      const response = await request(`${question}${before ? `?${new URLSearchParams({ before })}` : ""}`)
       assert.equal(response.status, 200)
       return (await response.json()) as TalkResponse
     },
@@ -198,6 +198,27 @@ describe("a post that links to a question", () => {
     bob.post("Ann is still right", { quotes: first })
     await there(ids[0]!, 5)
     assert.equal((await visitor().read(ids[0]!)).threads[0]!.quotes, undefined)
+    const long = { ...card, title: `${"x".repeat(299)}😀${"y".repeat(100_000)}` }
+    bob.write(ids[0]!, "Read this, too", {
+      record: { embed: { $type: "app.bsky.embed.external", external: long } },
+    })
+    await there(ids[0]!, 6)
+    assert.equal((await visitor().read(ids[0]!)).threads[0]!.link?.title, `${"x".repeat(299)}…`)
+  })
+
+  test("is left out if it is far longer than anybody writes, and the others are not", async () => {
+    const [ann, bob] = [someone(), someone()]
+    // Bluesky shows none of that, but whoever asks for a few of them gets megabytes.
+    const junk = { text: "So short.", junk: "x".repeat(900_000) }
+    const heavy = [1, 2, 3].map(() => ann.write(ids[0]!, "", { record: junk }))
+    const light = bob.write(ids[0]!, "Mine is shorter.")
+    // What is quoted comes along.
+    const quote = bob.post("Look at that!", { quotes: heavy[0]! })
+    const seen = await server.talk.look([...heavy, light, quote], { fresh: true })
+    assert.deepEqual([[...seen.posts.keys()], seen.unknown.size], [[light], 0])
+    await heard()
+    await there(ids[0]!, 1)
+    assert.deepEqual(shown(await visitor().read(ids[0]!)), ["Mine is shorter."])
   })
 
   test("is never mentioned about a question that nobody gets to see", async () => {
@@ -254,6 +275,13 @@ describe("what somebody answers", () => {
     })
     fake.posts.get(other)!.detached = true
     await there(ids[0]!, 2)
+    // Nor does one that answers something here have to go because of what it quotes.
+    const answer = bob.post("See above.", { answers: first, quotes: first })
+    fake.posts.get(answer)!.detached = true
+    await lookAt(answer)
+    await there(ids[0]!, 3)
+    assert.deepEqual(shown(await visitor().read(ids[0]!)), ["I say so too.", ["I say so.", ["See above."]]])
+    assert.equal(await count(ids[0]!), 3)
   })
 
   test("nobody sees an answer that whoever began the thread has hidden", async () => {
@@ -411,8 +439,11 @@ describe("who gets to read them", () => {
 
   test("a page that is out of date, or an address that makes no sense, gets nothing", async () => {
     const { request, browser } = visitor()
-    for (const path of ["x", `${"y".repeat(65)}`, `${ids[0]}?before=yesterday`, `${ids[0]}?before=1e9`])
-      assert.equal((await request(path)).status, 400, path)
+    for (const path of ["x", `${"y".repeat(65)}`]) assert.equal((await request(path)).status, 400, path)
+    const uri = "at://did:plc:abc234/app.bsky.feed.post/3kabc"
+    for (const before of ["", "yesterday", "1e9", "1700000000", "1700000000,x", `x,${uri}`, uri, `1,${uri}\u0000`])
+      assert.equal((await request(`${ids[0]}?${new URLSearchParams({ before })}`)).status, 400, before)
+    assert.deepEqual(shown(await visitor().read(ids[0]!, `1700000000.123456,${uri}`)), [], "there may be none")
     const headers = { ...browser.headers(), "x-cohere-protocol": "1" }
     assert.equal((await server.app.request(`/api/talk/${ids[0]}`, { headers })).status, 409)
     const reply = await request(ids[0]!)
@@ -420,17 +451,19 @@ describe("who gets to read them", () => {
   })
 })
 
-test("a long conversation comes in parts, and nothing gets lost in between", async () => {
+test("a long conversation comes in parts, and each post is in one of them, whenever they were written", async () => {
   const people = Array.from({ length: 5 }, () => someone())
   const start = Date.now() - 1_000_000
-  // Three at a time in the same instant, so that some of them are at the edge of a part.
-  for (let i = 0; i < 50; i++) people[i % 5]!.write(ids[0]!, String(i), { at: start + Math.floor(i / 3) * 1_000 })
+  // Three at a time in the same instant, so that some of them are at the edge of a part. The last twenty do not even
+  // fit into one.
+  const at = (i: number) => start + Math.min(10, Math.floor(i / 3)) * 1_000
+  for (let i = 0; i < 50; i++) people[i % 5]!.write(ids[0]!, String(i), { at: at(i) })
   await there(ids[0]!, 50)
-  const seen = new Set<string>()
+  const seen: string[] = []
   let [before, parts]: [string | undefined, number] = [undefined, 0]
   do {
     const { threads, next } = await visitor().read(ids[0]!, before)
-    for (const thread of threads) seen.add(said(thread))
+    seen.push(...threads.map(said))
     const times = threads.map(({ at }) => at)
     assert.deepEqual(
       times,
@@ -438,9 +471,12 @@ test("a long conversation comes in parts, and nothing gets lost in between", asy
     )
     before = next ?? undefined
     parts++
-  } while (before)
-  assert.equal(seen.size, 50)
-  assert.ok(parts <= 5, String(parts))
+  } while (before && parts < 10)
+  assert.deepEqual(
+    seen.map(Number).sort((a, b) => a - b),
+    Array.from({ length: 50 }, (_, i) => i),
+  )
+  assert.equal(parts, 4)
 })
 
 test("nobody can fill the site: after fifty in a day, more of them stay out", async () => {
@@ -474,6 +510,49 @@ describe("reporting one", () => {
     assert.equal((await others[0]!.read(ids[0]!)).threads[0]!.reported, undefined)
     await reportAll(ids[0]!, uri, others.slice(0, 1))
     assert.deepEqual([shown(await visitor().read(ids[0]!)), await count(ids[0]!)], [[], 0])
+  })
+
+  test("counts for the post, whichever question it was seen with", async () => {
+    const [ann, ...others] = await Promise.all(Array.from({ length: ENOUGH_REPORTS + 1 }, () => somebody()))
+    const card = { external: { uri: page(ids[1]!), title: "", description: "" } }
+    const uri = ann!.write(ids[0]!, "Something awful, twice.", { record: { embed: card } })
+    await there(ids[0]!, 1)
+    await there(ids[1]!, 1)
+    await reportAll(ids[0]!, uri, others.slice(1))
+    // Nobody counts twice.
+    await reportAll(ids[1]!, uri, others.slice(1))
+    assert.deepEqual([await count(ids[0]!), await count(ids[1]!)], [1, 1])
+    await reportAll(ids[1]!, uri, others.slice(0, 1))
+    assert.deepEqual([await count(ids[0]!), await count(ids[1]!)], [0, 0])
+    const [reported, ...more] = (await owner(server.app, REVIEW_KEY).queue()).reported
+    assert.deepEqual([reported!.uri, reported!.reports, reported!.held, more.length], [uri, ENOUGH_REPORTS, true, 0])
+  })
+
+  test("is marked for whoever did, wherever they see it", async () => {
+    const [ann, bob] = [someone(), await somebody()]
+    const card = { external: { uri: page(ids[1]!), title: "", description: "" } }
+    const uri = ann.write(ids[0]!, "Here and there", { record: { embed: card } })
+    await there(ids[1]!, 1)
+    await bob.report(ids[0]!, uri)
+    assert.equal((await bob.read(ids[1]!)).threads[0]!.reported, true)
+  })
+
+  test("is not forgotten if everybody who did is gone, as long as nobody else gets to see it", async () => {
+    const [ann, bob, ...others] = await Promise.all(Array.from({ length: ENOUGH_REPORTS + 2 }, () => somebody()))
+    const [uri, other] = [ann!.write(ids[0]!, "Something awful."), ann!.write(ids[0]!, "Something else.")]
+    await there(ids[0]!, 2)
+    await bob!.report(ids[0]!, other)
+    await reportAll(ids[0]!, uri, others)
+    for (const one of [bob!, ...others]) assert.equal((await one.browser.forget()).status, 200)
+    const boss = owner(server.app, REVIEW_KEY)
+    const { reported } = await boss.queue()
+    assert.deepEqual(
+      reported.map((each) => [each.uri, each.questionId, each.reports, each.held]),
+      [[uri, ids[0], 0, true]],
+    )
+    assert.equal(await count(ids[0]!), 1)
+    assert.equal((await boss.settlePost(uri, "keep")).done, "kept")
+    assert.equal(await count(ids[0]!), 2)
   })
 
   test("only whoever is signed in can, and only what makes sense", async () => {
@@ -536,6 +615,29 @@ describe("reporting one", () => {
     assert.equal((await server.sql`select from posts where author = ${ann.did}`).length, 2)
     fake.remove(uri)
     await until(async () => (await boss.settlePost(uri, "keep")).done === "gone", "it is gone")
+  })
+
+  test("whatever nobody gets to see stays out of sight, also if it is about something else by then", async () => {
+    const [ann, ...others] = await Promise.all(Array.from({ length: ENOUGH_REPORTS + 1 }, () => somebody()))
+    const boss = owner(server.app, REVIEW_KEY)
+    const [held, removed] = [ann!.write(ids[0]!, "Buy this!"), ann!.write(ids[0]!, "Buy that!")]
+    await there(ids[0]!, 2)
+    await reportAll(ids[0]!, held, others)
+    await boss.settlePost(removed, "remove")
+    for (const uri of [held, removed]) fake.edit(uri, "Buy both!", { link: page(ids[1]!) })
+    await heard()
+    assert.deepEqual([await count(ids[0]!), await count(ids[1]!)], [0, 0])
+    const { reported } = await boss.queue()
+    assert.deepEqual(
+      reported.map((each) => [each.uri, each.questionId, each.held]),
+      [[held, ids[1], true]],
+    )
+    for (const uri of [held, removed]) fake.edit(uri, "Buy nothing!", { link: page(ids[0]!) })
+    await heard()
+    assert.deepEqual([await count(ids[0]!), await count(ids[1]!)], [0, 0])
+    assert.deepEqual(shown(await visitor().read(ids[0]!)), [])
+    assert.equal((await boss.settlePost(held, "keep")).done, "kept")
+    assert.deepEqual([await count(ids[0]!), await count(ids[1]!)], [1, 0])
   })
 
   test("an owner can keep somebody out, with everything of theirs", async () => {
@@ -652,6 +754,44 @@ describe("listening", () => {
     await until(() => fake.listeners === 1, "one of them has left")
     assert.equal((await server.sql`select from posts where question_id = ${ids[0]!}`).length, 2)
     assert.equal(await countMismatches(server.sql), 0)
+  })
+
+  test("waits for a database that is only just starting up, but not for one that says no", async () => {
+    const other = await startServer()
+    const [id] = await addQuestions(other.sql, 1, "talk")
+    // Each post is noted in a transaction of its own.
+    let problems: string[] = []
+    const sql = new Proxy(other.sql, {
+      get(target, name) {
+        const code = name === "begin" && problems.shift()
+        if (!code) return Reflect.get(target, name)
+        return () => Promise.reject(Object.assign(new Error("Not now"), { name: "PostgresError", code }))
+      },
+    })
+    const [log, lines]: [typeof console.error, unknown[]] = [console.error, []]
+    console.error = (...line) => lines.push(line.join(" "))
+    const talk = createTalk({ sql, bluesky: createBluesky(fake.url), origin: () => ORIGIN, retryMs: 0.01 })
+    try {
+      talk.start()
+      await until(() => fake.listeners === 2, "it listens")
+      const posts = () => other.sql`select uri from posts order by heard_at`
+      problems = Array(12).fill("57P03")
+      const first = someone().write(id!, "Good morning")
+      await until(async () => (await posts()).length === 1, "it has waited")
+      problems = Array(5).fill("22P05")
+      someone().write(id!, "It does not like this one")
+      const last = someone().write(id!, "But this one")
+      await until(async () => (await posts()).length === 2, "it goes on")
+      assert.deepEqual(
+        (await posts()).map(({ uri }) => uri),
+        [first, last],
+      )
+      assert.deepEqual(lines, Array(3).fill("Could not make a note of what is on Bluesky: Not now"))
+    } finally {
+      console.error = log
+      await talk.close()
+      await other.close()
+    }
   })
 
   test("a server that is told to stop does so at once, whatever it is waiting for", async () => {
