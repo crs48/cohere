@@ -74,19 +74,20 @@ describe("the page of a question", () => {
   })
 
   test("is looked for in no time, whatever somebody has put into a post", () => {
-    // Every post on Bluesky comes by here, and nobody else is served until it has. Such names took seconds to read.
-    const endless = (count: number, first: number) =>
-      Array.from({ length: count }, (_, i) => String.fromCodePoint(first + ((i * 7) % 5000))).join("")
+    // Every post on Bluesky comes by here, and nobody else is served until it has. The name of a site takes longest to
+    // read if it is as long as can be, with all kinds of letters in no order. With fifty of those, that is many seconds.
+    const site = (letters: number, first = 0) =>
+      Array.from({ length: letters }, (_, i) => String.fromCodePoint(0xac00 + ((first + i * 7919) % 11_172))).join("")
     const facet = (at: number, uri: string) => ({ index: { byteStart: at, byteEnd: at + 1 }, features: [{ uri }] })
     const places = (count: number, uri: (at: number) => string) =>
       Array.from({ length: count }, (_, at) => facet(at, uri(at)))
     const text = "x".repeat(300)
     const last = facet(299, page("water-1"))
     const posts: PostRecord[] = [
-      { text, facets: [last], embed: { external: { uri: `https://${endless(300_000, 0x4e00)}.example/` } } },
-      { text, facets: [last, ...places(10, (at) => `https://${endless(30_000, 0x4e00 + at)}.example/`)] },
+      { text, facets: [last], embed: { external: { uri: `https://${site(5_300)}.example/` } } },
+      { text, facets: [last, ...places(50, (at) => `https://${site(5_300, at)}.example/`)] },
       { text, facets: [last, ...places(12_000, (at) => `https://a${at}.example/`)] },
-      { text, facets: [last, ...places(50, (at) => `https://${endless(92, 0x4e00 + at)}.example/`)] },
+      { text, facets: [last, ...places(50, (at) => `https://${site(92, at)}.example/`)] },
       { text, facets: [last], langs: [`aa${"-bbbbbbbb".repeat(100_000)}`] },
     ]
     const began = performance.now()
