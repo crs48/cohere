@@ -157,7 +157,7 @@ railway variable set "REVIEW_KEY=$(openssl rand -hex 16)" --service cohere
 
 It runs anywhere else that takes a Dockerfile and has a Postgres. The server brings the database up to date and adds the starter questions every time it starts.
 
-To see whether the live site works with real browsers, start the [Live](https://github.com/crs48/cohere-cc/actions/workflows/live.yml) workflow on GitHub. It reads some questions, with a connection and without one. It cannot sign in, because that takes a real account, so try that part yourself.
+To see whether the live site works with real browsers, start the [Live](https://github.com/crs48/cohere/actions/workflows/live.yml) workflow on GitHub. It reads some questions, with a connection and without one. It cannot sign in, because that takes a real account, so try that part yourself.
 
 ### Backups
 

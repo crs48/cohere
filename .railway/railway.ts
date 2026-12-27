@@ -16,7 +16,7 @@ export default defineRailway(() => {
 
   const web = service("cohere", {
     // Whatever lands on main goes live as soon as the tests have passed.
-    source: github("crs48/cohere-cc", { branch: "main", checkSuites: true }),
+    source: github("crs48/cohere", { branch: "main", checkSuites: true }),
     // The old version keeps answering until the new one says it is healthy.
     healthcheck: "/healthz",
     healthcheckTimeout: 120,
