@@ -970,6 +970,29 @@ test("an address that leads nowhere", async ({ page }) => {
   await expect(page.getByText("This topic isn’t here")).toBeVisible()
 })
 
+test("a link to a question shows it in a picture, and the app in the browser lets that through", async ({ page }) => {
+  await page.goto("/")
+  const [id] = (await idsOf(rows(page))) as [string]
+  // What a link preview reads is the page as the server sends it, before any app.
+  const html = await (await page.request.get(`/q/${id}`)).text()
+  const address = new URL(html.match(/<meta property="og:image" content="([^"]*)">/)![1]!)
+  expect(address.pathname).toBe(`/q/${id}.png`)
+  const picture = await page.request.get(address.href)
+  expect([picture.status(), picture.headers()["content-type"]]).toEqual([200, "image/png"])
+  const bytes = await picture.body()
+  expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630])
+
+  // The copy of the app that the browser keeps answers for every page, but this is not one.
+  await installed(page)
+  const inside = await page.evaluate(async (path) => {
+    const response = await fetch(path)
+    return [response.status, response.headers.get("content-type"), (await response.blob()).size]
+  }, address.pathname + address.search)
+  expect(inside).toEqual([200, "image/png", bytes.length])
+  await page.goto(address.pathname + address.search)
+  expect(await page.evaluate(() => document.contentType)).toBe("image/png")
+})
+
 test.describe("with a keyboard", () => {
   test.skip(({ isMobile }) => isMobile, "phones have none")
 
