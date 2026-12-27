@@ -22,11 +22,30 @@ test("a visitor can read everything, with a connection and without", async ({ pa
   })
 
   await page.goto(topic)
-  const [first] = (await idsOf(rows(page))) as [string]
+  const ids = await idsOf(rows(page))
+  const [first] = ids as [string]
   await test.step("a question has a page of its own", async () => {
     const text = (await question(page, first).getByRole("heading").textContent())!
     await page.goto(`/q/${first}`)
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(text)
+  })
+
+  await test.step("and a picture of its own for wherever its link is shared", async () => {
+    // As a link preview reads it: the page from the server, and then the picture it names. A question in letters
+    // that the font lacks rightly shows the picture of the site, so this takes the first one that is drawn.
+    let address = new URL("/og.png", page.url())
+    for (const id of ids.slice(0, 5)) {
+      const html = await (await page.request.get(`/q/${id}`)).text()
+      address = new URL(html.match(/<meta property="og:image" content="([^"]*)">/)![1]!)
+      if (address.pathname === `/q/${id}.png`) break
+    }
+    expect(address.pathname).toMatch(/^\/q\/[\w-]+\.png$/)
+    // Its own picture, and not the one of the site, which is where it would be sent if this one could not be made.
+    const picture = await page.request.get(address.href, { maxRedirects: 0 })
+    expect([picture.status(), picture.headers()["content-type"]]).toEqual([200, "image/png"])
+    expect(picture.headers()["cache-control"]).toContain("immutable")
+    const bytes = await picture.body()
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630])
   })
 
   // Not every topic has something to read yet.

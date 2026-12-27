@@ -3,6 +3,8 @@ import type { Me, SyncResponse } from "../shared/protocol.ts"
 import type { Sql } from "./db.ts"
 import { encode, preferredEncoding } from "./encode.ts"
 import type { Live } from "./live.ts"
+import { HEIGHT, WIDTH } from "./picture.ts"
+import { type Pictures, SITE_PICTURE } from "./pictures.ts"
 import { takeTurns } from "./ratelimit.ts"
 import { pull } from "./sync.ts"
 
@@ -17,6 +19,8 @@ interface Meta {
   description: string
   /** What kind of page it is, for the shape it has while it loads (see index.html). */
   page: "home" | "list" | "topic" | "question" | "page"
+  /** What a link preview shows, and the same in words. The picture of the site, unless the page has its own. */
+  picture?: { path: string; alt: string }
 }
 const DEFAULT: Meta = {
   title: "Cohere",
@@ -37,6 +41,7 @@ const KEEP_PAGES = 200
 export interface PageOptions {
   sql: Sql
   live: Live
+  pictures: Pictures
   contact: string | null
   review: boolean
   template: string
@@ -49,7 +54,7 @@ export interface Reader {
   me: Me | null
 }
 
-export function createPages({ sql, live, contact, review, template, origin }: PageOptions) {
+export function createPages({ sql, live, pictures, contact, review, template, origin }: PageOptions) {
   let shared: { version: number; at: number; snapshot: Promise<string> } | undefined
   /** Everybody who follows the same link for the first time gets the same page, until something changes. */
   let finished = { snapshot: "", bodies: new Map<string, Promise<Uint8Array<ArrayBuffer>>>() }
@@ -120,12 +125,13 @@ export function createPages({ sql, live, contact, review, template, origin }: Pa
     },
 
     async question(c: Context, reader: Reader) {
-      const [question] = await sql<{ body: string }[]>`
-        select body from questions where id = ${idOf(c)} and status = 'live'`
-      if (!question) return missing(c)
+      const id = idOf(c)
+      const card = await pictures.cardOf(id)
+      if (!card) return missing(c)
       const description = "Agree, disagree or pass? Answer to see where everyone stands."
-      const title = `${question.body} · Cohere`
-      return render(c, { title, heading: question.body, description, page: "question" }, reader)
+      const title = `${card.body} · Cohere`
+      const picture = pictures.of(id, card) ?? undefined
+      return render(c, { title, heading: card.body, description, page: "question", picture }, reader)
     },
 
     missing,
@@ -136,6 +142,10 @@ export function createPages({ sql, live, contact, review, template, origin }: Pa
 }
 
 function fill(template: string, meta: Meta, { site, url }: { site: string; url: string }, snapshot: string): string {
+  const picture = meta.picture ?? {
+    path: SITE_PICTURE,
+    alt: "Cohere. Agree, disagree or pass, and see where everyone stands.",
+  }
   const head = [
     `<title>${escapeHtml(meta.title)}</title>`,
     `<meta name="description" content="${escapeHtml(meta.description)}">`,
@@ -144,7 +154,11 @@ function fill(template: string, meta: Meta, { site, url }: { site: string; url: 
     `<meta property="og:title" content="${escapeHtml(meta.heading)}">`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}">`,
     `<meta property="og:url" content="${escapeHtml(url)}">`,
-    `<meta property="og:image" content="${escapeHtml(site)}/og.png">`,
+    `<meta property="og:image" content="${escapeHtml(site + picture.path)}">`,
+    `<meta property="og:image:type" content="image/png">`,
+    `<meta property="og:image:width" content="${WIDTH}">`,
+    `<meta property="og:image:height" content="${HEIGHT}">`,
+    `<meta property="og:image:alt" content="${escapeHtml(picture.alt)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
   ].join("\n    ")
   const data = snapshot && `<script type="application/json" id="snapshot">${snapshot}</script>`

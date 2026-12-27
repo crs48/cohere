@@ -77,5 +77,18 @@ jobs:
       - uses: actions/checkout@v7
       - name: Build the image and wait until the app in it says it is healthy
         run: docker compose --profile app up --build --wait --wait-timeout 120
+      # The program that makes pictures is a different one for every kind of computer, and this is the kind
+      # the site runs on. Without it every question would show the picture of the site, and nobody would notice.
+      - name: Ask the app in the image for the picture of a question
+        run: |
+          site=http://127.0.0.1:3000
+          id=$(jq -r '.[0].topics[0].questions[0].id' seed/questions.json)
+          picture=$(curl -fsS "$site/q/$id" | grep -o '<meta property="og:image" content="[^"]*"' | cut -d'"' -f4)
+          echo "$picture"
+          case "$picture" in "$site/q/$id.png?v="*) ;; *) echo "The page does not name a picture of its own"; exit 1 ;; esac
+          curl -sS -o picture.png -w '%{http_code} %{content_type}\n' "$picture" | tee answer.txt
+          grep -qx '200 image/png' answer.txt
+          file picture.png | tee kind.txt
+          grep -q 'PNG image data, 1200 x 630' kind.txt
       - if: failure()
         run: docker compose --profile app logs
