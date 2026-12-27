@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { after, before, beforeEach, describe, test } from "node:test"
 import { createBluesky } from "../server/bluesky.ts"
+import { listen } from "../server/stream.ts"
 import { createTalk } from "../server/talk.ts"
 import type { SyncResponse } from "../shared/protocol.ts"
 import { ENOUGH_REPORTS, type Post, type TalkResponse } from "../shared/talk.ts"
@@ -120,9 +121,11 @@ describe("a post that links to a question", () => {
     const uri = ann.write(ids[0]!, "I grew up near one of these.", { likes: 3, at: Date.now() - 60_000 })
     bob.write(ids[0]!, "And I would like to hear more about that!")
     await there(ids[0]!, 2)
-    const reply = await visitor().read(ids[0]!)
-    assert.deepEqual(await bob.read(ids[0]!), reply)
+    const reply = await bob.read(ids[0]!)
     assert.deepEqual([reply.next, reply.incomplete, reply.forMembers], [null, false, false])
+    // Visitors read the same, except that they do not hear who else has an account here.
+    const threads = reply.threads.map(({ here: _, ...thread }) => thread)
+    assert.deepEqual(await visitor().read(ids[0]!), { ...reply, threads })
     assert.deepEqual(
       reply.threads.map(({ by, here, likes, more }) => [by.did, here, likes, more]),
       [
@@ -190,6 +193,11 @@ describe("a post that links to a question", () => {
         { link: { url: card.uri, title: "A story" }, media: undefined, quotes: undefined },
       ],
     )
+    // Visitors read this as well, and not everybody wants to be seen by them.
+    ann.there.labels = [{ src: ann.did, val: "!no-unauthenticated" }]
+    bob.post("Ann is still right", { quotes: first })
+    await there(ids[0]!, 5)
+    assert.equal((await visitor().read(ids[0]!)).threads[0]!.quotes, undefined)
   })
 
   test("is never mentioned about a question that nobody gets to see", async () => {
@@ -601,6 +609,27 @@ describe("listening", () => {
     ann.write(ids[0]!, "Three")
     await there(ids[0]!, 3)
     await until(() => fake.listeners === 1, "it listens again")
+  })
+
+  test("goes on after a post that nobody can make sense of", async () => {
+    const [heard, lines]: [string[], string[]] = [[], []]
+    const stream = listen({
+      streams: [fake.url.replace("http", "ws")],
+      from: null,
+      hear({ uri }) {
+        heard.push(uri)
+        if (heard.length === 1) throw new Error("What is this?")
+      },
+      log: (line) => lines.push(line),
+    })
+    try {
+      await until(() => fake.listeners === 2, "it listens")
+      const posts = [someone().post("One"), someone().post("Two")]
+      await until(() => heard.length === 2, "both are heard")
+      assert.deepEqual([heard, lines], [posts, ["Could not make sense of a post on Bluesky: What is this?"]])
+    } finally {
+      await stream.close()
+    }
   })
 
   test("goes on where the server before has stopped, and knows what that one knew", async () => {

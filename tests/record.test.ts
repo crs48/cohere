@@ -102,6 +102,29 @@ describe("what a post says", () => {
     }
   })
 
+  test("says where it leads if it looks like an address, and nobody can pretend that it is another one", () => {
+    const shown = (words: string, uri: string) => wordsOf(record(words, [[words, link(uri)]]))[0]![0]
+    const real = "https://my-bank.com.evil.example/login?for=my-bank.com&and=you"
+    for (const words of [
+      "my-bank.com",
+      "https://my-bank.com/login",
+      "MY-BANK.COM:",
+      "my-bank.com log in",
+      "www.my-bank.com.",
+    ])
+      assert.equal(shown(words, real), "my-bank.com.evil.example/login?for=my-bank.com&a…", words)
+    assert.equal(shown("https://my-bank.com@evil.example/", "https://my-bank.com@evil.example/"), "evil.example")
+    const honest = [
+      "en.wikipedia.org/wiki/Oce...",
+      "wikipedia.org",
+      "https://www.en.Wikipedia.org",
+      "this",
+      "@ann.test",
+    ]
+    for (const words of honest) assert.equal(shown(words, "https://en.wikipedia.org/wiki/Ocean"), words)
+    assert.equal(shown("müller.example", "https://xn--mller-kva.example/a"), "müller.example")
+  })
+
   test("is read even if somebody has made a mess of it", () => {
     const facet = (byteStart: unknown, byteEnd: unknown, uri = "https://example.org/") => ({
       index: { byteStart, byteEnd },
@@ -134,6 +157,13 @@ describe("what a post says", () => {
       const post = { text: "Hi", embed, reply: embed } as PostRecord
       assert.deepEqual([linksIn(post), quotedBy(post), answeredBy(post)], [[], null, null], JSON.stringify(embed))
     }
+    // The database would not even look for the first one.
+    for (const uri of ["\u0000", "\ud800", "at://did:plc:abc234/app.bsky.feed.like/3kabc", "https://example.org/"]) {
+      const post = { reply: { parent: { uri } }, embed: { record: { uri, record: { uri } } } }
+      assert.deepEqual([answeredBy(post), quotedBy(post)], [null, null], JSON.stringify(uri))
+    }
+    const half = record("Look, #half", [["#half", { $type: "app.bsky.richtext.facet#tag", tag: "\ud83d" }]])
+    assert.deepEqual(linksIn(half), ["https://bsky.app/hashtag/%EF%BF%BD"])
   })
 
   test("keeps its paragraphs, but nothing that is invisible or towers over the rest", () => {

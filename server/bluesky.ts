@@ -238,6 +238,7 @@ function toPost({ uri, author, record, embed, likeCount = 0, indexedAt, threadga
   const card = media?.external
   // With pictures it is one level deeper. A list or a feed can be in the same place, and those have no author.
   const quoted = embed?.record?.record ?? embed?.record
+  const whom = quoted?.uri && quoted.author?.handle ? toAccount(quoted.author) : null
   const kind = media?.$type ?? ""
   return {
     uri,
@@ -248,7 +249,8 @@ function toPost({ uri, author, record, embed, likeCount = 0, indexedAt, threadga
     lang: languageOf(record),
     link: card && isPage(card.uri) ? { url: card.uri, title: tidyBody(card.title ?? "") } : null,
     media: /images|gallery/.test(kind) ? "picture" : /video/.test(kind) ? "video" : null,
-    quotes: quoted?.uri && quoted.author?.handle ? { uri: quoted.uri, name: nameOf(toAccount(quoted.author)) } : null,
+    // Visitors read this too, so it does not name anybody who only wants to be seen by whoever is signed in.
+    quotes: whom && !whom.private ? { uri: quoted!.uri!, name: nameOf(whom) } : null,
     torn: /#view(Detached|Blocked)$/.test(quoted?.$type ?? ""),
     likes: likeCount,
     hides: threadgate?.record?.hiddenReplies ?? [],

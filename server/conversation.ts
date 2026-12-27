@@ -84,9 +84,10 @@ async function read(
   before: string | null,
   me: Me | null,
 ): Promise<TalkResponse> {
-  /** What there is to know here about a post `p`. */
+  /** What there is to know here about a post `p`. Who else is here is nothing that visitors get to know. */
   const columns = sql`
-    p.uri, p.author, exists (select from users u where u.did = p.author and u.gone_at is null) as here,
+    p.uri, p.author,
+    ${me !== null}::boolean and exists (select from users u where u.did = p.author and u.gone_at is null) as here,
     exists (select from reports r where r.question_id = p.question_id and r.uri = p.uri
       and r.user_id = ${me?.id ?? null}::bigint) as reported`
   const isThere = sql`p.question_id = ${question} and p.status = 'live' and p.away_since is null`

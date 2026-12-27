@@ -1,4 +1,5 @@
 import { setTimeout as sleep } from "node:timers/promises"
+import { reasonOf } from "./reason.ts"
 import { POST, type PostRecord } from "./record.ts"
 
 /** In a whole minute, somebody always posts something. So a stream that says nothing for this long is broken. */
@@ -64,7 +65,12 @@ export function listen({ streams, from, hear, log, silenceMs = SILENCE_MS, retry
         if (!post) return
         if (isLost) log("Listening to Bluesky again.")
         isLost = false
-        hear(post)
+        // Anybody can put anything into a post. Whatever that does, the next one has to be heard as well.
+        try {
+          hear(post)
+        } catch (error) {
+          log(`Could not make sense of a post on Bluesky: ${reasonOf(error)}`)
+        }
         until = Math.max(until ?? 0, post.at)
       }
       // What went wrong is not in there, only that something did.

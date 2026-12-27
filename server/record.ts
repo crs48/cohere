@@ -32,14 +32,19 @@ interface Facet {
 export const isPost = (uri: string): boolean =>
   /^at:\/\/did:[a-z]+:[\w.:%-]{1,300}\/app\.bsky\.feed\.post\/[\w.:~-]{1,100}$/.test(uri)
 
-const text = (value: unknown): string | null => (typeof value === "string" ? value : null)
+/** Half a character is replaced, because an address with one in it cannot be written. */
+const text = (value: unknown): string | null => (typeof value === "string" ? value.toWellFormed() : null)
+const post = (value: unknown): string | null => {
+  const uri = text(value)
+  return uri !== null && isPost(uri) ? uri : null
+}
 
 /** The post that this one answers. */
-export const answeredBy = ({ reply }: PostRecord): string | null => text(reply?.parent?.uri)
+export const answeredBy = ({ reply }: PostRecord): string | null => post(reply?.parent?.uri)
 
 /** The post that this one quotes. If it has pictures as well, that is one level deeper. */
 export const quotedBy = ({ embed }: PostRecord): string | null =>
-  text(embed?.record?.uri) ?? text(embed?.record?.record?.uri)
+  post(embed?.record?.uri) ?? post(embed?.record?.record?.uri)
 
 /** Every address that this post leads to, in its text and in the card below it. */
 export function linksIn(record: PostRecord): string[] {
@@ -102,7 +107,7 @@ export function wordsOf(record: PostRecord): Words {
   let done = 0
   const add = (to: number, url?: string) => {
     const said = tidy(bytes.toString("utf8", done, to))
-    if (said) words.push(url === undefined ? said : [said, url])
+    if (said) words.push(url === undefined ? said : [honest(said, url), url])
     done = to
   }
   for (const { from, to, url } of placesIn(record)) {
@@ -111,6 +116,23 @@ export function wordsOf(record: PostRecord): Words {
   }
   add(bytes.length)
   return words
+}
+
+/**
+ * If the words that lead somewhere look like an address, it has to be that one. Otherwise somebody could write the
+ * address of a bank there, and send people to a page of their own.
+ */
+function honest(words: string, url: string): string {
+  const [, claim] = words.trim().match(/^(?:https?:\/\/)?((?:[\p{L}\p{N}-]+\.)+\p{L}{2,})(?=$|[\s/:?#@.…])/iu) ?? []
+  if (!claim || !URL.canParse(`https://${claim}`)) return words
+  const { host, hostname, pathname, search } = new URL(url)
+  const [said, real] = [new URL(`https://${claim}`).hostname, hostname].map((it) => it.replace(/^www\./, "")) as [
+    string,
+    string,
+  ]
+  if (said === real || said.endsWith(`.${real}`) || real.endsWith(`.${said}`)) return words
+  const rest = pathname.replace(/\/$/, "") + search
+  return host + (rest.length > 24 ? `${rest.slice(0, 24)}…` : rest)
 }
 
 const tidy = (part: string): string =>
