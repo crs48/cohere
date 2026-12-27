@@ -53,14 +53,27 @@ function runsOf(text: string, weight: Weight): Run[] | null {
   return runs
 }
 
-/** Whether there is a letter for everything in it. There is none for most of the world's scripts, nor for emoji. */
-export const canSet = (text: string): boolean => runsOf(text, 600) !== null
-
 /**
  * The font puts an accent over its letter only where it is told that the writing is Latin, also if the letter is
  * Greek or Cyrillic, as in a Russian word that shows where its stress is. All else it sets the same either way.
  */
 const laidOut = (font: Font, text: string) => font.layout(text, undefined, "latn")
+
+/**
+ * Whether there is a letter for everything in it, and a place for every accent. There is no letter for most of the
+ * world's scripts, nor for emoji. And an accent that stays a letter of its own has to be put over the letter before
+ * it by the font, which has no place for one on some letters, the Russian я among them, and leaves it beside them.
+ */
+export function canSet(text: string): boolean {
+  const runs = runsOf(text, 600)
+  if (!runs) return false
+  return runs.every(({ font, text: part }) => {
+    if (!/\p{M}/u.test(part)) return true
+    // An accent takes no room. If the font has also moved it nowhere, it has found no letter to stand on.
+    const places = laidOut(font, part).positions
+    return places.every(({ xAdvance, xOffset, yOffset }) => xAdvance > 0 || xOffset !== 0 || yOffset !== 0)
+  })
+}
 
 /** How wide a text is, in parts of the size of its letters, and how many letters the font made of it. */
 interface Measure {
