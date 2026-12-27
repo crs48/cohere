@@ -2,7 +2,7 @@
 
 Agree, disagree or pass. See where everyone stands: **[cohere-cc.up.railway.app](https://cohere-cc.up.railway.app)**
 
-Cohere is a fast, phone-first site for going through a lot of questions and finding out what people have in common. You sign in with [Bluesky](https://bsky.app), answer in public, and see how you compare with the people you follow and with your followers. If you are not sure what to say, there is something to read about every question: where it comes from, and what speaks for it and against it. Everything happens in the browser first, so there is nothing to wait for between one answer and the next.
+Cohere is a fast, phone-first site for going through a lot of questions and finding out what people have in common. You sign in with [Bluesky](https://bsky.app), answer in public, and see how you compare with the people you follow and with your followers. If you are not sure what to say, there is something to read about many of the questions: where they come from, and what speaks for them and against them. And below each question is what people say about it on Bluesky. Everything happens in the browser first, so there is nothing to wait for between one answer and the next.
 
 ![Three phone screens: a list of questions with the breakdown under each answered one, a question with its result, and a page that says how often you side with most people](docs/screenshot.png)
 
@@ -14,7 +14,7 @@ Cohere is a fast, phone-first site for going through a lot of questions and find
 - **On a keyboard**, <kbd>A</kbd> agrees, <kbd>S</kbd> passes and <kbd>D</kbd> disagrees, in the order of the buttons. <kbd>Backspace</kbd> takes back your last answer and puts you on that question again, so that you can give another one. <kbd>J</kbd> and <kbd>K</kbd> go down and up, <kbd>Z</kbd> goes back to your last answer and leaves it as it is, <kbd>Enter</kbd> opens a question and <kbd>Esc</kbd> leaves it again.
 - **An answer can say more, but never has to.** Three bars beside it say that you care a lot, or only a little, and a bookmark keeps the question under _Revisit_. The keys for that are <kbd>W</kbd> and <kbd>R</kbd>. Together with <kbd>Shift</kbd>, <kbd>A</kbd> and <kbd>D</kbd> also say that you care a lot, and <kbd>S</kbd> that you want to come back.
 - **Want to know more first?** Rest the mouse on a question, press <kbd>I</kbd>, or tap the small book on a phone. Up comes what the question is about, why people agree and why they disagree, where it comes from, and where to read or watch more. If you use the key, that goes along from one question to the next. The question's own page has all of it.
-- **Something to say?** <kbd>T</kbd> takes you to the comments, on the question's own page. <kbd>⌘</kbd> <kbd>Enter</kbd> sends yours, and <kbd>Esc</kbd> takes you back to the list.
+- **Something to say?** <kbd>T</kbd> takes you to what people say about the question on Bluesky, on the question's own page. From there, <kbd>Enter</kbd> opens a new post on Bluesky with the link to the question already in it. Whatever you write shows up on the page as long as you leave the link in, and <kbd>Esc</kbd> takes you back to the list.
 - **Not sure yet? Sit with it.** Pull the small circle out of the question you are on. The further it comes, the longer you sit with that question, from one minute to half an hour. Everything else goes quiet, the circle gets smaller while the time goes by, and a gong says when it is over. Then you can answer, or pull again to go on. The key for it is <kbd>M</kbd>, and none of it ever leaves your browser.
 - <kbd>⌘</kbd> <kbd>K</kbd> (or <kbd>Ctrl</kbd> <kbd>K</kbd>) finds questions, topics and everything there is to do. <kbd>?</kbd> shows all shortcuts, and stays open while you try them.
 
@@ -54,7 +54,8 @@ One small Node server, one Postgres database, and a browser that does most of th
                          │
                       Postgres ──► /api/live ──► everybody else's screen (about a second later)
                          ▲
-                      Bluesky              (once an hour: names, pictures, who follows whom)
+                      Bluesky              (once an hour: names, pictures, who follows whom.
+                                            All the time: who posts about a question)
 ```
 
 - **Everything is local.** Topics, questions and tallies live in IndexedDB. Lists, filters, search and counts are worked out in the browser, so they work offline too. A first visit gets its questions together with the page.
@@ -63,8 +64,8 @@ One small Node server, one Postgres database, and a browser that does most of th
 - **People are who they are on Bluesky.** Signing in asks Bluesky for nothing but who somebody is, and the server throws away what it gets for that as soon as it knows. So it could not post for anybody, or read their messages. From then on, a random token in a cookie says who it is, and the database only has a hash of it.
 - **Whom people follow is a copy.** The server gets it from what Bluesky shows to everybody, and works out from it what the people around you think. Only signing in and opening somebody's profile ever wait for Bluesky.
 - **The background is written once, and not while you wait.** For every starter question, an AI has searched the web and written down where it comes from, what speaks for it and against it, and what is known, with links to where it got that from. A second one has then looked those up and checked each claim. The site says that an AI wrote it and that it can be wrong. All of it is in [`seed/background`](seed/background), where anybody can read and correct it, and the server never talks to an AI. Each browser gets a copy of everything after its first visit, about as large as one big picture. So it comes up at once, and without a connection as well.
-- **Comments are for whoever is signed in**, to read and to write, and they come with the name of their writer. Everybody else only sees how many there are. If one of two people blocks the other on Bluesky, neither gets to see what the other says.
-- **Answers are public.** Whoever is signed in can open a profile and see where that person agrees and disagrees. It does not say what they have passed on or when they answered, and there is no list of everybody who gave the same answer. How much people care only shows as a share of those who agree, and of those who disagree: in steps of ten percent, and from ten people on. What somebody wants to revisit is for nobody but themselves. If one of two people blocks the other on Bluesky, neither gets to see the other's profile, and they are gone from each other's lists the next time the server looks at whom they follow. That is every ten minutes for whoever is here, and once a day for everybody. Whoever deletes everything takes their answers out of every total and their comments along, and the questions they asked stay without a name.
+- **Conversations stay on Bluesky.** The server follows the public stream of everything that is posted there. Whenever a post links to a question's page here, or answers or quotes such a post, it makes a note of where that is, who wrote it and when. What it says comes from Bluesky when somebody looks, or is at most a minute old. So whoever changes or deletes a post over there does that here as well. Everybody can read along, but some people only show their posts to whoever is signed in, and then it is the same here. If one of two people blocks the other, neither gets to see what the other says. To write something you go to Bluesky, because this site cannot post for anybody.
+- **Answers are public.** Whoever is signed in can open a profile and see where that person agrees and disagrees. It does not say what they have passed on or when they answered, and there is no list of everybody who gave the same answer. How much people care only shows as a share of those who agree, and of those who disagree: in steps of ten percent, and from ten people on. What somebody wants to revisit is for nobody but themselves. If one of two people blocks the other on Bluesky, neither gets to see the other's profile, and they are gone from each other's lists the next time the server looks at whom they follow. That is every ten minutes for whoever is here, and once a day for everybody. Whoever deletes everything takes their answers out of every total, and the questions they asked stay without a name. What they have posted on Bluesky stays until they delete it there.
 
 | Where                         | What                                                                                |
 | ----------------------------- | ----------------------------------------------------------------------------------- |
@@ -89,20 +90,23 @@ One small Node server, one Postgres database, and a browser that does most of th
 - **What visitors have asked** is a list of its own, at the top of Topics. The newest first: `/?from=visitors&sort=new&show=all`.
 - **Let people reach you.** If you set `CONTACT` to an email address, every question's page shows it to people who find something wrong with the question. Do that before strangers use the site, because otherwise they cannot reach you. The privacy page shows it as well: whoever is suspended by Bluesky usually cannot sign in here any more. Unless they are still signed in, writing to you is their only way to have everything deleted.
 
-### Comments
+### Conversations
 
-- **You only have to look at what people report.** Whoever does that does not see the comment any more. Once three people have, nobody else does, until you have decided under `/review` whether it stays. What fewer people have reported waits for you there as well, but everybody else can still see it. If you keep a comment, it stays, however many people report it after that. If you remove it, that is for good.
-- **Take one down that nobody has reported**: in Railway, open the Postgres service, then Data, then `comments`, and change its `status` to `hidden`.
-- **One person cannot fill the site.** After ten comments in a row, it is one every two minutes.
+- **You only have to look at what people report.** Whoever does that does not see the post here any more. Once three people have, nobody else does, until you have decided under `/review` whether it stays. What fewer people have reported waits for you there as well, but everybody else can still see it. If you keep a post, it stays, however many people report it after that, unless its writer changes it. If you remove it, nobody sees it here any more, nor what was said below it. You can also keep its writer out: everything they have posted goes, and nothing by them shows up any more. On Bluesky, all of that stays as it is.
+- **Take one down that nobody has reported**: in Railway, open the Postgres service, then Data, then `posts`. Its `uri` ends like its address on Bluesky. Change its `status` to `hidden`.
+- **Change your mind**: put the `status` of a post back to `live`. To let somebody in again, delete their row in `kept_out` as well.
+- **One person cannot fill the site.** No more than 50 posts a day by the same person show up here.
+- **If the server has been away**, it goes on where it stopped. Bluesky's stream only goes back about a day and a half, so whatever was posted before that is missing here.
+- **Bluesky expects a way to reach you** from every site that shows what people post there, so set `CONTACT`, as above.
 
 ### People
 
 - **They sign in with Bluesky**, and the only thing that needs from you is a fixed address with https, because Bluesky sends people back there. On Railway the server knows its domain by itself, but only until you rename it: Railway goes on telling it the old name, and then nobody can sign in. After that, or if you use a domain of your own, set `PUBLIC_URL` to it.
 - **The rest looks after itself.** Once an hour the server asks Bluesky for everybody's name and picture, and for whom they follow if that has changed. Whoever has left Bluesky, or is hidden there, disappears here as well, together with their name on questions. If they have deleted their account, their answers are deleted 30 days later. If they are still signed in here and keep visiting, that waits until 30 days after their last visit. If they have only deactivated it, or if Bluesky has suspended or hidden them, their answers wait for them, however long that takes. Whoever has no valid handle is shown with their DID, because the last one may belong to somebody else by now.
-- **Take somebody out**: in Railway, open the Postgres service, then Data, then `users`, and delete their row. All their answers and comments go with it. Nothing keeps them from signing in again, but then they begin from zero. Do the same if somebody who cannot sign in any more asks you to delete everything, once you are sure that it is them.
+- **Take somebody out**: in Railway, open the Postgres service, then Data, then `users`, and delete their row. All their answers go with it. Nothing keeps them from signing in again, but then they begin from zero. What they post on Bluesky is another matter: see above. Do the same if somebody who cannot sign in any more asks you to delete everything, once you are sure that it is them.
 - **Answers from before there were accounts** stay in the totals and belong to nobody. Whoever comes back with the browser that they gave them in can take them over or delete them.
 - **There is one secret in the database**, in the table `secrets`: the key with which the site shows Bluesky that it is itself. It is made the first time that somebody signs in. If a copy of the database gets into the wrong hands, delete that row and restart the server, and it makes a new one. Nobody is signed out by that.
-- **Begin from zero**, say after trying it out with friends. This deletes all people with everything they have answered and said, and keeps the questions. Open pages clear themselves with the next answer or visit, and everybody has to sign in again.
+- **Begin from zero**, say after trying it out with friends. This deletes all people with everything they have answered, and keeps the questions and what people say about them on Bluesky. Open pages clear themselves with the next answer or visit, and everybody has to sign in again.
 
   ```sh
   railway connect Postgres    # needs psql, and an SSH key that it registers the first time
@@ -114,16 +118,16 @@ One small Node server, one Postgres database, and a browser that does most of th
 
 ### Settings
 
-| Variable        | Default                |                                                                                                                  |
-| --------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`  | none                   | Postgres 14 or newer                                                                                             |
-| `REVIEW_KEY`    | none                   | Opens `/review`, for new questions and reported comments. At least 20 characters, as from `openssl rand -hex 16` |
-| `NEW_QUESTIONS` | `review`               | `live` shows new questions to everybody at once                                                                  |
-| `PUBLIC_URL`    | on Railway, its domain | Where people find the site, like `https://example.com`. Bluesky sends them back there                            |
-| `CONTACT`       | none                   | An email address that everybody can see on the site                                                              |
-| `PORT`          | `3000`                 | Railway sets it                                                                                                  |
-| `BEHIND_PROXY`  | on for Railway         | `1` if a proxy sets `X-Real-IP` and `X-Forwarded-Proto`                                                          |
-| `BLUESKY_API`   | none                   | For development: something that plays Bluesky, as in `npm run demo`. **There, anybody can be anybody**           |
+| Variable        | Default                |                                                                                                               |
+| --------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`  | none                   | Postgres 14 or newer                                                                                          |
+| `REVIEW_KEY`    | none                   | Opens `/review`, for new questions and reported posts. At least 20 characters, as from `openssl rand -hex 16` |
+| `NEW_QUESTIONS` | `review`               | `live` shows new questions to everybody at once                                                               |
+| `PUBLIC_URL`    | on Railway, its domain | Where people find the site, like `https://example.com`. Bluesky sends them back there                         |
+| `CONTACT`       | none                   | An email address that everybody can see on the site                                                           |
+| `PORT`          | `3000`                 | Railway sets it                                                                                               |
+| `BEHIND_PROXY`  | on for Railway         | `1` if a proxy sets `X-Real-IP` and `X-Forwarded-Proto`                                                       |
+| `BLUESKY_API`   | none                   | For development: something that plays Bluesky, as in `npm run demo`. **There, anybody can be anybody**        |
 
 ## Host it on Railway
 
@@ -143,7 +147,7 @@ railway config apply
 railway domain --service cohere
 ```
 
-Set `REVIEW_KEY` as well, or nobody can approve what people ask, and comments that three people have reported stay out of sight for good. This also starts the server again, and only then does it know its new domain, without which nobody can sign in. You find the key again under Variables in the `cohere` service:
+Set `REVIEW_KEY` as well, or nobody can approve what people ask, and posts that three people have reported stay out of sight for good. This also starts the server again, and only then does it know its new domain, without which nobody can sign in. You find the key again under Variables in the `cohere` service:
 
 ```sh
 railway variable set "REVIEW_KEY=$(openssl rand -hex 16)" --service cohere
@@ -185,7 +189,7 @@ railway postgres pitr enable --service Postgres-restored
 railway postgres pitr schedule set --daily --weekly --monthly --service Postgres-restored
 ```
 
-Browsers notice by themselves that the database has changed. They download a fresh copy, and send back any answers and questions of their own that the backup did not have yet. Some things nobody can make up for. Questions that you have declined or joined since then wait again, and those that you have taken down are back. Whoever has signed in since then has to do it once more. (Browsers keep no comments. Those from since then come along in `since-then.sql`, and those that have been deleted or removed do not come back.)
+Browsers notice by themselves that the database has changed. They download a fresh copy, and send back any answers and questions of their own that the backup did not have yet. Some things nobody can make up for. Questions that you have declined or joined since then wait again, and those that you have taken down are back. Whoever has signed in since then has to do it once more. (What people have said on Bluesky is still there. Where to find it comes along in `since-then.sql`, and what you have removed since then stays away.)
 
 Then bring `.railway/railway.ts` up to date. **Do not skip this**: the old file does not know the new database, so the next `railway config apply` would delete it and send the site back to the old one.
 

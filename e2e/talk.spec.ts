@@ -17,7 +17,7 @@ import {
 
 // What people say about a question on Bluesky. Each test keeps to a question of its own.
 
-const talk = (page: Page): Locator => page.getByRole("region", { name: /on Bluesky$/ })
+const talk = (page: Page): Locator => page.getByRole("region", { name: /on Bluesky$/i })
 const title = (page: Page): Locator => talk(page).getByRole("heading", { level: 2 })
 const post = (page: Page, text: string | RegExp): Locator => talk(page).getByRole("article").filter({ hasText: text })
 const threads = (page: Page): Locator => talk(page).locator(".thread")
@@ -142,7 +142,7 @@ test("a list says how many posts there are, and changes while you watch", async 
   expect(top).toBeLessThan(120)
 })
 
-test("whoever reports a post does not see it any more, and it stays for others", async ({ page, browser }) => {
+test("whoever reports a post does not see it any more, and it stays for others", async ({ page, browser, bluesky }) => {
   const id = "justice-3"
   somebody().say("You are all fools.", id)
   await page.goto(`/q/${id}`)
@@ -165,8 +165,7 @@ test("whoever reports a post does not see it any more, and it stays for others",
   const report = { name: "Report" }
   await expect(post(other, "You are all fools.").getByRole("button", report)).toHaveCount(1)
   await expect(talk(visitor).getByRole("button", report)).toHaveCount(0)
-  const mine = somebody({ did: bob.did })
-  mine.say("Not me.", id)
+  bluesky.post(bob.did, "Not me.", { link: pageOf(id) })
   await expect(post(other, "Not me.")).toBeVisible()
   await expect(post(other, "Not me.").getByRole("button", report)).toHaveCount(0)
   await Promise.all([other.close(), visitor.close()])
@@ -198,9 +197,15 @@ test("a long thread goes on over there", async ({ page }) => {
   await expect(talk(page).getByRole("link", { name: "2 more replies on Bluesky" })).toHaveAttribute("href", postOn(top))
 })
 
-test("some posts are only for people who are signed in, and visitors hear of that", async ({ page, browser }) => {
+test("some posts are only for people who are signed in, and visitors hear of that", async ({
+  page,
+  browser,
+  bluesky,
+}) => {
   const id = "energy-4"
-  somebody({ labels: [{ src: "", val: "!no-unauthenticated" }] }).say("Only among us.", id)
+  const ann = newDid()
+  bluesky.people.push({ did: ann, handle: handleOf(ann), labels: [{ src: ann, val: "!no-unauthenticated" }] })
+  bluesky.post(ann, "Only among us.", { link: pageOf(id) })
   const visitor = await browser.newPage()
   await page.goto(`/q/${id}#talk`)
   await visitor.goto(`/q/${id}#talk`)

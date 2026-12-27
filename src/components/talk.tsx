@@ -16,6 +16,9 @@ import { cn } from "@/lib/utils"
 import { conversations, useConversation, useMe, useView } from "@/sync/client"
 import type { Post, Thread } from "../../shared/talk.ts"
 
+/** With very large letters, a button can take more than one line. */
+const WRAPS = "h-auto min-h-11 max-w-full py-1.5 whitespace-normal lg:min-h-8 lg:text-2sm"
+
 /** What people say about a question on Bluesky, on its own page. */
 export function Talk({ id }: { id: string }) {
   const { posts } = useView(id)
@@ -88,7 +91,7 @@ function Begin({ id, isQuiet }: { id: string; isQuiet: boolean }) {
       <Out
         ref={way}
         href={composerFor(id)}
-        className={cn(buttonVariants({ variant: "outline", size: "lg" }), "talk-begin h-11 lg:h-8 lg:text-2sm")}
+        className={cn(buttonVariants({ variant: "outline", size: "lg" }), WRAPS, "talk-begin")}
       >
         <span>Talk about it on Bluesky</span>
         <ArrowUpRight className="size-4 text-muted-foreground lg:size-3.5" strokeWidth={1.75} aria-hidden />
@@ -106,12 +109,7 @@ function Begin({ id, isQuiet }: { id: string; isQuiet: boolean }) {
 const ForMembers = () => (
   <div className="mt-5 text-sm text-muted-foreground lg:text-2sm">
     <p className="mb-3 text-pretty">Some people only show their posts to whoever is signed in.</p>
-    <Button
-      variant="outline"
-      size="lg"
-      className="h-auto min-h-11 max-w-full py-1.5 whitespace-normal text-foreground lg:min-h-8 lg:text-2sm"
-      onClick={() => asking.set({})}
-    >
+    <Button variant="outline" size="lg" className={cn(WRAPS, "text-foreground")} onClick={() => asking.set({})}>
       Sign in with Bluesky
     </Button>
   </div>

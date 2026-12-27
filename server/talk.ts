@@ -116,7 +116,7 @@ export function createTalk({ sql, bluesky, origin, noteMs = NOTE_MS, retryMs = 1
 
   /** Looks at the next posts whose turn it is. Returns after how many milliseconds it is the turn of another one. */
   async function lookAfterSome(): Promise<number> {
-    // Another server leaves them alone for a minute, and if this one does not get any further, so does nobody else.
+    // Another server leaves them alone for a minute, in case this one does not get any further.
     const claimed = await sql<{ uri: string }[]>`
       update posts set look_at = now() + interval '1 minute'
       where (question_id, uri) in (
@@ -127,10 +127,13 @@ export function createTalk({ sql, bluesky, origin, noteMs = NOTE_MS, retryMs = 1
     if (uris.length > 0) {
       const seen = await look(uris, { fresh: true })
       await settle(uris, seen)
-      if (seen.unknown.size > 0) return retryMs * 10
+      if (seen.unknown.size > 0) {
+        await sql`update posts set look_at = now() where uri = any(${[...seen.unknown]}::text[]) and look_at > now()`
+        return retryMs * 10
+      }
     }
     const [next] = await sql<{ ms: number | null }[]>`
-      select extract(epoch from min(look_at) - now())::float8 * 1000 as ms from posts`
+      select (extract(epoch from min(look_at)) - extract(epoch from now()))::float8 * 1000 as ms from posts`
     return next!.ms ?? MOST_REST_MS
   }
 

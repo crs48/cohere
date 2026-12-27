@@ -393,6 +393,14 @@ describe("who gets to read them", () => {
     assert.deepEqual(shown(await visitor().read(ids[0]!)), ["Still here"])
   })
 
+  test("what is posted while Bluesky does not answer shows up soon after it does", async () => {
+    fake.trouble = (what) => (what.includes("getPosts") ? 500 : undefined)
+    someone().write(ids[0]!, "Hello?")
+    await until(() => fake.log.some((what) => what.includes("getPosts")), "it has asked in vain")
+    fake.trouble = null
+    await there(ids[0]!, 1)
+  })
+
   test("a page that is out of date, or an address that makes no sense, gets nothing", async () => {
     const { request, browser } = visitor()
     for (const path of ["x", `${"y".repeat(65)}`, `${ids[0]}?before=yesterday`, `${ids[0]}?before=1e9`])

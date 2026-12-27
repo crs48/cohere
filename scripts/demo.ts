@@ -123,7 +123,11 @@ const newcomer = somebody("New", "Here", people[190]!.follows)
 const bluesky = await startBluesky([newcomer, ...people], PORT)
 for (const { uri, text, minutes, likes } of talk) {
   const at = Date.now() - minutes * 60_000
-  const record = { text, createdAt: new Date(at).toISOString(), langs: ["en"] }
+  const [link] = text.match(/https:\S+/) ?? []
+  // Bluesky counts in bytes, but there is nothing but plain English in here.
+  const index = link && { byteStart: text.indexOf(link), byteEnd: text.indexOf(link) + link.length }
+  const facets = index ? [{ index, features: [{ $type: "app.bsky.richtext.facet#link", uri: link }] }] : []
+  const record = { text, createdAt: new Date(at).toISOString(), langs: ["en"], facets }
   bluesky.posts.set(uri, { uri, did: uri.split("/")[2]!, record, at, likes })
 }
 console.log(`A made-up Bluesky is at ${bluesky.url}. Everybody follows ${people[0]!.handle}. Sign in as her,`)
