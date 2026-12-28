@@ -32,5 +32,5 @@ export default defineRailway(() => {
     },
   })
 
-  return project("cohere-cc", { resources: [db, recovery, web] })
+  return project("cohere", { resources: [db, recovery, web] })
 })
