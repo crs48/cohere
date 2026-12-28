@@ -298,6 +298,61 @@ test("without a connection you can open it, answer, and have it sent later", asy
   await expect(page.getByText("Offline.")).toBeHidden()
 })
 
+test("the pepper mixes spicy questions into the same topic and remembers the choice offline", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/t/dating?from=starter")
+  const pepper = page.getByRole("button", { name: "Spicy questions", exact: true })
+  const regular = question(page, "dating-1")
+  const spicy = question(page, "dating-9")
+  await expect(pepper).toHaveAttribute("aria-pressed", "false")
+  await expect(rows(page)).toHaveCount(countOf("dating"))
+  await expect(spicy).toHaveCount(0)
+
+  await installed(page)
+  await context.setOffline(true)
+  await press(pepper)
+  await expect(rows(page).nth(1)).toContainText("Spicy question")
+  await expect(regular).toBeAttached()
+  await expect(spicy).toBeAttached()
+  await page.reload()
+  await expect(pepper).toHaveAttribute("aria-pressed", "true")
+  await expect(spicy).toBeAttached()
+
+  await press(pepper)
+  await expect(rows(page)).toHaveCount(countOf("dating"))
+  await expect(regular).toBeAttached()
+  await expect(spicy).toHaveCount(0)
+  await context.setOffline(false)
+})
+
+test("search still finds ordinary questions about sex when spicy questions are off", async ({ page }) => {
+  await page.goto("/?q=sex")
+  await expect(question(page, "commitment-16")).toBeAttached()
+  await expect(question(page, "commitment-9")).toHaveCount(0)
+  await press(page.getByRole("button", { name: "Close search" }))
+  await press(page.getByRole("button", { name: "Spicy questions", exact: true }))
+  await press(page.getByRole("button", { name: "Search", exact: true }))
+  await page.getByRole("searchbox").fill("sex")
+  await expect(question(page, "commitment-9")).toBeAttached()
+  await expect(question(page, "commitment-16")).toBeAttached()
+})
+
+test("a link to a spicy question waits for the reader to opt in", async ({ page }) => {
+  await page.goto("/q/dating-9")
+  const show = page.getByRole("button", { name: "Show spicy questions" })
+  const article = page.getByRole("article")
+  await expect(show).toBeVisible()
+  await expect(article).toHaveCount(0)
+  await expect(page).not.toHaveTitle(/sex on a first date/)
+  await press(show)
+  await expect(article.getByRole("heading", { level: 1 })).toContainText("sex on a first date")
+  await press(page.getByRole("button", { name: "Spicy questions", exact: true }))
+  await expect(show).toBeVisible()
+  await expect(article).toHaveCount(0)
+})
+
 test("sorting", async ({ page }) => {
   const someone = somebody()
   await someone.answer(["wildlife-3", 1], ["wildlife-5", 1])

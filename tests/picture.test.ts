@@ -86,7 +86,7 @@ function assertTidy(svg: string, said: string): Box[] {
 }
 
 test("every starter question with a preview fits in its picture, in large letters", () => {
-  assert.equal(seeded.length, 906)
+  assert.equal(seeded.length, 909)
   const sizes = new Map<number, number>()
   seeded.forEach((question, i) => {
     // Half of them with a result, half without.

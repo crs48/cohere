@@ -1096,6 +1096,11 @@
           {
             "id": "housing-18",
             "body": "When homes are too few, a city should be allowed to grow into the countryside around it."
+          },
+          {
+            "id": "housing-19",
+            "body": "If you pay rent to a partner who owns the home, you should earn a share of it.",
+            "spicy": true
           }
         ]
       },
@@ -1131,6 +1136,11 @@
           {
             "id": "wealth-tax-11",
             "body": "The law should limit how much more a boss earns than the lowest-paid worker."
+          },
+          {
+            "id": "wealth-tax-15",
+            "body": "If your parents paid the down payment on your home, you have no business calling yourself self-made.",
+            "spicy": true
           }
         ]
       },
@@ -1269,6 +1279,11 @@
           {
             "id": "working-life-17",
             "body": "Too many rules on hiring and firing keep companies from creating jobs."
+          },
+          {
+            "id": "working-life-18",
+            "body": "Everyone at work should be able to look up my salary.",
+            "spicy": true
           }
         ]
       },
@@ -3475,6 +3490,40 @@
           {
             "id": "dating-8",
             "body": "An AI could pick a better partner for me than I could."
+          },
+          {
+            "id": "dating-9",
+            "body": "I would rather have sex on a first date than say how much I earn.",
+            "spicy": true
+          },
+          {
+            "id": "dating-10",
+            "body": "It is fair to turn someone down because of how many people they have slept with.",
+            "spicy": true
+          },
+          {
+            "id": "dating-11",
+            "body": "I would date someone who makes porn for a living.",
+            "spicy": true
+          },
+          {
+            "id": "dating-12",
+            "body": "Finding out someone is rich makes them more attractive to me.",
+            "spicy": true
+          },
+          {
+            "id": "dating-13",
+            "body": "Until you both agree to be exclusive, seeing other people is fair game.",
+            "spicy": true
+          },
+          {
+            "id": "dating-14",
+            "body": "I would go on a date just to make my ex jealous.",
+            "spicy": true
+          },
+          {
+            "id": "dating-15",
+            "body": "A first kiss tells you more about chemistry than a whole evening of conversation."
           }
         ]
       },
@@ -3514,6 +3563,49 @@
           {
             "id": "commitment-8",
             "body": "Trust can fully return after a partner cheats."
+          },
+          {
+            "id": "commitment-9",
+            "body": "Bad sex is reason enough to leave an otherwise happy marriage.",
+            "spicy": true
+          },
+          {
+            "id": "commitment-10",
+            "body": "Paying someone to send you nude photos counts as cheating.",
+            "spicy": true
+          },
+          {
+            "id": "commitment-11",
+            "body": "It is fine to fantasize about someone else during sex with your partner.",
+            "spicy": true
+          },
+          {
+            "id": "commitment-12",
+            "body": "Even in a happy marriage, it is wise to keep a secret bank account.",
+            "spicy": true
+          },
+          {
+            "id": "commitment-13",
+            "body": "I would rather never find out about a partner’s one-night stand.",
+            "spicy": true
+          },
+          {
+            "id": "commitment-14",
+            "body": "Just asking to open the relationship would be enough for me to leave.",
+            "spicy": true
+          },
+          {
+            "id": "commitment-15",
+            "body": "I could be in love with two people and want a life with both.",
+            "spicy": true
+          },
+          {
+            "id": "commitment-16",
+            "body": "A marriage can be happy without sex."
+          },
+          {
+            "id": "commitment-17",
+            "body": "Couples should tell each other how much debt they have before moving in together."
           }
         ]
       },
@@ -3553,6 +3645,21 @@
           {
             "id": "friendship-8",
             "body": "Friends who keep showing up late are being disrespectful."
+          },
+          {
+            "id": "friendship-9",
+            "body": "I would risk a good friendship for one night of great sex.",
+            "spicy": true
+          },
+          {
+            "id": "friendship-10",
+            "body": "If you owe a friend money, you owe them an explanation for your vacation.",
+            "spicy": true
+          },
+          {
+            "id": "friendship-11",
+            "body": "A best friend’s ex is off limits, even years later.",
+            "spicy": true
           }
         ]
       },
@@ -3592,6 +3699,11 @@
           {
             "id": "family-8",
             "body": "Family gatherings are worth it even when everyone argues."
+          },
+          {
+            "id": "family-9",
+            "body": "I would feel cheated if my parents left more money to a sibling who needed it more.",
+            "spicy": true
           }
         ]
       },
@@ -3631,6 +3743,11 @@
           {
             "id": "conflict-8",
             "body": "Getting even with someone feels better than forgiving them."
+          },
+          {
+            "id": "conflict-9",
+            "body": "Finding proof of cheating makes it okay that you went through your partner’s phone.",
+            "spicy": true
           }
         ]
       }
@@ -3814,6 +3931,21 @@
           {
             "id": "honesty-8",
             "body": "The world would be better if nobody could tell a lie."
+          },
+          {
+            "id": "honesty-9",
+            "body": "Faking an orgasm can be an act of kindness.",
+            "spicy": true
+          },
+          {
+            "id": "honesty-10",
+            "body": "I would lie about my current salary to get a better job offer.",
+            "spicy": true
+          },
+          {
+            "id": "honesty-11",
+            "body": "If you delete a text to hide it from your partner, you are already cheating.",
+            "spicy": true
           }
         ]
       },
