@@ -201,3 +201,7 @@ railway config plan     # should find nothing to do
 ```
 
 If the plan wants to drop the backup schedules, add them to the file, where `Postgres-restored` mounts its volume: `{ ...postgresRestored, backupSchedules: ["DAILY", "WEEKLY", "MONTHLY"] }`.
+
+## License
+
+[MIT](LICENSE), © 2026 Christopher Smothers. Use it, change it, host your own.
