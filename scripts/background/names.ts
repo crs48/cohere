@@ -11,6 +11,7 @@ const SAME: Record<string, string[]> = {
   british: ["uk", "britain"],
   us: ["u.s.", "united states", "america", "usa"],
   "united states": ["u.s.", "us ", "america", "usa"],
+  "united kingdom": ["uk", "u.k.", "britain", "british", "gov.uk"],
   america: ["u.s.", "united states"],
   american: ["u.s.", "united states", "us "],
   americans: ["u.s.", "american", "us adults", "united states"],
@@ -21,6 +22,8 @@ const SAME: Record<string, string[]> = {
   un: ["united nations", "u.n."],
   "united nations": ["un ", "u.n."],
   ai: ["artificial intelligence"],
+  bc: ["bce", "b.c."],
+  bce: ["bc", "b.c."],
   jesus: ["christ"],
   bible: ["biblical", "genesis", "leviticus", "deuteronomy", "exodus", "luke", "matthew"],
   congress: ["senate", "house of representatives", "congressional"],
@@ -59,17 +62,40 @@ const COMMON = new Set(
   ).split(" "),
 )
 
+/** Names of two words. A page that says "EU" has the European Union, and neither "European" nor "Union". */
+const TWO_WORDS = Object.keys(SAME).filter((words) => words.includes(" "))
+
 const name = (word: string): string => flat(word).replace(/'s$|[.'-]+$/g, "")
 
 /** The names in a sentence without its marks: every word with a capital letter that is not a common one. */
 export function namesIn(sentence: string): string[] {
+  const double = TWO_WORDS.filter((words) => flat(sentence).includes(words))
+  const halves = double.flatMap((words) => words.split(" "))
   const capitals = [...sentence.matchAll(/[\p{Lu}][\p{L}’'.-]*/gu)].map(([word]) => name(word))
   // The word that a sentence begins with is mostly no name.
   const first = name(sentence.match(/^[“"]?([\p{L}’'.-]+)/u)?.[1] ?? "")
-  return [...new Set(capitals)].filter((word) => word && !COMMON.has(word) && (word !== first || word in SAME))
+  const single = [...new Set(capitals)].filter((word) => word && !COMMON.has(word) && !halves.includes(word))
+  return [...double, ...single.filter((word) => word !== first || word in SAME)]
+}
+
+const isLetter = (sign = ""): boolean => /\p{L}/u.test(sign)
+
+/**
+ * Whether a text has a word where a word begins: "us" is not in "houses". A word of up to three letters, and one
+ * that is written with a space after it, has to end there as well, or "un" would be in "under". A number may
+ * follow it, as in CO2.
+ */
+function has(text: string, word: string): boolean {
+  const name = word.trim()
+  // A single letter, like the C of 1.5°C, is on every page, and says nothing either way.
+  if (name.length === 1) return text.includes(name)
+  const isWhole = name.length <= 3 || name !== word
+  for (let at = text.indexOf(name); at >= 0; at = text.indexOf(name, at + 1))
+    if (!isLetter(text[at - 1]) && !(isWhole && isLetter(text[at + name.length]))) return true
+  return false
 }
 
 /** Whether a page that has been through `flat` says a name, or another word for the same. */
 export function says(page: string, word: string): boolean {
-  return [word, ...(SAME[word] ?? [])].some((same) => ` ${page} `.includes(same))
+  return [word, ...(SAME[word] ?? [])].some((same) => has(page, same))
 }

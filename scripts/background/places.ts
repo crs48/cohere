@@ -1,6 +1,7 @@
 /** Videos, posts and Wikipedia pages: their sites answer a program that asks about one of them, which a page cannot. */
 import { setTimeout as sleep } from "node:timers/promises"
-import { tidy } from "./pages.ts"
+import { type Page, page, tidy } from "./pages.ts"
+import { untagged } from "./tags.ts"
 import { get, remember } from "./web.ts"
 
 export interface Known {
@@ -23,12 +24,21 @@ interface Embed {
   html: string
 }
 
+/** A place that answered, but did not say what it was asked. Any other error means that nobody reached it. */
+export class Unhelpful extends Error {}
+
 /** What they answer, or null if they know no such thing. It throws if they do not say. */
 async function ask<T>(where: string): Promise<T | null> {
   const { status, body } = await get(where, "application/json")
-  if (status === 200) return JSON.parse(body) as T
   if ([400, 404, 410].includes(status)) return null
-  throw new Error(status === 429 ? "it has had too many requests for now" : `it answers ${status}`)
+  if (status === 200) {
+    try {
+      return JSON.parse(body) as T
+    } catch {
+      throw new Unhelpful("it does not say")
+    }
+  }
+  throw new Unhelpful(status === 429 ? "it has had too many requests for now" : `it answers ${status}`)
 }
 
 async function video(address: string): Promise<Known | null> {
@@ -41,7 +51,7 @@ async function video(address: string): Promise<Known | null> {
 }
 
 const post = (embed: Embed | null): Known | null =>
-  embed && { title: tidy(embed.html.replace(/<[^>]+>/g, " ")), from: embed.author_name }
+  embed && { title: tidy(untagged(embed.html)), from: embed.author_name }
 
 async function postOnX(address: string): Promise<Known | null> {
   const there = encodeURIComponent(address.replace("//x.com", "//twitter.com"))
@@ -104,7 +114,7 @@ async function wikipedia(address: string): Promise<Known | null> {
   for (let hop = 0; hop < 5 && leads.has(title); hop++) title = leads.get(title)!
   const found = query?.pages?.find((each) => each.title === title)
   // Only what it says is missing is missing. A page that it passes over may well be there.
-  if (!found) throw new Error("it does not say")
+  if (!found) throw new Unhelpful("it does not say")
   if (found.missing || found.invalid) return null
   const path = encodeURIComponent(found.title.replaceAll(" ", "_"))
     .replaceAll("%2C", ",")
@@ -139,3 +149,11 @@ export async function known(address: string): Promise<Known | null | undefined> 
     () => true,
   )
 }
+
+/** The two ways to ask about an address. A test puts made-up answers in their place. */
+export interface Sites {
+  known: (address: string) => Promise<Known | null | undefined>
+  page: (address: string) => Promise<Page>
+}
+
+export const SITES: Sites = { known, page }

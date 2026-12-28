@@ -3,7 +3,7 @@
  * Nothing in here reads or writes anything, so that the tests can use it as well.
  */
 import { checkSource, plain, type Verdict } from "./sources.ts"
-import { bare, marks, sentences } from "./words.ts"
+import { bare, counted, marks, parts, sentences } from "./words.ts"
 
 export type { Verdict }
 
@@ -18,8 +18,8 @@ export const LENGTHS = {
 type Name = keyof typeof LENGTHS
 const NAMES = Object.keys(LENGTHS) as Name[]
 
-const FEWEST_LINKS = 3
-const MOST_LINKS = 7
+export const FEWEST_LINKS = 3
+export const MOST_LINKS = 7
 const MOST_WIKIPEDIA = 2
 /** A sentence with more words than this is hard to read on a small card. */
 const MOST_WORDS = 32
@@ -30,8 +30,15 @@ const FAIR = 1.6
 
 const FILLER =
   /\b(this statement|the statement|complex(ity)? (issue|topic|question)|multifaceted|nuanced|landscape|delve|crucial|pivotal|testament|sparks? (a )?(debate|discussion)|raises questions|ongoing debate|it is important to|it's important to|it’s important to|in today['’]s world|ultimately|game.changer|ever.evolving|tapestry|underscores?|highlights the)\b/i
+/** People also want time “to date and to marry”. Meant as “until now”, it ends a clause or comes before a verb. */
 const STALE =
-  /\b(recently|currently|nowadays|these days|this year|last year|next year|this month|last month|today['’]s|as of now|to date|so far this)\b/i
+  /\b(recently|currently|nowadays|these days|this year|last year|next year|this month|last month|today['’]s|as of now|to date(?= (?:has|have|had|is|are|was|were|there|no|nobody|nothing|only)\b|[^ a-z]|$)|so far this)\b/i
+/** “Now” may be about this year or about this age of the world, and only a person can tell which. */
+const NOW = /\bnow\b/i
+/** Where a text reports. In a reason, “now” is how people talk. */
+const REPORTS: Name[] = ["about", "origin", "facts"]
+/** So much of a sentence has room in a message. */
+const SHOWN = 70
 
 const today = (): string => new Date().toISOString().slice(0, 10)
 
@@ -53,7 +60,14 @@ export function check(background: unknown, now: string = today()): Verdict {
   wrong.push(...checkBalance(entry.agree, entry.disagree))
   if (typeof entry.facts === "string" && marks(entry.facts).length === 0) wrong.push("facts has no source")
   const sources = checkSources(links, now)
-  return { wrong: [...wrong, ...sources.wrong], look: sources.look }
+  const look = REPORTS.flatMap((name) => checkTime(name, entry[name]))
+  return { wrong: [...wrong, ...sources.wrong], look: [...look, ...sources.look] }
+}
+
+/** The guide wants no “now” in a text. But the word is in too many good sentences for a program to forbid it. */
+function checkTime(name: Name, text: unknown): string[] {
+  if (typeof text !== "string" || !NOW.test(bare(text))) return []
+  return [`${name}: will “now” still be true in a year? If it may not be, say when, like “in 2026”`]
 }
 
 function checkText(name: Name, text: unknown, links: number): string[] {
@@ -66,7 +80,8 @@ function checkText(name: Name, text: unknown, links: number): string[] {
   if (text !== text.trim() || /\s{2}|\n/.test(text)) wrong.push(`${name} has spaces or line breaks too many`)
   if (/[—;]| – /.test(said)) wrong.push(`${name} has a dash or a semicolon. Write two sentences`)
   if (/['"]/.test(said)) wrong.push(`${name} has straight quotation marks or apostrophes. Use ’ and “ ”`)
-  if (/[*_#<>]|https?:/.test(said)) wrong.push(`${name} has something in it that is not plain text`)
+  const sign = said.match(/[*_#<>]|https?:/)
+  if (sign) wrong.push(`${name} has something in it that is not plain text: ${sign[0]}`)
   if (!/[.!?]["”’)]?(\[\d+\])*$/.test(text)) wrong.push(`${name} does not end with a full stop`)
   if (/ \[\d+\]|\[\d+\][.,]/.test(text))
     wrong.push(`${name}: a mark comes right after the full stop or comma, like this.[1]`)
@@ -78,15 +93,25 @@ function checkText(name: Name, text: unknown, links: number): string[] {
   return [...wrong, ...sentences(text).flatMap((sentence) => checkSentence(name, sentence))]
 }
 
+/** As much of a sentence as a message has room for, with its first number in it: that is what the writer looks for. */
+function withNumber(said: string): string {
+  const at = said.search(/\d/)
+  if (at < SHOWN - 10) return said.slice(0, SHOWN)
+  const from = said.lastIndexOf(" ", at - SHOWN / 2) + 1
+  return `…${said.slice(from, from + SHOWN)}`
+}
+
 function checkSentence(name: Name, sentence: string): string[] {
-  const said = bare(sentence)
   const wrong: string[] = []
-  if (/\d/.test(said) && marks(sentence).length === 0)
-    wrong.push(`${name}: this has a number but no source: "${said.slice(0, 70)}"`)
-  if (said.split(" ").length > MOST_WORDS) wrong.push(`${name}: this sentence is too long: "${said.slice(0, 60)}..."`)
-  for (const [, quoted] of said.matchAll(/“([^”]+)”/g))
-    if (quoted!.split(" ").length > MOST_QUOTED)
-      wrong.push(`${name}: that is too much of somebody else's words: “${quoted!.slice(0, 50)}...”`)
+  if (/\d/.test(bare(sentence)) && marks(sentence).length === 0)
+    wrong.push(`${name}: this has a number but no source: "${withNumber(bare(sentence))}"`)
+  // A short form like “John F.” used to end a sentence. These two still count it so, or a text that passed would fail.
+  for (const said of parts(sentence).map(bare)) {
+    if (said.split(" ").length > MOST_WORDS) wrong.push(`${name}: this sentence is too long: "${said.slice(0, 60)}..."`)
+    for (const [, quoted] of said.matchAll(/“([^”]+)”/g))
+      if (quoted!.split(" ").length > MOST_QUOTED)
+        wrong.push(`${name}: that is too much of somebody else's words: “${quoted!.slice(0, 50)}...”`)
+  }
   return wrong
 }
 
@@ -118,4 +143,14 @@ function checkSources(links: unknown[], now: string): Verdict {
 function addressOf(link: unknown): string | null {
   const url = (link as { url?: unknown } | null)?.url
   return typeof url === "string" && URL.canParse(url) ? plain(url) : null
+}
+
+/**
+ * The last lines of `check`: how many texts there were, and in how many something is wrong. What is wrong with the
+ * files, or what has no text at all, was said in the first lines. Those are far up by then, so it is said again.
+ */
+export function summed(texts: number, bad: number, other: string[]): string[] {
+  const sum = `${counted(texts, "text")}: ${bad === 0 ? "nothing" : bad} to put right`
+  if (other.length === 0) return [`${sum}.`]
+  return [`${sum} in ${texts === 1 ? "it" : "them"}. But, as said above:`, ...other.map((line) => `  - ${line}`)]
 }

@@ -19,7 +19,7 @@ You need Node 22.18 or newer. Run `npm install` once. Then, before a pull reques
 | `npm run lint`                    | Style and common mistakes. `npm run format` fixes what it can |                                                |
 | `npm run typecheck`               | Types                                                         |                                                |
 | `npm test`                        | Every test of the server, the sync engine and the seed data   | The database: `docker compose up -d --wait db` |
-| `node --test tests/rules.test.ts` | Only the rules for backgrounds                                |                                                |
+| `node --test tests/rules.test.ts` | Only the rules for the statements and their backgrounds       |                                                |
 | `npm run build` and `npm run e2e` | The site in real browsers, for anything that people see       | Once: `npx playwright install chromium webkit` |
 
 GitHub runs all of them on every pull request.

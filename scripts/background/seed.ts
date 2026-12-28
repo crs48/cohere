@@ -32,6 +32,14 @@ export interface Seed {
   statements: Statement[]
   /** What is wrong with the files themselves, and not with a text in them. */
   misplaced: string[]
+  /** The files that are not written like the others. That harms nobody, so it is only something to look at. */
+  untidy: Untidy[]
+}
+
+export interface Untidy {
+  file: string
+  /** Where it begins to be written differently, for whoever looks for what it is: "from line 4 on". */
+  where: string
 }
 
 /** The file that the backgrounds of a topic are in. It goes by the topic, which is not always how an id begins. */
@@ -40,8 +48,15 @@ export const fileOf = (topic: Topic): string => `seed/background/${topic.id}.jso
 export function readSeed(root: string = ROOT): Seed {
   const areas = readJson(root, "seed/questions.json") as Area[]
   const written = new Map<string, Record<string, Background>>()
-  for (const file of readdirSync(join(root, "seed", "background")).sort())
-    if (file.endsWith(".json")) written.set(file.slice(0, -5), readJson(root, `seed/background/${file}`))
+  const untidy: Untidy[] = []
+  for (const name of readdirSync(join(root, "seed", "background")).sort()) {
+    if (!name.endsWith(".json")) continue
+    const file = `seed/background/${name}`
+    const texts = readJson(root, file)
+    written.set(name.slice(0, -5), texts)
+    const [is, tidy] = [readFileSync(join(root, file), "utf8"), asWritten(texts)]
+    if (is !== tidy) untidy.push({ file, where: firstOther(is, tidy) })
+  }
   const misplaced: string[] = []
   const statements = areas.flatMap((area) =>
     area.topics.flatMap((topic) => {
@@ -52,7 +67,7 @@ export function readSeed(root: string = ROOT): Seed {
     }),
   )
   for (const name of written.keys()) misplaced.push(`seed/background/${name}.json is not called like a topic`)
-  return { statements, misplaced }
+  return { statements, misplaced, untidy }
 }
 
 function readJson(root: string, file: string) {
@@ -61,6 +76,31 @@ function readJson(root: string, file: string) {
   } catch (error) {
     throw new Error(`${file} cannot be read: ${(error as Error).message}`)
   }
+}
+
+/** The fields of a background and of a link, in the order of the example in the guide. */
+const ORDER = ["about", "origin", "agree", "disagree", "facts", "links", "kind", "title", "url", "from", "date"]
+const place = (field: string): number => (ORDER.includes(field) ? ORDER.indexOf(field) : ORDER.length)
+
+/**
+ * A file as all of them were written so far: the fields in that order, two spaces for each step, and a line break
+ * at the end. If everybody keeps to it, a change to one text shows as a change to that text alone.
+ */
+function asWritten(texts: unknown): string {
+  const inOrder = (_: string, value: unknown) =>
+    typeof value === "object" && value && !Array.isArray(value)
+      ? Object.fromEntries(Object.entries(value).sort(([one], [other]) => place(one) - place(other)))
+      : value
+  return `${JSON.stringify(texts, inOrder, 2)}\n`
+}
+
+/** Where a file begins to differ from how it should be written. What differs may be as small as one sign. */
+function firstOther(is: string, tidy: string): string {
+  const [mine, theirs] = [is.split("\n"), tidy.split("\n")]
+  const line = mine.findIndex((each, at) => each !== theirs[at])
+  // A line break too few or too many is no line that anybody could point at.
+  const isAtEnd = line < 0 || (line === mine.length - 1 && mine[line] === "")
+  return isAtEnd ? "at its end" : `from line ${line + 1} on`
 }
 
 /** Every text is under the topic of its statement, and in the order of the statements, so that it is easy to find. */

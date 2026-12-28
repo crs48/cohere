@@ -22,9 +22,57 @@ const MOST_TRIES = 3
 const KEEP_MS = 24 * 60 * 60_000
 /** Git does not look in there, and it is gone when somebody deletes node_modules. */
 const MEMORY = join(import.meta.dirname, "..", "..", "node_modules", ".cache", "background")
-/** This computer and its neighbours. No address in a text has any business there. */
+/** This computer and its neighbours, as far as a name says so. No address in a text has any business there. */
 const PRIVATE =
   /^(localhost|\[.*|(0|10|127)(\.\d+){3}|(169\.254|192\.168|172\.(1[6-9]|2\d|3[01]))(\.\d+){2}|.*\.(local|localhost|internal))$/
+
+/** What the careful fetch says when a name, or a number that the rule above does not know, leads there after all. */
+const LEADS_INSIDE = /non-unicast|not a public domain/
+/** The names under which a computer is told to reach the web through a proxy. */
+const PROXY = ["HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy"]
+/** What to do where the commands cannot ask any site. Other people's pages are still there for a reader of your own. */
+const BY_HAND = "open each page with a reader of your own, and say so in the pull request."
+
+/**
+ * A fetch that looks at where a name leads at the moment it connects, and goes only to the public internet. A name
+ * says little: "localhost." and many a public name lead to this computer. The server uses the same for the servers
+ * of strangers. It is big, so it is only made when the first page is asked for.
+ */
+let careful: Promise<typeof fetch> | undefined
+const outside = (): Promise<typeof fetch> => {
+  careful ??= import("@atproto-labs/fetch-node").then(({ createUnicastFetch, systemDnsLookup }) =>
+    createUnicastFetch({ lookup: systemDnsLookup }),
+  )
+  return careful
+}
+
+/**
+ * Whoever is about to ask other sites calls this first. If the careful fetch cannot be made, because nothing is
+ * installed or because it does not know this Node, it says so once, and not for every page as if its site were gone.
+ */
+export async function prepare(made: Promise<unknown> = outside()): Promise<void> {
+  await made.catch((error: Error) => {
+    const why = `The commands that ask other sites cannot start. Has “npm install” run? (${error.message})`
+    throw new Error(`${why}\nIf it cannot run here, ${BY_HAND}`)
+  })
+}
+
+/**
+ * What to do when not one site could be reached. The careful fetch connects to every site itself, because only so
+ * does it see where a name leads. So where the one way out is a proxy, the commands have no network, and say why.
+ */
+export function offline(set: Record<string, string | undefined> = process.env): string {
+  const advice = `If this computer keeps the commands off the network, ${BY_HAND}`
+  const isSet = PROXY.some((name) => set[name])
+  return isSet
+    ? `${advice} A proxy is set here, and the commands do not use it: they ask each site themselves.`
+    : advice
+}
+
+/** Says it in the same words as for a name that looks private. */
+function refused(error: Error & { cause?: Error }): never {
+  throw LEADS_INSIDE.test(error.cause?.message ?? "") ? new Error("not a public address") : error
+}
 
 export interface Reply {
   status: number
@@ -101,7 +149,9 @@ async function follow(address: string, accept: string): Promise<Response> {
     const isPublic = /^https?:$/.test(url.protocol) && !PRIVATE.test(url.hostname)
     if (!isPublic) throw new Error("not a public address")
     const headers = { "user-agent": AGENT, accept, "accept-language": "en" }
-    const response = await fetch(url, { headers, redirect: "manual", signal: AbortSignal.timeout(PATIENCE_MS) })
+    const ask = await outside()
+    const signal = AbortSignal.timeout(PATIENCE_MS)
+    const response = await ask(url, { headers, redirect: "manual", signal }).catch(refused)
     const next = response.headers.get("location")
     if (response.status < 300 || response.status > 399 || !next || hop === MOST_HOPS) return response
     await response.body?.cancel()
@@ -109,9 +159,12 @@ async function follow(address: string, accept: string): Promise<Response> {
   }
 }
 
+/** Whether it is something to read. A PDF file and its like are not even fetched to their end. */
+export const isText = (kind: string): boolean => /text|json|xml/.test(kind)
+
 async function reply(response: Response): Promise<Reply> {
   const kind = response.headers.get("content-type") ?? ""
-  const reader = /text|json|xml/.test(kind) ? response.body?.getReader() : undefined
+  const reader = isText(kind) ? response.body?.getReader() : undefined
   const parts: Uint8Array[] = []
   for (let size = 0; reader && size <= MOST_BYTES; ) {
     const { done, value } = await reader.read()
@@ -142,7 +195,9 @@ function makeRoom(): void {
   mkdirSync(MEMORY, { recursive: true })
   for (const name of hasMadeRoom ? [] : readdirSync(MEMORY)) {
     const file = join(MEMORY, name)
-    if (Date.now() - statSync(file).mtimeMs > KEEP_MS) rmSync(file, { force: true })
+    // Another run may have taken it away in the meantime.
+    const written = statSync(file, { throwIfNoEntry: false })?.mtimeMs ?? Date.now()
+    if (Date.now() - written > KEEP_MS) rmSync(file, { force: true })
   }
   hasMadeRoom = true
 }
