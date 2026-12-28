@@ -11,6 +11,7 @@ import { secureHeaders } from "hono/secure-headers"
 import type { Background, BackgroundsResponse } from "../shared/background.ts"
 import type { CircleResponse, PeopleResponse, Profile } from "../shared/people.ts"
 import { HOME_HEADER, type Me, PROTOCOL, PROTOCOL_HEADER, type SyncResponse, WHO_COOKIE } from "../shared/protocol.ts"
+import type { PostingAskReply, PostingState } from "../shared/talk.ts"
 import { createBackgrounds } from "./backgrounds.ts"
 import { countBefore, forgetBefore, hasOldKey } from "./before.ts"
 import type { Bluesky } from "./bluesky.ts"
@@ -22,22 +23,31 @@ import { forget } from "./forget.ts"
 import type { Live } from "./live.ts"
 import { createPages, type Reader } from "./pages.ts"
 import { createPictures, type PictureOptions } from "./pictures.ts"
+import { ABOUT_POSTING, dropKept, POSTING_WAY_BACK, type Posting } from "./posting.ts"
 import { createBlocks, isDid, readProfile } from "./profiles.ts"
 import { addQuestions, parsePush, recordVotes } from "./push.ts"
 import { network, oneByOne, rateLimit } from "./ratelimit.ts"
+import { reasonOf } from "./reason.ts"
+import { hostsOf } from "./record.ts"
 import { part, type Refresher } from "./refresh.ts"
 import { createReview } from "./review.ts"
 import { createSessions, signedOut } from "./sessions.ts"
 import { ABOUT_US, createSignIn, WAY_BACK } from "./signin.ts"
 import { pull } from "./sync.ts"
 import type { Talk } from "./talk.ts"
+import { createWriter } from "./write.ts"
 
 export interface AppOptions {
   sql: Sql
   live: Live
   bluesky: Bluesky
   refresher: Refresher
-  talk: Pick<Talk, "look" | "settle">
+  talk: Pick<Talk, "look" | "settle" | "wrote" | "sent">
+  /**
+   * Writes posts on Bluesky for people who have allowed that. It is made of a key that is not in the database
+   * (POSTING_KEY), and without it nobody can write from here: everything else is as it would be anyway.
+   */
+  posting?: Posting | null
   /**
    * Where people find the site: "https://example.com". Bluesky sends them back there, so it comes from the
    * settings. Whoever sends a request can write any address into it.
@@ -74,7 +84,7 @@ if (tried < 3) setTimeout(() => location.reload(), tried * 1000)
 export function createApp(options: AppOptions) {
   const { sql, live, bluesky, refresher, talk, origin, site } = options
   const { reviewQuestions: review = true, reviewKey = null, behindProxy = false, contact = null } = options
-  const { others = [] } = options
+  const { others = [], posting = null } = options
   const app = new Hono()
 
   // Generous, because everybody at a conference can share one address. A browser that is turned
@@ -83,6 +93,8 @@ export function createApp(options: AppOptions) {
   const answers = rateLimit({ burst: 10_000, perSecond: 200 })
   const newPeople = rateLimit({ burst: 500, perSecond: 500 / 3600 })
   const signIns = rateLimit({ burst: 30, perSecond: 30 / 600 })
+  // For each person. Bluesky is asked every time, and nobody has to say yes that often.
+  const askings = rateLimit({ burst: 10, perSecond: 10 / 600 })
   const newQuestions = rateLimit({ burst: 50, perSecond: 50 / 3600 })
   // For each person, not for each address. Enough to look at everybody you know, but not at everybody there is.
   const profiles = rateLimit({ burst: 100, perSecond: 12 / 3600 })
@@ -123,6 +135,20 @@ export function createApp(options: AppOptions) {
   const blocks = createBlocks(bluesky)
   const readPeople = createPeople(sql)
   const backgrounds = createBackgrounds(sql)
+  const pictures = createPictures({ sql, render: options.renderPicture })
+  /**
+   * Only under the site's own name can anybody write. To Bluesky each other name would be another site, which would
+   * have to ask for a yes of its own, and one is enough.
+   */
+  const postingHere = (c: Context): Posting | null => (elsewhere(c) ? null : posting)
+  const host = () => hostsOf(origin(), others)
+  const writer = posting && createWriter({ sql, bluesky, blocks, talk, posting, pictures, origin, host })
+  /** Somebody has left for good, or everywhere. What they allowed here goes back to Bluesky. */
+  const giveBack = async (did: string | null): Promise<void> => {
+    // If this fails, the server finds it later: nobody has a session for it any more (see the sweep in posting.ts).
+    if (did)
+      await posting?.revoke(did).catch((error) => console.error("A yes to posting is still here:", reasonOf(error)))
+  }
 
   const careful: NonNullable<Parameters<typeof secureHeaders>[0]> = {
     contentSecurityPolicy: {
@@ -172,6 +198,15 @@ export function createApp(options: AppOptions) {
   // Bluesky asks for the one, and sends browsers to the other. Neither knows of the header that the rest needs.
   app.get(ABOUT_US, (c) => signIn.describe(c))
   app.get(WAY_BACK, (c) => (work.take(caller(c)) ? signIn.finish(c) : slowDown(c)))
+  // The same for writing posts, which to Bluesky is a site of its own. Where nobody can write, there is neither.
+  app.get(ABOUT_POSTING, (c) => postingHere(c)?.describe(c) ?? c.notFound())
+  app.get(POSTING_WAY_BACK, async (c) => {
+    const there = postingHere(c)
+    if (!there) return c.notFound()
+    if (!work.take(caller(c))) return slowDown(c)
+    // Whoever is signed in in this browser. If that cannot be told, it is nobody, and nothing is kept.
+    return there.finish(c, await sessions.find(c).catch(() => null))
+  })
 
   const api = new Hono()
   api.use(compress())
@@ -227,7 +262,8 @@ export function createApp(options: AppOptions) {
     signIns.take(caller(c)) ? signIn.start(c) : slowDown(c),
   )
   api.post("/signout", async (c) => {
-    await sessions.end(c)
+    // Without a session here nobody can write, or take their yes back. So it does not stay behind.
+    await giveBack(await sessions.end(c))
     return c.json({ ok: true })
   })
 
@@ -243,8 +279,44 @@ export function createApp(options: AppOptions) {
     forMe(async (c, me) => {
       // This leaves a line in the database, the same as somebody new.
       if (!allowNew(c)) return slowDown(c)
+      // First what they allowed goes back to Bluesky, and only then do they go. So if this stops halfway, they are
+      // still here and can do it again. Where the key for that is missing, nothing can be given back, and what is
+      // kept of them goes all the same.
+      if (posting) await giveBack(me.did)
+      else await dropKept(sql, me.did)
       await forget(sql, [me.id])
       await sessions.end(c)
+      return c.json({ ok: true })
+    }),
+  )
+
+  // Whether somebody can write posts from here. It says what is kept here, and asks Bluesky nothing.
+  api.get("/posting", async (c) => {
+    const state = (state: PostingState["state"]) => c.json({ state } satisfies PostingState)
+    const there = postingHere(c)
+    if (!there) return state("off")
+    const me = await sessions.check(c)
+    if (me instanceof Response) return me
+    if (!me) return state("sign-in")
+    const [out] = await sql`select from kept_out where did = ${me.did}`
+    if (out) return state("off")
+    return state((await there.has(me.did)) ? "ready" : "ask")
+  })
+  api.post(
+    "/posting/ask",
+    bodyLimit({ maxSize: 8 * 1024 }),
+    forMe(async (c, me) => {
+      if (!c.req.header("content-type")?.startsWith("application/json")) return c.json({ error: "invalid" }, 415)
+      const there = postingHere(c)
+      const [out] = there ? await sql`select from kept_out where did = ${me.did}` : []
+      if (!there || out) return c.json({ problem: "off" } satisfies PostingAskReply)
+      return askings.take(me.did) ? there.ask(c, me) : slowDown(c, 60)
+    }),
+  )
+  api.post(
+    "/posting/stop",
+    forMe(async (c, me) => {
+      await posting?.revoke(me.did)
       return c.json({ ok: true })
     }),
   )
@@ -334,10 +406,12 @@ export function createApp(options: AppOptions) {
   const { check } = sessions
   // Showing one of them can mean a couple of questions to Bluesky, which only answers so many.
   api.use("/talk/*", (c, next) => {
+    // A whole thread is as much to ask about as a page of the list.
     work.charge(caller(c), 5)
     return next()
   })
-  api.route("/talk", createConversations({ sql, talk, blocks, origin, others, check, forMe, slowDown }))
+  const forTalk = { sql, talk, blocks, origin, others, check, forMe, slowDown }
+  api.route("/talk", createConversations({ ...forTalk, writer: (c) => (postingHere(c) ? writer : null) }))
   api.route("/review", createReview({ sql, key: reviewKey, caller, talk, origin, others }))
 
   api.all("*", (c) => c.json({ error: "not found" }, 404))
@@ -346,7 +420,6 @@ export function createApp(options: AppOptions) {
   // ---------------------------------------------------------------- website
 
   if (site) {
-    const pictures = createPictures({ sql, render: options.renderPicture })
     const pages = createPages({
       sql,
       live,

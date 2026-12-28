@@ -34,12 +34,14 @@ export interface FakePost {
   likes?: number
   /** The answers that whoever wrote it has hidden. */
   hides?: string[]
+  /** Who may answer below it: nobody if it is empty. Left out, anybody may. Only the first post of a thread has it. */
+  allow?: unknown[]
   /** Whoever is quoted in it does not want that. */
   detached?: boolean
   /** Everybody who listens has heard of it, but nobody gets to see it yet. */
   unseen?: boolean
 }
-interface Says extends Partial<Pick<FakePost, "labels" | "likes" | "hides" | "unseen">> {
+interface Says extends Partial<Pick<FakePost, "labels" | "likes" | "hides" | "allow" | "unseen">> {
   /** The page that it links to, the way that Bluesky's own app does it for whoever comes from there. */
   link?: string
   /** The post that it answers, or the one that it quotes. */
@@ -50,7 +52,31 @@ interface Says extends Partial<Pick<FakePost, "labels" | "likes" | "hides" | "un
   record?: Record<string, unknown>
 }
 
+/** What a site says about itself in its document, as far as it matters here. Without more, it only signs people in. */
+export interface FakeApp {
+  keys: (webcrypto.JsonWebKey & { kid?: string })[]
+  scope?: string
+  grant_types?: string[]
+  redirect_uris?: string[]
+}
+
+/** A yes that somebody has given to a site, and the tokens that it has for it right now. */
+export interface FakeGrant {
+  id: string
+  client: string
+  did: string
+  /** The key that the site has to prove it holds with every request. */
+  key: string
+  scope: string
+  access: string
+  /** Works once. Null for a site that never asked to come back. */
+  refresh: string | null
+  /** When the access token runs out, in Unix milliseconds. */
+  until: number
+}
+
 const POST = "app.bsky.feed.post"
+const GATE = "app.bsky.feed.threadgate"
 const random = () => randomBytes(16).toString("base64url")
 const sha256 = (text: string) => createHash("sha256").update(text).digest("base64url")
 const decode = (part: string) => JSON.parse(Buffer.from(part, "base64url").toString())
@@ -58,13 +84,62 @@ const decode = (part: string) => JSON.parse(Buffer.from(part, "base64url").toStr
 /** Something the real one refuses as well. */
 class Refused extends Error {
   readonly why: string
-  constructor(error: string, why = "") {
+  readonly status: number
+  /** What goes into WWW-Authenticate, where somebody's own server says what is wrong with a token. */
+  readonly hint: string | null
+  constructor(error: string, why = "", status = 400, hint: string | null = null) {
     super(error)
     this.why = why
+    this.status = status
+    this.hint = hint
   }
 }
-const demand = (fine: unknown, error: string, why?: string): void => {
-  if (!fine) throw new Refused(error, why)
+const demand = (fine: unknown, error: string, why?: string, status?: number): void => {
+  if (!fine) throw new Refused(error, why, status)
+}
+
+/** Something that looks like the name Bluesky gives to what a record or a file says. Another text, another name. */
+function nameOf(what: string | Buffer, kind: "bafyrei" | "bafkrei" = "bafyrei"): string {
+  let bits = ""
+  for (const byte of createHash("sha256").update(what).digest()) bits += byte.toString(2).padStart(8, "0")
+  const letters = bits.match(/.{1,5}/g)!.map((five) => "abcdefghijklmnopqrstuvwxyz234567"[Number.parseInt(five, 2)])
+  return kind + letters.join("").slice(0, 52)
+}
+const isName = (value: unknown): boolean => typeof value === "string" && /^baf[a-z2-7]{20,}$/.test(value)
+/** What a test can have go wrong with a request: see `trouble`. */
+type Trouble = number | "hang up" | undefined
+
+const isText = (value: unknown): value is string => typeof value === "string"
+const letters = new Intl.Segmenter()
+/**
+ * The name of a language as the real one wants it in a post: "en", "pt-BR", "zh-Hant-TW". A few names from before
+ * that rule, which it takes as well, are left out here.
+ */
+const LANGUAGE = new RegExp(
+  [
+    // The language itself, perhaps with up to three other names for it, or one of the longer names that are set aside.
+    "^(?:[a-z]{2,3}(?:-[a-z]{3}){0,3}|[a-z]{4,8})",
+    // Then at most a script, a region and any number of variants.
+    "(?:-[a-z]{4})?(?:-(?:[a-z]{2}|\\d{3}))?(?:-(?:[a-z\\d]{5,8}|\\d[a-z\\d]{3}))*",
+    // And what others have added to all that, or keep to themselves.
+    "(?:-[\\da-wy-z](?:-[a-z\\d]{2,8})+)*(?:-x(?:-[a-z\\d]{1,8})+)?$",
+  ].join(""),
+  "i",
+)
+
+/** Whether these permissions are enough to do that. They are spelled as Bluesky spells them. */
+function allows(scope: string, need: { create: string } | { upload: string }): boolean {
+  const tokens = scope.split(" ")
+  if (tokens.includes("transition:generic")) return true
+  if ("upload" in need) {
+    const kinds = [need.upload, `${need.upload.split("/")[0]}/*`, "*/*"]
+    return tokens.some((token) => kinds.some((kind) => token === `blob:${kind}`))
+  }
+  return tokens.some((token) => {
+    const [name, actions] = token.split("?") as [string, string?]
+    if (name !== `repo:${need.create}` && name !== "repo:*") return false
+    return actions === undefined || new URLSearchParams(actions).getAll("action").includes("create")
+  })
 }
 
 /**
@@ -75,29 +150,53 @@ const demand = (fine: unknown, error: string, why?: string): void => {
 export async function startBluesky(people: Somebody[] = [], port = 0) {
   type Request = { params: URLSearchParams; key: string }
   const requests = new Map<string, Request>()
-  const codes = new Map<string, Request & { did: string }>()
+  const codes = new Map<string, Request & { did: string; scope: string }>()
   const proofs = new Set<string>()
+  /** The tokens to come back with that have been used, and for which yes. Whoever sends one again is a thief. */
+  const spent = new Map<string, string>()
+  const timers = new Set<NodeJS.Timeout>()
   const nonce = random()
   const fake = {
     url: "",
     people,
-    /** The public keys of sites that have one, by client_id. */
-    apps: new Map<string, { keys: (webcrypto.JsonWebKey & { kid?: string })[] }>(),
+    /** What sites have said about themselves, by client_id. One on this computer says it in its name instead. */
+    apps: new Map<string, FakeApp>(),
     /** Everything that somebody has posted, by its address. */
     posts: new Map<string, FakePost>(),
+    /** Those of them that a site has written for somebody, in order. */
+    written: [] as FakePost[],
+    /** The files that sites have uploaded for somebody, by their name. */
+    blobs: new Map<string, { did: string; type: string; bytes: Buffer }>(),
     /** What has been said about that so far. Whoever begins to listen can ask for it. */
     heard: [] as { at: number; line: Buffer }[],
+    /** Every yes that still holds. */
+    grants: new Map<string, FakeGrant>(),
+    /** What sites have asked people for, in order. */
+    asked: [] as { client: string; scope: string; back: string; hint: string | null }[],
+    /** For how many seconds an access token is good. */
+    lifetime: 3600,
+    /**
+     * How many milliseconds it takes until a post that a site has written is shown and heard of. Its author's own
+     * server has it at once. With Infinity it takes until `arrive` says so.
+     */
+    slow: 0,
     /** Lies to tell about who has answered, and for whom. */
     issuer: null as string | null,
     subject: null as string | null,
     /** Whatever it has been asked for, in order. */
     log: [] as string[],
     revoked: [] as string[],
-    /** Asked before each reply to what is in the log. It can take its time, and can return a status to fail with. */
-    trouble: null as ((what: string) => number | undefined | Promise<number | undefined>) | null,
+    /**
+     * Asked before each reply to what is in the log. It can take its time, and can return a status to fail with, or
+     * "hang up" to end the connection without a reply, as it happens when something on the way gives up.
+     */
+    trouble: null as ((what: string) => Trouble | Promise<Trouble>) | null,
 
-    /** Presses a button on the page at this address, and returns the address that the browser is sent to. */
-    decide(address: string, choice: string | "deny"): string {
+    /**
+     * Presses a button on the page at this address, and returns the address that the browser is sent to. Whoever
+     * says yes can allow `only` some of what was asked for, as a server does that does not know the rest.
+     */
+    decide(address: string, choice: string | "deny", only?: string): string {
       const uri = new URL(address).searchParams.get("request_uri") ?? ""
       const request = requests.get(uri)
       if (!request) throw new Error("This sign-in is over")
@@ -110,16 +209,21 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
         back.searchParams.set("error_description", "The user rejected the request")
       } else {
         const code = `cod-${random()}`
-        codes.set(code, { ...request, did: choice })
+        codes.set(code, { ...request, did: choice, scope: only ?? request.params.get("scope")! })
         back.searchParams.set("code", code)
       }
       return back.href
     },
+    /** Every access token runs out now, long before the sites expect it. */
+    expire(): void {
+      for (const grant of fake.grants.values()) grant.until = 0
+    },
     /** Somebody posts something. Returns its address. */
-    post(did: string, text: string, { labels, likes, hides, unseen, ...says }: Says = {}): string {
+    post(did: string, text: string, { labels, likes, hides, allow, unseen, ...says }: Says = {}): string {
       const uri = `at://${did}/${POST}/3k${(++posted).toString(36).padStart(11, "0")}`
       const at = says.at ?? tick()
-      const post: FakePost = { uri, did, record: recordOf(text, { ...says, at }), at, labels, likes, hides, unseen }
+      const record = recordOf(text, { ...says, at })
+      const post: FakePost = { uri, did, record, at, labels, likes, hides, allow, unseen }
       fake.posts.set(uri, post)
       tell("create", post)
       return uri
@@ -134,6 +238,15 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
       tell("delete", fake.posts.get(uri)!)
       fake.posts.delete(uri)
     },
+    /** A post that a site has written gets to where everybody sees it and hears of it. */
+    arrive(uri: string): void {
+      const post = fake.posts.get(uri)
+      if (!post?.unseen) return
+      post.unseen = false
+      tell("create", post)
+    },
+    /** The name that Bluesky has for what a post says right now. */
+    cid: (uri: string): string => nameOf(JSON.stringify(fake.posts.get(uri)?.record ?? uri)),
     /** How many are listening to what is being posted. */
     get listeners() {
       return listeners.size
@@ -142,6 +255,7 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
       for (const listener of listeners) listener.destroy()
     },
     async close(): Promise<void> {
+      for (const timer of timers) clearTimeout(timer)
       fake.hangUp()
       server.closeAllConnections()
       server.close()
@@ -168,6 +282,7 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
     const label = link && `${link.replace(/^https?:\/\//, "").slice(0, 28)}...`
     const index = { byteStart: 0, byteEnd: Buffer.byteLength(label ?? "") }
     const above = answers && (fake.posts.get(answers)?.record.reply as { root: object } | undefined)
+    const answered = answers && { uri: answers, cid: fake.cid(answers) }
     return {
       $type: POST,
       text: label ? `${label}\n\n${text}` : text,
@@ -177,27 +292,53 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
         facets: [{ index, features: [{ $type: "app.bsky.richtext.facet#link", uri: link }] }],
         embed: { $type: "app.bsky.embed.external", external: { uri: link, title: "A question", description: "" } },
       }),
-      ...(answers && { reply: { root: above ? above.root : { uri: answers }, parent: { uri: answers } } }),
+      ...(answered && { reply: { root: above ? above.root : answered, parent: answered } }),
       ...(quotes && { embed: { $type: "app.bsky.embed.record", record: { uri: quotes } } }),
       ...record,
     }
   }
 
-  /** Checks the proof that comes with every request of a site, and says which key made it. */
-  function keyOf(req: IncomingMessage): string {
+  /**
+   * Checks the proof that comes with every request of a site, and says which key made it. With a `token`, it is a
+   * request to somebody's own server, which says no in another way, and wants the proof to be about that token.
+   */
+  function keyOf(req: IncomingMessage, token?: string): string {
+    const refuse = (error: string): never => {
+      throw token === undefined ? new Refused(error) : new Refused(error, "", 401, `DPoP error="${error}"`)
+    }
     const [head, body, signature] = String(req.headers.dpop ?? "").split(".") as [string, string, string]
-    demand(signature, "invalid_dpop_proof")
+    if (!signature) refuse("invalid_dpop_proof")
     const { typ, alg, jwk } = decode(head)
     const claims = decode(body)
-    demand(claims.nonce === nonce, "use_dpop_nonce")
-    demand(
-      typ === "dpop+jwt" && alg === "ES256" && !jwk.d && isSigned(head, body, signature, jwk),
-      "invalid_dpop_proof",
-    )
-    demand(claims.htm === req.method && claims.htu === fake.url + req.url, "invalid_dpop_proof")
-    demand(Math.abs(Date.now() / 1000 - claims.iat) < 60 && !proofs.has(claims.jti), "invalid_dpop_proof")
+    if (claims.nonce !== nonce) refuse("use_dpop_nonce")
+    const isProof = typ === "dpop+jwt" && alg === "ES256" && !jwk.d && isSigned(head, body, signature, jwk)
+    // The proof is about the address without what comes after the question mark.
+    const isForThis = claims.htm === req.method && claims.htu === fake.url + new URL(req.url!, fake.url).pathname
+    const isNew = Math.abs(Date.now() / 1000 - claims.iat) < 60 && !proofs.has(claims.jti)
+    if (!isProof || !isForThis || !isNew) refuse("invalid_dpop_proof")
+    if (token !== undefined && claims.ath !== sha256(token)) refuse("invalid_dpop_proof")
     proofs.add(claims.jti)
     return sha256(JSON.stringify({ crv: jwk.crv, kty: jwk.kty, x: jwk.x, y: jwk.y }))
+  }
+
+  /** What a site may ask for, and how. Where a test has only said which keys it has, any way back will do. */
+  function siteOf(id: string): { scope: string[]; grants: string[]; ways: string[] | null } {
+    const app = fake.apps.get(id)
+    if (app) {
+      const { scope = "atproto", grant_types: grants = ["authorization_code"], redirect_uris: ways = null } = app
+      return { scope: scope.split(" "), grants, ways }
+    }
+    // One that runs on somebody's own computer has no document, and says in its name what it is going to ask for.
+    const said = new URL(id).searchParams
+    const scope = (said.get("scope") ?? "atproto").split(" ")
+    const ways = said.has("redirect_uri") ? said.getAll("redirect_uri") : ["http://127.0.0.1/", "http://[::1]/"]
+    return { scope, grants: ["authorization_code", "refresh_token"], ways }
+  }
+  /** Where a site is on somebody's own computer, the port can be any. */
+  const samePlace = (declared: string, asked: string, id: string): boolean => {
+    if (fake.apps.has(id)) return declared === asked
+    const plain = (address: string) => Object.assign(new URL(address), { port: "" }).href
+    return URL.canParse(declared) && URL.canParse(asked) && plain(declared) === plain(asked)
   }
 
   /** A site that has published a key must sign for itself. */
@@ -214,6 +355,82 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
     demand(claims.iss === id && claims.sub === id && claims.aud === fake.url, "invalid_client")
   }
 
+  /** Whose token comes with a request to somebody's own server. One that has run out is as good as none. */
+  function grantOf(req: IncomingMessage): FakeGrant {
+    const [kind, token = ""] = String(req.headers.authorization ?? "").split(" ")
+    demand(kind === "DPoP" && token, "AuthenticationRequired", "Authentication Required", 401)
+    const key = keyOf(req, token)
+    const grant = [...fake.grants.values()].find((each) => each.access === token)
+    if (!grant || grant.key !== key || grant.until <= Date.now()) {
+      const why = grant && grant.key === key ? "Token has expired" : "Invalid token"
+      throw new Refused("invalid_token", why, 401, `DPoP error="invalid_token", error_description="${why}"`)
+    }
+    return grant
+  }
+  const need = (grant: FakeGrant, permission: Parameters<typeof allows>[1], written: string): void =>
+    demand(allows(grant.scope, permission), "ScopeMissingError", `Missing required scope "${written}"`, 403)
+
+  /** What is wrong with a post that a site wants to write, as its author's own server would say it. */
+  function wrongWith(record: Record<string, unknown> | null, did: string): [error: string, why: string] | null {
+    const no = (why: string): [string, string] => ["InvalidRequest", `Invalid ${POST} record: ${why}`]
+    if (record?.$type !== POST) return no(`Record/$type must be ${POST}`)
+    const { text, createdAt, langs, facets, reply, embed } = record
+    if (!isText(text)) return no("Record must have the property text")
+    // Half of a pair of characters is no text. Newer servers refuse it, and older ones store another sign in its place.
+    if (!text.isWellFormed()) return no("Record/text must not contain a lone surrogate")
+    if (Buffer.byteLength(text) > 3000 || [...letters.segment(text)].length > 300) return no("Record/text is too long")
+    if (!isText(createdAt) || Number.isNaN(Date.parse(createdAt))) return no("Record/createdAt must be a datetime")
+    if (langs !== undefined && !(Array.isArray(langs) && langs.length <= 3)) return no("Record/langs must be up to 3")
+    for (const [at, lang] of ((langs ?? []) as unknown[]).entries())
+      if (!isText(lang) || !LANGUAGE.test(lang))
+        return no(`Record/langs/${at} must be a well-formed BCP 47 language tag`)
+    if (facets !== undefined) {
+      type Facet = { index?: { byteStart?: unknown; byteEnd?: unknown }; features?: { $type?: unknown }[] }
+      const isPlace = (value: unknown) => Number.isInteger(value) && (value as number) >= 0
+      const isFacet = ({ index, features }: Facet) =>
+        isPlace(index?.byteStart) && isPlace(index?.byteEnd) && Array.isArray(features) && features.length > 0
+      if (!Array.isArray(facets) || !facets.every((each) => each && isFacet(each)))
+        return no("Record/facets must be places in the text, each with what it is")
+      for (const { $type, uri } of facets.flatMap(
+        (each: { features: { $type?: unknown; uri?: unknown }[] }) => each.features,
+      ))
+        if ($type === "app.bsky.richtext.facet#link" && !(isText(uri) && URL.canParse(uri)))
+          return no("Record/facets/features/uri must be a uri")
+    }
+    if (reply !== undefined) {
+      const { root, parent } = reply as {
+        root?: { uri?: unknown; cid?: unknown }
+        parent?: { uri?: unknown; cid?: unknown }
+      }
+      for (const [name, each] of Object.entries({ root, parent }))
+        if (!isText(each?.uri) || !each.uri.startsWith("at://") || !isName(each.cid))
+          return no(`Record/reply/${name} must have a uri and a cid`)
+    }
+    const { $type, external } = (embed ?? {}) as { $type?: unknown; external?: Record<string, unknown> }
+    if (embed !== undefined && !isText($type)) return no("Record/embed must say what it is")
+    if ($type === "app.bsky.embed.external") {
+      if (!external || ![external.uri, external.title, external.description].every(isText))
+        return no("Record/embed/external must have a uri, a title and a description")
+      if (external.thumb !== undefined) {
+        const thumb = external.thumb as {
+          $type?: unknown
+          ref?: { $link?: unknown }
+          mimeType?: unknown
+          size?: unknown
+        }
+        if (thumb?.$type !== "blob" || !isText(thumb.ref?.$link))
+          return no("Record/embed/external/thumb must be a blob")
+        const blob = fake.blobs.get(thumb.ref.$link)
+        if (!blob || blob.did !== did) return ["BlobNotFound", `Could not find blob: ${thumb.ref.$link}`]
+        if (blob.type !== thumb.mimeType) return ["InvalidMimeType", `Referenced Mimetype does not match stored blob`]
+        if (blob.bytes.length !== thumb.size) return ["InvalidSize", "Referenced size does not match stored blob"]
+        if (!blob.type.startsWith("image/")) return ["InvalidMimeType", "Wrong type of file. It is not an image"]
+        if (blob.bytes.length > 1_000_000) return ["BlobTooLarge", "This file is too large. It is over 1000000 bytes"]
+      }
+    }
+    return null
+  }
+
   const find = (did: string | null) => fake.people.find((each) => each.did === did)
   const isHere = (did: string) => !find(did)?.gone
   const blocks = (one: string, other: string) => find(one)?.blocks?.includes(other)
@@ -223,8 +440,9 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
     return { did, handle, displayName: name, avatar, labels, followsCount: follows.length }
   }
 
-  function viewOf({ uri, did, record, at, labels = [], likes = 0, hides, detached }: FakePost) {
-    const embed = record.embed as { $type: string; record?: { uri: string }; [more: string]: unknown } | undefined
+  function viewOf({ uri, did, record, at, labels = [], likes = 0, hides, allow, detached }: FakePost) {
+    type Embed = { $type: string; record?: { uri: string }; external?: { thumb?: { ref?: { $link?: string } } } }
+    const embed = record.embed as (Embed & { [more: string]: unknown }) | undefined
     const quoted = embed?.record && fake.posts.get(embed.record.uri)
     const about = quoted
       ? detached
@@ -236,10 +454,27 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
               ...{ author: profile(quoted.did), value: quoted.record },
             }
       : embed?.record && { $type: "app.bsky.embed.record#viewNotFound", uri: embed.record.uri, notFound: true }
+    // Of a picture that came with a card, everybody else gets the address and not the file.
+    const thumb = embed?.external?.thumb?.ref?.$link
+    const card = thumb && { ...embed.external, thumb: `https://cdn.bsky.app/img/feed_thumbnail/plain/${did}/${thumb}` }
+    // Who may answer, and which answers are hidden, is a record of its own next to the first post of a thread.
+    const rules = { ...(allow && { allow }), ...(hides && { hiddenReplies: hides }) }
+    const gate = { $type: GATE, post: uri, createdAt: record.createdAt, ...rules }
     return {
-      ...{ uri, author: profile(did), record, labels, likeCount: likes, indexedAt: new Date(at).toISOString() },
-      ...(embed && { embed: { ...embed, $type: `${embed.$type}#view`, ...(about && { record: about }) } }),
-      ...(hides && { threadgate: { record: { hiddenReplies: hides } } }),
+      ...{ uri, cid: nameOf(JSON.stringify(record)), author: profile(did), record, labels, likeCount: likes },
+      indexedAt: new Date(at).toISOString(),
+      ...(embed && {
+        embed: {
+          ...embed,
+          $type: `${embed.$type}#view`,
+          ...(about && { record: about }),
+          ...(card && { external: card }),
+        },
+      }),
+      ...(!record.reply &&
+        (allow || hides) && {
+          threadgate: { uri: uri.replace(POST, GATE), cid: nameOf(JSON.stringify(gate)), record: gate, lists: [] },
+        }),
     }
   }
 
@@ -303,11 +538,14 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
     const note = async (what: string) => {
       fake.log.push(what)
       const status = await fake.trouble?.(what)
-      if (status) json(status, { error: "InternalServerError", message: "Something is broken" })
+      if (status === "hang up") req.socket.destroy()
+      else if (status) json(status, { error: "InternalServerError", message: "Something is broken" })
       return status !== undefined
     }
-    let text = ""
-    for await (const chunk of req) text += chunk
+    const parts: Buffer[] = []
+    for await (const chunk of req) parts.push(chunk)
+    const sent = Buffer.concat(parts)
+    const text = sent.toString()
     const params = new URLSearchParams(text)
 
     const [, method] = pathname.match(/^\/xrpc\/app\.bsky\.\w+\.(\w+)$/) ?? []
@@ -340,7 +578,8 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
           revocation_endpoint: `${fake.url}/oauth/revoke`,
           pushed_authorization_request_endpoint: `${fake.url}/oauth/par`,
           require_pushed_authorization_requests: true,
-          scopes_supported: ["atproto"],
+          // The real one does not list the fine-grained ones either: there is no end of them.
+          scopes_supported: ["atproto", "transition:email", "transition:generic", "transition:chat.bsky"],
           response_types_supported: ["code"],
           response_modes_supported: ["query"],
           grant_types_supported: ["authorization_code", "refresh_token"],
@@ -355,7 +594,17 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
         const key = keyOf(req)
         checkSite(params)
         demand(params.get("code_challenge_method") === "S256" && params.get("code_challenge"), "invalid_request")
-        demand(params.get("scope") === "atproto" && params.get("state"), "invalid_request")
+        demand(params.get("state"), "invalid_request")
+        const [client, scope, back] = ["client_id", "scope", "redirect_uri"].map((name) => params.get(name) ?? "")
+        const site = siteOf(client!)
+        // Token by token, letter for letter: a site gets nothing that its own document does not ask for.
+        const wanted = scope!.split(" ").filter(Boolean)
+        demand(wanted.includes("atproto"), "invalid_scope", 'The "atproto" scope is required')
+        for (const each of wanted)
+          demand(site.scope.includes(each), "invalid_scope", `Scope "${each}" is not declared in the client metadata`)
+        const isWayBack = !site.ways || site.ways.some((way) => samePlace(way, back!, client!))
+        demand(isWayBack, "invalid_request", "Invalid redirect_uri")
+        fake.asked.push({ client: client!, scope: scope!, back: back!, hint: params.get("login_hint") })
         if (await note(`par hint=${params.get("login_hint")} prompt=${params.get("prompt")}`)) return
         const uri = `urn:ietf:params:oauth:request_uri:req-${random()}`
         requests.set(uri, { params, key })
@@ -368,9 +617,12 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
         const choices = fake.people.filter(({ did, handle }) => !hint || hint === did || hint === handle)
         const button = (value: string, label: string) =>
           `<p><button name="choice" value="${value}">${label}</button></p>`
+        const wanted = request.params.get("scope")!.split(" ")
+        const more = wanted.filter((each) => each !== "atproto").map((each) => `<li><code>${each}</code></li>`)
+        const asks = more.length > 0 ? `<p>This site wants to know who you are, and:</p><ul>${more.join("")}</ul>` : ""
         res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }).end(
           `<!doctype html><meta name="viewport" content="width=device-width"><title>Authorize</title>
-          <h1>A fake Bluesky</h1><form method="post">${button("deny", "Deny access")}
+          <h1>A fake Bluesky</h1>${asks}<form method="post">${button("deny", "Deny access")}
           ${choices.map(({ did, handle }) => button(did, `Authorize as ${handle}`)).join("")}</form>`,
         )
         return
@@ -381,6 +633,31 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
       case "POST /oauth/token": {
         const key = keyOf(req)
         checkSite(params)
+        const client = params.get("client_id") ?? ""
+        const hasMore = siteOf(client).grants.includes("refresh_token")
+        const tokens = ({ did, scope, access, refresh }: FakeGrant) => ({
+          access_token: access,
+          token_type: "DPoP",
+          scope,
+          expires_in: fake.lifetime,
+          sub: fake.subject ?? did,
+          ...(refresh && { refresh_token: refresh }),
+        })
+        const fresh = () => ({ access: `tok-${random()}`, until: Date.now() + fake.lifetime * 1000 })
+        if (params.get("grant_type") === "refresh_token") {
+          if (await note("refresh")) return
+          const token = params.get("refresh_token") ?? ""
+          // Each of them works once. Whoever comes with a used one has stolen it, or the site has lost track.
+          const stolen = spent.get(token)
+          if (stolen) fake.grants.delete(stolen)
+          demand(!stolen, "invalid_grant", "Refresh token replayed")
+          const grant = [...fake.grants.values()].find((each) => each.refresh === token)
+          demand(grant && hasMore, "invalid_grant", "Invalid refresh token")
+          demand(grant!.client === client && grant!.key === key, "invalid_grant", "This token belongs to another site")
+          spent.set(token, grant!.id)
+          Object.assign(grant!, fresh(), { refresh: `ref-${random()}` })
+          return json(200, tokens(grant!))
+        }
         if (await note("token")) return
         const code = codes.get(params.get("code") ?? "")
         codes.delete(params.get("code") ?? "")
@@ -388,18 +665,77 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
         demand(sha256(params.get("code_verifier") ?? "") === code!.params.get("code_challenge"), "invalid_grant")
         for (const name of ["client_id", "redirect_uri"])
           demand(params.get(name) === code!.params.get(name), "invalid_grant")
+        const { did, scope } = code!
+        const refresh = hasMore ? `ref-${random()}` : null
+        const grant: FakeGrant = { id: random(), client, did, key, scope, refresh, ...fresh() }
+        fake.grants.set(grant.id, grant)
+        return json(200, tokens(grant))
+      }
+      case "POST /oauth/revoke": {
+        keyOf(req)
+        if (await note("revoke")) return
+        const token = params.get("token") ?? ""
+        fake.revoked.push(token)
+        // Either of its tokens will do, and one that has run out as well. The yes is over, and so are both of them.
+        for (const grant of fake.grants.values())
+          if (token && [grant.access, grant.refresh].includes(token)) fake.grants.delete(grant.id)
+        return json(200, {})
+      }
+
+      // From here on it is somebody's own server, where sites write for them.
+      case "POST /xrpc/com.atproto.repo.uploadBlob": {
+        const grant = grantOf(req)
+        const type = String(req.headers["content-type"] ?? "")
+          .split(";")[0]!
+          .trim()
+        need(grant, { upload: type }, `blob:${type}`)
+        if (await note("uploadBlob")) return
+        const cid = nameOf(sent, "bafkrei")
+        fake.blobs.set(cid, { did: grant.did, type, bytes: sent })
+        return json(200, { blob: { $type: "blob", ref: { $link: cid }, mimeType: type, size: sent.length } })
+      }
+      case "POST /xrpc/com.atproto.repo.createRecord": {
+        const grant = grantOf(req)
+        const { repo, collection, rkey, record } = JSON.parse(text)
+        need(grant, { create: collection }, `repo:${collection}?action=create`)
+        demand(repo === grant.did, "AuthenticationRequired", "Authentication Required", 401)
+        if (await note("createRecord")) return
+        const wrong = wrongWith(record, grant.did)
+        if (wrong) throw new Refused(...wrong)
+        demand(rkey === undefined || /^[2-7a-j][2-7a-z]{12}$/.test(rkey), "InvalidRequest", "Invalid record key")
+        const uri = `at://${repo}/${collection}/${rkey ?? `3l${(++posted).toString(36).padStart(11, "2")}`}`
+        // The real one writes no second record under a key that is taken, and says so like a failure of its own: its
+        // tree of records throws there, and nothing on the way turns that into a refusal. That is read from its source
+        // (packages/repo/src/mst/mst.ts of bluesky-social/atproto), and no real server was ever asked.
+        demand(!fake.posts.has(uri), "InternalServerError", "Internal Server Error", 500)
+        const post: FakePost = { uri, did: repo, record, at: tick(), unseen: fake.slow > 0 }
+        fake.posts.set(uri, post)
+        fake.written.push(post)
+        if (!post.unseen) tell("create", post)
+        else if (Number.isFinite(fake.slow)) {
+          const timer = setTimeout(() => {
+            timers.delete(timer)
+            fake.arrive(uri)
+          }, fake.slow).unref()
+          timers.add(timer)
+        }
+        // The post is there now, whatever becomes of the reply.
+        if (await note("created")) return
         return json(200, {
-          access_token: `tok-${random()}`,
-          token_type: "DPoP",
-          scope: "atproto",
-          expires_in: 3600,
-          sub: fake.subject ?? code!.did,
+          uri,
+          cid: fake.cid(uri),
+          commit: { cid: nameOf(uri), rev: "3l" },
+          validationStatus: "valid",
         })
       }
-      case "POST /oauth/revoke":
-        keyOf(req)
-        fake.revoked.push(params.get("token") ?? "")
-        return json(200, {})
+      case "GET /xrpc/com.atproto.repo.getRecord": {
+        if (await note("getRecord")) return
+        const { repo, collection, rkey } = Object.fromEntries(searchParams)
+        const uri = `at://${repo}/${collection}/${rkey}`
+        const post = fake.posts.get(uri)
+        demand(post, "RecordNotFound", `Could not locate record: ${uri}`)
+        return json(200, { uri, cid: fake.cid(uri), value: post!.record })
+      }
     }
 
     // Whatever is left is the directory, where every DID has a page.
@@ -419,7 +755,8 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
       const known = error instanceof Refused
       if (!known) console.error("The fake Bluesky:", error)
       if (res.headersSent) return res.end()
-      res.writeHead(known ? 400 : 500, { "Content-Type": "application/json", "DPoP-Nonce": nonce })
+      const hint = known && error.hint ? { "WWW-Authenticate": error.hint } : {}
+      res.writeHead(known ? error.status : 500, { "Content-Type": "application/json", "DPoP-Nonce": nonce, ...hint })
       res.end(JSON.stringify(known ? { error: error.message, message: error.why } : { error: "InternalServerError" }))
     })
   })

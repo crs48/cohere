@@ -19,7 +19,7 @@ import {
 } from "../shared/protocol.ts"
 import { REVIEW_HEADER, type Settled, type Verdict } from "../shared/review.ts"
 import { type Somebody, startBluesky } from "../tests/bluesky.ts"
-import { handleOf, newKey, type SignedIn, signIn } from "../tests/helpers.ts"
+import { handleOf, newKey, POSTING_KEY, type SignedIn, signIn } from "../tests/helpers.ts"
 
 const DATABASE = process.env.TEST_DATABASE_URL ?? "postgres://cohere:cohere@127.0.0.1:54329/cohere"
 /** What the owners type in to approve questions. Made up for each run. */
@@ -68,6 +68,8 @@ export const test = base.extend<Options, { bluesky: Bluesky; site: string }>({
           BLUESKY_API: bluesky.url,
           CONTACT: "owner@example.com",
           REVIEW_KEY,
+          // People can write on the made-up Bluesky from here. The key is the same in every run, and no secret.
+          POSTING_KEY,
         },
         stdio: ["ignore", "pipe", "inherit"],
       })

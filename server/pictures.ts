@@ -113,6 +113,54 @@ export function createPictures({ sql, render = toPng, now = Date.now }: PictureO
     return c.redirect(SITE_PICTURE, 302)
   }
 
+  /** Which picture a question has right now, and the drawing for it if that had to be made to tell. */
+  function current(id: string, card: Card): { key: string; svg: string | null | undefined } | null {
+    const state = stateOf(card)
+    let svg: string | null | undefined
+    let key = keys.get(state)
+    if (key === undefined) {
+      svg = safely(card)
+      key = sign(state, svg)
+    }
+    if (!key) return null
+    // What it showed before is of no use from here on, also if that is still being made and is finished last.
+    const before = latest.get(id)
+    if (before !== key) {
+      if (before) forget(before)
+      latest.set(id, key)
+    }
+    return { key, svg }
+  }
+
+  /** The picture itself. Nothing if it is not there, and no more may be made right now or it cannot be drawn. */
+  async function pictureOf(
+    id: string,
+    card: Card,
+    { key, svg }: NonNullable<ReturnType<typeof current>>,
+    mayMake: () => boolean,
+  ): Promise<Uint8Array<ArrayBuffer> | null> {
+    const picture = kept.get(key)
+    if (picture) {
+      // Asked for again, so it is the last that has to go.
+      kept.delete(key)
+      kept.set(key, picture)
+      return picture
+    }
+    let job = making.get(key)
+    if (!job) {
+      if (!mayMake() || !fresh.take("everybody")) return null
+      const drawing = svg ?? safely(card)
+      if (!drawing) return null
+      job = inTurn(async () => {
+        const picture = await render(drawing)
+        if (latest.get(id) === key) keep(key, picture)
+        return picture
+      }).finally(() => making.delete(key))
+      making.set(key, job)
+    }
+    return job
+  }
+
   return {
     cardOf,
 
@@ -132,49 +180,30 @@ export function createPictures({ sql, render = toPng, now = Date.now }: PictureO
           c.header("Cache-Control", "no-store")
           return c.text("Not found", 404)
         }
-        const state = stateOf(card)
-        let svg: string | null | undefined
-        let key = keys.get(state)
-        if (key === undefined) {
-          svg = safely(card)
-          key = sign(state, svg)
-        }
-        if (!key) return instead(c)
-        // What it showed before is of no use from here on, also if that is still being made and is finished last.
-        const before = latest.get(id)
-        if (before !== key) {
-          if (before) forget(before)
-          latest.set(id, key)
-        }
+        const which = current(id, card)
+        if (!which) return instead(c)
+        const { key } = which
 
         const headers = { ETag: `"${key}"`, "Cache-Control": c.req.query("v") === key ? FOREVER : FOR_NOW }
         if (c.req.header("if-none-match")?.includes(headers.ETag)) return c.body(null, 304, headers)
 
-        let picture = kept.get(key)
-        if (picture) {
-          // Asked for again, so it is the last that has to go.
-          kept.delete(key)
-          kept.set(key, picture)
-        } else {
-          let job = making.get(key)
-          if (!job) {
-            if (!mayMake() || !fresh.take("everybody")) return instead(c)
-            const drawing = svg ?? safely(card)
-            if (!drawing) return instead(c)
-            const made = key
-            job = inTurn(async () => {
-              const picture = await render(drawing)
-              if (latest.get(id) === made) keep(made, picture)
-              return picture
-            }).finally(() => making.delete(made))
-            making.set(made, job)
-          }
-          picture = await job
-        }
+        const picture = await pictureOf(id, card, which, mayMake)
+        if (!picture) return instead(c)
         return c.body(picture, 200, { ...headers, "Content-Type": "image/png" })
       } catch (error) {
         complain(error)
         return instead(c)
+      }
+    },
+
+    /** The picture of a question as it stands now, to go along with a post about it. Nothing if it cannot be had. */
+    async make(id: string, card: Card): Promise<Uint8Array<ArrayBuffer> | null> {
+      try {
+        const which = current(id, card)
+        return which ? await pictureOf(id, card, which, () => true) : null
+      } catch (error) {
+        complain(error)
+        return null
       }
     },
   }

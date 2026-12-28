@@ -15,11 +15,18 @@ type Somebody = Pick<Me, "did" | "id">
 
 export type Refresher = ReturnType<typeof createRefresher>
 
+export interface RefresherOptions {
+  /** How long to rest between two people, so that Bluesky is not asked too much at once. */
+  pauseMs?: number
+  /** What else there is to clear away once a minute, on one server at a time. */
+  tidy?: () => Promise<void>
+}
+
 /**
  * Keeps our copy of what Bluesky knows: who people are, and whom they follow. Nobody ever waits for this.
  * Whenever something goes wrong here, everything stays as it was, and is tried again later.
  */
-export function createRefresher(sql: Sql, bluesky: Bluesky, { pauseMs = 1_000 } = {}) {
+export function createRefresher(sql: Sql, bluesky: Bluesky, { pauseMs = 1_000, tidy }: RefresherOptions = {}) {
   const stop = new AbortController()
   const asking = { signal: stop.signal }
   /** One at a time for each person. */
@@ -164,6 +171,8 @@ export function createRefresher(sql: Sql, bluesky: Bluesky, { pauseMs = 1_000 } 
       try {
         // No browser has their cookies any more.
         await sql`delete from sessions where seen_at < now() - interval '400 days'`
+        // After that, since what was kept for somebody goes with their last session.
+        await tidy?.().catch((error) => !stop.signal.aborted && console.error("Could not tidy up:", reasonOf(error)))
         while (await lookAfterSome()) await sleep(pauseMs, undefined, asking)
       } finally {
         await connection`select pg_advisory_unlock(${LOCK})`

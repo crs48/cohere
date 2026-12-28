@@ -2,13 +2,15 @@ import { setTimeout as sleep } from "node:timers/promises"
 import { type Bluesky, POSTS_AT_ONCE, type Posted } from "./bluesky.ts"
 import type { Sql, Transaction } from "./db.ts"
 import { reasonOf } from "./reason.ts"
-import { answeredBy, hostsOf, isPost, linksIn, questionsIn, quotedBy, writtenAt } from "./record.ts"
+import { answeredBy, hostsOf, isPost, linksIn, POST, questionsIn, quotedBy, writtenAt } from "./record.ts"
 import { type Heard, listen } from "./stream.ts"
 
 /** For each author. It is enough for a lively evening, and not for filling the site. */
-const MOST_A_DAY = 50
+export const MOST_A_DAY = 50
 /** For so long nobody asks Bluesky again what a post says. Whoever deletes one does not have to wait: see `take`. */
 const REMEMBER_MS = 60_000
+/** A post that was written from here is there, whatever Bluesky shows. After this long it has to show it as well. */
+const OWN_WORD_MS = 30_000
 const MOST_REMEMBERED = 5_000
 /** How often to write down how far we have listened. */
 const NOTE_MS = 10_000
@@ -35,6 +37,15 @@ export interface TalkOptions {
   others?: readonly string[]
   noteMs?: number
   retryMs?: number
+  ownWordMs?: number
+}
+
+/** What a post says, for as long as nobody has to ask again. */
+interface Remembered {
+  post: Promise<Posted | null>
+  until: number
+  /** It was written from here, and this is what was sent. Bluesky takes a moment to show it. */
+  own?: true
 }
 
 export type Talk = ReturnType<typeof createTalk>
@@ -43,14 +54,26 @@ export type Talk = ReturnType<typeof createTalk>
  * Keeps track of where people talk about the questions on Bluesky. It listens to everything that is posted there, and
  * makes a note of whatever links to a question here, or answers or quotes such a post. Nobody hears of one before
  * Bluesky shows it, so what nobody gets to see there does not count here either.
+ *
+ * A post that was written from here is the one exception. It is there at once, on the word of its author's own
+ * server, and has half a minute to show up at Bluesky like the others (see `wrote`).
  */
-export function createTalk({ sql, bluesky, origin, others, noteMs = NOTE_MS, retryMs = 1_000 }: TalkOptions) {
+export function createTalk(options: TalkOptions) {
+  const { sql, bluesky, origin, others, noteMs = NOTE_MS, retryMs = 1_000, ownWordMs = OWN_WORD_MS } = options
   const stop = new AbortController()
   const host = () => hostsOf(origin(), others)
   /** The addresses of all posts that we have a note of. Out of a hundred that come in, hardly one is about them. */
   const known = new Set<string>()
   /** The oldest come first, because every one is put in at the end. */
-  const remembered = new Map<string, { post: Promise<Posted | null>; until: number }>()
+  const remembered = new Map<string, Remembered>()
+  /**
+   * What a post says that was written from here a moment ago. For so long it is there on the word of its author's own
+   * server, and nothing that Bluesky does not show yet can take it away.
+   */
+  const wordFor = (uri: string, now = Date.now()): Remembered | null => {
+    const kept = remembered.get(uri)
+    return kept?.own && kept.until > now ? kept : null
+  }
   /** What has been heard is written down in the same order. */
   let writing: Promise<unknown> = Promise.resolve()
 
@@ -68,7 +91,18 @@ export function createTalk({ sql, bluesky, origin, others, noteMs = NOTE_MS, ret
       const some = open.slice(i, i + POSTS_AT_ONCE)
       const reply = bluesky.posts(some, { tries, signal: AbortSignal.any([stop.signal, AbortSignal.timeout(8_000)]) })
       for (const uri of some) {
-        const entry = { post: reply.then((posts) => posts.get(uri) ?? null), until: now + REMEMBER_MS }
+        const shown = reply.then((posts) => posts.get(uri) ?? null)
+        // Until Bluesky shows one that was written from here, it says what was sent.
+        const word = wordFor(uri, now)
+        const entry: Remembered = word
+          ? {
+              ...word,
+              post: shown.then(
+                (post) => post ?? word.post,
+                () => word.post,
+              ),
+            }
+          : { post: shown, until: now + REMEMBER_MS }
         remembered.delete(uri)
         remembered.set(uri, entry)
         // The next one who wants to know asks again.
@@ -92,10 +126,12 @@ export function createTalk({ sql, bluesky, origin, others, noteMs = NOTE_MS, ret
 
   /**
    * Makes a note of whether Bluesky shows these. As long as it does not, they count nowhere here. It can take a moment
-   * until it shows a new one, so that is looked at again soon, and then less and less often.
+   * until it shows a new one, so that is looked at again soon, and then less and less often. One that was written from
+   * here a moment ago is left alone: it counts until Bluesky has had its time to show it (see `wrote`). That goes for
+   * every server, also for one that has not sent it and finds nothing of it at Bluesky yet: the note of it says so.
    */
   async function settle(uris: string[], { posts, torn, unknown }: Seen): Promise<void> {
-    const certain = uris.filter((uri) => !unknown.has(uri)).sort()
+    const certain = uris.filter((uri) => !unknown.has(uri) && !wordFor(uri)).sort()
     if (certain.length === 0) return
     const [there, alone] = [certain.map((uri) => posts.has(uri)), certain.map((uri) => torn.has(uri))]
     await sql`
@@ -105,7 +141,12 @@ export function createTalk({ sql, bluesky, origin, others, noteMs = NOTE_MS, ret
         ),
         mine as (
           select question_id, uri, there and not (torn and root is null) as there
-          from posts join each using (uri) order by question_id, uri for update of posts
+          from posts join each using (uri)
+          where each.there or not exists (
+            select from written w
+            where w.did = posts.author and posts.uri = 'at://' || w.did || ${`/${POST}/`}::text || w.rkey
+              and w.cid is not null and w.created_at > now() - ${ownWordMs} * interval '1 millisecond')
+          order by question_id, uri for update of posts
         )
       update posts set
         away_since = case when not there then coalesce(away_since, now()) end,
@@ -137,6 +178,17 @@ export function createTalk({ sql, bluesky, origin, others, noteMs = NOTE_MS, ret
     if (uris.length > 0) {
       const seen = await look(uris, { fresh: true })
       await settle(uris, seen)
+      // One that still stands on its author's word was looked at a moment too early, and nothing was settled. Its turn
+      // is when that word has run out, and not a minute later.
+      const early = uris.filter((uri) => wordFor(uri))
+      if (early.length > 0) {
+        const rest = Math.max(...early.map((uri) => wordFor(uri)?.until ?? 0)) - Date.now() + 100
+        await sql`
+          with mine as (
+            select question_id, uri from posts where uri = any(${early}::text[]) order by question_id, uri for update)
+          update posts set look_at = now() + ${Math.max(rest, 100)} * interval '1 millisecond'
+          from mine where posts.question_id = mine.question_id and posts.uri = mine.uri`
+      }
       if (seen.unknown.size > 0) {
         await sql`update posts set look_at = now() where uri = any(${[...seen.unknown]}::text[]) and look_at > now()`
         return retryMs * 10
@@ -213,7 +265,8 @@ export function createTalk({ sql, bluesky, origin, others, noteMs = NOTE_MS, ret
   }
 
   async function take({ uri, did, what, record, at }: Heard): Promise<void> {
-    remembered.delete(uri)
+    // News of a post that was written from here says nothing new. Whatever else is heard of it does.
+    if (what !== "create" || !wordFor(uri)) remembered.delete(uri)
     if (what === "delete" || !record) {
       await sql.begin((tx) => remove(tx, tx`uri = ${uri}`))
       return
@@ -257,6 +310,24 @@ export function createTalk({ sql, bluesky, origin, others, noteMs = NOTE_MS, ret
         and question_id not in (select question_id from posts where uri = ${quoted})`,
     )
     await tx`update posts set kept = false, look_at = now() where uri = ${uri}`
+  }
+
+  /**
+   * Somebody has written this from here a moment ago, and their own server has it. It is taken in the same way as one
+   * that is heard, so the same rules decide where it belongs, and when it is heard later on, nothing is left to do.
+   * Only that nobody waits until Bluesky shows it: until then, what it says is what was sent.
+   */
+  async function wrote(post: Heard, said: Posted): Promise<void> {
+    const { uri } = post
+    known.add(uri)
+    // Before anything else. Whoever looks at it from here on, also while it is being taken in, finds it there.
+    remembered.delete(uri)
+    remembered.set(uri, { post: Promise.resolve(said), until: Date.now() + ownWordMs, own: true })
+    await take(post)
+    await sql`
+      with mine as (select question_id, uri from posts where uri = ${uri} order by question_id, uri for update)
+      update posts set away_since = null, look_at = now() + ${ownWordMs} * interval '1 millisecond'
+      from mine where posts.question_id = mine.question_id and posts.uri = mine.uri`
   }
 
   const isWelcome = (tx: Transaction, did: string, at: Date) => tx`
@@ -303,6 +374,12 @@ export function createTalk({ sql, bluesky, origin, others, noteMs = NOTE_MS, ret
   return {
     look,
     settle,
+    wrote,
+    /**
+     * What a post says that this server has sent a moment ago, while it stands on its author's word. Null for any
+     * other, however well remembered: whoever has to be sure of those asks Bluesky.
+     */
+    sent: async (uri: string): Promise<Posted | null> => (await wordFor(uri)?.post.catch(() => null)) ?? null,
     /** Does all of this from now on, and on its own. */
     start(): void {
       work ??= Promise.all([listenToAll(), lookAfterAll()])

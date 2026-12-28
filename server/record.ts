@@ -16,12 +16,19 @@ export interface PostRecord {
     media?: { external?: { uri?: unknown } }
     record?: Quoted & { record?: Quoted }
   }
-  reply?: { parent?: Quoted }
+  reply?: { root?: Quoted; parent?: Quoted }
   langs?: unknown
   createdAt?: unknown
 }
 interface Quoted {
   uri?: unknown
+  cid?: unknown
+}
+
+/** Where a post is, and the name Bluesky has for what it says. An answer names the posts above it by both. */
+export interface Reference {
+  uri: string
+  cid: string
 }
 interface Facet {
   index?: { byteStart?: unknown; byteEnd?: unknown }
@@ -51,6 +58,12 @@ const post = (value: unknown): string | null => {
 
 /** The post that this one answers. */
 export const answeredBy = ({ reply }: PostRecord): string | null => post(reply?.parent?.uri)
+
+/** The first post of the thread that an answer is in, the way the answer itself names it. */
+export function threadOf({ reply }: PostRecord): Reference | null {
+  const [uri, cid] = [post(reply?.root?.uri), text(reply?.root?.cid)]
+  return uri !== null && cid ? { uri, cid } : null
+}
 
 /** The post that this one quotes. If it has pictures as well, that is one level deeper. */
 export const quotedBy = ({ embed }: PostRecord): string | null =>
@@ -194,8 +207,14 @@ export function writtenAt({ createdAt }: PostRecord, heardAt: number): number {
   return said > 0 ? Math.min(said, heardAt) : heardAt
 }
 
+/**
+ * Whether this can be the name of a language, such as "en" or "pt-BR". That will do for a post that is read. One that
+ * is written from here has to pass `isLanguageTag` in compose.ts, because Bluesky is stricter with those.
+ */
+const isLanguage = (tag: string): boolean => /^[a-z]{2,3}(-[a-z0-9]{2,8}){0,4}$/i.test(tag)
+
 /** The language that a post says it is written in. */
 export function languageOf({ langs }: PostRecord): string | null {
   const first = Array.isArray(langs) ? text(langs[0]) : null
-  return first && /^[a-z]{2,3}(-[a-z0-9]{2,8}){0,4}$/i.test(first) ? first : null
+  return first && isLanguage(first) ? first : null
 }

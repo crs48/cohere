@@ -5,8 +5,11 @@ import { type AppOptions, createApp } from "../server/app.ts"
 import { createBluesky } from "../server/bluesky.ts"
 import { connect, type Sql, type Transaction } from "../server/db.ts"
 import { type Live, startLive } from "../server/live.ts"
+import { createLocks, type LockOptions, type Locks } from "../server/lock.ts"
 import { migrate } from "../server/migrate.ts"
+import { createPosting, type Posting, type PostingOptions } from "../server/posting.ts"
 import { createRefresher, type Refresher } from "../server/refresh.ts"
+import { keyFrom } from "../server/seal.ts"
 import { createTalk, type Talk } from "../server/talk.ts"
 import {
   type Care,
@@ -36,6 +39,11 @@ export const NOWHERE = "http://127.0.0.1:1"
 /** Where the site is, as far as Bluesky knows. */
 export const ORIGIN = "http://127.0.0.1:3000"
 const SERVER = process.env.TEST_DATABASE_URL ?? "postgres://cohere:cohere@127.0.0.1:54329/cohere"
+/**
+ * What seals the permissions to post where nothing is real: in the tests, the demo and the browser tests. It is no
+ * secret, and it protects nothing, because only the made-up Bluesky would take what is sealed with it.
+ */
+export const POSTING_KEY = "0123456789abcdef".repeat(4)
 
 /** An empty database of its own. */
 export async function newDatabase(): Promise<{ url: string; drop(): Promise<void> }> {
@@ -64,6 +72,13 @@ export interface TestServer {
   app: Hono
   /** Another app on the same database, as if a second server were running. */
   another(options?: Partial<AppOptions>): Hono
+  /**
+   * What it takes to write posts on Bluesky, for an app to be made with `another`: with locks and a client of its
+   * own each time, as every server has them. The first one made is also the one that tidies up for the refresher.
+   */
+  posting(options?: Partial<Omit<PostingOptions, "sql" | "bluesky" | "key">> & { key?: string }): Posting
+  /** Locks on a connection of their own, as every server has them. */
+  locks(options?: LockOptions): Locks
   close(): Promise<void>
 }
 
@@ -78,14 +93,19 @@ export async function startServer(options: Partial<AppOptions> = {}, connections
     await sql.end({ timeout: 5 })
     await drop()
   }
-  return serve(sql, options, end).catch(async (error) => {
+  return serve(sql, options, end, url).catch(async (error) => {
     // Postgres may have no room for one more. What stays open here would keep the tests from ever ending.
     await end()
     throw error
   })
 }
 
-async function serve(sql: Sql, options: Partial<AppOptions>, end: () => Promise<void>): Promise<TestServer> {
+async function serve(
+  sql: Sql,
+  options: Partial<AppOptions>,
+  end: () => Promise<void>,
+  url: string,
+): Promise<TestServer> {
   await migrate(sql, root)
   // Tests cannot restart Postgres. Theirs is a row in a table, because a new version of the view
   // would show up at once, even in a request that still sees everything else as it was before.
@@ -94,7 +114,13 @@ async function serve(sql: Sql, options: Partial<AppOptions>, end: () => Promise<
   await sql`insert into topics (id, parent_id, name) values ('area', null, 'Area'), ('topic-a', 'area', 'Topic A'), ('topic-b', 'area', 'Topic B')`
   const live = await startLive(sql, { gatherMs: 20 })
   const { bluesky = createBluesky(NOWHERE, { retryMs: 1 }), origin = () => ORIGIN } = options
-  const refresher = createRefresher(sql, bluesky, { pauseMs: 0 })
+  const locks: Locks[] = []
+  const newLocks = (options?: LockOptions) => {
+    locks.push(createLocks(url, options))
+    return locks.at(-1)!
+  }
+  const postings: Posting[] = []
+  const refresher = createRefresher(sql, bluesky, { pauseMs: 0, tidy: async () => postings[0]?.sweep() })
   const talk = createTalk({ sql, bluesky, origin, noteMs: 20, retryMs: 10 })
   const base = { sql, live, bluesky, refresher, talk, origin, reviewQuestions: false, ...options }
   const another = (more: Partial<AppOptions> = {}) => {
@@ -109,9 +135,16 @@ async function serve(sql: Sql, options: Partial<AppOptions>, end: () => Promise<
     talk,
     app: another(),
     another,
+    posting({ key = POSTING_KEY, origin: at = origin, locks: own = newLocks(), ...more } = {}) {
+      const made = createPosting({ sql, bluesky, origin: at, key: keyFrom(key)!, locks: own, ...more })
+      postings.push(made)
+      return made
+    },
+    locks: newLocks,
     async close() {
       await live.close()
       await Promise.all([refresher.close(), talk.close()])
+      await Promise.all(locks.map((each) => each.close()))
       await end()
     },
   }
@@ -164,6 +197,36 @@ export function signIn(sql: Sql, { did = newDid(), id = newId() }: { did?: strin
   return { did, id, who, cookie: `session=${token}; ${WHO_COOKIE}=${encodeURIComponent(who)}`, ready }
 }
 export const handleOf = (did: string) => `${did.slice(-8)}.test`
+
+/** What a page sends along with everything that it asks for somebody. Without an account it is a visitor. */
+export const headersOf = (account: SignedIn | null): Record<string, string> => ({
+  [PROTOCOL_HEADER]: String(PROTOCOL),
+  ...(account && { [WHO_HEADER]: account.who, cookie: account.cookie }),
+})
+
+/**
+ * Somebody who is signed in lets the site post for them, all the way through a made-up Bluesky: the page asks where
+ * to go, there they press a button, and they come back. The button is their own unless `choice` names another
+ * account or is "deny", and with `only` Bluesky allows no more than that. Returns the news they come back with.
+ */
+export async function allowPosting(
+  app: Hono,
+  bluesky: { decide(address: string, choice: string, only?: string): string },
+  account: SignedIn,
+  { choice = account.did, only, back = "/" }: { choice?: string; only?: string; back?: string } = {},
+): Promise<{ news: string | null; at: string }> {
+  await account.ready
+  const asked = await app.request("/api/posting/ask", {
+    method: "POST",
+    headers: { ...headersOf(account), "content-type": "application/json" },
+    body: JSON.stringify({ back }),
+  })
+  const { url, problem } = (await asked.json()) as { url?: string; problem?: string }
+  if (!url) throw new Error(`Could not ask for the permission to post: ${asked.status} ${problem}`)
+  const answer = await app.request(bluesky.decide(url, choice, only), { headers: { cookie: account.cookie } })
+  const at = answer.headers.get("location") ?? ""
+  return { news: URL.canParse(at) ? new URL(at).searchParams.get("posting") : null, at }
+}
 
 /** What a browser from when nobody had to sign in is known by. */
 export const newKey = () => randomBytes(24).toString("base64url")

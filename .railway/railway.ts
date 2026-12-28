@@ -29,6 +29,8 @@ export default defineRailway(() => {
       NEW_QUESTIONS: preserve(),
       REVIEW_KEY: preserve(),
       CONTACT: preserve(),
+      // Whatever people have allowed the site to post for them is locked with it, so it must never get lost.
+      POSTING_KEY: preserve(),
     },
   })
 

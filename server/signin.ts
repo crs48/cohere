@@ -66,7 +66,8 @@ export interface SignInOptions {
 }
 
 /**
- * Signing in with Bluesky, by OAuth. All we ask is who somebody is, and we can do nothing in their name.
+ * Signing in with Bluesky, by OAuth. All that this asks is who somebody is, and it lets us do nothing in their name.
+ * Writing posts for them takes a yes of its own, which is asked for elsewhere: see posting.ts.
  * They press "Authorize" over there, come back with a code, and the library checks that everything fits.
  */
 export function createSignIn(options: SignInOptions) {
@@ -92,12 +93,6 @@ export function createSignIn(options: SignInOptions) {
   }
 
   const cookie = (c: Context) => (isSecure(c) ? "__Host-signin" : "signin")
-
-  /** A whole address at this name of the site, or its front page if a browser could take this for any other place. */
-  function onThisSite(path: string, at: string): string {
-    const url = URL.canParse(path, at) ? new URL(path, at) : null
-    return url?.origin === at ? url.href : `${at}/`
-  }
 
   /** Whoever has just come back, or null if too many have come from there. */
   async function arrive(c: Context, did: string, agreed: string): Promise<Pick<Me, "did" | "id"> | null> {
@@ -248,8 +243,17 @@ async function createClient(sql: Sql, origin: string, standIn: string | null): P
   return new NodeOAuthClient(options as NodeOAuthClientOptions)
 }
 
-/** All servers have to use the same key, so it is in the database. Whichever needs it first makes it. */
-async function readKey(sql: Sql): Promise<JoseKey> {
+/** A whole address at this name of the site, or its front page if a browser could take this for any other place. */
+export function onThisSite(path: string, at: string): string {
+  const url = URL.canParse(path, at) ? new URL(path, at) : null
+  return url?.origin === at ? url.href : `${at}/`
+}
+
+/**
+ * All servers have to use the same key, so it is in the database. Whichever needs it first makes it. Whatever else
+ * this site asks Bluesky for, it signs with the same one (see posting.ts).
+ */
+export async function readKey(sql: Sql): Promise<JoseKey> {
   const read = async () => (await sql<{ value: string }[]>`select value from secrets where name = 'signin'`)[0]?.value
   const there = await read()
   if (there) return JoseKey.fromJWK(there)
