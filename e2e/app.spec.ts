@@ -1306,6 +1306,24 @@ test.describe("with a keyboard", () => {
     await expect(page).toHaveURL("/t/antibiotics")
   })
 
+  test("a menu cannot take you back to an answer hidden by another tab", async ({ page, context }) => {
+    await page.goto("/t/dating?show=all")
+    await press(page.getByRole("button", { name: "Spicy questions", exact: true }))
+    const spicy = rows(page).nth(1)
+    await expect(spicy).toContainText("Spicy question")
+    await choose(spicy, "Agree")
+    await expect(rows(page).nth(2)).toHaveAttribute("data-current")
+    await page.keyboard.press("ControlOrMeta+k")
+    const last = page.getByRole("option").filter({ hasText: "Back to your last answer" })
+    await expect(last).toHaveCount(1)
+    const other = await context.newPage()
+    await other.goto("/")
+    await press(other.getByRole("button", { name: "Spicy questions", exact: true }))
+    await expect(last).toHaveCount(0)
+    await expect(page.getByRole("dialog", { name: "Find anything" })).toBeVisible()
+    await other.close()
+  })
+
   test("turning the pepper off elsewhere removes spicy results from an open menu", async ({ page, context }) => {
     await page.goto("/")
     await press(page.getByRole("button", { name: "Spicy questions", exact: true }))

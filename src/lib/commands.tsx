@@ -228,7 +228,10 @@ function PLACES(): Group {
               name: "Back to your last answer",
               icon: drawn(Undo2),
               keys: ["Z"],
-              run: () => goTo(placeOf(last)!),
+              run: () => {
+                const target = placeOf(last)
+                if (target) goTo(target)
+              },
             },
           ]
         : []),

@@ -88,10 +88,12 @@ export function inPlace(change: () => void): void {
 
 /** The questions you have answered on this visit, the last one at the end, for going back to one. */
 const answered: string[] = []
+// A question hidden by another tab can still be on the page until the next render.
+const stillHere = (id: string) => store.question(id) && placeOf(id)
 /** The one you have answered last on this page. If you are on one of them, it is the one before that. */
 export function lastAnswered(): string | undefined {
   const here = cursor.id === null ? -1 : answered.indexOf(cursor.id)
-  return answered.slice(0, here < 0 ? undefined : here).findLast((id) => placeOf(id))
+  return answered.slice(0, here < 0 ? undefined : here).findLast(stillHere)
 }
 /** When you gave your first answer to a question. Changing it later is no reason to move on. */
 const firsts = new Map<string, number>()
@@ -245,7 +247,7 @@ export function takeBack(id: string): void {
 
 /** The last answer you have given here, or the one you are on, if you have given that on this visit as well. */
 export const lastGiven = (): string | undefined =>
-  cursor.id !== null && answered.includes(cursor.id) && placeOf(cursor.id) ? cursor.id : lastAnswered()
+  cursor.id !== null && answered.includes(cursor.id) && stillHere(cursor.id) ? cursor.id : lastAnswered()
 
 /** Undoes that. If you had only changed your mind, it is what it was before. */
 export function undo(): boolean {

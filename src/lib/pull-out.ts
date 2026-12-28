@@ -65,9 +65,11 @@ function drag(event: ReactPointerEvent<HTMLElement>, { follow, letGo }: Drag): v
   const { signal } = listening
   const isOurs = (event: PointerEvent) => event.pointerId === pointerId
   let isPulled = false
+  // Another tab can hide a question while the circle is still under the finger.
+  const gone = () => (isPulled ? !sitting.get() : !currentTarget.isConnected)
   const end = (counts: boolean, up: PointerEvent | null) => {
     listening.abort()
-    if (!isPulled) return
+    if (!isPulled || gone()) return
     swallowClick(up)
     letGo(counts)
   }
@@ -84,6 +86,7 @@ function drag(event: ReactPointerEvent<HTMLElement>, { follow, letGo }: Drag): v
     "pointermove",
     (event) => {
       if (!isOurs(event)) return
+      if (gone()) return listening.abort()
       // The mouse has been let go of where this page could not see it.
       if (pointerType === "mouse" && event.buttons === 0) {
         end(false, event)
