@@ -76,9 +76,9 @@ export function createSignIn(options: SignInOptions) {
   const entrance = bluesky.standIn ?? ENTRANCE
 
   /**
-   * One for each name of the site. To Bluesky those are sites of their own, because it sends people back to
-   * the address that asked, and to no other. Making one takes the database, so it has to wait for the first
-   * who wants to sign in there. If it fails, the next one tries.
+   * One for each name of the site. Each tells Bluesky its own address as who it is and as the way back, so to
+   * Bluesky they are sites of their own, and an answer meant for one is of no use to another. Making one takes
+   * the database, so it has to wait for the first who wants to sign in there. If it fails, the next one tries.
    */
   const made = new Map<string, Promise<NodeOAuthClient>>()
   function client(at: string): Promise<NodeOAuthClient> {

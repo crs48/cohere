@@ -54,8 +54,9 @@ export interface AppOptions {
    */
   origin: () => string
   /**
-   * Other names that lead here, like "www.example.com" or the name the site had before. Whoever asks for a page
-   * there is sent on to `origin`, and a link to a question there counts like one to the site itself.
+   * Other addresses that lead here, like "https://www.example.com" or the one the site had before. Whoever asks
+   * for a page there is sent on to `origin`, and a link to a question there counts like one to the site itself.
+   * Whoever signs in there comes back there, so these come from the settings as well, and for the same reason.
    */
   others?: readonly string[]
   /** The folder with the built website. Left out in development, where Vite serves it. */
@@ -84,7 +85,10 @@ if (tried < 3) setTimeout(() => location.reload(), tried * 1000)
 export function createApp(options: AppOptions) {
   const { sql, live, bluesky, refresher, talk, origin, site } = options
   const { reviewQuestions: review = true, reviewKey = null, behindProxy = false, contact = null } = options
-  const { others = [], posting = null } = options
+  const { posting = null } = options
+  /** The other names of the site, and the whole address that goes with each. */
+  const names = new Map((options.others ?? []).map((other) => [new URL(other).host, new URL(other).origin]))
+  const others = [...names.keys()]
   const app = new Hono()
 
   // Generous, because everybody at a conference can share one address. A browser that is turned
@@ -118,18 +122,19 @@ export function createApp(options: AppOptions) {
     c.header("Retry-After", String(seconds))
     return c.json({ error: "slow down" }, 429)
   }
-  /** Where the site is, if this request found it under another of its names. */
-  const elsewhere = (c: Context): string | null => {
+  /** The other name of the site that this request found it under, or null at its own. */
+  const otherName = (c: Context): string | null => {
     const { host } = new URL(c.req.url)
-    return others.includes(host) && host !== new URL(origin()).host ? origin() : null
+    return names.has(host) && host !== new URL(origin()).host ? host : null
   }
+  /** Where the site is, if this request found it under another of its names. */
+  const elsewhere = (c: Context): string | null => (otherName(c) === null ? null : origin())
   /**
-   * The address that this request found the site at: under another of its names that one, as the browser wrote it.
+   * The address that this request found the site at: under another of its names that one, as the settings have it.
    * A browser keeps cookies and unsent answers for each address apart, so a sign-in has to end where it began.
    */
-  const here = (c: Context): string =>
-    elsewhere(c) ? `${isSecure(c) ? "https" : "http"}://${new URL(c.req.url).host}` : origin()
-  const sessions = createSessions(sql, isSecure)
+  const here = (c: Context): string => names.get(otherName(c) ?? "") ?? origin()
+  const sessions = createSessions(sql, isSecure, otherName)
   const allowNew = (c: Context) => newPeople.take(caller(c))
   const signIn = createSignIn({ sql, bluesky, refresher, sessions, origin, here, isSecure, allowNew })
   const blocks = createBlocks(bluesky)

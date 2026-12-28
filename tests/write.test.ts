@@ -576,7 +576,7 @@ describe("nobody writes from here", () => {
     const id = question()
     assert.deepEqual(await cat.write(id, { text: "Hello?" }, server.app), { problem: "off" })
 
-    const both = server.another({ posting: server.posting(), others: ["old.cohere.test"], renderPicture })
+    const both = server.another({ posting: server.posting(), others: ["http://old.cohere.test"], renderPicture })
     const send = (site: string) =>
       both.request(`${site}/api/talk/${id}/post`, {
         method: "POST",
@@ -1111,8 +1111,9 @@ describe("what was written is there at once", () => {
         await server.sql<{ soon: boolean }[]>`
         select look_at < now() + interval '35 seconds' as soon from posts where uri = ${post.uri} and look_at > now()`
       )[0]
-    await until(async () => (await again()) !== undefined, "somebody has looked after it")
-    assert.deepEqual(await again(), { soon: true })
+    // Whoever looks after it puts it off for a minute first, like any other, in case they get no further. So what
+    // counts is where it ends up.
+    await until(async () => (await again())?.soon === true, "its next turn is when its writer's word has run out")
     assert.deepEqual(
       [(await cat.read(id)).threads.map(({ uri }) => uri).includes(post.uri), await count(id)],
       [true, 2],

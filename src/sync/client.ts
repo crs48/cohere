@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { askPath, explain, hasDraft, unmarkSent, welcome } from "@/lib/asking"
-import { createMove, leaveFor } from "@/lib/moved"
+import { createMove, leaveFor, wayOn } from "@/lib/moved"
 import { notify } from "@/lib/notice"
 import { navigate } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
@@ -65,7 +65,11 @@ async function mayGo(): Promise<boolean> {
   return !kept && calm()
 }
 
-const follow = createMove({ here: () => location, mayGo, go: (address) => void leaveFor(address) })
+const follow = createMove({
+  here: () => location,
+  mayGo,
+  go: (address) => void leaveFor(wayOn(address, store.who !== null && !store.connection.signedOut)),
+})
 
 export const engine = new Engine({
   store,

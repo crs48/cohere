@@ -47,7 +47,7 @@ const others = (env.OTHER_URLS ?? "")
     const url = URL.canParse(other) ? new URL(other) : null
     if (!url || !["https:", "http:"].includes(url.protocol))
       throw new Error("OTHER_URLS has to be addresses like https://www.example.com, with a space between them")
-    return url.host
+    return url.origin
   })
 const behindProxy = env.RAILWAY_ENVIRONMENT_ID !== undefined || env.BEHIND_PROXY === "1"
 if (behindProxy && !address) console.log("Nobody can sign in until PUBLIC_URL says where the site is.")
@@ -75,7 +75,7 @@ const locks = postingKey && createLocks(databaseUrl)
 const posting = postingKey && locks ? createPosting({ sql, bluesky, origin, key: postingKey, locks }) : null
 // Without a key nothing can be given back, but what was only kept for a while still goes, and so does whoever has left.
 const refresher = createRefresher(sql, bluesky, { tidy: posting?.sweep ?? (() => tidyUpWithoutKey(sql)) })
-const talk = createTalk({ sql, bluesky, origin, others })
+const talk = createTalk({ sql, bluesky, origin, others: others.map((other) => new URL(other).host) })
 const site = join(root, "dist")
 const app = createApp({
   sql,

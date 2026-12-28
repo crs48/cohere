@@ -223,7 +223,7 @@ describe("nobody can post from here", () => {
   })
 
   test("under another name of the site: to Bluesky that would be another site", async () => {
-    const both = server.another({ posting, others: ["old.cohere.test"] })
+    const both = server.another({ posting, others: ["http://old.cohere.test"] })
     const [old, visitor] = [await somebody(both, "http://old.cohere.test"), page(null, both, "http://old.cohere.test")]
     assert.deepEqual([await visitor.state(), await old.state()], ["off", "off"])
     assert.deepEqual(await old.ask(), { problem: "off" })
@@ -530,6 +530,27 @@ describe("the permission goes back to Bluesky", () => {
     assert.deepEqual([await count("sessions"), await count("posting"), fake.revoked.length], [1, 1, 0])
     assert.equal(await ann.state(), "ready", "it is for the person, and not for one browser")
     assert.equal(await ann.signOut(), 200)
+    assert.equal(await count("sessions"), 0)
+    await isGone(ann.did)
+  })
+
+  test("when that last browser signs out under another name of the site, where nobody can write", async () => {
+    const old = "http://old.cohere.test"
+    const both = server.another({ posting, others: [old] })
+    const ann = await somebody(both)
+    assert.equal((await ann.allow()).news, "ready")
+    // A second browser has signed in under the old name. Such a session is kept together with that name, and is good
+    // there only: see sessions.ts.
+    const token = randomUUID()
+    const kept = createHash("sha256")
+      .update(`${token} ${new URL(old).host}`)
+      .digest("hex")
+    await server.sql`insert into sessions (token_hash, user_id) values (${kept}, ${ann.id}::bigint)`
+    const second = { ...ann, cookie: ann.cookie.replace(/session=[^;]*/, `session=${token}`) }
+    assert.equal(await page(second, both, old).signOut(), 200)
+    assert.deepEqual([await count("sessions"), await count("posting"), fake.revoked.length], [1, 1, 0])
+    // The first one is from before the site moved, so it is good under both names, and it is the last.
+    assert.equal(await page(ann, both, old).signOut(), 200)
     assert.equal(await count("sessions"), 0)
     await isGone(ann.did)
   })

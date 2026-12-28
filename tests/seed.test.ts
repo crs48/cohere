@@ -60,7 +60,9 @@ test("whatever it says about a starter question is complete, and every number in
   }
   const topics = new Map((await readSeed()).flatMap((area) => area.topics.map((topic) => [topic.id, topic])))
   const directory = join(root, "seed", "background")
-  for (const file of await readdir(directory)) {
+  // The guide for whoever writes them is in the same folder, and it is no topic.
+  const files = (await readdir(directory)).filter((file) => file.endsWith(".json"))
+  for (const file of files) {
     const topic = topics.get(file.replace(/\.json$/, ""))
     assert.ok(topic, `${file} is not called like a topic`)
     const texts = JSON.parse(await readFile(join(directory, file), "utf8")) as Record<string, Background>

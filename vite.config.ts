@@ -20,7 +20,9 @@ export default defineConfig({
 /** What src/lib/texts.ts says about the background texts. */
 function aboutTexts() {
   const folder = join(root, "seed/background")
-  const texts = filesIn(folder).map((file) => readFileSync(join(folder, file), "utf8"))
+  // The guide for whoever writes them is in the same folder, and it is none of them.
+  const files = filesIn(folder).filter((file) => file.endsWith(".json"))
+  const texts = files.map((file) => readFileSync(join(folder, file), "utf8"))
   const known = new Set(texts.flatMap((text) => Object.keys(JSON.parse(text))))
   type Area = { topics: { questions: { id: string }[] }[] }
   const areas = JSON.parse(readFileSync(join(root, "seed/questions.json"), "utf8")) as Area[]
