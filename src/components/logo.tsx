@@ -20,7 +20,7 @@ export function Logo({ className }: { className?: string }) {
       )}
     >
       <Mark className="size-[1.24em] shrink-0" />
-      Cohere
+      <span className="wordmark">Cohere</span>
     </span>
   )
 }
