@@ -1,10 +1,10 @@
 {
   "getting-around-1": {
-    "about": "In a car-free center, people get around on foot, by bike or by bus or tram. Most such areas still let in ambulances, and delivery vans at certain hours. Some cities close a few streets, others a whole district.",
-    "origin": "Essen in Germany closed a narrow shopping street to cars around 1929.[1] Copenhagen did the same with its main street, Strøget, in 1962.[5] Many shopkeepers there feared that it would drive customers away, but the street soon drew more shoppers.[5]",
+    "about": "In a car-free center, people get around on foot, by bike or by bus or tram. Many such areas still let in ambulances, and delivery vans at certain hours. Some cities close a few streets, others a whole district.",
+    "origin": "Essen in Germany closed a narrow shopping street to cars around 1929.[1] Copenhagen did the same with a shopping street, Strøget, in 1962.[5] Many shopkeepers there feared that it would drive customers away, but the street soon drew more shoppers.[5]",
     "agree": "Streets without cars are quieter, safer and cleaner, and children can move about freely. A center has little space, and cars take up a lot of it for few people. Without them there is room for trees, cafés and meeting others.",
     "disagree": "Not everybody can walk far, cycle or carry heavy things, and buses do not reach every village. If driving in gets too hard, people may shop elsewhere, and the traffic may simply move to the streets next door.",
-    "facts": "After Madrid kept most cars out of its center in 2018, a study found 19 percent less nitrogen dioxide there, but shoppers from elsewhere spent less in its stores.[3] In Paris, 66 percent voted in 2025 to close 500 more streets to cars, with a turnout of 4 percent.[4] London closed part of Oxford Street to traffic in October 2026.[2] A local councillor said that residents had not been heard.[2]",
+    "facts": "After Madrid restricted traffic in its center in 2018, a study found 18.6 percent less nitrogen dioxide there, but shoppers from elsewhere spent less in its stores.[3] In Paris in 2025, nearly 66 percent of voters backed closing 500 more streets to cars, with turnout just over 4 percent.[4] London closed part of Oxford Street to traffic in October 2026.[2] A local council member said that residents had not been heard.[2]",
     "links": [
       {
         "kind": "wiki",
@@ -20,7 +20,7 @@
         "date": "2026-10-27"
       },
       {
-        "kind": "study",
+        "kind": "read",
         "title": "What happens to local business when cars are banned from the streets?",
         "url": "https://www.iese.edu/insight/articles/low-emission-zones-business-commerce/",
         "from": "IESE Business School",
@@ -38,13 +38,6 @@
         "title": "Strøget",
         "url": "https://en.wikipedia.org/wiki/Str%C3%B8get",
         "from": "Wikipedia"
-      },
-      {
-        "kind": "post",
-        "title": "BBC Radio 4 on the first day of Oxford Street without traffic",
-        "url": "https://x.com/BBCr4today/status/2114641530157928644",
-        "from": "BBC Radio 4 Today on X",
-        "date": "2026-10-26"
       }
     ]
   },
@@ -53,24 +46,24 @@
     "origin": "An international treaty on road traffic from 1968 allows the horn in towns only to prevent an accident.[2] Customs can differ from that. Many trucks in India have “Horn OK Please” painted on the back, which asks drivers to honk before they overtake.[4]",
     "agree": "A horn is loud, and everybody around has to hear it, including babies and people asleep. It startles and can make others angry or careless. Most of the time, waiting a few seconds would do just as well.",
     "disagree": "A short tap can be a friendly hint that the light is green or that you are there. In some places it is simply how drivers talk to each other. What is rude is the long, angry honk, not the horn itself.",
-    "facts": "Britain’s Highway Code says never to honk aggressively, and bans the horn in built-up areas from 11:30 pm to 7 am.[1] In a survey of 1,000 drivers there in 2022, for a road safety charity, one in four said they were likely to honk at slow drivers.[5] Dubai’s police reported 286 fines for needless honking in three months of 2026.[3]",
+    "facts": "Britain’s Highway Code says never to honk aggressively.[1] In built-up areas it bans honking from 11:30 pm to 7 am unless another road user poses a danger.[1] In 2015, the Indian state of Maharashtra banned “Horn OK Please” signs on the backs of commercial vehicles to cut noise.[4] Dubai’s police reported 286 fines for needless honking in three months of 2026.[3]",
     "links": [
       {
         "kind": "law",
-        "title": "The Highway Code: General rules, techniques and advice for all drivers and riders",
+        "title": "The Highway Code: General rules, techniques and advice for all drivers and riders (103 to 158)",
         "url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
         "from": "GOV.UK"
       },
       {
         "kind": "law",
-        "title": "Vienna Convention on Road Traffic",
+        "title": "Vienna Convention on Road Traffic (2022)",
         "url": "https://en.wikisource.org/wiki/Vienna_Convention_on_Road_Traffic",
         "from": "Wikisource"
       },
       {
         "kind": "news",
-        "title": "Dubai motorists face Dh400 fine, 4 black points for unnecessary honking",
-        "url": "https://www.khaleejtimes.com/transport/dubai-286-violations-honking-dh400-fine-4-black-points",
+        "title": "Dubai drivers warned against unnecessary honking as 286 fines issued in three months",
+        "url": "https://www.khaleejtimes.com/uae/transport/dubai-286-violations-honking-dh400-fine-4-black-points",
         "from": "Khaleej Times",
         "date": "2026-12-18"
       },
@@ -79,22 +72,15 @@
         "title": "Horn OK Please",
         "url": "https://en.wikipedia.org/wiki/Horn_OK_Please",
         "from": "Wikipedia"
-      },
-      {
-        "kind": "news",
-        "title": "Inappropriate horn: One in four drivers runs risk of £1,000 fines for sounding vehicle’s horn",
-        "url": "https://www.taxi-point.co.uk/post/inappropriate-horn-one-in-four-drivers-runs-risk-of-1-000-fines-for-sounding-vehicles-horn",
-        "from": "TaxiPoint",
-        "date": "2022-04-26"
       }
     ]
   },
   "getting-around-3": {
     "about": "With your own car you can leave when you like, go nearly anywhere there is a road and take along what you need. It also has to be bought, insured, fueled, parked and repaired. How much you need one depends on where you live.",
-    "origin": "Cars became a symbol of progress and freedom in the 20th century.[1] The United States went from 8,000 registered vehicles in 1900 to more than 20 million in 1927.[1] Car advertising has long sold the idea of choice, control and the open road.[4]",
+    "origin": "Cars became a symbol of progress and freedom in the 20th century.[1] The United States went from 8,000 registered vehicles in 1900 to more than 20 million in 1927.[1] Even during a freeze on US car sales in 1942, automakers ran ads linking their brands with freedom and the war effort.[1]",
     "agree": "No timetable, no waiting in the rain, no last bus home. In the countryside, with small children or with a body that tires easily, a car can decide whether you get to work, to a doctor or to your friends at all.",
     "disagree": "A car ties you to payments, repairs, traffic jams and the search for parking. Where trains, buses and bike paths are good, you can go where you like without all that. And having to own a car is not the same as being free.",
-    "facts": "In a survey by Ipsos in 31 countries in late 2025, 43 percent of car owners said that life without their car would be impossible.[2] It was 60 percent in rural areas and 37 percent in cities.[2] And 11 percent wanted to give up their car but felt that they could not.[2] In the Netherlands, about 650,000 of 8 million households had no car in 2025 because they could not afford one.[5]",
+    "facts": "In a 2025 Ipsos survey in 31 countries, 43 percent of car owners said life without a car was impossible, rising to 60 percent in rural areas.[2] Another 43 percent said they could manage without one but preferred to keep it.[2] And 11 percent wanted to give theirs up but felt unable to.[2] In the Netherlands, about 650,000 of 8 million households had no car in 2025 because they could not afford one.[4]",
     "links": [
       {
         "kind": "wiki",
@@ -117,15 +103,8 @@
         "date": "2026-10-16"
       },
       {
-        "kind": "read",
-        "title": "Choice, Control, Freedom and Car Ownership",
-        "url": "https://blogs.scientificamerican.com/anthropology-in-practice/choice-control-freedom-and-car-ownership/",
-        "from": "Scientific American",
-        "date": "2013-04-22"
-      },
-      {
         "kind": "data",
-        "title": "Financieel autoloos (in Dutch)",
+        "title": "Financieel autoloos",
         "url": "https://www.kimnet.nl/documenten/2025/03/21/financieel-autoloos",
         "from": "KiM, Dutch transport research institute",
         "date": "2025-03-21"
@@ -141,10 +120,10 @@
   },
   "getting-around-4": {
     "about": "Tickets usually pay for only part of what buses and trains cost, and taxes cover much of the rest. If rides were free, taxes would have to pay for the tickets too, or there would be less money for the service.",
-    "origin": "The town of Commerce in California has had free buses since 1962.[1] Tallinn, the capital of Estonia, made them free for its residents in 2013, after a public vote.[1] In 2020 Luxembourg became the first country with free buses, trams and trains for everybody.[2]",
+    "origin": "The town of Commerce in California has had free buses since 1962.[1] Tallinn, the capital of Estonia, made them free for its residents in 2013, after a public vote.[1] In 2020 Luxembourg made buses, trams and trains free nationwide, except for first class.[2]",
     "agree": "Everybody needs to get to work, to school or to a doctor, whatever they earn. We pay for roads and schools together, so why not for buses? Without tickets, boarding is faster, and nobody has to fear a fine.",
     "disagree": "Nothing is free. Somebody who never takes the bus would pay for those who do, even if they are well off. The money may do more good as extra buses and cheap tickets for people who have little.",
-    "facts": "Free rides bring more passengers, but few drivers switch. In Tallinn, bus trips rose about 8 percent in three years and car trips fell 3 percent.[4] In Luxembourg, tickets had brought in €41 million a year, and the service cost over €500 million.[2] Most Estonian counties had free buses from 2018, but these largely ended in 2024.[1] Two Australian states made rides free for a time in 2026, when fuel prices rose.[3]",
+    "facts": "In the three years after Tallinn dropped fares, bus ridership rose about 8 percent and car trips fell 3 percent.[4] Before fares ended in 2020, Luxembourg’s government put ticket sales at €41 million a year and costs at over €500 million.[2] Most Estonian counties had free buses from 2018, but these largely ended in 2024.[1] Two Australian states made rides free for a time in 2026, when fuel prices rose.[3]",
     "links": [
       {
         "kind": "wiki",
@@ -153,18 +132,18 @@
         "from": "Wikipedia"
       },
       {
-        "kind": "news",
-        "title": "Free transport in Luxembourg, but what’s the cost?",
-        "url": "https://www.bbc.co.uk/news/world-europe-51657085",
-        "from": "BBC News",
-        "date": "2020-02-29"
+        "kind": "law",
+        "title": "Free public transport from 1st March 2020",
+        "url": "https://transports.public.lu/dam-assets/publications/mobilite/transports-collectifs/20200212-mobilite-gratuite-en-texte-faq.pdf",
+        "from": "Luxembourg Ministry of Mobility",
+        "date": "2020"
       },
       {
         "kind": "news",
-        "title": "Fuel tax halved and free public transport offered as war pushes up prices in Australia",
-        "url": "https://www.bbc.co.uk/news/articles/c937n0yxggeo",
-        "from": "BBC News",
-        "date": "2026-03-29"
+        "title": "Victoria and Tasmania have made public transport free. Here’s when it kicks in",
+        "url": "https://www.abc.net.au/news/2026-03-30/victoria-and-tasmania-free-public-transport/106512252",
+        "from": "ABC News",
+        "date": "2026-03-30"
       },
       {
         "kind": "read",
@@ -174,18 +153,202 @@
         "date": "2020-11-23"
       },
       {
-        "kind": "study",
-        "title": "Fare-Free Bus Service and CO2 Reductions: Evidence from a Natural Experiment",
-        "url": "https://arxiv.org/abs/2601.02190v1",
-        "from": "arXiv",
-        "date": "2026"
-      },
-      {
         "kind": "news",
         "title": "Ratas: Abolishing free public transport a huge mistake",
         "url": "https://news.err.ee/1609112600/ratas-abolishing-free-public-transport-a-huge-mistake",
         "from": "ERR News",
         "date": "2023-09-26"
+      }
+    ]
+  },
+  "getting-around-5": {
+    "about": "Some bus seats have signs asking riders to make room for people who have trouble standing. When those seats fill up, someone in an ordinary seat has to decide whether to make the same offer.",
+    "origin": "On Respect for the Aged Day in 1973, Japanese National Railways introduced “Silver Seats” for older riders.[2] Leftover silver-gray fabric set them apart.[2] From the late 1990s, many bus and train companies in Japan switched to “Priority Seats” to include people such as parents carrying babies.[2]",
+    "agree": "If you can stand easily, offering your seat before the bus pulls away can spare an older person a fall. It also saves them the embarrassment of having to ask a stranger for help.",
+    "disagree": "A teenager with a painful joint may need that seat more than a grandparent who hikes every weekend. Asking the youngest rider to get up can force them to explain a private health problem in public.",
+    "facts": "In 2009, researchers at Trinity College Dublin reported that falls caused most injuries to bus riders when there was no crash.[1] Older riders were more likely to suffer these injuries.[1] In 2025, Taiwan changed the law to make clear that anyone who needs a priority seat may use it.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "TCD Research Highlights Risk to Elderly from Sudden Bus Braking",
+        "url": "https://www.tcd.ie/news_events/articles/tcd-research-highlights-risk-to-elderly-from-sudden-bus-braking/",
+        "from": "Trinity College Dublin",
+        "date": "2009-01-21"
+      },
+      {
+        "kind": "wiki",
+        "title": "Priority seat",
+        "url": "https://en.wikipedia.org/wiki/Priority_seat",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Priority seats",
+        "url": "https://www.taipeitimes.com/News/taiwan/archives/2025/09/10/2003843547",
+        "from": "Taipei Times",
+        "date": "2025-09-10"
+      },
+      {
+        "kind": "video",
+        "title": "TFI “Please Offer Me a Seat” badge and card",
+        "url": "https://www.youtube.com/watch?v=S0Aa9x5ojJU",
+        "from": "Transport for Ireland",
+        "date": "2025-10-31"
+      }
+    ]
+  },
+  "getting-around-6": {
+    "about": "A free space can still have a time limit. In 2026, Wellington’s mayor announced that the city would waive fees at several parking lots on weekends over Christmas but keep the time limits.[4]",
+    "origin": "In Oklahoma City, downtown workers took spots shoppers needed.[3] Officers marked tires with chalk to catch cars that stayed too long.[3] In 1935 the city put in 175 meters at five cents an hour.[3] In 1937 an Oklahoma court rejected the argument that everyone had an absolute right to use the streets for free.[7]",
+    "agree": "Parking fees can make a trip to work or a clinic expensive for someone with no bus nearby. Free parking also gives downtown shops a fair chance against malls with big free lots.",
+    "disagree": "If the best spots cost nothing, you may spend half your lunch break circling the block. A fee gives people who can walk farther a reason to leave those spots for others.",
+    "facts": "A 2014 study found that when plenty of spaces were open, a fee of 50 cents an hour cut visits to two Starbucks stores by nearly 30%.[1] With every spot taken, the study found no sign that meters brought in more customers.[1] In 2019 Amsterdam raised the average hourly price of street parking by 66% and city traffic fell by 2% to 3%.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Do parking fees affect retail sales? Evidence from Starbucks",
+        "url": "https://ideas.repec.org/a/eee/ecotra/v3y2014i3p221-233.html",
+        "from": "Economics of Transportation",
+        "date": "2014-09"
+      },
+      {
+        "kind": "study",
+        "title": "Citywide parking policy and traffic: Evidence from Amsterdam",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0094119021001005",
+        "from": "Journal of Urban Economics",
+        "date": "2022-03"
+      },
+      {
+        "kind": "read",
+        "title": "PARKING METER",
+        "url": "https://plainshumanities.unl.edu/encyclopedia/doc/egp.tra.023.html",
+        "from": "Encyclopedia of the Great Plains"
+      },
+      {
+        "kind": "read",
+        "title": "Wellington unwraps free weekend Christmas parking",
+        "url": "https://www.andrewlittle.nz/news/free-christmas-parking-unwrapped",
+        "from": "Andrew Little",
+        "date": "2026-11"
+      },
+      {
+        "kind": "news",
+        "title": "Free weekend parking proposed to support Wellington’s Christmas trade",
+        "url": "https://wellingtonnews.nz/2026/11/01/free-weekend-parking-wellington-christmas-trade/",
+        "from": "Wellington News",
+        "date": "2026-11-01"
+      },
+      {
+        "kind": "video",
+        "title": "The high cost of free parking",
+        "url": "https://www.youtube.com/watch?v=Akm7ik-H_7U",
+        "from": "Vox",
+        "date": "2017-07-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Parking meter",
+        "url": "https://en.wikipedia.org/wiki/Parking_meter",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "getting-around-7": {
+    "about": "Imagine a ball rolling out from behind a parked car. A driver might see the child chasing it only a few steps away. At walking speed, a car would take about as long to pass your house as a person on foot.",
+    "origin": "In 1968 a planner in Emmen in the Netherlands designed streets where people on foot or bikes came before cars.[2] In 1969 his student began adapting streets in Delft for children to play on.[2] In 1976 Dutch rules let children play anywhere on such a street, called a woonerf, and limited drivers to walking speed.[2]",
+    "agree": "A child can forget the rules in the middle of a game. At a walking pace a driver has more time to stop, and losing a minute on the way home is a small price for children to play outside their doors.",
+    "disagree": "A driver can’t tell where a game might start, and a street can also be a bus route. Give children space away from traffic or close the block at playtime so nobody has to rely on every driver slowing to a crawl.",
+    "facts": "The Netherlands later set the limit on a woonerf at 15 km/h.[2] In Germany in 2026, a blue sign showing children at play meant walking speed, which some courts took to be 7 or 10 km/h.[3] A 2015 German study found that traffic in these zones averaged about 18 km/h.[4] Speeds were lowest where lanes shifted sideways or had raised sections, though street design mattered less on residential streets.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Woonerf",
+        "url": "https://en.wikipedia.org/wiki/Woonerf",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "ANWB en het woonerf",
+        "url": "https://www.anwb.nl/over-anwb/geschiedenis/hulpverlening-en-verkeersveiligheid/woonerf",
+        "from": "ANWB"
+      },
+      {
+        "kind": "read",
+        "title": "Spielstraße und verkehrsberuhigter Bereich: Das sind die Unterschiede",
+        "url": "https://www.adac.de/verkehr/recht/verkehrsvorschriften-deutschland/spielstrasse/",
+        "from": "ADAC",
+        "date": "2026-04-01"
+      },
+      {
+        "kind": "study",
+        "title": "Verkehrsberuhigte Bereiche haben sich bewährt",
+        "url": "https://www.udv.de/udv/medien/medieninformationen/verkehrsberuhigte-bereiche-haben-sich-bewaehrt-78680",
+        "from": "Unfallforschung der Versicherer",
+        "date": "2015-09-17"
+      },
+      {
+        "kind": "video",
+        "title": "Shared Space: Dutch Woonerfs and Shopping Streets Explained",
+        "url": "https://www.youtube.com/watch?v=ZxFu6rUH9cY",
+        "from": "Urban Cycling Institute",
+        "date": "2020-01-06"
+      }
+    ]
+  },
+  "getting-around-8": {
+    "about": "A road test could check that you can look behind you without swerving, signal a turn and give way at a crossing. Making it a condition of riding on the road goes further than offering lessons.",
+    "origin": "In the 1930s, cycling groups asked the British government to teach children to ride safely.[2] In 1947, seven children took a cycling test indoors at a road safety conference.[2] In 2021, Britain’s transport department said requiring a license would likely put people off riding.[3]",
+    "agree": "A rider who pulls out without looking can make a driver swerve or knock someone over. A test would give everyone a reason to practice and catch mistakes while a teacher can still help.",
+    "disagree": "A bike can do far less harm than a car. Making people book a test and travel to it could cost them their cheapest way to get to school or work. Offer free lessons instead.",
+    "facts": "In Estonia, children ages 10 to 15 need a license to ride alone in regular road traffic.[1] They take a written test and a riding test.[1] In a 1996 study of 1,974 children, those with lessons were more likely to be rated safe at a T intersection.[4] A 1998 study in Melbourne, Australia, found no evidence that a school bike course prevented injuries.[5]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Cyclist’s licence",
+        "url": "https://www.transpordiamet.ee/en/cyclists-licence",
+        "from": "Estonian Transport Administration",
+        "date": "2025-11-27"
+      },
+      {
+        "kind": "wiki",
+        "title": "Cycling Proficiency Test",
+        "url": "https://en.wikipedia.org/wiki/Cycling_Proficiency_Test",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Written questions and answers",
+        "url": "https://questions-statements.parliament.uk/written-questions/detail/2021-06-15/hl1099",
+        "from": "UK Department for Transport",
+        "date": "2021-06-28"
+      },
+      {
+        "kind": "study",
+        "title": "The effectiveness of child cycle training schemes",
+        "url": "https://www.trl.co.uk/publications/trl214",
+        "from": "TRL",
+        "date": "1996-01"
+      },
+      {
+        "kind": "study",
+        "title": "School based bicycle safety education and bicycle injuries in children: a case-control study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/9595327/",
+        "from": "Injury Prevention",
+        "date": "1998-03"
+      },
+      {
+        "kind": "video",
+        "title": "A Boy Goes Cycling (1963) | BFI National Archive",
+        "url": "https://www.youtube.com/watch?v=EzSMo6mYAAU",
+        "from": "BFI",
+        "date": "2017-12-19"
+      },
+      {
+        "kind": "law",
+        "title": "Będą nowe zasady ruchu rowerowego dzieci i uzyskiwania karty rowerowej",
+        "url": "https://www.gov.pl/web/infrastruktura/beda-nowe-zasady-ruchu-rowerowego-dzieci-i-uzyskiwania-karty-rowerowej",
+        "from": "Ministerstwo Infrastruktury",
+        "date": "2026-10-05"
       }
     ]
   }

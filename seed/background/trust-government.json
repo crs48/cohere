@@ -1,7 +1,289 @@
 {
+  "trust-government-2": {
+    "about": "Someone who runs for a seat on the town council might want both a safer walk to school for children and a career in politics. One motive need not rule out the other.",
+    "origin": "An old Roman story sets a high bar for public service.[1] In 458 BC, the story goes, Cincinnatus left his farm to lead Rome in a war and gave up power as soon as he won.[1] After visiting George Washington on his farm in 1788, a French traveler compared him to Cincinnatus.[2]",
+    "agree": "It can take years of evening meetings and knocking on doors to win a job that pays little. A chance to fix a problem you see every day is a good reason to stick with it.",
+    "disagree": "There are plenty of ways to help your neighbors without getting your name on a ballot. The chance to tell others what to do and get the credit for a success has a special pull for ambitious people.",
+    "facts": "In 2022 England’s Local Government Association estimated that 85 percent of local council members listed serving their community as a reason for taking office.[3] Only 30 percent answered the survey.[3] A study from Pakistan published in 2025 found more people ran when a public appeal stressed helping others over gaining status.[4] Neither result tells us how many candidates privately mean it.",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Lucius Quinctius Cincinnatus",
+        "url": "https://en.wikipedia.org/wiki/Lucius_Quinctius_Cincinnatus",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Cincinnatus",
+        "url": "https://www.mountvernon.org/library/digitalhistory/digital-encyclopedia/article/cincinnatus",
+        "from": "George Washington’s Mount Vernon"
+      },
+      {
+        "kind": "data",
+        "title": "National census of local authority councillors 2022",
+        "url": "https://www.local.gov.uk/sites/default/files/documents/Councillors%27%20Census%202022%20-%20report%20FINAL-210622.pdf",
+        "from": "Local Government Association",
+        "date": "2022-06-17"
+      },
+      {
+        "kind": "study",
+        "title": "Good Politicians: Experimental Evidence on Motivations for Political Candidacy and Government Performance",
+        "url": "https://ideas.repec.org/a/oup/restud/v92y2025i1p339-364..html",
+        "from": "The Review of Economic Studies",
+        "date": "2025"
+      },
+      {
+        "kind": "data",
+        "title": "7. Candidate quality and what drives elected officials to run for office",
+        "url": "https://www.pewresearch.org/politics/2023/09/19/candidate-quality-and-what-drives-elected-officials-to-run-for-office/",
+        "from": "Pew Research Center",
+        "date": "2023-09-19"
+      }
+    ]
+  },
+  "trust-government-3": {
+    "about": "Trust can mean believing an official’s warning, or giving a leader a free hand to act on it. You can take a warning seriously and still want someone to check how the leader uses that power.",
+    "origin": "In 1788, the American essay “Federalist 51” asked how a government strong enough to keep order could also keep itself in line.[1] Its answer was to divide power so that each branch could stop the others from going too far.[1]",
+    "agree": "Leaders who expect no questions can hide costly mistakes or use an emergency to take away rights. Once they silence critics or take control of the courts, even people who change their minds may have no way to stop them.",
+    "disagree": "If every warning sounds like a trick, people may stay put when a flood is coming. And if honest officials get the same suspicion as dishonest ones, voters lose a reason to choose the better candidate.",
+    "facts": "A 2023 review of 67 studies found that people who trusted their government tended to follow health rules more closely early in the COVID-19 pandemic.[2] In the US, people who trusted President Trump were less likely to do so.[2] A 2026 review across 62 countries found mixed, unclear or opposite results in 42% of studies.[5] Neither review tells us whether too much trust costs more than too little.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Federalist 51 (1788)",
+        "url": "https://constitutioncenter.org/the-constitution/historic-document-library/detail/james-madison-federalist-no-51-1788",
+        "from": "National Constitution Center",
+        "date": "1788"
+      },
+      {
+        "kind": "study",
+        "title": "Political trust in the first year of the COVID-19 pandemic: a meta-analysis of 67 studies",
+        "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/326801400/DevineEtalJEPP2023PoliticalTrustInTheFirst.pdf",
+        "from": "Journal of European Public Policy",
+        "date": "2023-01-30"
+      },
+      {
+        "kind": "video",
+        "title": "Can democracy exist without trust?",
+        "url": "https://www.ted.com/talks/ivan_krastev_can_democracy_exist_without_trust",
+        "from": "TED",
+        "date": "2012-06"
+      },
+      {
+        "kind": "post",
+        "title": "Daniel Saldivia Gonzatti on the link between distrust and protest",
+        "url": "https://bsky.app/profile/dasalgon.bsky.social/post/3lhdi43qcs22r",
+        "from": "Daniel Saldivia Gonzatti on Bluesky",
+        "date": "2025-02-04"
+      },
+      {
+        "kind": "study",
+        "title": "Political trust and health compliance during a health crisis: A systematic literature review from the COVID-19 pandemic",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41707545/",
+        "from": "Social Science & Medicine",
+        "date": "2026-04"
+      }
+    ]
+  },
+  "trust-government-4": {
+    "about": "A city can quietly fix its sewers, block by block. A mayor can also rally the whole town around a promise that kids will swim in the river again. The work might be exactly the same.",
+    "origin": "After World War I and a flu pandemic, Warren Harding won the 1920 US presidential election promising a “return to normalcy”.[2] In Britain in 2024, Keir Starmer’s Labour Party made a virtue of being boring even as it promised change.[3]",
+    "agree": "I want to know what the rules will be when I sign a lease or take a new job. If the people in charge do their work quietly and well, I can get on with my life.",
+    "disagree": "If you’ve been waiting years for clean water, more of the same is a grim prospect. Leaders who get people excited about a better future can win support for changes that seemed out of reach.",
+    "facts": "In 2021 CBS News and YouGov asked Americans what they wanted politics at home to be like over the next four years.[1] 15% wanted it to be boring and 17% wanted it to be exciting.[1] A larger share, 44%, wanted it to be steady.[1] A 1993 study of presidential campaigns found that people who felt enthusiastic took more interest and got more involved.[4]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Americans want steady politics, but expect the next four years will be unpredictable",
+        "url": "https://yougov.com/en-us/articles/35560-americans-want-steady-politics-poll",
+        "from": "YouGov",
+        "date": "2021-04-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Return to normalcy",
+        "url": "https://en.wikipedia.org/wiki/Return_to_normalcy",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "opinion",
+        "title": "The politics of feeling: why did ‘boring’ prime minister Keir Starmer provoke such visceral reactions?",
+        "url": "https://theconversation.com/the-politics-of-feeling-why-did-boring-prime-minister-keir-starmer-provoke-such-visceral-reactions-286491",
+        "from": "The Conversation",
+        "date": "2026-07-03"
+      },
+      {
+        "kind": "study",
+        "title": "Anxiety, Enthusiasm, and the Vote: The Emotional Underpinnings of Learning and Involvement During Presidential Campaigns",
+        "url": "https://www.cambridge.org/core/journals/american-political-science-review/article/abs/anxiety-enthusiasm-and-the-vote-the-emotional-underpinnings-of-learning-and-involvement-during-presidential-campaigns/2804D5389B86D5A2A014F78D971D3E2E",
+        "from": "American Political Science Review",
+        "date": "1993-09"
+      },
+      {
+        "kind": "video",
+        "title": "‘Politics should be kind of boring’ even for important subjects: Bernie Sanders full interview",
+        "url": "https://www.youtube.com/watch?v=GZMUrxqWS8s",
+        "from": "NBC News",
+        "date": "2024-07-14"
+      },
+      {
+        "kind": "read",
+        "title": "May 14, 1920: Readjustment",
+        "url": "https://millercenter.org/the-presidency/presidential-speeches/may-14-1920-readjustment",
+        "from": "Miller Center",
+        "date": "1920-05-14"
+      }
+    ]
+  },
+  "trust-government-5": {
+    "about": "A government can keep a whole report out of sight or cover up a few names before sharing it. What matters is who gets to decide, for how long and whether anyone else can check.",
+    "origin": "In 1766 Sweden’s parliament gave citizens the right to read most government and court papers.[3] King Gustav III brought back restrictions in 1772.[3] In 1971 US newspapers published parts of the Pentagon Papers, revealing how the US had secretly widened the war in Vietnam.[4]",
+    "agree": "A rescue plan can put hostages in danger if their captors hear it. A witness may only speak in confidence. Judges or elected representatives can check what officials do without telling the whole world.",
+    "disagree": "If officials can hide a decision, they can hide the evidence that it went wrong. By the time the papers come out, the people who paid for it may have lost their chance to stop it or vote those officials out.",
+    "facts": "Since 1967 people in the US have been able to request records from federal agencies.[1] The law allows nine exceptions, including national security and personal privacy, and people can appeal a refusal.[1] In 2025 the Pentagon’s inspector general found that sharing details of a military operation in Yemen on a personal phone could have put US troops in danger.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Freedom of Information Act: Frequently Asked Questions (FAQ)",
+        "url": "https://www.foia.gov/faq.html",
+        "from": "US Department of Justice"
+      },
+      {
+        "kind": "news",
+        "title": "Pentagon watchdog finds Hegseth’s Signal chat violated regulations, could have endangered troops",
+        "url": "https://www.cbsnews.com/news/hegseths-signal-chat-pentagon-inspector-general-report/",
+        "from": "CBS News",
+        "date": "2025-12-04"
+      },
+      {
+        "kind": "read",
+        "title": "Press Freedom",
+        "url": "https://www.chydenius.net/en/press-freedom",
+        "from": "Anders Chydenius Foundation"
+      },
+      {
+        "kind": "wiki",
+        "title": "Pentagon Papers",
+        "url": "https://en.wikipedia.org/wiki/Pentagon_Papers",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Pentagon Papers",
+        "url": "https://www.archives.gov/research/pentagon-papers",
+        "from": "US National Archives"
+      },
+      {
+        "kind": "video",
+        "title": "New York Times Publishes Pentagon Papers - 1971 | Today in History | 13 June 16",
+        "url": "https://www.youtube.com/watch?v=WOVlsbY0nLs",
+        "from": "AP Archive",
+        "date": "2016-06-13"
+      }
+    ]
+  },
+  "trust-government-6": {
+    "about": "A term is a stretch of time in office. Some limits let a leader run again after a break, while others put a cap on how many terms a leader may serve in a lifetime.[6]",
+    "origin": "In 1796 George Washington chose not to run for a third term as US president.[2] Franklin Roosevelt broke that custom in 1940, winning a third term and later a fourth.[2] In 1951 the US changed its Constitution so nobody could be elected president more than twice.[2]",
+    "agree": "A popular leader can spend years giving allies jobs and making it harder for rivals to compete. A firm end date gives others a chance and makes the country practice handing over power peacefully.",
+    "disagree": "Voters can decide when a good leader has served long enough. In a crisis, they may want someone who knows the job. A leader who never has to face them again has less reason to listen.",
+    "facts": "A study covering 106 countries from 2000 onward found that about a third of presidents who reached their limit tried to stay on.[1] A 2011 study of Brazilian audits found less corruption in towns where mayors could run again.[3] In 2025 El Salvador lifted presidential term limits.[4] In 2026 its president, Nayib Bukele, launched a campaign for a third term.[5]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "THE LAW AND POLITICS OF PRESIDENTIAL TERM LIMIT EVASION",
+        "url": "https://www.columbialawreview.org/content/the-law-and-politics-of-presidential-term-limit-evasion/",
+        "from": "Columbia Law Review",
+        "date": "2020-01"
+      },
+      {
+        "kind": "read",
+        "title": "On this day: Term limits for American Presidents",
+        "url": "https://constitutioncenter.org/blog/how-we-wound-up-with-the-constitutions-only-term-limits-amendment",
+        "from": "National Constitution Center",
+        "date": "2023-02-27"
+      },
+      {
+        "kind": "study",
+        "title": "Electoral Accountability and Corruption: Evidence from the Audits of Local Governments",
+        "url": "https://www.aeaweb.org/articles?id=10.1257/aer.101.4.1274",
+        "from": "American Economic Review",
+        "date": "2011-06"
+      },
+      {
+        "kind": "news",
+        "title": "El Salvador approves indefinite presidential re-election",
+        "url": "https://www.aljazeera.com/news/2025/8/1/el-salvador-approves-indefinite-presidential-re-election",
+        "from": "Al Jazeera",
+        "date": "2025-08-01"
+      },
+      {
+        "kind": "news",
+        "title": "El Salvador’s Bukele seeks third term after constitution change",
+        "url": "https://www.aljazeera.com/news/2026/11/20/el-salvadors-bukele-seeks-third-term-after-constitution-change",
+        "from": "Al Jazeera",
+        "date": "2026-11-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "Term limit",
+        "url": "https://en.wikipedia.org/wiki/Term_limit",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "Senator Tim Kaine opposes lifting El Salvador’s term limits",
+        "url": "https://bsky.app/profile/kaine.senate.gov/post/3lyiwlswqkk2b",
+        "from": "Senator Tim Kaine on Bluesky",
+        "date": "2025-09-10"
+      }
+    ]
+  },
+  "trust-government-7": {
+    "about": "When a flood cuts off your town, you may need a boat that afternoon and a place to stay for months. A government can be good at getting people out and slow at helping them get back home.",
+    "origin": "After the 1755 earthquake in Lisbon, Portugal’s king signed orders to get food to survivors and turn cellars into hospitals.[2] A book published in 1758 listed 241 measures.[2] It was also a defense of the minister behind them, whom some people accused of taking too much power.[2]",
+    "agree": "When everyone on my block needs help at once, there’s only so much we can do for each other. The government can call in crews from far away and pay for shelter even if I’ve lost everything.",
+    "disagree": "The rescue team may be on the wrong side of a washed-out bridge. My neighbors know who lives alone and who needs help getting down the stairs. I’d make a plan with them before counting on officials to find us.",
+    "facts": "In 2026, US auditors reported that the federal disaster agency, FEMA, gave over $3 billion to 1.2 million people and households after hurricanes, fires and floods.[1] After Hurricanes Helene and Milton and the 2025 Texas floods, most survivors who tried to apply by phone couldn’t reach a person.[1] Some mistook requests for more information for letters turning them down.[1]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Disaster Assistance High-Risk Series: FEMA Assistance for Disaster Survivors",
+        "url": "https://www.gao.gov/products/gao-26-108154",
+        "from": "US Government Accountability Office",
+        "date": "2026-04-22"
+      },
+      {
+        "kind": "read",
+        "title": "Providências",
+        "url": "https://lisbonquake.com/en-GB/scanner/providencias",
+        "from": "Quake Lisbon Earthquake Museum"
+      },
+      {
+        "kind": "wiki",
+        "title": "1755 Lisbon earthquake",
+        "url": "https://en.wikipedia.org/wiki/1755_Lisbon_earthquake",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How a Disaster Gets Declared",
+        "url": "https://www.youtube.com/watch?v=RPU2uGgdg5A",
+        "from": "FEMA",
+        "date": "2021-03-30"
+      },
+      {
+        "kind": "post",
+        "title": "Guardian US on government advice to put together emergency kits",
+        "url": "https://bsky.app/profile/us.theguardian.com/post/3n532knr6rx25",
+        "from": "Guardian US on Bluesky",
+        "date": "2026-12-20"
+      }
+    ]
+  },
   "trust-government-8": {
     "about": "Governments set rules, collect taxes and run things like schools, pensions and health care. Some people want them to keep order and leave most of the rest to families, businesses and charities. Others want them to do much more.",
-    "origin": "An old motto says that the best government is the one that governs least. An American magazine used it, and Henry David Thoreau took it up in his 1849 essay “Civil Disobedience”.[1] Many people credit Thomas Jefferson with it, but that is a mistake.[1]",
+    "origin": "An old motto says that the best government is the one that governs least.[1] An American magazine used it, and Henry David Thoreau took it up in his 1849 essay later known as “Civil Disobedience”.[1] Many people credit Thomas Jefferson with it, but that is a mistake.[1]",
     "agree": "People know their own lives best. Every new rule or tax takes away some choice and some money, and big offices far away are slow to notice when they get things wrong.",
     "disagree": "Much of what makes life good is hard to get alone: clean water, schools, safe streets, help when you are ill. Where government steps back, those with little money lose the most.",
     "facts": "The evidence is mixed. A 2007 study of 74 countries found people less satisfied with life where governments spent more on their own running and services, while social spending made no clear difference.[3] A 2023 textbook sums up the wider research the other way: bigger government mostly goes along with higher well-being.[4] In a 2026 Gallup poll in the United States, 48% said the government tries to do too much and 45% said it should do more.[2]",
@@ -22,16 +304,16 @@
       {
         "kind": "study",
         "title": "The bigger the better? Evidence of the effect of government size on life satisfaction around the world",
-        "url": "https://econpapers.repec.org/RePEc:kap:pubcho:v:130:y:2007:i:3:p:267-292",
+        "url": "https://ideas.repec.org/a/kap/pubcho/v130y2007i3p267-292.html",
         "from": "Public Choice",
-        "date": "2007"
+        "date": "2007-03"
       },
       {
         "kind": "read",
         "title": "How Government Affects Wellbeing",
         "url": "https://www.cambridge.org/core/product/940FB6DE9F2AA99A87D3F22278128D90/core-reader",
         "from": "Cambridge University Press",
-        "date": "2023"
+        "date": "2023-05-12"
       },
       {
         "kind": "video",
@@ -45,16 +327,16 @@
         "title": "First Inaugural Address of Ronald Reagan",
         "url": "https://avalon.law.yale.edu/20th_century/reagan1.asp",
         "from": "Yale Law School",
-        "date": "1981"
+        "date": "1981-01-20"
       }
     ]
   },
   "trust-government-9": {
     "about": "When a government gets something badly wrong, it can stay silent, defend itself, or say openly what happened and apologize. The question is whether people can trust it again without that.",
-    "origin": "In Britain, a push for such openness grew out of the 1989 Hillsborough stadium disaster, in which 97 football fans lost their lives.[2] Police leaders spread a false story that blamed the fans.[2] The families’ long campaign led to a bill that would make officials tell the truth to inquiries.[2]",
+    "origin": "In Britain, 97 people lost their lives in the 1989 Hillsborough stadium disaster.[1] An official inquiry found that police tried to shift the blame onto fans.[2] The families campaigned for a duty to tell the truth, which became part of a bill before Parliament.[1]",
     "agree": "You cannot trust someone who hides what went wrong. Saying it openly shows respect for the people who were harmed, and it is the first step to making sure that it does not happen again.",
     "disagree": "Words are cheap. What wins people back is fixing the problem and doing better for years. A public confession can also make a government look weak, or give its opponents a weapon.",
-    "facts": "The evidence is mixed. A 2018 Dutch study found that an agency’s press release about its own error, with an apology, did not lower trust.[3] In a Danish experiment published in 2025, silence did worse than speaking up.[4] But giving reasons or a repair plan worked best, and admitting responsibility did not seem to be the key.[4] Britain’s bill passed the House of Commons in July 2026 and was before the House of Lords that December.[5]",
+    "facts": "In a 2018 Dutch study, trust held up when an agency announced its own error and apologized.[3] In a Danish experiment reported in 2026, speaking up generally won more trust than silence.[4] What helped most varied, but giving reasons or a plan to fix things often worked best.[4] Britain’s bill passed the House of Commons in July 2026,[1] and the House of Lords examined it that December.[5]",
     "links": [
       {
         "kind": "wiki",
@@ -63,39 +345,39 @@
         "from": "Wikipedia"
       },
       {
-        "kind": "news",
-        "title": "Starmer and Burnham hail Hillsborough Law as MPs give approval",
-        "url": "https://www.bbc.com/news/articles/c9q2qwnvd75o",
-        "from": "BBC News",
-        "date": "2026-07-14"
+        "kind": "law",
+        "title": "New Hillsborough report: summary of findings of IOPC and Operation Resolve investigations published",
+        "url": "https://www.policeconduct.gov.uk/news/new-hillsborough-report-summary-findings-iopc-and-operation-resolve-investigations-published",
+        "from": "Independent Office for Police Conduct",
+        "date": "2025-12-02"
       },
       {
         "kind": "study",
-        "title": "Breaking bad news without breaking trust: The effects of a press release and newspaper coverage",
-        "url": "https://dspace.library.uu.nl/handle/1874/374813",
-        "from": "Utrecht University",
+        "title": "Breaking bad news without breaking trust",
+        "url": "https://ideas.repec.org/a/bpd/articl/v1y2018i1jbpa.11.16.html",
+        "from": "Journal of Behavioral Public Admin.",
         "date": "2018"
       },
       {
         "kind": "study",
-        "title": "Damage control: an experimental study on the impact of regulatory communication strategies",
-        "url": "https://documentserver.uhasselt.be/handle/1942/47951",
+        "title": "Damage control",
+        "url": "https://ideas.repec.org/a/taf/rpxmxx/v28y2026i12p3898-3924.html",
         "from": "Public Management Review",
-        "date": "2025"
+        "date": "2026-12"
       },
       {
-        "kind": "news",
-        "title": "Peers reject call for Hillsborough Law duty of candour to cover MPs and Lords",
-        "url": "https://www.bbc.co.uk/news/articles/cwe854ze5pgmo",
-        "from": "BBC News",
-        "date": "2026-12-07"
+        "kind": "law",
+        "title": "Public Office (Accountability) Bill undergoes further scrutiny in the Lords",
+        "url": "https://www.parliament.uk/business/news/2026/december-2026/public-office-accountability-bill-undergoes-further-scrutiny-in-the-lords/",
+        "from": "UK Parliament",
+        "date": "2026-12-09"
       },
       {
         "kind": "video",
         "title": "What we don’t understand about trust",
         "url": "https://www.ted.com/talks/onora_o_neill_what_we_don_t_understand_about_trust",
         "from": "TED",
-        "date": "2013"
+        "date": "2013-06"
       }
     ]
   },
@@ -104,7 +386,7 @@
     "origin": "In 1991 the British prime minister John Major launched the Citizen’s Charter.[1] Services from hospitals to fire brigades had to publish clear targets, and to think more about the people who use them.[1] Critics said it led to ticking boxes and measuring only what is easy to count.[1]",
     "agree": "A service exists for the people who need it. If they are met with suspicion, long waits or forms that nobody can understand, it has failed, however good its numbers look.",
     "disagree": "Kindness is not enough. A service also has to cure, teach or protect, be fair to everyone, and use tax money well. Friendly staff can hide poor results, and a fair “no” can feel unkind.",
-    "facts": "In Australia, the Robodebt scheme used computers to claim money back from people on benefits. Some 470,000 of its debts were wrong,[2] and an official inquiry called it crude and cruel.[3] A survey in six countries, published in 2026, linked satisfaction with services to trust in institutions, but it is debated which causes which.[4] In the United States, a yearly rating of federal services fell from 70.4 to 68.6 out of 100 in 2026.[5]",
+    "facts": "Australia’s Robodebt scheme used computers to demand money back from people on benefits.[2] In 2020 the government announced refunds for 470,000 mistaken debts.[2] A 2026 study in six countries linked better service ratings to more trust, but it is unclear which causes which.[4] In 2026 the American Customer Satisfaction Index score for US federal services fell from 70.4 to 68.6 out of 100.[5]",
     "links": [
       {
         "kind": "wiki",
@@ -120,7 +402,7 @@
       },
       {
         "kind": "news",
-        "title": "Two found corrupt over robodebt but Morrison cleared",
+        "title": "NACC Robodebt investigation finds two people engaged in serious corrupt conduct",
         "url": "https://www.abc.net.au/news/2026-03-11/anti-corruption-investigation-into-robodebt-findings/106440278",
         "from": "ABC News (Australia)",
         "date": "2026-03-11"
@@ -138,15 +420,22 @@
         "url": "https://fedscoop.com/government-services-satisfaction-declines-doge/",
         "from": "FedScoop",
         "date": "2026-10-20"
+      },
+      {
+        "kind": "law",
+        "title": "New robodebt class action settlement",
+        "url": "https://www.servicesaustralia.gov.au/new-robodebt-class-action-settlement?context=60271",
+        "from": "Services Australia",
+        "date": "2026-10-21"
       }
     ]
   },
   "trust-government-11": {
     "about": "A government can make people obey its laws, but trust is something they give freely. The question is whether it always has to be earned first, or whether a government may also ask for some in advance.",
-    "origin": "The thought is very old. In the Analects, the collected sayings of Confucius, he says that a state can give up its weapons and even its food sooner than the trust of its people.[2] In 1689 John Locke argued that people owe nothing more to a state that attacks their basic rights.[1]",
+    "origin": "In the Analects, the collected sayings of Confucius, he says that a state can give up its weapons and even its food sooner than the trust of its people.[2] In 1689 John Locke argued that people no longer have to obey a state that attacks their basic rights.[1]",
     "agree": "Trust that is ordered is only obedience. People trust those who keep promises, tell the truth and use power fairly. A government that asks for trust without showing this gives a reason for doubt.",
     "disagree": "Trust has to start somewhere. A new government needs some of it before it can show what it can do, and in an emergency there is no time to prove everything first. Living together also asks for some good faith.",
-    "facts": "In a 2025 survey in 33 mostly wealthy countries, 40% of people had high or fairly high trust in their national government and 43% low or none.[3] In experiments in five countries, acting in people’s interest won the most trust, ahead of skill and honesty.[4] But party matters too. When the presidency changed in the United States, trust fell from 35% to 9% among Democrats and rose from 11% to 26% among Republicans by September 2025.[5]",
+    "facts": "Across 33 OECD countries in 2025, an average of 40% had high or fairly high trust in their national government and 43% had little or none.[3] In five countries, people judging made-up governments put public interest above skill and honesty.[4] Pew counted US independents with the party they leaned toward.[5] From May 2024 to September 2025, trust in Washington fell from 35% to 9% among Democrats and rose from 11% to 26% among Republicans.[5]",
     "links": [
       {
         "kind": "wiki",
@@ -158,21 +447,22 @@
         "kind": "read",
         "title": "The Chinese Classics — Volume 1: Confucian Analects",
         "url": "https://gutenberg.org/cache/epub/4094/pg4094-images.html",
-        "from": "Project Gutenberg"
+        "from": "Project Gutenberg",
+        "date": "2003-05-01"
       },
       {
         "kind": "data",
         "title": "Drivers of trust over time: Lessons from the third wave of the OECD Trust Survey",
         "url": "https://www.oecd.org/en/publications/oecd-survey-on-drivers-of-trust-in-public-institutions-2026-results_9eb63fec-en/full-report/drivers-of-trust-over-time-lessons-from-the-third-wave-of-the-oecd-trust-survey_440749ab.html",
         "from": "OECD",
-        "date": "2026-06"
+        "date": "2026-06-29"
       },
       {
         "kind": "study",
         "title": "The causes of perceived government trustworthiness",
         "url": "https://www.cambridge.org/core/product/8F0F4844127CD8FD4DF0DA9F62F300CC/core-reader",
         "from": "European Journal of Political Research",
-        "date": "2025"
+        "date": "2025-08"
       },
       {
         "kind": "data",
@@ -186,7 +476,7 @@
         "title": "What we don’t understand about trust",
         "url": "https://www.ted.com/talks/onora_o_neill_what_we_don_t_understand_about_trust",
         "from": "TED",
-        "date": "2013"
+        "date": "2013-06"
       }
     ]
   },
@@ -195,7 +485,7 @@
     "origin": "In the 1960s, Americans began to speak of a “credibility gap” between what their government said about the Vietnam War and what was really happening.[1] Trust started to slide in those years, and fell further with the Watergate scandal in the 1970s.[2]",
     "agree": "People are not born suspicious. They have seen lies, waste, scandals and promises that came to nothing. If a government were honest and did its job well, most people would notice.",
     "disagree": "Many people distrust any government that their own party does not lead, whatever it does. Bad news travels faster than good news, and governments get blamed for things that they cannot control.",
-    "facts": "Both sides have evidence. In a survey in six countries, trust in government depended most on whether people saw it as reliable and its leaders as honest. Party had a smaller effect.[3] In the United States, though, Gallup finds that much of the long decline comes from supporters of the party that is out of power.[4] In democracies worldwide, trust in parliaments fell by about 9 points from 1990 to 2019, while trust in the police rose.[5]",
+    "facts": "Trustlab surveyed six countries from 2017 to 2020.[3] Trust in government was more closely tied to confidence in its response to natural disasters and the honesty of top officials than to party ties.[3] In the US, Gallup traced much of the long decline in trust to people whose party was out of power.[4] In democracies from 1990 to 2019, one study estimates that trust in parliaments fell about 9 percentage points while trust in police rose.[5]",
     "links": [
       {
         "kind": "wiki",
@@ -229,16 +519,16 @@
         "title": "A Crisis of Political Trust? Global Trends in Institutional Trust from 1958 to 2019",
         "url": "https://www.cambridge.org/core/journals/british-journal-of-political-science/article/crisis-of-political-trust-global-trends-in-institutional-trust-from-1958-to-2019/7EF4EDA709F27C691380CFC1BCECF6B8",
         "from": "British Journal of Political Science",
-        "date": "2025"
+        "date": "2025-02-12"
       }
     ]
   },
   "trust-government-13": {
     "about": "Politicians often run against “the system”: the capital, the officials, the elite. The question is whether such talk creates much of people’s distrust, or only puts into words what they already feel.",
-    "origin": "In 1981 President Ronald Reagan said in his first speech in office that, in the crisis of the time, government was the problem.[6] In a 2021 book, the political scientists Amy Fried and Douglas Harris argued that Republican leaders had built up distrust for decades, partly to win elections.[2]",
+    "origin": "In 1981 President Ronald Reagan said that in the crisis of the time, government was the problem.[6] In 2021 Amy Fried described how Republican leaders had fostered distrust for decades to help win elections.[2] Paul Sabin pointed to criticism from liberal reformers of the 1970s too.[2]",
     "agree": "Anger brings out voters. If candidates say year after year that everyone in charge is corrupt, people come to believe it, even where things work. Those who spread the message gain from it.",
     "disagree": "Voters are not puppets. They distrust governments because of wars, crises, scandals and broken promises that they have seen themselves. Politicians who say so are listening, and criticism is part of democracy.",
-    "facts": "How much of the distrust comes from campaigns is hard to measure. In the United States, both Republicans and Democrats have promised to “drain the swamp”.[1] The scholar Paul Sabin points to liberal reformers of the 1970s as well.[2] But trust there began to fall with the Vietnam War and Watergate.[3] Across the world’s democracies, trust in parliaments and governments dropped after the financial crash of 2008.[4]",
+    "facts": "How much distrust comes from campaigns is hard to measure. In the US, Nancy Pelosi in 2006 and Donald Trump in 2016 both used the slogan “drain the swamp”.[1] Trust there fell during the Vietnam War and Watergate.[3] Across democracies, trust in parliaments and governments fell after the financial crash of 2008.[4]",
     "links": [
       {
         "kind": "wiki",
@@ -265,7 +555,7 @@
         "title": "A Crisis of Political Trust? Global Trends in Institutional Trust from 1958 to 2019",
         "url": "https://www.cambridge.org/core/journals/british-journal-of-political-science/article/crisis-of-political-trust-global-trends-in-institutional-trust-from-1958-to-2019/7EF4EDA709F27C691380CFC1BCECF6B8",
         "from": "British Journal of Political Science",
-        "date": "2025"
+        "date": "2025-02-12"
       },
       {
         "kind": "news",
@@ -279,7 +569,7 @@
         "title": "First Inaugural Address of Ronald Reagan",
         "url": "https://avalon.law.yale.edu/20th_century/reagan1.asp",
         "from": "Yale Law School",
-        "date": "1981"
+        "date": "1981-01-20"
       }
     ]
   }
