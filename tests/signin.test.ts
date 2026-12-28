@@ -623,8 +623,8 @@ test("what people type", () => {
 describe("where there is https", () => {
   const origin = "https://polls.test"
   const start = () => server.another({ origin: () => origin })
-  const keysOf = async (app: Hono) => {
-    const response = await new Visitor(app, origin).open("/oauth-client-metadata.json")
+  const keysOf = async (app: Hono, at = origin) => {
+    const response = await new Visitor(app, at).open("/oauth-client-metadata.json")
     assert.equal(response.status, 200)
     assert.equal(response.headers.get("content-type"), "application/json")
     return (await response.json()) as { client_id: string; redirect_uris: string[]; jwks: { keys: { d?: string }[] } }
@@ -670,5 +670,67 @@ describe("where there is https", () => {
     await server.sql`delete from secrets`
     const thief = new Visitor(start(), origin)
     assert.deepEqual(await thief.start(), { problem: "unreachable" }, "nobody else can pass for this site")
+  })
+
+  describe("under another of its names, like the one it had before it moved", () => {
+    const old = "https://old.polls.test"
+    const both = () => server.another({ origin: () => origin, others: ["old.polls.test", "www.polls.test"] })
+    /** Bluesky gets to know both, the way it would by asking each of them what it says about itself. */
+    const introduce = async (app: Hono) => {
+      for (const at of [origin, old]) {
+        const { client_id, jwks } = await keysOf(app, at)
+        fake.apps.set(client_id, jwks as never)
+      }
+    }
+
+    test("it is a site of its own to Bluesky, with the same key", async () => {
+      const app = both()
+      const [here, there] = [await keysOf(app), await keysOf(app, old)]
+      assert.deepEqual(
+        [there.client_id, there.redirect_uris],
+        [`${old}/oauth-client-metadata.json`, [`${old}/api/signin/callback`]],
+      )
+      assert.deepEqual(there.jwks, here.jwks)
+      assert.equal(here.client_id, `${origin}/oauth-client-metadata.json`, "under its own name nothing changes")
+      assert.deepEqual(await keysOf(app, "https://evil.example"), here, "a name that it was not given is none of its")
+    })
+
+    test("whoever signs in there comes back there, and that is where they are signed in", async () => {
+      const app = both()
+      await introduce(app)
+      const visitor = new Visitor(app, old)
+      const { url } = await visitor.start({ handle: "alice.test", back: "/you?x=1" })
+      assert.equal(new URL(url!).searchParams.get("client_id"), `${old}/oauth-client-metadata.json`)
+      const answer = fake.decide(url!, alice.did)
+      assert.ok(answer.startsWith(`${old}/api/signin/callback?`), "Bluesky sends them back to where they came from")
+
+      const back = await visitor.open(answer)
+      assert.equal(back.status, 303)
+      assert.equal(back.headers.get("location")?.replace(/&signin=\d+/, ""), `${old}/you?x=1`)
+      // What a browser keeps under one address, it does not show to another. So the cookies have to be set here,
+      // and none of them may say that it is good for more than this one name.
+      const cookies = back.headers.getSetCookie()
+      assert.deepEqual(cookies.map((each) => each.split("=")[0]).sort(), ["__Host-session", "cohere_who"])
+      for (const each of cookies) assert.doesNotMatch(each, /domain=/i)
+      assert.equal((await visitor.me())?.did, alice.did)
+    })
+
+    test("an answer that turns up under another name than the one somebody left from gets nobody in", async () => {
+      const app = both()
+      await introduce(app)
+      for (const [left, arrived] of [
+        [old, origin],
+        [origin, old],
+      ] as const) {
+        const visitor = new Visitor(app, left)
+        const { url } = await visitor.start({ back: "/you" })
+        const answer = new URL(fake.decide(url!, alice.did))
+        assert.equal(answer.origin, left)
+        // The same browser with the same cookies, as if those were good for both names.
+        const back = await visitor.arrive(`${arrived}${answer.pathname}${answer.search}`)
+        assert.equal(back, `${left}/you?signin=failed`, "and they are back where they can try again")
+        assert.deepEqual([await count("sessions"), await visitor.me()], [0, null])
+      }
+    })
   })
 })

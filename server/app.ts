@@ -106,9 +106,20 @@ export function createApp(options: AppOptions) {
     c.header("Retry-After", String(seconds))
     return c.json({ error: "slow down" }, 429)
   }
+  /** Where the site is, if this request found it under another of its names. */
+  const elsewhere = (c: Context): string | null => {
+    const { host } = new URL(c.req.url)
+    return others.includes(host) && host !== new URL(origin()).host ? origin() : null
+  }
+  /**
+   * The address that this request found the site at: under another of its names that one, as the browser wrote it.
+   * A browser keeps cookies and unsent answers for each address apart, so a sign-in has to end where it began.
+   */
+  const here = (c: Context): string =>
+    elsewhere(c) ? `${isSecure(c) ? "https" : "http"}://${new URL(c.req.url).host}` : origin()
   const sessions = createSessions(sql, isSecure)
   const allowNew = (c: Context) => newPeople.take(caller(c))
-  const signIn = createSignIn({ sql, bluesky, refresher, sessions, origin, isSecure, allowNew })
+  const signIn = createSignIn({ sql, bluesky, refresher, sessions, origin, here, isSecure, allowNew })
   const blocks = createBlocks(bluesky)
   const readPeople = createPeople(sql)
   const backgrounds = createBackgrounds(sql)
@@ -132,11 +143,6 @@ export function createApp(options: AppOptions) {
   const forEverybody = secureHeaders({ ...careful, crossOriginResourcePolicy: "cross-origin" })
   app.use((c, next) => (SHOWN_ELSEWHERE.test(c.req.path) ? forEverybody : forUs)(c, next))
 
-  /** Where the site is, if this request found it under another of its names. */
-  const elsewhere = (c: Context): string | null => {
-    const { host } = new URL(c.req.url)
-    return others.includes(host) && host !== new URL(origin()).host ? origin() : null
-  }
   /**
    * Whether this browser may have something of its own here: it is signed in, or has answers from before there were
    * accounts. It is given its page under whatever name it asks for it, and the page goes once nothing stays behind.
