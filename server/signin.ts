@@ -55,6 +55,11 @@ export interface SignInOptions {
   sessions: Sessions
   /** Where people find the site: "https://example.com". */
   origin: () => string
+  /**
+   * The address that a request found the site at, where that is another of its names. Whoever signs in there
+   * comes back there: what a browser keeps for one address, it does not show to another.
+   */
+  here?: (c: Context) => string
   isSecure: (c: Context) => boolean
   /** Whether one more new person may come from where this request does. */
   allowNew: (c: Context) => boolean
@@ -66,24 +71,32 @@ export interface SignInOptions {
  */
 export function createSignIn(options: SignInOptions) {
   const { sql, bluesky, refresher, sessions, origin, isSecure, allowNew } = options
+  const { here = origin } = options
   const entrance = bluesky.standIn ?? ENTRANCE
 
-  let made: Promise<NodeOAuthClient> | undefined
-  /** This takes the database, so it has to wait for the first who wants to sign in. If it fails, the next one tries. */
-  function client(): Promise<NodeOAuthClient> {
-    made ??= createClient(sql, origin(), bluesky.standIn).catch((error) => {
-      made = undefined
+  /**
+   * One for each name of the site. Each tells Bluesky its own address as who it is and as the way back, so to
+   * Bluesky they are sites of their own, and an answer meant for one is of no use to another. Making one takes
+   * the database, so it has to wait for the first who wants to sign in there. If it fails, the next one tries.
+   */
+  const made = new Map<string, Promise<NodeOAuthClient>>()
+  function client(at: string): Promise<NodeOAuthClient> {
+    const there = made.get(at)
+    if (there) return there
+    const one = createClient(sql, at, bluesky.standIn).catch((error) => {
+      made.delete(at)
       throw error
     })
-    return made
+    made.set(at, one)
+    return one
   }
 
   const cookie = (c: Context) => (isSecure(c) ? "__Host-signin" : "signin")
 
-  /** A whole address on this site, or its front page if a browser could take this for any other place. */
-  function onThisSite(path: string): string {
-    const url = URL.canParse(path, origin()) ? new URL(path, origin()) : null
-    return url?.origin === origin() ? url.href : `${origin()}/`
+  /** A whole address at this name of the site, or its front page if a browser could take this for any other place. */
+  function onThisSite(path: string, at: string): string {
+    const url = URL.canParse(path, at) ? new URL(path, at) : null
+    return url?.origin === at ? url.href : `${at}/`
   }
 
   /** Whoever has just come back, or null if too many have come from there. */
@@ -110,9 +123,10 @@ export function createSignIn(options: SignInOptions) {
 
   return {
     async describe(c: Context): Promise<Response> {
-      if (!origin().startsWith("https:")) return c.notFound()
+      const at = here(c)
+      if (!at.startsWith("https:")) return c.notFound()
       c.header("Cache-Control", "public, max-age=300")
-      return c.json((await client()).clientMetadata)
+      return c.json((await client(at)).clientMetadata)
     },
 
     /** A page asks where to go, and then goes there. */
@@ -122,14 +136,15 @@ export function createSignIn(options: SignInOptions) {
       const { handle, create, back, agreed } = parsed.data
       const reply = (reply: SignInReply) => c.json(reply)
 
+      const at = here(c)
       const who = handle?.trim() ? toHandle(handle) : entrance
       if (!who) return reply({ problem: "handle" })
       // Only the browser that left may come back. Otherwise somebody could send you the end of a sign-in of
       // their own, and you would answer in their name. With two tabs at once, both of them share the cookie.
       const browser = getCookie(c, cookie(c)) ?? secret()
-      const started: Started = { browser: hash(browser), back: onThisSite(back), agreed }
+      const started: Started = { browser: hash(browser), back: onThisSite(back, at), agreed }
       try {
-        const url = await (await client()).authorize(who, {
+        const url = await (await client(at)).authorize(who, {
           state: JSON.stringify(started),
           prompt: create && who === entrance ? "create" : undefined,
           signal: AbortSignal.timeout(10_000),
@@ -146,7 +161,8 @@ export function createSignIn(options: SignInOptions) {
 
     /** Somebody comes back from Bluesky, one way or another. It is a page to them, so it always leads to one. */
     async finish(c: Context): Promise<Response> {
-      const home = `${origin()}/`
+      const at = here(c)
+      const home = `${at}/`
       const goTo = (back: string, news?: SignInProblem | Me["id"]) => {
         const url = new URL(back)
         url.searchParams.delete("signin")
@@ -155,7 +171,7 @@ export function createSignIn(options: SignInOptions) {
       }
       c.header("Cache-Control", "no-store")
       try {
-        const { session, state } = await (await client()).callback(new URL(c.req.url).searchParams)
+        const { session, state } = await (await client(at)).callback(new URL(c.req.url).searchParams)
         // Now we know who it is, and that was all. What we could still do with this is over at once.
         session.signOut().catch((error) => log("A token could not be given back", error))
         const { browser, back, agreed } = JSON.parse(state!) as Started

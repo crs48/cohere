@@ -1,9 +1,9 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { tidyBody } from "../shared/ask.ts"
-import { HOME_HEADER } from "../shared/protocol.ts"
+import { HOME_HEADER, PROTOCOL, PROTOCOL_HEADER } from "../shared/protocol.ts"
 import { dropDraft, hasDraft, keepDraft, markSent, unmarkSent } from "../src/lib/asking.ts"
-import { createMove } from "../src/lib/moved.ts"
+import { createMove, signOutHere, wayOn } from "../src/lib/moved.ts"
 
 const OLD = { origin: "https://old.test", pathname: "/q/oceans-1", search: "?sort=new", hash: "#talk" }
 /** What the server answers, with where the site lives now if it says so. */
@@ -105,4 +105,31 @@ test("what somebody was writing counts as half written, until just these words h
   } finally {
     Reflect.deleteProperty(globalThis, "sessionStorage")
   }
+})
+
+test("a page that leaves signs out under the old address first, and does not wait for it for long", async () => {
+  const sent: [string, RequestInit | undefined][] = []
+  await signOutHere(async (path, init) => {
+    sent.push([String(path), init])
+    return new Response("{}")
+  })
+  assert.equal(sent.length, 1)
+  const [path, init] = sent[0]!
+  assert.deepEqual([path, init?.method], ["/api/signout", "POST"])
+  assert.equal(new Headers(init?.headers).get(PROTOCOL_HEADER), String(PROTOCOL), "the server takes nothing without it")
+
+  // No network, or a server that says nothing: the page goes all the same.
+  await signOutHere(() => Promise.reject(new TypeError("offline")))
+  const never = (_: unknown, init?: RequestInit) =>
+    new Promise<Response>((_done, fail) => init?.signal?.addEventListener("abort", () => fail(new Error("too late"))))
+  const began = performance.now()
+  await signOutHere(never as typeof fetch, 30)
+  assert.ok(performance.now() - began < 2_000)
+})
+
+test("whoever was signed in under the old address is told at the new one what has happened", () => {
+  const address = "https://new.test/q/oceans-1?sort=new#talk"
+  assert.equal(wayOn(address, false), address, "a visitor has nothing to hear")
+  assert.equal(wayOn(address, true), "https://new.test/q/oceans-1?sort=new&signin=moved#talk")
+  assert.equal(wayOn("https://new.test/?signin=12", true), "https://new.test/?signin=moved", "and nothing else")
 })

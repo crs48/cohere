@@ -96,8 +96,11 @@ export type SignInReply = { url: string } | { problem: "handle" | "unreachable" 
 /**
  * What the page they come back to finds in its address, as ?signin= if nobody is signed in after all. If it
  * has worked, the id of whoever has just signed in is there instead.
+ *
+ * "moved" is not from the server: a page that was somebody's under an old address of the site says it when it
+ * goes on to the new one, where the browser does not know them (see src/lib/moved.ts).
  */
-export type SignInProblem = "cancelled" | "failed" | "other-browser"
+export type SignInProblem = "cancelled" | "failed" | "other-browser" | "moved"
 
 /**
  * `heat` is log2 of the number of answers, where newer ones count for more: it doubles every day. There is

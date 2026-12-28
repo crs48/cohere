@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { after, afterEach, before, beforeEach, describe, mock, test } from "node:test"
 import type { Hono } from "hono"
+import type { AppOptions } from "../server/app.ts"
 import { createBluesky } from "../server/bluesky.ts"
 import { toHandle } from "../server/signin.ts"
 import {
@@ -50,13 +51,21 @@ class Visitor {
   readonly app: Hono
   readonly origin: string
   readonly ip = `10.9.${++visitors >> 8}.${visitors & 255}`
-  constructor(app = server.app, origin = ORIGIN) {
+  /** Whether a proxy that ends https stands between them and the server, as on Railway. */
+  readonly proxied: boolean
+  constructor(app = server.app, origin = ORIGIN, { proxied = false } = {}) {
     this.app = app
     this.origin = origin
+    this.proxied = proxied
   }
   async open(address: string, { headers = {}, ...init }: RequestInit & { headers?: Record<string, string> } = {}) {
     const sent = { cookie: String(this.cookies), "x-real-ip": this.ip, ...headers }
-    return this.cookies.keep(await this.app.request(new URL(address, this.origin).href, { ...init, headers: sent }))
+    const url = new URL(address, this.origin)
+    if (!this.proxied) return this.cookies.keep(await this.app.request(url.href, { ...init, headers: sent }))
+    // The server gets it without https, and only the proxy's word says that the browser wrote it with.
+    const said = { ...sent, "x-forwarded-proto": url.protocol.slice(0, -1) }
+    url.protocol = "http:"
+    return this.cookies.keep(await this.app.request(url.href, { ...init, headers: said }))
   }
   ask(request: unknown): Promise<Response> {
     const headers = { [PROTOCOL_HEADER]: String(PROTOCOL), "content-type": "application/json" }
@@ -511,6 +520,8 @@ describe("the page", () => {
     for (const [address, rest, problem] of [
       ["/topics?signin=cancelled", "/topics", "cancelled"],
       ["/?sort=new&signin=other-browser&q=a+b", "/?sort=new&q=a+b", "other-browser"],
+      // The page under the address that the site had before has sent them on.
+      ["/q/oceans-1?signin=moved", "/q/oceans-1", "moved"],
       ["/?signin=12", "/", null],
       // Somebody has made up this link, and the browser would take it for an address on another site.
       ["//evil.example/?signin=failed", "/evil.example/", "failed"],
@@ -623,8 +634,8 @@ test("what people type", () => {
 describe("where there is https", () => {
   const origin = "https://polls.test"
   const start = () => server.another({ origin: () => origin })
-  const keysOf = async (app: Hono) => {
-    const response = await new Visitor(app, origin).open("/oauth-client-metadata.json")
+  const keysOf = async (app: Hono, at = origin) => {
+    const response = await new Visitor(app, at).open("/oauth-client-metadata.json")
     assert.equal(response.status, 200)
     assert.equal(response.headers.get("content-type"), "application/json")
     return (await response.json()) as { client_id: string; redirect_uris: string[]; jwks: { keys: { d?: string }[] } }
@@ -670,5 +681,146 @@ describe("where there is https", () => {
     await server.sql`delete from secrets`
     const thief = new Visitor(start(), origin)
     assert.deepEqual(await thief.start(), { problem: "unreachable" }, "nobody else can pass for this site")
+  })
+
+  describe("under another of its names, like the one it had before it moved", () => {
+    const [old, www] = ["https://old.polls.test", "https://www.polls.test"]
+    const both = (more: Partial<AppOptions> = {}) =>
+      server.another({ origin: () => origin, others: [old, www], ...more })
+    /** Bluesky gets to know all of them, the way it would by asking each of them what it says about itself. */
+    const introduce = async (app: Hono) => {
+      for (const at of [origin, old, www]) {
+        const { client_id, jwks } = await keysOf(app, at)
+        fake.apps.set(client_id, jwks as never)
+      }
+    }
+
+    test("it is a site of its own to Bluesky, with the same key", async () => {
+      const app = both()
+      const here = await keysOf(app)
+      for (const other of [old, www]) {
+        const there = await keysOf(app, other)
+        assert.deepEqual(
+          [there.client_id, there.redirect_uris],
+          [`${other}/oauth-client-metadata.json`, [`${other}/api/signin/callback`]],
+        )
+        assert.deepEqual(there.jwks, here.jwks)
+      }
+      assert.equal(here.client_id, `${origin}/oauth-client-metadata.json`, "under its own name nothing changes")
+      assert.deepEqual(await keysOf(app, "https://evil.example"), here, "a name that it was not given is none of its")
+    })
+
+    test("what it tells Bluesky about such a name comes from the settings, however the request got here", async () => {
+      // Behind a proxy that ends https, as on Railway: the server itself never sees https.
+      const proxied = new Visitor(both(), old, { proxied: true })
+      const said = (await (await proxied.open("/oauth-client-metadata.json")).json()) as { client_id: string }
+      assert.equal(said.client_id, `${old}/oauth-client-metadata.json`)
+      // And where nobody has said that there is such a proxy, although there is one.
+      for (const app of [both({ behindProxy: false }), both()]) {
+        await introduce(app)
+        const visitor = new Visitor(app, old.replace("https", "http"))
+        const { url } = await visitor.start({ handle: "alice.test" })
+        assert.equal(new URL(url!).searchParams.get("client_id"), `${old}/oauth-client-metadata.json`)
+        assert.equal((await visitor.open("/oauth-client-metadata.json")).status, 200)
+      }
+    })
+
+    test("behind a proxy that ends https, somebody signs in there all the way", async () => {
+      const app = both()
+      await introduce(app)
+      const visitor = new Visitor(app, old, { proxied: true })
+      assert.equal(await visitor.signIn(alice.did, { handle: "alice.test", back: "/you?x=1" }), `${old}/you?x=1`)
+      assert.deepEqual(
+        String(visitor.cookies)
+          .replace(/=[^;]+/g, "")
+          .split("; "),
+        ["__Host-signin", "__Host-session", "cohere_who"],
+      )
+      assert.equal((await visitor.me())?.did, alice.did)
+    })
+
+    test("whoever signs in there comes back there, and that is where they are signed in", async () => {
+      const app = both()
+      await introduce(app)
+      const visitor = new Visitor(app, old)
+      const { url } = await visitor.start({ handle: "alice.test", back: "/you?x=1" })
+      assert.equal(new URL(url!).searchParams.get("client_id"), `${old}/oauth-client-metadata.json`)
+      const answer = fake.decide(url!, alice.did)
+      assert.ok(answer.startsWith(`${old}/api/signin/callback?`), "Bluesky sends them back to where they came from")
+
+      const back = await visitor.open(answer)
+      assert.equal(back.status, 303)
+      assert.equal(back.headers.get("location")?.replace(/&signin=\d+/, ""), `${old}/you?x=1`)
+      // What a browser keeps under one address, it does not show to another. So the cookies have to be set here,
+      // and none of them may say that it is good for more than this one name.
+      const cookies = back.headers.getSetCookie()
+      assert.deepEqual(cookies.map((each) => each.split("=")[0]).sort(), ["__Host-session", "cohere_who"])
+      for (const each of cookies) assert.doesNotMatch(each, /domain=/i)
+      assert.equal((await visitor.me())?.did, alice.did)
+    })
+
+    test("an answer that turns up under another name than the one somebody left from gets nobody in", async () => {
+      const app = both()
+      await introduce(app)
+      for (const [left, arrived] of [
+        [old, origin],
+        [origin, old],
+      ] as const) {
+        const visitor = new Visitor(app, left)
+        const { url } = await visitor.start({ back: "/you" })
+        const answer = new URL(fake.decide(url!, alice.did))
+        assert.equal(answer.origin, left)
+        // The same browser with the same cookies, as if those were good for both names.
+        const back = await visitor.arrive(`${arrived}${answer.pathname}${answer.search}`)
+        assert.equal(back, `${left}/you?signin=failed`, "and they are back where they can try again")
+        assert.deepEqual([await count("sessions"), await visitor.me()], [0, null])
+      }
+    })
+
+    test("an answer that nothing goes with, or that was used before, leaves them at the name they are at", async () => {
+      const app = both()
+      await introduce(app)
+      const visitor = new Visitor(app, old)
+      const made = `/api/signin/callback?state=never&code=nothing&iss=${encodeURIComponent(fake.url)}`
+      assert.equal(await visitor.arrive(made), `${old}/?signin=failed`)
+      const { url } = await visitor.start({ handle: "alice.test", back: "/you" })
+      const answer = fake.decide(url!, alice.did)
+      assert.equal(await visitor.comeBack(answer), `${old}/you`)
+      // They go back to it, or load it again. Their unsent answers are here, and here is where they are signed in.
+      assert.equal(await visitor.arrive(answer), `${old}/`)
+    })
+
+    test("whoever signs in there is signed in there, and nowhere else", async () => {
+      const app = both()
+      await introduce(app)
+      const visitor = new Visitor(app, old)
+      await visitor.signIn(alice.did, { handle: "alice.test" })
+      assert.equal((await visitor.me())?.did, alice.did)
+      // The name may lead to somebody else's server one day, and browsers go on sending there what they have for it.
+      for (const other of [origin, www]) {
+        const thief = new Visitor(app, other)
+        thief.cookies.add(String(visitor.cookies))
+        assert.equal(await thief.me().catch(() => "refused"), "refused", other)
+        assert.equal(await count("sessions"), 1, "and the attempt ends nothing")
+      }
+      // The page leaves that name once the server has everything, and signs out there as it goes (src/lib/moved.ts).
+      const headers = { [PROTOCOL_HEADER]: String(PROTOCOL) }
+      assert.equal((await visitor.open("/api/signout", { method: "POST", headers })).status, 200)
+      assert.deepEqual([await count("sessions"), await visitor.me()], [0, null])
+    })
+
+    test("whoever was signed in under the old name before the site moved still is, there", async () => {
+      const app = both()
+      await introduce(app)
+      // Back then it was the site's own name, so their session is like one of today under the name of today.
+      const before = new Visitor(app, origin)
+      await before.signIn(alice.did, { handle: "alice.test" })
+      const visitor = new Visitor(app, old)
+      visitor.cookies.add(String(before.cookies))
+      assert.equal((await visitor.me())?.did, alice.did, "they may have answers there that the server has yet to get")
+      const headers = { [PROTOCOL_HEADER]: String(PROTOCOL) }
+      await visitor.open("/api/signout", { method: "POST", headers })
+      assert.equal(await count("sessions"), 0, "and when the page leaves, that is over as well")
+    })
   })
 })

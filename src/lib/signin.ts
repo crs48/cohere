@@ -95,7 +95,7 @@ function post(path: string, body: object = {}): Promise<Response> {
 
 // ---------------------------------------------------------------- coming back
 
-const PROBLEMS: readonly string[] = ["cancelled", "failed", "other-browser"] satisfies SignInProblem[]
+const PROBLEMS: readonly string[] = ["cancelled", "failed", "other-browser", "moved"] satisfies SignInProblem[]
 
 /** Why somebody who has just come back is not signed in after all. */
 export const signInProblem = new Signal<SignInProblem | null>(null)
