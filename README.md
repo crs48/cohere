@@ -119,17 +119,17 @@ One small Node server, one Postgres database, and a browser that does most of th
 
 ### Settings
 
-| Variable        | Default                |                                                                                                                |
-| --------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`  | none                   | Postgres 14 or newer                                                                                           |
-| `REVIEW_KEY`    | none                   | Opens `/review`, for new questions and reported posts. At least 20 characters, as from `openssl rand -hex 16`  |
-| `NEW_QUESTIONS` | `review`               | `live` shows new questions to everybody at once                                                                |
-| `PUBLIC_URL`    | on Railway, its domain | Where people find the site, like `https://example.com`. Bluesky sends them back there                          |
-| `OTHER_URLS`    | none                   | Other addresses that lead to the site, with spaces between them: the same with `www`, or the one it had before |
-| `CONTACT`       | none                   | An email address that everybody can see on the site                                                            |
-| `PORT`          | `3000`                 | Railway sets it                                                                                                |
-| `BEHIND_PROXY`  | on for Railway         | `1` if a proxy sets `X-Real-IP` and `X-Forwarded-Proto`                                                        |
-| `BLUESKY_API`   | none                   | For development: something that plays Bluesky, as in `npm run demo`. **There, anybody can be anybody**         |
+| Variable        | Default                |                                                                                                                                                                  |
+| --------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`  | none                   | Postgres 14 or newer                                                                                                                                             |
+| `REVIEW_KEY`    | none                   | Opens `/review`, for new questions and reported posts. At least 20 characters, as from `openssl rand -hex 16`                                                    |
+| `NEW_QUESTIONS` | `review`               | `live` shows new questions to everybody at once                                                                                                                  |
+| `PUBLIC_URL`    | on Railway, its domain | Where people find the site, like `https://example.com`. Bluesky sends them back there                                                                            |
+| `OTHER_URLS`    | none                   | Other addresses that lead to the site, with spaces between them: the same with `www`, or the one it had before. Whoever signs in at one of them comes back to it |
+| `CONTACT`       | none                   | An email address that everybody can see on the site                                                                                                              |
+| `PORT`          | `3000`                 | Railway sets it                                                                                                                                                  |
+| `BEHIND_PROXY`  | on for Railway         | `1` if a proxy sets `X-Real-IP` and `X-Forwarded-Proto`                                                                                                          |
+| `BLUESKY_API`   | none                   | For development: something that plays Bluesky, as in `npm run demo`. **There, anybody can be anybody**                                                           |
 
 ## Host it on Railway
 
