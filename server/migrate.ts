@@ -1,6 +1,7 @@
 import { readdir, readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
+import { ASKED } from "../shared/ask.ts"
 import type { Background } from "../shared/background.ts"
 import type { Sql } from "./db.ts"
 
@@ -119,15 +120,19 @@ export async function seed(sql: Sql, root: string): Promise<void> {
         where (topics.parent_id, topics.name, topics.description, topics.position)
           is distinct from (excluded.parent_id, excluded.name, excluded.description, excluded.position)`
     await tx`
+      with starters as (
+        select q.id, q.topic_id, q.body, coalesce(q.spicy, false) as spicy, other.id as existing
+        from jsonb_to_recordset(${JSON.stringify(questions)}::text::jsonb)
+          as q (id text, topic_id text, body text, spicy boolean)
+        left join questions other
+          on other.fingerprint = fingerprint(q.body) and other.id <> q.id and other.status = 'live'
+      ), marked as (
+        -- If somebody asked it first, keep their words, topic and votes. Only the pepper follows the starter.
+        update questions v set spicy = s.spicy from starters s
+        where v.id = s.existing and starts_with(v.id, ${ASKED}) and v.spicy is distinct from s.spicy
+      )
       insert into questions (id, topic_id, body, spicy)
-      select id, topic_id, body, coalesce(spicy, false)
-      from jsonb_to_recordset(${JSON.stringify(questions)}::text::jsonb)
-        as q (id text, topic_id text, body text, spicy boolean)
-      -- Somebody may already have asked the same thing. Theirs has the votes, so theirs stays.
-      -- One that is still waiting is not there for anybody yet, and can be joined with this one.
-      where not exists (
-        select from questions other
-        where other.fingerprint = fingerprint(q.body) and other.id <> q.id and other.status = 'live')
+      select id, topic_id, body, spicy from starters where existing is null
       on conflict (id) do update
         set topic_id = excluded.topic_id, body = excluded.body, spicy = excluded.spicy
         where (questions.topic_id, questions.body, questions.spicy)

@@ -6,6 +6,8 @@ import { after, before, test } from "node:test"
 import { seed } from "../server/migrate.ts"
 import { askedByVisitor, checkBody, tidyBody } from "../shared/ask.ts"
 import type { Background, SourceKind } from "../shared/background.ts"
+import { arrange, SORTS } from "../src/lib/arrange.ts"
+import { Store } from "../src/sync/store.ts"
 import { newQuestion, person, root, said, startServer, type TestServer } from "./helpers.ts"
 
 let server: TestServer
@@ -94,6 +96,30 @@ test("whatever it says about a starter question is complete, and every number in
   }
 })
 
+test("every starter reaches the right lists when you turn the pepper on and off", async (t) => {
+  const fresh = await startServer()
+  t.after(() => fresh.close())
+  await seed(fresh.sql, root)
+  const store = new Store()
+  store.applyResponse(await person(fresh.app, null).sync())
+  const starters = (await readSeed()).flatMap((area) => area.topics.flatMap((topic) => topic.questions))
+
+  for (const on of [false, true, false]) {
+    store.setSpicy(on)
+    const expected = starters
+      .filter((q) => on || !q.spicy)
+      .map((q) => q.id)
+      .sort()
+    for (const sort of SORTS) {
+      const { ids } = arrange(store, { sort, topicId: null, show: "all", search: "", seed: 0 })
+      assert.deepEqual(ids.sort(), expected, sort)
+    }
+    for (const { id, body, spicy } of starters) {
+      assert.equal(store.question(id)?.body, on || !spicy ? body : undefined, id)
+    }
+  }
+})
+
 test("somebody who already asked the same thing keeps their question", async () => {
   const first = (await readSeed())[0]!.topics[0]!.questions[0]!
   const theirs = newQuestion(first.body.toUpperCase())
@@ -112,6 +138,34 @@ test("starting again changes nothing", async () => {
   const after =
     await server.sql`select id, changed_xid::text from questions union all select id, changed_xid::text from topics order by 1`
   assert.deepEqual([...after], [...before])
+})
+
+test("a matching starter changes only the pepper on a question somebody already asked", async () => {
+  const author = person(server.app)
+  const body = "Couples should have separate bank accounts."
+  const theirs = newQuestion(body.toUpperCase())
+  await author.push([said(theirs.id, 1)], [theirs])
+  const id = "spicy-duplicate"
+  const add = (spicy?: boolean) =>
+    seedWith((areas) => {
+      areas[0]!.topics[0]!.questions.push({ id, body, spicy })
+    })
+  const read = async () => (await author.sync()).questions.find((q) => q.id === theirs.id)
+  await add(true)
+  const marked = await read()
+  assert.equal(marked?.spicy, true)
+  assert.equal(marked?.body, theirs.body)
+  assert.equal(marked?.topicId, theirs.topicId)
+  assert.equal(marked?.by?.did, author.account!.did)
+  assert.equal(await live(id), undefined)
+  const before = await live(theirs.id)
+  await add(true)
+  assert.deepEqual(await live(theirs.id), before)
+  await add()
+  const unmarked = await read()
+  assert.ok(unmarked && !("spicy" in unmarked))
+  const { stats } = await person(server.app, null).sync()
+  assert.equal(stats.find((row) => row[0] === theirs.id)?.[1], 1)
 })
 
 test("marking and unmarking a question as spicy reaches browsers without changing any answers", async () => {

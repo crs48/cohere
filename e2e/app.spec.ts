@@ -353,6 +353,33 @@ test("a link to a spicy question waits for the reader to opt in", async ({ page 
   await expect(article).toHaveCount(0)
 })
 
+test("a link to the discussion still goes there after you turn on spicy questions", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 480 })
+  await page.goto("/q/dating-9#talk")
+  await press(page.getByRole("button", { name: "Show spicy questions" }))
+  const discussion = page.locator("#talk")
+  await expect(discussion).toBeInViewport()
+  await still(page)
+  const top = await discussion.evaluate((element) => element.getBoundingClientRect().top)
+  expect(top).toBeGreaterThanOrEqual(0)
+  expect(top).toBeLessThan(120)
+})
+
+test("the pepper also changes what an open tab shows", async ({ page, context }) => {
+  await page.goto("/q/dating-9")
+  const show = page.getByRole("button", { name: "Show spicy questions" })
+  await expect(show).toBeVisible()
+  const list = await context.newPage()
+  await list.goto("/t/dating")
+  const pepper = list.getByRole("button", { name: "Spicy questions", exact: true })
+  await press(pepper)
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("sex on a first date")
+  await press(pepper)
+  await expect(show).toBeVisible()
+  await expect(page.getByRole("article")).toHaveCount(0)
+  await list.close()
+})
+
 test("sorting", async ({ page }) => {
   const someone = somebody()
   await someone.answer(["wildlife-3", 1], ["wildlife-5", 1])
@@ -1277,6 +1304,20 @@ test.describe("with a keyboard", () => {
     await page.keyboard.press("Escape")
     await expect(field).toHaveCount(0)
     await expect(page).toHaveURL("/t/antibiotics")
+  })
+
+  test("turning the pepper off elsewhere removes spicy results from an open menu", async ({ page, context }) => {
+    await page.goto("/")
+    await press(page.getByRole("button", { name: "Spicy questions", exact: true }))
+    await page.keyboard.press("ControlOrMeta+k")
+    await page.getByRole("combobox", { name: "Search questions, topics and people" }).fill("orgasm")
+    const result = page.getByRole("option").filter({ hasText: "Faking an orgasm" })
+    await expect(result).toBeVisible()
+    const other = await context.newPage()
+    await other.goto("/")
+    await press(other.getByRole("button", { name: "Spicy questions", exact: true }))
+    await expect(result).toHaveCount(0)
+    await other.close()
   })
 
   test("the list of shortcuts stays open while you try them out", async ({ page }) => {

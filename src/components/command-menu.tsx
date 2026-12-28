@@ -14,7 +14,7 @@ import { type Look, solid, useComing } from "@/lib/presence"
 import { usePlace } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
 import { cn } from "@/lib/utils"
-import { store, usePeople } from "@/sync/client"
+import { store, usePeople, useSubject } from "@/sync/client"
 
 const VEIL: Look = { opacity: (out) => 1 - out }
 const SHEET: Look = {
@@ -81,7 +81,7 @@ const PEOPLE_MS = 10 * 60_000
 function Search({ input, run }: { input: React.RefObject<HTMLInputElement | null>; run: (command: Command) => void }) {
   const place = usePlace()
   // The question you were on when the menu opened. The page behind it does not go anywhere meanwhile.
-  const [here] = useState(() => {
+  const [original] = useState(() => {
     const row = onHand()
     return row && idOf(row)
   })
@@ -90,7 +90,14 @@ function Search({ input, run }: { input: React.RefObject<HTMLInputElement | null
   const taken = useRef(text.length)
   const typed = useDeferredValue(text.trim())
   const { people } = usePeople(PEOPLE_MS)
-  const groups = useMemo(() => findCommands({ typed, place, onHand: here, people }), [typed, place, here, people])
+  const catalogue = useSubject("catalogue")
+  const question = original ? store.question(original) : undefined
+  const here = question?.id ?? null
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the questions in the store can change on another tab
+  const groups = useMemo(
+    () => findCommands({ typed, place, onHand: here, people }),
+    [typed, place, here, people, catalogue],
+  )
   const commands = useMemo(() => groups.flatMap(({ commands }) => commands), [groups])
 
   // The first one is what you most likely want, until you go to another.
@@ -143,7 +150,6 @@ function Search({ input, run }: { input: React.RefObject<HTMLInputElement | null
     event.stopPropagation()
   }
 
-  const question = here ? store.question(here) : undefined
   return (
     <>
       <div className="shrink-0 border-b px-4 pt-3.5">

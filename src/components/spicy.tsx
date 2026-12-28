@@ -1,7 +1,8 @@
 import { Header } from "@/components/chrome"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { notify } from "@/lib/notice"
-import { Link, navigate } from "@/lib/router"
+import { holdOn } from "@/lib/part"
+import { Link, navigate, usePlace } from "@/lib/router"
 import { spicy } from "@/lib/settings"
 import { useSignal } from "@/lib/signal"
 import { cn } from "@/lib/utils"
@@ -71,6 +72,12 @@ export function SpicyToggle({ list, covered = false }: { list?: string; covered?
 
 /** A shared address can lead here before the reader has ever been to Cohere. */
 export function SpicyInvitation() {
+  const { part } = usePlace()
+  const show = () => {
+    spicy.set(true)
+    // The tap stopped the browser from waiting for the linked section to appear.
+    if (part) holdOn(part)
+  }
   return (
     <>
       <Header back />
@@ -82,7 +89,7 @@ export function SpicyInvitation() {
           you agree or disagree with is public.
         </p>
         <div className="flex flex-wrap justify-center gap-2">
-          <Button size="main" onClick={() => spicy.set(true)}>
+          <Button size="main" onClick={show}>
             Show spicy questions
           </Button>
           <Link to="/" className={buttonVariants({ variant: "outline", size: "main" })}>
