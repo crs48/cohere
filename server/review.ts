@@ -92,11 +92,15 @@ function decode(header = ""): string {
 
 async function readQueue(sql: Sql): Promise<Omit<Queue, "reported">> {
   const rows = await sql<(Omit<Question, "by"> & { by: Person | null; total: number })[]>`
-    select id, topic_id as "topicId", body, floor(extract(epoch from created_at) * 1000)::float8 as "createdAt",
+    select id, topic_id as "topicId", body, spicy, floor(extract(epoch from created_at) * 1000)::float8 as "createdAt",
            ${askedBy(sql)} as by, count(*) over ()::int as total
     from questions q where status = 'review' order by created_at, id limit ${AT_ONCE}`
   return {
-    waiting: rows.map(({ total: _, by, ...question }) => ({ ...question, ...(by && { by }) })),
+    waiting: rows.map(({ total: _, by, spicy, ...question }) => ({
+      ...question,
+      ...(by && { by }),
+      ...(spicy && { spicy }),
+    })),
     total: rows[0]?.total ?? 0,
   }
 }

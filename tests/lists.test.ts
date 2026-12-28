@@ -46,6 +46,63 @@ function fixture(): Store {
 }
 const everything: Wanted = { topicId: null, sort: "popular", show: "all", search: "", seed: 1 }
 
+test("spicy questions stay out of lists, searches and counts until you ask for them", () => {
+  const own = fixture()
+  const extra = { ...question("q5", "food", "Would you share your salary?", 5), spicy: true }
+  own.questions.set(extra.id, extra)
+  own.stats.set("q5", ["q5", 6, 0, 0, null, 1, null, null])
+  const list = (wanted: Partial<Wanted> = {}) => arrange(own, { ...everything, ...wanted }).ids
+
+  assert.equal(own.hasSpicy, true)
+  assert.equal(own.question("q5"), undefined)
+  assert.deepEqual(list({ search: "salary" }), [])
+  assert.deepEqual(list({ also: "q5", topicId: "food" }), ["q3", "q4"])
+  assert.equal(countTopics(own).byTopic.get("food")!.questions, 2)
+  assert.deepEqual(similar(own.visibleQuestions(), extra.body), [])
+
+  own.setSpicy(true)
+  assert.equal(own.question("q5"), extra)
+  assert.deepEqual(list(), ["q2", "q5", "q3", "q1", "q4"])
+  assert.deepEqual(list({ sort: "new" }), ["q5", "q2", "q3", "q4", "q1"])
+  assert.deepEqual(list({ search: "salary" }), ["q5"])
+  assert.deepEqual(list({ search: "food" }), ["q5", "q3", "q4"])
+  assert.equal(countTopics(own).byTopic.get("food")!.questions, 3)
+
+  own.answer("q5", -1, 12)
+  own.mark("q5", { revisit: true }, 13)
+  assert.equal(own.answered, 2)
+  own.setSpicy(false)
+  assert.equal(own.answered, 1)
+  assert.equal(summarize(own).all.answered, 1)
+  assert.deepEqual(list({ show: "answered" }), ["q3"])
+  assert.deepEqual(list({ show: "revisit" }), [])
+  assert.equal(own.outbox(10, 10).votes[0]!.questionId, "q5")
+  own.setSpicy(true)
+  assert.equal(own.view("q5").choice, -1)
+  assert.deepEqual(list({ show: "revisit" }), ["q5"])
+})
+
+test("a spicy question that arrives while you are here waits for the same choice", () => {
+  const own = fixture()
+  own.meta.epoch = "test"
+  const extra = { ...question("q5", "food", "Would you share your salary?"), spicy: true }
+  const { patch } = own.applyLive({
+    epoch: "test",
+    from: 0,
+    cursor: 1,
+    topics: [],
+    questions: [extra],
+    stats: [],
+    removedQuestions: [],
+    removedTopics: [],
+  })
+  assert.deepEqual(patch!.questions, [extra])
+  assert.equal(own.question("q5"), undefined)
+  assert.ok(!arrange(own, everything).ids.includes("q5"))
+  own.setSpicy(true)
+  assert.equal(own.question("q5"), extra)
+})
+
 describe("lists", () => {
   const store = fixture()
   const list = (wanted: Partial<Wanted>) => arrange(store, { ...everything, ...wanted }).ids

@@ -1,16 +1,17 @@
 import { Signal } from "./signal.ts"
 
-function read(name: string): boolean {
+function read(name: string, initial: boolean): boolean {
   try {
-    return localStorage.getItem(name) !== "off"
+    const saved = localStorage.getItem(name)
+    return initial ? saved !== "off" : saved === "on"
   } catch {
-    return true
+    return initial
   }
 }
 
-/** Something that is on until somebody turns it off, and then stays off on this device. */
-function remembered(name: string): Signal<boolean> {
-  const setting = new Signal(read(name))
+/** Something that stays the way you set it on this device. */
+function remembered(name: string, initial = true): Signal<boolean> {
+  const setting = new Signal(read(name, initial))
   setting.watch(() => {
     try {
       localStorage.setItem(name, setting.get() ? "on" : "off")
@@ -25,3 +26,5 @@ function remembered(name: string): Signal<boolean> {
 export const autoAdvance = remembered("cohere:auto-advance")
 /** Whether a gong is to be heard when you sit with a question. */
 export const sound = remembered("cohere:gong")
+/** Only people who asked for them should see the more personal questions. */
+export const spicy = remembered("cohere:spicy", false)

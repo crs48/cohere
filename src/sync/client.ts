@@ -3,6 +3,7 @@ import { askPath, explain, hasDraft, unmarkSent, welcome } from "@/lib/asking"
 import { createMove, leaveFor, wayOn } from "@/lib/moved"
 import { notify } from "@/lib/notice"
 import { navigate } from "@/lib/router"
+import { spicy } from "@/lib/settings"
 import { useSignal } from "@/lib/signal"
 import { lastHandle } from "@/lib/signin"
 import { loadAgain, undisturbed, updateNow } from "@/lib/updates"
@@ -25,6 +26,8 @@ const local = new Local(name, who)
 
 /** This page's store, and the engine that keeps it in step with the server. */
 export const store = new Store(who)
+store.setSpicy(spicy.get())
+spicy.watch(() => store.setSpicy(spicy.get()))
 
 /** Whether something is written on this page that has not been sent. It would stay behind. */
 const writing = (): boolean =>

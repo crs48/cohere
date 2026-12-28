@@ -53,17 +53,19 @@ export function createPictures({ sql, render = toPng, now = Date.now }: PictureO
   const fresh = rateLimit(NEW, now)
   let complained = 0
 
-  /** What the picture of a question shows. Nothing if there is no such question for everybody to see. */
-  async function cardOf(id: string): Promise<Card | null> {
-    const [card] = await sql<Card[]>`
-      select q.body, area.name as area, topic.name as topic,
+  /** Link previews reach people who have never chosen to see spicy questions. */
+  async function cardOf(id: string): Promise<Card | "spicy" | null> {
+    const [row] = await sql<(Card & { spicy: boolean })[]>`
+      select q.body, q.spicy, area.name as area, topic.name as topic,
         coalesce(s.agree, 0) as agree, coalesce(s.pass, 0) as pass, coalesce(s.disagree, 0) as disagree
       from questions q
       left join question_stats s on s.question_id = q.id
       left join topics topic on topic.id = q.topic_id and not topic.hidden
       left join topics area on area.id = topic.parent_id and not area.hidden
       where q.id = ${id} and q.status = 'live'`
-    return card ?? null
+    if (!row) return null
+    const { spicy, ...card } = row
+    return spicy ? "spicy" : card
   }
 
   const stateOf = (card: Card): string =>
@@ -132,6 +134,7 @@ export function createPictures({ sql, render = toPng, now = Date.now }: PictureO
           c.header("Cache-Control", "no-store")
           return c.text("Not found", 404)
         }
+        if (card === "spicy") return instead(c)
         const state = stateOf(card)
         let svg: string | null | undefined
         let key = keys.get(state)
