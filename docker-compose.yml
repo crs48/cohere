@@ -1,6 +1,6 @@
 # Local Postgres for development and tests: `docker compose up -d db`
 # The whole app in containers, as it runs in production: `docker compose --profile app up --build`
-name: cohere-cc
+name: cohere
 
 services:
   db:

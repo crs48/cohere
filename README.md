@@ -140,7 +140,7 @@ For a copy of your own, fork this repository, switch on Actions in the fork (Rai
 ```sh
 npm install
 railway login
-railway init --name cohere-cc
+railway init --name cohere
 railway add --database postgres
 railway postgres pitr enable --service Postgres
 railway postgres pitr schedule set --daily --weekly --monthly --service Postgres
