@@ -2,6 +2,8 @@
   "name": "cohere",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
+  "author": "Christopher Smothers",
   "type": "module",
   "engines": {
     "node": ">=22.18"
