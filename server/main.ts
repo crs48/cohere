@@ -44,7 +44,7 @@ const others = (env.OTHER_URLS ?? "")
     const url = URL.canParse(other) ? new URL(other) : null
     if (!url || !["https:", "http:"].includes(url.protocol))
       throw new Error("OTHER_URLS has to be addresses like https://www.example.com, with a space between them")
-    return url.host
+    return url.origin
   })
 const behindProxy = env.RAILWAY_ENVIRONMENT_ID !== undefined || env.BEHIND_PROXY === "1"
 if (behindProxy && !address) console.log("Nobody can sign in until PUBLIC_URL says where the site is.")
@@ -63,7 +63,7 @@ const sql = connect(databaseUrl)
 const live = await startLive(sql)
 const bluesky = createBluesky(standIn)
 const refresher = createRefresher(sql, bluesky)
-const talk = createTalk({ sql, bluesky, origin, others })
+const talk = createTalk({ sql, bluesky, origin, others: others.map((other) => new URL(other).host) })
 const site = join(root, "dist")
 const app = createApp({
   sql,

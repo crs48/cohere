@@ -340,7 +340,10 @@ test("without the database there is still a page, for whoever comes from whereve
 // Last, because the pages it asks for are handed out to the next visitor for a second, and other tests add questions.
 test("under another of its names the site sends pages on, and tells a page that is open there where it lives", async () => {
   const [id] = (await addQuestions(server.sql, 1, "moved")) as [string]
-  const moved = server.another({ site: directory, others: ["old.cohere.test", "www.cohere.test", "127.0.0.1:3000"] })
+  const moved = server.another({
+    site: directory,
+    others: ["https://old.cohere.test", "https://www.cohere.test", "http://127.0.0.1:3000"],
+  })
   for (const path of ["/", "/topics?sort=new", `/q/${id}`, "/t/nothing", "/u/did:plc:somebody", "/privacy"]) {
     const sent = await moved.request(`https://old.cohere.test${path}`)
     assert.deepEqual([sent.status, sent.headers.get("location")], [308, ORIGIN + path], path)

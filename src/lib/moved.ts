@@ -1,4 +1,4 @@
-import { HOME_HEADER } from "../../shared/protocol.ts"
+import { HOME_HEADER, PROTOCOL, PROTOCOL_HEADER, type SignInProblem } from "../../shared/protocol.ts"
 
 export interface MoveOptions {
   /** Where this page is. */
@@ -52,8 +52,33 @@ function originOf(said: string | null): string | null {
   }
 }
 
+/**
+ * The address to leave for. Whoever is signed in here is not over there, because a browser keeps that for each
+ * address apart. So the address says what has happened, and the page there tells them (see SignInProblem).
+ */
+export function wayOn(address: string, signedIn: boolean): string {
+  if (!signedIn) return address
+  const url = new URL(address)
+  url.searchParams.set("signin", "moved" satisfies SignInProblem)
+  return url.href
+}
+
+/**
+ * Whoever is signed in under the old address is signed out there: nothing is left to do there, and the next one at
+ * this browser who follows an old link should not be them. If the server does not hear it, the page that the old
+ * address opens next time says it again when it leaves.
+ */
+export async function signOutHere(send: typeof fetch = fetch, patienceMs = 3_000): Promise<void> {
+  const patience = new AbortController()
+  const over = setTimeout(() => patience.abort(), patienceMs)
+  const headers = { [PROTOCOL_HEADER]: String(PROTOCOL) }
+  await send("/api/signout", { method: "POST", headers, keepalive: true, signal: patience.signal }).catch(() => {})
+  clearTimeout(over)
+}
+
 /** Lets go of the copy of the app in this browser, which would open the old address again, and goes. */
 export async function leaveFor(address: string): Promise<void> {
+  await signOutHere()
   try {
     const registrations = (await navigator.serviceWorker?.getRegistrations()) ?? []
     await Promise.all(registrations.map((registration) => registration.unregister()))

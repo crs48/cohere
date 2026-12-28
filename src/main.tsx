@@ -27,6 +27,8 @@ const PROBLEMS = {
   // It can happen with a site on the home screen, when the phone opens Bluesky somewhere else.
   "other-browser": "You began to sign in in another browser. Go back there, or try it here.",
 }
+/** They were signed in under the address the site had before, and the page there has brought them here. */
+const MOVED = "Cohere has moved to this address, and everything you said is here. Sign in once more to go on."
 
 await engine.load(sentAlong())
 welcomeBack()
@@ -67,6 +69,9 @@ function welcomeBack(): void {
   if (problem === "cancelled") {
     // Somebody may have signed in on another tab in the meantime.
     if (!store.who) notify("You’re not signed in.")
+  } else if (problem === "moved") {
+    // Whoever has been here before is signed in already, and has nothing to do.
+    if (!store.who) notify(MOVED, { label: "Sign in", run: () => asking.set({}) })
   } else if (problem) notify(PROBLEMS[problem], { label: "Try again", run: () => asking.set({}) })
   // If they are not signed in after all, what they had tapped is gone.
   if (!back) return
