@@ -1,10 +1,250 @@
 {
+  "local-decisions-1": {
+    "about": "A city can put a sign on the corner, send a letter to every home or write only to property owners. A letter to a landlord may never reach the family that lives next door.",
+    "origin": "Before newspapers, officials put notices in town squares.[1] In 1665, England’s Oxford Gazette printed notices from the king’s court.[1] In 1968, a British planning law required authorities to tell the public about development plans and let people take part.[2]",
+    "agree": "The people who use a street every day can spot a problem while it’s still cheap to fix. A bus stop that looks easy to move on paper might be the only one a neighbor can reach in a wheelchair.",
+    "disagree": "Making sure every last resident has heard the news could hold up a badly needed crossing. A clear sign and a public notice give people a chance to speak up without making the whole street wait.",
+    "facts": "In England, people usually get 21 days to comment on a building proposal.[3] In 2026, a North Yorkshire parish told residents that some letters to neighbors would be replaced by online notices and, where needed, signs near the site.[4] In the US, a 2024 planning guide described towns adding renters to mailing lists.[1] With apartment buildings, that can mean sending hundreds of letters instead of a handful.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "An Equitable Approach to Zoning Notifications",
+        "url": "https://www.planning.org/zoningpractice/2024/may/an-equitable-approach-to-zoning-notifications/",
+        "from": "American Planning Association",
+        "date": "2024-05"
+      },
+      {
+        "kind": "law",
+        "title": "Skeffington Committee (Report)",
+        "url": "https://hansard.parliament.uk/Commons/1969-11-18/debates/9ef7b28a-b1bc-4257-a5c0-05d0afad0c69/SkeffingtonCommittee(Report)",
+        "from": "UK Parliament",
+        "date": "1969-11-18"
+      },
+      {
+        "kind": "law",
+        "title": "Consultation and pre-decision matters",
+        "url": "https://www.gov.uk/guidance/consultation-and-pre-decision-matters",
+        "from": "GOV.UK",
+        "date": "2014-03-06"
+      },
+      {
+        "kind": "law",
+        "title": "Changes to NYC planning systems",
+        "url": "https://www.escrickparishcouncil.gov.uk/notices/2026/",
+        "from": "Escrick Parish Council",
+        "date": "2026-09-03"
+      },
+      {
+        "kind": "video",
+        "title": "The One-Minute City",
+        "url": "https://www.ted.com/talks/dan_hill_the_one_minute_city",
+        "from": "TED",
+        "date": "2020-10"
+      }
+    ]
+  },
+  "local-decisions-2": {
+    "about": "Suppose most people want to put off an expensive bridge repair. They elect a mayor who reads the engineers’ report and wants to start tomorrow. Whose judgment should count more?",
+    "origin": "In 1774, just after Bristol elected Edmund Burke to Parliament, a colleague argued that voters should be able to give their representatives binding orders.[2] Burke replied that he owed voters a careful hearing and his own best judgment, even when they disagreed.[1]",
+    "agree": "A bridge can crumble long before people see the danger. A mayor has time to study the risks and a duty to protect everyone, including children who get no vote.",
+    "disagree": "The people who will pay for the work and live with the road closures know what they can bear. A mayor who thinks they’re wrong should persuade them first.",
+    "facts": "In the 1990s New York City voters twice backed a limit of two terms in a row.[3] In 2008 Mayor Michael Bloomberg persuaded the council to let him run again, arguing the city needed him through a financial crisis.[4] Voters gave him a third term in 2009.[5] In 2010 they restored the limit.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Edmund Burke, Speech to the Electors of Bristol",
+        "url": "https://press-pubs.uchicago.edu/founders/documents/v1ch13s7.html",
+        "from": "University of Chicago Press",
+        "date": "1774-11-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Trustee model of representation",
+        "url": "https://en.wikipedia.org/wiki/Trustee_model_of_representation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "NYC Voters Choose 2 Terms For Officials",
+        "url": "https://www.cbsnews.com/newyork/news/nyc-voters-choose-2-terms-for-officials/",
+        "from": "CBS New York",
+        "date": "2010-11-03"
+      },
+      {
+        "kind": "news",
+        "title": "Bloomberg to Support Two-Term Limit on Election Day",
+        "url": "https://wnyc.org/story/99270-bloomberg-plans-support-two-term-limit-election-day/",
+        "from": "WNYC",
+        "date": "2010-10-25"
+      },
+      {
+        "kind": "news",
+        "title": "NY mayor wins third term",
+        "url": "https://www.taipeitimes.com/News/world/archives/2009/11/05/2003457637",
+        "from": "Taipei Times",
+        "date": "2009-11-05"
+      },
+      {
+        "kind": "law",
+        "title": "Section 1138. Term limits.",
+        "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-6550",
+        "from": "New York City Charter"
+      },
+      {
+        "kind": "video",
+        "title": "Michael Bloomberg Will Try to End Term-limits",
+        "url": "https://www.youtube.com/watch?v=pQA-MG4mF6o",
+        "from": "Associated Press",
+        "date": "2008-10-01"
+      }
+    ]
+  },
+  "local-decisions-3": {
+    "about": "A town can let neighbors object and still approve a building. A veto goes further. It means that if enough people nearby say no, the building cannot go ahead even if the town wants it.",
+    "origin": "Seattle once refused a permit for a larger home for older people because the owners of two-thirds of the land within 400 feet had not signed off.[2] In 1928 the US Supreme Court struck down that condition.[2] Neighbors could refuse for any reason, and the city’s rule gave the builder no way to challenge their decision.[2]",
+    "agree": "A town gets more homes, but the families next door may lose the afternoon sun in their yards for good. If they can say no, the builder has a reason to sit down with them and change the design.",
+    "disagree": "The people who need those homes don’t live on the street yet. If every block can turn them away, families can be priced out of a whole town. Shared rules give builders and neighbors a fairer deal.",
+    "facts": "In 2025 Texas made it harder for neighbors to block housing by petition.[1] In 2026 the Texas Tribune described how 29 property owners in Austin petitioned against new homes on church land.[1] The builder lowered the planned height of one building after talks with neighbors, but the petition carried no legal weight and the council voted unanimously in favor.[1] In 2024 an Ontario tribunal overturned a town’s vote against 17 apartments.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "A new Texas law declaws neighborhood groups that oppose housing projects",
+        "url": "https://www.texastribune.org/2026/08/26/texas-petition-new-housing-city-council-nimby/",
+        "from": "The Texas Tribune",
+        "date": "2026-08-26"
+      },
+      {
+        "kind": "law",
+        "title": "Washington ex rel. Seattle Title Trust Co. v. Roberge, 278 U.S. 116 (1928)",
+        "url": "https://supreme.justia.com/cases/federal/us/278/116/",
+        "from": "US Supreme Court via Justia",
+        "date": "1928-11-19"
+      },
+      {
+        "kind": "news",
+        "title": "Residents’ opposition to already approved King St. development continues",
+        "url": "https://www.notllocal.com/local-news/residents-opposition-to-already-approved-ing-st-development-continues-13084723",
+        "from": "Niagara-on-the-Lake Local",
+        "date": "2026-12-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "NIMBY",
+        "url": "https://en.wikipedia.org/wiki/NIMBY",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Neighborhood Defenders - Participatory Politics and America’s Housing Crisis",
+        "url": "https://www.youtube.com/watch?v=f7h1KzbJdDE",
+        "from": "Chi Hack Night",
+        "date": "2025-02-04"
+      }
+    ]
+  },
+  "local-decisions-4": {
+    "about": "A new rail line might shorten the trip to work for people across a county. In a town where the trains pass through without stopping, it might just mean noise and the loss of a park.",
+    "origin": "Liverpool wanted more water for homes and industry.[1] In 1957, over the objections of villagers and local councils, Britain’s Parliament let the city build a reservoir in Wales without local approval.[1] In 1965 the water covered Capel Celyn, a village where almost everyone spoke Welsh.[1]",
+    "agree": "If every town can say no, a whole region could go without clean water. It may also leave the town with the least political power to take the project. Compare sites in public and pay for the harm done.",
+    "disagree": "People far away can easily vote to give up someone else’s home. No amount of money can put a community back together. Having to win the town over gives planners a reason to look for a less damaging way.",
+    "facts": "In 1938 Massachusetts dissolved four towns to make way for the Quabbin Reservoir, despite opposition from some residents.[3] The reservoir helps supply drinking water to millions of people.[2] In 2026 most nearby towns still relied on wells.[4] That year, after towns and lawmakers objected, the water authority withdrew a request to move an extra 20 million gallons a day from the Quabbin and Wachusett reservoirs.[5]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "The Drowning of Tryweryn Valley",
+        "url": "https://www.library.wales/discover-learn/education/learning-resources/tryweryn",
+        "from": "National Library of Wales"
+      },
+      {
+        "kind": "read",
+        "title": "Quabbin Reservoir",
+        "url": "https://www.mass.gov/info-details/quabbin-reservoir",
+        "from": "Mass.gov"
+      },
+      {
+        "kind": "wiki",
+        "title": "Quabbin Reservoir",
+        "url": "https://en.wikipedia.org/wiki/Quabbin_Reservoir",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Quabbin Reservoir towns, facing their own water crises, insist on more respect and money from Boston",
+        "url": "https://www.wbur.org/news/2026/12/08/quabbin-reservoir-western-massachusetts-boston-mwra",
+        "from": "WBUR",
+        "date": "2026-12-08"
+      },
+      {
+        "kind": "news",
+        "title": "MWRA drops Quabbin water transfer request in face of local opposition",
+        "url": "https://www.wbur.org/news/2026/11/06/quabbin-water-transfer-request-canceled-pushback-mwra",
+        "from": "WBUR",
+        "date": "2026-11-06"
+      },
+      {
+        "kind": "video",
+        "title": "Web Premier: Lost Towns of the Quabbin: Quabbin History | Connecting Point | Oct. 7, 2013",
+        "url": "https://www.youtube.com/watch?v=lKZ94Pu03Lg",
+        "from": "New England Public Media",
+        "date": "2013-10-07"
+      }
+    ]
+  },
+  "local-decisions-5": {
+    "about": "A town could ask children to draw a playground from scratch, take them on a walk to point out what’s missing, or let them vote on plans that adults have drawn up.",
+    "origin": "In 1943 a playground near Copenhagen gave children tools and scrap materials to make things of their own.[2] In 1982, after an architect asked students at Navy Elementary School in Virginia for ideas, children and adults built a playground with tunnels and a dragon carved from a tree trunk.[1]",
+    "agree": "From the ground a slide might look perfect. A child at the top might see there’s no way back down for a friend who gets scared. Children can spot problems while it’s still cheap to move a line on a drawing.",
+    "disagree": "The children old enough to speak up at a meeting may want a climbing wall where toddlers need room to crawl. A designer watching who plays and who gets left out may learn more than a committee of children can say.",
+    "facts": "A 2021 review of 14 studies found that some children enjoyed planning with adults, while others felt let down when the final design looked little like what they had discussed.[3] In 2026 Moray Council reported that children at a school and a nursery in Elgin were asked about four designs alongside a public vote.[4] The chosen plan included an obstacle course and rides for wheelchair users.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "School History",
+        "url": "https://navyes.fcps.edu/about/history",
+        "from": "Navy Elementary School"
+      },
+      {
+        "kind": "wiki",
+        "title": "Emdrup Junk Playground",
+        "url": "https://en.wikipedia.org/wiki/Emdrup_Junk_Playground",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Children’s Right to Participate in Playground Development: A Critical Review",
+        "url": "https://journals.uc.edu/index.php/cye/en/article/download/4707/3629",
+        "from": "Children, Youth and Environments",
+        "date": "2021"
+      },
+      {
+        "kind": "news",
+        "title": "Greenwards Play Park on track for upgrade",
+        "url": "https://newsroom.moray.gov.uk/news/greenwards-play-park-on-track-for-upgrade",
+        "from": "Moray Council",
+        "date": "2026-07-08"
+      },
+      {
+        "kind": "news",
+        "title": "Council responds to Memorial Park play area criticism",
+        "url": "https://keynshamvoice.co.uk/2026/10/02/council-responds-to-memorial-park-play-area-criticism/",
+        "from": "Keynsham Voice",
+        "date": "2026-10-02"
+      },
+      {
+        "kind": "video",
+        "title": "Why kids need to take more risks",
+        "url": "https://www.ted.com/talks/ted_ed_why_kids_need_to_take_more_risks?view=transcript",
+        "from": "TED-Ed",
+        "date": "2026-04"
+      }
+    ]
+  },
   "local-decisions-6": {
     "about": "Planners, engineers and doctors know a lot about towns in general. People who live in one know which corner floods and where children really cross the street. The question is whose knowledge should weigh more when a place decides what to build or repair.",
-    "origin": "In a famous book from 1961, the writer Jane Jacobs argued that city planners ignored how people really live on their streets.[1] The scholar James Scott argued in a 1998 book that big state plans fail when they overlook what local people know.[2]",
-    "agree": "Residents live with a problem every day, and with whatever is done about it. Experts come for a while, look at averages and leave again. Many costly plans have failed because nobody asked the people they were meant for.",
+    "origin": "In a 1961 book, Jane Jacobs described visiting Boston’s North End.[1] She found a lively, friendly neighborhood where planners saw a slum.[1] In 1998 James Scott argued in “Seeing Like a State” that grand government plans can go wrong when they ignore local knowledge.[2]",
+    "agree": "Residents live with a problem every day, and with whatever is done about it. Experts come for a while, look at averages and leave again. A new bus route is little use if it misses the shift change at the factory.",
     "disagree": "Living somewhere does not tell you if a bridge is safe or what is in the water. Neighbors often want different things, and the loudest are not the wisest. Experts have seen what worked and what failed in many other towns.",
-    "facts": "In Flint, Michigan, residents complained about their water soon after a switch in 2014.[3] Tests by scientists in 2015 found dangerous levels of lead.[3] So residents noticed first, and experts found the cause. A World Bank review of projects shaped by local people found that they did fairly well at bringing basic services.[4] There was far less evidence that they raised incomes.[4]",
+    "facts": "When Flint, Michigan, changed its water source in 2014, residents noticed a different smell and taste.[3] In 2015 Virginia Tech researchers tested water from nearly 300 homes and found high lead levels.[3] A 2012 World Bank paper found that projects involving residents in developing countries often made basic services easier to get.[4] There was much less evidence of a rise in household income.[4]",
     "links": [
       {
         "kind": "wiki",
@@ -20,47 +260,47 @@
       },
       {
         "kind": "news",
-        "title": "Flint Water Crisis Fast Facts",
-        "url": "https://www.cnn.com/2016/03/04/us/flint-water-crisis-fast-facts/",
-        "from": "CNN",
-        "date": "2016-03-04"
+        "title": "Have you missed parts of the Flint water story? Here’s a quick rundown.",
+        "url": "https://www.michiganpublic.org/news/2015-09-25/have-you-missed-parts-of-the-flint-water-story-heres-a-quick-rundown",
+        "from": "Michigan Public",
+        "date": "2015-09-25"
       },
       {
         "kind": "study",
-        "title": "Localizing Development (Open Knowledge Repository)",
-        "url": "https://openknowledge.worldbank.org/handle/10986/11859",
+        "title": "Can participation be induced ? some evidence from developing countries",
+        "url": "https://ideas.repec.org/p/wbk/wbrwps/6139.html",
         "from": "World Bank",
-        "date": "2012-11-15"
+        "date": "2012"
       },
       {
         "kind": "video",
         "title": "My architectural philosophy? Bring the community into the process",
         "url": "https://www.ted.com/talks/alejandro_aravena_my_architectural_philosophy_bring_the_community_into_the_process",
         "from": "TED",
-        "date": "2014"
+        "date": "2014-10"
       },
       {
         "kind": "opinion",
         "title": "Have-not neighbourhoods hurt by about-face on engaging with the community in urban planning",
         "url": "https://theconversation.com/have-not-neighbourhoods-hurt-by-about-face-on-engaging-with-the-community-in-urban-planning-232876",
         "from": "The Conversation",
-        "date": "2024"
+        "date": "2024-07-03"
       }
     ]
   },
   "local-decisions-7": {
     "about": "People move for work, love, safety or a cheaper home. Some places let them vote on local matters almost at once. Others make them wait, or ask for citizenship first. And a vote is not everything: old families may be listened to more, whatever the law says.",
-    "origin": "Tennessee once let people register to vote only after a year in the state and three months in the county. The Supreme Court of the United States struck that down in 1972.[1] It said that newcomers can be well informed, and that many longtime residents are not.[1]",
+    "origin": "Tennessee once required voters to live in the state for a year and in the county for three months.[1] In 1972 the US Supreme Court struck down those rules.[1] It said time in a place was a poor test of how much a voter knew.[1]",
     "agree": "Newcomers pay the same taxes, use the same schools and live with the same decisions. What counts is that you will live there, not where you were born. They also bring fresh eyes and ideas from other places.",
     "disagree": "People who have spent their lives in a town know its history and have cared for it for decades. Someone who has just arrived may soon move on. It is fair to get to know a place before you help to change it.",
-    "facts": "For citizens who move within the United States, the top court found 30 days enough to check voters.[1] For foreigners, rules differ. EU citizens can vote locally across the EU.[2] Belgium asks others to have lived there for five years.[2] In 2026, Slovenia’s parliament voted to end the local vote for about 103,900 non-EU residents.[2] In 2025, New York’s highest court struck down a city law that let many noncitizens vote.[3]",
+    "facts": "The court said 30 days seemed long enough for Tennessee to check voters’ addresses.[1] EU citizens can vote locally in other EU countries, while Belgium requires at least five years of residence for voters from outside the EU.[2] In 2026 Slovenia’s parliament voted to take that right away from about 103,900 non-EU residents.[2] In 2025 New York’s highest court blocked a city law that would have let many noncitizens vote.[3]",
     "links": [
       {
         "kind": "law",
-        "title": "Dunn v. Blumstein, 405 U.S. 330: Winfield Dunn, Governor of the State of Tennessee, v. James F. Blumstein",
+        "title": "Winfield DUNN, Governor of the State of Tennessee, et al., Appellants, v. James F. BLUMSTEIN.",
         "url": "https://www.law.cornell.edu/supremecourt/text/405/330",
         "from": "Cornell Law School",
-        "date": "1972"
+        "date": "1972-03-21"
       },
       {
         "kind": "wiki",
@@ -77,9 +317,16 @@
       {
         "kind": "news",
         "title": "Some cities allow noncitizens to vote in local elections. Their turnout is quite low",
-        "url": "https://www.npr.org/2024/05/04/1248787453/noncitizen-voting-local-elections-vermont",
-        "from": "NPR",
+        "url": "https://www.vpm.org/news/2024-05-04/some-cities-allow-noncitizens-to-vote-in-local-elections-their-turnout-is-quite-low/",
+        "from": "VPM",
         "date": "2024-05-04"
+      },
+      {
+        "kind": "law",
+        "title": "Pojasnilo o (ne)vključitvi državljanov tretjih držav v volilne imenike za lokalne volitve",
+        "url": "https://www.gov.si/novice/2026-09-04-pojasnilo-o-nevkljucitvi-drzavljanov-tretjih-drzav-v-volilne-imenike-za-lokalne-volitve",
+        "from": "GOV.SI",
+        "date": "2026-09-04"
       }
     ]
   },
@@ -88,7 +335,7 @@
     "origin": "In New England, in the United States, residents have met to run their towns since the 1600s.[1] In 1835, the French writer Alexis de Tocqueville praised these town meetings as a school for democracy.[1] In Spain, neighborhood associations began to form in 1968, under a dictatorship.[2]",
     "agree": "One evening a month is not much, and it can get a crossing painted or a park saved. You meet the people next door. If nobody shows up, a few others will decide for you.",
     "disagree": "After work, children and chores, a free evening is precious. Meetings can be long, and a few loud voices may run them. We pay taxes and elect a council so that somebody does this job.",
-    "facts": "In England in 2024/25, 17% of adults volunteered through a group at least once a month, down from 27% in 2013/14.[3] Only 8% had taken a local role or joined a decision-making group in the past year, and 24% felt that they could influence local decisions.[4] A review by a US health program links neighborhood groups to closer ties among neighbors, but says that more proof is needed.[5]",
+    "facts": "In England’s 2025/26 Community and Engagement Survey, 18% of people aged 16 and up said they volunteered through a group at least monthly.[3] In the year before they were asked, 9% had held a local role or helped a group make decisions about their area.[4] Among people asked what kept them from volunteering more or at all, 51% mentioned work and 21% mentioned looking after children.[3]",
     "links": [
       {
         "kind": "wiki",
@@ -104,34 +351,28 @@
       },
       {
         "kind": "data",
-        "title": "Community Life Survey 2024/25: Headline findings",
-        "url": "https://www.gov.uk/government/statistics/community-life-survey-202425-annual-publication/community-life-survey-202425-headline-findings",
+        "title": "Community and Engagement Survey 2025/26 - volunteering and charitable giving: report",
+        "url": "https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-volunteering/community-and-engagement-survey-202526-volunteering-and-charitable-giving-report",
         "from": "UK Government",
-        "date": "2025-12-10"
+        "date": "2026-07-31"
       },
       {
         "kind": "data",
-        "title": "Community Life Survey 2024/25: Civic engagement and social action",
-        "url": "https://www.gov.uk/government/statistics/community-life-survey-202425-annual-publication/community-life-survey-202425-civic-engagement-and-social-action",
+        "title": "Community and Engagement Survey 2025/26 - civic engagement: report",
+        "url": "https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-civic-engagement/community-and-engagement-survey-202526-civic-engagement-report--2",
         "from": "UK Government",
-        "date": "2025-12-10"
-      },
-      {
-        "kind": "read",
-        "title": "Neighborhood associations",
-        "url": "https://www.countyhealthrankings.org/strategies-and-solutions/what-works-for-health/strategies/neighborhood-associations",
-        "from": "County Health Rankings & Roadmaps"
+        "date": "2026-07-31"
       },
       {
         "kind": "video",
         "title": "The antidote to apathy",
         "url": "https://www.ted.com/talks/dave_meslin_the_antidote_to_apathy",
         "from": "TED",
-        "date": "2011-04-12"
+        "date": "2010-10"
       },
       {
         "kind": "opinion",
-        "title": "Building a better residents association",
+        "title": "LORINC: Building a better residents association",
         "url": "https://spacing.ca/toronto/2020/09/15/lorinc-building-a-better-residents-association/",
         "from": "Spacing Toronto",
         "date": "2020-09-15"
@@ -140,10 +381,10 @@
   },
   "local-decisions-9": {
     "about": "Experts such as scientists, doctors and planners advise governments and the public. Often the advice goes one way, from them to everybody else. Listening means asking first what people see, need and worry about, and letting that shape the advice.",
-    "origin": "In 1985, a report by Britain’s Royal Society led scientists there to do more to explain their work to the public.[1] Many researchers have since turned away from the idea that people only lack facts. They call for a real conversation, or for including people in the science itself.[1]",
+    "origin": "In 1985 a report by Britain’s Royal Society encouraged scientists to explain their work to the public.[1] Some researchers argued that giving people more facts only went so far.[1] They called for conversations with the public and a role for ordinary people in research.[1]",
     "agree": "People know things about their own lives that no study shows. Advice that ignores them often fails, because it does not fit or nobody trusts it. Listening also helps experts to notice their own mistakes.",
     "disagree": "We ask experts because they know what most of us do not. Facts do not change with opinions, and in an emergency there is no time for long talks. If experts try to please everybody, their advice gets worse.",
-    "facts": "In a US survey in 2024, 48% said that public opinion should play an important role in policy on scientific issues.[2] 51% said no, because the issues are too complex for the average person.[2] In Flint, Michigan, residents complained about their water, but officials denied a serious problem for months. It contained lead.[3] The OECD counted 733 citizens’ assemblies, where ordinary people discuss an issue and give advice, from 1979 to 2023.[4]",
+    "facts": "A 2024 Pew survey found that 48% of US adults wanted public opinion to play a big part in decisions about science policy.[2] 51% said it should play no major part because most people would find the issues too hard to understand.[2] In Flint, Michigan, residents raised concerns about their tap water in 2014.[3] In 2015 they worked with Virginia Tech researchers to test it for lead.[3]",
     "links": [
       {
         "kind": "wiki",
@@ -160,23 +401,24 @@
       },
       {
         "kind": "news",
-        "title": "Lead-Laced Water In Flint: A Step-By-Step Look At The Makings Of A Crisis",
-        "url": "https://www.npr.org/sections/thetwo-way/2016/04/20/465545378/lead-laced-water-in-flint-a-step-by-step-look-at-the-makings-of-a-crisis",
-        "from": "NPR",
-        "date": "2016-04-20"
+        "title": "Retapping trust, starting with Flint",
+        "url": "https://eng.vt.edu/magazine/stories/winter-2017/flint.html",
+        "from": "Virginia Tech",
+        "date": "2017-11-27"
       },
       {
-        "kind": "wiki",
-        "title": "Citizens’ assembly",
-        "url": "https://en.wikipedia.org/wiki/Citizens'_assembly",
-        "from": "Wikipedia"
+        "kind": "data",
+        "title": "6.3. Citizen participation and deliberation",
+        "url": "https://www.oecd.org/en/publications/government-at-a-glance-2025_0efd0bcd-en/full-report/citizen-participation-and-deliberation_52b90285.html",
+        "from": "OECD",
+        "date": "2025-06-19"
       },
       {
         "kind": "video",
         "title": "Want to help someone? Shut up and listen!",
         "url": "https://www.ted.com/talks/ernesto_sirolli_want_to_help_someone_shut_up_and_listen",
         "from": "TED",
-        "date": "2012-11-26"
+        "date": "2012-09"
       },
       {
         "kind": "data",
@@ -189,10 +431,10 @@
   },
   "local-decisions-10": {
     "about": "Countries share out the work of government differently. In some, towns run schools, job centers and care for the old. In others, the capital decides nearly everything. Moving tasks and money from the nation to regions and towns is called decentralization.",
-    "origin": "In 1931, Pope Pius XI wrote that a higher body should not take over what a smaller one can do itself.[1] This idea is called subsidiarity. In 1985, it went into a European treaty on local self-government, which all 46 countries of the Council of Europe have joined.[2]",
+    "origin": "In 1931, Pope Pius XI wrote that a higher body should not take over what a smaller one can do itself.[1] This idea is called subsidiarity.[2] In 1985, it went into a European treaty on local self-government, which all 46 countries of the Council of Europe have joined.[2]",
     "agree": "A town hall is closer to the people it serves. It sees what is needed, can try things out, and is easier to hold to account than a distant ministry. If an idea fails, it fails in one town and not in the whole country.",
     "disagree": "Small towns often lack the money and the staff for big tasks. Rich places would offer good schools and care, and poor ones would fall behind. What you get should not depend on your address, and some problems do not stop at the town line.",
-    "facts": "In 2020, regions and towns did 61.4% of public spending in Denmark.[3] The average in the OECD, a club of mostly rich countries, was 36.6%.[3] In Greece, it was 6.6%.[4] Evidence on the results is mixed. One study across countries tied more local spending to less corruption.[5] Another found more corruption where there are more layers of government.[6] In 2026, a new law in England set out which powers regional mayors get.[7]",
+    "facts": "In 2020, towns and regions handled 61.4% of public spending in Denmark,[3] compared with 6.6% in Greece.[4] A 2002 study across countries linked a larger local share of spending to less corruption.[5] Another study found more corruption where government had more layers.[6] A 2026 law in England gave regional mayors the job of making plans to grow the local economy.[7]",
     "links": [
       {
         "kind": "read",
@@ -223,10 +465,10 @@
       },
       {
         "kind": "study",
-        "title": "Decentralization and Corruption (Open Knowledge Repository)",
-        "url": "https://openknowledge.worldbank.org/handle/10986/19852",
-        "from": "World Bank",
-        "date": "2000"
+        "title": "Decentralization and corruption: evidence across countries",
+        "url": "https://ideas.repec.org/a/eee/pubeco/v83y2002i3p325-345.html",
+        "from": "Journal of Public Economics",
+        "date": "2002-03"
       },
       {
         "kind": "wiki",
@@ -235,11 +477,11 @@
         "from": "Wikipedia"
       },
       {
-        "kind": "read",
-        "title": "Regional mayors",
-        "url": "https://www.instituteforgovernment.org.uk/explainer/regional-mayors-devolution",
-        "from": "Institute for Government",
-        "date": "2026-08"
+        "kind": "law",
+        "title": "English Devolution And Community Empowerment Act 2026",
+        "url": "https://www.legislation.gov.uk/ukpga/2026/23/notes/division/2/index.htm",
+        "from": "UK Parliament",
+        "date": "2026-04-29"
       }
     ]
   }
