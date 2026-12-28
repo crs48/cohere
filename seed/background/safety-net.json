@@ -1,0 +1,437 @@
+{
+  "safety-net-1": {
+    "about": "Someone can love a part-time job and still depend on the paycheck. The question is whether they could quit tomorrow and still keep their home, buy food and pay for heat.",
+    "origin": "In 1908 people crowded into UK post offices for pension forms.[2] You had to be at least 70 to qualify, but some applicants could say only that they were between 70 and 80.[2] The law offered up to five shillings a week.[2] It could exclude people judged to have made a habit of avoiding work when able.[2]",
+    "agree": "After a lifetime of work and caring for others, people should be able to rest without risking eviction. Nobody should have to prove they are too frail to lift boxes or stand behind a counter all day.",
+    "disagree": "A healthy retiree may be able to cover a shortfall with a few hours of work. Before asking a younger worker struggling with rent to pay more in taxes, I’d give priority to people of any age who can’t work.",
+    "facts": "In a 2022 Statistics Canada survey, 4% of people aged 75 and older were working.[1] Of the whole age group, 3% worked mainly by necessity and 1% by choice.[1] The question didn’t ask which expenses they had to cover.[1] For the 2026 to 2027 tax year, eligible UK residents aged 80 or older could get their basic state pension topped up to £110.75 a week.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Employment by choice and necessity among Canadian-born and immigrant seniors",
+        "url": "https://www150.statcan.gc.ca/n1/pub/36-28-0001/2024004/article/00002-eng.htm",
+        "from": "Statistics Canada",
+        "date": "2024-04-24"
+      },
+      {
+        "kind": "read",
+        "title": "Old Age Pensions Act 1908",
+        "url": "https://researchbriefings.files.parliament.uk/documents/SN04817/SN04817.pdf",
+        "from": "House of Commons Library",
+        "date": "2008-08-12"
+      },
+      {
+        "kind": "law",
+        "title": "Over 80 pension",
+        "url": "https://www.gov.uk/over-80-pension/print",
+        "from": "UK Government"
+      },
+      {
+        "kind": "read",
+        "title": "What do you need to know about the triple lock?",
+        "url": "https://ifs.org.uk/articles/what-do-you-need-know-about-triple-lock",
+        "from": "Institute for Fiscal Studies",
+        "date": "2026-09-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Old Age Pensions Act 1908",
+        "url": "https://en.wikipedia.org/wiki/Old_Age_Pensions_Act_1908",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Affording America: Why one Texas grandmother can’t retire",
+        "url": "https://www.youtube.com/watch?v=Hx9V5TYVMzU",
+        "from": "NBC News",
+        "date": "2026-10-20"
+      },
+      {
+        "kind": "post",
+        "title": "Steve Webb favors continued state pension rises because private savings fall short",
+        "url": "https://bsky.app/profile/stevewebb1.bsky.social/post/3mmo5c2cbu22m",
+        "from": "Steve Webb on Bluesky",
+        "date": "2026-05-25"
+      }
+    ]
+  },
+  "safety-net-2": {
+    "about": "Someone getting help with rent might volunteer at a food bank or care for a parent at home. What counts as giving back matters, and so does whether it’s a duty to your neighbors or a condition for getting help.",
+    "origin": "In Britain, the 1834 Poor Law meant some people had to leave home and move into a workhouse to get help.[4] They might spend hours breaking stones in return for food and shelter.[4] In 1997 Australian Prime Minister John Howard proposed that young job seekers work on community projects in return for benefits.[5]",
+    "agree": "The neighbor who helps pay for my groceries through her taxes may be barely getting by herself. If I have time to deliver meals to people who can’t leave home, it’s only fair to do my share.",
+    "disagree": "I’d bring a hungry neighbor dinner without asking what he’d done to earn it. Someone trying to get back on his feet may need every spare hour to find a job or a place to live.",
+    "facts": "A 2023 review found that US cash aid programs with mandatory job services often raised employment briefly.[1] Few studies could separate the effects of the services and the rule.[1] In Arkansas a 2018 work rule for Medicaid health insurance was tied to less coverage but no rise in employment.[3] Under a 2026 federal rule, some adults can meet a 2027 Medicaid work requirement with 80 hours of community service a month.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "What Does MDRC’s Research Really Say About Work Requirements?",
+        "url": "https://www.mdrc.org/work/publications/what-does-mdrcs-research-really-say-about-work-requirements",
+        "from": "MDRC",
+        "date": "2023-06"
+      },
+      {
+        "kind": "law",
+        "title": "CMS Announces a Hold Harmless Period to Strengthen Medicaid Work Requirement Systems and Improve Beneficiary Experience",
+        "url": "https://www.cms.gov/newsroom/press-releases/cms-announces-hold-harmless-period-strengthen-medicaid-work-requirement-systems-improve-beneficiary",
+        "from": "Centers for Medicare & Medicaid Services",
+        "date": "2026-11-13"
+      },
+      {
+        "kind": "news",
+        "title": "Coverage losses, substantial confusion in Arkansas following implementation of Medicaid work requirements",
+        "url": "https://hsph.harvard.edu/news/coverage-losses-substantial-confusion-in-arkansas-following-implementation-of-medicaid-work-requirements/",
+        "from": "Harvard Chan School of Public Health",
+        "date": "2019-06-19"
+      },
+      {
+        "kind": "read",
+        "title": "1834 Poor Law",
+        "url": "https://cdn.nationalarchives.gov.uk/documents/education/poor-law.pdf",
+        "from": "The National Archives"
+      },
+      {
+        "kind": "read",
+        "title": "Transcript 10266",
+        "url": "https://pmtranscripts.pmc.gov.au/release/transcript-10266",
+        "from": "John Howard",
+        "date": "1997-03-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Workfare",
+        "url": "https://en.wikipedia.org/wiki/Workfare",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Looming changes to Medicaid work requirements spark concern with patients and caregivers",
+        "url": "https://www.youtube.com/watch?v=aHoxLpMZGx8",
+        "from": "NBC News",
+        "date": "2026-09-28"
+      }
+    ]
+  },
+  "safety-net-3": {
+    "about": "A car breaks down and the owner falls behind on rent. You might ask what went wrong with the car, whether the owner had money set aside for repairs or whether there was ever enough left over to save.",
+    "origin": "In 1901 Seebohm Rowntree published a study of poverty in York, England.[2] He distinguished families too poor to buy the basics from those who spent some of that money elsewhere.[3] His budget for the basics left nothing for a bus ride, a newspaper or giving money to a neighbor.[4]",
+    "agree": "You can pick a steady job and still see the factory close. You can save for years and lose it all to a long illness. It’s easy to spot a better choice once you know how things turned out.",
+    "disagree": "We can’t predict which bill will land on the doorstep, but we know something will break. When there’s room to save, taking on a big monthly payment instead can turn a repair into a crisis.",
+    "facts": "A 2025 US Federal Reserve survey asked about unpaid bills, too little food and skipping medical care because of cost.[1] At least one hardship affected 41% of adults with a major unexpected expense in the past year and 28% of those without one.[1] A 2021 paper found that offering free savings accounts helped small business owners in Chile cut back less when income fell.[5] Neither study tells us how often luck mattered more than choices.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Economic Hardships",
+        "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-economic-hardships.htm",
+        "from": "Federal Reserve",
+        "date": "2026-05-26"
+      },
+      {
+        "kind": "wiki",
+        "title": "Poverty, A Study of Town Life",
+        "url": "https://en.wikipedia.org/wiki/Poverty,_A_Study_of_Town_Life",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Seebohm Rowntree and Industrial Welfare",
+        "url": "https://www.rowntreesociety.org.uk/project/seebohm-rowntree-and-industrial-welfare/",
+        "from": "The Rowntree Society"
+      },
+      {
+        "kind": "read",
+        "title": "Poverty in York",
+        "url": "https://www.rowntreesociety.org.uk/a-to-z/poverty-in-york/",
+        "from": "The Rowntree Society"
+      },
+      {
+        "kind": "study",
+        "title": "Savings Accounts to Borrow Less: Experimental Evidence from Chile",
+        "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/Saving_Accounts_Borrow.pdf",
+        "from": "Abdul Latif Jameel Poverty Action Lab",
+        "date": "2021-09"
+      },
+      {
+        "kind": "study",
+        "title": "Measuring income instability in the US labor market",
+        "url": "https://www.brookings.edu/articles/measuring-income-instability-in-the-us-labor-market/",
+        "from": "Brookings Institution",
+        "date": "2026-12-10"
+      },
+      {
+        "kind": "video",
+        "title": "Why we make bad financial choices -- even when we know better",
+        "url": "https://www.ted.com/talks/wendy_de_la_rosa_why_we_make_bad_financial_choices_even_when_we_know_better",
+        "from": "TED",
+        "date": "2021-01"
+      }
+    ]
+  },
+  "safety-net-4": {
+    "about": "If I’m short on rent, asking a friend for help means telling them something about my finances. Even if I can pay it all back next week, I can’t take back what I’ve told them.",
+    "origin": "Shakespeare’s Hamlet dates to between 1599 and 1601.[3] Just as Laertes is about to set sail, his father Polonius tells him to avoid borrowing and lending.[2] A lender risks losing a friend along with the money, he warns, and a borrower can get out of the habit of saving.[2]",
+    "agree": "My friend might say yes out of loyalty even if money is tight at home. I’d hate to make them choose between turning me down and going without something they need.",
+    "disagree": "I’d want a friend to tell me if they were in trouble. A small loan could spare them a late fee and a bigger bill next month. They deserve the same chance to help me.",
+    "facts": "In an experiment reported in 2018, 293 US adults considered a shopping trip with a forgotten wallet.[1] They were more willing to lend a close friend money than to ask for a loan.[1] A study published online in 2025 drew on interviews with 16 low-income Wisconsin residents in debt.[4] They saw advantages in borrowing from friends or family over going to a bank, but worried about damaging those relationships.[4]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Why friends give but do not want to receive money",
+        "url": "https://cepr.org/voxeu/columns/why-friends-give-do-not-want-receive-money",
+        "from": "VoxEU",
+        "date": "2018-09-23"
+      },
+      {
+        "kind": "read",
+        "title": "Hamlet - Act 1, scene 3",
+        "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/3/",
+        "from": "Folger Shakespeare Library"
+      },
+      {
+        "kind": "wiki",
+        "title": "Hamlet",
+        "url": "https://en.wikipedia.org/wiki/Hamlet",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "“First phone call is usually family”: Informal Borrowing Among Low-Income Debtors",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099235/",
+        "from": "Journal of Marriage and Family",
+        "date": "2025-06-23"
+      },
+      {
+        "kind": "read",
+        "title": "Borrowing money from or lending to friends or people you know",
+        "url": "https://www.moneyhelper.org.uk/en/everyday-money/credit/should-you-borrow-from-family-or-friends",
+        "from": "MoneyHelper"
+      },
+      {
+        "kind": "video",
+        "title": "You need $500. How should you get it?",
+        "url": "https://www.youtube.com/watch?v=hNQk4325W9w",
+        "from": "Vox",
+        "date": "2024-04-26"
+      }
+    ]
+  },
+  "safety-net-5": {
+    "about": "If you lose your job and rent is due, a relative might lend you money or offer a spare room. The question is whether they should be expected to help first, even if you qualify for public aid.",
+    "origin": "A 1601 law in England and Wales made parishes tax property holders to help older people in need.[2][3] Parents, grandparents and children who could afford it also had to help.[2] In 1776 a widow’s son told a Dorset justice he felt bound to help his mother if he could without leaving his own family short.[2]",
+    "agree": "My sister knows whether I need a place to sleep or someone to watch the kids so I can get to a job interview. She can help tonight. That leaves public money for people who have nobody to call.",
+    "disagree": "When a mill closes, several people in a family can lose their jobs together. Making relatives cover the rent first could put them behind on their own bills. Public help spreads that risk across many households.",
+    "facts": "A 2025 US Federal Reserve survey asked about money shared with friends or relatives living elsewhere in 2024 and regular unpaid care outside the immediate family over the past year.[1] Of US families, 44.2% reported giving or receiving either kind of help and 55.8% reported neither.[1] When deciding who qualified for medical aid, South Korea counted money it assumed relatives gave, even if it never came.[4][5] It dropped that rule in January 2026.[5]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Informal Support Networks in the Survey of Consumer Finances",
+        "url": "https://www.federalreserve.gov/econres/notes/feds-notes/informal-support-networks-in-the-survey-of-consumer-finances-20261009.html",
+        "from": "Federal Reserve",
+        "date": "2026-10-09"
+      },
+      {
+        "kind": "study",
+        "title": "Providing for the elderly in eighteenth-century England",
+        "url": "https://www.cambridge.org/core/journals/continuity-and-change/article/abs/providing-for-the-elderly-in-eighteenthcentury-england/61557300D5D2550FD211A9D0398C53C4",
+        "from": "Continuity and Change",
+        "date": "1998-12-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Poor Relief Act 1601",
+        "url": "https://en.wikipedia.org/wiki/Poor_Relief_Act_1601",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Medical Aid Dependent Support Cost System Abolished After 26 Years",
+        "url": "https://view.asiae.co.kr/en/article/2025120916041820660",
+        "from": "The Asia Business Daily",
+        "date": "2025-12-09"
+      },
+      {
+        "kind": "law",
+        "title": "Replies of the Republic of Korea to the list of issues in relation to its fifth periodic report",
+        "url": "https://digitallibrary.un.org/record/4135704/files/E_C.12_KOR_RQ_5-EN.pdf",
+        "from": "Republic of Korea",
+        "date": "2026-12-11"
+      },
+      {
+        "kind": "study",
+        "title": "Support from Family Does Not Replace the Social Safety Net",
+        "url": "https://poverty.ucdavis.edu/policy-brief/support-family-does-not-replace-social-safety-net",
+        "from": "UC Davis",
+        "date": "2016-05-05"
+      },
+      {
+        "kind": "video",
+        "title": "As America’s population ages, women shoulder the burden as primary caregivers",
+        "url": "https://www.youtube.com/watch?v=b1FsOnhIe-c",
+        "from": "PBS NewsHour",
+        "date": "2024-03-30"
+      }
+    ]
+  },
+  "safety-net-6": {
+    "about": "A government could pay only people who can’t afford food and rent.[1] A universal basic income goes to everyone but may cover only part of the bills.[1] In 2025 the Marshall Islands introduced payments of about US$200 a quarter for each resident citizen.[5]",
+    "origin": "In 1797 Thomas Spence published The Rights of Infants.[1][3] He imagined women in each parish collecting rent on houses and land.[3] After paying for public services, they would divide the rest equally every quarter, with a full share even for a newborn.[3]",
+    "agree": "Caring for a parent with dementia can take all day and pay nothing. A secure income would let you do that work, or leave a dangerous job without wondering how you’ll feed your family.",
+    "disagree": "A nurse working nights would help pay the bills of someone who could work but chose not to. With a limited budget, people who can’t earn a living should come first.",
+    "facts": "In 2016 Swiss voters rejected a basic income plan that left the amount open.[4] A study published in 2026 compared people on low incomes in Texas and Illinois randomly assigned to get $1,000 or $50 a month for three years.[2] On average, the larger payments cut paid work by an hour or two a week and improved reported well-being only in the first year.[2] The trial didn’t test a permanent income large enough for everyone to live on.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Universal basic income",
+        "url": "https://en.wikipedia.org/wiki/Universal_basic_income",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "The Employment Effects of a Guaranteed Income: Experimental Evidence from Two U.S. States",
+        "url": "https://academic.oup.com/qje/advance-article/doi/10.1093/qje/qjag042/8761769",
+        "from": "The Quarterly Journal of Economics",
+        "date": "2026-08-14"
+      },
+      {
+        "kind": "read",
+        "title": "The Rights of Infants",
+        "url": "https://www.marxists.org/history/england/britdem/people/spence/infants/infants.htm",
+        "from": "Thomas Spence",
+        "date": "1797"
+      },
+      {
+        "kind": "news",
+        "title": "Basic income plan clearly rejected by Swiss voters",
+        "url": "https://www.swissinfo.ch/eng/archive-democracy/vote-june-6_basic-income-plan-awaits-voters-verdict/42200378",
+        "from": "SWI swissinfo.ch",
+        "date": "2016-06-05"
+      },
+      {
+        "kind": "news",
+        "title": "The Marshall Islands’ experiment with a universal basic income",
+        "url": "https://www.lowyinstitute.org/the-interpreter/marshall-islands-experiment-universal-basic-income",
+        "from": "Lowy Institute",
+        "date": "2025-12-08"
+      },
+      {
+        "kind": "video",
+        "title": "Universal Basic Income Explained – Free Money for Everybody? UBI",
+        "url": "https://www.youtube.com/watch?v=kl39KHS07Xc",
+        "from": "Kurzgesagt – In a Nutshell",
+        "date": "2017-12-07"
+      }
+    ]
+  },
+  "safety-net-7": {
+    "about": "Imagine a neighbor who wants to earn a living fixing bicycles. The same money could pay for lessons at a repair shop or go straight to the neighbor. What helps most might depend on whether they lack practice, tools or both.",
+    "origin": "Anne Isabella Thackeray Ritchie’s novel Mrs. Dymond ran in London and Boston magazines in 1885.[3] A character suggests teaching a man to fish because a gift of fish leaves him hungry again in an hour.[3] In 1961 an Illinois newspaper printed a version in which the lesson feeds him for life.[3]",
+    "agree": "A patient teacher can spot mistakes I’d never catch on my own. Once I can do the work well, I can earn money from it again and again, and even teach someone else.",
+    "disagree": "I know what’s holding me back. I may already have the skills and need a set of tools or bus fare to get to work. If lessons would help, I can spend the money on those.",
+    "facts": "A trial in Rwanda reported in 2022 compared job training and cash grants among 1,848 young people interested in training.[1] At a check 18 months into the trial, cash had raised incomes more than training at the same cost.[1] Training did more to improve scores on a business knowledge test.[1] A 2026 paper found that three and a half years after the aid, both options helped people run businesses, but estimated hourly pay was low.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Using household grants to benchmark the cost effectiveness of a USAID workforce readiness program",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0304387822000451",
+        "from": "Journal of Development Economics",
+        "date": "2022-06"
+      },
+      {
+        "kind": "study",
+        "title": "Skills and Liquidity Barriers to Youth Employment: Medium-Term Evidence from a Cash Benchmarking Experiment in Rwanda",
+        "url": "https://ideas.repec.org/a/uwp/jhriss/v61y2026i2p524-571.html",
+        "from": "Journal of Human Resources",
+        "date": "2026"
+      },
+      {
+        "kind": "read",
+        "title": "Quote Origin: Give a Man a Fish, and You Feed Him for a Day. Teach a Man To Fish, and You Feed Him for a Lifetime",
+        "url": "https://quoteinvestigator.com/2015/08/28/fish/",
+        "from": "Quote Investigator",
+        "date": "2015-08-28"
+      },
+      {
+        "kind": "news",
+        "title": "The Value of Vocation",
+        "url": "https://www.imf.org/en/publications/fandd/issues/2025/03/the-value-of-vocation-maria-petrakis",
+        "from": "Finance & Development",
+        "date": "2025-03-03"
+      },
+      {
+        "kind": "news",
+        "title": "Cash Transfers More Effective than Workforce Training in Improving Lives of Rwandans",
+        "url": "https://today.ucsd.edu/story/cash-transfers-more-effective-than-workforce-training-in-improving-lives-of-rwandans",
+        "from": "UC San Diego",
+        "date": "2022-07-27"
+      },
+      {
+        "kind": "wiki",
+        "title": "Cash transfer",
+        "url": "https://en.wikipedia.org/wiki/Cash_transfer",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "To end extreme poverty, give cash — not advice",
+        "url": "https://www.ted.com/talks/rory_stewart_to_end_extreme_poverty_give_cash_not_advice",
+        "from": "Rory Stewart on TED",
+        "date": "2024-04"
+      }
+    ]
+  },
+  "safety-net-8": {
+    "about": "A family short on rent may have trouble proving what they earn. A strict check can catch a lie or shut out someone who lost a pay stub. The choice is which mistake to risk when time is short.",
+    "origin": "In the Netherlands a missing signature could cost a parent a year’s child care benefits.[2] In October 2019 the Council of State ended that approach.[3] In 2021 the Dutch government resigned over false fraud accusations against thousands of families.[2] By February 2026 officials had recognized over 43,000 parents as victims.[7]",
+    "agree": "A few wasted payments can be spread across the whole tax bill. A family wrongly refused help bears the cost alone. Once they’ve lost their home, a successful appeal won’t get it back.",
+    "disagree": "If the money runs out, every false claim can mean a longer wait for someone just as desperate. People who see others getting away with cheating may stop voting to fund help for anyone.",
+    "facts": "In the 2016 British Social Attitudes survey, 32% put helping people claim what they were owed first.[1] Stopping claims from people who didn’t qualify came first for 55%, while 11% didn’t know and 2% declined to answer.[1] For the financial year ending in 2026, Britain estimated that fraud accounted for overpayments worth 2.2% of benefit spending.[4] Mistakes by claimants accounted for 0.6% and by officials for 0.4%.[4]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "British Social Attitudes: Fraud and Error in Welfare Benefits, 2016-2022",
+        "url": "https://assets.publishing.service.gov.uk/media/653262db0b5392000da92acd/british-social-attitudes-survey-fraud-error-2016-2022.pdf",
+        "from": "Department for Work and Pensions",
+        "date": "2023-10-31"
+      },
+      {
+        "kind": "news",
+        "title": "Dutch government collapses in fall out from child benefit scandal",
+        "url": "https://www.dutchnews.nl/2021/01/dutch-government-collapses-in-fall-out-from-child-benefit-scandal/",
+        "from": "Dutch News",
+        "date": "2021-01-15"
+      },
+      {
+        "kind": "read",
+        "title": "The exhibition texts in English",
+        "url": "https://www.bdmuseum.nl/en/the-exhibition-texts-in-english-2/",
+        "from": "Belasting & Douane Museum"
+      },
+      {
+        "kind": "data",
+        "title": "Fraud and error in the benefit system: Financial Year Ending (FYE) 2026 estimates",
+        "url": "https://www.gov.uk/government/statistics/fraud-and-error-in-the-benefit-system-financial-year-ending-fye-2026-estimates/fraud-and-error-in-the-benefit-system-financial-year-ending-fye-2026-estimates",
+        "from": "Department for Work and Pensions",
+        "date": "2026-05-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Dutch childcare benefits scandal",
+        "url": "https://en.wikipedia.org/wiki/Dutch_childcare_benefits_scandal",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Dutch government resigns amid child welfare benefits scandal",
+        "url": "https://www.youtube.com/watch?v=2VB4bYmw2xE",
+        "from": "euronews",
+        "date": "2021-01-15"
+      },
+      {
+        "kind": "news",
+        "title": "Alle gedupeerde ouders hebben de integrale beoordeling doorlopen",
+        "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/02/12/alle-gedupeerde-ouders-hebben-de-integrale-beoordeling-doorlopen",
+        "from": "Government of the Netherlands",
+        "date": "2026-02-12"
+      }
+    ]
+  }
+}
