@@ -1,0 +1,281 @@
+{
+  "compete-cooperate-1": {
+    "about": "Everyone wants the broken bridge fixed. If you put up money and nobody follows, you’re out of pocket and still stuck on the wrong bank. If everyone waits, nothing gets built.",
+    "origin": "In his 1965 book The Logic of Collective Action, Mancur Olson asked why even large groups can struggle to get what they want together.[2] Each member has a reason to let the others pay.[2]",
+    "agree": "Someone has to take the risk. Even good friends may look at an empty collection box and think nobody else cares. A few early gifts can change everyone’s mind about what’s possible.",
+    "disagree": "Sometimes the collection box stays empty because people really do want different things. A generous first gift won’t persuade a village to build a bridge if half the residents would rather fix the school.",
+    "facts": "In a 2018 experiment with 130 Chinese college students, people cooperated more when a leader set an example.[3] In a 2026 study across 125 countries, about two thirds chose to cooperate in a game.[1] People generally underestimated how willing others were to cooperate.[1] Giving them information that corrected this mistake increased cooperation.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Homo cooperans: Understanding the nature of human cooperation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42241536/",
+        "from": "Science",
+        "date": "2026-06-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "The Logic of Collective Action",
+        "url": "https://en.wikipedia.org/wiki/The_Logic_of_Collective_Action",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "The Integrative Effects of Leading by Example and Follower Traits in Public Goods Game: A Multilevel Study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30245661/",
+        "from": "Frontiers in Psychology",
+        "date": "2018-09-07"
+      },
+      {
+        "kind": "video",
+        "title": "Juan Camilo Cárdenas: Cooperative behaviour in experiments",
+        "url": "https://www.youtube.com/watch?v=BqEOGDX766Q",
+        "from": "CORE Econ",
+        "date": "2015-02-13"
+      }
+    ]
+  },
+  "compete-cooperate-2": {
+    "about": "If a steel mill pays to cut its smoke, customers may switch to cheaper steel from a dirtier mill. The same rule for both could let the cleaner mill keep those customers.",
+    "origin": "The European Union adopted a charge on the carbon pollution behind certain imports in 2023.[1] It wanted to stop firms from escaping pollution costs by moving production abroad.[1]",
+    "agree": "A boss may want to give workers a safer factory and still fear losing orders to a rival who skips the repairs. A rule that inspectors enforce takes that threat off the table.",
+    "disagree": "A rule on paper can cost honest firms dearly while cheats still win the orders. Buyers who can tell how things are made can reward companies that go further than the minimum.",
+    "facts": "The EU started applying the carbon charge in January 2026.[1] On goods such as steel and cement, importers must cover the gap between the carbon price abroad and the one EU producers face.[1] In December 2026, EU negotiators reached a provisional deal to cover more goods made from iron, steel or aluminum.[2] The deal still needed formal approval.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Carbon border adjustment mechanism",
+        "url": "https://www.consilium.europa.eu/en/policies/carbon-border-adjustment-mechanism/",
+        "from": "Council of the European Union",
+        "date": "2026-12-01"
+      },
+      {
+        "kind": "news",
+        "title": "EU agrees to expand and strengthen carbon emissions border levy",
+        "url": "https://www.reuters.com/business/energy/eu-council-parliament-reach-provisional-deal-strengthen-carbon-emissions-scheme-2026-12-01/",
+        "from": "Reuters",
+        "date": "2026-12-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Carbon leakage",
+        "url": "https://en.wikipedia.org/wiki/Carbon_leakage",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "European Parliament on closing gaps in the carbon charge on imports",
+        "url": "https://bsky.app/profile/europarl.europa.eu/post/3mvkphcypjc2l",
+        "from": "European Parliament on Bluesky",
+        "date": "2026-09-15"
+      }
+    ]
+  },
+  "compete-cooperate-3": {
+    "about": "A country can attract factories with skilled workers or cheap power. It can also let factories hire children or dump waste. Countries could agree to rule out certain ways of winning orders.",
+    "origin": "The 1919 Treaty of Versailles said that poor treatment of workers in any country held back improvements elsewhere.[3] In 1996, world trade ministers backed basic labor standards and warned against using them to keep out cheaper imports.[2]",
+    "agree": "A country that bans child labor should be able to count on its neighbors doing the same. Otherwise the jobs can move across the border and children there still pay the price.",
+    "disagree": "Rich countries can write a rule their own firms already meet and call it a basic standard. Poorer rivals may need years to afford the same equipment, and lost orders can put it further out of reach.",
+    "facts": "In October 2026, the International Labour Organization said about a third of trade agreements reported to the World Trade Organization included labor rules.[1] About 70% of those referred to the labor body’s basic principles and rights at work.[1] Countries can also sign up separately. In August 2026, Nepal formally backed international rules on workplace inspections and forced labor.[4]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Trade should reinforce the international labour standards system, ILO tells conference",
+        "url": "https://www.ilo.org/resource/news/trade-should-reinforce-international-labour-standards-system-ilo-tells",
+        "from": "International Labour Organization",
+        "date": "2026-10-16"
+      },
+      {
+        "kind": "law",
+        "title": "Singapore Ministerial Declaration",
+        "url": "https://www.wto.org/english/news_e/pres96_e/wtodec.htm",
+        "from": "World Trade Organization",
+        "date": "1996-12-13"
+      },
+      {
+        "kind": "law",
+        "title": "Official Bulletin, Volume I, April 1919–August 1920",
+        "url": "https://www.ilo.org/media/47361/download",
+        "from": "International Labour Office",
+        "date": "1923"
+      },
+      {
+        "kind": "news",
+        "title": "Nepal ratifies key ILO instruments on labour inspection and forced labour",
+        "url": "https://www.ilo.org/resource/news/nepal-ratifies-key-ilo-instruments-labour-inspection-and-forced-labour",
+        "from": "International Labour Organization",
+        "date": "2026-08-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "International labour law",
+        "url": "https://en.wikipedia.org/wiki/International_labour_law",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "International Labour Standards - What are they?",
+        "url": "https://www.youtube.com/watch?v=OazSpw9pXYc",
+        "from": "International Labour Organization",
+        "date": "2026-02-22"
+      }
+    ]
+  },
+  "compete-cooperate-4": {
+    "about": "If a stranger drops a glove, you might pick it up before you’ve even thought about it. Is that impulse something we start out with, or a habit we learn from the people around us?",
+    "origin": "In his 1902 book Mutual Aid, Peter Kropotkin argued that helping each other had given humans and other species a better chance of survival.[3]",
+    "agree": "A child can spot that someone needs a hand long before they can explain why kindness matters. The small favors we do without thinking are easy to overlook precisely because they feel so ordinary.",
+    "disagree": "Children watch adults and get encouragement from birth. Even a very early act of kindness could be learned, and it’s easier to lend a hand when it costs almost nothing.",
+    "facts": "A 2006 study found that children as young as 18 months readily helped people with a range of tasks.[2] In a study published online in 2024, 48 Canadian toddlers helped more often when the job was easier.[1] A 2026 study of 336 children across six cultures in Africa, Europe and Latin America found that children helped others their own age in all six groups.[5]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Toddlers’ Helping Behavior Is Affected by the Effortful Costs Associated With Helping Others",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1111/desc.13569",
+        "from": "Developmental Science",
+        "date": "2024-10-07"
+      },
+      {
+        "kind": "study",
+        "title": "Altruistic helping in human infants and young chimpanzees",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16513986/",
+        "from": "Science",
+        "date": "2006-03-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Mutual Aid: A Factor of Evolution",
+        "url": "https://en.wikipedia.org/wiki/Mutual_Aid%3A_A_Factor_of_Evolution",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Cary Lecture Series - What Children Teach Us About Altruism - 11/16/2024",
+        "url": "https://www.youtube.com/watch?v=EFINN2GZbT0",
+        "from": "LexMedia",
+        "date": "2024-11-19"
+      },
+      {
+        "kind": "study",
+        "title": "Children from six cultures reliably help their peers—but in different ways",
+        "url": "https://pure.port.ac.uk/ws/portalfiles/portal/127070986/Children-from-six-cultures-reliably-help-their-peers.pdf",
+        "from": "PNAS",
+        "date": "2026-10-02"
+      }
+    ]
+  },
+  "compete-cooperate-5": {
+    "about": "Companies compete for customers. Countries compete for things like the factory that makes the cars. A buyer may get a bargain from both contests while taxpayers help pay for the factory.",
+    "origin": "In The Wealth of Nations, published in 1776, Adam Smith explored how people pursuing their own interests in competition with others could make a country richer.[3]",
+    "agree": "A rival who could take your customers gives you a reason to invent a better car or cut the price. A town that wants the factory has a reason to improve its schools and roads.",
+    "disagree": "You can beat a rival by wearing out workers or cutting corners on safety. Governments can bid against each other until the winning town has paid more for the jobs than they’re worth.",
+    "facts": "A 2002 study of British firms found a middle ground.[1] Judging by patents, firms seemed to innovate most when competition was neither very weak nor very strong.[1] In China in 2025, nearly 70% of battery electric cars sold were cheaper than comparable fuel cars before incentives.[2] The International Energy Agency also reported in 2026 that fierce competition was squeezing carmakers’ profits in China.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Competition and Innovation: An Inverted U Relationship",
+        "url": "https://www.nber.org/papers/w9269",
+        "from": "National Bureau of Economic Research",
+        "date": "2002-10"
+      },
+      {
+        "kind": "study",
+        "title": "Global EV Outlook 2026: Growing sales amid an energy crisis",
+        "url": "https://www.iea.org/files/857aa690-2a43-453f-9f12-147cc8f0a1dd/GlobalEVOutlook2026.pdf",
+        "from": "International Energy Agency",
+        "date": "2026-05-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "Adam Smith",
+        "url": "https://en.wikipedia.org/wiki/Adam_Smith",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "EV price wars: BYD cuts follow Tesla incentives | REUTERS",
+        "url": "https://www.youtube.com/watch?v=0u6-8SZep6I",
+        "from": "Reuters",
+        "date": "2024-03-04"
+      }
+    ]
+  },
+  "compete-cooperate-6": {
+    "about": "A country can stop its own factories from releasing a gas that harms the whole atmosphere. It can’t stop the gas drifting in from elsewhere. How much can it achieve before other countries join in?",
+    "origin": "In 1987, countries agreed in Montreal to phase out chemicals that damage the ozone layer, which shields us from harmful sunlight.[2] They gave poorer countries a different timetable.[2]",
+    "agree": "No country controls the air or the open sea. A few large polluters can undo years of work elsewhere. A deal lets each country see what others will do and plan its own share.",
+    "disagree": "A country can start by making a cleaner product cheap enough for the rest of the world to buy. Waiting for a deal gives the least willing government a say in how fast everyone moves.",
+    "facts": "Every country joined the Montreal treaty.[2] In September 2026, the World Meteorological Organization reported that the ozone layer had been recovering since 2000 as chemicals once used in fridges were phased out.[1] The hole over Antarctica still varies sharply from year to year.[3] It was unusually large in 2026 before closing in December.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "WMO bulletin shows successes and challenges in ozone layer recovery",
+        "url": "https://wmo.int/media/news/wmo-bulletin-shows-successes-and-challenges-ozone-layer-recovery",
+        "from": "World Meteorological Organization",
+        "date": "2026-09-16"
+      },
+      {
+        "kind": "read",
+        "title": "About Montreal Protocol",
+        "url": "https://www.unep.org/ozonaction/index.php/who-we-are/about-montreal-protocol",
+        "from": "UN Environment Programme"
+      },
+      {
+        "kind": "news",
+        "title": "Unusually large 2026 Antarctic ozone hole closes",
+        "url": "https://public.wmo.int/media/news/unusually-large-2026-antarctic-ozone-hole-closes",
+        "from": "World Meteorological Organization",
+        "date": "2026-12-14"
+      },
+      {
+        "kind": "video",
+        "title": "Whatever happened to the hole in the ozone layer? - Stephanie Honchell Smith",
+        "url": "https://www.youtube.com/watch?v=5wVJeq4mLL0",
+        "from": "TED-Ed",
+        "date": "2023-04-18"
+      },
+      {
+        "kind": "post",
+        "title": "The Ozone Secretariat on working together with the help of science",
+        "url": "https://bsky.app/profile/unepozone.bsky.social/post/3mu57bvolok26",
+        "from": "Ozone Secretariat on Bluesky",
+        "date": "2026-08-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Ozone depletion",
+        "url": "https://en.wikipedia.org/wiki/Ozone_depletion",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "compete-cooperate-7": {
+    "about": "Imagine a bank where staff lose their jobs if they miss a sales target. If a teller sells someone a loan they can’t afford, how much would change if the bank simply hired a new teller?",
+    "origin": "An English saying recorded in 1340 warned that a rotten apple spoils the fruit beside it.[2] By the 20th century people also used the phrase “a few bad apples” to suggest the rest of the group was fine.[2]",
+    "agree": "If a boss rewards sales and ignores complaints, even a decent worker has a reason to keep quiet. Change what earns a promotion and you can change what happens at every desk.",
+    "disagree": "People under the same pressure still make different choices. A manager willing to deceive customers can find ways around the best rules, and a brave colleague can stop them.",
+    "facts": "In a 1973 study, students at Princeton Theological Seminary passed someone who seemed to need help on their way to give a talk.[1] Among the 40 students whose results counted, 63% of those under little time pressure offered help, compared with 10% of those in the biggest hurry.[1] The experiment tested a particular situation and can’t tell us how much of the world’s harm comes from bad rules.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "“From Jerusalem to Jericho”: A Study of Situational and Dispositional Variables in Helping Behavior",
+        "url": "https://communities.pacificu.edu/wp-content/uploads/sites/1611/2024/04/Darley-Batson-1973.-From-jerusalem-to-jericho.pdf",
+        "from": "Darley and Batson",
+        "date": "1973-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Bad apples",
+        "url": "https://en.wikipedia.org/wiki/Bad_apples",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Bad apples, bad cases, and bad barrels: meta-analytic evidence about sources of unethical decisions at work",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20085404/",
+        "from": "Journal of Applied Psychology",
+        "date": "2010-01"
+      }
+    ]
+  }
+}

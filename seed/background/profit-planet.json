@@ -1,0 +1,317 @@
+{
+  "profit-planet-1": {
+    "about": "The price of a bottle pays for the drink and its packaging. It may leave out what the town spends clearing bottles from the river. A tax or a deposit can put some of that cost on the buyer.",
+    "origin": "In 1920 economist Arthur Pigou wrote about costs that a business could leave for others to bear.[2] A new factory might earn money for its owners while its neighbors lost daylight or suffered ill health.[2]",
+    "agree": "If the price leaves out the cleanup, a wasteful product can look like a bargain. Put the cost on the label and a maker who finds a cleaner way gets a fair chance.",
+    "disagree": "A higher price lets people with money keep polluting while others struggle to afford basics. Set a limit on the harm a product can do, and make it easy to return the packaging.",
+    "facts": "England began charging at least 5 pence for a disposable plastic bag at large stores in 2015 and raised the charge to 10 pence in 2021.[1] Its main retailers handed out 7.6 billion such bags in 2014.[1] They sold 164 million in the year to April 2025, up 6% on the previous year but almost 98% below the earlier figure.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Single-use plastic carrier bags charge: data for England 2024 to 2025",
+        "url": "https://www.gov.uk/government/publications/carrier-bag-charge-summary-of-data-in-england/single-use-plastic-carrier-bags-charge-data-for-england-2024-to-2025",
+        "from": "GOV.UK",
+        "date": "2026-07-30"
+      },
+      {
+        "kind": "wiki",
+        "title": "Pigouvian tax",
+        "url": "https://en.wikipedia.org/wiki/Pigouvian_tax",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Externalities | Economics Explained",
+        "url": "https://www.youtube.com/watch?v=Gq2KybkTgvU",
+        "from": "INOMICS",
+        "date": "2020-12-09"
+      },
+      {
+        "kind": "news",
+        "title": "Plastic bag use falls by more than 98% after charge introduction",
+        "url": "https://www.gov.uk/government/news/plastic-bag-use-falls-by-more-than-98-after-charge-introduction",
+        "from": "GOV.UK",
+        "date": "2023-07-31"
+      }
+    ]
+  },
+  "profit-planet-2": {
+    "about": "A company might say how a drought could hurt its sales. It could also tell the town how much of the local water supply its factory uses. The same issue looks different from each end of the pipe.",
+    "origin": "In 2022, the European Union approved more detailed public reporting by companies on issues including the environment and human rights.[3]",
+    "agree": "A buyer can compare prices at a glance. It should be just as easy to tell which supplier uses less water or keeps workers safer. The people living beside the factory deserve those figures too.",
+    "disagree": "Counting every supplier’s water use can cost more than fixing a leak. Inspectors should ask for evidence where the risks are greatest and let workers report problems directly.",
+    "facts": "In February 2026, EU countries gave final approval to narrower reporting rules.[1] The new thresholds for EU companies were more than 1,000 employees and over €450 million in annual sales after deductions.[2] The changes also allowed some companies that had started reporting for 2024 to skip reports for 2025 and 2026.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "EU countries give final approval to weaken company sustainability laws",
+        "url": "https://www.reuters.com/sustainability/boards-policy-regulation/eu-countries-give-final-approval-weaken-company-sustainability-laws-2026-02-24/",
+        "from": "Reuters",
+        "date": "2026-02-24"
+      },
+      {
+        "kind": "news",
+        "title": "Council signs off simplification of sustainability reporting and due diligence requirements to boost EU competitiveness",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/02/24/council-signs-off-simplification-of-sustainability-reporting-and-due-diligence-requirements-to-boost-eu-competitiveness/",
+        "from": "Council of the European Union",
+        "date": "2026-02-24"
+      },
+      {
+        "kind": "news",
+        "title": "Council gives final green light to corporate sustainability reporting directive",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2022/11/28/council-gives-final-green-light-to-corporate-sustainability-reporting-directive/",
+        "from": "Council of the European Union",
+        "date": "2022-11-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Sustainability reporting",
+        "url": "https://en.wikipedia.org/wiki/Sustainability_reporting",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "profit-planet-3": {
+    "about": "A government can help pay for diesel by refunding part of the tax to farmers. It could instead use the money to help farmers buy equipment that needs less fuel.",
+    "origin": "In Montreal in 2022, countries agreed to cut or change subsidies that harm the variety of life on Earth.[2] Their goal was at least $500 billion a year by 2030.[2]",
+    "agree": "Taxpayers can end up paying to drain a wetland and then paying again to protect the town from floods. A clear end date gives people time to find a better way to earn a living.",
+    "disagree": "A fishing village or farming town may have few other jobs. Even a gradual cut can put families out of business before a cleaner way of working is affordable.",
+    "facts": "In 2026 the UN Environment Programme estimated that governments worldwide gave $2.4 trillion in subsidies harmful to nature in 2023.[1] These included support for farming, water and fossil fuels.[1] A separate study put government support for fossil fuels at $916 billion in 2024.[3] Of that, 84% helped pay for using the fuels.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Harmful investments outpace nature protection by 30 to 1 – new UNEP report",
+        "url": "https://www.unep.org/news-and-stories/press-release/harmful-investments-outpace-nature-protection-30-1-new-unep-report",
+        "from": "UN Environment Programme",
+        "date": "2026-01-22"
+      },
+      {
+        "kind": "news",
+        "title": "COP15: Nations Adopt Four Goals, 23 Targets for 2030 In Landmark UN Biodiversity Agreement",
+        "url": "https://www.cbd.int/article/cop15-cbd-press-release-final-19dec2022",
+        "from": "Convention on Biological Diversity",
+        "date": "2022-12-19"
+      },
+      {
+        "kind": "data",
+        "title": "Government support for fossil fuels remains high despite a 10% decline from 2023 to 2024",
+        "url": "https://www.oecd.org/en/about/news/announcements/2025/12/government-support-for-fossil-fuels-remains-high-despite-a-10-decline.html",
+        "from": "OECD",
+        "date": "2025-12-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Kunming-Montreal Global Biodiversity Framework",
+        "url": "https://en.wikipedia.org/wiki/Kunming-Montreal_Global_Biodiversity_Framework",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Paying for Paris: Fossil Fuel Subsidy Reform",
+        "url": "https://www.youtube.com/watch?v=pHJ_u38Jm1I",
+        "from": "World Resources Institute",
+        "date": "2023-08-09"
+      }
+    ]
+  },
+  "profit-planet-4": {
+    "about": "A mill can spend money on cleaner water because it wants to keep its customers. The harder question is whether it should do so even if the river gets cleaner and the owners earn less year after year.",
+    "origin": "In 1970 economist Milton Friedman argued that managers should serve the owners of a business.[2] He defended seeking profit within the rules of fair competition and without deceiving anyone.[2]",
+    "agree": "Workers put years of their lives into the mill and neighbors depend on the river. A company owes them something even when they have no shares and no power to hurt its sales.",
+    "disagree": "Managers spend other people’s money. With many worthy goals to choose from, a boss can excuse almost any failure. Voters can set rules for the river that every mill must follow.",
+    "facts": "Under Britain’s Companies Act 2006, directors generally work for the benefit of the company’s members while considering employees, the community and the environment.[1] In the US state of Delaware, a public benefit corporation must balance owners’ financial interests with its stated public goal and the interests of people it substantially affects.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Companies Act 2006, Section 172",
+        "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/172",
+        "from": "UK Parliament",
+        "date": "2006"
+      },
+      {
+        "kind": "wiki",
+        "title": "Friedman doctrine",
+        "url": "https://en.wikipedia.org/wiki/Friedman_doctrine",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Delaware Code, Title 8, Subchapter XV. Public Benefit Corporations",
+        "url": "https://delcode.delaware.gov/title8/c001/sc15/index.html",
+        "from": "Delaware General Assembly"
+      },
+      {
+        "kind": "video",
+        "title": "Business is about purpose: R. Edward Freeman at TEDxCharlottesville 2013",
+        "url": "https://www.youtube.com/watch?v=7dugfwJthBY",
+        "from": "TEDx Talks",
+        "date": "2014-01-25"
+      }
+    ]
+  },
+  "profit-planet-5": {
+    "about": "Clearing a forest to plant crops for sale can look much the same from the air as clearing it to feed a family. Knowing what replaced the trees only tells part of the story.",
+    "origin": "A 2022 report by scientists from 47 countries found that the push for quick profits and economic growth often left other things people value in nature out of public decisions.[2]",
+    "agree": "You can sell timber and then sell crops from the cleared land. The people who lose a clean stream or a place to fish may never get a say. That makes destruction an easy way to make money.",
+    "disagree": "People need food, shelter and roads even where nobody stands to make a profit. A government trying to keep food cheap can drive farmers onto new land just as easily as a company can.",
+    "facts": "In 2026 the UN Environment Programme estimated that $4.9 trillion in private money went into activities harmful to nature worldwide in 2023.[3] Researchers estimated that lasting changes in land use caused 34% of global tree cover loss from 2001 to 2025.[1] Farming accounted for about 94% of that share.[1] Those figures don’t tell us how often the hope of profit tipped the decision.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "New Data Shows What’s Driving Forest Loss Around the World",
+        "url": "https://www.wri.org/insights/forest-loss-drivers-data-trends",
+        "from": "World Resources Institute",
+        "date": "2026-06-04"
+      },
+      {
+        "kind": "news",
+        "title": "Value of natural world overlooked for short-term economic growth",
+        "url": "https://www.aber.ac.uk/en/news/archive/2022/07/title-254927-en.html",
+        "from": "Aberystwyth University",
+        "date": "2022-07-11"
+      },
+      {
+        "kind": "news",
+        "title": "Harmful investments outpace nature protection by 30 to 1 – new UNEP report",
+        "url": "https://www.unep.org/news-and-stories/press-release/harmful-investments-outpace-nature-protection-30-1-new-unep-report",
+        "from": "UN Environment Programme",
+        "date": "2026-01-22"
+      },
+      {
+        "kind": "wiki",
+        "title": "Deforestation",
+        "url": "https://en.wikipedia.org/wiki/Deforestation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Food systems, Land use and Deforestation",
+        "url": "https://www.youtube.com/watch?v=TlANgsbsR0k",
+        "from": "FAO",
+        "date": "2021-06-08"
+      },
+      {
+        "kind": "post",
+        "title": "Our World in Data on forest clearing for pasture, soy and palm oil",
+        "url": "https://bsky.app/profile/ourworldindata.org/post/3mvux5vwrm42y",
+        "from": "Our World in Data on Bluesky",
+        "date": "2026-09-19"
+      }
+    ]
+  },
+  "profit-planet-6": {
+    "about": "A cheap way to clean drinking water might make a good business. Getting it to a village where nobody can afford to pay for it is a different problem.",
+    "origin": "In a 2011 article, Michael Porter and Mark Kramer described how a firm could gain an edge over rivals by making life better for the community where it works.[4] They called this “creating shared value”.[4]",
+    "agree": "A company that earns money on each filter can use the proceeds to make the next batch. It has a reason to keep cutting costs until people in even the smallest markets can buy one.",
+    "disagree": "A company has a reason to start with people who can pay the most. A public water system can reach every home, and voters get a say in which neighborhoods get help first.",
+    "facts": "In 2024 the International Energy Agency reported that companies made the largest share of investments worldwide in both clean energy and fossil fuels.[2] In 2026 it traced the rise of lithium-ion batteries back to public research funding in the 1970s.[1] Britain’s government funded the first patent for lithium-ion batteries in 1981.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The State of Energy Innovation 2026: Executive summary",
+        "url": "https://www.iea.org/reports/the-state-of-energy-innovation-2026/executive-summary",
+        "from": "International Energy Agency",
+        "date": "2026-02-17"
+      },
+      {
+        "kind": "study",
+        "title": "World Energy Investment 2024: Overview and key findings",
+        "url": "https://www.iea.org/reports/world-energy-investment-2024/overview-and-key-findings",
+        "from": "International Energy Agency",
+        "date": "2024-06-06"
+      },
+      {
+        "kind": "video",
+        "title": "The case for letting business solve social problems",
+        "url": "https://www.ted.com/talks/michael_porter_the_case_for_letting_business_solve_social_problems",
+        "from": "Michael Porter",
+        "date": "2013-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Creating shared value",
+        "url": "https://en.wikipedia.org/wiki/Creating_shared_value",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "profit-planet-7": {
+    "about": "Suing an oil company is different from suing its directors. A claim against the people in charge could turn on what each knew, what they had the power to change and what duties they owed.",
+    "origin": "In 2023 the environmental group ClientEarth went to court in England to challenge Shell’s directors over their handling of climate risks to the company.[1] It sought to bring the case on Shell’s behalf.[1]",
+    "agree": "The people who approve a major investment have choices that drivers filling a tank don’t. A court can examine what those leaders knew at the time and hold them responsible if they broke a duty.",
+    "disagree": "Governments set energy policy and people buy the fuel. Making individual directors answer for damage built up across the world over generations risks blaming them for decisions they couldn’t control.",
+    "facts": "In July 2023 the High Court of England and Wales found too little evidence to let the case against Shell’s directors proceed.[1] ClientEarth said in November that the appeal court had refused to hear it.[2] In a separate case against Shell itself, an adviser to the Dutch Supreme Court recommended in December 2026 against setting a specific emissions target.[3] The advice was not binding.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "ClientEarth v Shell Plc",
+        "url": "https://www.judiciary.uk/wp-content/uploads/2023/07/ClientEarth-v-Shell-judgment-240723.pdf",
+        "from": "High Court of England and Wales",
+        "date": "2023-07-24"
+      },
+      {
+        "kind": "news",
+        "title": "Court fails to engage with key climate risk arguments in Shell directors case dismissal",
+        "url": "https://www.clientearth.org/latest/press-office/press-releases/court-fails-to-engage-with-key-climate-risk-arguments-in-shell-directors-case-dismissal/",
+        "from": "ClientEarth",
+        "date": "2023-11-15"
+      },
+      {
+        "kind": "news",
+        "title": "In boost for Shell, Dutch Supreme Court adviser recommends against emissions cut target in climate case",
+        "url": "https://www.reuters.com/business/energy/boost-shell-dutch-supreme-court-adviser-recommends-against-emissions-cut-target-2026-12-18/",
+        "from": "Reuters",
+        "date": "2026-12-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "Climate change litigation",
+        "url": "https://en.wikipedia.org/wiki/Climate_change_litigation",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "profit-planet-8": {
+    "about": "When a family heats its home with gas, the same pollution can appear in accounts for the household that burned it and for the company that supplied it. Dividing the blame is a different task.",
+    "origin": "Between 2004 and 2006 an advertising campaign paid for by the oil company BP helped popularize the idea of a personal carbon footprint.[3] It’s a way of counting the pollution behind everyday choices.[3]",
+    "agree": "Companies sell fuel because people want warm homes, flights and deliveries. Even if some of us have much more choice than others, we each have a reason to use what influence we have.",
+    "disagree": "A tenant may have no say in how the building is heated. Sharing the blame with someone who can’t change the boiler lets those who decide what gets built off too easily.",
+    "facts": "In 2022 the UN climate panel estimated that the 10% of households with the highest emissions per person accounted for 34% to 45% of emissions from household consumption worldwide.[1] The bottom half accounted for 13% to 15%.[1] Counting by producer, Carbon Majors linked over half of global fossil fuel and cement carbon dioxide emissions in 2025 to 33 companies.[2] That includes fuel burned by buyers.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Summary for Policymakers",
+        "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/summary-for-policymakers/",
+        "from": "IPCC",
+        "date": "2022-04-04"
+      },
+      {
+        "kind": "data",
+        "title": "Carbon Majors: 2025 Data Update",
+        "url": "https://carbonmajors.org/briefing/Carbon-Majors-2025-Data-Update-40872",
+        "from": "InfluenceMap",
+        "date": "2026-12-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Individual action on climate change",
+        "url": "https://en.wikipedia.org/wiki/Individual_action_on_climate_change",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Global carbon emissions from fossil fuel companies hit record high last year, data shows",
+        "url": "https://www.theguardian.com/environment/2026/dec/09/carbon-emissions-hit-record-high-2025-coal-gas",
+        "from": "The Guardian",
+        "date": "2026-12-09"
+      },
+      {
+        "kind": "video",
+        "title": "Can YOU Fix Climate Change?",
+        "url": "https://www.youtube.com/watch?v=yiw6_JakZFc",
+        "from": "Kurzgesagt - In a Nutshell",
+        "date": "2021-09-22"
+      }
+    ]
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "modern-life-1": {
+    "about": "A lunch break under a tree can give you fresh air, a walk and a little quiet. To learn what the tree adds, it helps to compare breaks that are otherwise alike.",
+    "origin": "In 2019 researchers asked how much time outdoors might make a difference.[1] They compared the health and happiness people in England reported with time spent visiting places like parks and woods.[1][2]",
+    "agree": "On a walk by the river, I notice the birds and stop going over the same problem in my head. If I look forward to that walk, I’m also more likely to get some exercise.",
+    "disagree": "I’m happier in a busy café than alone in the woods. People who have the time and energy to get outdoors might already feel better than people stuck at home.",
+    "facts": "A 2019 study of 19,806 people found those who spent at least two hours a week in nature were more likely to report good health and well-being than those who spent none.[2] It couldn’t show which came first.[2] In 2026 a review combining 16 studies found that contact with nature improved well-being on average, though results varied widely.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Two hours a week is key dose of nature for health and wellbeing",
+        "url": "https://news-archive.exeter.ac.uk/2019/june/title_720059_en.html",
+        "from": "University of Exeter",
+        "date": "2019-06-10"
+      },
+      {
+        "kind": "study",
+        "title": "Spending at least 120 minutes a week in nature is associated with good health and wellbeing",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31197192/",
+        "from": "Scientific Reports",
+        "date": "2019-06-13"
+      },
+      {
+        "kind": "study",
+        "title": "Assessing the effects of nature exposure on wellbeing: A systematic review and meta-analysis",
+        "url": "https://www.sciencedirect.com/science/article/pii/S2950362026000263",
+        "from": "Indoor Environments",
+        "date": "2026-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Nature exposure and mental health",
+        "url": "https://en.wikipedia.org/wiki/Nature_exposure_and_mental_health",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "A dose of nature with Hamza Yassin | Social prescribing in the UK",
+        "url": "https://www.youtube.com/watch?v=YgGlCSywnJ0",
+        "from": "National Trust",
+        "date": "2025-10-26"
+      }
+    ]
+  },
+  "modern-life-2": {
+    "about": "Someone who feels at home in a park might pick up a bottle on the path. Joining the people who clear the paths might also be how a newcomer starts to feel at home.",
+    "origin": "Researchers call the bond between a person and a place “place attachment”.[3] In 2021 a team compared studies of how that bond relates to what people do for the environment.[1]",
+    "agree": "Once the stream down the road feels like my stream, a pile of trash on the bank bothers me every time I pass. I know whom to ask for help and I’ll be back to see how we did.",
+    "disagree": "I can feel at home on my street and still expect somebody else to clear the drain. A visitor who cares about wildlife may notice damage the rest of us have learned to live with.",
+    "facts": "The 2021 review found a moderate link between feeling attached to a place and acting to protect the environment.[1] The link was stronger for tourists than for residents.[1] A 2026 study of 458 people in the Melbourne area found that volunteers felt more attached to their neighborhood.[2] That leaves open which came first.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "A meta-analysis of the relationship between place attachment and pro-environmental behaviour",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0148296320306287",
+        "from": "Journal of Business Research",
+        "date": "2021-02"
+      },
+      {
+        "kind": "study",
+        "title": "Urban nature for civic engagement and community resilience: The influence of engagement, environmental volunteering…",
+        "url": "https://www.sciencedirect.com/science/article/pii/S1618866726001913",
+        "from": "Urban Forestry & Urban Greening",
+        "date": "2026-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Place attachment",
+        "url": "https://en.wikipedia.org/wiki/Place_attachment",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "modern-life-3": {
+    "about": "An hour free while everybody you know is working can be good for a nap. It won’t help much with getting friends together or having dinner as a family.",
+    "origin": "By 1817 the reformer Robert Owen was arguing that a day should leave eight hours each for work, rest and recreation.[2] His neat division leaves a question about who does the cooking and cleaning.",
+    "agree": "By the time work, errands and chores are done, I have just enough energy to watch a show. I miss having a stretch of time long enough to drop by a friend’s house without checking the clock.",
+    "disagree": "I can spend an evening scrolling and wonder where the time went. Often I’d have plenty of time for a call or an early night if I made those plans first.",
+    "facts": "In 2025 people aged 15 and older in the US averaged 5.2 hours a day on leisure and sports, half of it watching TV.[1] Time spent socializing and communicating fell from 41 minutes a day in 2015 to 35 in 2025.[1] Across 21 European countries from 2015 to 2022, daily meetings with friends grew less common while daily contact by other means increased.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "American Time Use Survey - 2025 Results",
+        "url": "https://www.bls.gov/news.release/archives/atus_06252026.pdf",
+        "from": "US Bureau of Labor Statistics",
+        "date": "2026-06-25"
+      },
+      {
+        "kind": "wiki",
+        "title": "Eight-hour day movement",
+        "url": "https://en.wikipedia.org/wiki/Eight-hour_day_movement",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Trends in social connections: Are people becoming more or less connected?",
+        "url": "https://www.oecd.org/en/publications/social-connections-and-loneliness-in-oecd-countries_6df2d6a0-en/full-report/trends-in-social-connections-are-people-becoming-more-or-less-connected_6e2f6d9a.html",
+        "from": "OECD",
+        "date": "2025-10-16"
+      }
+    ]
+  },
+  "modern-life-4": {
+    "about": "Learning from people who care for a woodland can mean asking them to teach a practice. It can also mean giving them a say in what the land is for and who looks after it.",
+    "origin": "Aboriginal peoples in Australia have used fire to care for land for thousands of years.[1] In New South Wales, Elders and younger people share knowledge through the practice of cultural burning.[1]",
+    "agree": "Someone who learned from people who watched the same creek long before any survey began may notice changes a visiting expert would miss. I’d want that knowledge guiding decisions about the creek.",
+    "disagree": "What works in a particular woodland may tell us little about a distant coast. Looking to whole peoples for a lesson can hide disagreements within a community and put pressure on people to share private knowledge.",
+    "facts": "In April 2026 New South Wales reported that more native plants, including native peas, sprouted in trial areas after cultural burns than in areas left unburned.[2] In June 2026 the state released a plan backing Aboriginal leadership in the use of fire.[1] In the Australian Capital Territory, a 2026 study found that even after a rule change, the fire agency still limited Indigenous authority.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "NSW releases its first Cultural Fire Strategy",
+        "url": "https://www.environment.nsw.gov.au/news/nsw-releases-its-first-cultural-fire-strategy",
+        "from": "New South Wales Government",
+        "date": "2026-06-04"
+      },
+      {
+        "kind": "news",
+        "title": "Landscape-scale cultural burning study expands",
+        "url": "https://www.nsw.gov.au/departments-and-agencies/local-land-services/news/landscape-scale-cultural-burning-study-expands",
+        "from": "New South Wales Government",
+        "date": "2026-04-24"
+      },
+      {
+        "kind": "study",
+        "title": "Indigenous peoples’ cultural burning within a government fire agency? The state craft and agenda stakes…",
+        "url": "https://www.sciencedirect.com/science/article/pii/S1462901126001322",
+        "from": "Environmental Science & Policy",
+        "date": "2026-08"
+      },
+      {
+        "kind": "video",
+        "title": "Cultural burning used for fire management on Walbanga country | ABC Australia",
+        "url": "https://www.youtube.com/watch?v=-meDcXoIhjE",
+        "from": "ABC Australia",
+        "date": "2020-10-15"
+      }
+    ]
+  },
+  "modern-life-5": {
+    "about": "A town can keep polluting a river because it values cheap goods more than clean water. It could also be full of people who want a clean river but can’t agree on who should pay.",
+    "origin": "In a 2016 review, psychologist Tim Kasser looked at what happens when people give wealth and possessions a high place among their goals.[1] He found links to greater debt and more harm to the environment.[1]",
+    "agree": "If we admire someone for owning more than the neighbors, people have a reason to keep buying even when the whole street is drowning in waste. Changing what earns respect could do more than adding another bin.",
+    "disagree": "People can love the same river and still have good reasons to wait for somebody else to pay for it. A fair way to divide the cost might solve a problem that no change of heart can touch.",
+    "facts": "A 2026 study combined World Values Survey and European Values Study responses from 92 countries between 2017 and 2021.[2] About 58% put protecting the environment first even if it cost jobs.[2] About 39% put growth and jobs first even if nature suffered, and 3% gave another answer.[2] The surveys can’t tell us whether changing priorities would do more than changing people’s options.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Materialistic Values and Goals",
+        "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-psych-122414-033344",
+        "from": "Annual Review of Psychology",
+        "date": "2016-01-04"
+      },
+      {
+        "kind": "study",
+        "title": "Global public opinion on tradeoffs between environmental protection and economic growth",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0921800926000406",
+        "from": "Ecological Economics",
+        "date": "2026-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Value-action gap",
+        "url": "https://en.wikipedia.org/wiki/Value-action_gap",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "modern-life-6": {
+    "about": "Deciding to speak up for a neighbor can take a personal change of heart. It might also be the experience of standing beside that neighbor that changes you.",
+    "origin": "In 1955 Rosa Parks refused to give up her bus seat to a white passenger in Montgomery, Alabama.[1] Her arrest helped set off a boycott of the city’s segregated buses.[1]",
+    "agree": "It’s hard to ask a roomful of people to take a risk while I’m sitting safely at the back. The first thing I might have to change is my habit of waiting for someone else to move.",
+    "disagree": "I learned to speak up by showing up nervous and letting someone else begin. If we all stayed home until we were brave enough on our own, there might never be a meeting.",
+    "facts": "By the time of her arrest, Parks had spent twelve years as secretary of the local civil rights group, the NAACP.[1] People organized carpools to keep the boycott going.[2] In November 1956 the US Supreme Court upheld a ruling against bus segregation.[2] The boycott ended in December.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Rosa Parks (1913-2005)",
+        "url": "https://www.loc.gov/nls/new-materials/book-lists/rosa-parks/",
+        "from": "Library of Congress"
+      },
+      {
+        "kind": "wiki",
+        "title": "Montgomery bus boycott",
+        "url": "https://en.wikipedia.org/wiki/Montgomery_bus_boycott",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Rosa Parks",
+        "url": "https://www.nps.gov/semo/learn/historyculture/rosa-parks.htm",
+        "from": "National Park Service",
+        "date": "2015-04-14"
+      },
+      {
+        "kind": "video",
+        "title": "How Rosa Parks’s Protest Sparked a Momentous Chain of Events",
+        "url": "https://www.youtube.com/watch?v=lx_1hn1bwaY",
+        "from": "Smithsonian Channel",
+        "date": "2018-01-16"
+      }
+    ]
+  },
+  "modern-life-7": {
+    "about": "A belief about welcoming strangers can move a congregation to offer land for housing. The people building the homes still have to work out the rent, the cost and the rules for who gets a place.",
+    "origin": "In 2023 California passed a law making it easier for religious groups and nonprofit colleges to build affordable housing on land they own.[2] Eligible projects can go ahead even where local zoning rules would block housing.[2]",
+    "agree": "A rule about who gets a home needs reasons a person of any faith can question. I’d start with what families can afford and how long they’ve waited, and leave beliefs out of the decision.",
+    "disagree": "Before anyone can calculate a rent, someone has to decide a parking lot would be better used for homes. A sense of duty to strangers can supply that idea and the will to see it through.",
+    "facts": "Rutgers researchers documented 200 affordable housing and shelter projects built on religious property in the US from 2015 to 2025.[1] A 2026 account describes a project in Seattle where a nonprofit built 84 apartments on church land.[3] The count shows what groups did with their land, without telling us how much their beliefs influenced them.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Affordable Housing and Shelter on Faith Land Database",
+        "url": "https://rwv.rutgers.edu/fbah/",
+        "from": "Rutgers University"
+      },
+      {
+        "kind": "law",
+        "title": "Housing Development on Faith-Based and Non-Profit College Land in Alhambra",
+        "url": "https://www.alhambraca.gov/DocumentCenter/View/7599/P9_ReligiousInstitutionsQuickGuide_Final",
+        "from": "City of Alhambra",
+        "date": "2026-02"
+      },
+      {
+        "kind": "news",
+        "title": "New study documents affordable housing across the country built on faith land",
+        "url": "https://faithandleadership.com/new-study-documents-affordable-housing-across-the-country-built-faith-land",
+        "from": "Faith & Leadership",
+        "date": "2026-09-29"
+      },
+      {
+        "kind": "wiki",
+        "title": "Affordable Housing on Faith and Higher Education Lands Act",
+        "url": "https://en.wikipedia.org/wiki/Affordable_Housing_on_Faith_and_Higher_Education_Lands_Act",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Can Churches End the Housing Crisis? (YIGBY)",
+        "url": "https://www.youtube.com/watch?v=pYZLblsAzGA",
+        "from": "City Beautiful",
+        "date": "2025-12-23"
+      }
+    ]
+  }
+}
