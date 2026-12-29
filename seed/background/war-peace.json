@@ -1,0 +1,282 @@
+{
+  "war-peace-1": {
+    "about": "A leader can order people into danger while working from a safe place. Should the power to start a war come with a duty to share the risk of being hurt or killed?",
+    "origin": "In 1415 King Henry V of England took an army to France and led his men into battle at Agincourt.[2]",
+    "agree": "A leader who might never come home has a powerful reason to try every other way out first. It’s unfair to ask a soldier’s family to accept a risk your own family will never have to face.",
+    "disagree": "Soldiers might have to take extra risks to protect a visiting leader. I want the person responsible for the war available to negotiate an end to it, even on the worst day of fighting.",
+    "facts": "A 2014 study looked at more than 2,500 leaders from 1875 to 2004.[1] Former rebels and people who had served in the military without seeing combat were most likely to start wars or other military disputes.[1] The study looked at earlier experience, leaving open what would happen if leaders faced danger at the time of the decision.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "How Prior Military Experience Influences the Future Militarized Behavior of Leaders",
+        "url": "https://www.cambridge.org/core/journals/international-organization/article/abs/how-prior-military-experience-influences-the-future-militarized-behavior-of-leaders/F7D22F784947808739E43ADBDF1380F7",
+        "from": "International Organization",
+        "date": "2014-07-22"
+      },
+      {
+        "kind": "wiki",
+        "title": "Henry V of England",
+        "url": "https://en.wikipedia.org/wiki/Henry_V_of_England",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Listen, learn ... then lead",
+        "url": "https://www.ted.com/talks/stanley_mcchrystal_listen_learn_then_lead",
+        "from": "TED",
+        "date": "2011-03"
+      }
+    ]
+  },
+  "war-peace-2": {
+    "about": "We can count wars that start. A war that never happens is harder to explain. A neighbor may have feared the cost of an attack or had no wish to attack in the first place.",
+    "origin": "In 1950 the scholar John Herz gave a name to one difficulty, the security dilemma.[2] What a country does to protect itself can frighten a neighbor into taking steps that leave both feeling less safe.[2]",
+    "agree": "A country that can defend itself makes a quick victory look unlikely. Even a leader with little concern for people across the border may decide that talking is a better bet.",
+    "disagree": "A strong army gives leaders a tempting way to settle arguments. Even if they never intend to use it, neighbors who fear an attack may decide to fight first.",
+    "facts": "A 1984 study looked at 54 cases in which a country tried to deter an attack on another.[1] Having the stronger force in the area went with greater success, as did close political and economic ties to the country at risk.[1] Overall military strength showed no consistent link to success.[1] That comparison leaves out wars the stronger country might start itself.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "What Makes Deterrence Work? Cases from 1900 to 1980",
+        "url": "https://www.cambridge.org/core/journals/world-politics/article/abs/what-makes-deterrence-work-cases-from-1900-to-1980/2D43BBCBFCAAE73A523BC8CAAEC2E38F",
+        "from": "World Politics",
+        "date": "1984-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Security dilemma",
+        "url": "https://en.wikipedia.org/wiki/Security_dilemma",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Why I chose a gun",
+        "url": "https://www.ted.com/talks/peter_van_uhm_why_i_chose_a_gun",
+        "from": "TEDxAmsterdam",
+        "date": "2011-11"
+      },
+      {
+        "kind": "video",
+        "title": "How to prevent — or stop — a war",
+        "url": "https://www.ted.com/talks/gabrielle_rifkind_how_to_prevent_or_stop_a_war",
+        "from": "TED",
+        "date": "2024-04"
+      }
+    ]
+  },
+  "war-peace-3": {
+    "about": "A peace deal could leave a town on the other side of a border. Someone who gets to come home from the army and someone whose home changes hands may see that bargain very differently.",
+    "origin": "The idea of trading land for peace was part of the 1979 treaty between Israel and Egypt.[2] Israel agreed to withdraw from the Sinai Peninsula.[2] Giving back land taken in war is different from giving up part of your own country.",
+    "agree": "When there’s a real chance of lasting peace, it’s hard to ask another family to lose a child over a line on a map. A deal could let millions begin putting their lives back together.",
+    "disagree": "People in the land being given up may have to leave their homes or live under a government they fear. An invader who gains ground this way may come back for more.",
+    "facts": "The Munich Agreement of 1938 gave Germany part of Czechoslovakia and failed to prevent further occupation.[3] In late 2026 the Kyiv International Institute of Sociology polled adults in areas under Ukrainian government control.[1] Asked about giving Russia control of all of Donbas in exchange for security guarantees, 61% ruled it out, 33% would accept it and 6% were unsure.[5]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Most Ukrainians oppose ceding Donbas, 80% doubt talks – KIIS",
+        "url": "https://en.interfax.com.ua/news/general/1248109.html",
+        "from": "Interfax-Ukraine",
+        "date": "2026-12-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Land for peace",
+        "url": "https://en.wikipedia.org/wiki/Land_for_peace",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Munich Agreement",
+        "url": "https://en.wikipedia.org/wiki/Munich_Agreement",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The missing ingredient in every peace deal",
+        "url": "https://www.ted.com/talks/hiba_qasas_the_missing_ingredient_in_every_peace_deal",
+        "from": "TED",
+        "date": "2026-04"
+      },
+      {
+        "kind": "news",
+        "title": "Most Ukrainians oppose giving up Donbas to Russia in exchange for security guarantees, poll finds",
+        "url": "https://newsukraine.rbc.ua/news/most-ukrainians-oppose-giving-up-donbas-to-1796670851.html",
+        "from": "RBC-Ukraine",
+        "date": "2026-12-07"
+      }
+    ]
+  },
+  "war-peace-4": {
+    "about": "A person who believes it would be wrong to fight might volunteer to care for the wounded instead. Another might refuse any role in the military and risk prison.",
+    "origin": "In 1945 Desmond Doss, a US Army medic who refused to carry a weapon because of his faith, rescued wounded soldiers at Okinawa.[2] His choice put him in the middle of the fighting.",
+    "agree": "It takes courage to stand by a belief when everyone around you thinks you’re letting them down. The person who refuses to fight may be giving up their freedom without the comfort of comrades at their side.",
+    "disagree": "When people are counting on you to stand between them and an attacker, staying to protect them can demand more than facing the consequences of walking away.",
+    "facts": "Armenia sentenced a young man who asked to do civilian work instead of military service to two and a half years in prison.[1] In 2011 the European Court of Human Rights ruled that Armenia had violated his religious freedom.[1] In 2026 the UN human rights office reported that people in several countries still faced fines or prison for refusing to serve on grounds of conscience.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Justice for man convicted because of his religious beliefs",
+        "url": "https://www.coe.int/en/web/impact-convention-human-rights/-/justice-for-man-convicted-because-of-his-religious-beliefs",
+        "from": "Council of Europe"
+      },
+      {
+        "kind": "wiki",
+        "title": "Desmond Doss",
+        "url": "https://en.wikipedia.org/wiki/Desmond_Doss",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Conscientious objection to military service",
+        "url": "https://digitallibrary.un.org/record/4112963/files/A_HRC_62_24-EN.pdf",
+        "from": "UN Human Rights Office",
+        "date": "2026-04-21"
+      }
+    ]
+  },
+  "war-peace-5": {
+    "about": "A government facing an invasion may ask for volunteers or order people to serve. Even when service is compulsory, there’s a further question of whether someone can refuse to bear arms.",
+    "origin": "In 1793, during the French Revolution, France called up young men to defend the republic.[4] The mass call to service became known as the levée en masse.[4]",
+    "agree": "If the country falls, everyone may lose the freedom to choose how they live. When too few people volunteer, it’s unfair to leave the same families carrying all the danger.",
+    "disagree": "Loving your country doesn’t give anyone else a claim on your life or the power to make you take a life. People should be free to help in ways their conscience allows.",
+    "facts": "Ukraine’s constitution makes defending the country a duty of citizens.[2] The European Convention on Human Rights excludes military service from its ban on forced labor.[3] But a 2026 UN report says the right to refuse military service when it goes against a person’s deeply held beliefs applies even in wartime.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Conscientious objection to military service",
+        "url": "https://digitallibrary.un.org/record/4112963/files/A_HRC_62_24-EN.pdf",
+        "from": "UN Human Rights Office",
+        "date": "2026-04-21"
+      },
+      {
+        "kind": "law",
+        "title": "Constitution of Ukraine",
+        "url": "https://ccu.gov.ua/sites/default/files/constitution_2019_eng.pdf",
+        "from": "Parliament of Ukraine",
+        "date": "1996-06-28"
+      },
+      {
+        "kind": "law",
+        "title": "European Convention on Human Rights",
+        "url": "https://www.echr.coe.int/documents/604084/839313/Convention_ENG.pdf",
+        "from": "Council of Europe",
+        "date": "1950-11-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Levée en masse",
+        "url": "https://en.wikipedia.org/wiki/Lev%C3%A9e_en_masse",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "war-peace-6": {
+    "about": "A manufacturer can earn money supplying a country trying to repel an invasion. It could earn just as much supplying the invader. Does who’s buying change the case for making a profit?",
+    "origin": "In 1934 the US Senate opened hearings on whether arms makers had helped draw the country into World War I.[3] Critics called the companies “merchants of death.”[3]",
+    "agree": "When a longer war means more orders, a business has a reason to push against a peace deal. The people most likely to pay for that pressure have no say in the sale.",
+    "disagree": "A country under attack may have no way to make what it needs in time. Paying a supplier enough to stay in business can make the difference between defending your home and losing it.",
+    "facts": "The 2013 Arms Trade Treaty bars member countries from approving covered transfers they know would be used for crimes such as genocide.[1] Ukraine received the largest share of major arms transferred between countries from 2021 to 2025, according to the research institute SIPRI.[2] The top 100 arms companies in SIPRI’s ranking took in $766 billion in arms revenue in 2025, before costs.[4]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "The Arms Trade Treaty",
+        "url": "https://ihl-databases.icrc.org/public/treaties/630-ATT-En.pdf",
+        "from": "United Nations",
+        "date": "2013-04-02"
+      },
+      {
+        "kind": "data",
+        "title": "Trends in International Arms Transfers, 2025",
+        "url": "https://www.sipri.org/publications/2026/sipri-fact-sheets/trends-international-arms-transfers-2025",
+        "from": "SIPRI",
+        "date": "2026-03"
+      },
+      {
+        "kind": "read",
+        "title": "“Merchants of Death”",
+        "url": "https://www.senate.gov/about/powers-procedures/investigations/merchants-of-death.htm",
+        "from": "US Senate"
+      },
+      {
+        "kind": "data",
+        "title": "The SIPRI Top 100 Arms-producing and Military Services Companies, 2025",
+        "url": "https://www.sipri.org/sites/default/files/2026-12/fs_2612_top_100_2025.pdf",
+        "from": "SIPRI",
+        "date": "2026-12"
+      },
+      {
+        "kind": "post",
+        "title": "SIPRI on the rise in international arms transfers",
+        "url": "https://bsky.app/profile/sipri.org/post/3mglgzo755s2v",
+        "from": "SIPRI on Bluesky",
+        "date": "2026-03-08"
+      }
+    ]
+  },
+  "war-peace-7": {
+    "about": "Imagine troops arriving to protect a town whose own government is threatening its people. Even if they stop the killing, somebody has to keep people safe when the troops leave.",
+    "origin": "At the 2005 World Summit, leaders agreed to consider action together through the UN Security Council if peaceful efforts fell short and governments plainly failed to protect people from atrocities like genocide.[1]",
+    "agree": "A border shouldn’t give a government license to kill people. If outside forces can stop a massacre when nobody else can, leaving the victims to face it alone is a choice too.",
+    "disagree": "A foreign government can be badly wrong about who is at risk and what will happen next. Once its troops take sides, the people they came to protect could face a much longer war.",
+    "facts": "In 2011 the UN Security Council authorized force to protect civilians in Libya while ruling out a foreign occupation.[2] A 2016 British parliamentary inquiry concluded that the threat had been overstated.[3] It found that the effort shifted toward removing the government without a plan for what came next.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "2005 World Summit Outcome",
+        "url": "https://digitallibrary.un.org/record/556636/files/A_RES_60_1-EN.pdf",
+        "from": "UN General Assembly",
+        "date": "2005-09-16"
+      },
+      {
+        "kind": "law",
+        "title": "Resolution 1973 (2011)",
+        "url": "https://digitallibrary.un.org/record/699777/files/S_RES_1973%282011%29-EN.pdf",
+        "from": "UN Security Council",
+        "date": "2011-03-17"
+      },
+      {
+        "kind": "law",
+        "title": "Libya: Examination of intervention and collapse and the UK’s future policy options",
+        "url": "https://publications.parliament.uk/pa/cm201617/cmselect/cmfaff/119/11903.htm",
+        "from": "House of Commons",
+        "date": "2016-09-14"
+      }
+    ]
+  },
+  "war-peace-8": {
+    "about": "A world without war could still have bitter disputes, crime and injustice. It would take ways of settling even the worst fights between groups or countries without armies going into battle.",
+    "origin": "In 1795 the philosopher Immanuel Kant argued in Perpetual Peace that countries with representative governments could build lasting peace through a federation of free states.[3]",
+    "agree": "People can learn to take their fiercest disagreements to a court or a negotiating table. If a border can go from a battlefield to a place where neighbors commute to work, others could too.",
+    "disagree": "It takes only a few leaders who think they have more to gain by fighting to break a long peace. A court is little comfort if nobody can make a powerful country accept its ruling.",
+    "facts": "Researchers counted five wars in 2002, the lowest figure in their study of 1989 to 2002.[2] For 2025 Uppsala University counted 65 armed conflicts involving at least one government, the most in records going back to 1946.[1] Of those, 13 met its definition of a war, with at least 1,000 battle-related deaths in a year.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "UCDP: record number of conflicts between states",
+        "url": "https://www.uu.se/en/press/press-releases/2026/2026-06-09-ucdp-record-number-of-conflicts-between-states",
+        "from": "Uppsala University",
+        "date": "2026-06-09"
+      },
+      {
+        "kind": "study",
+        "title": "Special Data Feature: Armed Conflict, 1989-2002",
+        "url": "https://www.prio.org/publications/3027",
+        "from": "Journal of Peace Research",
+        "date": "2003"
+      },
+      {
+        "kind": "wiki",
+        "title": "Perpetual Peace: A Philosophical Sketch",
+        "url": "https://en.wikipedia.org/wiki/Perpetual_Peace%3A_A_Philosophical_Sketch",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The surprising decline in violence",
+        "url": "https://www.ted.com/talks/steven_pinker_the_surprising_decline_in_violence?view=transcript",
+        "from": "TED",
+        "date": "2007-03"
+      }
+    ]
+  }
+}

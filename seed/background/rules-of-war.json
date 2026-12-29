@@ -1,0 +1,351 @@
+{
+  "rules-of-war-1": {
+    "about": "There’s a difference between deliberately attacking civilians and attacking a military target knowing that civilians nearby may also be hurt. The laws of war put limits on both.[1]",
+    "origin": "In 1977 countries wrote an explicit ban on making civilians the target of an attack into Article 51 of a new agreement added to the Geneva Conventions.[2]",
+    "agree": "A child has no say in what an army does. If each side can make an exception whenever it thinks victory is important enough, no family on either side is safe.",
+    "disagree": "Imagine the only way to save a town would also mean deliberately hurting innocent people. I’m uneasy with a rule that says the number of lives at stake can never count.",
+    "facts": "The laws of war forbid targeting civilians.[1] Civilians lose that protection only while taking a direct part in the fighting.[2] Even an attack on a military target is forbidden if the expected harm to civilians would be excessive for the military gain expected.[1] The UN recorded 37,163 civilian deaths in conflicts in 2025, down from 48,011 in 2024.[3] The death toll alone can’t tell us which attacks were deliberate.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Frequently asked questions: Rules of war",
+        "url": "https://www.icrc.org/en/document/FAQ-rules-of-war-ihl",
+        "from": "International Committee of the Red Cross",
+        "date": "2023-07-20"
+      },
+      {
+        "kind": "law",
+        "title": "Additional Protocol I to the Geneva Conventions",
+        "url": "https://ihl-databases.icrc.org/assets/treaties/470-AP-I-EN.pdf",
+        "from": "ICRC",
+        "date": "1977-06-08"
+      },
+      {
+        "kind": "data",
+        "title": "Peace, justice and strong institutions",
+        "url": "https://unstats.un.org/sdgs/report/2026/Goal-16",
+        "from": "United Nations",
+        "date": "2026"
+      },
+      {
+        "kind": "video",
+        "title": "Rules of War 101: 5 Things You Need To Know | The Laws Of War | ICRC",
+        "url": "https://www.youtube.com/watch?v=JBbALlq5EhY",
+        "from": "International Committee of the Red Cross",
+        "date": "2023-02-01"
+      },
+      {
+        "kind": "post",
+        "title": "UN aid office calls for the protection of civilians in Ukraine",
+        "url": "https://bsky.app/profile/unocha.org/post/3movv46k4a62n",
+        "from": "UN OCHA on Bluesky",
+        "date": "2026-06-22"
+      }
+    ]
+  },
+  "rules-of-war-2": {
+    "about": "Hunger can follow fighting because families have to leave their farms.[2] Using hunger as a weapon means someone wants the suffering itself to put pressure on the other side.",
+    "origin": "An agreement added to the Geneva Conventions in 1977 explicitly banned starving civilians as a way of waging war.[1] In 2018 the UN Security Council condemned the practice in Resolution 2417.[2]",
+    "agree": "People who need food have the least power to end the fighting. A child’s right to eat can’t depend on what a distant leader decides to do.",
+    "disagree": "I’d draw a line between civilians and a fighting force. If pressure on soldiers alone could end a battle without loss of life, I wouldn’t rule it out in every case.",
+    "facts": "In June 2026 the UN food agencies identified 13 countries where they expected severe food shortages to get worse.[3] Conflict and violence affected 12 of them and were the main forces behind the hunger.[3] The report also pointed to economic shocks and a lack of aid money.[3] Those causes can overlap, so the figures don’t establish intent.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Additional Protocol I to the Geneva Conventions",
+        "url": "https://ihl-databases.icrc.org/assets/treaties/470-AP-I-EN.pdf",
+        "from": "ICRC",
+        "date": "1977-06-08"
+      },
+      {
+        "kind": "read",
+        "title": "Conflict and hunger",
+        "url": "https://www.wfp.org/conflict-and-hunger",
+        "from": "World Food Programme"
+      },
+      {
+        "kind": "news",
+        "title": "New FAO-WFP report warns worsening hunger puts 13 hotspots at significant risk",
+        "url": "https://www.wfp.org/news/new-fao-wfp-report-warns-worsening-hunger-puts-13-hotspots-significant-risk",
+        "from": "World Food Programme",
+        "date": "2026-06-17"
+      },
+      {
+        "kind": "post",
+        "title": "Red Cross on the ban on starving civilians",
+        "url": "https://bsky.app/profile/icrc.org/post/3m4qh6w4e5i24",
+        "from": "ICRC on Bluesky",
+        "date": "2025-11-03"
+      }
+    ]
+  },
+  "rules-of-war-3": {
+    "about": "A classroom, a hospital ward and a relief team all serve people who may have nowhere else to turn. Their protections under the laws of war differ in important ways.",
+    "origin": "The first Geneva Convention in 1864 put care for wounded and sick soldiers at the heart of the rules of war.[4] A 1977 agreement also required protection for people delivering relief.[3]",
+    "agree": "A hospital people are afraid to enter is little use. Even a rare exception can put every patient, pupil and aid worker at risk if people stop trusting a promise of safety.",
+    "disagree": "A rule with no exceptions could give an armed group a reason to take over a school. The people meant to be protected could end up in greater danger.",
+    "facts": "In 2025 the UN recorded 1,680 attacks on schools and 813 on hospitals in its work on children and war.[5] Military use of schools raises the risk of attack, though pupils and teachers keep their own protection as civilians.[2] Hospitals have special protection that can lapse only under strict conditions, including a warning that goes unheeded.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "The protection of hospitals during armed conflicts: What the law says",
+        "url": "https://www.icrc.org/en/document/protection-hospitals-during-armed-conflicts-what-law-says",
+        "from": "ICRC",
+        "date": "2023-11-06"
+      },
+      {
+        "kind": "read",
+        "title": "Q&A: ICRC and access to education",
+        "url": "https://www.icrc.org/en/document/qa-icrc-and-access-education",
+        "from": "ICRC",
+        "date": "2019-04-01"
+      },
+      {
+        "kind": "law",
+        "title": "Additional Protocol I to the Geneva Conventions",
+        "url": "https://ihl-databases.icrc.org/assets/treaties/470-AP-I-EN.pdf",
+        "from": "ICRC",
+        "date": "1977-06-08"
+      },
+      {
+        "kind": "read",
+        "title": "Protected persons: The wounded, the sick and health-care providers",
+        "url": "https://www.icrc.org/en/law-and-policy/protected-persons-wounded-sick-and-health-care-providers",
+        "from": "ICRC"
+      },
+      {
+        "kind": "data",
+        "title": "Children and Armed Conflict: Annual Report of the Secretary-General, Supplementary Analysis 2025",
+        "url": "https://childrenandarmedconflict.un.org/sites/default/files/2026-09/Supplementary%20Analysis%202025%20v2_0.pdf",
+        "from": "United Nations",
+        "date": "2026-09"
+      },
+      {
+        "kind": "video",
+        "title": "The doctors, nurses and aid workers rebuilding Syria",
+        "url": "https://www.ted.com/talks/rola_hallam_the_doctors_nurses_and_aid_workers_rebuilding_syria",
+        "from": "TED",
+        "date": "2018-04"
+      }
+    ]
+  },
+  "rules-of-war-4": {
+    "about": "A war crime is a breach of the laws of war for which a person can be held criminally responsible.[6] Finding enough evidence to convict a particular person in a fair trial is a separate question from deciding that a crime took place.",
+    "origin": "In 1945 and 1946 an international tribunal at Nuremberg tried 22 leaders of Nazi Germany.[3] The countries that set up the tribunal had fought on the winning side.[3]",
+    "agree": "A soldier who knows that even victory won’t bring a pardon has a reason to refuse an unlawful order. The family of a victim deserves justice no matter which flag the person responsible wore.",
+    "disagree": "If a court has years of cases to hear, I’d give priority to the people responsible for the worst crimes. A lesser offender’s testimony might be worth more to victims than a sentence.",
+    "facts": "Countries must investigate alleged war crimes by their forces or on their territory and prosecute when warranted.[1] The International Criminal Court describes its role as a last resort alongside national courts.[2] In its 2026 annual report to the UN, the court said 32 publicly known arrest warrants were still outstanding at the end of the reporting period.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Customary IHL - Rule 158. Prosecution of War Crimes",
+        "url": "https://ihl-databases.icrc.org/en/customary-ihl/v1/Rule158",
+        "from": "ICRC"
+      },
+      {
+        "kind": "read",
+        "title": "About the Court",
+        "url": "https://www.icc-cpi.int/about/the-court",
+        "from": "International Criminal Court"
+      },
+      {
+        "kind": "wiki",
+        "title": "Nuremberg trials",
+        "url": "https://en.wikipedia.org/wiki/Nuremberg_trials",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "UNGA 81 – President Akane – Presentation of the ICC Annual Report (pre-recorded)",
+        "url": "https://estatements.un.org/estatements/10.0010/20261102100000000/HPca-CqJSuzDkDt/fCyFgahrG-JaTGF_nyc_en.pdf",
+        "from": "International Criminal Court",
+        "date": "2026-11-02"
+      },
+      {
+        "kind": "video",
+        "title": "The ordinary people doing extraordinary things in Ukraine",
+        "url": "https://www.ted.com/talks/oleksandra_matviichuk_the_ordinary_people_doing_extraordinary_things_in_ukraine",
+        "from": "TED",
+        "date": "2023-10"
+      },
+      {
+        "kind": "read",
+        "title": "Definitions of Genocide and Related Crimes",
+        "url": "https://www.un.org/en/genocide-prevention/definition",
+        "from": "United Nations"
+      }
+    ]
+  },
+  "rules-of-war-5": {
+    "about": "A relief team may want to reach a village across the front line. Who should decide whether it can go, what it can bring and which families need help most?",
+    "origin": "In 1949 the Geneva Conventions recognized that an impartial relief organization could offer help to the parties in a civil war.[2]",
+    "agree": "A hungry family needs food regardless of who controls the village. If a relief worker can only go where a government wants to be seen helping, the people most in need could be left out.",
+    "disagree": "The people responsible for a town need to know who’s coming in and whether a route is safe. Allowing checks can help keep a relief effort going when trust is scarce.",
+    "facts": "The International Committee of the Red Cross says aid operations need consent, but parties can’t withhold it arbitrarily.[1] They must help relief reach civilians in need quickly and can carry out checks.[1] In 2025, 350 aid workers were killed worldwide, a UN coordinator reported in August 2026.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Humanitarian access: What the law says",
+        "url": "https://www.icrc.org/en/document/humanitarian-access-what-law-says",
+        "from": "ICRC",
+        "date": "2023-11-27"
+      },
+      {
+        "kind": "law",
+        "title": "Convention (IV) relative to the Protection of Civilian Persons in Time of War. Geneva, 12 August 1949.",
+        "url": "https://ihl-databases.icrc.org/en/ihl-treaties/gciv-1949/article-3",
+        "from": "ICRC",
+        "date": "1949-08-12"
+      },
+      {
+        "kind": "read",
+        "title": "Speech of the UN Humanitarian Coordinator, Mr. George Conway on World Humanitarian Day, 2026.",
+        "url": "https://somalia.un.org/en/321247-speech-un-humanitarian-coordinator-mr-george-conway-world-humanitarian-day-2026",
+        "from": "United Nations in Somalia",
+        "date": "2026-08-19"
+      },
+      {
+        "kind": "law",
+        "title": "Additional Protocol I to the Geneva Conventions",
+        "url": "https://ihl-databases.icrc.org/assets/treaties/470-AP-I-EN.pdf",
+        "from": "ICRC",
+        "date": "1977-06-08"
+      }
+    ]
+  },
+  "rules-of-war-6": {
+    "about": "There’s a difference between asking a town what it wants from a peace deal and giving someone it chooses a seat at the table. A seat means a chance to help write the terms.",
+    "origin": "In 1996 the Northern Ireland Women’s Coalition won seats in the forum for the talks that led to the Good Friday Agreement.[3] A Catholic academic and a Protestant social worker represented it.[3]",
+    "agree": "Parents and teachers may know why children can’t get back to school even after the shooting stops. A peace deal needs people who understand what it would take to live side by side again.",
+    "disagree": "When a ceasefire is within reach, a small group with the power to stop the fighting can move quickly. Deciding who fairly represents a divided town could itself take months.",
+    "facts": "A 2014 report on 83 peace agreements found that peace tended to last longer when groups such as unions or religious associations helped write the deal or had a role afterward.[1] That leaves open whether the groups made the difference.[1] Across 57 peace processes in 2025, women made up an average of 5% of negotiators, UN Women reported.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Civil society in peace accords and the durability of peace",
+        "url": "https://www.c-r.org/es/node/2291",
+        "from": "Conciliation Resources",
+        "date": "2014-04"
+      },
+      {
+        "kind": "data",
+        "title": "Facts and figures: Women, peace, and security",
+        "url": "https://chile.unwomen.org/en/articles/facts-and-figures/facts-and-figures-women-peace-and-security",
+        "from": "UN Women",
+        "date": "2026-10-26"
+      },
+      {
+        "kind": "wiki",
+        "title": "Northern Ireland Women’s Coalition",
+        "url": "https://en.wikipedia.org/wiki/Northern_Ireland_Women%27s_Coalition",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Women at the negotiating table - the missing piece in peacebuilding",
+        "url": "https://www.ted.com/talks/manal_omar_women_at_the_negotiating_table_the_missing_piece_in_peacebuilding",
+        "from": "TEDxSanDiego",
+        "date": "2017-10"
+      }
+    ]
+  },
+  "rules-of-war-7": {
+    "about": "An accusation can come from a witness, an investigator or an enemy government. While the evidence is being checked, a seller has to decide whether to let the next shipment go.",
+    "origin": "The 2013 Arms Trade Treaty set out tests for countries to use before allowing weapons to cross borders.[1] It treats knowing how weapons will be used and judging the risk of misuse as different questions.[1]",
+    "agree": "A trial could take years. If the warning was right, every shipment in the meantime could put more people in danger. A pause puts pressure on the buyer to let investigators in.",
+    "disagree": "If an accusation alone stops every sale, an aggressor could cut off a smaller country’s defenses just by making a claim. Look at the evidence and the likely use of what’s being sold.",
+    "facts": "The treaty requires members to refuse certain exports if an overriding risk of serious violations remains after considering ways to reduce it.[1] In 2024 Britain cited a clear risk of violations in Gaza and suspended about 30 of roughly 350 export licenses to Israel.[3] In September 2026 it announced wider restrictions.[2] At month’s end, 213 military licenses remained in force.[4]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "The Arms Trade Treaty",
+        "url": "https://ihl-databases.icrc.org/public/treaties/630-ATT-En.pdf",
+        "from": "United Nations",
+        "date": "2013-04-02"
+      },
+      {
+        "kind": "read",
+        "title": "UK-Israel relations 2026: E1 settlement plan, trade and sanctions",
+        "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-12195/",
+        "from": "House of Commons Library",
+        "date": "2026-11-30"
+      },
+      {
+        "kind": "read",
+        "title": "UK suspends around 30 arms export licences to Israel for use in Gaza over International Humanitarian Law concerns",
+        "url": "https://www.gov.uk/government/news/uk-suspends-around-30-arms-export-licences-to-israel-for-use-in-gaza-over-international-humanitarian-law-concerns",
+        "from": "UK government",
+        "date": "2024-09-02"
+      },
+      {
+        "kind": "data",
+        "title": "Israel export control licensing data: 30 September 2026",
+        "url": "https://www.gov.uk/government/publications/export-control-licensing-management-information-for-israel/israel-export-control-licensing-data-30-september-2026",
+        "from": "UK government",
+        "date": "2026-11-26"
+      }
+    ]
+  },
+  "rules-of-war-8": {
+    "about": "A court can rule against a powerful country and still have no way to make it obey. Equal treatment can mean having the same rules, getting the same hearing or facing the same consequences.",
+    "origin": "In 1986 the International Court of Justice ruled that the United States had broken international law in Nicaragua.[3] The US then used its veto at the UN Security Council to block action on the ruling.[3]",
+    "agree": "A country with a veto can shield itself or a friend from consequences that a smaller country would have to face. A rule that depends on who broke it has little claim to fairness.",
+    "disagree": "Even a powerful country can lose a case brought by a much smaller one. A public ruling gives the smaller country a way to press its claim long after a vote goes against it.",
+    "facts": "Under Article 94 of the UN Charter, members agree to follow the International Court of Justice’s decisions in cases involving them.[1] If a country fails to comply, the other side can go to the Security Council.[1] Any of its five permanent members can block a decision on enforcement, and all five have used their veto at some point.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Chapter XIV: Article 94",
+        "url": "https://legal.un.org/repertory/art94.shtml",
+        "from": "United Nations"
+      },
+      {
+        "kind": "read",
+        "title": "Voting System",
+        "url": "https://main.un.org/securitycouncil/en/content/voting-system",
+        "from": "UN Security Council"
+      },
+      {
+        "kind": "wiki",
+        "title": "Nicaragua v. United States",
+        "url": "https://en.wikipedia.org/wiki/Nicaragua_v._United_States",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "rules-of-war-9": {
+    "about": "Satellites can serve both civilians and armed forces.[1] A decision made during a war could affect people a long way from the fighting who depend on satellite services for health care.[1]",
+    "origin": "The Outer Space Treaty took effect in 1967.[2] Among other limits, it bans putting nuclear weapons or other weapons of mass destruction in orbit around Earth.[1]",
+    "agree": "The people who depend on a service deserve the same care whether the equipment is on the ground or in orbit. Rules should take account of harm that reaches people in countries outside the war.",
+    "disagree": "A rule written for a battlefield on land may leave too much room for lasting harm in orbit. I’d push for agreements that keep fighting out of space altogether.",
+    "facts": "The International Committee of the Red Cross says the laws of war already apply in space.[1] It says foreseeable harm to civilians includes the indirect effects of creating debris in orbit.[1] In December 2026 the UN General Assembly voiced concern about both space debris and the possibility of an arms race in space.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Military operations in space",
+        "url": "https://www.icrc.org/en/law-and-policy/military-operations-space",
+        "from": "ICRC"
+      },
+      {
+        "kind": "wiki",
+        "title": "Outer Space Treaty",
+        "url": "https://en.wikipedia.org/wiki/Outer_Space_Treaty",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "International cooperation in the peaceful uses of outer space",
+        "url": "https://digitallibrary.un.org/record/4135913/files/A_RES_81_78-EN.pdf",
+        "from": "UN General Assembly",
+        "date": "2026-12-07"
+      },
+      {
+        "kind": "video",
+        "title": "What if every satellite suddenly disappeared?",
+        "url": "https://www.ted.com/talks/moriba_jah_what_if_every_satellite_suddenly_disappeared",
+        "from": "TED-Ed",
+        "date": "2021-02"
+      }
+    ]
+  }
+}

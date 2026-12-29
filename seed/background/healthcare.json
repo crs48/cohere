@@ -1,0 +1,481 @@
+{
+  "healthcare-1": {
+    "about": "Suppose both doctors can treat you safely. One puts you at ease and takes time to listen. The other has a better chance of spotting a rare cause for what’s wrong.",
+    "origin": "In 1957 Michael Balint published The Doctor, His Patient and the Illness, a book of cases about the relationship between doctor and patient.[2]",
+    "agree": "I’m more likely to mention the embarrassing symptom or admit I didn’t understand the instructions if I feel safe. Even the cleverest doctor can miss something I’m afraid to say.",
+    "disagree": "When I’m sick with something nobody can explain, I want the doctor most likely to figure it out. I can ask a friend to come along for comfort and help me remember what to ask.",
+    "facts": "A 2018 review found that in seven trials, consultations with more empathy led to small improvements in pain, anxiety and satisfaction.[1] In a 2017 online experiment, people rated doctors with more sympathetic body language as both warmer and more skilled.[3] Those ratings didn’t test who was better at diagnosis.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Effects of empathic and positive communication in healthcare consultations: a systematic review and meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29672201/",
+        "from": "PubMed",
+        "date": "2018-04-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Doctor–patient relationship",
+        "url": "https://en.wikipedia.org/wiki/Doctor%E2%80%93patient_relationship",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Empathic nonverbal behavior increases ratings of both warmth and competence in a medical context",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28505180/",
+        "from": "PubMed",
+        "date": "2017-05-15"
+      },
+      {
+        "kind": "video",
+        "title": "Abraham Verghese: A doctor’s touch",
+        "url": "https://www.youtube.com/watch?v=sxnlvwprf_c",
+        "from": "TED",
+        "date": "2011-09-26"
+      }
+    ]
+  },
+  "healthcare-2": {
+    "about": "A country can pay doctors out of taxes so that anyone can go in when sick. It still has to decide which visits, tests and medicines count as basic care.",
+    "origin": "In 1948 England opened its National Health Service on the principle that care would be free when people needed it.[2] Its constitution says national taxes pay for the service and Parliament can allow exceptions to free care.[3]",
+    "agree": "A patient wondering whether a cough is serious shouldn’t have to weigh a visit against the rent. Pooling the cost through taxes means we pay when we earn, even if we’re too sick to work when we need care.",
+    "disagree": "I want everyone covered, but an insurance fund with its own steady income can protect care when a government cuts spending. Taxes could cover premiums for people who can’t afford them.",
+    "facts": "The World Health Organization estimated that 4.6 billion people worldwide lacked full coverage for essential health services in 2023.[1] In 2022, paying directly for care caused financial hardship for 2.1 billion people.[1] Those counts measure gaps in care and financial protection across many ways of paying for healthcare.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Universal health coverage (UHC)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/universal-health-coverage-%28UHC%29",
+        "from": "World Health Organization",
+        "date": "2026-12-08"
+      },
+      {
+        "kind": "wiki",
+        "title": "National Health Service (England)",
+        "url": "https://en.wikipedia.org/wiki/National_Health_Service_%28England%29",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "The NHS Constitution for England",
+        "url": "https://www.gov.uk/government/publications/the-nhs-constitution-for-england/the-nhs-constitution-for-england",
+        "from": "UK Government",
+        "date": "2023-08-17"
+      }
+    ]
+  },
+  "healthcare-3": {
+    "about": "Paying to see a surgeon on Saturday could add an appointment to the week. Paying to move up a full list could mean another patient waits longer.",
+    "origin": "Australia offers a way to compare the two systems side by side. A 2014 study looked at people admitted for planned treatment in public hospitals in New South Wales, some as private patients.[2]",
+    "agree": "Waiting in pain can mean months off work. If I can pay a surgeon to work an extra day, I can get back to work and someone else can take my place on the public list.",
+    "disagree": "A hospital can have an empty operating room and still be short of nurses. If money draws a team away from the public list, someone in greater pain could wait longer because they earn less.",
+    "facts": "In Australia in 2024 and 2025, half of public patients waiting for common planned operations in public hospitals got in within 53 days.[1] For patients using private insurance the midpoint was 28 days.[1] The comparison covers the 25 most common procedures.[1] It doesn’t tell us how long people with exactly the same needs would wait.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Waiting times by patient characteristics",
+        "url": "https://www.aihw.gov.au/hospitals/topics/elective-surgery/waiting-times-by-patient-characteristics",
+        "from": "AIHW",
+        "date": "2026-12-10"
+      },
+      {
+        "kind": "study",
+        "title": "Private and public patients in public hospitals in Australia",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24565282/",
+        "from": "PubMed",
+        "date": "2014-01-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "Two-tier healthcare",
+        "url": "https://en.wikipedia.org/wiki/Two-tier_healthcare",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "healthcare-4": {
+    "about": "In New York, a hospital that won a case over an unpaid bill used to be able to put a legal claim on a patient’s home.[2] A claim against a property and an order to move out are different things.",
+    "origin": "In November 2022 New York State barred healthcare providers from putting claims on patients’ main homes or taking money from their paychecks to collect medical debt.[2]",
+    "agree": "You can’t shop around for emergency surgery. Losing a home afterward would punish the whole family for an illness and leave the patient without a secure place to recover.",
+    "disagree": "A homeowner with a valuable property might be able to pay by moving to a smaller place. A renter with the same savings in the bank could be asked to use them. Both should have a fair way to settle the bill.",
+    "facts": "A New York advocacy group counted 4,880 claims on patients’ homes by 56 nonprofit hospitals in 2017 and 2018.[3] That’s a count of claims, so we can’t tell how many people lost homes. New York’s attorney general warns that putting a medical bill on a credit card can leave a home open to a claim from the card company.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Medical debt",
+        "url": "https://ag.ny.gov/resources/individuals/health-care-insurance/Reporting-medical-debt",
+        "from": "New York Attorney General"
+      },
+      {
+        "kind": "law",
+        "title": "Governor Hochul Signs Legislation to Protect Patients with Medical Debt",
+        "url": "https://www.governor.ny.gov/news/governor-hochul-signs-legislation-protect-patients-medical-debt",
+        "from": "New York State",
+        "date": "2022-11-23"
+      },
+      {
+        "kind": "data",
+        "title": "Discharged Into Debt: Nonprofit Hospitals File Liens On Patients’ Homes",
+        "url": "https://www.cssny.org/publications/entry/discharged-into-debt-nonprofit-hospitals-file-liens-on-patients-homes",
+        "from": "Community Service Society of New York",
+        "date": "2021-11"
+      },
+      {
+        "kind": "video",
+        "title": "Diagnosis: Debt",
+        "url": "https://www.youtube.com/watch?v=oYTY0f_lZLc",
+        "from": "KFF Health News",
+        "date": "2023-12-08"
+      },
+      {
+        "kind": "post",
+        "title": "KFF on the financial strain of medical bills and skipped care",
+        "url": "https://bsky.app/profile/kff.org/post/3luiqtrms522h",
+        "from": "KFF on Bluesky",
+        "date": "2025-07-21"
+      }
+    ]
+  },
+  "healthcare-6": {
+    "about": "Who should count as willing to donate organs after death if they never filled in a form? The choice of rule matters most for people who never got around to stating their wishes.",
+    "origin": "In May 2020 England began treating most adults as willing donors unless they had said no.[2] Families still get a say, and the law has exceptions, including for children.[2]",
+    "agree": "Someone who would gladly save a life might keep putting off the paperwork. Letting people say no leaves them a choice and could spare a family the burden of guessing what they wanted.",
+    "disagree": "Silence can mean someone never heard of the rule or couldn’t read the form. For a decision about a person’s body after death, I’d want to hear a clear yes.",
+    "facts": "A 2024 study of five places that switched rules, including Chile and Wales, found no average rise in donations from people who had died.[1] A 2026 study found that donor numbers rose modestly in the Netherlands after the switch.[3] In England the share of families agreeing to donation fell from 69% in 2020 to 57% in 2025.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Opt-out defaults do not increase organ donation rates",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39305662/",
+        "from": "PubMed",
+        "date": "2024-09-20"
+      },
+      {
+        "kind": "law",
+        "title": "Organ donation law in England",
+        "url": "https://www.organdonation.nhs.uk/organ-donation-laws/organ-donation-law-in-england/",
+        "from": "NHS Organ Donation"
+      },
+      {
+        "kind": "study",
+        "title": "Five years after introduction of an opt-out consent system for organ donation…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42812251/",
+        "from": "PubMed",
+        "date": "2026-09-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "Human Transplantation (Wales) Act 2013",
+        "url": "https://en.wikipedia.org/wiki/Human_Transplantation_%28Wales%29_Act_2013",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Organ donation law in England has changed",
+        "url": "https://www.youtube.com/watch?v=0KSmaRYiQA0",
+        "from": "NHS Organ Donation",
+        "date": "2020-11-02"
+      }
+    ]
+  },
+  "healthcare-7": {
+    "about": "A smoker might pay more every month for the same insurance as a neighbor who doesn’t smoke. The extra charge can apply even in a year when neither goes to the doctor.",
+    "origin": "A 2022 study examined a rule in the US Affordable Care Act that lets insurers charge people who use tobacco up to 50% more for individual coverage.[1]",
+    "agree": "If I choose to keep smoking, it seems fair to carry more of the extra cost. A lower bill could also give me a reason to try quitting again.",
+    "disagree": "Someone who’s tried for years to quit may need help more than another bill. If the extra cost pushes them out of insurance, it may get even harder to get that help.",
+    "facts": "US public health officials estimated that cigarette smoking accounted for more than $240 billion in healthcare spending in 2018.[3] A 2022 study of the US federal insurance marketplace found that tobacco charges averaged about 14% from 2014 to 2019.[1] Higher charges went with fewer people signing up.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Tobacco Surcharges Associated With Reduced ACA Marketplace Enrollment",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35254928/",
+        "from": "PubMed",
+        "date": "2022-03"
+      },
+      {
+        "kind": "law",
+        "title": "How insurance companies set health premiums",
+        "url": "https://www.healthcare.gov/how-plans-set-your-premiums/",
+        "from": "HealthCare.gov"
+      },
+      {
+        "kind": "data",
+        "title": "Economic Trends in Tobacco",
+        "url": "https://www.cdc.gov/tobacco/php/data-statistics/economic-trends/",
+        "from": "CDC",
+        "date": "2024-09-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "Community rating",
+        "url": "https://en.wikipedia.org/wiki/Community_rating",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "healthcare-8": {
+    "about": "Suppose a scan shows a serious illness. You want to know your treatment choices. Would you also want the doctor’s best guess at how much time you have left, even if it might be wrong?",
+    "origin": "From 2019 to 2021, researchers at seven Dutch hospitals asked people with advanced cancer how much they wanted to know about how long they might live.[1]",
+    "agree": "If I’m running out of time, I might choose a trip with my family over another round of treatment. I can’t make that choice if the doctor decides what I can bear to hear.",
+    "disagree": "Hearing every possibility at once can leave me too frightened to take in the next step. I’d like the doctor to ask what I want to hear and let me come back for the rest.",
+    "facts": "In the Dutch study, published in 2022, 394 of the 522 patients who answered wanted a general estimate of how long they might live.[1] The other 128 preferred not to hear one.[1] The American Medical Association says doctors can give information in stages and should respect a patient’s genuine wish to leave some things unknown.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Characteristics of patients with advanced cancer preferring not to know prognosis: a multicenter survey study",
+        "url": "https://link.springer.com/article/10.1186/s12885-022-09911-8",
+        "from": "BMC Cancer",
+        "date": "2022-09-01"
+      },
+      {
+        "kind": "read",
+        "title": "Withholding Information from Patients",
+        "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/withholding-information-patients",
+        "from": "American Medical Association"
+      },
+      {
+        "kind": "wiki",
+        "title": "Medical ethics",
+        "url": "https://en.wikipedia.org/wiki/Medical_ethics",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "When Should Dying Patients Stop Treatment? | Being Mortal | FRONTLINE",
+        "url": "https://www.youtube.com/watch?v=HzIiqJ5HX2E",
+        "from": "FRONTLINE PBS | Official",
+        "date": "2015-02-10"
+      }
+    ]
+  },
+  "healthcare-9": {
+    "about": "A medicine can be on the shelf and still out of reach if buying it each month means going without food. A low price does little good if the nearest clinic keeps running out.",
+    "origin": "In 1977 the World Health Organization published a list of about 200 medicines it considered essential.[1] Its 2025 list included more than 520.[1]",
+    "agree": "Where you were born shouldn’t decide whether you can get insulin. Countries can buy together, negotiate lower prices and cover what the poorest patients can’t pay.",
+    "disagree": "Some medicines offer a small benefit at a price that could cover basic care for a whole town. I’d guarantee access to a carefully chosen list and let each country weigh the rest against other needs.",
+    "facts": "From 2010 to 2019, the World Health Organization tracked health facilities in a selection of poorer countries.[1] The share that could reliably offer a basic set of essential medicines at affordable prices ranged from 8% to 41%.[1] In 2026 the organization reported that many people with type 1 diabetes still lacked access to affordable insulin.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Essential medicines",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/essential-medicines",
+        "from": "World Health Organization",
+        "date": "2026-01-26"
+      },
+      {
+        "kind": "read",
+        "title": "WHO issues first guidelines on type 1 diabetes for adults",
+        "url": "https://www.who.int/news/item/14-11-2026-who-issues-first-guidelines-on-type-1-diabetes-for-adults",
+        "from": "World Health Organization",
+        "date": "2026-11-14"
+      },
+      {
+        "kind": "wiki",
+        "title": "WHO Model List of Essential Medicines",
+        "url": "https://en.wikipedia.org/wiki/WHO_Model_List_of_Essential_Medicines",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "healthcare-10": {
+    "about": "A health budget can pay for a vaccination clinic today or keep beds ready for people already sick. The people who benefit from preventing an illness might never know they needed help.",
+    "origin": "In 1974 the World Health Assembly started a program to bring vaccines against diseases such as measles and polio to children everywhere.[1]",
+    "agree": "Keeping someone well can spare them pain, missed school and lost pay as well as a hospital stay. Those benefits count even if a program takes years to pay for itself.",
+    "disagree": "Patients who are sick today may have nowhere else to turn. I’d want to know exactly which program works well enough to justify putting off a new clinic or hiring fewer nurses.",
+    "facts": "In 2024 the World Health Organization reported an estimate that vaccination had saved at least 154 million lives worldwide over 50 years.[1] Across the countries in the OECD, about 3% of health spending went to prevention in 2023.[2] The record of vaccination can’t tell us what every extra dollar spent on prevention would buy.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Global immunization efforts have saved at least 154 million lives over the past 50 years",
+        "url": "https://www.who.int/news/item/24-04-2024-global-immunization-efforts-have-saved-at-least-154-million-lives-over-the-past-50-years",
+        "from": "World Health Organization",
+        "date": "2024-04-24"
+      },
+      {
+        "kind": "data",
+        "title": "Latest health spending trends and outlook: Balancing resilience and sustainability in challenging times",
+        "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/03/latest-health-spending-trends-and-outlook_2db269d5/9fc8d4b1-en.pdf",
+        "from": "OECD",
+        "date": "2026-03-31"
+      },
+      {
+        "kind": "wiki",
+        "title": "Preventive healthcare",
+        "url": "https://en.wikipedia.org/wiki/Preventive_healthcare",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Humanly possible: Immunization for all – This is one of humanity’s greatest achievements",
+        "url": "https://www.youtube.com/watch?v=v9CtHAx__NY",
+        "from": "World Health Organization (WHO)",
+        "date": "2026-04-27"
+      }
+    ]
+  },
+  "healthcare-11": {
+    "about": "Sending recruiters to a hospital short of doctors is different from accepting a doctor who asks about a vacancy abroad. A hiring rule can cover either or both.",
+    "origin": "In 2010 the World Health Assembly adopted a voluntary code on recruiting health workers across borders.[1] In 2026 it added provisions encouraging countries on both sides to invest together in their health services.[1]",
+    "agree": "A rich country can afford to train more doctors of its own. Filling gaps by offering salaries a poorer country can’t match may leave a whole district without the specialist it helped train.",
+    "disagree": "Doctors deserve the same freedom as anyone else to move for better training, pay or safety. Hiring them under a deal that pays to train more doctors back home could help both countries.",
+    "facts": "In 2026 the World Health Organization advised against targeting countries on its list of vulnerable health systems to hire large numbers of workers.[2] England’s recruitment code lets hospitals consider doctors from countries on its own restricted list if they apply directly, without an agency.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "WHO Global Code of Practice on the International Recruitment of Health Personnel, 2nd ed.",
+        "url": "https://www.who.int/publications/i/item/B09875",
+        "from": "World Health Organization",
+        "date": "2026-11-08"
+      },
+      {
+        "kind": "read",
+        "title": "WHO health workforce support and safeguards list",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/who-health-workforce-support-and-safeguards-list",
+        "from": "World Health Organization",
+        "date": "2026-08-05"
+      },
+      {
+        "kind": "law",
+        "title": "Code of practice for the international recruitment of health and social care personnel in England",
+        "url": "https://www.gov.uk/government/publications/code-of-practice-for-the-international-recruitment-of-health-and-social-care-personnel/code-of-practice-for-the-international-recruitment-of-health-and-social-care-personnel-in-england",
+        "from": "UK Government",
+        "date": "2025-03-27"
+      },
+      {
+        "kind": "wiki",
+        "title": "Human capital flight",
+        "url": "https://en.wikipedia.org/wiki/Human_capital_flight",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Nigerian doctors working in the UK say they’re being exploited – BBC Newsnight",
+        "url": "https://www.youtube.com/watch?v=9BtEf98rcgY",
+        "from": "BBC News",
+        "date": "2022-10-12"
+      }
+    ]
+  },
+  "healthcare-12": {
+    "about": "A tax-funded service might cover a hospital stay but charge for dental work, glasses or medicine to take home. Even small charges add up for someone who needs care every month.",
+    "origin": "Britain’s National Health Service Act of 1952 extended charges for prescriptions and dental care.[2] A prescription charge of one shilling began that June.[2]",
+    "agree": "A painful tooth can keep you out of work just as easily as a sore back. If we agree everyone needs healthcare, I don’t see why some parts of the body should cost extra.",
+    "disagree": "Paying the whole bill for everyone leaves less for other public needs. I’d cover expensive treatment and waive smaller fees for people on low incomes while asking others to pay what they can.",
+    "facts": "England’s National Health Service is funded through taxes and generally provides care without a charge.[1] In November 2025 the government announced it would keep the prescription fee at £9.90 for another year.[3] Some people qualify for free prescriptions and others can buy a pass that covers multiple prescriptions.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "The NHS Constitution for England",
+        "url": "https://www.gov.uk/government/publications/the-nhs-constitution-for-england/the-nhs-constitution-for-england",
+        "from": "UK Government",
+        "date": "2023-08-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "National Health Service Act 1952",
+        "url": "https://en.wikipedia.org/wiki/National_Health_Service_Act_1952",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Chancellor freezes charges to keep prescriptions under a tenner",
+        "url": "https://www.gov.uk/government/news/chancellor-freezes-charges-to-keep-prescriptions-under-a-tenner",
+        "from": "UK Government",
+        "date": "2025-11-21"
+      },
+      {
+        "kind": "video",
+        "title": "Are you claiming free NHS prescriptions? Check before you tick (BSL Information)",
+        "url": "https://www.youtube.com/watch?v=UYDV1A-7gsU",
+        "from": "NHS England",
+        "date": "2019-11-25"
+      }
+    ]
+  },
+  "healthcare-13": {
+    "about": "A public health service can pay a private hospital to do routine operations. That may free a public operating room, but it matters where the private hospital finds its staff.",
+    "origin": "In January 2025 England’s National Health Service reached an agreement with independent providers to make more use of their spare capacity and bring down waiting lists.[2]",
+    "agree": "If a private hospital has a spare team and an empty room, it makes sense to send someone there. The public hospital can concentrate on emergencies and complicated cases.",
+    "disagree": "If both hospitals rely on the same surgeons, sending public money to the private one could leave the public team short. The public hospital may still have to handle all the difficult cases.",
+    "facts": "A 2024 UK review of 40 studies found that private providers could match public care for routine operations and sometimes cut waits.[1] It also raised concerns about staffing and unequal access.[1] In a 2025 study of hip and knee surgery in England, private providers had shorter waits but overall waits grew as their role expanded.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The impact of NHS outsourcing of elective care to the independent sector on outcomes for patients…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39393210/",
+        "from": "PubMed",
+        "date": "2024-09-16"
+      },
+      {
+        "kind": "news",
+        "title": "Deal between NHS and independent sector to cut NHS waiting lists",
+        "url": "https://www.gov.uk/government/news/deal-between-nhs-and-independent-sector-to-cut-nhs-waiting-lists",
+        "from": "UK Government",
+        "date": "2025-01-06"
+      },
+      {
+        "kind": "study",
+        "title": "Outsourcing National Health Service Surgery to the Private Sector…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40289569/",
+        "from": "PubMed",
+        "date": "2025-04-27"
+      },
+      {
+        "kind": "wiki",
+        "title": "Independent sector treatment centre",
+        "url": "https://en.wikipedia.org/wiki/Independent_sector_treatment_centre",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "healthcare-14": {
+    "about": "A patent gives an inventor a period when they can stop others from selling copies. For medicines, that can change both what patients pay and how much a company stands to earn from a discovery.",
+    "origin": "In 2001 members of the World Trade Organization said international patent rules should support access to medicines.[3] They affirmed each country’s right to let another producer make a patented product under certain conditions.[3]",
+    "agree": "Once a treatment exists, keeping cheaper copies off the market can leave patients waiting for years. Public grants and prizes could reward researchers without giving anyone the power to block a rival.",
+    "disagree": "Most ideas won’t turn into a successful treatment. If a competitor can copy the winners straight away, who will put up the money to find out which ideas work?",
+    "facts": "A 2019 US study found that with at least six competitors, generic prices were over 95% below the brand’s price before competition.[1] The US Congressional Budget Office says expected sales revenue helps determine how much drug companies spend on research.[2] A 2021 study of 70 countries linked patents to earlier sales of new medicines.[4] It found little evidence that patents improved access in low-income countries.[4]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Generic Competition and Drug Prices: New Evidence Linking Greater Generic Competition and Lower Generic Drug Prices",
+        "url": "https://www.fda.gov/media/133509/download",
+        "from": "US Food and Drug Administration",
+        "date": "2019-12"
+      },
+      {
+        "kind": "study",
+        "title": "Research and Development in the Pharmaceutical Industry",
+        "url": "https://www.cbo.gov/publication/57025",
+        "from": "Congressional Budget Office",
+        "date": "2021-04-08"
+      },
+      {
+        "kind": "law",
+        "title": "Declaration on the TRIPS agreement and public health",
+        "url": "https://www.wto.org/English/thewto_e/minist_e/min01_e/mindecl_trips_e.htm",
+        "from": "World Trade Organization",
+        "date": "2001-11-14"
+      },
+      {
+        "kind": "study",
+        "title": "Product patents and access to innovative medicines",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34700119/",
+        "from": "PubMed",
+        "date": "2021-10-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Doha Declaration on the TRIPS agreement and public health",
+        "url": "https://en.wikipedia.org/wiki/Doha_Declaration_on_the_TRIPS_agreement_and_public_health",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Do drugs get cheaper when their patents expire?",
+        "url": "https://www.youtube.com/watch?v=t-zZFOUa7Vw",
+        "from": "STAT",
+        "date": "2024-11-04"
+      }
+    ]
+  }
+}
