@@ -1,0 +1,235 @@
+{
+  "food-drink-1": {
+    "about": "A few reliable dinners could be as simple as eggs, soup and a pot of beans. What counts as a basic life skill depends in part on who usually feeds you.",
+    "origin": "At a meeting in Lake Placid in 1899, educators chose the name home economics for a field that brought household skills into the classroom.[2] Cooking was among the skills taught.[2]",
+    "agree": "Even if someone else usually cooks, being able to take a turn is a gift. You can feed a sick friend or make dinner from what is left in the cupboard.",
+    "disagree": "Some people have no kitchen or need help using one. Knowing how to put together a good meal from ready-made food might serve them better than mastering a recipe.",
+    "facts": "A 2026 review of 15 studies found that adults who learned cooking skills reported eating more fruit and vegetables and feeling more confident in the kitchen.[1] The evidence was weak, and the reviewers could draw no firm conclusion about changes in nutrition.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Can the development of cooking skills influence nutritional status and diet? A systematic review",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0355940",
+        "from": "PLOS One",
+        "date": "2026-08-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Home economics",
+        "url": "https://en.wikipedia.org/wiki/Home_economics",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Cooking Matters Minnesota",
+        "url": "https://extension.umn.edu/courses-and-events/for-organizations/cooking-matters-minnesota",
+        "from": "University of Minnesota Extension"
+      }
+    ]
+  },
+  "food-drink-2": {
+    "about": "Take the chicken off a plate of chicken and rice and it can look like something is missing. Start with a mushroom risotto and the same question might never come up.",
+    "origin": "In the American South, restaurants called meat and threes offer a choice of meat and three sides.[3] The meal caught on as farm workers moved into cities in the early twentieth century, according to food writer John T. Edge.[2]",
+    "agree": "A piece of meat gives the meal a center. The browned edges, the juices soaking into the potatoes and the bite of it are what I look forward to.",
+    "disagree": "With a crisp crust on a bean pie or a bowl of noodles in rich broth, there is already plenty to chew and savor. Meat would get in the way.",
+    "facts": "For a 2025 Dutch master’s thesis, 15 households fond of meat tried cooking without it for a week.[1] Some struggled to think of dishes.[1] Many warmed to the task as they learned to build meals around foods such as nuts and eggs instead of finding a stand-in for meat.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Too attached to change? Exploring drivers and barriers to meatless meal practices among meat-attached households",
+        "url": "https://edepot.wur.nl/695999",
+        "from": "Sacha Ursem",
+        "date": "2025-06-20"
+      },
+      {
+        "kind": "read",
+        "title": "How the Meat and Three Celebrates Southern Bounty",
+        "url": "https://www.eater.com/2016/12/27/13990844/meat-and-three-north-carolina-alabama-georgia",
+        "from": "Eater",
+        "date": "2016-12-27"
+      },
+      {
+        "kind": "wiki",
+        "title": "Meat and three",
+        "url": "https://en.wikipedia.org/wiki/Meat_and_three",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "food-drink-3": {
+    "about": "When friends share dishes, it can be hard to tell who ate what. With separate orders an equal split can mean paying for someone else’s drinks.",
+    "origin": "In a paper published in 2004, economists described how they turned a dinner out into an experiment.[2] They wanted to know whether people would order differently if the other guests picked up part of the cost.[2]",
+    "agree": "Everyone came for an evening together. A small difference in price is worth it to spare the table a round of arithmetic, especially if the same friends go out often.",
+    "disagree": "Someone who checked the menu in advance and chose the cheapest dish may have done that for a reason. Asking them to speak up puts them on the spot.",
+    "facts": "In a 2017 YouGov poll of adults in Great Britain, 43% preferred an even split with friends and 41% wanted to pay for what they had.[1] Another 8% chose something else and 8% were unsure.[1] In the restaurant experiment, people spent more when they split the bill.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "When eating out with friends, generally speaking how would you prefer to split the bill?",
+        "url": "https://yougov.com/en-gb/daily-results/20170602-c6a30-3",
+        "from": "YouGov",
+        "date": "2017-06-02"
+      },
+      {
+        "kind": "study",
+        "title": "The Inefficiency of Splitting the Bill",
+        "url": "https://rady.ucsd.edu/_files/faculty-research/uri-gneezy/splitting-bill.pdf",
+        "from": "The Economic Journal",
+        "date": "2004-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Going Dutch",
+        "url": "https://en.wikipedia.org/wiki/Going_Dutch",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "food-drink-4": {
+    "about": "The burn of a hot pepper comes from a chemical called capsaicin setting off heat sensors in your mouth.[2] The salsa itself could be ice cold.",
+    "origin": "In 1912, Wilbur Scoville devised a way to rate peppers by how far you had to dilute an extract before tasters lost the burn.[2] Psychologists later took up the puzzle of why anyone would enjoy it.[3]",
+    "agree": "That little jolt is the point. I love the moment when I have to pause for breath and then find myself reaching for another bite.",
+    "disagree": "A little warmth brings out the lime and garlic. By the time my eyes are watering, I can barely tell what else is in the sauce.",
+    "facts": "In a 2017 Penn State study, people who rarely ate chilies felt more burn from capsaicin samples than frequent chili eaters did.[1] One explanation for enjoying the sting is that the alarm itself can be fun when you feel safe, much like a scare in a movie.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Perceptual and affective responses to sampled capsaicin differ by reported intake",
+        "url": "https://pure.psu.edu/en/publications/perceptual-and-affective-responses-to-sampled-capsaicin-differ-by/",
+        "from": "Penn State",
+        "date": "2017-01-01"
+      },
+      {
+        "kind": "read",
+        "title": "How Do You Measure the ‘Heat’ of a Pepper?",
+        "url": "https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-heat-pepper",
+        "from": "NIST",
+        "date": "2025-03-25"
+      },
+      {
+        "kind": "study",
+        "title": "Glad to be sad, and other examples of benign masochism",
+        "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/48C0EC2F04412F3CB6EBC18B5E539BE8/S1930297500005295a.pdf/glad_to_be_sad_and_other_examples_of_benign_masochism.pdf",
+        "from": "Judgment and Decision Making",
+        "date": "2013-07"
+      }
+    ]
+  },
+  "food-drink-5": {
+    "about": "Imagine a choice between a favorite dish served just right at a quiet table for one and a pot of soup passed around a noisy kitchen table.",
+    "origin": "In 2017, Oxford researchers reported on a British survey with The Big Lunch, a project that brings people together over food.[2] They asked how meals fit into people’s friendships and sense of belonging.[2]",
+    "agree": "The soup is a good excuse to stay at the table until everyone has told their stories. Even a meal that goes wrong can give friends a joke for years.",
+    "disagree": "Eating alone lets me give a wonderful dish my full attention. I can linger over each course without having to keep up a conversation or match anyone else’s pace.",
+    "facts": "In 2022 and 2023, Gallup collected data on shared meals in 142 countries and territories.[1] People who ate with others more often tended to be happier with their lives.[1] That leaves open whether happier people get together more and how much the food itself matters.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Sharing meals with others: How sharing meals supports happiness and social connections",
+        "url": "https://www.worldhappiness.report/ed/2025/sharing-meals-with-others-how-sharing-meals-supports-happiness-and-social-connections/",
+        "from": "World Happiness Report",
+        "date": "2025"
+      },
+      {
+        "kind": "news",
+        "title": "Social eating connects communities",
+        "url": "https://www.ox.ac.uk/news/2017-03-16-social-eating-connects-communities",
+        "from": "University of Oxford",
+        "date": "2017-03-16"
+      },
+      {
+        "kind": "wiki",
+        "title": "Communal meal",
+        "url": "https://en.wikipedia.org/wiki/Communal_meal",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "food-drink-6": {
+    "about": "A shop could serve coffee in mugs, fill cups brought from home or lend out cups for a deposit. The tricky part is getting borrowed cups back clean and ready for the next customer.",
+    "origin": "Germany’s 2023 packaging rules generally require businesses selling drinks in throwaway cups to offer a reusable option as well.[2] A shop can take a deposit.[2]",
+    "agree": "A cup used for the walk to work becomes trash before the day has really started. If every shop takes cups back, dropping one off could be as easy as finding a bin.",
+    "disagree": "A visitor catching a train may never come back to claim a deposit. Small kiosks have little space for dirty cups and may have nowhere to wash them.",
+    "facts": "The European Union set a February 12, 2027 deadline for cafes selling drinks to go to let customers bring their own containers.[1] They must offer the same drink for no more than it costs in throwaway packaging.[1] The rule allows both kinds of cup.[1]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Refill obligation for the takeaway sector",
+        "url": "https://eur-lex.europa.eu/legal-content/en/TXT/PDF/?uri=OJ%3AL_202500040",
+        "from": "EU Regulation 2025/40, Article 32",
+        "date": "2025-01-22"
+      },
+      {
+        "kind": "read",
+        "title": "Reusable food and drinks",
+        "url": "https://erlangen.de/en/aktuelles/essen-und-getraenke-in-mehrweg",
+        "from": "City of Erlangen",
+        "date": "2026-04-23"
+      },
+      {
+        "kind": "study",
+        "title": "Single-use beverage cups and their alternatives: Recommendations from Life Cycle Assessments",
+        "url": "https://www.lifecycleinitiative.org/library/single-use-beverage-cups-and-their-alternatives-lca/",
+        "from": "Life Cycle Initiative",
+        "date": "2021-02"
+      }
+    ]
+  },
+  "food-drink-7": {
+    "about": "A fork tells you how easily a piece of fruit gives way. Your fingers can also feel the fuzz, the chill of the skin and the juice starting to run.",
+    "origin": "In 2019, researcher Adriana Madzharov studied a choice facing shops that hand out samples.[1] She compared picking up food by hand with using a utensil.[1]",
+    "agree": "The first little crackle of a crisp crust happens under my fingers. By the time I take a bite, I am already looking forward to the crunch.",
+    "disagree": "Sticky fingers distract me from the food. With a spoon I can get the sauce and every part of a bite into my mouth together while it is still hot.",
+    "facts": "In one experiment, 45 students sampled cheese with or without a pick.[2] Students who said they usually kept a close check on their eating rated it tastier after touching it directly.[2] The others showed no such effect.[2] A cube of cheese leaves a lot of foods untested.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Self-Control and Touch: When Does Direct Versus Indirect Touch Increase Hedonic Evaluations and Consumption of Food",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0022435919300685",
+        "from": "Journal of Retailing",
+        "date": "2019-12"
+      },
+      {
+        "kind": "news",
+        "title": "Touching Food Directly With Your Hands Makes Eating More Enjoyable",
+        "url": "https://www.stevens.edu/news/touching-food-directly-your-hands-makes-eating-more-enjoyable",
+        "from": "Stevens Institute of Technology",
+        "date": "2020-02-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Finger food",
+        "url": "https://en.wikipedia.org/wiki/Finger_food",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "food-drink-8": {
+    "about": "Who filled the plate matters. A scoop you chose at home and a portion set by a restaurant can leave you facing very different amounts once you feel full.",
+    "origin": "During the First World War, the US government urged people to clean their plates to spare scarce food.[2] The campaign returned in American schools in 1947.[2]",
+    "agree": "If I plan to finish what I take, I start with a modest helping. I can always go back for more, and the food left in the pot is easy to save or share.",
+    "disagree": "An empty plate is a poor guide to how hungry I am. Wrapping up the rest for lunch tomorrow can save food just as well as eating past the point of comfort.",
+    "facts": "A 2020 study found that people who worried more about wasting food said they cleared their plates more often.[3] That worry did poorly at predicting how much people actually ate at a large lunch.[3] A 2026 review of 22 samples found no clear overall link between plate clearing and body mass index.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Plate Clearing and Body Mass Index: A Meta-Analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12817134/",
+        "from": "Obesity Science & Practice",
+        "date": "2026-01-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "Clean Plate Club",
+        "url": "https://en.wikipedia.org/wiki/Clean_Plate_Club",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Food waste concerns, eating behaviour and body weight",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32251764/",
+        "from": "Appetite",
+        "date": "2020-08-01"
+      }
+    ]
+  }
+}
