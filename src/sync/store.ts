@@ -186,9 +186,34 @@ export class Store {
     return (this.votes.get(id)?.choice ?? null) !== null
   }
 
+  #showSpicy = false
+
+  get hasSpicy(): boolean {
+    for (const question of this.questions.values()) if (question.spicy) return true
+    return false
+  }
+
+  get showSpicy(): boolean {
+    return this.#showSpicy
+  }
+
+  /** The full catalogue stays in the browser, along with all the answers, even while some questions are out of sight. */
+  setSpicy(show: boolean): void {
+    if (show === this.#showSpicy) return
+    this.#showSpicy = show
+    const affected = [...this.questions.values()].filter((q) => q.spicy).map((q) => q.id)
+    this.#announce(affected, ["catalogue"])
+  }
+
+  *visibleQuestions(): Iterable<Question> {
+    for (const question of this.questions.values()) if (this.#showSpicy || !question.spicy) yield question
+  }
+
   question(id: string): Question | undefined {
+    const published = this.questions.get(id)
+    if (published) return published.spicy && !this.#showSpicy ? undefined : published
     const asked = this.asked.get(id)
-    return this.questions.get(id) ?? (asked?.status === "rejected" ? undefined : asked?.question)
+    return asked?.status === "rejected" ? undefined : asked?.question
   }
 
   /** The first question of yours that was rejected, if there is one you have not dealt with. */
@@ -342,7 +367,10 @@ export class Store {
   /** How many of the questions that are here you have answered. */
   get answered(): number {
     let count = 0
-    for (const id of this.votes.keys()) if (this.questions.has(id) && this.isAnswered(id)) count++
+    for (const id of this.votes.keys()) {
+      const question = this.questions.get(id)
+      if (question && (this.#showSpicy || !question.spicy) && this.isAnswered(id)) count++
+    }
     return count
   }
 

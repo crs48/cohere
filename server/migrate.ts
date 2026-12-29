@@ -16,7 +16,12 @@ interface SeedArea {
   id: string
   name: string
   description: string
-  topics: { id: string; name: string; description: string; questions: { id: string; body: string }[] }[]
+  topics: {
+    id: string
+    name: string
+    description: string
+    questions: { id: string; body: string; spicy?: boolean }[]
+  }[]
 }
 
 /** Bring the database up to date. Safe to run on every start, from several servers at once. */
@@ -114,17 +119,19 @@ export async function seed(sql: Sql, root: string): Promise<void> {
         where (topics.parent_id, topics.name, topics.description, topics.position)
           is distinct from (excluded.parent_id, excluded.name, excluded.description, excluded.position)`
     await tx`
-      insert into questions (id, topic_id, body)
-      select id, topic_id, body
-      from jsonb_to_recordset(${JSON.stringify(questions)}::text::jsonb) as q (id text, topic_id text, body text)
+      insert into questions (id, topic_id, body, spicy)
+      select id, topic_id, body, coalesce(spicy, false)
+      from jsonb_to_recordset(${JSON.stringify(questions)}::text::jsonb)
+        as q (id text, topic_id text, body text, spicy boolean)
       -- Somebody may already have asked the same thing. Theirs has the votes, so theirs stays.
       -- One that is still waiting is not there for anybody yet, and can be joined with this one.
       where not exists (
         select from questions other
         where other.fingerprint = fingerprint(q.body) and other.id <> q.id and other.status = 'live')
       on conflict (id) do update
-        set topic_id = excluded.topic_id, body = excluded.body
-        where (questions.topic_id, questions.body) is distinct from (excluded.topic_id, excluded.body)`
+        set topic_id = excluded.topic_id, body = excluded.body, spicy = excluded.spicy
+        where (questions.topic_id, questions.body, questions.spicy)
+          is distinct from (excluded.topic_id, excluded.body, excluded.spicy)`
     await tx`
       insert into backgrounds (question_id, body)
       select b.id, b.body from jsonb_to_recordset(${JSON.stringify(backgrounds)}::text::jsonb) as b (id text, body jsonb)

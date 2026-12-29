@@ -6,6 +6,7 @@ import { Signs } from "@/components/caring"
 import { Status } from "@/components/glyph"
 import { Tally } from "@/components/progress"
 import { Unsure } from "@/components/sit-sign"
+import { SpicyMark } from "@/components/spicy"
 import { answer, meantBy, open } from "@/lib/answering"
 import { cursor, isWide, useIsCurrent } from "@/lib/cursor"
 import { useFarAway } from "@/lib/far-away"
@@ -101,6 +102,7 @@ export const QuestionRow = memo(function QuestionRow({ id, within = null }: { id
         <div className="face">
           <Status choice={choice} />
           <h3 id={titleOf(id)} data-shared={`q/${id}`}>
+            {question.spicy && <SpicyMark />}
             <Link to={`/q/${id}`}>{question.body}</Link>
           </h3>
           <p className="meta">

@@ -26,7 +26,7 @@ export function Topics() {
   const areas = childrenOf(store.topics, null)
   const hasValue = ({ id }: { id: string }) => byTopic.get(id)?.coherence != null
   const comparable = areas.some(hasValue)
-  const visitors = [...store.questions.keys()].filter(askedByVisitor)
+  const visitors = [...store.visibleQuestions()].map(({ id }) => id).filter(askedByVisitor)
   const list = useRef<HTMLDivElement>(null)
   const { current, handlers } = useRows(list, usePlace().key)
   const row = (to: string) => ({ to, current: current === to, isColumn: comparable })

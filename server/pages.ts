@@ -128,6 +128,10 @@ export function createPages({ sql, live, pictures, contact, review, template, or
       const id = idOf(c)
       const card = await pictures.cardOf(id)
       if (!card) return missing(c)
+      if (card === "spicy") {
+        const heading = "Spicy question"
+        return render(c, { ...DEFAULT, title: `${heading} · Cohere`, heading, page: "question" }, reader)
+      }
       const description = "Agree, disagree or pass? Answer to see where everyone stands."
       const title = `${card.body} · Cohere`
       const picture = pictures.of(id, card) ?? undefined

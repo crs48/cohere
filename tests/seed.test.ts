@@ -16,7 +16,7 @@ after(() => server.close())
 
 interface Area {
   id: string
-  topics: { id: string; questions: { id: string; body: string }[] }[]
+  topics: { id: string; questions: { id: string; body: string; spicy?: boolean }[] }[]
 }
 const readSeed = async (): Promise<Area[]> => JSON.parse(await readFile(join(root, "seed", "questions.json"), "utf8"))
 
@@ -35,7 +35,8 @@ const live = async (id: string) =>
 test("every starter question follows the rules everybody else has to follow", async () => {
   const questions = (await readSeed()).flatMap((area) => area.topics.flatMap((topic) => topic.questions))
   assert.ok(questions.length >= 400)
-  for (const { id, body } of questions) {
+  for (const { id, body, spicy } of questions) {
+    if (spicy !== undefined) assert.equal(typeof spicy, "boolean", id)
     assert.equal(checkBody(body), null, id)
     assert.equal(tidyBody(body), body, id)
     assert.equal(askedByVisitor(id), false, id)
@@ -111,6 +112,26 @@ test("starting again changes nothing", async () => {
   const after =
     await server.sql`select id, changed_xid::text from questions union all select id, changed_xid::text from topics order by 1`
   assert.deepEqual([...after], [...before])
+})
+
+test("marking and unmarking a question as spicy reaches browsers without changing any answers", async () => {
+  const id = "spicy-test"
+  const add = (spicy?: boolean) =>
+    seedWith((areas) => {
+      areas[0]!.topics[0]!.questions.push({ id, body: "Some things are better left unsaid.", spicy })
+    })
+  await add(true)
+  const reader = person(server.app)
+  const read = async () => (await reader.sync()).questions.find((question) => question.id === id)
+  assert.equal((await read())?.spicy, true)
+  await reader.push({ [id]: 1 })
+  await add()
+  const unmarked = await read()
+  assert.ok(unmarked && !("spicy" in unmarked))
+  await add(true)
+  assert.equal((await read())?.spicy, true)
+  const { stats } = await person(server.app, null).sync()
+  assert.equal(stats.find((row) => row[0] === id)?.[1], 1)
 })
 
 test("what you delete stays away", async () => {

@@ -9,6 +9,7 @@ interface QuestionRecord {
   id: string
   topicId: string
   body: string
+  spicy: boolean
   createdAt: number
   live: boolean
   by: Person | null
@@ -137,7 +138,7 @@ async function readChanges(
       select id, parent_id as "parentId", name, description, position, hidden
       from topics where changed_xid >= ${from}::xid8 order by position, id`,
     tx<QuestionRecord[]>`
-      select id, topic_id as "topicId", body, status = 'live' as live,
+      select id, topic_id as "topicId", body, spicy, status = 'live' as live,
              floor(extract(epoch from created_at) * 1000)::float8 as "createdAt", ${askedBy(tx)} as by
       from questions q where changed_xid >= ${from}::xid8 order by id`,
     // A question that has just become visible needs its tallies too, however old they are.
@@ -159,7 +160,7 @@ async function readChanges(
     topics: topics.filter((t) => !t.hidden).map(({ hidden: _, ...topic }) => topic),
     questions: questions
       .filter((q) => q.live)
-      .map(({ live: _, by, ...question }) => ({ ...question, ...(by && { by }) })),
+      .map(({ live: _, by, spicy, ...question }) => ({ ...question, ...(by && { by }), ...(spicy && { spicy }) })),
     stats: stats.map((s) => [
       s.id,
       s.agree,

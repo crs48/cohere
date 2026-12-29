@@ -159,7 +159,7 @@ function forQuestion(id: string, place: Place): Group {
         name: "Share this question",
         also: "copy link",
         icon: drawn(Share),
-        run: () => shareQuestion(id, store.question(id)?.body ?? ""),
+        run: () => shareQuestion(id, store.question(id)),
       },
       say(1, "Agree", "A"),
       say(0, "Pass", "S"),

@@ -158,7 +158,9 @@ function Standing({ summary: { all } }: { summary: Summary }) {
 
 /** Only for you, and only if there are any. */
 function ToRevisit() {
-  const count = [...store.votes.values()].filter((vote) => vote.choice !== null && vote.revisit).length
+  const count = [...store.votes.values()].filter(
+    (vote) => vote.choice !== null && vote.revisit && store.question(vote.questionId),
+  ).length
   if (count === 0) return null
   return (
     <Link

@@ -27,7 +27,7 @@ import { checkBody, tidyBody } from "../../shared/ask.ts"
 
 export function Ask() {
   const { key, query } = usePlace()
-  useSubject("catalogue")
+  const catalogue = useSubject("catalogue")
   useTitle("Ask a question")
   const [draft] = useState(() => savedDraft(key))
   const [text, setText] = useState(draft?.text ?? query.get("text") ?? "")
@@ -41,10 +41,11 @@ export function Ask() {
 
   const body = tidyBody(text)
   const typed = useDeferredValue(body)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the questions live in the store
   const close = useMemo(() => {
     const waiting = [...store.asked.values()].filter(({ status }) => status !== "rejected")
-    return similar([...store.questions.values(), ...waiting.map(({ question }) => question)], typed)
-  }, [typed])
+    return similar([...store.visibleQuestions(), ...waiting.map(({ question }) => question)], typed)
+  }, [typed, catalogue])
   // As long as you write on a phone, its keyboard lies over the list of them. So the first one is above the field.
   const closest = useIsCovered() ? close[0] : undefined
   const same = close.find((question) => simplify(question.body) === simplify(body))

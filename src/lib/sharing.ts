@@ -1,3 +1,4 @@
+import type { Question } from "../../shared/protocol.ts"
 import { notify } from "./notice"
 
 /** Hands an address to another app on a phone, and to the clipboard elsewhere. */
@@ -13,5 +14,6 @@ async function share(path: string, title: string): Promise<void> {
   }
 }
 
-export const shareQuestion = (id: string, text: string): Promise<void> => share(`/q/${id}`, text)
+export const shareQuestion = (id: string, question?: Question): Promise<void> =>
+  share(`/q/${id}`, question?.spicy ? "Spicy question · Cohere" : (question?.body ?? ""))
 export const shareSite = (): Promise<void> => share("/", "Cohere")

@@ -15,7 +15,7 @@
  */
 
 /** Raise this when an old browser tab could misread a new response. It will reload itself. */
-export const PROTOCOL = 3
+export const PROTOCOL = 4
 
 export const PROTOCOL_HEADER = "x-cohere-protocol"
 
@@ -55,6 +55,8 @@ export interface Question {
   id: string
   topicId: string
   body: string
+  /** Only show this question to people who have turned on spicy questions. */
+  spicy?: boolean
   /** Unix milliseconds. */
   createdAt: number
   /** Whoever asked it, if they have an account and nothing against being named to everybody. */
