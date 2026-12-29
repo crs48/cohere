@@ -455,16 +455,21 @@ test("the first tap of a visitor says what it takes, and whoever closes that has
     })
   }
 
-  // What it says about privacy is worth reading first, and after that the question is still there.
-  await open()
-  await press(sheet(page).getByRole("link", { name: "Privacy" }))
-  await expect(page).toHaveURL("/privacy")
-  await page.goBack()
-  await expect(page).toHaveURL("/t/local-decisions")
-  await expect(sheet(page)).toHaveCount(0)
-  await expect(disagree).toBeInViewport()
-  await expect(disagree).toHaveAttribute("aria-pressed", "false")
-  expect(await tally(id)).toEqual(before)
+  // Reading either policy leaves the question in place without sending an answer.
+  for (const [name, path] of [
+    ["Terms", "/terms"],
+    ["Privacy policy", "/privacy"],
+  ] as const) {
+    await open()
+    await press(sheet(page).getByRole("link", { name, exact: true }))
+    await expect(page).toHaveURL(path)
+    await page.goBack()
+    await expect(page).toHaveURL("/t/local-decisions")
+    await expect(sheet(page)).toHaveCount(0)
+    await expect(disagree).toBeInViewport()
+    await expect(disagree).toHaveAttribute("aria-pressed", "false")
+    expect(await tally(id)).toEqual(before)
+  }
   // Nothing of all that is left to go back through.
   await page.goBack()
   await expect(page).toHaveURL("/topics")
@@ -780,7 +785,8 @@ for (const [what, width, height, size] of [
     const isAllThere = async (...names: string[]) => {
       await expect.poll(tooWide).toEqual([])
       const buttons = names.map((name) => sheet(page).getByRole("button", { name, exact: true }))
-      for (const each of [...buttons, sheet(page).getByRole("link", { name: "Privacy" })]) {
+      const policies = ["Terms", "Privacy policy"].map((name) => sheet(page).getByRole("link", { name, exact: true }))
+      for (const each of [...buttons, ...policies]) {
         await each.scrollIntoViewIfNeeded()
         await expect(each).toBeInViewport({ ratio: 1 })
       }
@@ -860,4 +866,22 @@ test("the keyboard alone is enough to sign in and out", async ({ page, isMobile,
   await enterAt(sheet(page, "Sign in to Cohere").getByRole("button", { name: `Continue as @${ann.handle}` }))
   await enterAt(yes)
   await expect(message(page, `Signed in as @${ann.handle}`)).toBeVisible()
+})
+
+test("visitors can read both policies from You before signing in", async ({ page }) => {
+  await page.goto("/you")
+  const main = page.getByRole("main")
+  await expect(main.getByRole("link", { name: "Privacy policy" })).toHaveAttribute("href", "/privacy")
+  await press(main.getByRole("link", { name: "Terms of Service" }))
+  await expect(page).toHaveURL("/terms")
+  await expect(main).toContainText("Who owns what I write?")
+  await page.reload()
+  await expect(main).toContainText("18 or older")
+  await press(main.getByRole("link", { name: "Privacy policy", exact: true }))
+  await expect(page).toHaveURL("/privacy")
+  await expect(main).toContainText("Your answers to them stay public")
+  await expect(main.getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms")
+  await press(main.getByRole("link", { name: "You", exact: true }))
+  await expect(page).toHaveURL("/you")
+  await expect(main).toContainText("See where you stand")
 })

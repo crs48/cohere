@@ -206,7 +206,7 @@ test("other sites may show these pictures, and nothing else of ours", async () =
 })
 
 test("every other page shows the picture of the site", async () => {
-  for (const path of ["/", "/topics", "/t/topic-a", "/q/nobody", "/privacy"]) {
+  for (const path of ["/", "/topics", "/t/topic-a", "/q/nobody", "/privacy", "/terms"]) {
     const { picture, alt, html } = await previewOf(path)
     assert.equal(picture, "https://cohere.test/og.png", path)
     assert.equal(alt, "Cohere. Agree, disagree or pass, and see where everyone stands.")

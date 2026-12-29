@@ -22,6 +22,7 @@ import { Profile } from "@/pages/profile"
 import { QuestionPage } from "@/pages/question"
 import { Questions } from "@/pages/questions"
 import { Review } from "@/pages/review"
+import { Terms } from "@/pages/terms"
 import { Topics } from "@/pages/topics"
 import { You } from "@/pages/you"
 
@@ -128,6 +129,7 @@ function Page({ path }: { path: string }) {
   if (path === "/ask") return <Ask />
   if (path === "/people") return <People />
   if (path === "/privacy") return <Privacy />
+  if (path === "/terms") return <Terms />
   if (path === "/review") return <Review />
   if (first === "t" && id && !more) return <Questions key={path} topicId={id} />
   if (first === "q" && id && !more) return <QuestionPage key={path} id={id} />

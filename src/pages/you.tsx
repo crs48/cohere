@@ -5,6 +5,7 @@ import { Bookmark } from "@/components/caring"
 import { Column, Header, PageTitle, Title } from "@/components/chrome"
 import { Confirm } from "@/components/confirm"
 import { FromBefore } from "@/components/from-before"
+import { PolicyLinks } from "@/components/policy"
 import { Meter, Percent } from "@/components/progress"
 import { QuestionRow } from "@/components/question-row"
 import { SignedOut } from "@/components/signed-out"
@@ -50,6 +51,7 @@ export function You() {
             Sign in and answer a few questions. This page then shows where you agree with most people, and where you
             stand apart.
           </SignedOut>
+          <PolicyLinks />
         </Column>
       </>
     )
@@ -95,11 +97,8 @@ export function You() {
         <Section title="Your account">
           <Card>
             <p className="text-sm text-pretty text-muted-foreground lg:text-2sm">
-              Your answers and the questions you ask are public, with your name on them. When you pass, it is only
-              counted, and so is how much you care.{" "}
-              <Link to="/privacy" className="font-medium text-foreground underline underline-offset-2">
-                Who sees what
-              </Link>
+              Your answers and published questions are public with your name. Passes and how much you care only appear
+              in totals.
             </p>
             <div className="mt-3.5 flex flex-wrap gap-2">
               <SignOut />
@@ -107,6 +106,7 @@ export function You() {
             </div>
           </Card>
         </Section>
+        <PolicyLinks />
       </Column>
     </>
   )

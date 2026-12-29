@@ -190,10 +190,14 @@ function Entrance({ asked }: { asked: Asking }) {
       )}
       {/* Whoever changes what this says has to change AGREED as well. */}
       <p className="mt-4 text-xs leading-4.5 text-pretty text-muted-foreground">
-        Your answers and questions are public, with your name on them. If you pass, it is only counted. By signing in
-        you agree to that, and that you are 18 or older.{" "}
+        Your answers and published questions are public with your name. Passes only count toward totals. By signing in,
+        you confirm you’re 18 or older and agree to the{" "}
+        <Link to="/terms" onClick={close} className="font-medium text-foreground underline underline-offset-2">
+          Terms
+        </Link>
+        .{" "}
         <Link to="/privacy" onClick={close} className="font-medium text-foreground underline underline-offset-2">
-          Privacy
+          Privacy policy
         </Link>
       </p>
     </>
