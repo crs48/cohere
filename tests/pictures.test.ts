@@ -383,8 +383,11 @@ test("the server makes only so many new pictures in a second, and the picture of
   assert.equal(await statusOf(ids[41]!), 200)
 })
 
-test("one address cannot have all the new pictures there are", async () => {
+test("one address cannot have all the new pictures there are", async (t) => {
   const ids = await addQuestions(server.sql, 22, "mine")
+  // On a busy runner the next picture can be allowed again before the first twenty have been drawn.
+  const now = Date.now()
+  t.mock.method(Date, "now", () => now)
   const proxied = server.another({
     site: directory,
     behindProxy: true,

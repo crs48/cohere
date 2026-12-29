@@ -148,6 +148,23 @@ test("the further the circle is pulled out, the longer you sit with that questio
   await expectTime(page, "6 minutes")
 })
 
+test("letting go cannot bring back a spicy question hidden during a pull", async ({ page, context }) => {
+  const other = await context.newPage()
+  await other.goto("/")
+  await page.goto("/q/dating-9")
+  const show = page.getByRole("button", { name: "Show spicy questions" })
+  await press(show)
+  const hand = await hold(sign(page.getByRole("article")).locator(".seed"))
+  await hand.to(60, 104)
+  await expect(page.locator(".how-long")).toBeVisible()
+  await other.evaluate(() => localStorage.removeItem("cohere:spicy"))
+  await expect(show).toBeVisible()
+  await hand.letGo()
+  await expect(view(page)).toHaveCount(0)
+  await expect(page.locator(".hush")).toHaveCount(0)
+  await other.close()
+})
+
 test("whoever has let go of the circle can tap on something else at once", async ({ page }) => {
   await page.goto("/t/modern-life")
   const first = rows(page).first()

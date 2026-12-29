@@ -298,6 +298,88 @@ test("without a connection you can open it, answer, and have it sent later", asy
   await expect(page.getByText("Offline.")).toBeHidden()
 })
 
+test("the pepper mixes spicy questions into the same topic and remembers the choice offline", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/t/dating?from=starter")
+  const pepper = page.getByRole("button", { name: "Spicy questions", exact: true })
+  const regular = question(page, "dating-1")
+  const spicy = question(page, "dating-9")
+  await expect(pepper).toHaveAttribute("aria-pressed", "false")
+  await expect(rows(page)).toHaveCount(countOf("dating"))
+  await expect(spicy).toHaveCount(0)
+
+  await installed(page)
+  await context.setOffline(true)
+  await press(pepper)
+  await expect(rows(page).nth(1)).toContainText("Spicy question")
+  await expect(regular).toBeAttached()
+  await expect(spicy).toBeAttached()
+  await page.reload()
+  await expect(pepper).toHaveAttribute("aria-pressed", "true")
+  await expect(spicy).toBeAttached()
+
+  await press(pepper)
+  await expect(rows(page)).toHaveCount(countOf("dating"))
+  await expect(regular).toBeAttached()
+  await expect(spicy).toHaveCount(0)
+  await context.setOffline(false)
+})
+
+test("search still finds ordinary questions about sex when spicy questions are off", async ({ page }) => {
+  await page.goto("/?q=sex")
+  await expect(question(page, "commitment-16")).toBeAttached()
+  await expect(question(page, "commitment-9")).toHaveCount(0)
+  await press(page.getByRole("button", { name: "Close search" }))
+  await press(page.getByRole("button", { name: "Spicy questions", exact: true }))
+  await press(page.getByRole("button", { name: "Search", exact: true }))
+  await page.getByRole("searchbox").fill("sex")
+  await expect(question(page, "commitment-9")).toBeAttached()
+  await expect(question(page, "commitment-16")).toBeAttached()
+})
+
+test("a link to a spicy question waits for the reader to opt in", async ({ page }) => {
+  await page.goto("/q/dating-9")
+  const show = page.getByRole("button", { name: "Show spicy questions" })
+  const article = page.getByRole("article")
+  await expect(show).toBeVisible()
+  await expect(article).toHaveCount(0)
+  await expect(page).not.toHaveTitle(/sex on a first date/)
+  await press(show)
+  await expect(article.getByRole("heading", { level: 1 })).toContainText("sex on a first date")
+  await press(page.getByRole("button", { name: "Spicy questions", exact: true }))
+  await expect(show).toBeVisible()
+  await expect(article).toHaveCount(0)
+})
+
+test("a link to the discussion still goes there after you turn on spicy questions", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 480 })
+  await page.goto("/q/dating-9#talk")
+  await press(page.getByRole("button", { name: "Show spicy questions" }))
+  const discussion = page.locator("#talk")
+  await expect(discussion).toBeInViewport()
+  await still(page)
+  const top = await discussion.evaluate((element) => element.getBoundingClientRect().top)
+  expect(top).toBeGreaterThanOrEqual(0)
+  expect(top).toBeLessThan(120)
+})
+
+test("the pepper also changes what an open tab shows", async ({ page, context }) => {
+  await page.goto("/q/dating-9")
+  const show = page.getByRole("button", { name: "Show spicy questions" })
+  await expect(show).toBeVisible()
+  const list = await context.newPage()
+  await list.goto("/t/dating")
+  const pepper = list.getByRole("button", { name: "Spicy questions", exact: true })
+  await press(pepper)
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("sex on a first date")
+  await press(pepper)
+  await expect(show).toBeVisible()
+  await expect(page.getByRole("article")).toHaveCount(0)
+  await list.close()
+})
+
 test("sorting", async ({ page }) => {
   const someone = somebody()
   await someone.answer(["wildlife-3", 1], ["wildlife-5", 1])
@@ -1222,6 +1304,38 @@ test.describe("with a keyboard", () => {
     await page.keyboard.press("Escape")
     await expect(field).toHaveCount(0)
     await expect(page).toHaveURL("/t/antibiotics")
+  })
+
+  test("a menu cannot take you back to an answer hidden by another tab", async ({ page, context }) => {
+    await page.goto("/t/dating?show=all")
+    await press(page.getByRole("button", { name: "Spicy questions", exact: true }))
+    const spicy = rows(page).nth(1)
+    await expect(spicy).toContainText("Spicy question")
+    await choose(spicy, "Agree")
+    await expect(rows(page).nth(2)).toHaveAttribute("data-current")
+    await page.keyboard.press("ControlOrMeta+k")
+    const last = page.getByRole("option").filter({ hasText: "Back to your last answer" })
+    await expect(last).toHaveCount(1)
+    const other = await context.newPage()
+    await other.goto("/")
+    await press(other.getByRole("button", { name: "Spicy questions", exact: true }))
+    await expect(last).toHaveCount(0)
+    await expect(page.getByRole("dialog", { name: "Find anything" })).toBeVisible()
+    await other.close()
+  })
+
+  test("turning the pepper off elsewhere removes spicy results from an open menu", async ({ page, context }) => {
+    await page.goto("/")
+    await press(page.getByRole("button", { name: "Spicy questions", exact: true }))
+    await page.keyboard.press("ControlOrMeta+k")
+    await page.getByRole("combobox", { name: "Search questions, topics and people" }).fill("orgasm")
+    const result = page.getByRole("option").filter({ hasText: "Faking an orgasm" })
+    await expect(result).toBeVisible()
+    const other = await context.newPage()
+    await other.goto("/")
+    await press(other.getByRole("button", { name: "Spicy questions", exact: true }))
+    await expect(result).toHaveCount(0)
+    await other.close()
   })
 
   test("the list of shortcuts stays open while you try them out", async ({ page }) => {

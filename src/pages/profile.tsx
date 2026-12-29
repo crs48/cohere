@@ -100,6 +100,7 @@ function Head({ person, children }: { person: Person; children: ReactNode }) {
 }
 
 function Somebody({ profile }: { profile: Known }) {
+  useSubject("catalogue")
   useSubject("answers")
   const { person } = profile
   const name = firstNameOf(person)
@@ -160,7 +161,9 @@ const Words = ({ children }: { children: string }) => (
 /** Your own page, the way everybody else gets to see it. */
 function Yourself({ profile }: { profile: Known }) {
   const { person, answers } = profile
-  const ids = useMemo(() => byAnswers(answers.map(([id]) => id)), [answers])
+  const catalogue = useSubject("catalogue")
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the questions in the store can change on another tab
+  const ids = useMemo(() => byAnswers(answers.map(([id]) => id)), [answers, catalogue])
   const { key } = usePlace()
   useStart(key, ids)
   return (

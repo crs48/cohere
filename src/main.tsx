@@ -10,10 +10,10 @@ import { markSent, moveDraft } from "./lib/asking.ts"
 import { follow } from "./lib/follow.ts"
 import { listenToKeys } from "./lib/keys.ts"
 import { notify } from "./lib/notice.ts"
-import { listenToRest } from "./lib/peek.ts"
+import { close as closePeek, listenToRest, peek } from "./lib/peek.ts"
 import { navigate } from "./lib/router.tsx"
 import { asking, comeBack, readProblem, signInProblem } from "./lib/signin.ts"
-import { listenToTime } from "./lib/sitting.ts"
+import { getUp, listenToTime, sitting } from "./lib/sitting.ts"
 import { listenToSwipes } from "./lib/swipe.ts"
 import { ignoreSecondTaps } from "./lib/twice.ts"
 import { keepCopy } from "./lib/updates.ts"
@@ -32,6 +32,15 @@ const MOVED = "Cohere has moved to this address, and everything you said is here
 
 await engine.load(sentAlong())
 welcomeBack()
+
+// Another tab can hide a question while its words or answer are open above this page.
+store.watch("catalogue", () => {
+  if (store.showSpicy) return
+  const hidden = (id?: string) => id && store.questions.get(id)?.spicy
+  if (hidden(peek.get()?.id)) closePeek()
+  if (hidden(sitting.get()?.id)) getUp()
+  if (hidden(asking.get()?.answer?.id)) asking.set(null)
+})
 
 // Safari only shows a button as pressed if something on the page listens for touches.
 document.addEventListener("touchstart", () => {}, { passive: true })
