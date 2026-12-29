@@ -51,8 +51,9 @@ export function says(page: string, number: string): boolean {
   const word = WORDS[number]
   if (word && new RegExp(`\\b(${word})\\b`).test(page)) return true
   const value = Number(number)
-  // "1.5" may be 1.5 million in the sentence, and 1,500,000 on the page.
-  if (value < 1000 && new RegExp(`(^|[^\\d])${number.replace(".", "")}\\d*0{2,}(?!\\d)`).test(page)) return true
+  // "1.5" may be 1.5 million in the sentence, and 1,500,000 on the page. The digits before the last two zeros may be
+  // zeros too. Written as “two zeros or more”, a long row of them would be shared out in every way there is.
+  if (value < 1000 && new RegExp(`(^|[^\\d])${number.replace(".", "")}\\d*00(?!\\d)`).test(page)) return true
   // And 1200000 in the sentence may be 1.2 million on the page, or 1.23 million.
   return SIZES.some(([words, size]) => {
     const short = String(value / size).replace(".", "\\.")

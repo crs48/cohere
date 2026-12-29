@@ -67,11 +67,15 @@ export function checkSource(source: unknown, today: string): Verdict {
   const where = typeof url === "string" && URL.canParse(url) ? new URL(url) : null
   if (!where) return { wrong: [...wrong, "that is no address"], look: [] }
   wrong.push(...addressProblems(where, kind))
-  const isPaid = PAID.test(where.hostname)
-  return {
-    wrong,
-    look: isPaid ? [`most people cannot read ${where.hostname} without paying. Is there a free page?`] : [],
-  }
+  const look = PAID.test(where.hostname)
+    ? [`most people cannot read ${where.hostname} without paying. Is there a free page?`]
+    : []
+  // The tests of the site ask more of how an address is written than this command has ever asked.
+  if (!/^https?:$/.test(where.protocol))
+    look.push("that is no address of a page on the web, and the tests will not take it")
+  else if (where.href !== url && plain(where.href) === where.href)
+    look.push(`the tests take this address only as a program writes it: ${where.href}`)
+  return { wrong, look }
 }
 
 function namingProblems(title: unknown, from: unknown): string[] {
@@ -79,7 +83,7 @@ function namingProblems(title: unknown, from: unknown): string[] {
   if (typeof title !== "string" || !title || title.length > MOST_TITLE)
     wrong.push(`the title is missing or longer than ${MOST_TITLE} characters`)
   if (typeof from !== "string" || !from || from.length > MOST_FROM)
-    wrong.push(`from is missing or longer than ${MOST_FROM} characters`)
+    wrong.push(`from is missing or longer than ${MOST_FROM} characters. A longer name has to be shortened`)
   for (const [name, text] of Object.entries({ title, from })) {
     if (typeof text !== "string") continue
     if (text !== text.trim() || /\s{2}|\n/.test(text)) wrong.push(`${name} has spaces or line breaks too many`)
