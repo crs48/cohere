@@ -972,7 +972,7 @@ test("in a page that the browser translates, everything still works and stays up
   await expect(you).toHaveAccessibleName("You · 1")
   await choose(rows(page).nth(1), "Pass")
   await expect(you).toHaveAccessibleName("You · 2")
-  await expect(page.getByText("2 of 8 answered").filter({ visible: true })).toBeVisible()
+  await expect(page.getByText(`2 of ${countOf("manners")} answered`).filter({ visible: true })).toBeVisible()
 
   await page.goto(`/q/${id}`)
   const here = page.getByRole("article")
