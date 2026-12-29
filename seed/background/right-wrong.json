@@ -1,0 +1,271 @@
+{
+  "right-wrong-1": {
+    "about": "You promised a friend a ride to the airport. On the way you find someone who urgently needs help. It matters how serious the danger is and whether anyone else can get there in time.",
+    "origin": "In his 1930 book “The Right and the Good,” the philosopher William David Ross argued that keeping promises is one of several duties that can pull us in different directions.[2][1]",
+    "agree": "Being able to count on me ought to include being able to trust my judgment. I’d want a friend to leave me stranded rather than let someone get badly hurt.",
+    "disagree": "The person counting on me may face harm I know nothing about. Before deciding my word no longer binds me, I owe them every effort to get their agreement or find another way.",
+    "facts": "In Plato’s “Republic,” Socrates asks whether it’s right to return something you borrowed when the owner can no longer be trusted to use it safely.[3] In a case involving a promise to a friend, Ross judged that helping people hurt in an accident came first.[1] He offered no general rule for ranking duties.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "William David Ross",
+        "url": "https://plato.stanford.edu/entries/william-david-ross/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+        "kind": "wiki",
+        "title": "W. D. Ross",
+        "url": "https://en.wikipedia.org/wiki/W._D._Ross",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Moral Dilemmas",
+        "url": "https://plato.stanford.edu/archives/fall2025/entries/moral-dilemmas/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      }
+    ]
+  },
+  "right-wrong-2": {
+    "about": "You paid the right price and took the bills you were handed. Halfway home you count them and notice the mistake. The part you chose to do comes after that moment.",
+    "origin": "England and Wales put a rule about property handed over by mistake in the Theft Act of 1968.[1] The law distinguishes taking possession from deciding later to keep something.[2]",
+    "agree": "I know what the price was and whose money it is. It makes little difference to the person who is out of pocket whether I reached across the counter or quietly kept the extra bill.",
+    "disagree": "I should try to put things right. But failing to make a trip back to return a coin someone handed me seems more like neglecting a debt than taking money from a till.",
+    "facts": "Under the 1968 law, money received by mistake can still count as someone else’s property if the recipient has an obligation to return it.[1] Theft also requires dishonesty and an intention to deprive the owner permanently.[1] In a 2019 experiment in 40 countries, people in almost every country were more likely to contact the owner of a lost wallet when it held more money.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Theft Act 1968",
+        "url": "https://www.legislation.gov.uk/ukpga/1968/60",
+        "from": "UK Parliament",
+        "date": "1968"
+      },
+      {
+        "kind": "law",
+        "title": "Theft Act Offences",
+        "url": "https://www.cps.gov.uk/prosecution-guidance/theft-act-offences",
+        "from": "Crown Prosecution Service"
+      },
+      {
+        "kind": "study",
+        "title": "Civic honesty around the globe",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31221770/",
+        "from": "PubMed",
+        "date": "2019-06-20"
+      }
+    ]
+  },
+  "right-wrong-3": {
+    "about": "A donor pays for a new library and wants their name over the door. You can judge the gift by what it does for readers, by what the donor hoped to get or by both.",
+    "origin": "In 1989 and 1990 economist James Andreoni developed a theory of giving that included the good feeling people get from helping.[3] Public praise is another reward a giver might want.",
+    "agree": "Children get the books whatever the donor had in mind. If seeing a name on the wall inspires another person to give, there might even be more help to go around.",
+    "disagree": "Making someone else’s need a chance to show off treats them as a prop. I can be glad the library opened and still think a genuinely good deed takes some concern for the people it helps.",
+    "facts": "In a 2012 paper, researchers reported that promising donors public recognition increased giving to a Yale University club.[1] In four experiments published in 2014, people sometimes judged actions that helped both a charity and the giver more harshly than similar actions that didn’t help a charity at all.[2] The experiments measured judgments about the giver, leaving open the value of the help.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Hey Look at Me: The Effect of Giving Circles on Giving",
+        "url": "https://www.nber.org/papers/w17737",
+        "from": "National Bureau of Economic Research",
+        "date": "2012-01"
+      },
+      {
+        "kind": "study",
+        "title": "Tainted altruism: when doing some good is evaluated as worse than doing no good at all",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24403396/",
+        "from": "PubMed",
+        "date": "2014-01-08"
+      },
+      {
+        "kind": "wiki",
+        "title": "Warm-glow giving",
+        "url": "https://en.wikipedia.org/wiki/Warm-glow_giving",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Why some people are more altruistic than others | Abigail Marsh",
+        "url": "https://www.youtube.com/watch?v=uq-6T6TAu74",
+        "from": "TED",
+        "date": "2016-10-07"
+      }
+    ]
+  },
+  "right-wrong-4": {
+    "about": "Suppose harm to someone is the only way to rescue a group. Would it matter whether hurting that person was part of the plan or an unavoidable side effect of the rescue?",
+    "origin": "In 1967 philosopher Philippa Foot described a choice involving a runaway trolley.[2] She asked whether the driver could turn it away from a group if doing so would put a lone worker in danger instead.[2]",
+    "agree": "Nobody’s right to safety should depend on how many other people happen to be nearby. I wouldn’t want anyone to have the power to volunteer me for a sacrifice I would never agree to.",
+    "disagree": "Everyone in danger is innocent. If I’m the only person who can save more lives and I choose to stand back, the people I could have saved have a claim on my conscience too.",
+    "facts": "In 2020 researchers reported how 70,000 people in 42 countries responded to three versions of the trolley problem.[1] The versions ranked in the same order of acceptability in every country, though the share willing to sacrifice a life varied considerably.[1] The study measured judgments about imagined cases.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Universals and variations in moral decisions made in 42 countries by 70,000 participants",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31964849/",
+        "from": "PubMed",
+        "date": "2020-01-21"
+      },
+      {
+        "kind": "wiki",
+        "title": "Trolley problem",
+        "url": "https://en.wikipedia.org/wiki/Trolley_problem",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Doctrine of Double Effect",
+        "url": "https://plato.stanford.edu/entries/double-effect/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+        "kind": "video",
+        "title": "Would you sacrifice one person to save five? - Eleanor Nelsen",
+        "url": "https://www.youtube.com/watch?v=yg16u_bzjPE",
+        "from": "TED-Ed",
+        "date": "2017-01-12"
+      }
+    ]
+  },
+  "right-wrong-5": {
+    "about": "Imagine reading a private letter without asking. Nobody finds out or feels any worse. Does the loss of privacy count as harm in itself, or can the act be wrong even if there’s no harm at all?",
+    "origin": "In “On Liberty” in 1859, John Stuart Mill argued that preventing harm to others could justify interfering with someone’s freedom.[2] His question was when to use power over people.[2]",
+    "agree": "If nobody is worse off, I’d want a reason beyond the fact that a choice upsets my sense of what’s proper. People deserve room to live in ways I don’t understand.",
+    "disagree": "A friend who keeps my secrets only when I might catch them is letting me down. Respecting a person means honoring some limits even when nobody will know the difference.",
+    "facts": "A 1993 study asked 360 children and adults in Brazil and the US to judge stories about offensive acts with no apparent victim.[1] Students at elite universities tended to see matters of taste or custom.[1] Most other participants, especially in Brazil, treated the acts as moral issues.[1] The answers show disagreement about what counts as wrong.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Affect, culture, and morality, or is it wrong to eat your dog?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8229648/",
+        "from": "PubMed",
+        "date": "1993-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Harm principle",
+        "url": "https://en.wikipedia.org/wiki/Harm_principle",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Mill’s Moral and Political Philosophy",
+        "url": "https://plato.stanford.edu/entries/mill-moral-political/index.html",
+        "from": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+        "kind": "video",
+        "title": "The Harm Principle: How to live your life the way you want to",
+        "url": "https://www.youtube.com/watch?v=R9IM3ZKNMCk",
+        "from": "BBC Radio 4",
+        "date": "2014-11-07"
+      }
+    ]
+  },
+  "right-wrong-6": {
+    "about": "Stopping a fight and calling for help can put a bystander at very different levels of risk. Someone passing by may also have only a few seconds to tell what’s going on.",
+    "origin": "France’s criminal code includes a duty to help someone in danger.[1] The version in force from August 2018 covers help given in person or by getting others to respond, if doing so is safe for the bystander and third parties.[1]",
+    "agree": "I didn’t cause the danger. But if I see it clearly and can get help at little cost to myself, walking on means choosing to leave someone alone when they need me.",
+    "disagree": "I can wish I’d done more without sharing the blame for someone else’s actions. It’s easy to picture a safe way to help after you know how things turned out.",
+    "facts": "In a study published online in 2019, researchers watched footage of 219 public conflicts in the UK, the Netherlands and South Africa.[2] In about nine out of ten, at least one bystander did something to help.[2] That doesn’t tell us what any particular person who walked by saw or could have done safely.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Article 223-6 - Code pénal",
+        "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037289588/2026-10-22",
+        "from": "Légifrance",
+        "date": "2018-08-06"
+      },
+      {
+        "kind": "study",
+        "title": "Would I be helped? Cross-national CCTV footage shows that intervention is the norm in public conflicts",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31157529/",
+        "from": "PubMed",
+        "date": "2019-06-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Duty to rescue",
+        "url": "https://en.wikipedia.org/wiki/Duty_to_rescue",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Is the bystander effect a myth? - BBC News",
+        "url": "https://www.youtube.com/watch?v=Ax0qdsYl5Z8",
+        "from": "BBC News",
+        "date": "2019-08-16"
+      }
+    ]
+  },
+  "right-wrong-7": {
+    "about": "Three judgments can come apart. Someone may have changed, the person they hurt may want nothing to do with them and there may still be a debt to pay.",
+    "origin": "In 1990 Howard Zehr published “Changing Lenses,” a book about restorative justice.[3] That approach asks what harm was done and what the person responsible can do to put it right.[3]",
+    "agree": "Making amends can take a lifetime of hard choices. I’d judge a person by those choices too, or the worst thing they did will always count for more than everything they do afterward.",
+    "disagree": "Some wrongs leave someone else carrying a cost for life. I can recognize the effort to change and still think calling the person good gives too little weight to a part of their life they can’t undo.",
+    "facts": "In a study published in 2020, changes in how young people saw themselves went along with less offending.[1] A 2018 US study followed people convicted or found responsible for serious offenses as teenagers.[2] It estimated that 75% to 80% had another recorded case or arrest within seven years.[2] The risk was highest early on, then fell sharply.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Desistance from Crime during the Transition to Adulthood: The Influence of Parents, Peers, and Shifts in Identity",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33716318/",
+        "from": "PubMed",
+        "date": "2020-05"
+      },
+      {
+        "kind": "study",
+        "title": "Recidivism in a Sample of Serious Adolescent Offenders",
+        "url": "https://nij.ojp.gov/library/publications/recidivism-sample-serious-adolescent-offenders",
+        "from": "National Institute of Justice",
+        "date": "2018"
+      },
+      {
+        "kind": "wiki",
+        "title": "Restorative justice",
+        "url": "https://en.wikipedia.org/wiki/Restorative_justice",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Five Things About Youth and Delinquency",
+        "url": "https://nij.ojp.gov/topics/articles/five-things-about-youth-and-delinquency",
+        "from": "National Institute of Justice",
+        "date": "2024-07-30"
+      }
+    ]
+  },
+  "right-wrong-8": {
+    "about": "A relative needs a lift to an important interview. A stranger needs a lift to see a doctor. You can make only one trip. Does your family have a claim on you that comes before need?",
+    "origin": "In his 1972 essay “Famine, Affluence, and Morality,” philosopher Peter Singer argued that distance makes no difference to our duty to help.[2] Family ties give a different reason for putting someone close to us first.[3]",
+    "agree": "My family makes plans on the understanding that we’ll be there for each other. If someone else’s greater need always cancels that promise, nobody can really count on it.",
+    "disagree": "A stranger’s family may be far away or gone. If I’m the only one who can help and the stakes are much higher, I hope my relatives would be willing to wait.",
+    "facts": "In a 2020 study, people gave more credit for helping a stranger than for helping a relative when they judged each act separately.[1] Faced with a direct choice, they rated the person who put family first more highly.[1] In roles that called for impartiality, they favored helping the stranger.[1] That leaves open how big a difference in need should change the answer.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "What We Owe to Family: The Impact of Special Obligations on Moral Judgment",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31990627/",
+        "from": "PubMed",
+        "date": "2020-01-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Famine, Affluence, and Morality",
+        "url": "https://en.wikipedia.org/wiki/Famine%2C_Affluence%2C_and_Morality",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Special Obligations",
+        "url": "https://plato.stanford.edu/entries/special-obligations/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+        "kind": "video",
+        "title": "Peter Singer: The why and how of effective altruism",
+        "url": "https://www.youtube.com/watch?v=Diuv3XZQXyc",
+        "from": "TED",
+        "date": "2013-05-20"
+      }
+    ]
+  }
+}

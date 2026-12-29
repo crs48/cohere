@@ -54,5 +54,286 @@
         "from": "Wikipedia"
       }
     ]
+  },
+  "aging-2": {
+    "about": "Qualifying for a pension doesn’t have to mean losing your job. A retirement age can be the day someone has the money to stop working or the day their employer can make them leave.",
+    "origin": "In 2011 the UK phased out a rule that let employers retire workers at 65 regardless of their circumstances.[1][3]",
+    "agree": "If I still do my job well and want to keep working, judge me by my work. A birthday says little about how steady my hands are or how well I know my trade.",
+    "disagree": "A fixed age lets everyone plan ahead. In a job where one slip can cost lives, I’d accept a generous pension and a clear stopping point in place of a test that could miss a problem.",
+    "facts": "UK guidance says employers who insist on retirement at a given age need a good reason, such as a legal limit on the job.[2] In October 2026 US law still set an age limit of 65 for pilots on certain flights with more than one pilot.[4] That rule concerns those flights, so it needn’t mean leaving paid work altogether.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "End of the line for the default retirement age",
+        "url": "https://www.gov.uk/government/news/end-of-the-line-for-the-default-retirement-age",
+        "from": "UK government",
+        "date": "2011-01-13"
+      },
+      {
+        "kind": "law",
+        "title": "Working after State Pension age",
+        "url": "https://www.gov.uk/working-retirement-pension-age",
+        "from": "UK government"
+      },
+      {
+        "kind": "wiki",
+        "title": "Mandatory retirement",
+        "url": "https://en.wikipedia.org/wiki/Mandatory_retirement",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "49 U.S.C. § 44729: Age standards for pilots",
+        "url": "https://uscode.house.gov/us/usc/119-118/t49/s44729/",
+        "from": "US House of Representatives"
+      },
+      {
+        "kind": "video",
+        "title": "US Sen. Ted Cruz pushes for increase of pilot retirement age",
+        "url": "https://www.youtube.com/watch?v=fvv8tIAyYKM",
+        "from": "KVUE",
+        "date": "2025-09-23"
+      }
+    ]
+  },
+  "aging-3": {
+    "about": "When an illness is going to end someone’s life, should the person be allowed to ask for medical help to bring that day forward? A right to ask would leave each person free to decline.",
+    "origin": "In 2015 Canada’s Supreme Court ruled that parts of the country’s ban on medical assistance in dying violated rights protected by its charter.[1]",
+    "agree": "If I were dying and still in pain despite good care, knowing I had a choice could ease my fear. I might never use it. I’d want to decide for myself how much more I could bear.",
+    "disagree": "I worry I’d feel obliged to spare my family the strain, even if nobody said a word. I’d want to know I could count on care for as long as I needed it.",
+    "facts": "Canada passed a law in June 2016 allowing eligible adults to request medical assistance in dying.[1] In September 2026 Britain’s House of Commons voted against a proposal to allow assisted dying for terminally ill adults in England and Wales.[2][3] Palliative care aims to ease suffering and help patients and families facing serious illness.[4]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "History of MAID in Canada",
+        "url": "https://justice.gc.ca/eng/cj-jp/ad-am/history-historique.html",
+        "from": "Department of Justice Canada"
+      },
+      {
+        "kind": "law",
+        "title": "Terminally Ill Adults (End of Life) Bill",
+        "url": "https://bills.parliament.uk/bills/4157/news",
+        "from": "UK Parliament"
+      },
+      {
+        "kind": "video",
+        "title": "Why have MPs voted against assisted dying laws? | BBC Newscast",
+        "url": "https://www.youtube.com/watch?v=PZzFGhkOHoo",
+        "from": "BBC News",
+        "date": "2026-09-11"
+      },
+      {
+        "kind": "read",
+        "title": "Palliative care",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/palliative-care",
+        "from": "World Health Organization",
+        "date": "2020-08-05"
+      },
+      {
+        "kind": "read",
+        "title": "Find A Helpline",
+        "url": "https://findahelpline.com/",
+        "from": "Find A Helpline"
+      }
+    ]
+  },
+  "aging-4": {
+    "about": "An older neighbor might remember why a plan failed last time. They may also know which part of the new plan makes everyday life harder for people their age. Those are different reasons to ask.",
+    "origin": "In 2020 the United Nations adopted a plan for a decade of healthy aging.[2] It asked countries to give older people a central part in the work.[2]",
+    "agree": "Someone who has lived through a few changes has seen what happened after the people who made the promises moved on. I’d like to hear that story before we make our next big decision.",
+    "disagree": "I’d like to hear from people with experience of the problem, whatever their age. Giving older voices more time by default can shut out the people who will live longest with a decision.",
+    "facts": "A 2012 study asked people in the US Midwest and the Tokyo area how they would think through social conflicts.[1] Researchers looked for signs of wisdom such as seeing another side and recognizing the limits of your knowledge.[1] Older Americans scored higher than younger ones, but the researchers found no such age difference in Japan.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Aging and wisdom: culture matters",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22933459/",
+        "from": "PubMed",
+        "date": "2012-08-28"
+      },
+      {
+        "kind": "read",
+        "title": "Enabling diverse voices and meaningful engagement of older people",
+        "url": "https://www.who.int/initiatives/decade-of-healthy-ageing/enablers",
+        "from": "World Health Organization"
+      },
+      {
+        "kind": "read",
+        "title": "Ageing: Ageism",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/ageing-ageism",
+        "from": "World Health Organization",
+        "date": "2025-04-28"
+      },
+      {
+        "kind": "video",
+        "title": "Ageing is Living: People of all ages share their thoughts on getting older",
+        "url": "https://www.youtube.com/watch?v=WCrgaFIWiGY",
+        "from": "WHO European Region",
+        "date": "2025-07-17"
+      }
+    ]
+  },
+  "aging-5": {
+    "about": "Renewing a license in person, getting an eye check and taking an examiner out for a drive are different tests. A road test lets someone see how the driver handles traffic.",
+    "origin": "In July 2026 the US state of Illinois raised the age for mandatory road tests from 79 to 87.[1] New South Wales in Australia requires a test every two years from age 85 for an unrestricted car license.[2]",
+    "agree": "A good driver may never notice a gradual change in reaction time. A short drive with an examiner could pick up a problem before a pedestrian or the driver gets hurt.",
+    "disagree": "A safe driver could have a bad day and lose the only way to get to work or see friends. I’d ask for a road test after a medical concern or a worrying incident, at any age.",
+    "facts": "A 2014 study of 46 US states linked in-person renewal with fewer fatal crashes involving drivers 85 and older.[3] Adding a road test to in-person renewal showed no clear extra benefit.[3] For drivers below 85 the study found no clear drop in fatal crashes from any of the renewal policies it examined.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Giannoulias Ends Mandatory Road Tests for Drivers Ages 79-86",
+        "url": "https://www.ilsos.gov/news/2026/june-17-2026-giannoulias-ends-mandatory-road-tests-for-drivers-ages-79-86.html",
+        "from": "Illinois Secretary of State",
+        "date": "2026-06-17"
+      },
+      {
+        "kind": "law",
+        "title": "Older driver and rider assessments",
+        "url": "https://www.nsw.gov.au/driving-boating-and-transport/driver-and-rider-licences/older-drivers-and-riders/assessments",
+        "from": "NSW Government"
+      },
+      {
+        "kind": "study",
+        "title": "Driver license renewal policies and fatal crash involvement rates of older drivers, United States, 1986-2011",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27747659/",
+        "from": "PubMed",
+        "date": "2014-10-24"
+      },
+      {
+        "kind": "wiki",
+        "title": "Old age and driving",
+        "url": "https://en.wikipedia.org/wiki/Old_age_and_driving",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Impact of driver licensing renewal policies on older driver crash involvement and injury rates in 13 states, 2000-2019",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39810239/",
+        "from": "PubMed",
+        "date": "2025-01-14"
+      }
+    ]
+  },
+  "aging-6": {
+    "about": "Sometimes a treatment offers more time at the price of a long stay in the hospital. Sometimes care that makes a person more comfortable also helps them live longer.[1]",
+    "origin": "In 1967 Cicely Saunders founded Saint Christopher’s Hospice.[2] The hospice movement helped shape palliative care, which aims to improve life for patients and families facing serious illness.[2][3]",
+    "agree": "The doctor may think an extra week means little. For me it could be the week my child comes home. I’d like every reasonable chance at more time unless I’ve said otherwise.",
+    "disagree": "I’d like my doctor to ask what I’m hoping for. I might want a clear head and breakfast at my own table more than a few extra days in a hospital bed.",
+    "facts": "Britain’s General Medical Council tells doctors to start in favor of prolonging life and weigh the likely benefits of treatment against the risks and burdens for the patient.[4] A 2010 trial with 151 people with advanced lung cancer added early palliative care to usual care.[1] People offered both reported a better quality of life.[1] Median survival was 11.6 months with both and 8.9 months with usual care alone.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Early palliative care for patients with metastatic non-small-cell lung cancer",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20818875/",
+        "from": "PubMed",
+        "date": "2010-08-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Palliative care",
+        "url": "https://en.wikipedia.org/wiki/Palliative_care",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Palliative care",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/palliative-care",
+        "from": "World Health Organization",
+        "date": "2020-08-05"
+      },
+      {
+        "kind": "law",
+        "title": "Principles of treatment and care towards the end of life",
+        "url": "https://www.gmc-uk.org/professional-standards/the-professional-standards/personal-beliefs-and-medical-practice/~/link.aspx?_id=F526564AF6A44C65B9C8CC4772A1E686&_z=z",
+        "from": "General Medical Council"
+      },
+      {
+        "kind": "video",
+        "title": "Mayo Clinic Q&A podcast: Palliative care for people with cancer can fit the needs of each patient",
+        "url": "https://www.youtube.com/watch?v=V2hxFgM36YA",
+        "from": "Mayo Clinic",
+        "date": "2022-06-02"
+      }
+    ]
+  },
+  "aging-7": {
+    "about": "A first love comes with the thrill of learning what being in love feels like. A later one can come with the shock of discovering you can still feel that way.",
+    "origin": "In 2023 the American TV show “The Golden Bachelor” put older people at the center of a dating series.[3]",
+    "agree": "You can still lose sleep wondering whether someone will call. And when you know how hard it is to find a person you can talk to for hours, the surprise of meeting one can be even sweeter.",
+    "disagree": "Falling in love for the first time makes the whole world feel new. I can imagine loving someone even more deeply later on and still missing that rush of having no idea what comes next.",
+    "facts": "In a 2003 study, people ages 18 to 93 gave passion more weight than closeness or commitment in judging how much love there was in a relationship.[1] In interviews with 14 women ages 65 to 84 about falling in love later in life, attraction was a recurring theme.[2] Neither study measured how excited the same people felt at both ages.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Cognitive algebra of love through the adult life",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15176672/",
+        "from": "PubMed",
+        "date": "2003"
+      },
+      {
+        "kind": "study",
+        "title": "A phenomenological study of romantic love for women in late life",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28632091/",
+        "from": "PubMed",
+        "date": "2017-03-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "The Golden Bachelor",
+        "url": "https://en.wikipedia.org/wiki/The_Golden_Bachelor",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "After decades alone, 2 Michigan singles find unexpected love",
+        "url": "https://www.youtube.com/watch?v=9BVggIvfXnE",
+        "from": "CBS Evening News",
+        "date": "2026-11-06"
+      }
+    ]
+  },
+  "aging-8": {
+    "about": "Imagine a date on a calendar that you could neither move nor forget. What would that certainty do to the way you spend an ordinary Wednesday?",
+    "origin": "The Latin words “memento mori” are a reminder that we will die. The idea goes back to ancient philosophy, and artists used reminders of death in medieval tombs.[2]",
+    "agree": "I keep putting off a trip with my sister until things settle down. A date would tell me how many summers I really had and might finally get me to book the tickets.",
+    "disagree": "Every spring I’d be counting the ones left. Knowing that time is short already gives me a reason to call the people I love. I’d rather keep the hope of another good year.",
+    "facts": "In a German survey published in 2017, 88% didn’t want to know when they would die, 4% did and 8% were unsure.[1] A 2020 review of 18 studies of people with cancer found mixed emotional effects of discussing what to expect from their illness.[3] Hearing a doctor’s estimate is different from knowing the date for certain.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Cassandra’s Regret: The Psychology of Not Wanting to Know",
+        "url": "https://www.apa.org/pubs/journals/releases/rev-rev0000055.pdf",
+        "from": "Psychological Review",
+        "date": "2017"
+      },
+      {
+        "kind": "wiki",
+        "title": "Memento mori",
+        "url": "https://en.wikipedia.org/wiki/Memento_mori",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "The Effect of Prognostic Communication on Patient Outcomes in Palliative Cancer Care: a Systematic Review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7181418/",
+        "from": "PubMed Central",
+        "date": "2020-04-23"
+      },
+      {
+        "kind": "read",
+        "title": "No spoilers! Most people don’t want to know their future",
+        "url": "https://www.apa.org/news/press/releases/2017/02/know-future",
+        "from": "American Psychological Association",
+        "date": "2017-02-22"
+      },
+      {
+        "kind": "video",
+        "title": "Talking about death will not kill you | Cathe Kobacker | TEDxColumbus",
+        "url": "https://www.youtube.com/watch?v=Df-GnaJagAY",
+        "from": "TEDx Talks",
+        "date": "2016-12-01"
+      }
+    ]
   }
 }

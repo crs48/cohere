@@ -1,0 +1,290 @@
+{
+  "animals-1": {
+    "about": "An act lasts minutes. A tiger also needs somewhere to walk, hide, rest and play while the tents come down and the circus moves on.",
+    "origin": "In 2019 England passed a law against using wild animals in traveling circuses.[1] It covers putting them on display as well as making them perform.[1]",
+    "agree": "Even a kind trainer has to pack up and go. It is hard to carry enough room for a tiger to roam from town to town. An audience can enjoy a show without it.",
+    "disagree": "An animal born in human care may enjoy working with a familiar trainer. Judge the space it has, the way it travels and how it behaves before ruling out every act.",
+    "facts": "A 2009 review found wild circus animals spent much of the day confined and just 1% to 9% of it training or performing.[2] Evidence about particular animals is scarce. A 2024 review found 42 papers on the welfare of captive tigers, only 8 of them directly about circuses.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Wild Animals in Circuses Act 2019",
+        "url": "https://www.legislation.gov.uk/ukpga/2019/24/section/1",
+        "from": "UK Parliament",
+        "date": "2019"
+      },
+      {
+        "kind": "study",
+        "title": "Are wild animals suited to a travelling circus life?",
+        "url": "https://www.cambridge.org/core/journals/animal-welfare/article/are-wild-animals-suited-to-a-travelling-circus-life/C76563EC6154E70AF3DB8A33832349C3",
+        "from": "Animal Welfare",
+        "date": "2009-05"
+      },
+      {
+        "kind": "study",
+        "title": "Welfare Implications for Tigers in Travelling Circuses",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38612292/",
+        "from": "Animals",
+        "date": "2024-03-29"
+      },
+      {
+        "kind": "wiki",
+        "title": "Wild Animals in Circuses Act 2019",
+        "url": "https://en.wikipedia.org/wiki/Wild_Animals_in_Circuses_Act_2019",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "animals-2": {
+    "about": "A spider in a corner may be eating the flies you want out of your house. For someone afraid of spiders, knowing it is there can make it hard to sleep.",
+    "origin": "In 2018 insect scientist Matt Bertone made a public plea to spare the spiders in our homes.[1] His team had gone looking for the small creatures that live alongside us in North Carolina.[1]",
+    "agree": "My home is where I should feel at ease. I should be able to get rid of a creature that frightens me without having to identify it or get close enough to catch it.",
+    "disagree": "Being unwelcome seems a poor reason to kill a harmless creature. I can leave it in a quiet corner or ask someone to move it if I cannot bear to go near it.",
+    "facts": "The North Carolina team found spiders in all 50 homes they checked.[1] Common finds included cellar spiders and cobweb spiders.[1] The University of Minnesota says most spiders in the state are harmless to people and bites are rare.[2]",
+    "links": [
+      {
+        "kind": "opinion",
+        "title": "Should I kill spiders in my home? An entomologist explains why not to",
+        "url": "https://theconversation.com/should-i-kill-spiders-in-my-home-an-entomologist-explains-why-not-to-95912",
+        "from": "The Conversation",
+        "date": "2018-05-16"
+      },
+      {
+        "kind": "read",
+        "title": "Spiders",
+        "url": "https://extension.umn.edu/garden-and-home/home-maintenance/household-insects/spiders",
+        "from": "University of Minnesota Extension"
+      },
+      {
+        "kind": "news",
+        "title": "First Study of Arthropods in U.S. Homes Finds Huge Biodiversity",
+        "url": "https://news.ncsu.edu/2016/01/bertone-home-arthropod-2016/",
+        "from": "NC State University",
+        "date": "2016-01-19"
+      },
+      {
+        "kind": "video",
+        "title": "The spiders you’ll find in your house, if you look closely | Sci NC",
+        "url": "https://www.youtube.com/watch?v=xVVGIBf-twI",
+        "from": "Sci NC",
+        "date": "2018-08-03"
+      }
+    ]
+  },
+  "animals-3": {
+    "about": "Imagine a school group in a museum of life in our time. The children reach a display of an ordinary butcher shop. They might recognize it at once or find the very idea hard to take in.",
+    "origin": "Objections to eating animals go back at least to ancient Greece.[2] The question for a future diner is whether a habit that old could come to seem as strange as eating a family pet.",
+    "agree": "Once people can get all the pleasure of a favorite dish without an animal dying, it will be hard to explain why so many animals had to die for dinner.",
+    "disagree": "A shared meal ties people to their families and to the land where they grew up. Future diners may object to how we raised animals and still enjoy a roast.",
+    "facts": "Our World in Data reported in 2026 that about 90% of people in the UK still ate meat or fish.[1] In 2026 the OECD and the UN food agency projected the world would eat 12% more meat in 2035 than the average for 2023 to 2025.[3] How later generations will judge those meals is harder to predict.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Most people care about farm animals — our food system doesn’t reflect that",
+        "url": "https://ourworldindata.org/most-people-care-about-farm-animals-our-food-system-doesnt-reflect-that",
+        "from": "Our World in Data",
+        "date": "2026-04-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "Ethics of eating meat",
+        "url": "https://en.wikipedia.org/wiki/Ethics_of_eating_meat",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Meat",
+        "url": "https://www.oecd.org/en/publications/oecd-fao-agricultural-outlook-2026-2035_47874669-en/full-report/meat_149b4ca3.html",
+        "from": "OECD and FAO",
+        "date": "2026-06-29"
+      },
+      {
+        "kind": "video",
+        "title": "What would happen if everyone stopped eating meat tomorrow? - Carolyn Beans",
+        "url": "https://www.youtube.com/watch?v=JAyuHIthHco",
+        "from": "TED-Ed",
+        "date": "2023-10-05"
+      }
+    ]
+  },
+  "animals-4": {
+    "about": "A horse can have excellent food, exercise and medical care and still be hurt in a race. The question is how much risk it is fair to ask a horse to take for a sport.",
+    "origin": "Britain’s Jockey Club began in 1750 and set rules for racing.[2] In January 2026 the deaths of three horses at a single meeting at Kempton Park brought the risks home again.[3]",
+    "agree": "A fit horse can take pleasure in running with other horses. A trainer who knows it well can spot when it needs rest, and a vet can stop it from racing.",
+    "disagree": "The horse cannot weigh the danger and decide to enter. If even the best care leaves a risk of a fatal fall, our enjoyment is a poor reason to run it.",
+    "facts": "The British Horseracing Authority recorded a death rate of 0.22% per start in 2025, down from 0.25% in 2024.[1] Over five years the rate was 0.46% in jump races and 0.09% on the flat.[1] A horse can start many races, so these figures do not give its lifetime risk.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Equine Safety Report 2025",
+        "url": "https://media.britishhorseracing.com/bha/Welfare/HWB/Life_Well_Lived/Equine_Safety_Report.pdf",
+        "from": "British Horseracing Authority",
+        "date": "2025"
+      },
+      {
+        "kind": "wiki",
+        "title": "Horse racing in Great Britain",
+        "url": "https://en.wikipedia.org/wiki/Horse_racing_in_Great_Britain",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "‘An utterly miserable day’: Kempton Park meeting marred by death of three horses",
+        "url": "https://www.theguardian.com/sport/2026/jan/10/an-utterly-miserable-day-kempton-park-meeting-marred-by-death-of-three-horses",
+        "from": "The Guardian",
+        "date": "2026-01-10"
+      },
+      {
+        "kind": "video",
+        "title": "Raceday welfare at the Grand National Festival",
+        "url": "https://www.youtube.com/watch?v=u9-rfQGKWHs",
+        "from": "British Horseracing Authority",
+        "date": "2026-04-07"
+      }
+    ]
+  },
+  "animals-5": {
+    "about": "The promise can mean keeping a dog yourself or making sure it has someone to care for it if you fall ill, lose your home or die.",
+    "origin": "In England and Wales the Animal Welfare Act 2006 put a duty on the person responsible for an animal to take reasonable steps to meet its needs.[2] A promise for life goes further.",
+    "agree": "The pet had no say in moving in. Whoever made that choice owes it care even when it gets old or expensive. That includes finding a safe new home if the old one falls apart.",
+    "disagree": "Someone fleeing a home or facing a long hospital stay may have to hand a pet to a shelter that day. They can do right by the animal without being able to guarantee its future.",
+    "facts": "In a US survey reported by the animal charity ASPCA in 2015, 37% of pets given up went to family or friends and 36% went to a shelter.[1] Housing was the main reason for 18%.[1] In England, rules from May 2026 require landlords covered by the law to have a valid reason to refuse a request to keep a pet.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "More than 1 Million Households Forced to Give up Their Beloved Pet Each Year, ASPCA Research Reveals",
+        "url": "https://www.aspca.org/about-us/press-releases/more-1-million-households-forced-give-their-beloved-pet-each-year-aspca",
+        "from": "ASPCA",
+        "date": "2015-12-08"
+      },
+      {
+        "kind": "law",
+        "title": "Animal Welfare Act 2006",
+        "url": "https://www.legislation.gov.uk/ukpga/2006/45",
+        "from": "UK Parliament",
+        "date": "2006"
+      },
+      {
+        "kind": "law",
+        "title": "Renters’ Rights Act: an overview for landlords",
+        "url": "https://www.gov.uk/guidance/renters-rights-act-an-overview-for-landlords",
+        "from": "UK Government",
+        "date": "2026-05-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Pet adoption",
+        "url": "https://en.wikipedia.org/wiki/Pet_adoption",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "animals-6": {
+    "about": "Imagine you can help either of them safely, but you cannot help both. It is a choice between a human life and a creature that knows you and depends on you.",
+    "origin": "In a study reported in 2013, researchers tried a version of this puzzle with a bus in place of a fire.[1] They changed whose pet was in danger and how well the person making the choice knew the human.[1]",
+    "agree": "The stranger has a whole life of plans, people they love and people who may depend on them. I would want my family to count on a stranger to save me too.",
+    "disagree": "My pet trusts me to look after it. That bond has to count for something when it matters most. I doubt I could turn away from a frightened animal calling for me.",
+    "facts": "In that study of 573 people, 37% chose their own pet over a stranger from their town and the rest chose the stranger.[1] Only about 12% picked someone else’s pet over a stranger.[1] In a real fire the UK’s Fire Kills campaign advises getting out, staying out and calling the fire service, even if a pet is inside.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Is a Dog’s Life Worth More Than a Person’s?",
+        "url": "https://www.psychologytoday.com/us/blog/canine-corner/201308/is-dogs-life-worth-more-persons",
+        "from": "Psychology Today",
+        "date": "2013-08-27"
+      },
+      {
+        "kind": "read",
+        "title": "Escape",
+        "url": "https://firekills.campaign.gov.uk/escape/",
+        "from": "Fire Kills"
+      },
+      {
+        "kind": "study",
+        "title": "Children Prioritize Humans Over Animals Less Than Adults Do",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33320783/",
+        "from": "Psychological Science",
+        "date": "2021-01"
+      },
+      {
+        "kind": "video",
+        "title": "Fire Safety for Dogs, Cats, and Other Pets",
+        "url": "https://www.youtube.com/watch?v=wS48IYA8nBE",
+        "from": "National Fire Protection Association",
+        "date": "2022-07-14"
+      }
+    ]
+  },
+  "animals-7": {
+    "about": "Suppose a hunt leaves enough animals for the population to thrive. There is still the question of what people owe the animal they pursue, and whether the reason for hunting matters.",
+    "origin": "Since 1937 a US program has sent money from taxes on outdoor equipment back into wildlife and outdoor activities.[1] It gives hunters a stake in a long argument over who pays to protect wild places.",
+    "agree": "A healthy population is no comfort to the animal being chased. There are ways to enjoy the skill of tracking it and pay for its habitat without taking its life for fun.",
+    "disagree": "The pleasure can lie in patience and skill, with the meat going home for dinner. People who want to hunt again have good reason to protect the land and the animals on it.",
+    "facts": "In 2026 the US Fish and Wildlife Service announced over $1.2 billion for conservation and outdoor access.[1] Taxes on hunting gear paid part of it, alongside taxes on fishing equipment and fuel.[1] A 2024 British parliamentary briefing on hunting trophies noted disagreement over how far hunting gives people a financial reason to conserve species.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Service Provides Over $1.2 Billion to Support Fish and Wildlife Conservation and Outdoor Access",
+        "url": "https://www.fws.gov/press-release/2026-02/service-provides-over-12-billion-support-fish-and-wildlife-conservation-and",
+        "from": "US Fish and Wildlife Service",
+        "date": "2026-02-13"
+      },
+      {
+        "kind": "read",
+        "title": "Hunting Trophies (Import Prohibition) Bill 2023-24",
+        "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-9991/",
+        "from": "House of Commons Library",
+        "date": "2024-03-21"
+      },
+      {
+        "kind": "wiki",
+        "title": "Hunting",
+        "url": "https://en.wikipedia.org/wiki/Hunting",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "animals-8": {
+    "about": "Before a medicine reaches patients, someone must decide how much evidence of safety is enough. The hard case is a promising treatment whose risks are difficult to judge without using animals.",
+    "origin": "In 1959 William Russell and Rex Burch proposed the Three Rs for animal research.[2] The aim was to replace animals where possible, use fewer of them and reduce suffering.[2]",
+    "agree": "If there is no good alternative and a test could spare patients serious harm, it can be right to use animals. We owe it to them to keep suffering to a minimum.",
+    "disagree": "The animal bears a real cost for a benefit people may never see. A chance of saving lives is too easy to claim, especially if it means there is little pressure to find another way.",
+    "facts": "In September 2026 the US Food and Drug Administration issued a rule to clarify that acceptable evidence of safety can come from tests without animals.[1] It kept the same standards and still allowed animal studies.[1] The rule set a start date of February 4, 2027, subject to review of public comments.[5] In October 2026 the UK medicines agency joined other regulators in backing wider use of alternatives.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "FDA Updates Regulations to Advance Innovative Alternatives to Animal Testing",
+        "url": "https://www.fda.gov/news-events/press-announcements/fda-updates-regulations-advance-innovative-alternatives-animal-testing",
+        "from": "US Food and Drug Administration",
+        "date": "2026-09-21"
+      },
+      {
+        "kind": "wiki",
+        "title": "Three Rs (animal research)",
+        "url": "https://en.wikipedia.org/wiki/Three_Rs_%28animal_research%29",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "MHRA joins global regulators in call to advance alternatives to animal testing",
+        "url": "https://www.gov.uk/government/news/mhra-joins-global-regulators-in-call-to-advance-alternatives-to-animal-testing",
+        "from": "UK Government",
+        "date": "2026-10-01"
+      },
+      {
+        "kind": "video",
+        "title": "FDA recognizes alternatives to animal testing in drug development",
+        "url": "https://www.youtube.com/watch?v=14CrKFX5OUQ",
+        "from": "ABC 7 News - WJLA",
+        "date": "2026-10-05"
+      },
+      {
+        "kind": "law",
+        "title": "Nonclinical Testing Terminology",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-22/html/2026-19350.htm",
+        "from": "US Federal Register",
+        "date": "2026-09-22"
+      }
+    ]
+  }
+}

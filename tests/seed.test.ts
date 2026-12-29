@@ -5,7 +5,7 @@ import { join } from "node:path"
 import { after, before, test } from "node:test"
 import { seed } from "../server/migrate.ts"
 import { askedByVisitor, checkBody, tidyBody } from "../shared/ask.ts"
-import type { Background, SourceKind } from "../shared/background.ts"
+import type { Background, BackgroundsResponse, SourceKind } from "../shared/background.ts"
 import { arrange, SORTS } from "../src/lib/arrange.ts"
 import { Store } from "../src/sync/store.ts"
 import { newQuestion, person, root, said, startServer, type TestServer } from "./helpers.ts"
@@ -94,6 +94,20 @@ test("whatever it says about a starter question is complete, and every number in
       }
     }
   }
+})
+
+test("a visitor gets a background for every starter question, including the spicy ones", async (t) => {
+  const fresh = await startServer()
+  t.after(() => fresh.close())
+  await seed(fresh.sql, root)
+  const response = await fresh.app.request("/api/background", { headers: person(fresh.app, null).headers() })
+  assert.equal(response.status, 200)
+  const { rows } = (await response.json()) as BackgroundsResponse
+  const got = new Map(rows)
+  const starters = (await readSeed()).flatMap((area) => area.topics.flatMap((topic) => topic.questions))
+  const missing = starters.filter(({ id }) => !got.get(id)).map(({ id }) => id)
+  assert.deepEqual(missing, [], "See npm run background todo for missing statements")
+  assert.equal(rows.length, starters.length)
 })
 
 test("every starter reaches the right lists when you turn the pepper on and off", async (t) => {

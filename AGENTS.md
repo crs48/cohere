@@ -41,4 +41,4 @@ GitHub runs all of them on every pull request.
 
 ## The background of a statement
 
-Many statements have no background yet: what it is about, where the idea comes from, the best reasons on both sides, what is known, and where to read more. [seed/background/README.md](seed/background/README.md) says how one is researched, written and checked, and `npm run background todo` says which ones are missing.
+Each starter statement has a background. It explains the idea, where it comes from, the best reasons on both sides, what is known and where to read more. [seed/background/README.md](seed/background/README.md) says how one is researched, written and checked, and `npm run background todo` says which ones are missing.
