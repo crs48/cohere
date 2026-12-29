@@ -1,0 +1,551 @@
+{
+  "news-truth-1": {
+    "about": "Catching every made-up headline is easy if you call everything fake. A fair test would also count the true stories you dismissed.",
+    "origin": "In December 2025, Pew asked Americans who would know how to check a news story.[2] Some 79% felt confident they’d know what to do and 20% had little or no confidence.[2] Asked about other people, 25% were confident and 73% had little or no confidence.[2]",
+    "agree": "I look for the original document and see who else was there. If a story makes my side look good, that’s my cue to check it especially carefully.",
+    "disagree": "I can remember every time I caught a fake. I have no way to count the ones that fooled me, or to know how often my friends quietly catch them too.",
+    "facts": "A 2021 US study compared how well people sorted real headlines from false ones with where they thought they ranked.[1] Three in four put themselves too high.[1] On average, they thought they had beaten 22 more people out of every hundred than they really had.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Overconfidence in news judgments is associated with false news susceptibility",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34074757/",
+        "from": "PNAS",
+        "date": "2021-06-08"
+      },
+      {
+        "kind": "data",
+        "title": "Americans are far more confident in their own ability to check the accuracy of news than in others",
+        "url": "https://www.pewresearch.org/chart/americans-are-far-more-confident-in-their-own-ability-to-check-the-accuracy-of-news-than-in-others/",
+        "from": "Pew Research Center",
+        "date": "2026-02-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Misinformation",
+        "url": "https://en.wikipedia.org/wiki/Misinformation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "Pew asks how Americans check the news for themselves",
+        "url": "https://bsky.app/profile/pewresearch.org/post/3mf3aubxawg2i",
+        "from": "Pew Research Center on Bluesky",
+        "date": "2026-02-17"
+      },
+      {
+        "kind": "video",
+        "title": "How to choose your news - Damon Brown",
+        "url": "https://www.youtube.com/watch?v=q-Y-z6HmRgI",
+        "from": "TED-Ed",
+        "date": "2014-06-05"
+      }
+    ]
+  },
+  "news-truth-2": {
+    "about": "A reporter can get a detail wrong after checking it with everyone involved. A story can also be true in every detail and still leave out the one fact that would change your mind.",
+    "origin": "In 1912, Ralph Pulitzer set up a Bureau of Accuracy and Fair Play at the New York World newspaper.[2]",
+    "agree": "It takes patience to track down witnesses and go through piles of records. The people who choose that work probably want to find out what really happened.",
+    "disagree": "Being first with a story or keeping a powerful source happy can matter more to a reporter than following the evidence wherever it leads.",
+    "facts": "In 2022, Pew asked US journalists and the public to rate news organizations on accuracy.[1] Among journalists, 65% gave a good rating and about a fifth gave a bad one.[1] Among the public, 35% gave a good rating and 43% a bad one.[4] Those judgments about the work can’t tell us what a reporter intended.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "4. Journalists and the public differ on how journalists are doing, how connected they are",
+        "url": "https://www.pewresearch.org/journalism/2022/06/14/journalists-and-the-public-differ-on-how-journalists-are-doing-how-connected-they-are/",
+        "from": "Pew Research Center",
+        "date": "2022-06-14"
+      },
+      {
+        "kind": "wiki",
+        "title": "Fact-checking",
+        "url": "https://en.wikipedia.org/wiki/Fact-checking",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "1. What do Americans want from their news providers?",
+        "url": "https://www.pewresearch.org/2025/08/20/what-do-americans-want-from-their-news-providers/",
+        "from": "Pew Research Center",
+        "date": "2025-08-20"
+      },
+      {
+        "kind": "data",
+        "title": "Journalists Sense Turmoil in Their Industry Amid Continued Passion for Their Work",
+        "url": "https://www.pewresearch.org/journalism/2022/06/14/journalists-sense-turmoil-in-their-industry-amid-continued-passion-for-their-work/",
+        "from": "Pew Research Center",
+        "date": "2022-06-14"
+      }
+    ]
+  },
+  "news-truth-3": {
+    "about": "A reporter might describe what a new tax would cost a family, say who would gain from it or tell you to vote against it. People draw the line between reporting and opinion in different places.",
+    "origin": "In 1949, US regulators told broadcasters to cover public disputes fairly and give different views a hearing.[4] They dropped that rule in 1987.[4]",
+    "agree": "I want to be able to check the same set of facts as my neighbors and make up my own mind. Save the case for a policy for the opinion page.",
+    "disagree": "Picking whom to interview and which facts to lead with already takes judgment. I can weigh a reporter’s account better if I know where they stand.",
+    "facts": "In US focus groups reported by Pew in 2025, many wanted facts separate from opinions.[1] Some welcomed a personal view if it came after the facts and was clearly labeled.[1] Asked about speaking up for a community while reporting, 51% usually or always found it acceptable, 34% sometimes did and 14% rarely or never did.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "1. What do Americans want from their news providers?",
+        "url": "https://www.pewresearch.org/2025/08/20/what-do-americans-want-from-their-news-providers/",
+        "from": "Pew Research Center",
+        "date": "2025-08-20"
+      },
+      {
+        "kind": "data",
+        "title": "4. How do Americans think journalists should act?",
+        "url": "https://www.pewresearch.org/2025/08/20/how-do-americans-think-journalists-should-act/",
+        "from": "Pew Research Center",
+        "date": "2025-08-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "Journalistic objectivity",
+        "url": "https://en.wikipedia.org/wiki/Journalistic_objectivity",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Fairness doctrine",
+        "url": "https://en.wikipedia.org/wiki/Fairness_doctrine",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "news-truth-4": {
+    "about": "Imagine a false report that a bridge is open during a flood. Officials could put out a warning, order a correction next to the story or make the publisher take it down.",
+    "origin": "Singapore’s 2019 law on false information online covers threats to public health.[4]",
+    "agree": "Once a family has driven into danger it’s too late for a correction. A short order to take down a proven falsehood can save lives while a court reviews it.",
+    "disagree": "Officials can be wrong about which routes are safe too. During a disaster people especially need to hear what witnesses are seeing before the government has checked it.",
+    "facts": "Singapore’s government says its main tool is to require a correction while leaving the original online.[1] It can order access blocked in more serious cases.[1] In Turkey, a press freedom group counted 16 arrests or detentions of journalists under a different false news law from January through September 4, 2026.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Regulations",
+        "url": "https://www.pofmaoffice.gov.sg/regulations/",
+        "from": "POFMA Office",
+        "date": "2026-06-04"
+      },
+      {
+        "kind": "news",
+        "title": "Inside Turkey’s Lawfare: How Turkey uses its disinformation law against journalists",
+        "url": "https://cpj.org/2026/10/inside-turkeys-lawfare-how-turkey-uses-its-disinformation-law-against-journalists/",
+        "from": "Committee to Protect Journalists",
+        "date": "2026-10-05"
+      },
+      {
+        "kind": "read",
+        "title": "Infodemic",
+        "url": "https://www.who.int/health-topics/infodemic/the-COVID-19-infodemic",
+        "from": "World Health Organization"
+      },
+      {
+        "kind": "wiki",
+        "title": "Protection from Online Falsehoods and Manipulation Act 2019",
+        "url": "https://en.wikipedia.org/wiki/Protection_from_Online_Falsehoods_and_Manipulation_Act_2019",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "news-truth-5": {
+    "about": "A break could mean turning off alerts and skipping the daily headlines while still picking up an urgent warning from a friend.",
+    "origin": "In December 2025, Pew asked Americans how the sheer amount of news made them feel.[2] Some 52% felt worn out, 34% did not and 14% were unsure.[2]",
+    "agree": "An hour spent following each new twist in a distant crisis is an hour I could give someone nearby. A month off could help me see which stories really need my attention.",
+    "disagree": "Hearing scraps of bad news secondhand can be more upsetting than knowing what happened. A month is long enough to miss a public meeting or a chance to help.",
+    "facts": "In a US experiment, researchers asked some people to avoid news for a week.[1] A 2025 analysis found their mental well-being scores were a little lower than the comparison group’s, though the difference could be due to chance.[1] That leaves open what a full month away would do.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "What Changes When People Step Away from the News? Civic Knowledge, Political Judgments and Well-Being in Two Experiments",
+        "url": "https://econjournals.com/index.php/johas/article/view/25424",
+        "from": "Muddassar Sarfraz",
+        "date": "2025-11-05"
+      },
+      {
+        "kind": "data",
+        "title": "Americans’ Complicated Relationship With News",
+        "url": "https://www.pewresearch.org/journalism/2026/02/11/americans-complicated-relationship-with-news/",
+        "from": "Pew Research Center",
+        "date": "2026-02-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Doomscrolling",
+        "url": "https://en.wikipedia.org/wiki/Doomscrolling",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "news-truth-6": {
+    "about": "A friend may trust a story more once your name is on it. The question is how much checking you owe that friend before you pass it on.",
+    "origin": "In 2021, researchers compared two judgments about the same kinds of headlines.[1] They asked people whether they would share a story and whether they thought it was true.[1]",
+    "agree": "I’d feel responsible if I repeated a rumor about a neighbor without checking it. I owe strangers the same care, even when I think I’m helping.",
+    "disagree": "Even a careful reader can be fooled by a convincing forgery. It’s fair to ask me to correct a mistake when I find out, but blame belongs with whoever set out to deceive us.",
+    "facts": "In the US experiment, people considered sharing false headlines that fit their politics 37% of the time, but judged them accurate only 18% of the time.[1] In a separate test on Twitter, asking people to judge an unrelated headline led them to share links from more reliable sites.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "A remedy for the spread of false news?",
+        "url": "https://news.mit.edu/2021/social-media-false-news-reminders-0317",
+        "from": "MIT News",
+        "date": "2021-03-17"
+      },
+      {
+        "kind": "study",
+        "title": "Overconfidence in news judgments is associated with false news susceptibility",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34074757/",
+        "from": "PNAS",
+        "date": "2021-06-08"
+      },
+      {
+        "kind": "wiki",
+        "title": "Misinformation",
+        "url": "https://en.wikipedia.org/wiki/Misinformation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How to choose your news - Damon Brown",
+        "url": "https://www.youtube.com/watch?v=q-Y-z6HmRgI",
+        "from": "TED-Ed",
+        "date": "2014-06-05"
+      }
+    ]
+  },
+  "news-truth-7": {
+    "about": "If the question is what happened in a particular minute, a witness may have the whole story on video. Finding out what led up to it can take months.",
+    "origin": "In 2021, the Pulitzer Prizes gave a special award to a bystander who recorded the murder of George Floyd.[1] The prize committee described how the video helped set off protests around the world.[1]",
+    "agree": "Someone who knows the neighborhood can tell what matters and get people to speak freely. I’d take that person’s clear account over a whole team arriving too late.",
+    "disagree": "One person can miss what happened just out of shot. A newsroom can check the footage, interview other witnesses and have an editor look for holes in the story.",
+    "facts": "In a 2024 Pew survey of Americans who regularly got news from social media influencers, 65% said it helped them understand events and issues.[2] Another 9% felt more confused and 26% saw little difference.[2] Feeling better informed doesn’t tell us whether a lone witness got the story right.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Darnella Frazier",
+        "url": "https://www.pulitzer.org/winners/darnella-frazier",
+        "from": "The Pulitzer Prizes",
+        "date": "2021"
+      },
+      {
+        "kind": "data",
+        "title": "1. Americans’ experiences with social media news influencers",
+        "url": "https://www.pewresearch.org/2024/11/18/americans-experiences-with-social-media-news-influencers/",
+        "from": "Pew Research Center",
+        "date": "2024-11-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "Citizen journalism",
+        "url": "https://en.wikipedia.org/wiki/Citizen_journalism",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "news-truth-8": {
+    "about": "You could read a paper whose reporting you trust even if you usually vote against the candidates it backs. That’s a different experience from arguing with strangers online.",
+    "origin": "In 2018, researchers tested the idea that hearing from the other side might soften political divisions.[1] They offered US Democrats and Republicans money to follow an account sharing opposing views on Twitter for a month.[1]",
+    "agree": "A paper that disagrees with me has a reason to dig into stories my usual sources might play down. I’d like to know the best case against my view.",
+    "disagree": "I’d rather pick sources for how carefully they check a story. Following an outlet just to disagree with it could leave me angrier and even more sure I’m right.",
+    "facts": "Republicans who followed the liberal account became more conservative.[1] Democrats who followed the conservative account moved slightly further left, but that change could have been due to chance.[1] The test used automated accounts, so it tells us less about choosing a newspaper for ourselves.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Exposure to opposing views on social media can increase political polarization",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30154168/",
+        "from": "PNAS",
+        "date": "2018-08-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Echo chamber (media)",
+        "url": "https://en.wikipedia.org/wiki/Echo_chamber_%28media%29",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Fairness doctrine",
+        "url": "https://en.wikipedia.org/wiki/Fairness_doctrine",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "U.S. journalists differ from the public in their views of ‘bothsidesism’ in journalism",
+        "url": "https://www.pewresearch.org/short-reads/2022/07/13/u-s-journalists-differ-from-the-public-in-their-views-of-bothsidesism-in-journalism/",
+        "from": "Pew Research Center",
+        "date": "2022-07-13"
+      }
+    ]
+  },
+  "news-truth-9": {
+    "about": "A town can get plenty of national news and still have no one paid to sit through a school board meeting. Neighbors could support a reporter through subscriptions, donations or taxes.",
+    "origin": "Researchers at Northwestern University count US counties without a professional news source based there.[1] In 2026 they recorded the biggest annual jump in the five years they had been keeping track.[1]",
+    "agree": "I want someone following the trail from the first bid on a road contract to the final bill. Even people who never read the story stand to gain if it saves the town money.",
+    "disagree": "I value local reporting, but protecting an existing paper could crowd out the next good idea. Let people decide whether to pay for a paper, a neighborhood newsletter or neither.",
+    "facts": "In 2026 the researchers counted 238 US counties without a local news source, up 26 in a year.[1] Across the country, 75 local news outlets opened over the same period.[1] In a 2025 Pew survey, 12% of Americans had paid for local news in the past year and 88% had not.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Local news deserts skyrocket as newspaper closures escalate, even as startups emerge, Medill study shows",
+        "url": "https://www.medill.northwestern.edu/news/2026/local-news-deserts-skyrocket-as-newspaper-closures-escalate-even-as-startups-emerge-medill-study-shows.html",
+        "from": "Northwestern University",
+        "date": "2026-10-13"
+      },
+      {
+        "kind": "data",
+        "title": "Share of U.S. adults who pay for local news",
+        "url": "https://www.pewresearch.org/chart/share-of-u-s-adults-who-pay-for-local-news/",
+        "from": "Pew Research Center",
+        "date": "2026-04-14"
+      },
+      {
+        "kind": "wiki",
+        "title": "News desert",
+        "url": "https://en.wikipedia.org/wiki/News_desert",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Dozens of rural newspapers shut down in latest disappearance of local journalism",
+        "url": "https://www.youtube.com/watch?v=F-2nV5apOAo",
+        "from": "PBS NewsHour",
+        "date": "2025-08-15"
+      }
+    ]
+  },
+  "news-truth-10": {
+    "about": "Imagine a site that looks like a newspaper and names a research group you’ve never heard of. A student could read the group’s own description or check what others say about it.",
+    "origin": "In 2019, six US high schools took part in a test of lessons based on how professional fact-checkers read.[1] Students learned to leave a page and look up who was behind it.[1]",
+    "agree": "Kids deserve a chance to practice on a story that might fool them, with someone nearby to show them how to find the original. They shouldn’t have to depend on what their parents know.",
+    "disagree": "Knowing the history or science behind a claim is a powerful way to spot a mistake. A school with little time might do more good teaching those subjects well.",
+    "facts": "In the US test, about 500 students took either regular government classes or classes with the new lessons.[1] After six lessons the second group scored twice as well as before at spotting doubtful sites.[1] Even then they earned only half the available points.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "It doesn’t take long to learn how to spot misinformation online, Stanford study finds",
+        "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+        "from": "Stanford University",
+        "date": "2022-04-19"
+      },
+      {
+        "kind": "study",
+        "title": "Teaching lateral reading: Interventions to help people read like fact checkers",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38039950/",
+        "from": "Sarah McGrew",
+        "date": "2023-11-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "Media literacy",
+        "url": "https://en.wikipedia.org/wiki/Media_literacy",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How to choose your news - Damon Brown",
+        "url": "https://www.youtube.com/watch?v=q-Y-z6HmRgI",
+        "from": "TED-Ed",
+        "date": "2014-06-05"
+      }
+    ]
+  },
+  "news-truth-11": {
+    "about": "An overseas radio station might give listeners news they can’t get at home. It can tell them who pays for the broadcasts or leave them thinking the station is entirely independent.",
+    "origin": "Radio Free Europe began broadcasting to Eastern Europe in 1950.[1] It got much of its early funding from the US Congress through the CIA, an arrangement kept secret from the public.[1][3]",
+    "agree": "I want to know when a foreign government is trying to win my vote. Even a true story can mislead me if the people paying for it pretend to be my neighbors.",
+    "disagree": "Under a dictatorship, naming the country paying for independent reporting could put local reporters and their families in danger. Keeping that help quiet can be worth the risk.",
+    "facts": "In 1971 a US senator proposed moving funding for Radio Free Europe and Radio Liberty out of the CIA budget.[3] In 2024 the FBI asked a court for permission to seize 32 internet domains it said were part of a Russian effort to influence people abroad.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Our History",
+        "url": "https://pressroom.rferl.org/our-history/",
+        "from": "Radio Free Europe/Radio Liberty"
+      },
+      {
+        "kind": "news",
+        "title": "US charges employees of Russia’s RT network in crackdown on election influence efforts",
+        "url": "https://www.reuters.com/world/us/us-accuse-russia-effort-influence-2024-election-cnn-2024-09-04/",
+        "from": "Reuters",
+        "date": "2024-09-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Radio Free Europe/Radio Liberty",
+        "url": "https://en.wikipedia.org/wiki/Radio_Free_Europe/Radio_Liberty",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "news-truth-12": {
+    "about": "A scientist might give a single best estimate, a range of likely answers or both. The difference matters if you need to decide whether to act before the next study comes out.",
+    "origin": "In 2020, researchers tested the fear that admitting doubt costs scientists public trust.[2] One of their experiments took place on the BBC News website.[2]",
+    "agree": "If I know how wide the range is, I can plan for a bad outcome. And I won’t feel misled when a better measurement changes the best estimate.",
+    "disagree": "A long list of doubts can make a solid finding sound like a guess. Give me the conclusion I can act on and save the small uncertainties for the full report.",
+    "facts": "Across five experiments with 5,780 people, trust fell only a little, mostly when researchers described uncertainty in words instead of numbers.[2] A 2026 review of 24 articles found that sharing uncertainty generally helped trust in science, though the audience mattered.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "How Communication of Scientific Uncertainty Affects Trust in Science-A Systematic Review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42014938/",
+        "from": "Risk Analysis",
+        "date": "2026-05"
+      },
+      {
+        "kind": "study",
+        "title": "The effects of communicating uncertainty on public trust in facts and numbers",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32205438/",
+        "from": "PNAS",
+        "date": "2020-03-23"
+      },
+      {
+        "kind": "read",
+        "title": "Communicating Uncertainty: How to better understand an estimate.",
+        "url": "https://blog.ons.gov.uk/2024/03/25/communicating-uncertainty-how-to-better-understand-an-estimate/",
+        "from": "Office for National Statistics",
+        "date": "2024-03-25"
+      },
+      {
+        "kind": "wiki",
+        "title": "Margin of error",
+        "url": "https://en.wikipedia.org/wiki/Margin_of_error",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "news-truth-13": {
+    "about": "A site can delete a post, show it to fewer people or attach a warning. Each choice leaves a different risk if the site is wrong about what happened.",
+    "origin": "In 2023, Meta’s Oversight Board reviewed rules for removing false claims about COVID-19.[1] The rules drew a line between claims that could lead to physical harm and ones that might just get a label.[1]",
+    "agree": "If a made-up warning could drive people away from a safe shelter, letting it spread while waiting for a correction puts real people at risk.",
+    "disagree": "A witness may be the only person who knows a shelter is unsafe. Put the official reply next to the warning so readers can weigh both accounts.",
+    "facts": "From March 2020 to July 2022, Meta removed 27 million posts about COVID-19 from Facebook and Instagram as false and restored 1.3 million on appeal.[1] A 2025 study of X estimated that reader notes cut further reposts by 46% once attached.[2] Counting the whole life of a post, the estimated drop was 12%.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Removal of COVID-19 misinformation",
+        "url": "https://www.oversightboard.com/decision/PAO-SABU4P2S/",
+        "from": "Oversight Board",
+        "date": "2023-04-20"
+      },
+      {
+        "kind": "study",
+        "title": "Community notes reduce engagement with and diffusion of false information online",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40966290/",
+        "from": "PNAS",
+        "date": "2025-09-18"
+      },
+      {
+        "kind": "read",
+        "title": "Infodemic",
+        "url": "https://www.who.int/health-topics/infodemic/the-COVID-19-infodemic",
+        "from": "World Health Organization"
+      },
+      {
+        "kind": "wiki",
+        "title": "COVID-19 misinformation",
+        "url": "https://en.wikipedia.org/wiki/COVID-19_misinformation",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "news-truth-14": {
+    "about": "Fact-checkers choose which claims deserve a closer look. Then they decide how well the evidence supports each claim. A pattern in either choice could favor one side.",
+    "origin": "Pew asked Americans in 2019 how fairly fact-checkers treated different sides.[2] Half thought they were generally fair and 48% thought they tended to favor one side.[2]",
+    "agree": "Someone could check every word of one candidate’s speech and let a rival’s tall tales pass. Each verdict could be right and the overall picture still badly skewed.",
+    "disagree": "A fair check doesn’t have to find equal numbers of errors on each side. If I can follow the links to the original records I can see whether the verdict holds up.",
+    "facts": "A 2024 study looked at how often members of the US Congress were fact-checked from 2018 to 2021.[1] How well known a politician was helped predict who got checked, but party did not.[1] The study looked at whom checkers chose, leaving open how fairly they judged each claim.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Fact-checks focus on famous politicians, not partisans",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39811445/",
+        "from": "PNAS Nexus",
+        "date": "2024-12-19"
+      },
+      {
+        "kind": "data",
+        "title": "Republicans far more likely than Democrats to say fact-checkers tend to favor one side",
+        "url": "https://www.pewresearch.org/short-reads/2019/06/27/republicans-far-more-likely-than-democrats-to-say-fact-checkers-tend-to-favor-one-side/",
+        "from": "Pew Research Center",
+        "date": "2019-06-27"
+      },
+      {
+        "kind": "read",
+        "title": "Our Process",
+        "url": "https://www.factcheck.org/our-process/",
+        "from": "FactCheck.org"
+      },
+      {
+        "kind": "wiki",
+        "title": "Fact-checking",
+        "url": "https://en.wikipedia.org/wiki/Fact-checking",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "news-truth-15": {
+    "about": "A public station can ask listeners to give what they can, look for sponsors or get a share of tax money. In the last case even people who never tune in help pay.",
+    "origin": "In 1967 a US law created the Corporation for Public Broadcasting.[3] More than 70% of its annual funding had to go directly to local stations.[3]",
+    "agree": "I want children’s programs without sales pitches and reporters in places too small to attract sponsors. A little from everyone can keep them on the air for anyone.",
+    "disagree": "A station that depends on politicians for its next budget has a reason to go easy on them. I’d rather choose which stations to support and let my neighbors do the same.",
+    "facts": "The US corporation voted to dissolve in January 2026 after losing federal funding.[1][3] In mainland Finland, residents over 18 are subject to a personal broadcasting tax.[2] Depending on income, it ranges from nothing to €160 a year.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Corporation for Public Broadcasting votes itself out of existence",
+        "url": "https://apnews.com/article/b68f441c227ec7e076c038821b4a5931",
+        "from": "Associated Press",
+        "date": "2026-01-05"
+      },
+      {
+        "kind": "law",
+        "title": "Public Broadcasting Tax and Åland Islands media fee",
+        "url": "https://www.vero.fi/en/About-us/newsroom/visual_aids_for_presentations_and_for_t/public_broadcasting_tax",
+        "from": "Finnish Tax Administration",
+        "date": "2025-12-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Corporation for Public Broadcasting",
+        "url": "https://en.wikipedia.org/wiki/Corporation_for_Public_Broadcasting",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "news-truth-16": {
+    "about": "There’s a difference between ordering a paper to correct a false claim and making a reporter risk prison for a story officials dispute. Both can be done in the name of accuracy.",
+    "origin": "Turkey passed a law in 2022 that carries up to three years in prison for spreading certain false claims.[1] It requires a risk to public peace and a specific intent to stir up anxiety, fear or panic.[1]",
+    "agree": "If the officials I’m investigating can have me arrested over a disputed detail, I might drop the story. They can keep it out of the paper without ever winning a case.",
+    "disagree": "A correction order can give people the facts they need and still leave the original story open to scrutiny. A bad call or two would hardly prove a plan to silence critics.",
+    "facts": "By September 4, 2026, the Committee to Protect Journalists had counted 14 journalists arrested or detained under Turkey’s law that year.[1] The press freedom group said it found no panic caused by their reporting.[1] Singapore’s government says its usual response to online falsehoods is to require a correction and leave the post up.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Inside Turkey’s Lawfare: How Turkey uses its disinformation law against journalists",
+        "url": "https://cpj.org/2026/10/inside-turkeys-lawfare-how-turkey-uses-its-disinformation-law-against-journalists/",
+        "from": "Committee to Protect Journalists",
+        "date": "2026-10-05"
+      },
+      {
+        "kind": "law",
+        "title": "Regulations",
+        "url": "https://www.pofmaoffice.gov.sg/regulations/",
+        "from": "POFMA Office",
+        "date": "2026-06-04"
+      },
+      {
+        "kind": "data",
+        "title": "Journalist jailings rise to 341 in 2026",
+        "url": "https://cpj.org/special-reports/journalist-jailings-rise-to-341-in-2026/",
+        "from": "Committee to Protect Journalists",
+        "date": "2026-12-16"
+      },
+      {
+        "kind": "wiki",
+        "title": "Protection from Online Falsehoods and Manipulation Act 2019",
+        "url": "https://en.wikipedia.org/wiki/Protection_from_Online_Falsehoods_and_Manipulation_Act_2019",
+        "from": "Wikipedia"
+      }
+    ]
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "life-skills-1": {
+    "about": "The aim could be as simple as getting to the side of a pool after falling in. Making lessons available to every child is a separate choice from making every child take them.",
+    "origin": "England’s 2013 national curriculum called for swimming lessons, including learning to swim at least 25 meters and how to get out of trouble in water.[3]",
+    "agree": "You don’t have to plan a trip to the beach to fall into water. A chance to learn with a teacher should be part of growing up, even if nobody at home swims.",
+    "disagree": "Some children are terrified of water or have medical needs a local pool can’t meet. Let families decide when lessons make sense and teach everyone how to stay safe near water.",
+    "facts": "In 2026 the World Health Organization listed drowning as the third leading cause of death worldwide for children ages 5 to 14.[1] A 2025 review of 33 studies found that swim lessons may reduce children’s risk of dying by drowning.[2] The evidence varied in strength.[2] Children still need adults watching closely near water.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Drowning",
+        "url": "https://www.who.int/en/news-room/fact-sheets/detail/drowning",
+        "from": "World Health Organization",
+        "date": "2026-05-01"
+      },
+      {
+        "kind": "study",
+        "title": "Basic swimming or water safety skills training for drowning prevention in children: an updated systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41458426/",
+        "from": "PubMed",
+        "date": "2025-12-12"
+      },
+      {
+        "kind": "law",
+        "title": "National curriculum in England: physical education programmes of study",
+        "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-physical-education-programmes-of-study/national-curriculum-in-england-physical-education-programmes-of-study",
+        "from": "Department for Education",
+        "date": "2013-09-11"
+      },
+      {
+        "kind": "video",
+        "title": "Why you should learn how to swim.",
+        "url": "https://www.ted.com/talks/saji_valasseril_why_you_should_learn_how_to_swim",
+        "from": "TEDxThiruvananthapuram",
+        "date": "2017-10"
+      }
+    ]
+  },
+  "life-skills-2": {
+    "about": "Imagine reading about a country you’ve never heard of. You can stop to look up where it is. It’s harder to follow the story if you have to stop again at every name.",
+    "origin": "In 2011 researchers described what came to be called the Google effect.[3] People who expected to have access to facts later remembered less of the information itself and more about where to find it.[2]",
+    "agree": "I’d spend class time practicing how to check an answer against a reliable source. That will still help when I need a fact I never learned in school or one that has changed.",
+    "disagree": "You need some facts at your fingertips to notice when an answer looks wrong. And you can only spot a link between things if you can hold them in mind together.",
+    "facts": "Later attempts to repeat parts of the Google effect study had mixed results.[3] A 2025 review drew on 55 studies to test whether teaching people about a topic helped them understand it.[1] It helped them understand what they read, with no clear gain for listening.[1] Learning about a topic can involve much more than memorizing facts.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Content knowledge and comprehension: A meta-analytic review of correlational and causal associations",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41396531/",
+        "from": "PubMed",
+        "date": "2025-10"
+      },
+      {
+        "kind": "study",
+        "title": "Google effects on memory: cognitive consequences of having information at our fingertips",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21764755/",
+        "from": "Science",
+        "date": "2011-08-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Google effect",
+        "url": "https://en.wikipedia.org/wiki/Google_effect",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Feats of memory anyone can do",
+        "url": "https://www.ted.com/talks/joshua_foer_feats_of_memory_anyone_can_do",
+        "from": "TED",
+        "date": "2012-02"
+      }
+    ]
+  },
+  "life-skills-3": {
+    "about": "Good grades might get you through the door for an interview. What happens next may depend on whether people want to work with you every day.",
+    "origin": "In 1922 Emily Post published a book on etiquette that covered how to behave in business as well as in society, in politics and at home.[3]",
+    "agree": "I’d recommend the colleague who listens carefully, shares credit and treats everyone well. People who trust you will tell you about opportunities that never make it onto a job board.",
+    "disagree": "For a scholarship or a place in a demanding course, your grades might be all the people deciding ever see. Being courteous can’t make up for a missing qualification.",
+    "facts": "In a 2025 survey by the National Association of Colleges and Employers, 42% of employers who answered used grade averages to screen applicants.[1] In its 2026 survey, employers named teamwork and professionalism among the skills that mattered most for getting an interview.[2] Both involve more than good manners.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Employer Use of Skills-Based Hiring Practices Grows",
+        "url": "https://www.naceweb.org/job-market/trends-and-predictions/employer-use-of-skills-based-hiring-practices-grows",
+        "from": "NACE",
+        "date": "2026-01-12"
+      },
+      {
+        "kind": "data",
+        "title": "The Entry-Level Edge: What Employers Want to See on Student Resumes",
+        "url": "https://www.naceweb.org/talent-acquisition/trends-and-predictions/the-entry-level-edge-what-employers-want-to-see-on-student-resumes",
+        "from": "NACE",
+        "date": "2026-12-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "Etiquette in Society, in Business, in Politics, and at Home",
+        "url": "https://en.wikipedia.org/wiki/Etiquette_in_Society%2C_in_Business%2C_in_Politics%2C_and_at_Home",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Why being respectful to your coworkers is good for business",
+        "url": "https://www.ted.com/talks/christine_porath_why_being_respectful_to_your_coworkers_is_good_for_business",
+        "from": "TEDxUniversityofNevada",
+        "date": "2018-01"
+      },
+      {
+        "kind": "study",
+        "title": "The Growing Importance of Social Skills in the Labor Market",
+        "url": "https://www.nber.org/papers/w21473",
+        "from": "NBER",
+        "date": "2015-08"
+      }
+    ]
+  },
+  "life-skills-4": {
+    "about": "A child can read a whole book about a lonely character and still struggle to tell a friend how it feels to be left out. How much time should we spend learning each skill?",
+    "origin": "In his 1995 book Emotional Intelligence, Daniel Goleman argued that emotional skills matter as much for success as a person’s IQ and can be taught in school.[3]",
+    "agree": "Being able to say you’re hurt, scared or embarrassed gives someone a chance to help. Few things matter more for a friendship than talking through what went wrong.",
+    "disagree": "Reading lets you learn about almost anything on your own, including feelings. People who find it hard to put emotions into words can still express them in music, art or a hug.",
+    "facts": "In a 2025 study, 72 children aged 3 tried to match faces to stories.[1] Only the group that heard familiar names for feelings improved, compared with groups hearing made-up words or unrelated details.[1] A 2025 review linked broader lessons in social and emotional skills to gains in literacy too.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "How do emotion words impact children’s emotion learning?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38913759/",
+        "from": "Developmental Psychology",
+        "date": "2025-04"
+      },
+      {
+        "kind": "read",
+        "title": "Social and emotional learning",
+        "url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/social-and-emotional-learning",
+        "from": "Education Endowment Foundation",
+        "date": "2025-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Emotional Intelligence",
+        "url": "https://en.wikipedia.org/wiki/Emotional_Intelligence",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The gift and power of emotional courage",
+        "url": "https://www.ted.com/talks/susan_david_the_gift_and_power_of_emotional_courage",
+        "from": "TED",
+        "date": "2017-11"
+      }
+    ]
+  },
+  "life-skills-5": {
+    "about": "A gift for picking out a tune by ear could give a child a head start in music. What happens years later if another child has spent far more time practicing?",
+    "origin": "Malcolm Gladwell’s 2008 book Outliers made a case for the “10,000-hour rule”, the idea that it takes about that much of the right kind of practice to be world class.[3]",
+    "agree": "At the highest levels, hard work is the price of entry. When everyone else has put in years of effort too, an extraordinary ear or a natural turn of speed can decide who wins.",
+    "disagree": "A gift may get you through your first lessons with ease. The person who keeps finding mistakes and working on them can keep improving long after you’ve stopped.",
+    "facts": "A 2014 review found that practice aimed at improving specific skills explained 21% of the differences in musical performance and 18% in sports.[1] That leaves open how much of the rest comes down to talent. In a 2014 study of Swedish twins, the identical twin who practiced more had no clear edge on tests of rhythm, melody and pitch.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Deliberate practice and performance in music, games, sports, education, and professions: a meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24986855/",
+        "from": "PubMed",
+        "date": "2014-08"
+      },
+      {
+        "kind": "study",
+        "title": "Practice does not make perfect: no causal effect of music practice on music ability",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25079217/",
+        "from": "PubMed",
+        "date": "2014-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Outliers (book)",
+        "url": "https://en.wikipedia.org/wiki/Outliers_(book)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How to practice effectively...for just about anything",
+        "url": "https://www.ted.com/talks/annie_bosler_and_don_greene_how_to_practice_effectively_for_just_about_anything",
+        "from": "TED-Ed",
+        "date": "2017-02"
+      }
+    ]
+  },
+  "life-skills-6": {
+    "about": "A class can give everyone a turn at making soup. At home, a child can learn how much soup the whole family eats and how to stretch what’s left into another meal.",
+    "origin": "At meetings in Lake Placid in the US, educators settled on the name “home economics” in 1899 for the subject that brought household skills into the classroom.[3]",
+    "agree": "Children can help with real meals, using the tools, ingredients and money the family has. They can practice a little every day and learn the dishes that mean something to them.",
+    "disagree": "A parent working evenings can hardly give cooking lessons at dinner. A school kitchen gives every child a chance to try, including kids who rarely get to help at home.",
+    "facts": "In a 2020 study of Swiss adults, those who had helped cook more often as children scored higher on a measure of cooking skills.[1] A 2017 study of a cooking course in Vancouver schools found that 69% of students in the course reported improving at making a balanced meal on their own.[2] In the comparison group, 34% did.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Acquisition of Cooking Skills and Associations With Healthy Eating in Swiss Adults",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32088122/",
+        "from": "PubMed",
+        "date": "2020-05"
+      },
+      {
+        "kind": "study",
+        "title": "Influence of a School-Based Cooking Course on Students’ Food Preferences, Cooking Skills, and Confidence",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28145738/",
+        "from": "PubMed",
+        "date": "2017-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Home economics",
+        "url": "https://en.wikipedia.org/wiki/Home_economics",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Teach every child about food",
+        "url": "https://www.ted.com/talks/jamie_oliver_teach_every_child_about_food",
+        "from": "TED",
+        "date": "2010-02"
+      }
+    ]
+  },
+  "life-skills-7": {
+    "about": "A long stretch without progress could mean you’re close to a breakthrough or that it’s time to try something else. Either way, the time you put in is time you can’t spend on another goal.",
+    "origin": "Seth Godin’s 2007 book The Dip asked how to tell a temporary setback worth working through from a good reason to quit.[3]",
+    "agree": "Leaving a course you chose for the wrong reasons can take as much courage as finishing it. You get to put all that work into something you still want.",
+    "disagree": "It’s easy to come up with a good reason to quit on a bad day. Learning to keep a promise to yourself through the dull parts can be the difference between a dream and a skill.",
+    "facts": "A 2020 review found a small link between being able to let go of goals and having a better quality of life.[1] The link was stronger for taking up new goals.[1] In a 2025 study of 973 adults, making room for other goals was a common reason both to take a break and to stop for good.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Goal adjustment capacities and quality of life: A meta-analytic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31131441/",
+        "from": "PubMed",
+        "date": "2020-04"
+      },
+      {
+        "kind": "study",
+        "title": "To let go for now or for good? Goal shelving and goal disengagement across adulthood",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40338599/",
+        "from": "PubMed",
+        "date": "2025-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "The Dip (book)",
+        "url": "https://en.wikipedia.org/wiki/The_Dip_(book)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Grit: The power of passion and perseverance",
+        "url": "https://www.ted.com/talks/angela_lee_duckworth_grit_the_power_of_passion_and_perseverance",
+        "from": "TED",
+        "date": "2013-04"
+      },
+      {
+        "kind": "video",
+        "title": "Is it time to quit?",
+        "url": "https://www.ted.com/talks/emily_elliot_is_it_time_to_quit",
+        "from": "TEDxIroquoisRidgeHS",
+        "date": "2022-12"
+      }
+    ]
+  },
+  "life-skills-8": {
+    "about": "A customer wants a refund you aren’t allowed to give. How much could you learn from being the person behind the counter, even for a short time?",
+    "origin": "In 1905 a Boston Globe article described the approach of store owner Marshall Field with the words “the customer is always right.”[3]",
+    "agree": "Once you’ve handled a long line while the till keeps freezing, you may think twice before snapping at a cashier. You also get lots of practice staying calm when strangers are upset.",
+    "disagree": "You can learn patience by coaching kids or caring for someone at home. Taking a job where you have to smile through insults might teach you to put up with treatment you should challenge.",
+    "facts": "The US Bureau of Labor Statistics reported in 2026 that customer service representatives typically get 2 to 4 weeks of training on the job.[1] It lists listening and patience among the skills they need.[1] A 2019 review of 53 papers found that rudeness and verbal attacks from customers could harm workers’ well-being.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Customer Service Representatives",
+        "url": "https://www.bls.gov/ooh/Office-and-Administrative-Support/Customer-service-representatives.htm",
+        "from": "US Bureau of Labor Statistics",
+        "date": "2026-10-29"
+      },
+      {
+        "kind": "study",
+        "title": "The impact of customer incivility and verbal aggression on service providers: A systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30689593/",
+        "from": "PubMed",
+        "date": "2019-01-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "The customer is always right",
+        "url": "https://en.wikipedia.org/wiki/The_customer_is_always_right",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The secret ingredients of great hospitality",
+        "url": "https://www.ted.com/talks/will_guidara_the_secret_ingredients_of_great_hospitality",
+        "from": "TED",
+        "date": "2022-09"
+      }
+    ]
+  }
+}
