@@ -1,0 +1,260 @@
+{
+  "university-1": {
+    "about": "A student can spend years working toward a degree. An apprentice can spend those years on the job with an experienced tradesperson and take classes alongside the work.",
+    "origin": "An English law passed in 1563 generally required seven years as an apprentice before a person could practice a trade.[4]",
+    "agree": "A plumber has to understand how a system works, find the fault nobody can see and leave the water safe to drink. Getting that right takes both study and judgment.",
+    "disagree": "I respect a good plumber. I give special credit to someone who spends years learning to test an argument or investigate a question with no obvious practical reward.",
+    "facts": "In the US most plumbers learn through an apprenticeship lasting four or five years.[2] They study math, physics and chemistry as well as working for pay.[2] In a 2026 Ad Council and Ford survey, 33% of high school students expected respect for choosing a trade, compared with 50% for health care and 46% for technology.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Rethinking the Path to Success",
+        "url": "https://ad-council.brightspotcdn.com/e7/6e/a579ee4f48e1889c6bd4f5c45ec5/skilledtrades-executivesummary0927.pdf",
+        "from": "Ad Council Research Institute and Ford",
+        "date": "2026"
+      },
+      {
+        "kind": "data",
+        "title": "Plumbers, Pipefitters, and Steamfitters",
+        "url": "https://www.bls.gov/ooh/construction-and-extraction/plumbers-pipefitters-and-steamfitters.htm",
+        "from": "US Bureau of Labor Statistics",
+        "date": "2026-10-29"
+      },
+      {
+        "kind": "video",
+        "title": "Learning from dirty jobs",
+        "url": "https://www.ted.com/talks/mike_rowe_learning_from_dirty_jobs",
+        "from": "Mike Rowe",
+        "date": "2008-12"
+      },
+      {
+        "kind": "wiki",
+        "title": "Apprenticeships in the United Kingdom",
+        "url": "https://en.wikipedia.org/wiki/Apprenticeships_in_the_United_Kingdom",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "university-2": {
+    "about": "Free tuition leaves students with bills for food, books and a place to live. A government could pay tuition for everyone or put more money toward all those bills for students who need it.",
+    "origin": "In 2016 Chile made tuition free at a group of universities for students from the poorer half of the population.[2]",
+    "agree": "Once a student earns a place, the size of the family bank account should have nothing to do with taking it up. A simple promise of free tuition can reach a child years before they apply.",
+    "disagree": "A family that can afford tuition hardly needs help. I would spend that money on rent and groceries for students working night shifts to stay in school.",
+    "facts": "A 2023 study at ten Chilean universities compared students from low-income families getting free tuition with those whose scholarships and loans together covered tuition.[1] Students getting free tuition were less likely to stay through the first two years.[1] At the end of the third year they were more likely to stay.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The effects of free tuition on the persistence of university students in Chile",
+        "url": "https://www.equidadeneducacion.cl/wp-content/uploads/2023/07/TheEffectsofFreeTuitiononPersistenceInternationalJournalofEducationalDevelopmentJune2023.pdf",
+        "from": "Oscar Espinoza and colleagues",
+        "date": "2023-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Education in Chile",
+        "url": "https://en.wikipedia.org/wiki/Education_in_Chile",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "An ultra-low-cost college degree",
+        "url": "https://www.ted.com/talks/shai_reshef_an_ultra_low_cost_college_degree",
+        "from": "Shai Reshef",
+        "date": "2014-03"
+      }
+    ]
+  },
+  "university-3": {
+    "about": "A degree can help a graduate get hired even for work someone could learn on the job. That gives each applicant a reason to go to college even if the job itself stays the same.",
+    "origin": "Britain’s Labour government under Tony Blair set a goal of getting 50% into higher education by 2010, even as it brought in fees for university students.[3]",
+    "agree": "If employers ask for a degree to sort through applications, young people have to spend years and a small fortune just to get an interview. Give them more ways to prove themselves.",
+    "disagree": "A job in a graduate’s first year tells us little about the next forty. Learning to write clearly, question evidence and work with strangers can pay off across several careers.",
+    "facts": "In the third quarter of 2026, the New York Fed put US unemployment among recent graduates at 5.2%.[1] Among those working, 42.5% had jobs that usually require no degree.[1] Its 2025 study of longer-term earnings found college a good investment for a typical graduate but questioned the payoff for at least a quarter of graduates.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "The Labor Market for Recent College Graduates",
+        "url": "https://www.newyorkfed.org/research/college-labor-market",
+        "from": "Federal Reserve Bank of New York",
+        "date": "2026"
+      },
+      {
+        "kind": "study",
+        "title": "Is College Still Worth It?",
+        "url": "https://libertystreeteconomics.newyorkfed.org/2025/04/is-college-still-worth-it/",
+        "from": "Federal Reserve Bank of New York",
+        "date": "2025-04-16"
+      },
+      {
+        "kind": "wiki",
+        "title": "Higher Education Act 2004",
+        "url": "https://en.wikipedia.org/wiki/Higher_Education_Act_2004",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "university-4": {
+    "about": "Someone you meet over breakfast in the dining hall might turn into a study partner, a future colleague or the person who will sit with you in a hospital waiting room.",
+    "origin": "In 1950 psychologists at MIT studied how people who crossed paths more often were more likely to become friends.[3] Even living near the stairs could make a difference.[3]",
+    "agree": "The degree might get me into my first job. My friends know me well enough to tell me when to leave it, offer a couch while I start again and laugh about it with me later.",
+    "disagree": "I can find lasting friends on a team or at work. College is my chance to earn a qualification I might need every time I apply for a job in my field.",
+    "facts": "A 2020 study at a public university used dining cards to spot students who often ate together.[1] Having one of those friends in a class was linked to a gain of 0.12 grade points.[1] Sharing meals is an imperfect sign of friendship, and the study leaves open what the bond is worth after graduation.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Social networks and college performance: Evidence from dining data",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0272775720305495",
+        "from": "Economics of Education Review",
+        "date": "2020-12"
+      },
+      {
+        "kind": "video",
+        "title": "What makes a good life? Lessons from the longest study on happiness",
+        "url": "https://www.ted.com/talks/robert_waldinger_what_makes_a_good_life_lessons_from_the_longest_study_on_happiness",
+        "from": "Robert Waldinger",
+        "date": "2015-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Propinquity",
+        "url": "https://en.wikipedia.org/wiki/Propinquity",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "university-5": {
+    "about": "An economics professor can explain a tax cut, argue that it was a mistake or say which party deserves your vote. It gets harder to disagree when that person also grades your work.",
+    "origin": "In 1940 US professors and colleges agreed on principles for academic freedom.[2] Teachers should be free to discuss their subjects and wary of bringing in unrelated disputes.[2]",
+    "agree": "I want to work out my views without wondering whether I need to echo the professor to get a good grade. Let students make the case for each side.",
+    "disagree": "I’d like to know where my professor stands. I can spot what might be missing from a reading list more easily if I know what its author believes.",
+    "facts": "In 2021 researchers reported experiments at two public universities.[1] Students found moderately political professors about as appealing as those who kept politics out.[1] When a professor seemed to hold especially strong views, students on the other side liked the class much less.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Political Professors and the Perception of Bias in the College Classroom",
+        "url": "https://www.cambridge.org/core/journals/ps-political-science-and-politics/article/abs/political-professors-and-the-perception-of-bias-in-the-college-classroom/1DE9990DF042B35894771F9967B3BC3E",
+        "from": "PS: Political Science & Politics",
+        "date": "2021-06-15"
+      },
+      {
+        "kind": "read",
+        "title": "1940 Statement of Principles on Academic Freedom and Tenure with 1970 Interpretive Comments",
+        "url": "https://www.aaup.org/sites/default/files/1940%20Statement.pdf",
+        "from": "AAUP",
+        "date": "1970"
+      },
+      {
+        "kind": "wiki",
+        "title": "Academic freedom",
+        "url": "https://en.wikipedia.org/wiki/Academic_freedom",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "university-6": {
+    "about": "An admissions office can look at what it took to earn a grade. It might offer a place to someone with lower marks who worked evenings or went to a school with fewer classes.",
+    "origin": "Some US colleges have given children of former students an advantage in admissions since the 1920s.[3] A different practice, called contextual admissions in Britain, lets colleges weigh what shaped an applicant’s grades.[2]",
+    "agree": "Someone who did well without a tutor, a quiet room or much time to study might fly once they get those things. A small boost can help find talented students a score alone would miss.",
+    "disagree": "Income misses plenty of hardship. I’d rather give students help with preparation and fees, then let everyone compete for the last place on terms they know in advance.",
+    "facts": "A 2023 study of 12 selective US colleges found that high-income applicants were more than twice as likely to get in as low- or middle-income applicants with similar test scores.[1] Preferences for athletes and children of graduates helped explain the gap, along with ratings for things beyond schoolwork.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Diversifying Society’s Leaders? The Determinants and Consequences of Admission to Highly Selective Colleges",
+        "url": "https://opportunityinsights.org/wp-content/uploads/2023/07/CollegeAdmissions_Nontech.pdf",
+        "from": "Opportunity Insights",
+        "date": "2023-10"
+      },
+      {
+        "kind": "read",
+        "title": "Contextual admissions",
+        "url": "https://www.ucas.com/applying/applying-university/individual-needs/contextual-admissions",
+        "from": "UCAS"
+      },
+      {
+        "kind": "wiki",
+        "title": "Legacy preferences",
+        "url": "https://en.wikipedia.org/wiki/Legacy_preferences",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The tyranny of merit",
+        "url": "https://www.ted.com/talks/michael_sandel_the_tyranny_of_merit",
+        "from": "Michael Sandel",
+        "date": "2020-05"
+      }
+    ]
+  },
+  "university-7": {
+    "about": "A college major is the subject you spend most time studying. The typical pay of its graduates tells you little about how much you will like the work or whether you will finish the course.",
+    "origin": "An 1877 course catalog at Johns Hopkins University used the word “major” for a main field of study.[3] It generally meant two years of study, twice as long as a minor.[3]",
+    "agree": "Earning enough to cover rent and help my family would give me peace of mind every day. I can still play music in the evenings without having to sell a ticket.",
+    "disagree": "I’ll put in the long hours it takes to get really good at something I love. The typical salary in another field does me little good if I quit halfway through.",
+    "facts": "In a 2025 US analysis, the New York Fed estimated higher returns for engineering than for fine arts, assuming the same college costs.[1] A 2012 review of 60 studies linked interest to performance and persistence at work and in school.[2] The fit between a person and their surroundings predicted performance better than interest alone.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "When College Might Not Be Worth It?",
+        "url": "https://libertystreeteconomics.newyorkfed.org/2025/04/when-college-might-not-be-worth-it/",
+        "from": "Federal Reserve Bank of New York",
+        "date": "2025-04-16"
+      },
+      {
+        "kind": "study",
+        "title": "Vocational Interests and Performance: A Quantitative Summary of Over 60 Years of Research",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26168474/",
+        "from": "PubMed",
+        "date": "2012-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Academic major",
+        "url": "https://en.wikipedia.org/wiki/Academic_major",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The perils of following your career passion",
+        "url": "https://www.ted.com/talks/worklife_with_adam_grant_the_perils_of_following_your_career_passion",
+        "from": "Adam Grant",
+        "date": "2019-03"
+      }
+    ]
+  },
+  "university-8": {
+    "about": "Starting college later in life might mean sitting in on a history class, taking exams for a degree or training for another line of work. The reasons for going shape what counts as time well spent.",
+    "origin": "In 1973 Pierre Vellas started the University of the Third Age in Toulouse, France.[3] The idea of a place for older learners spread to other countries.[3]",
+    "agree": "After years of reading about history on my own, I’d love a room full of people ready to argue about it with me. I can bring a few decades of experience to the discussion.",
+    "disagree": "I’d think twice about spending savings on tuition or letting exams set my schedule again. I could join a reading group and still be free to help with the grandchildren.",
+    "facts": "A 2021 study offered 485 adults the chance to study at a university for free.[1] Their median age was 60.[1] Over seven years those who studied did a little better on thinking tests than the comparison group, especially on language and memory.[1] The groups may also have differed in ways that affected who took up the offer.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Studying at university in later life slows cognitive decline: A long-term prospective study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34522765/",
+        "from": "PubMed",
+        "date": "2021-09-08"
+      },
+      {
+        "kind": "read",
+        "title": "Senior Citizen Waiver Program",
+        "url": "https://sfs.virginia.edu/tuition-billing/billing-payment/view-and-pay-your-bill/senior-citizen-waiver-program",
+        "from": "University of Virginia"
+      },
+      {
+        "kind": "wiki",
+        "title": "University of the Third Age",
+        "url": "https://en.wikipedia.org/wiki/University_of_the_Third_Age",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Returning to school mid-career? Here’s what you need to know",
+        "url": "https://www.ted.com/talks/candice_neveu_returning_to_school_mid_career_here_s_what_you_need_to_know",
+        "from": "Candice Neveu",
+        "date": "2023-02"
+      }
+    ]
+  }
+}
