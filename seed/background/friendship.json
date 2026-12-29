@@ -365,5 +365,72 @@
         "date": "2026-09-23"
       }
     ]
+  },
+  "friendship-12": {
+    "about": "Two friends have been having sex without becoming a couple. They decide to stop. A break could mean a few weeks apart before they go back to seeing each other as friends.",
+    "origin": "A study published online in 2007 found that people liked the trust and comfort of sex with a friend.[2] A common worry was that one friend would end up wanting a romantic relationship while the other didn’t.[2]",
+    "agree": "A pause would give us room to notice whether either of us hoped for more. I’d like to be able to hug my friend again without wondering if we were about to start over.",
+    "disagree": "Going back to familiar things like a walk or a movie could remind us why we were friends. If we both want that, a sudden silence might feel like a second loss.",
+    "facts": "In a 2013 study of 308 students at a US university, 81.5% stayed friends after they stopped having sex.[1] About half felt as close as before they became physically intimate or closer.[1] In a separate 2020 study, 59% of those who wanted to go back to friendship did so.[3] Neither study tested the effect of taking time apart.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Friendship After a Friends with Benefits Relationship: Deception, Psychological Functioning, and Social Connectedness",
+        "url": "https://fincham.info/papers/2013-friends%20after%20fwb-asb.pdf",
+        "from": "Archives of Sexual Behavior",
+        "date": "2013-08-24"
+      },
+      {
+        "kind": "study",
+        "title": "Negotiating a friends with benefits relationship",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17851750/",
+        "from": "PubMed",
+        "date": "2007-09-13"
+      },
+      {
+        "kind": "study",
+        "title": "A longitudinal study of friends with benefits relationships",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1111/pere.12307",
+        "from": "Personal Relationships",
+        "date": "2020-02-20"
+      }
+    ]
+  },
+  "friendship-13": {
+    "about": "You tell a friend you’re worried about work. Before you can finish, they’re telling you about their boss. It keeps happening. You could name the pattern or try steering the conversation back each time.",
+    "origin": "In 2025, researchers described a habit they called “boomerasking.”[2] Someone asks about your weekend, listens just long enough for you to answer and then launches into the story of theirs.[2]",
+    "agree": "My friend might think trading stories is a way to connect. I’d rather give them a chance to understand why I feel unheard than let my frustration turn into distance.",
+    "disagree": "Calling it a habit might make my friend second-guess everything they say. I’d ask for a few minutes to finish my story and see how they respond before making it a bigger issue.",
+    "facts": "In a December 2024 US survey, YouGov reported that 46% would tell a close friend they were too focused on themselves in conversation and 46% would keep quiet.[1] In experiments reported in 2022, people often wanted more feedback than others thought they did.[3] That leaves open how a friend would react to this particular criticism.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Would you tell your friend if they have bad body odor or bad breath? Here’s what Americans say",
+        "url": "https://yougov.com/en-us/articles/51508-would-you-tell-your-friend-bad-body-odor-bad-breath-what-americans-say-poll",
+        "from": "YouGov",
+        "date": "2025-01-31"
+      },
+      {
+        "kind": "study",
+        "title": "Boomerasking: Answering your own questions",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39786839/",
+        "from": "PubMed",
+        "date": "2025-01-09"
+      },
+      {
+        "kind": "read",
+        "title": "People underestimate others’ desire for constructive feedback",
+        "url": "https://www.apa.org/news/press/releases/2022/03/constructive-criticism",
+        "from": "American Psychological Association",
+        "date": "2022-03-24"
+      },
+      {
+        "kind": "data",
+        "title": "YouGov Survey: Telling a Friend",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/Telling_a_Friend_poll_results.pdf",
+        "from": "YouGov",
+        "date": "2024-12-15"
+      }
+    ]
   }
 }

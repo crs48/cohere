@@ -235,5 +235,108 @@
         "from": "Wikipedia"
       }
     ]
+  },
+  "travel-9": {
+    "about": "Imagine you’ve paid for a trip together. There’s a roomy seat up front and a regular one farther back. You have to choose who gets which seat before you board.",
+    "origin": "In 2023, Condé Nast Traveler’s editors debated whether they’d accept a free upgrade if it meant leaving their travel companion in economy.[2]",
+    "agree": "I’ve already given my partner the flight. If I saved enough for an extra treat for myself, I’d like to enjoy it. We’ll still have the whole trip together.",
+    "disagree": "I’d have a hard time enjoying the extra space knowing my partner was cramped in the back. Giving them the better seat would be my favorite part of the gift.",
+    "facts": "In 2023, YouGov asked 10,934 US adults to imagine buying both tickets for themselves and a partner.[1] Asked which ticket they would keep, 34% picked first class and 48% picked economy.[1] Another 18% were unsure.[1] Choosing two seats together wasn’t an option.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "One plane ticket is in first class and the other in economy. Which would you take for yourself?",
+        "url": "https://yougov.com/en-us/daily-results/20230523-968bc-1",
+        "from": "YouGov",
+        "date": "2023-05-23"
+      },
+      {
+        "kind": "opinion",
+        "title": "Would You Leave Your Partner in Economy for a Free Upgrade?",
+        "url": "https://www.cntraveler.com/story/would-you-leave-your-partner-in-economy-for-a-free-upgrade",
+        "from": "Condé Nast Traveler",
+        "date": "2023-05-10"
+      },
+      {
+        "kind": "data",
+        "title": "Most American travelers would switch their airplane seats if asked, but the reason matters",
+        "url": "https://yougov.com/en-us/articles/49279-most-american-travelers-would-switch-their-airplane-seats-if-asked-but-the-reason-matters",
+        "from": "YouGov",
+        "date": "2024-04-30"
+      }
+    ]
+  },
+  "travel-10": {
+    "about": "Friends planning a weekend away can all afford the train. The hotel some of them love would cost another friend the entire budget for the trip. Even choosing where to eat could leave someone out.",
+    "origin": "In 2017, Condé Nast Traveler asked money advisers how friends with different budgets could travel together.[2] Their ideas included offering activities at different prices and spending part of the day apart.[2]",
+    "agree": "If we want everyone there, we should pick a trip everyone can afford. Nobody should have to ask for help or spend the weekend making excuses to skip dinner.",
+    "disagree": "Let’s agree on the things we’ll do together and leave room for extras. I’d happily pay more for a nicer room, or help cover a friend’s share if they’d welcome it.",
+    "facts": "In a 2026 CardRates survey of 1,001 US adults ages 18 to 61, 15% chose to plan around the lowest budget.[1] Another 42% favored splitting shared costs evenly and paying for extras separately, 31% an equal split of everything and 12% help from higher earners.[1] The survey used the answers as they came in, without adjusting them to reflect the wider population.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Vacation Drama: 1 in 5 Say Unequal Travel Budgets Have Damaged a Friendship",
+        "url": "https://www.cardrates.com/studies/group-travel-survey/",
+        "from": "CardRates",
+        "date": "2026-11-19"
+      },
+      {
+        "kind": "read",
+        "title": "How to Plan a Trip for Different Budgets",
+        "url": "https://www.cntraveler.com/story/how-to-plan-a-trip-for-different-budgets",
+        "from": "Condé Nast Traveler",
+        "date": "2017-08-23"
+      },
+      {
+        "kind": "video",
+        "title": "How To Group Travel Like A Pro | NerdWallet",
+        "url": "https://www.youtube.com/watch?v=vCv-xmPIEg0",
+        "from": "NerdWallet",
+        "date": "2024-01-09"
+      },
+      {
+        "kind": "read",
+        "title": "Women Who Travel Podcast: How to Travel With Friends, According to Nicole Byer and Sasheer Zamata",
+        "url": "https://www.cntraveler.com/story/women-who-travel-nicole-byer-sasheer-zamata",
+        "from": "Condé Nast Traveler",
+        "date": "2023-07-06"
+      }
+    ]
+  },
+  "travel-11": {
+    "about": "When the person in front leans back, the space between your face and their seat shrinks. On a daytime flight, one person may want to nap while the other tries to work.",
+    "origin": "In 2014, a passenger on a US flight used a device called a Knee Defender to stop the seat ahead from reclining.[3] The dispute led the pilot to divert the flight to Chicago.[3]",
+    "agree": "I paid for a seat that reclines. A small change of angle can make a long flight bearable, even when the sun is out.",
+    "disagree": "The person behind me paid for their space too. A little more comfort for me could mean they can’t open their laptop or eat easily.",
+    "facts": "In a 2024 YouGov poll in Britain, 31% thought reclining on a daytime flight was acceptable, 48% found it unacceptable and 20% were unsure.[1] In 2014, 27% of Britons said it was acceptable by day and 53% disagreed.[2] On overnight flights, 72% of Britons in that earlier poll found reclining acceptable.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Is it acceptable or unacceptable for a person to recline their seat during a daytime flight?",
+        "url": "https://yougov.com/en-gb/daily-results/20240202-08a53-2",
+        "from": "YouGov",
+        "date": "2024-02-02"
+      },
+      {
+        "kind": "data",
+        "title": "British people object to reclining plane seats",
+        "url": "https://yougov.com/en-gb/articles/10256-British-people-object-reclining-plane-seats",
+        "from": "YouGov",
+        "date": "2014-09-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Knee Defender",
+        "url": "https://en.wikipedia.org/wiki/Knee_Defender",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "In-flight drama: Where Americans sit on airline etiquette",
+        "url": "https://yougov.com/en-us/articles/49673-in-flight-drama-where-americans-sit-on-airline-etiquette",
+        "from": "YouGov",
+        "date": "2024-06-10"
+      }
+    ]
   }
 }

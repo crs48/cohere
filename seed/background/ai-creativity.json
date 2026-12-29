@@ -430,5 +430,41 @@
         "date": "2024-07-12"
       }
     ]
+  },
+  "ai-creativity-9": {
+    "about": "Imagine that you gave a chatbot stories about your life together. It turned them into the promises you read at the wedding. Your partner assumes you found the words yourself.",
+    "origin": "Some English wedding vows go back to medieval church books.[3] In 2026, Sarah Newman suggested a test for personal vows in an Associated Press story.[1] Would you feel comfortable telling your partner that AI helped you write them?[1]",
+    "agree": "I’d want to know who found the words I’ll remember every time I think of our wedding. If I found out years later I’d feel misled.",
+    "disagree": "People borrow vows from poems and traditions all the time. I chose the promises, I meant them, and I’m the one who has to keep them.",
+    "facts": "In 2026, AI company Use.AI surveyed 7,400 adults in relationships in Europe and the Americas.[4] When AI did much of the writing, 61% said the writer should tell their partner.[4] When AI only helped tidy the wording or structure, 40% said there was no need to mention it.[4] The company didn’t report the full split on either question.[4]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Is it OK to have AI text your boyfriend? When using a chatbot for personal messages crosses a line",
+        "url": "https://www.ap.org/news-highlights/spotlights/2026/is-it-ok-to-have-ai-text-your-boyfriend-when-using-a-chatbot-for-personal-messages-crosses-a-line/",
+        "from": "Associated Press",
+        "date": "2026-11-17"
+      },
+      {
+        "kind": "data",
+        "title": "2027 Wedding Trends: Zola’s State of AI in Weddings Report",
+        "url": "https://www.zola.com/expert-advice/2027-wedding-trends-zolas-state-of-ai-in-weddings-report",
+        "from": "Zola",
+        "date": "2026-12-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "Marriage vows",
+        "url": "https://en.wikipedia.org/wiki/Marriage_vows",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Most people prefer awkward wedding vows to ones largely written by AI",
+        "url": "https://cooperative-agency.prowly.com/469234-most-people-prefer-awkward-wedding-vows-to-ones-largely-written-by-ai",
+        "from": "Use.AI",
+        "date": "2026-08-26"
+      }
+    ]
   }
 }

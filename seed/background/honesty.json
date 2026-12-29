@@ -364,5 +364,35 @@
         "from": "Wikipedia"
       }
     ]
+  },
+  "honesty-12": {
+    "about": "Your friend has just introduced you to someone you once slept with. There was no overlap between the relationships. You have to decide what to share about a past that belongs to someone else too.",
+    "origin": "A study published in 2011 asked people what they avoided discussing with a partner.[3] Reasons for leaving out past sexual experiences included wanting to leave the past alone and worrying that talking about it might hurt the relationship.[3]",
+    "agree": "I’d hate for my friend to be the last to know. A quiet word from me could spare them a surprise in a crowded room and give them a chance to ask what it means for us.",
+    "disagree": "I can be a loyal friend and still respect someone else’s privacy. I’d let the person they’re dating decide what to share about their own sex life.",
+    "facts": "In a 2016 US poll, YouGov asked whether people would tell a close friend they’d had sex with the friend’s partner before the relationship began.[1][2] Of 987 respondents, 27% said they would, 52% said they wouldn’t and 21% were unsure.[2] The poll didn’t specify whether the couple had already met at the time.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Most shy away from telling awkward truths",
+        "url": "https://yougov.com/en-us/articles/17101-most-shy-away-awkward-truths",
+        "from": "YouGov",
+        "date": "2016-11-30"
+      },
+      {
+        "kind": "data",
+        "title": "Tell Your Friend – You’ve had sex with their partner prior to their relationship",
+        "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/tabs_OP_Tell_Your_Friends_20161027.pdf",
+        "from": "YouGov",
+        "date": "2016-10-27"
+      },
+      {
+        "kind": "study",
+        "title": "“Let’s (not) talk about that”: bridging the past sexual experiences taboo to build healthy romantic relationships",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20432132/",
+        "from": "PubMed",
+        "date": "2011-07"
+      }
+    ]
   }
 }

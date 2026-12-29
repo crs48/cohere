@@ -338,5 +338,70 @@
         "from": "United Nations"
       }
     ]
+  },
+  "birth-rates-9": {
+    "about": "A clinic offers money to someone who donates eggs or sperm to help another person have a child. That money could cover expenses or it could also pay for time and discomfort.",
+    "origin": "In 2021, the American Society for Reproductive Medicine backed paying egg donors for their time and discomfort.[2] It advised against paying more for more eggs or for eggs judged to be better.[2]",
+    "agree": "I could help someone become a parent. Getting paid would make it easier to take time off work for clinic visits.",
+    "disagree": "I’d wonder about the child and what they might want from me one day. A payment wouldn’t settle how I feel about that connection.",
+    "facts": "In a 2022 US YouGov poll, 39% had never donated for money but would consider it, and 40% would not.[1] Another 5% already had and 16% were unsure.[1] The question assumed people could donate and grouped eggs and sperm together.[1] Giving eggs takes more time and involves more steps.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Should people who were conceived by donated sperm or egg be allowed to learn who the donors were?",
+        "url": "https://yougov.com/en-us/articles/43368-should-people-who-were-conceived-donated-sperm-or-",
+        "from": "YouGov",
+        "date": "2022-08-08"
+      },
+      {
+        "kind": "read",
+        "title": "Financial compensation of oocyte donors: an Ethics Committee opinion (2021)",
+        "url": "https://www.asrm.org/practice-guidance/ethics-opinions/financial-compensation-of-oocyte-donors-an-ethics-committee-opinion/",
+        "from": "ASRM",
+        "date": "2021"
+      },
+      {
+        "kind": "read",
+        "title": "Donating your sperm",
+        "url": "https://www.hfea.gov.uk/donation/donors/donating-your-sperm/",
+        "from": "HFEA"
+      }
+    ]
+  },
+  "birth-rates-10": {
+    "about": "Imagine that a woman carries a pregnancy for someone else. They cover her travel, medical bills and lost pay. Should she also earn a fee for carrying the baby?",
+    "origin": "In 2023, two British law commissions proposed covering expenses and lost earnings while ruling out a fee for carrying a child.[1] The same year, a US medical society said a fee could be fair.[2]",
+    "agree": "Carrying a pregnancy for someone else takes months of work. Covering bills alone leaves that work unpaid, especially for someone without a paid job.",
+    "disagree": "A large fee could make it hard to turn down a pregnancy when money is tight. Covering costs lets someone help without losing income.",
+    "facts": "The American Society for Reproductive Medicine considered pregnancies where the woman carrying the baby supplies no egg.[2] It backed her right to make her own medical decisions.[2] In a 2014 British YouGov poll, 54% supported making payment legal and 26% opposed it.[3] The poll left the amount open.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Surrogacy",
+        "url": "https://lawcom.gov.uk/project/surrogacy/",
+        "from": "Law Commission",
+        "date": "2023-03-29"
+      },
+      {
+        "kind": "read",
+        "title": "Consideration of the gestational carrier: an Ethics Committee opinion (2023)",
+        "url": "https://www.asrm.org/practice-guidance/ethics-opinions/consideration-of-the-gestational-carrier-an-ethics-committee-opinion-2023/",
+        "from": "ASRM",
+        "date": "2023"
+      },
+      {
+        "kind": "data",
+        "title": "British public: legalise paid surrogacy",
+        "url": "https://yougov.com/en-gb/articles/10059-british-public-legalise-commercial-surrogacies",
+        "from": "YouGov",
+        "date": "2014-08-08"
+      },
+      {
+        "kind": "wiki",
+        "title": "Surrogacy",
+        "url": "https://en.wikipedia.org/wiki/Surrogacy",
+        "from": "Wikipedia"
+      }
+    ]
   }
 }

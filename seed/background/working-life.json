@@ -971,5 +971,35 @@
         "date": "2024"
       }
     ]
+  },
+  "working-life-19": {
+    "about": "You make the final choice. Both applicants can do the job. One has a stronger record, but you’ve seen the other keep promises and handle setbacks for years.",
+    "origin": "In a 2012 study in Kolkata, India, researchers asked people to recommend someone for paid work.[2] Some knew who would do well, but they also had reasons to recommend less qualified people.[2]",
+    "agree": "When everything goes wrong on a Friday afternoon, I know my friend will stick around and help. That’s worth more to me than an extra year of experience.",
+    "disagree": "The stranger earned the job. If everyone I hire has to beat a friend by a wide margin, talented people outside my circle may never get a chance.",
+    "facts": "In a 2026 YouGov poll of 1,100 US adult citizens, 64% said a hiring manager should choose the better-qualified stranger and 16% picked the qualified friend or relative.[1] People were more open to helping someone get a job through personal contacts.[1] On that question, 42% saw it as good, 17% as bad and 33% as neither.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Is it wrong to help a relative get a job? Most Americans don’t think so",
+        "url": "https://yougov.com/en-us/articles/55415-is-it-wrong-to-help-a-relative-get-a-job-most-americans-dont-think-so",
+        "from": "YouGov",
+        "date": "2026-08-20"
+      },
+      {
+        "kind": "study",
+        "title": "Who Gets the Job Referral? Evidence from a Social Networks Experiment",
+        "url": "https://swlb1.aeaweb.org/articles?id=10.1257/aer.102.7.3574",
+        "from": "American Economic Review",
+        "date": "2012-12"
+      },
+      {
+        "kind": "study",
+        "title": "Connections, Referrals, and Hiring Outcomes: Evidence from an Egyptian Establishment Survey",
+        "url": "https://digitalcommons.memphis.edu/facpubs/18997/",
+        "from": "University of Memphis",
+        "date": "2022"
+      }
+    ]
   }
 }

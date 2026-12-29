@@ -287,5 +287,152 @@
         "date": "2026-12"
       }
     ]
+  },
+  "family-10": {
+    "about": "A grown child loses a job just as the lease runs out. Their parents have room, but nobody knows whether a stay of a few weeks will turn into years.",
+    "origin": "A 2024 Pew report on the path to adulthood in the US looked at how sharing a home affects both generations.[3] Most young adults living with parents said it helped them financially, while most parents living with a young adult child said it made no difference to their own finances.[3]",
+    "agree": "An empty room could save my kid from a debt that takes years to pay off. We can work out house rules and a plan for moving out once they’re back on their feet.",
+    "disagree": "I’d help them look for a cheaper place. After years of raising children, I’d like to have some privacy and be able to make plans for my home again.",
+    "facts": "In June 2026, YouGov asked 1,939 British adults about parents able to house a grown child who couldn’t afford to live elsewhere.[2] Of those asked, 39% saw a duty, 52% left it up to the parents and 9% were unsure.[2] Among people aged 18 to 24, 56% saw a duty, compared with 35% of those aged 55 and older.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Section six: what do we owe our family?",
+        "url": "https://yougov.com/en-gb/articles/55128-section-six-what-do-we-owe-our-family",
+        "from": "YouGov",
+        "date": "2026-07-09"
+      },
+      {
+        "kind": "data",
+        "title": "Big Surveys: Family",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/Big_Surveys_Family.pdf",
+        "from": "YouGov",
+        "date": "2026-06"
+      },
+      {
+        "kind": "data",
+        "title": "Parents, Young Adult Children and the Transition to Adulthood",
+        "url": "https://www.pewresearch.org/socialtrends/2024/01/25/parents-young-adult-children-and-the-transition-to-adulthood/",
+        "from": "Pew Research Center",
+        "date": "2024-01-25"
+      },
+      {
+        "kind": "video",
+        "title": "Rising number of young adults living with parents",
+        "url": "https://www.youtube.com/watch?v=iIUIoYmK5a4",
+        "from": "Good Morning America",
+        "date": "2026-10-15"
+      }
+    ]
+  },
+  "family-11": {
+    "about": "A rent increase puts a parent’s apartment out of reach. Their grown child has a guest room. An invitation to move in would change daily life for everyone who already lives there.",
+    "origin": "In a 2022 US report, Pew looked at why parents and grown children shared a home.[3] Parents were about as likely as their grown children to name money as a major reason.[3]",
+    "agree": "My parents gave me a place to live for years. If I have room, I owe them the security of knowing they’ll always have a home with me.",
+    "disagree": "I share my home with a partner and children. They deserve a say in who moves in. I can help my parents with rent without making that choice for the whole household.",
+    "facts": "In June 2026, YouGov asked British adults about taking in parents who couldn’t afford to live elsewhere.[2] Asked about grown children able to help, 30% saw a duty, 59% said it was a personal choice and 10% were unsure.[2] Younger people were more likely to see a duty, at 50% of those aged 18 to 24 and 25% of those aged 55 and older.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Section six: what do we owe our family?",
+        "url": "https://yougov.com/en-gb/articles/55128-section-six-what-do-we-owe-our-family",
+        "from": "YouGov",
+        "date": "2026-07-09"
+      },
+      {
+        "kind": "data",
+        "title": "Big Surveys: Family",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/Big_Surveys_Family.pdf",
+        "from": "YouGov",
+        "date": "2026-06"
+      },
+      {
+        "kind": "data",
+        "title": "Financial Issues Top the List of Reasons U.S. Adults Live in Multigenerational Homes",
+        "url": "https://www.pewresearch.org/social-trends/2022/03/24/financial-issues-top-the-list-of-reasons-u-s-adults-live-in-multigenerational-homes/",
+        "from": "Pew Research Center",
+        "date": "2022-03-24"
+      },
+      {
+        "kind": "video",
+        "title": "Family saves money with 4 generations living together",
+        "url": "https://www.youtube.com/watch?v=lruhdKPqUFo",
+        "from": "Good Morning America",
+        "date": "2025-04-15"
+      }
+    ]
+  },
+  "family-12": {
+    "about": "Imagine a relative has learned something about your parentage that could change the family tree you grew up with. You can want that information without wanting to meet anyone.",
+    "origin": "A search for relatives with a home DNA test can reveal an unexpected parent.[3] In a 2026 study, experts questioned how well testing companies prepare people for that possibility.[3]",
+    "agree": "I’d want to know where I came from and whether I have siblings out there. Learning that would take nothing away from the dad who raised me.",
+    "disagree": "I know who my dad is. I’d rather keep my memories of growing up than spend years wondering who knew the truth and why nobody told me.",
+    "facts": "In 2019, YouGov asked 3,941 British adults if they’d want to know they had a different biological father than they thought.[1] Of those asked, 56% would, 21% wouldn’t and 23% were unsure.[1] A 2024 study of 646 people who had made unexpected discoveries about a parent through DNA matching found mixed experiences.[2] Some formed new family ties, while others faced rejection.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "If you had a different biological father from the person you believe is your father, would you … want to know?",
+        "url": "https://yougov.com/en-gb/daily-results/20190603-f3657-3",
+        "from": "YouGov",
+        "date": "2019-06-03"
+      },
+      {
+        "kind": "study",
+        "title": "Experiences and recommendations of individuals making NPE discoveries through genetic genealogy databases",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39001707/",
+        "from": "Genetics in Medicine",
+        "date": "2024-07-10"
+      },
+      {
+        "kind": "study",
+        "title": "Exploring experts’ views on “Not Parent Expected” discoveries via direct-to-consumer DNA ancestry testing",
+        "url": "https://link.springer.com/article/10.1186/s12910-026-01494-4",
+        "from": "BMC Medical Ethics",
+        "date": "2026-05-25"
+      },
+      {
+        "kind": "video",
+        "title": "Discovering unknown family through DNA tests",
+        "url": "https://www.youtube.com/watch?v=6MvnQPP6I20",
+        "from": "CBS Sunday Morning",
+        "date": "2020-01-05"
+      }
+    ]
+  },
+  "family-13": {
+    "about": "A donor’s medical history can be shared while keeping their name private.[1] Knowing a name gives someone the option of looking for the donor. Whether to meet is a separate choice.",
+    "origin": "The UK changed its rules for donations made at licensed clinics from April 1, 2005.[1] In October 2023, the first people covered by the change turned 18 and could ask for their donor’s full name.[1]",
+    "agree": "The adults involved got to choose the terms before I was born. Once I’m grown, I should be able to decide how much of my own family history to explore.",
+    "disagree": "A donor might be happy to share a medical history and still want privacy for their family. I’d release a name only if both people wanted that.",
+    "facts": "In a 2022 US poll by YouGov, 55% favored a legal right to learn the donor’s identity at 18, 24% opposed it and 22% were unsure.[2] In Britain in 2023, YouGov asked whose wishes should come first, including embryo donations in the question.[3] Donor privacy came first for 35%, the child’s wish to know for 26%, and 38% were unsure.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Rules around releasing donor information",
+        "url": "https://www.hfea.gov.uk/donation/donors/rules-around-releasing-donor-information",
+        "from": "HFEA"
+      },
+      {
+        "kind": "data",
+        "title": "Should people who were conceived by donated sperm or egg be allowed to learn who the donors were?",
+        "url": "https://yougov.com/en-us/articles/43368-should-people-who-were-conceived-donated-sperm-or-",
+        "from": "YouGov",
+        "date": "2022-08-08"
+      },
+      {
+        "kind": "data",
+        "title": "When it comes to sperm/egg/embryo donation, whose desire do you think is more important to prioritise?",
+        "url": "https://yougov.com/en-gb/daily-results/20230929-6ef24-1",
+        "from": "YouGov",
+        "date": "2023-09-29"
+      },
+      {
+        "kind": "video",
+        "title": "People can find sperm donors under new law - BBC News",
+        "url": "https://www.youtube.com/watch?v=SOcD9kqT4XU",
+        "from": "BBC News",
+        "date": "2023-10-14"
+      }
+    ]
   }
 }

@@ -1,0 +1,277 @@
+{
+  "intimacy-1": {
+    "about": "Your partner and their ex still call each other with good news and meet for coffee. They’re open with you about it, and neither wants to get back together.",
+    "origin": "Why keep a friendship after a breakup? In 2017, researchers found several reasons, from the comfort of a familiar face and shared practical needs to a wish to rekindle the romance.[2]",
+    "agree": "They liked each other for good reasons. I’d be glad they could keep the friendship, and it would tell me something good about how my partner handles a breakup.",
+    "disagree": "They have inside jokes and memories I’ll never share. Even if I trust them both, I’d wonder who my partner turns to when something goes wrong between us.",
+    "facts": "In a 2022 YouGov poll in Britain, 40% of adults said they’d feel comfortable with a partner being friends with an ex and 44% uncomfortable.[1] When asked about a partner being best friends with an ex, 21% felt comfortable and 61% uncomfortable.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Can you stay friends with your ex?",
+        "url": "https://yougov.com/en-gb/articles/41077-can-you-stay-friends-your-ex",
+        "from": "YouGov",
+        "date": "2022-02-21"
+      },
+      {
+        "kind": "study",
+        "title": "Staying friends with ex-romantic partners: Predictors, reasons, and outcomes",
+        "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/pere.12197",
+        "from": "Personal Relationships",
+        "date": "2017-06-30"
+      },
+      {
+        "kind": "study",
+        "title": "Can we be (and stay) friends? Remaining friends after dissolution of a romantic relationship",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22017080/",
+        "from": "PubMed",
+        "date": "2011-09"
+      }
+    ]
+  },
+  "intimacy-2": {
+    "about": "Imagine a couple who’ve promised to be exclusive. One of them starts longing for a life with someone else. They’ve never even kissed. Does the promise cover feelings too?",
+    "origin": "In a study published online in 2022, researchers asked people in Germany to judge stories about possible cheating.[2] They varied what the partners did and how emotionally involved they were.[2]",
+    "agree": "I’d feel betrayed if the person I’m building a future with had fallen in love with someone else. It’s the place we hold in each other’s hearts that I thought we’d promised to keep for each other.",
+    "disagree": "A feeling can catch you by surprise. If my partner notices what’s happening and sets limits to protect our relationship, I’d say that’s what keeping a promise looks like.",
+    "facts": "In July 2026, YouGov asked 1,882 British adults about developing romantic feelings for someone else without physical contact.[1] Of those asked, 40% called it cheating, 44% saw it as troubling but short of cheating and 6% saw no harm in it.[1] Another 7% were unsure and 3% declined to answer.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "YouGov - Big Survey Relationships",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/YouGov_Relationships_big_survey.pdf",
+        "from": "YouGov",
+        "date": "2026-07-10"
+      },
+      {
+        "kind": "study",
+        "title": "What is Infidelity? A Vignette Study on Norms and Attitudes toward Infidelity",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35920802/",
+        "from": "PubMed",
+        "date": "2022-08-03"
+      },
+      {
+        "kind": "data",
+        "title": "Section 4: cheating in relationships",
+        "url": "https://yougov.com/en-gb/articles/55371-section-4-cheating-in-relationships",
+        "from": "YouGov",
+        "date": "2026-08-17"
+      },
+      {
+        "kind": "video",
+        "title": "Rethinking infidelity ... a talk for anyone who has ever loved",
+        "url": "https://www.ted.com/talks/esther_perel_rethinking_infidelity_a_talk_for_anyone_who_has_ever_loved",
+        "from": "TED",
+        "date": "2015-03"
+      }
+    ]
+  },
+  "intimacy-3": {
+    "about": "Imagine setting aside Friday night to have sex. Either person can still change their mind. Does looking ahead build excitement or make you feel you have to be in the mood on time?",
+    "origin": "In a 2023 paper, researchers at York University in Toronto tested a familiar idea about romance.[2] They compared what people believed about spontaneous sex with how they felt when it happened.[2]",
+    "agree": "I’d find myself watching the clock and wondering if I’ll feel like it by bedtime. I love the surprise of an ordinary evening turning into something more.",
+    "disagree": "I like having all day to look forward to it. If we leave our evenings to chance, we can go a long time without finding a quiet hour together.",
+    "facts": "In a 2023 study of 121 US and Canadian couples, how spontaneous sex felt had no clear link to daily sexual satisfaction.[1] In 2025, researchers reported an experiment with 514 parents of young children in five countries.[3] After two weeks, parents who learned about the benefits of planning sex and were encouraged to try it reported more desire than the comparison group.[3][4]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Sexual spontaneity might not be as important as you think, according to new psychology research",
+        "url": "https://www.psypost.org/sexual-spontaneity-might-not-be-as-important-as-you-think-according-to-new-psychology-research/",
+        "from": "PsyPost",
+        "date": "2023-04-19"
+      },
+      {
+        "kind": "read",
+        "title": "Is spontaneous sex better? New research casts doubt on commonly held belief",
+        "url": "https://www.yorku.ca/news/2023/02/13/is-spontaneous-sex-better-new-research-casts-doubt-on-commonly-held-belief/",
+        "from": "York University",
+        "date": "2023-02-13"
+      },
+      {
+        "kind": "news",
+        "title": "Encouraging parents to plan sex leads to more frequent intimacy and higher desire",
+        "url": "https://www.psypost.org/encouraging-parents-to-plan-sex-leads-to-more-frequent-intimacy-and-higher-desire/",
+        "from": "PsyPost",
+        "date": "2025-12-11"
+      },
+      {
+        "kind": "read",
+        "title": "#planningissexy Plain-Language Summary",
+        "url": "https://static1.squarespace.com/static/615a20501ce896399f8d5a13/t/6908df7879f54e1ecebb2a59/1762189176218/%23planningissexy%2BPlain-Language%2BSummary.pdf",
+        "from": "SHaRe Lab",
+        "date": "2025"
+      }
+    ]
+  },
+  "intimacy-4": {
+    "about": "Someone might enjoy imagining a scene they’d never want to live out.[5] If they offered to tell you about it, you could listen without agreeing to try anything.",
+    "origin": "In 2019, sex researcher Justin Lehmiller made a video on how to bring up fantasies with a partner.[3] In 2025, he devoted a podcast to the reasons even happy couples might keep some to themselves.[4]",
+    "agree": "I’d feel trusted if they let me in on a part of their imagination they usually keep private. We could be curious together and leave it at that.",
+    "disagree": "Once I’d heard it, I might start comparing myself to the people in it. I like the idea that we can be close and still each have a private world.",
+    "facts": "In a survey published online in 2024, 287 people, mostly in the UK and US, described sharing a fantasy or keeping it private.[1][2] People who shared often described a positive response.[1] Those who kept quiet often expected a negative one.[1] People picked which fantasies to share, so it’s hard to tell how a partner would have reacted to the rest.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "A Content Analysis of Reasons for Disclosing Sexual Fantasies and Partner Responses",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38315824/",
+        "from": "PubMed",
+        "date": "2024-02-05"
+      },
+      {
+        "kind": "study",
+        "title": "A content analysis of reasons for disclosing sexual fantasies and partner responses",
+        "url": "https://irep.ntu.ac.uk/id/eprint/50888/1/1862568_Jones.pdf",
+        "from": "Nottingham Trent University",
+        "date": "2024-02-05"
+      },
+      {
+        "kind": "video",
+        "title": "How To Talk To Your Partner About Your Sexual Fantasies",
+        "url": "https://www.sexandpsychology.com/blog/2019/01/25/how-to-talk-to-your-partner-about-your-sexual-fantasies/",
+        "from": "Sex and Psychology",
+        "date": "2019-01-25"
+      },
+      {
+        "kind": "read",
+        "title": "Episode 439: Fantasy Confessions – Why Even Happy Couples Keep Secrets",
+        "url": "https://www.sexandpsychology.com/blog/podcast/episode-439-fantasy-confessions-why-even-happy-couples-keep-secrets/",
+        "from": "Sex and Psychology",
+        "date": "2025-10-10"
+      },
+      {
+        "kind": "study",
+        "title": "Sexual fantasy research: A contemporary review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36436469/",
+        "from": "PubMed",
+        "date": "2022-10-25"
+      }
+    ]
+  },
+  "intimacy-5": {
+    "about": "There’s a difference between enjoying an orgasm and using it to decide whether sex went well. A couple can aim for one together, or let the evening end whenever they feel satisfied.",
+    "origin": "In a study published online in 2019, researchers asked whether an orgasm during consensual sex could still feel bad.[3] One situation they asked about was feeling under pressure to reach orgasm.[3]",
+    "agree": "Once it’s a goal I start keeping score. Even a caring question about how close I am can pull me out of the moment and make me worry about disappointing my partner.",
+    "disagree": "I enjoy figuring out together what gets each of us there. Giving my pleasure a place in the plan can matter a lot if sex tends to end as soon as my partner is satisfied.",
+    "facts": "An online survey of 912 people published in 2022 linked pressure from a partner to faking orgasms and to problems in the relationship.[1] In a separate study published online in 2020, people who had orgasms more regularly tended to be more satisfied with sex.[2] Neither study tells us how it feels to choose that goal together.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Orgasm Coercion: Overlaps Between Pressuring Someone to Orgasm and Sexual Coercion",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35059945/",
+        "from": "PubMed",
+        "date": "2022-01-20"
+      },
+      {
+        "kind": "study",
+        "title": "When Is Enough Enough? Orgasm’s Curvilinear Association With Relational and Sexual Satisfaction",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33281078/",
+        "from": "PubMed",
+        "date": "2020-12-04"
+      },
+      {
+        "kind": "study",
+        "title": "When Orgasms Do Not Equal Pleasure: Accounts of “Bad” Orgasm Experiences During Consensual Sexual Encounters",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31512005/",
+        "from": "PubMed",
+        "date": "2019-09-11"
+      }
+    ]
+  },
+  "intimacy-6": {
+    "about": "Imagine that you and your partner both want to have sex with another adult who’s interested too. The choice is between someone new to you both and a friend you’d see again in everyday life.",
+    "origin": "In 2016, a study published online asked young adults to picture either inviting someone into their relationship or being invited into another couple’s.[1] The researchers varied how well the people knew each other.[1]",
+    "agree": "I’d like to be able to leave the experience behind if it turned out to feel awkward. With a friend, I might wonder at every get-together whether they still want my partner.",
+    "disagree": "I’d feel more at ease with someone I already trust. I’d want all of us to feel comfortable enough to say what we wanted, change our minds or laugh if things got awkward.",
+    "facts": "Of 274 straight Canadian students surveyed about mixed-gender threesomes, the men showed more interest in inviting a friend or acquaintance than a stranger.[1][2] For women inviting someone to join them and their partner, familiarity made little difference.[1][2] In separate interviews published online in 2018, some people in couples described feeling left out.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Heterosexual Young Adults’ Interest, Attitudes, and Experiences Related to Mixed-Gender, Multi-Person Sex",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26943139/",
+        "from": "PubMed",
+        "date": "2016-03-04"
+      },
+      {
+        "kind": "read",
+        "title": "What Does the Ideal Threesome Look Like?",
+        "url": "https://www.sexandpsychology.com/blog/2016/8/8/what-the-ideal-threesome-looks-like-for-men-and-women/",
+        "from": "Sex and Psychology",
+        "date": "2016-08-08"
+      },
+      {
+        "kind": "study",
+        "title": "‘My partner was just all over her’: jealousy, communication and rules in mixed-sex threesomes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30764748/",
+        "from": "PubMed",
+        "date": "2018-04-10"
+      }
+    ]
+  },
+  "intimacy-7": {
+    "about": "A safe word is a signal people agree on in advance to stop sexual activity.[1] A gesture can serve the same purpose.[1] Here, “vanilla” means sex without kink or role-play.",
+    "origin": "BDSM includes sexual practices such as bondage and agreed roles where one person takes the lead.[2] In 2019, researchers suggested that the way people in BDSM talk through consent could be useful in sex education more widely.[2]",
+    "agree": "When I’m overwhelmed, it can be hard to explain what’s wrong. Picking a word together gives us an easy way to stop and a reason to talk about our limits before we start.",
+    "disagree": "I’d rather practice saying stop in ordinary language. I’d worry that listening for a special word might make us less alert to a change in tone or a partner pulling away.",
+    "facts": "A study published online in 2024 asked 202 people who practice BDSM to rate ways of agreeing on limits.[3] They allowed more flexibility with longtime partners than with people who’d just met.[3] It didn’t test whether every couple benefits from a safe word. Anyone can withdraw consent at any time, even without speaking.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Consent 102: Beyond the basics",
+        "url": "https://wwdact.org.au/wp-content/uploads/2025/09/Consent-102-resource-E-COPY-v1.0.pdf",
+        "from": "Women with Disabilities ACT",
+        "date": "2025"
+      },
+      {
+        "kind": "study",
+        "title": "The Role of Consent in the Context of BDSM",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31010393/",
+        "from": "PubMed",
+        "date": "2019-04-22"
+      },
+      {
+        "kind": "study",
+        "title": "Consent Norms in the BDSM Community: Strong But Not Inflexible",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39576567/",
+        "from": "PubMed",
+        "date": "2024-11-22"
+      },
+      {
+        "kind": "read",
+        "title": "Consent 101: Respect, Boundaries, & Building Trust",
+        "url": "https://rainn.org/share-the-facts/consent-101-respect-boundaries-and-building-trust",
+        "from": "RAINN",
+        "date": "2026-05-31"
+      }
+    ]
+  },
+  "intimacy-8": {
+    "about": "Picture a group of friends taking a swim without clothes. You know about the outing but aren’t going along. Your answer may depend on whether nudity feels private to you, even among friends.",
+    "origin": "Some people make a public occasion of it. In September 2026, over a thousand people went into the sea naked at Druridge Bay in Northumberland to raise money for a mental health charity.[2]",
+    "agree": "Swimming naked can feel as ordinary as changing in a locker room. I trust my partner to know the difference between enjoying a swim with friends and flirting with them.",
+    "disagree": "Seeing each other naked feels like a private part of our relationship to me. Even if nothing sexual happened, I’d feel uncomfortable sharing that part of our life with friends.",
+    "facts": "In 2025, YouGov asked about swimming naked in a natural body of water.[1] In Germany, 49% found it acceptable and 47% unacceptable.[1] In the US, 37% associated public nudity more with sex and 30% more with freedom unrelated to sex.[3] The surveys didn’t ask how people would feel about a partner going swimming without them.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "What do Europeans think of public nudity?",
+        "url": "https://yougov.com/en-gb/articles/53316-what-do-europeans-think-of-public-nudity",
+        "from": "YouGov",
+        "date": "2025-11-06"
+      },
+      {
+        "kind": "news",
+        "title": "North East Skinny Dip 2026: Over 1,000 strip off at Druridge Bay for mental health",
+        "url": "https://www.northumberlandgazette.co.uk/community/north-east-skinny-dip-2026-over-1000-strip-off-at-druridge-bay-for-mental-health-9125682",
+        "from": "Northumberland Gazette",
+        "date": "2026-09-21"
+      },
+      {
+        "kind": "data",
+        "title": "What do Americans think of public nudity?",
+        "url": "https://yougov.com/en-us/articles/52876-what-do-americans-think-of-public-nudity",
+        "from": "YouGov",
+        "date": "2025-08-29"
+      }
+    ]
+  }
+}

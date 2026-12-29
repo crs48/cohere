@@ -464,5 +464,132 @@
         "date": "2026-12"
       }
     ]
+  },
+  "dating-16": {
+    "about": "Imagine meeting someone you like and finding out they watch porn. You haven’t talked yet about how often they watch it or what either of you would want to keep private.",
+    "origin": "A study published online in 2018 asked both partners in 240 straight US couples about porn.[2] It looked at watching alone and watching together, two experiences a simple yes or no could lump together.[2]",
+    "agree": "What someone likes to watch in private tells me very little about how they’ll treat me. I’d be more interested in how easily we can talk about what we each enjoy.",
+    "disagree": "I’d worry about being compared with the people on screen. I’d feel freer to explore sex with someone who shares my wish to leave porn out of our lives.",
+    "facts": "In a 2024 YouGov survey of 4,121 British adults, 44% would consider dating someone who watched porn, 42% were unwilling and 15% were unsure.[1] In the US study, men’s own use went with lower relationship satisfaction for both partners.[2] Watching together went with higher sexual satisfaction for both.[2] Those links can’t tell us what caused either result.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "YouGov Survey Results",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/YouGov_-_Sex_work_part_2.pdf",
+        "from": "YouGov",
+        "date": "2024-01-16"
+      },
+      {
+        "kind": "study",
+        "title": "Behind Closed Doors: Individual and Joint Pornography Use Among Romantic Couples",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30485135/",
+        "from": "PubMed",
+        "date": "2018-11-28"
+      },
+      {
+        "kind": "study",
+        "title": "Watching Pornography Alone or Together: Longitudinal Associations With Romantic Relationship Quality",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33107786/",
+        "from": "PubMed",
+        "date": "2020-10-27"
+      },
+      {
+        "kind": "data",
+        "title": "Women unwilling to date OnlyFans users",
+        "url": "https://yougov.com/en-gb/articles/48949-women-unwilling-to-date-onlyfans-users",
+        "from": "YouGov",
+        "date": "2024-03-18"
+      }
+    ]
+  },
+  "dating-17": {
+    "about": "Your partner tells you that long before you met, they paid someone for sex. You have no reason to think they’ve broken any agreement with you. What might their past choice mean to you?",
+    "origin": "In 2014, a British study reported how many men said they’d paid for sex.[2] In 2024, YouGov asked people in Britain whether they’d consider a relationship with someone who had paid for sex.[1]",
+    "agree": "I’d wonder how they knew the other person was free to choose. How someone thinks about money and consent matters to me, even when I wasn’t part of their life.",
+    "disagree": "I can imagine a fair exchange between consenting adults. I’d rather hear what the experience meant to my partner than judge them on the fact that money changed hands.",
+    "facts": "In a 2024 YouGov poll in Britain, 18% of adults said they’d consider dating someone who had paid for sex and 61% were unwilling.[1] Another 20% were unsure.[3] Deciding whether to start a relationship could feel different from learning about the past of someone you already love.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Women unwilling to date OnlyFans users",
+        "url": "https://yougov.com/en-gb/articles/48949-women-unwilling-to-date-onlyfans-users",
+        "from": "YouGov",
+        "date": "2024-03-18"
+      },
+      {
+        "kind": "news",
+        "title": "1 in 10 British men say they have paid for sex",
+        "url": "https://www.lshtm.ac.uk/newsevents/news/2014/british_men_sex.html",
+        "from": "LSHTM",
+        "date": "2014-11-18"
+      },
+      {
+        "kind": "data",
+        "title": "YouGov Survey Results",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/YouGov_-_Sex_work_part_2.pdf",
+        "from": "YouGov",
+        "date": "2024-01-16"
+      }
+    ]
+  },
+  "dating-18": {
+    "about": "Both people are adults. They may have plenty in common and still be at very different points in their careers, family plans or finances. Is the age gap alone enough to rule it out?",
+    "origin": "In 2011, YouGov asked Britons to picture someone their own age dating someone 20 years younger.[2] It also asked them to imagine someone their age dating a person that much older.[2]",
+    "agree": "It can be hard to push back against someone who’s had decades longer to earn money and learn the ropes. Even deciding where to live could mean giving up the younger partner’s chance to get started.",
+    "disagree": "I’d look at who gets a say in big decisions and whether each person has room for friends and plans of their own. I’d trust an adult to judge that better than I could from their birth year alone.",
+    "facts": "YouGov asked US adults in 2018 how far apart romantic partners could be in age.[1] About 60% chose a limit under 20 years, 9% chose 20 years or more, 4% picked another answer and 27% were unsure.[1] The poll gave no ages for the couple.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "What is the largest acceptable age gap between romantic partners?",
+        "url": "https://yougov.com/en-us/daily-results/20180710-0f054-2",
+        "from": "YouGov",
+        "date": "2018-07-10"
+      },
+      {
+        "kind": "data",
+        "title": "Mind the age gap",
+        "url": "https://yougov.com/en-gb/articles/2066-mind-age-gap",
+        "from": "YouGov",
+        "date": "2011-08-12"
+      },
+      {
+        "kind": "study",
+        "title": "The Marital Satisfaction of Differently Aged Couples",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6785043/",
+        "from": "PubMed Central",
+        "date": "2017-07-15"
+      }
+    ]
+  },
+  "dating-19": {
+    "about": "Suppose one adult agrees to cover another’s rent in return for regular dates. They haven’t said whether sex is part of the deal. The sticking point is what the money buys.",
+    "origin": "In 2019, a University of Colorado Denver researcher described several kinds of “sugar” relationships, where people offer money or gifts for company or intimacy.[2] They ranged from paid companionship to paying for sex.[2]",
+    "agree": "Someone’s livelihood depends on keeping a date happy. A sexual expectation can be part of the bargain even when both people would rather leave it unspoken.",
+    "disagree": "The deal might be for dinner and conversation. Even if the pair end up sleeping together, I’d want to know whether the rent depended on sex before calling it sex work.",
+    "facts": "In 2024, YouGov asked British adults about a younger person dating a wealthy older one for material benefits.[1] Of those asked, 64% counted it as sex work, 24% didn’t and 12% were unsure.[1] In interviews reported in 2019, 40% of 48 US women in sugar relationships said they’d never had sex with the person supporting them.[2] Those interviews can’t tell us how common that is.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "YouGov Survey Results",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/YouGov_-_Sex_work_part_1.pdf",
+        "from": "YouGov",
+        "date": "2024-01-11"
+      },
+      {
+        "kind": "news",
+        "title": "The 7 types of sugar baby relationships",
+        "url": "https://news.ucdenver.edu/the-7-types-of-sugar-baby-relationships/",
+        "from": "University of Colorado Denver",
+        "date": "2019-10-14"
+      },
+      {
+        "kind": "study",
+        "title": "Sugaring: Understanding the World of Sugar Daddies and Sugar Babies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33433242/",
+        "from": "PubMed",
+        "date": "2021-01-12"
+      }
+    ]
   }
 }

@@ -228,5 +228,42 @@
         "from": "Wikipedia"
       }
     ]
+  },
+  "manners-9": {
+    "about": "A family books a special dinner. Only tables in the family section are available to them, even if there’s a table by the window in another part of the room.",
+    "origin": "In 2023, a New Jersey restaurant announced it would stop seating children under 10, citing noise and limited room for high chairs.[2] A separate section is one way to keep families on the guest list.",
+    "agree": "Parents could relax a little around other families. People celebrating a quiet anniversary could enjoy the evening they planned.",
+    "disagree": "A quiet child deserves the same choice of seats as anyone else. A table full of adults celebrating a birthday can be just as loud.",
+    "facts": "In a 2025 British YouGov poll on fine dining, 35% favored a separate section for children.[1] Another 26% would seat them anywhere, 18% in most areas and 17% would keep them out entirely.[1] Those answers describe seating preferences. The poll didn’t test how quiet each arrangement would be.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Where is it acceptable to bring dogs and children?",
+        "url": "https://yougov.com/en-gb/articles/52853-where-is-it-acceptable-to-bring-dogs-and-children",
+        "from": "YouGov",
+        "date": "2025-09-12"
+      },
+      {
+        "kind": "news",
+        "title": "No kids allowed: New Jersey Italian restaurant bans children under 10",
+        "url": "https://www.fox5ny.com/news/netties-house-of-spaghetti-tinton-falls-restaurant-bans-kids-under-10-new-jersey",
+        "from": "FOX 5 New York",
+        "date": "2023-02-11"
+      },
+      {
+        "kind": "read",
+        "title": "Should Kids Be Allowed in Fine Dining Restaurants?",
+        "url": "https://www.bonappetit.com/story/children-fine-dining-restaurants",
+        "from": "Bon Appétit",
+        "date": "2025-03-06"
+      },
+      {
+        "kind": "data",
+        "title": "The unwritten rules of eating out: What Americans think about restaurant etiquette",
+        "url": "https://yougov.com/en-us/articles/49191-what-americans-think-about-restaurant-etiquette",
+        "from": "YouGov",
+        "date": "2024-04-19"
+      }
+    ]
   }
 }

@@ -548,5 +548,146 @@
         "date": "2026-01-29"
       }
     ]
+  },
+  "commitment-18": {
+    "about": "Imagine finding out your partner has been sharing a secret romance without sex. Then imagine finding out they’ve been having sex with someone they have no feelings for. Both break an agreement you made.",
+    "origin": "In a US study published online in 2014, researchers asked 63,894 people to imagine a partner falling in love with someone else or having sex with them.[2] The question was which would hurt more.[2]",
+    "agree": "I’d miss being the person they can’t wait to tell when something good happens. It would hurt to look back and wonder how long they’d been sharing their inner life with someone else.",
+    "disagree": "I could imagine us slowly finding our way back to sharing our secrets. Sex was something we’d saved for each other, and I’d find it hard to feel at ease in our bed again.",
+    "facts": "In Britain in July 2026, YouGov asked which kind of affair would feel worse.[1] An emotional affair without sex was worse for 25%, a sexual affair without romantic feelings for 40%, and 35% were unsure.[1] People were imagining how they’d feel, so their answers could differ from their reactions in real life.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "YouGov - Big Survey Relationships",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/YouGov_Relationships_big_survey.pdf",
+        "from": "YouGov",
+        "date": "2026-07-10"
+      },
+      {
+        "kind": "study",
+        "title": "Upset Over Sexual versus Emotional Infidelity Among Gay, Lesbian, Bisexual, and Heterosexual Adults",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25518816/",
+        "from": "PubMed",
+        "date": "2014-12-18"
+      },
+      {
+        "kind": "study",
+        "title": "Sex differences in jealousy: evolutionary mechanism or artifact of measurement?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12416915/",
+        "from": "PubMed",
+        "date": "2002-11"
+      },
+      {
+        "kind": "data",
+        "title": "Section 4: cheating in relationships",
+        "url": "https://yougov.com/en-gb/articles/55371-section-4-cheating-in-relationships",
+        "from": "YouGov",
+        "date": "2026-08-17"
+      }
+    ]
+  },
+  "commitment-19": {
+    "about": "You’re free to choose. You trust this person, enjoy their company and want the same kind of life. You both know the romantic spark is missing. Would you be willing to make a lifelong promise?",
+    "origin": "In 1995, researchers asked college students in places including India, Japan, Mexico and the US how much love mattered when deciding to marry.[2] Views differed more across cultures about starting a marriage than about staying in one.[2]",
+    "agree": "I know what this person is like on an ordinary Tuesday and when things go wrong. I’d rather build on that trust and give love time to grow than wait for a spark that might fade.",
+    "disagree": "I’d want us both to know what it feels like to be wanted that way. If love never came, I could feel lonely beside a wonderful person and guilty for keeping them from looking elsewhere.",
+    "facts": "In a 2019 US survey by Pew Research Center, 90% of married adults said love was a major reason they married and 66% said the same about companionship.[1] People could give more than one reason.[1] Saying love mattered leaves open whether they would have married without it.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Why people get married or move in with a partner",
+        "url": "https://www.pewresearch.org/social-trends/2019/11/06/why-people-get-married-or-move-in-with-a-partner/",
+        "from": "Pew Research Center",
+        "date": "2019-11-06"
+      },
+      {
+        "kind": "study",
+        "title": "Love and Marriage in Eleven Cultures",
+        "url": "https://journals.sagepub.com/doi/10.1177/0022022195265007",
+        "from": "Journal of Cross-Cultural Psychology",
+        "date": "1995-09"
+      },
+      {
+        "kind": "read",
+        "title": "‘Harvard Thinking’: Is marriage worth saving?",
+        "url": "https://news.harvard.edu/gazette/story/2026/03/is-marriage-worth-saving/",
+        "from": "The Harvard Gazette",
+        "date": "2026-03-04"
+      },
+      {
+        "kind": "video",
+        "title": "When Did Marriage Become about Love?",
+        "url": "https://www.youtube.com/watch?v=dzYLbtsZpAk",
+        "from": "PBS Origins",
+        "date": "2018-02-27"
+      }
+    ]
+  },
+  "commitment-20": {
+    "about": "A prenup is an agreement a couple makes before marriage. It can set out which belongings and savings each person would keep if they divorced.[2] Imagine you can both ask for changes before you sign.",
+    "origin": "In 2026, the UK government asked about a proposal for England and Wales.[3] Couples could agree in advance on how to divide money at divorce, with safeguards against pressure and for meeting basic needs.[3]",
+    "agree": "It’s easier to talk about what would be fair while we still want the best for each other. We’d have to be open about what we own, what we owe and what we expect to share.",
+    "disagree": "Neither of us knows who might give up years of earnings to care for our family. And with a wedding coming up, I might sign something I had real doubts about rather than risk calling it off.",
+    "facts": "In September 2024, YouGov asked 13,729 US adults to imagine getting married for the first time.[1] About 42% said they’d probably sign a prenup, 31% probably wouldn’t and 26% were unsure.[1] In the US, state law determines what makes an agreement binding.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "If you were getting married now for the first time, would you sign a prenuptial agreement?",
+        "url": "https://yougov.com/en-us/daily-results/20240926-6749d-3",
+        "from": "YouGov",
+        "date": "2024-09-26"
+      },
+      {
+        "kind": "read",
+        "title": "prenuptial agreement",
+        "url": "https://www.law.cornell.edu/wex/prenuptial_agreement",
+        "from": "Cornell Legal Information Institute",
+        "date": "2026-11"
+      },
+      {
+        "kind": "law",
+        "title": "A fairer end to relationships: consultation document",
+        "url": "https://www.gov.uk/government/consultations/a-fairer-end-to-relationships/a-fairer-end-to-relationships-consultation-document",
+        "from": "UK Ministry of Justice",
+        "date": "2026-06-23"
+      },
+      {
+        "kind": "video",
+        "title": "Navigating Pre-nup Agreements Before Marriage",
+        "url": "https://www.youtube.com/watch?v=bjZUD7iNH9Q",
+        "from": "WNYC",
+        "date": "2026-05-28"
+      }
+    ]
+  },
+  "commitment-21": {
+    "about": "Imagine planning your future together and discovering your partner has hidden a debt equal to half a year of rent. Compare that with finding out they broke a promise to be faithful for a single night.",
+    "origin": "In 2019, researchers published a way to measure what they called financial infidelity.[2] Their definition included deliberately hiding a money decision because you expected your partner to disapprove.[2]",
+    "agree": "I’d replay every conversation about where we could afford to live. If my partner could watch me make plans based on a lie, how would I know what else I’d been counting on that wasn’t there?",
+    "disagree": "We could sit down with the bills and make a plan to pay them off. I’d have a harder time sharing a bed again after my partner had sex with someone else behind my back.",
+    "facts": "In a US poll by YouGov for Bankrate published in 2026, 38% rated financial secrets as bad as physical cheating, 5% worse and 31% less serious.[1] Another 26% had no opinion.[1] Those broad answers leave open how the size of a debt or the length of an affair might change someone’s mind.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "43% Believe Financial Infidelity is at Least as Bad as Physical Cheating",
+        "url": "https://www.bankrate.com/press-releases/43-believe-financial-infidelity-is-at-least-as-bad-as-physical-cheating/",
+        "from": "Bankrate",
+        "date": "2026-01-29"
+      },
+      {
+        "kind": "study",
+        "title": "Love, Lies, and Money: Financial Infidelity in Romantic Relationships",
+        "url": "https://doi.org/10.1093/jcr/ucz052",
+        "from": "Journal of Consumer Research",
+        "date": "2019-10-31"
+      },
+      {
+        "kind": "video",
+        "title": "The money talk that every couple needs to have",
+        "url": "https://www.ted.com/talks/wendy_de_la_rosa_the_money_talk_that_every_couple_needs_to_have",
+        "from": "TED",
+        "date": "2021-01"
+      }
+    ]
   }
 }

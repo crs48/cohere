@@ -281,5 +281,34 @@
         "date": "2026-11-19"
       }
     ]
+  },
+  "privacy-9": {
+    "about": "A DNA match can point to a relative. Police can follow a family tree from a person who took a test to someone who never did.[3]",
+    "origin": "In 2018, police used the genealogy site GEDmatch in the search for the Golden State Killer.[1] The case drew attention to how a family history search could also help solve a crime.[1]",
+    "agree": "A match could give a family an answer after years of waiting. It could also point investigators away from someone they wrongly suspected.",
+    "disagree": "My DNA says something about my relatives too. They never signed up for the test, and I can’t give permission on their behalf.",
+    "facts": "In a 2019 US survey by Pew, 48% found sharing genetic data to help solve crimes acceptable, 33% unacceptable and 18% were unsure.[1] The question left the kind of crime open.[1] That year, the US Justice Department announced rules for its use of genetic genealogy in violent crime investigations.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "About half of Americans are OK with DNA testing companies sharing user data with law enforcement",
+        "url": "https://www.pewresearch.org/short-reads/2020/02/04/about-half-of-americans-are-ok-with-dna-testing-companies-sharing-user-data-with-law-enforcement/",
+        "from": "Pew Research Center",
+        "date": "2020-02-04"
+      },
+      {
+        "kind": "law",
+        "title": "Department of Justice Announces Interim Policy on Emerging Method to Generate Leads for Unsolved Violent Crimes",
+        "url": "https://www.justice.gov/archives/opa/pr/department-justice-announces-interim-policy-emerging-method-generate-leads-unsolved-violent",
+        "from": "US Department of Justice",
+        "date": "2019-09-24"
+      },
+      {
+        "kind": "wiki",
+        "title": "Investigative genetic genealogy",
+        "url": "https://en.wikipedia.org/wiki/Investigative_genetic_genealogy",
+        "from": "Wikipedia"
+      }
+    ]
   }
 }

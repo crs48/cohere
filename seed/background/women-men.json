@@ -504,5 +504,41 @@
         "date": "2019-09-17"
       }
     ]
+  },
+  "women-men-10": {
+    "about": "Imagine a woman who wants equal power in daily life and enjoys letting a man take control during sex. She chooses the role, sets limits and can change her mind at any point.[4]",
+    "origin": "At a 1982 conference at Barnard College, feminists tried to address both sexual violence and women’s right to pleasure.[2] One point of disagreement among feminists was what to make of choosing to give up power during sex.[3]",
+    "agree": "Having a say over my own body includes choosing when I’d enjoy giving someone else the lead. What I like in bed says little about how I want decisions made at work or at home.",
+    "disagree": "The roles we grow up seeing can shape what feels exciting. If the woman gives up power and the man takes it, that can reinforce a pattern feminism is trying to change.",
+    "facts": "In a 2015 YouGov poll of 1,552 adults in Britain, 50% thought a woman could be a feminist and want a man to dominate her sexually.[1] Another 10% thought the two were incompatible and 40% were unsure.[1] The question asked what people thought was possible, so it tells us little about their own desires.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "YouGov Survey Results",
+        "url": "https://cdn.yougov.com/cumulus_uploads/document/h38baes6ei/InternalResults_150209_BDSM_Website.pdf",
+        "from": "YouGov",
+        "date": "2015-02-09"
+      },
+      {
+        "kind": "read",
+        "title": "Introduction: Feminism is Dead",
+        "url": "https://sfonline.barnard.edu/introductionfeminism-is-dead/2/",
+        "from": "The Scholar & Feminist Online",
+        "date": "2005"
+      },
+      {
+        "kind": "wiki",
+        "title": "Feminist views on BDSM",
+        "url": "https://en.wikipedia.org/wiki/Feminist_views_on_BDSM",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Consent 101: Respect, Boundaries, & Building Trust",
+        "url": "https://rainn.org/share-the-facts/consent-101-respect-boundaries-and-building-trust",
+        "from": "RAINN",
+        "date": "2026-05-31"
+      }
+    ]
   }
 }

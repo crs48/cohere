@@ -383,5 +383,41 @@
         "date": "2026-02-23"
       }
     ]
+  },
+  "faith-11": {
+    "about": "Imagine returning to a river you know by heart and feeling that it knows you too. Is there a presence in the river itself, beyond the meaning it holds for you?",
+    "origin": "Ancient Greeks worshipped local rivers as gods.[2] In a different tradition, a 2017 New Zealand law describes the Whanganui River as a living whole with both physical and spiritual dimensions.[3]",
+    "agree": "People who live alongside a river for generations can come to know it as a being with a life of its own. I take that experience seriously.",
+    "disagree": "I can feel awe and affection for a river. Those feelings tell me something about my connection to it, but I don’t see evidence that it has a spirit.",
+    "facts": "In a Pew survey published in 2024, 59% in Taiwan, 51% in Japan and 47% in Vietnam said mountains, rivers or trees can have spirits.[1] A separate Pew report in 2025 found 48% in the US believed parts of nature could have spirits or spiritual energies.[4] Both questions grouped several parts of nature together.[1][4]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Religious, spiritual beliefs in East Asia and Vietnam",
+        "url": "https://www.pewresearch.org/religion/2024/06/17/beliefs/",
+        "from": "Pew Research Center",
+        "date": "2024-06-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "River gods (Greek mythology)",
+        "url": "https://en.wikipedia.org/wiki/River_gods_(Greek_mythology)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
+        "url": "https://www.legislation.govt.nz/act/public/2017/7/en/latest/sections/DLM6831459/",
+        "from": "New Zealand Legislation",
+        "date": "2017"
+      },
+      {
+        "kind": "data",
+        "title": "Spirituality and Religion: How Does the U.S. Compare With Other Countries?",
+        "url": "https://www.pewresearch.org/religion/2025/06/25/spirituality-and-religion-us-comparison-to-other-countries/",
+        "from": "Pew Research Center",
+        "date": "2025-06-25"
+      }
+    ]
   }
 }

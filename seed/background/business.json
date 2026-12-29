@@ -305,5 +305,35 @@
         "from": "Wikipedia"
       }
     ]
+  },
+  "business-10": {
+    "about": "Your friend runs a bakery and offers to make your wedding cake at cost. You could accept the gift or insist on paying what any other customer would.",
+    "origin": "In 2014, a freelance writer in New York City asked the Freelancers Union how to charge friends for work.[2] The union laid out the choices, from charging the usual fee to doing a favor.[2]",
+    "agree": "Baking my cake takes up a weekend when my friend could fill a paying order. Buying at the regular price is a way to help a business I care about stay open.",
+    "disagree": "I’d never ask for a discount. But if a friend wants to give me a piece of their craft as a gift, I’d like them to have that pleasure.",
+    "facts": "In two lab studies published in 1994, Jennifer Halpern found that buyers expected to pay more when buying from a friend than from a stranger.[1] Sellers expected to charge a friend less.[1] Even without talking it over, friends agreed on prices more readily than strangers did.[1] The studies looked at personal sales, leaving open what happens when a friend depends on the business for a living.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The Effect of Friendship on Personal Business Transactions",
+        "url": "https://journals.sagepub.com/doi/10.1177/0022002794038004003",
+        "from": "Journal of Conflict Resolution",
+        "date": "1994-12"
+      },
+      {
+        "kind": "read",
+        "title": "What to Do When Your Friend Becomes Your Client",
+        "url": "https://blog.freelancersunion.org/2014/02/20/when-your-client-friend/",
+        "from": "Freelancers Union",
+        "date": "2014-02-20"
+      },
+      {
+        "kind": "opinion",
+        "title": "How to Handle Friends Asking for Discounts on Your Photo and Video Services",
+        "url": "https://fstoppers.com/business/how-handle-friends-asking-discounts-your-photo-and-video-services-200298",
+        "from": "Fstoppers",
+        "date": "2017-10-20"
+      }
+    ]
   }
 }
