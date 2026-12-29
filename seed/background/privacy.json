@@ -1,0 +1,285 @@
+{
+  "privacy-1": {
+    "about": "A search history is a record of the questions typed into a search box. It might include worries you have told nobody about and hundreds of questions you asked on someone else’s behalf.",
+    "origin": "In 2006 AOL released a collection of search records without naming the people who made the searches.[1] Some could still be identified from the words they had typed.[1]",
+    "agree": "A friend sees the choices I make. My searches also show the job I nearly applied for, the town I dreamed of moving to and the fears that kept me up at night.",
+    "disagree": "A friend knows why I looked up flights to another country and whether I ever meant to go. A list of questions misses my tone of voice and the things I never need to look up.",
+    "facts": "A 2015 study compared personality judgments using data from 86,220 volunteers.[2] A computer using Facebook likes came closer to people’s own descriptions of themselves than their Facebook friends did on average.[2] The researchers used likes, so the result leaves open how searches would compare with the judgment of a best friend.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "AOL search log release",
+        "url": "https://en.wikipedia.org/wiki/AOL_search_log_release",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Computer-based personality judgments are more accurate than those made by humans",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25583507/",
+        "from": "PNAS",
+        "date": "2015-01-12"
+      },
+      {
+        "kind": "video",
+        "title": "Why so much personal data is no longer private",
+        "url": "https://www.youtube.com/watch?v=F8vCnTu8u1U",
+        "from": "PBS NewsHour",
+        "date": "2026-09-25"
+      }
+    ]
+  },
+  "privacy-2": {
+    "about": "A camera over a sidewalk might send live pictures to someone who can call for help. It might also record a whole night of footage that nobody looks at unless a crime is reported.",
+    "origin": "London’s police installed cameras in the center of the city between 1960 and 1965.[3] In Munich, cameras were watching traffic by 1963.[3]",
+    "agree": "I would feel less alone walking home at night if I knew someone could see what was happening. A recording could also back me up if I had to report an attack.",
+    "disagree": "I would keep wondering who could follow my route or see whom I visit. I would feel safer with good lighting and people on the street who could actually help me.",
+    "facts": "A 2025 review of 15 studies found mixed effects on fear of crime.[1] When asked how safe they felt, people tended to give more positive answers than when asked about their behavior or beliefs.[1] The UK College of Policing reports that across 33 studies of town and city centers, cameras had no clear overall effect on crime.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Effects of CCTV on Fear of Crime: a Systematic Literature Review",
+        "url": "https://link.springer.com/article/10.1007/s10610-025-09633-0",
+        "from": "Mona Tykesson",
+        "date": "2025-08-02"
+      },
+      {
+        "kind": "read",
+        "title": "Closed-circuit television (CCTV)",
+        "url": "https://www.college.police.uk/research/crime-reduction-toolkit/cctv",
+        "from": "College of Policing"
+      },
+      {
+        "kind": "wiki",
+        "title": "Closed-circuit television",
+        "url": "https://en.wikipedia.org/wiki/Closed-circuit_television",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "China: “the world’s biggest camera surveillance network” - BBC News",
+        "url": "https://www.youtube.com/watch?v=pNf4-d6fDoY",
+        "from": "BBC News",
+        "date": "2017-12-25"
+      }
+    ]
+  },
+  "privacy-3": {
+    "about": "A store can use your address to deliver a package. Selling the address and your shopping habits to a company you have never dealt with is a separate decision.",
+    "origin": "California’s Consumer Privacy Act of 2018 gave residents a way to tell covered businesses to stop selling their information.[1] For adults, that usually leaves the first move to the customer.[1]",
+    "agree": "I cannot refuse a deal I never hear about. Once a buyer has my address and a list of my purchases, asking the store to stop may do little to get those copies back.",
+    "disagree": "A blizzard of permission boxes teaches people to tap yes. A single choice that applies across companies could protect more people and spare them the constant interruptions.",
+    "facts": "California requires permission before a covered business sells data about someone it knows is under 16.[1] For children under 13, a parent or guardian must agree.[1] In August 2026, data brokers in California had to start processing requests from a service that lets residents ask many brokers at once to erase their information.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "California Consumer Privacy Act (CCPA)",
+        "url": "https://oag.ca.gov/privacy/ccpa",
+        "from": "California Department of Justice",
+        "date": "2026-08-28"
+      },
+      {
+        "kind": "law",
+        "title": "DROP Data Broker Deletions, How Do They Work?",
+        "url": "https://privacy.ca.gov/2026/07/drop-data-broker-deletions-how-do-they-work/",
+        "from": "California Privacy Protection Agency",
+        "date": "2026-07-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Data broker",
+        "url": "https://en.wikipedia.org/wiki/Data_broker",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Why so much personal data is no longer private",
+        "url": "https://www.youtube.com/watch?v=F8vCnTu8u1U",
+        "from": "PBS NewsHour",
+        "date": "2026-09-25"
+      }
+    ]
+  },
+  "privacy-4": {
+    "about": "A public profile can serve as a portfolio. It can also show an interviewer your religion, your age or that you are expecting a child before you get to talk about your work.",
+    "origin": "By 2011 the US Federal Trade Commission was looking at a company selling employment background reports that included social media posts.[3] It reminded buyers that the same federal rules applied to these reports as to others.[3]",
+    "agree": "A public thread explaining a tricky repair can show me more about an applicant’s patience and skill than a polished résumé. That can help a newcomer who has few references.",
+    "disagree": "A hiring manager can easily mistake a joke between friends for a serious remark. Give everyone the same chance to show what they can do on a task that belongs to the job.",
+    "facts": "In 2015, 13% of US social media users told Pew a post had helped them get a job.[2] A smaller share, 2%, said a post cost them a job or a chance to get hired.[2] Britain’s privacy regulator advises employers to justify why a check is needed and keep the people reading profiles separate from those choosing whom to hire.[1]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Pre-employment vetting of candidates",
+        "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/pre-employment-vetting-of-candidates",
+        "from": "Information Commissioner’s Office"
+      },
+      {
+        "kind": "data",
+        "title": "2. Job seeking in the era of smartphones and social media",
+        "url": "https://www.pewresearch.org/internet/2015/11/19/2-job-seeking-in-the-era-of-smartphones-and-social-media/",
+        "from": "Pew Research Center",
+        "date": "2015-11-19"
+      },
+      {
+        "kind": "read",
+        "title": "The Fair Credit Reporting Act & social media: What businesses should know",
+        "url": "https://www.ftc.gov/business-guidance/blog/2011/06/fair-credit-reporting-act-social-media-what-businesses-should-know",
+        "from": "Federal Trade Commission",
+        "date": "2011-06-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "Social media background check",
+        "url": "https://en.wikipedia.org/wiki/Social_media_background_check",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "privacy-5": {
+    "about": "Sharing your location can mean sending a dot on a map once or letting it move with you all day. A relative can see that dot even when you do not answer the phone.",
+    "origin": "In 2019 Apple combined its two tools for finding a missing phone and locating friends into an app called Find My.[3] That put a way to find a person alongside a way to find a lost device.[3]",
+    "agree": "I would love my family to know I got home safely without having to remember to send a message. On a long drive, a glance at the map beats a call that might distract me.",
+    "disagree": "I can happily tell my family where I am and still want a walk with no questions afterward. Once a moving dot becomes familiar, turning it off can look like a cause for alarm.",
+    "facts": "In a 2023 US survey, 25% of parents Pew asked about a child aged 18 to 34 said they tracked that child’s location even if only rarely.[1] For children aged 18 to 24 it was 42%.[1] Apple’s 2026 guide describes options for sharing for an hour, until the day ends or indefinitely.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Parents, Young Adult Children and the Transition to Adulthood",
+        "url": "https://www.pewresearch.org/socialtrends/2024/01/25/parents-young-adult-children-and-the-transition-to-adulthood/",
+        "from": "Pew Research Center",
+        "date": "2024-01-25"
+      },
+      {
+        "kind": "read",
+        "title": "Share your location with iPhone",
+        "url": "https://support.apple.com/en-us/105104",
+        "from": "Apple",
+        "date": "2026-10-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Find My",
+        "url": "https://en.wikipedia.org/wiki/Find_My",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "privacy-6": {
+    "about": "An app can earn money by showing ads chosen to fit your interests. A company can use what it knows about you to place an ad without handing your name to the advertiser.",
+    "origin": "In a survey published in 2016, Pew asked Americans to imagine a free site for meeting old friends before a class reunion.[1] In exchange it would use what they did there to pick ads.[1]",
+    "agree": "I would rather see a few ads for things I might actually buy than pay a bill for every map, chat and recipe app. People on a tight budget get to use the same tools.",
+    "disagree": "I know the cost of a subscription. I have no way to price what an app might learn about me over years or what a future owner might do with that knowledge.",
+    "facts": "In Pew’s US reunion example, 51% found the deal unacceptable and 33% found it acceptable.[1] In December 2025 the European Commission said Meta had agreed to give EU users another choice for Facebook and Instagram.[2] They could share less personal information and still see ads, with less tailoring.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "6. Scenario: Personal details and advertisements",
+        "url": "https://www.pewresearch.org/internet/2016/01/14/scenario-personal-details-and-advertisements/",
+        "from": "Pew Research Center",
+        "date": "2016-01-14"
+      },
+      {
+        "kind": "law",
+        "title": "Meta commits to give EU users choice on personalised ads under Digital Markets Act",
+        "url": "https://digital-markets-act.ec.europa.eu/meta-commits-give-eu-users-choice-personalised-ads-under-digital-markets-act-2025-12-08_en",
+        "from": "European Commission",
+        "date": "2025-12-08"
+      },
+      {
+        "kind": "wiki",
+        "title": "Targeted advertising",
+        "url": "https://en.wikipedia.org/wiki/Targeted_advertising",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Why so much personal data is no longer private",
+        "url": "https://www.youtube.com/watch?v=F8vCnTu8u1U",
+        "from": "PBS NewsHour",
+        "date": "2026-09-25"
+      }
+    ]
+  },
+  "privacy-7": {
+    "about": "A photo of an actor walking to lunch and one of a minister meeting a lobbyist may both interest readers. Only one may tell the public something it needs to know.",
+    "origin": "In 1890, American lawyers Samuel Warren and Louis Brandeis wrote about the right to privacy.[3] They worried about what cameras that could snap a picture in an instant and the wide reach of newspapers could do to private life.[3]",
+    "agree": "Agreeing to appear on a stage is no invitation to follow someone home. A famous person’s children and friends deserve to share an ordinary afternoon without ending up in the news.",
+    "disagree": "A public figure can trade on an image of honesty or family life to win votes or sell products. A rule that hides everything outside work may protect a carefully cultivated fiction.",
+    "facts": "In 2004, the European Court of Human Rights found that Princess Caroline of Monaco’s privacy had been violated over photos of her daily life.[1] In 2012, the court accepted publication of a holiday photo in a story about her father’s illness.[2] The public interest in the story mattered.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Von Hannover v. Germany (I)",
+        "url": "https://globalfreedomofexpression.columbia.edu/cases/von-hannover-v-germanyi/",
+        "from": "Columbia Global Freedom of Expression"
+      },
+      {
+        "kind": "read",
+        "title": "Von Hannover v. Germany (No. 2)",
+        "url": "https://globalfreedomofexpression.columbia.edu/cases/von-hannover-v-germany-no-2/",
+        "from": "Columbia Global Freedom of Expression"
+      },
+      {
+        "kind": "wiki",
+        "title": "The Right to Privacy (article)",
+        "url": "https://en.wikipedia.org/wiki/The_Right_to_Privacy_%28article%29",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Von Hannover v Germany",
+        "url": "https://en.wikipedia.org/wiki/Von_Hannover_v_Germany",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "privacy-8": {
+    "about": "A warrant can give police permission to search a phone. A separate question is whether a messaging service can read the exchange or whether only the people in it have the keys.",
+    "origin": "In 2016 the FBI asked a court to make Apple help unlock an iPhone used by one of the attackers in San Bernardino, California.[4] Apple objected.[4]",
+    "agree": "Every conversation belongs to more than one person. A search can lay bare years of confidences from friends who are suspected of nothing. They need a place to speak freely too.",
+    "disagree": "A message can show that an innocent person was somewhere else or that someone is in danger. A judge should be able to authorize a search limited to the people and dates that matter.",
+    "facts": "In 2014 the US Supreme Court ruled that police generally need a warrant to search digital information on a phone taken during an arrest.[1] The US Justice Department says a warrant may still leave it unable to read messages that only the users can open.[2] In November 2026, a London court confirmed that the UK government had issued an order seeking access to encrypted customer data held by Apple.[6]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Riley v. California",
+        "url": "https://www.law.cornell.edu/supremecourt/text/13-132",
+        "from": "US Supreme Court",
+        "date": "2014-06-25"
+      },
+      {
+        "kind": "read",
+        "title": "Lawful Access",
+        "url": "https://www.justice.gov/olp/lawful-access",
+        "from": "US Department of Justice",
+        "date": "2022-11-18"
+      },
+      {
+        "kind": "read",
+        "title": "What Should I Know About Encryption?",
+        "url": "https://ssd.eff.org/module/what-should-i-know-about-encryption",
+        "from": "Electronic Frontier Foundation",
+        "date": "2025-01-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Apple–FBI encryption dispute",
+        "url": "https://en.wikipedia.org/wiki/Apple%E2%80%93FBI_encryption_dispute",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Can the government get special encryption access while preserving privacy?",
+        "url": "https://www.youtube.com/watch?v=Mb043V3cTLQ",
+        "from": "PBS NewsHour",
+        "date": "2015-07-08"
+      },
+      {
+        "kind": "news",
+        "title": "UK tribunal confirms government order demanding access to Apple data",
+        "url": "https://www.reuters.com/business/retail-consumer/uk-tribunal-confirms-government-order-demanding-access-apple-data-2026-11-19/",
+        "from": "Reuters",
+        "date": "2026-11-19"
+      }
+    ]
+  }
+}

@@ -100,13 +100,14 @@ function Head({ person, children }: { person: Person; children: ReactNode }) {
 }
 
 function Somebody({ profile }: { profile: Known }) {
+  useSubject("catalogue")
   useSubject("answers")
   const { person } = profile
   const name = firstNameOf(person)
   const said = useMemo(() => new Map(profile.answers), [profile])
   const relation = relationOf(profile)
   const { key } = usePlace()
-  const lists = listsFor(key, profile)
+  const lists = listsFor(`${key} ${store.showSpicy}`, profile)
   useStart(
     key,
     useMemo(() => [...lists.differ, ...lists.open, ...lists.same], [lists]),
@@ -160,7 +161,9 @@ const Words = ({ children }: { children: string }) => (
 /** Your own page, the way everybody else gets to see it. */
 function Yourself({ profile }: { profile: Known }) {
   const { person, answers } = profile
-  const ids = useMemo(() => byAnswers(answers.map(([id]) => id)), [answers])
+  const catalogue = useSubject("catalogue")
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the questions in the store can change on another tab
+  const ids = useMemo(() => byAnswers(answers.map(([id]) => id)), [answers, catalogue])
   const { key } = usePlace()
   useStart(key, ids)
   return (
@@ -173,6 +176,9 @@ function Yourself({ profile }: { profile: Known }) {
         <div data-moves data-rise className="px-5 pb-6">
           <p className="mb-3.5 max-w-xl text-pretty text-muted-foreground lg:text-sm">
             This is what others see of you, along with how well they match with you. What you have passed on isn’t here.
+            {!store.showSpicy &&
+              answers.some(([id]) => store.questions.get(id)?.spicy) &&
+              " People who turn on spicy questions can also see your answers to those."}
           </p>
           <Link to="/you" className={buttonVariants({ size: "lg", variant: "outline" })}>
             Back to your page

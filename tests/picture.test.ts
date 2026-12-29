@@ -8,12 +8,14 @@ import { root } from "./helpers.ts"
 
 interface Area {
   name: string
-  topics: { name: string; questions: { body: string }[] }[]
+  topics: { name: string; questions: { body: string; spicy?: boolean }[] }[]
 }
 const areas = JSON.parse(readFileSync(join(root, "seed/questions.json"), "utf8")) as Area[]
 const seeded: Card[] = areas.flatMap((area) =>
   area.topics.flatMap((topic) =>
-    topic.questions.map(({ body }) => ({ body, area: area.name, topic: topic.name, agree: 0, pass: 0, disagree: 0 })),
+    topic.questions
+      .filter(({ spicy }) => !spicy)
+      .map(({ body }) => ({ body, area: area.name, topic: topic.name, agree: 0, pass: 0, disagree: 0 })),
   ),
 )
 const card = (body: string, [agree, pass, disagree]: number[] = [0, 0, 0]): Card => ({
@@ -83,8 +85,8 @@ function assertTidy(svg: string, said: string): Box[] {
   return writing
 }
 
-test("every question that comes with the site fits in its picture, in large letters", () => {
-  assert.equal(seeded.length, 906)
+test("every starter question with a preview fits in its picture, in large letters", () => {
+  assert.equal(seeded.length, 909)
   const sizes = new Map<number, number>()
   seeded.forEach((question, i) => {
     // Half of them with a result, half without.

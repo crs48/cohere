@@ -1,0 +1,283 @@
+{
+  "growth-1": {
+    "about": "Gross domestic product, or GDP, measures what a country produces. Pay a neighbor to look after your child and the fee counts. Do the same work yourself and it usually goes uncounted.[2]",
+    "origin": "In a 1934 report to the US Congress, economist Simon Kuznets warned against using a measure of national output to judge how well people live.[2]",
+    "agree": "A flood can put builders to work replacing ruined homes. The extra work shows up as a gain even if families end the year poorer and the town is back where it started.",
+    "disagree": "Output per person gives a good first read on what people can afford, from food to hospitals. It is easier to compare across countries than dozens of scores for things people value differently.",
+    "facts": "Across the countries in the OECD, output per person grew by 0.6% in the second quarter of 2026.[1] Over the same three months, household income per person fell by 0.1%.[1] Both figures account for changing prices.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Real household income in the OECD contracts slightly in Q2 2026",
+        "url": "https://www.oecd.org/content/dam/oecd/en/data/insights/statistical-releases/2026/11/Growth-and-economic-well-being-oecd-11-2026.pdf",
+        "from": "OECD",
+        "date": "2026-11-16"
+      },
+      {
+        "kind": "wiki",
+        "title": "Gross domestic product",
+        "url": "https://en.wikipedia.org/wiki/Gross_domestic_product",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "An alternative to GDP that factors in our wellbeing",
+        "url": "https://www.ted.com/talks/douglas_beal_an_alternative_to_gdp_that_factors_in_our_wellbeing",
+        "from": "Douglas Beal",
+        "date": "2015-06"
+      }
+    ]
+  },
+  "growth-2": {
+    "about": "A town can count new factory jobs, ask residents how they feel about life and test the river downstream. Those readings can tell different stories about the same factory.",
+    "origin": "Bhutan made the pursuit of Gross National Happiness a goal in its 2008 constitution.[3] The country uses an index to measure how well people are doing.[3]",
+    "agree": "A government has little reason to protect a river if nobody checks the water. Publishing the figures lets voters see who benefits from a new factory and who pays for it.",
+    "disagree": "The more scores officials keep, the easier it gets to pick the ones that look good. Let local people decide which problems need measuring and keep national statistics simple.",
+    "facts": "In May 2026 a United Nations panel proposed a set of measures that countries could use alongside economic output.[2] Britain’s June 2026 figures covered 59 measures of well-being, including air pollution, protected land and water quality.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "UK Measures of National Well-being Dashboard",
+        "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/articles/ukmeasuresofnationalwellbeing/dashboard",
+        "from": "Office for National Statistics",
+        "date": "2026-06-08"
+      },
+      {
+        "kind": "news",
+        "title": "United Nations proposes new global dashboard to measure progress beyond GDP",
+        "url": "https://www.un.org/en/desa/united-nations-proposes-new-global-dashboard-to-measure-progress-beyond-gdp",
+        "from": "United Nations",
+        "date": "2026-05-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Gross National Happiness",
+        "url": "https://en.wikipedia.org/wiki/Gross_National_Happiness",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "An economist makes the case for replacing GDP",
+        "url": "https://bsky.app/profile/profjeroenbergh.bsky.social/post/3mibdkhr5gs2g",
+        "from": "Jeroen van den Bergh on Bluesky",
+        "date": "2026-03-30"
+      }
+    ]
+  },
+  "growth-3": {
+    "about": "A country can produce more in total while the average person has less if the population grows faster. Another question is how much of any gain reaches people on the lowest incomes.",
+    "origin": "In 1954 economist Arthur Lewis described how an economy could grow as workers moved from farming for their own needs to jobs in industry.[4]",
+    "agree": "When there is barely enough to go around, even a fair split leaves people short. More food, better tools and steady jobs can give families choices and pay for schools.",
+    "disagree": "A new mine can make the economy grow while a village loses its farmland. Start with what families lack. Giving them secure land or a fairer share of existing wealth may do more.",
+    "facts": "In 2026 the World Bank estimated that about 811 million people lived on less than $3 a day.[1] It projected that without faster growth per person more people would face extreme poverty in 2030.[1] It also estimated that raising employment among working-age adults in poor households to 75% could cut extreme poverty by about a fifth.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "More and Better Jobs Key to Putting Poverty Reduction Back on Track",
+        "url": "https://www.worldbank.org/en/news/press-release/2026/10/26/more-and-better-jobs-key-to-putting-poverty-reduction-back-on-track",
+        "from": "World Bank",
+        "date": "2026-10-26"
+      },
+      {
+        "kind": "video",
+        "title": "New insights on poverty",
+        "url": "https://www.ted.com/talks/hans_rosling_new_insights_on_poverty",
+        "from": "Hans Rosling",
+        "date": "2007-03"
+      },
+      {
+        "kind": "study",
+        "title": "Countries do not have to become rich before they reduce emissions",
+        "url": "https://www.wider.unu.edu/publication/countries-do-not-have-become-rich-they-reduce-emissions",
+        "from": "UNU-WIDER",
+        "date": "2026-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Dual-sector model",
+        "url": "https://en.wikipedia.org/wiki/Dual-sector_model",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "growth-4": {
+    "about": "A rich country could aim for shorter workweeks and cleaner air and let its economy grow or shrink as a result. Giving up a growth target leaves room to expand things like health care.",
+    "origin": "In 1972 the authors of The Limits to Growth used a computer model to explore how long a growing population and economy could keep drawing on a finite supply of resources.[4]",
+    "agree": "Once people have enough to live well, more free time can be worth more than another raise. Using fewer materials also leaves poorer countries room to build the homes and roads they need.",
+    "disagree": "Even rich countries have families struggling to pay rent. Getting more out of every hour of work makes it easier to raise wages and care for an aging population.",
+    "facts": "A 2024 UN report found that people in rich countries used about six times as much material as people in poor countries.[3] Yet in the US, output rose while carbon dioxide emissions from consumption fell from 2005 to the time of a 2021 analysis.[1] That count includes emissions from making imports.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Many countries have decoupled economic growth from CO₂ emissions, even if we take offshored production into account",
+        "url": "https://ourworldindata.org/co2-gdp-decoupling",
+        "from": "Our World in Data",
+        "date": "2021-12-01"
+      },
+      {
+        "kind": "video",
+        "title": "A healthy economy should be designed to thrive, not grow",
+        "url": "https://www.ted.com/talks/kate_raworth_a_healthy_economy_should_be_designed_to_thrive_not_grow",
+        "from": "Kate Raworth",
+        "date": "2018-04"
+      },
+      {
+        "kind": "news",
+        "title": "Rich countries use six times more resources, generate 10 times the climate impacts than low-income ones",
+        "url": "https://www.unep.org/en/news-and-stories/press-release/rich-countries-use-six-times-more-resources-generate-10-times",
+        "from": "UN Environment Programme",
+        "date": "2024-03-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "The Limits to Growth",
+        "url": "https://en.wikipedia.org/wiki/The_Limits_to_Growth",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "growth-5": {
+    "about": "A cleaner engine can cut pollution per mile. For the air to get cleaner as the economy grows, that improvement has to outweigh any rise in the number of cars and the miles they travel.",
+    "origin": "In 1865 the English economist William Stanley Jevons argued that more efficient uses of coal had led industry to burn more of it in total.[2]",
+    "agree": "A better solar panel makes more power from the same roof. Better ways of storing electricity and recycling metals can spread the gains until even fast growth takes less from nature.",
+    "disagree": "A cheaper ride invites a longer commute. Even if every car runs on sunlight, more roads still cut through forests and more batteries still call for mines.",
+    "facts": "In 2025 world output grew about 3.1% and carbon dioxide emissions tied to energy rose about 0.4%.[1] The International Energy Agency estimates that expanding clean technologies since 2019 saved the equivalent of about 7% of global fossil fuel demand in 2025.[1] The savings slowed the rise in emissions without stopping it.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "CO2 emissions",
+        "url": "https://www.iea.org/reports/global-energy-review-2026/co2-emissions",
+        "from": "International Energy Agency",
+        "date": "2026-04-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "Jevons paradox",
+        "url": "https://en.wikipedia.org/wiki/Jevons_paradox",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Rich countries use six times more resources, generate 10 times the climate impacts than low-income ones",
+        "url": "https://www.unep.org/en/news-and-stories/press-release/rich-countries-use-six-times-more-resources-generate-10-times",
+        "from": "UN Environment Programme",
+        "date": "2024-03-01"
+      },
+      {
+        "kind": "study",
+        "title": "Countries do not have to become rich before they reduce emissions",
+        "url": "https://www.wider.unu.edu/publication/countries-do-not-have-become-rich-they-reduce-emissions",
+        "from": "UNU-WIDER",
+        "date": "2026-11"
+      }
+    ]
+  },
+  "growth-6": {
+    "about": "In a capitalist economy, private owners can keep the profits from a factory. If smoke damages a nearby farm, the cost may fall on the farmer unless a rule makes the factory pay.",
+    "origin": "In his 1920 book The Economics of Welfare, economist Arthur Pigou explained how a business can pass costs to others and how a tax could bring those costs back to it.[4]",
+    "agree": "It pays to find the next thing the rules left out. Even a company that cleans up its own factory can switch to a supplier somewhere the damage is harder to see.",
+    "disagree": "Make pollution expensive and set firm limits. A company that finds a cleaner way to make things can earn more and give its competitors a reason to follow.",
+    "facts": "Between 1990 and 2024 the European Union cut net greenhouse gas emissions within its borders by 40%.[3] Emissions from producing electricity and heat fell by 58%, while road traffic emissions rose.[3] Those figures cover one kind of environmental harm in one part of the world.[3]",
+    "links": [
+      {
+        "kind": "video",
+        "title": "Fighting Climate Change with Capitalism",
+        "url": "https://www.ted.com/talks/roger_ballentine_fighting_climate_change_with_capitalism",
+        "from": "Roger Ballentine",
+        "date": "2018-04"
+      },
+      {
+        "kind": "video",
+        "title": "To save the climate, we have to reimagine capitalism",
+        "url": "https://www.ted.com/talks/rebecca_henderson_to_save_the_climate_we_have_to_reimagine_capitalism",
+        "from": "Rebecca Henderson",
+        "date": "2020-10"
+      },
+      {
+        "kind": "news",
+        "title": "The EU has cut its greenhouse gas emissions by 40% since 1990",
+        "url": "https://www.eea.europa.eu/en/newsroom/news/the-eu-has-cut-its-greenhouse-gas-emissions-by-40-since-1990",
+        "from": "European Environment Agency",
+        "date": "2026-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Arthur Cecil Pigou",
+        "url": "https://en.wikipedia.org/wiki/Arthur_Cecil_Pigou",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "growth-7": {
+    "about": "A bus stop could carry an ad for the latest phone or no ad at all. Restricting that space changes what people see on their way to work while leaving the phone on sale.",
+    "origin": "At an advertising conference in 1954, designer Brooks Stevens used the term “planned obsolescence” for getting buyers to want a newer model before they needed one.[3]",
+    "agree": "Seeing the same new shoes on every corner can make a perfectly good pair feel shabby. Give people a break from that pressure and they can decide what to buy on their own terms.",
+    "disagree": "Who gets to decide that a purchase is needless? An ad can introduce a cheaper brand or a product that meets a need the people writing the rules have never had.",
+    "facts": "In 2019 London restricted ads on public transit for foods high in fat, salt or sugar.[1] Over ten months, household purchases of those foods rose but contained 7% fewer calories than researchers expected without the rule.[1] In May 2026 Amsterdam began barring ads for meat and fossil fuel products in public spaces.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Advertising ban was linked to lower purchases of unhealthy food and drink",
+        "url": "https://evidence.nihr.ac.uk/alert/advertising-ban-was-linked-to-lower-purchases-of-unhealthy-food-and-drink/",
+        "from": "NIHR Evidence",
+        "date": "2022-08-03"
+      },
+      {
+        "kind": "news",
+        "title": "Amsterdam becomes world’s first capital city to ban public adverts for fossil fuels and meat",
+        "url": "https://www.euronews.com/2026/02/06/amsterdam-to-enact-landmark-ban-on-fossil-fuel-and-meat-advertising-in-public-spaces",
+        "from": "Euronews",
+        "date": "2026-02-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Planned obsolescence",
+        "url": "https://en.wikipedia.org/wiki/Planned_obsolescence",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Stop Buying Stuff",
+        "url": "https://www.ted.com/talks/niko_stoifberg_stop_buying_stuff",
+        "from": "Niko Stoifberg",
+        "date": "2021-05"
+      }
+    ]
+  },
+  "growth-8": {
+    "about": "A government can cap pollution and let factories trade permits to pollute. The government sets the total and the price of permits helps decide which factories clean up first.",
+    "origin": "In 1995 the US began a program to fight acid rain.[2] Power plants could buy and sell permits for sulfur dioxide, one of the gases that cause it.[3]",
+    "agree": "The people running a plant know where they can save fuel or reuse waste. Let them earn money from doing it and they will find cheaper ways than a distant official can design.",
+    "disagree": "A river belongs to everyone downstream. If the people who pay for the damage have no say in the deal, the cheapest way to run a factory may be to dirty the water.",
+    "facts": "In 2002, trading at 761 US coal power units cost $200 million less and caused $170 million less harm to health than a uniform rule for the same total emissions, researchers estimated.[1] They used 1995 dollars.[1] Compared with letting all plants use their own permits without trading, however, trading moved pollution closer to more people and raised estimated health costs.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The impact of trading on the costs and benefits of the Acid Rain Program",
+        "url": "https://www.econ.umd.edu/sites/www.econ.umd.edu/files/pubs/1-s2.0-s0095069617301973-main.pdf",
+        "from": "H. Ron Chan and colleagues",
+        "date": "2017-12-08"
+      },
+      {
+        "kind": "read",
+        "title": "Acid Rain Program",
+        "url": "https://www.epa.gov/acidrain/acid-rain-program",
+        "from": "US Environmental Protection Agency",
+        "date": "2026-02-26"
+      },
+      {
+        "kind": "wiki",
+        "title": "Acid Rain Program",
+        "url": "https://en.wikipedia.org/wiki/Acid_Rain_Program",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Carbon pricing: how does a cap-and-trade system work?",
+        "url": "https://www.youtube.com/watch?v=bxs6ZrxLvHg",
+        "from": "Canada’s Ecofiscal Commission",
+        "date": "2018-04-03"
+      }
+    ]
+  }
+}

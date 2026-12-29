@@ -214,6 +214,18 @@ test("every other page shows the picture of the site", async () => {
   }
 })
 
+test("a spicy question stays out of link previews and the page shown while the app loads", async () => {
+  const body = "Some things are better left unsaid."
+  await server.sql`insert into questions (id, topic_id, body, spicy) values ('spicy-001', 'topic-a', ${body}, true)`
+  const { picture, html } = await previewOf("/q/spicy-001", server.another({ site: directory }))
+  assert.equal(picture, "https://cohere.test/og.png")
+  assert.match(html, /<meta property="og:title" content="Spicy question">/)
+  assert.ok(!html.split("<script")[0]!.includes(body))
+  assert.match(html, /"spicy":true/)
+  const response = await app.request("/q/spicy-001.png")
+  assert.deepEqual([response.status, response.headers.get("location")], [302, "/og.png"])
+})
+
 test("a question in letters that cannot be drawn shows the picture of the site", async () => {
   await server.sql`insert into questions (id, topic_id, body) values ('emoji-001', 'topic-a', 'Does pineapple belong on pizza? 🍍')`
   const { picture, alt } = await previewOf("/q/emoji-001")
@@ -234,7 +246,8 @@ test("a topic that is hidden is not named in the picture of its question", async
   const { pictures } = alone()
   const whereOf = async (id: string) => {
     const card = await pictures.cardOf(id)
-    return [card?.area, card?.topic]
+    assert.ok(card && card !== "spicy")
+    return [card.area, card.topic]
   }
   assert.deepEqual(await whereOf("named-001"), ["Area", "Topic A"])
   assert.deepEqual(await whereOf("named-002"), [null, null])
@@ -370,8 +383,11 @@ test("the server makes only so many new pictures in a second, and the picture of
   assert.equal(await statusOf(ids[41]!), 200)
 })
 
-test("one address cannot have all the new pictures there are", async () => {
+test("one address cannot have all the new pictures there are", async (t) => {
   const ids = await addQuestions(server.sql, 22, "mine")
+  // On a busy runner the next picture can be allowed again before the first twenty have been drawn.
+  const now = Date.now()
+  t.mock.method(Date, "now", () => now)
   const proxied = server.another({
     site: directory,
     behindProxy: true,

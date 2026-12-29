@@ -1,0 +1,360 @@
+{
+  "pandemics-1": {
+    "about": "Sending a confidential alert to health officials abroad is different from telling the public. A country can do the first while it checks whether a public warning is warranted.",
+    "origin": "In 2005 the World Health Assembly adopted rules that spell out when countries must alert the World Health Organization, or WHO.[1]",
+    "agree": "A warning can say what’s still uncertain. People elsewhere who are seeing something similar might recognize the danger and speak up, saving everyone precious time.",
+    "disagree": "A false alarm can frighten people and cost a whole region its livelihood. Health officials should have a chance to check the evidence together before they name a place in public.",
+    "facts": "Under the rules, a country must notify WHO of an event that might amount to an international public health emergency.[1] It has 24 hours from assessing the information.[1] In 2021 WHO warned that blanket travel bans could discourage countries from reporting what they find.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "International Health Regulations (2005)",
+        "url": "https://apps.who.int/gb/bd/pdf_files/IHR_2014-2022-2024-en.pdf",
+        "from": "World Health Organization"
+      },
+      {
+        "kind": "read",
+        "title": "WHO advice for international traffic in relation to the SARS-CoV-2 Omicron variant (B.1.1.529)",
+        "url": "https://www.who.int/news-room/articles-detail/who-advice-for-international-traffic-in-relation-to-the-SARS-CoV-2-omicron-variant",
+        "from": "World Health Organization",
+        "date": "2021-11-30"
+      },
+      {
+        "kind": "news",
+        "title": "Amended International Health Regulations enter into force",
+        "url": "https://www.who.int/news/item/19-09-2025-amended-international-health-regulations-enter-into-force",
+        "from": "World Health Organization",
+        "date": "2025-09-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "International Health Regulations",
+        "url": "https://en.wikipedia.org/wiki/International_Health_Regulations",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "pandemics-2": {
+    "about": "Imagine there are enough doses for hospital staff everywhere or for almost everyone in the few countries that paid first. Those are very different ways to decide who goes first.",
+    "origin": "By the end of 2020, 190 economies had signed up for COVAX, a joint effort to get COVID vaccines to people across the world.[1]",
+    "agree": "A nurse treating patients in a poor country has as much claim to protection as one in a rich country. Priority should depend on the risk you face, wherever you live.",
+    "disagree": "Governments may commit money early to secure the first doses for their citizens. Take away that promise and there may be less money to get vaccines to anyone quickly.",
+    "facts": "In 2021 advisers to COVAX reported that rich countries had largely bypassed it to secure doses for themselves.[2] Ghana received a COVAX shipment that February.[3] Gavi, a COVAX partner, says lack of cash slowed early deals and export bans helped delay large deliveries until the third quarter of 2021.[1] By December 2023 it reported nearly 2 billion doses supplied to 146 economies.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "COVID-19 vaccinations shift to regular immunisation as COVAX draws to a close",
+        "url": "https://www.gavi.org/news/media-room/covid-19-vaccinations-shift-regular-immunisation-covax-draws-close",
+        "from": "Gavi",
+        "date": "2023-12-18"
+      },
+      {
+        "kind": "read",
+        "title": "Achieving 70% COVID-19 Immunization Coverage by Mid-2022",
+        "url": "https://www.who.int/news/item/23-12-2021-achieving-70-covid-19-immunization-coverage-by-mid-2022",
+        "from": "World Health Organization",
+        "date": "2021-12-23"
+      },
+      {
+        "kind": "news",
+        "title": "COVID-19 vaccine doses shipped by the COVAX Facility head to Ghana, marking beginning of global rollout",
+        "url": "https://www.unicef.org/supply/press-releases/covid-19-vaccine-doses-shipped-covax-facility-head-ghana-marking-beginning-global",
+        "from": "UNICEF",
+        "date": "2021-02-24"
+      },
+      {
+        "kind": "video",
+        "title": "World’s first doses of Covax vaccines delivered - BBC News",
+        "url": "https://www.youtube.com/watch?v=K8Qo4ZRf2CE",
+        "from": "BBC News",
+        "date": "2021-02-24"
+      },
+      {
+        "kind": "wiki",
+        "title": "COVAX",
+        "url": "https://en.wikipedia.org/wiki/COVAX",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "pandemics-3": {
+    "about": "A doctor can notice something unusual without knowing anyone elsewhere has seen it too. Who should pay for people to put those reports together, even in years without a major emergency?",
+    "origin": "The International Health Regulations adopted in 2005 require countries to maintain the ability to spot, assess and report threats to public health.[2]",
+    "agree": "A regional office can’t investigate a warning it never gets. Every country needs people close enough to local health workers to hear concerns and take them seriously.",
+    "disagree": "A small country might do better sharing a team with its neighbors. Keeping a whole service on call could take staff away from patients who already struggle to get care.",
+    "facts": "For 2025 the World Health Organization collected self-assessments from 196 countries.[1] They scored an average of 63% across a range of tasks, a broader measure than early warning alone.[1] In 2026 the organization reported that the Pandemic Fund had helped support projects in 98 countries, including work to spot threats and train staff.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "International Health Regulations (2005) States Parties Self-assessment Annual Report",
+        "url": "https://www.who.int/data/gho/data/themes/international-health-regulations-%282005%29-monitoring-framework/",
+        "from": "World Health Organization",
+        "date": "2025"
+      },
+      {
+        "kind": "law",
+        "title": "International Health Regulations (2005)",
+        "url": "https://apps.who.int/gb/bd/pdf_files/IHR_2014-2022-2024-en.pdf",
+        "from": "World Health Organization"
+      },
+      {
+        "kind": "news",
+        "title": "Six years after COVID-19’s global alarm: Is the world better prepared for the next pandemic?",
+        "url": "https://www.who.int/news/item/02-02-2026-six-years-after-covid-19-s-global-alarm-is-the-world-better-prepared-for-the-next-pandemic",
+        "from": "World Health Organization",
+        "date": "2026-02-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "International Health Regulations",
+        "url": "https://en.wikipedia.org/wiki/International_Health_Regulations",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "pandemics-4": {
+    "about": "A government can admit a decision went badly without releasing the advice behind it. Seeing that advice might help people judge whether a better choice was possible at the time.",
+    "origin": "The UK set up a public inquiry in June 2022 to examine how it prepared for COVID and responded across England, Wales, Scotland and Northern Ireland.[1]",
+    "agree": "People who missed a last visit with a relative deserve to know how those rules were made. Showing the mistakes and what changed as a result could make the next warning easier to trust.",
+    "disagree": "An independent inquiry should hear the full story in confidence. If every mistaken suggestion might become a headline, advisers may keep quiet when ministers most need to hear doubts.",
+    "facts": "In 2025 the UK inquiry chair found that governments had acted too slowly.[2] The inquiry called for routine publication of expert advice and meeting records in major emergencies, with exceptions for reasons including personal safety.[1] In March 2026 the UK government published its response to all 19 formal recommendations in that report.[1]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "UK Government Response to the Covid-19 Inquiry Module 2 Report (HTML)",
+        "url": "https://www.gov.uk/government/publications/uk-government-response-to-the-covid-19-inquiry-module-2-report/uk-government-response-to-the-covid-19-inquiry-module-2-report-html",
+        "from": "UK Government",
+        "date": "2026-03-25"
+      },
+      {
+        "kind": "law",
+        "title": "Statement from the Chair, The Rt Hon the Baroness Hallett DBE",
+        "url": "https://covid19.public-inquiry.uk/wp-content/uploads/2025/11/18094151/Main-statement-transcript-no-timestamps.pdf",
+        "from": "UK Covid-19 Inquiry",
+        "date": "2025-11-20"
+      },
+      {
+        "kind": "video",
+        "title": "UK’s initial response to Covid led to thousands more deaths, inquiry says | BBC News",
+        "url": "https://www.youtube.com/watch?v=X5TqzKG81Vg",
+        "from": "BBC News",
+        "date": "2025-11-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "UK COVID-19 Inquiry",
+        "url": "https://en.wikipedia.org/wiki/UK_COVID-19_Inquiry",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "pandemics-5": {
+    "about": "An international health agency could advise governments, require them to share information or even direct what happens inside a country. Giving it one of those powers needn’t give it the others.",
+    "origin": "After the uneven response to COVID, countries negotiated a new agreement on pandemics.[1] The World Health Assembly adopted it in May 2025.[1]",
+    "agree": "One government’s delay can put people in many countries at risk. An agency with the power to demand timely answers could give everyone else a better chance to act.",
+    "disagree": "The same order could protect people in one place and cause severe hardship in another. Voters should be able to hold the people who make those decisions to account.",
+    "facts": "Under the international health rules updated in 2025, the World Health Organization cannot compel countries to act.[2] The pandemic agreement expressly denies its officials power to order lockdowns or compulsory vaccination.[1] In December 2026 its director said negotiations on part of the agreement still had to finish before countries could sign it.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Pandemic prevention, preparedness and response agreement",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/pandemic-prevention--preparedness-and-response-accord",
+        "from": "World Health Organization",
+        "date": "2025-06-27"
+      },
+      {
+        "kind": "news",
+        "title": "Amended International Health Regulations enter into force",
+        "url": "https://www.who.int/news/item/19-09-2025-amended-international-health-regulations-enter-into-force",
+        "from": "World Health Organization",
+        "date": "2025-09-19"
+      },
+      {
+        "kind": "read",
+        "title": "WHO Director-General’s opening remarks at the ACANU media briefing – 16 December 2026",
+        "url": "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-acanu-media-briefing---16-december-2026",
+        "from": "World Health Organization",
+        "date": "2026-12-16"
+      },
+      {
+        "kind": "wiki",
+        "title": "WHO Pandemic Agreement",
+        "url": "https://en.wikipedia.org/wiki/WHO_Pandemic_Agreement",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "WHO member countries reach landmark agreement on tackling future pandemics",
+        "url": "https://www.youtube.com/watch?v=RB8GmNVw5eI",
+        "from": "CNA",
+        "date": "2025-04-16"
+      },
+      {
+        "kind": "post",
+        "title": "The WHO chief urges leaders to finish the pandemic agreement",
+        "url": "https://bsky.app/profile/drtedros.who.int/post/3mocx7t3mcs22",
+        "from": "Tedros Adhanom Ghebreyesus on Bluesky",
+        "date": "2026-06-15"
+      }
+    ]
+  },
+  "pandemics-6": {
+    "about": "A fair comparison would count both the costs of staying home and what would have happened without the order. Some people would have stayed home out of fear anyway.",
+    "origin": "Looking back at the UK lockdowns of 2020 and 2021, the chair of the public inquiry said they saved lives but disrupted childhood and delayed other medical care.[3]",
+    "agree": "A lost year of school or a family business that closed for good could affect people long after the emergency. More limited rules might have protected those in danger at a much lower cost.",
+    "disagree": "A hospital that runs out of beds puts everyone who needs care in danger. Even a costly pause could be worth it if it kept people alive and gave hospitals time to cope.",
+    "facts": "A 2023 Royal Society review found that orders to stay home and limits on gatherings were linked to less spread of COVID.[1] Another review that year, covering 42 studies in 15 countries, found children fell behind in school, especially those from poorer homes.[2] That review measured learning during the pandemic, so it can’t put all the loss down to lockdowns.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "COVID-19: examining the effectiveness of non-pharmaceutical interventions",
+        "url": "https://royalsociety.org/-/media/policy/projects/impact-non-pharmaceutical-interventions-on-covid-19-transmission/the-royal-society-covid-19-examining-the-effectiveness-of-non-pharmaceutical-interventions-report.pdf",
+        "from": "Royal Society",
+        "date": "2023-08-23"
+      },
+      {
+        "kind": "study",
+        "title": "A systematic review and meta-analysis of the evidence on learning during the COVID-19 pandemic",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36717609/",
+        "from": "Nature Human Behaviour",
+        "date": "2023-01-30"
+      },
+      {
+        "kind": "law",
+        "title": "Statement from the Chair, The Rt Hon the Baroness Hallett DBE",
+        "url": "https://covid19.public-inquiry.uk/wp-content/uploads/2025/11/18094151/Main-statement-transcript-no-timestamps.pdf",
+        "from": "UK Covid-19 Inquiry",
+        "date": "2025-11-20"
+      },
+      {
+        "kind": "video",
+        "title": "How coronavirus lockdowns disrupted education systems worldwide | COVID-19 Special",
+        "url": "https://www.youtube.com/watch?v=DRsWWCq3pRQ",
+        "from": "DW News",
+        "date": "2020-09-29"
+      },
+      {
+        "kind": "wiki",
+        "title": "COVID-19 lockdowns",
+        "url": "https://en.wikipedia.org/wiki/COVID-19_lockdowns",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "pandemics-7": {
+    "about": "A company can give up its right to stop others copying a vaccine. A government would still have to decide which products meet its safety standards and which suppliers it will pay.",
+    "origin": "In October 2020 India and South Africa asked the World Trade Organization to relax rules on intellectual property during the COVID emergency.[5] The UK argued that those rights helped give companies a reason to invest.[3]",
+    "agree": "If other companies can supply a vaccine safely, a patent holder shouldn’t be able to keep them out during a shortage. More suppliers could also give poorer countries a chance to bargain.",
+    "disagree": "A company can agree to share with partners it trusts and still earn money to fund the next vaccine. An open invitation to competitors could make it harder to raise that money in the first place.",
+    "facts": "In June 2022 the World Trade Organization agreed to a limited change for five years.[1] It gave developing countries more freedom to authorize use of COVID vaccine patents without the owner’s permission.[1] Patent holders still had a right to payment.[1][2] Governments could decide who got permission.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "World Trade Organization: “TRIPS Waiver”",
+        "url": "https://www.everycrsreport.com/files/2022-08-31_R47231_1901af33f475c4ca0a9a9d3c00d8f5c35bc032f3.pdf",
+        "from": "Congressional Research Service",
+        "date": "2022-08-31"
+      },
+      {
+        "kind": "news",
+        "title": "WTO Covid-19 vaccine waiver leaves many disappointed",
+        "url": "https://www.swissinfo.ch/eng/politics/wto-covid-19-vaccine-waiver-leaves-many-disappointed/47690840",
+        "from": "SWI swissinfo.ch",
+        "date": "2022-06-21"
+      },
+      {
+        "kind": "law",
+        "title": "UK statement to the TRIPS Council: Item 15 waiver proposal for COVID-19",
+        "url": "https://www.gov.uk/government/news/uk-statement-to-the-trips-council-item-15",
+        "from": "UK Government",
+        "date": "2020-10-16"
+      },
+      {
+        "kind": "video",
+        "title": "Can a patent waiver speed up the global COVID vaccination drive? | DW News",
+        "url": "https://www.youtube.com/watch?v=GXWhMwixtws",
+        "from": "DW News",
+        "date": "2021-04-29"
+      },
+      {
+        "kind": "wiki",
+        "title": "TRIPS Agreement waiver",
+        "url": "https://en.wikipedia.org/wiki/TRIPS_Agreement_waiver",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "pandemics-8": {
+    "about": "Think of someone who works at the bedside of very sick patients. Should vaccination be a condition of doing that job, and should a worker who declines be offered a different role?",
+    "origin": "In 2021 the US made COVID vaccination for staff a condition of Medicare and Medicaid funding for covered health facilities, with exceptions for medical and religious reasons.[1]",
+    "agree": "Patients can’t always choose who looks after them. When a vaccine helps protect the people in their care, staff should be willing to meet that safety requirement.",
+    "disagree": "An experienced worker could be forced to choose between a medical decision and a livelihood. If other safeguards offer similar protection, losing that worker could leave patients worse off.",
+    "facts": "In January 2022 the US Supreme Court let the federal rule take effect while appeals continued.[1] The government ended the requirement in August 2023.[3] A separate US study published in 2025 found no clear change in health care employment from state vaccination rules, though it couldn’t rule out small losses.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Biden v. Missouri",
+        "url": "https://www.supremecourt.gov/opinions/21pdf/21a240_d18e.pdf",
+        "from": "Supreme Court of the United States",
+        "date": "2022-01-13"
+      },
+      {
+        "kind": "study",
+        "title": "Impacts of State COVID-19 Vaccine Mandates for Health Care Workers on Health Sector Employment in the United States",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39847751/",
+        "from": "American Journal of Public Health",
+        "date": "2025-01-23"
+      },
+      {
+        "kind": "law",
+        "title": "EXPIRED: Revised Guidance for Staff Vaccination Requirements",
+        "url": "https://www.cms.gov/medicareprovider-enrollment-and-certificationsurveycertificationgeninfopolicy-and-memos-states-and/revised-guidance-staff-vaccination-requirements",
+        "from": "Centers for Medicare & Medicaid Services",
+        "date": "2023-07-25"
+      },
+      {
+        "kind": "video",
+        "title": "Mandatory vaccinations: Human rights vs. public health? | COVID-19 Special",
+        "url": "https://www.youtube.com/watch?v=TwDfOQMXcxE",
+        "from": "DW News",
+        "date": "2021-08-09"
+      }
+    ]
+  },
+  "healthcare-5": {
+    "about": "A person may be free to turn down a vaccine but risk a fine or lose access to public places. Does the choice still count as voluntary if refusing comes at a steep price?",
+    "origin": "In 1905 the US Supreme Court upheld a vaccination law after a smallpox outbreak in Massachusetts.[3] Adults who refused faced a fine.[3]",
+    "agree": "I should have the last word about what goes into my body. I’m more likely to listen to a doctor who takes my concerns seriously than to an official who threatens a penalty.",
+    "disagree": "A choice that puts other people at risk isn’t entirely private. A temporary rule for crowded places could protect people who can’t be vaccinated and still need to leave home.",
+    "facts": "In 2021 the European Court of Human Rights upheld Czech rules tying preschool admission to routine childhood vaccinations, with medical exceptions.[2] In Canada that year, announcements that some venues would require proof of COVID vaccination were linked to a jump in first doses.[1] Within six weeks the rate was back at earlier levels or lower.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The Impact Of Provincial Proof-Of-Vaccination Policies On Age-Specific First-Dose Uptake Of COVID-19 Vaccines In Canada",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37931201/",
+        "from": "Health Affairs",
+        "date": "2023-11"
+      },
+      {
+        "kind": "read",
+        "title": "Q&A on the case of Vavřička and Others v. the Czech Republic",
+        "url": "https://www.echr.coe.int/documents/d/echr/Press_Q_A_Vavricka_Others_ENG",
+        "from": "European Court of Human Rights",
+        "date": "2021-04-08"
+      },
+      {
+        "kind": "wiki",
+        "title": "Jacobson v. Massachusetts",
+        "url": "https://en.wikipedia.org/wiki/Jacobson_v._Massachusetts",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Mandatory vaccinations: Human rights vs. public health? | COVID-19 Special",
+        "url": "https://www.youtube.com/watch?v=TwDfOQMXcxE",
+        "from": "DW News",
+        "date": "2021-08-09"
+      }
+    ]
+  }
+}

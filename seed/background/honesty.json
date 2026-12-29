@@ -1,0 +1,368 @@
+{
+  "honesty-1": {
+    "about": "A friend asks if you liked their solo after the last performance of a play. Your honest answer might help them choose their next part, or it might just take the shine off a lovely night.",
+    "origin": "About 1,600 years ago, the Christian thinker Augustine held that every lie was a sin.[2] In 2014, researchers at Wharton discussed what happens to trust when someone tells a lie to help another person.[2]",
+    "agree": "I know the difference between a request for advice and a bid for a little warmth. If nothing can be changed and my friend needs encouragement, I’m happy to say I loved the song.",
+    "disagree": "I want my friend to believe me the day I really am moved to tears. I can praise their courage or a line they sang beautifully without pretending I loved the whole thing.",
+    "facts": "In a 2015 paper, researchers tested trust in games where money was at stake.[1] People were more willing to trust a helpful liar to look out for their interests, but less willing to trust that person to tell the truth.[1] A cash reward is different from having your feelings spared.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Prosocial lies: When deception breeds trust",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0749597814000983",
+        "from": "ScienceDirect",
+        "date": "2015-01"
+      },
+      {
+        "kind": "read",
+        "title": "Is Every Lie ‘a Sin’? Maybe Not",
+        "url": "https://knowledge.wharton.upenn.edu/article/when-lying-is-ethical/",
+        "from": "Knowledge at Wharton",
+        "date": "2014-09-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "Lie",
+        "url": "https://en.wikipedia.org/wiki/Lie",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Social experiment: When we lie to avoid hurting others | Quarks",
+        "url": "https://www.youtube.com/watch?v=nd2GXFbnXoQ",
+        "from": "Quarks",
+        "date": "2018-11-04"
+      }
+    ]
+  },
+  "honesty-2": {
+    "about": "A mug cracks as you lift it from a crowded shelf. You put it aside where nobody will buy it. Telling a clerk what happened and agreeing to pay for the mug are separate decisions.",
+    "origin": "A gift shop in Miami Beach reportedly put up a sign in 1952 warning that anyone who broke an item had bought it.[2]",
+    "agree": "The clerk needs to know where the damage happened. A whole shelf might be about to come loose, and the next customer could get hurt. I’d want someone to speak up if it were my store.",
+    "disagree": "If I’ve already put the mug safely with the damaged stock and the shelf was a mess, I can see why I’d leave it there. I might spend the next hour arguing over a bill I don’t owe.",
+    "facts": "New Zealand’s consumer agency says a store can ask you to pay if you were careless.[1] If staff put fragile goods on an unstable surface and that helped cause the loss, you don’t have to pay.[1] Even a sign saying “you break it, you buy it” may carry no legal weight there.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Shop breakages",
+        "url": "https://www.consumerprotection.govt.nz/general-help/common-consumer-issues/shop-breakages",
+        "from": "Consumer Protection New Zealand"
+      },
+      {
+        "kind": "wiki",
+        "title": "You break it, you buy it",
+        "url": "https://en.wikipedia.org/wiki/You_break_it%2C_you_buy_it",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "If You Break It, Must You Buy It?",
+        "url": "https://www.findlaw.com/legalblogs/consumer-protection/if-you-break-it-must-you-buy-it/",
+        "from": "FindLaw",
+        "date": "2019-03-21"
+      }
+    ]
+  },
+  "honesty-3": {
+    "about": "You filled in for the team leader during vacations. Calling that management experience is fair enough. Saying you ran the team all summer adds a few weeks you spent taking orders.",
+    "origin": "In 2007, researchers developed a way to measure how applicants stretch the truth in interviews.[2] They distinguished polishing a real achievement from inventing one or claiming somebody else’s work.[2]",
+    "agree": "If I’ve done the job for short stretches, I know I can do it. I’d be willing to round up the time a little to get past someone who might otherwise dismiss me without a second thought.",
+    "disagree": "If we both did the same work and you add a few weeks to your story, I lose out for being accurate. The people hiring us have to decide whose experience they can count on.",
+    "facts": "A 2020 review found mixed results on whether stretching the truth led to higher interview scores.[1] Interviewers had a hard time spotting it.[1] In an experiment reported in 2007, applicants found it harder to fake answers about past behavior than about what they would do in an imagined situation.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "A review of applicant faking in selection interviews",
+        "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/ijsa.12280",
+        "from": "Wiley",
+        "date": "2020-02-05"
+      },
+      {
+        "kind": "study",
+        "title": "Measuring faking in the employment interview: development and validation of an interview faking behavior scale",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18020802/",
+        "from": "PubMed",
+        "date": "2007-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Job interview",
+        "url": "https://en.wikipedia.org/wiki/Job_interview",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "honesty-4": {
+    "about": "You’re selling a bike. The buyer says they’re glad the brakes work and you let that pass, knowing the brakes sometimes fail. You never said a word about them.",
+    "origin": "One familiar definition of lying requires saying something you believe is false.[2] In 2021, researchers tested how people use the word when someone deliberately leaves out a fact instead.[1]",
+    "agree": "If I stay quiet so you’ll hand over the money, I’m counting on you to believe something false. I might as well look you in the eye and promise the bike is safe.",
+    "disagree": "I may owe you a warning about the brakes. I don’t owe you every important fact I know. Treating silence as a lie makes it hard to protect a confidence or keep my own affairs private.",
+    "facts": "In a 2021 series of US experiments, people often called silence a lie when someone had agreed to pass on the information.[1] When the person had refused that job, opinions were more evenly split.[1] Given several ways to describe an omission, participants tended to leave lying off the list.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Lying by Omission: Experimental Studies",
+        "url": "https://www.fn.uw.edu.pl/index.php/fn/article/download/1220/1317/1707",
+        "from": "Filozofia Nauki",
+        "date": "2021-06-30"
+      },
+      {
+        "kind": "read",
+        "title": "The Definition of Lying and Deception",
+        "url": "https://plato.stanford.edu/archives/fall2026/entries/lying-definition/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+        "kind": "wiki",
+        "title": "Lie",
+        "url": "https://en.wikipedia.org/wiki/Lie",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Artful paltering: The risks and rewards of using truthful statements to mislead others",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27936834/",
+        "from": "PubMed",
+        "date": "2017-03"
+      }
+    ]
+  },
+  "honesty-5": {
+    "about": "The bus driver really did wait while you chased your runaway hat. In the version you tell at dinner, the whole bus applauds when you catch it. Only you know whether that last bit happened.",
+    "origin": "One American tradition of tall tales grew out of bragging contests on the frontier.[2] A familiar example is the fishing story in which the size of the catch strains belief.[2]",
+    "agree": "My friends came for a laugh. If I’m the one looking silly and the only thing I’ve added is a better ending, I’m happy to give them a story they’ll ask to hear again.",
+    "disagree": "The bus driver might be sitting there next time I tell it. Once everyone has laughed at the better ending, it’s awkward to admit I made it up, even if it seemed harmless at first.",
+    "facts": "In a 2004 experiment, people retold a story three times, aiming to entertain or to get it right, or skipped the retelling.[1] Later, the group that aimed for accuracy recalled the most events and exaggerated least.[1] When asked to recognize details from the story, the groups did equally well.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Telling a story or telling it straight: the effects of entertaining versus accurate retellings on memory",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1002/acp.953",
+        "from": "Applied Cognitive Psychology",
+        "date": "2004-03-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Tall tale",
+        "url": "https://en.wikipedia.org/wiki/Tall_tale",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Are all of your memories real? - Daniel L. Schacter",
+        "url": "https://www.youtube.com/watch?v=D-2p86FvqF4",
+        "from": "TED-Ed",
+        "date": "2020-09-08"
+      }
+    ]
+  },
+  "honesty-6": {
+    "about": "Suppose your friend’s partner has told you about an affair and promised to come clean. A week goes by. You know your friend still doesn’t know, and the partner asks for more time.",
+    "origin": "In a 2017 YouGov poll in Britain, 53% said they would tell a friend about the cheating and 15% said they wouldn’t.[2] Asked if they would want their own friends to tell them, 75% said yes and 8% said no.[2]",
+    "agree": "My friend is making plans for a life together without knowing something that could change their mind. If they found out I knew all along, they’d have another betrayal to deal with.",
+    "disagree": "I’d press the partner to do it. My friend deserves to hear the whole story from someone who can answer their questions, and I may only know the part the partner chose to tell me.",
+    "facts": "In December 2024, YouGov asked US citizens whether they would tell a close friend if they suspected the friend’s partner was cheating.[1] Of those asked, 31% definitely would and 28% probably would.[1] Another 17% probably wouldn’t, 9% definitely wouldn’t and 16% were unsure.[1] The figures were rounded.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "YouGov Survey: Telling a Friend",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/Telling_a_Friend_poll_results.pdf",
+        "from": "YouGov",
+        "date": "2024-12"
+      },
+      {
+        "kind": "data",
+        "title": "If your friend was being cheated on, would you tell them? Only about half of Brits say they would",
+        "url": "https://yougov.com/en-gb/articles/18536-if-your-friend-was-being-cheated-would-you-tell-th",
+        "from": "YouGov",
+        "date": "2017-07-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Infidelity",
+        "url": "https://en.wikipedia.org/wiki/Infidelity",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "honesty-7": {
+    "about": "A friend skipped a shift and asks you to say you mixed up the schedule. That could save them a final warning. It could also leave you explaining yourself to the coworker who had to stay late.",
+    "origin": "In a paper published in 2020, researchers asked how people would respond to wrongdoing by someone close to them.[2] Some expected to shield the person from punishment and deal with the matter themselves.[2]",
+    "agree": "I know what my friend stands to lose over a single bad decision. If I can take the blame without much cost, I’d do it and then make sure my friend pays back the favor to our coworker.",
+    "disagree": "I’d help my friend ask for another chance or cover their next shift. If I lie for them, we both have to keep our stories straight and our coworker is still owed an apology.",
+    "facts": "In a 2020 study, 97 children in Brazil considered stories about lying to help someone.[1] They were more willing to recommend a lie for a friend than for themselves or a group.[1] In experiments reported in 2026, readers were willing to excuse taking a stand against a friend on principle.[3] Neither test put a real friendship on the line.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "For whom is it worth lying? Prosocial lies in school children",
+        "url": "https://revistas.usp.br/paideia/en/article/view/173349",
+        "from": "Paidéia",
+        "date": "2020-08-06"
+      },
+      {
+        "kind": "study",
+        "title": "Punish or Protect? How Close Relationships Shape Responses to Moral Violations",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31535954/",
+        "from": "PubMed",
+        "date": "2020-05"
+      },
+      {
+        "kind": "study",
+        "title": "Standing on principle: How moral principles can excuse disloyalty",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S1090513826000620",
+        "from": "Evolution and Human Behavior",
+        "date": "2026-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Loyalty",
+        "url": "https://en.wikipedia.org/wiki/Loyalty",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "honesty-8": {
+    "about": "Imagine that nobody can knowingly say something false. People can still be mistaken, refuse to answer or leave out a detail. Would you feel safer trusting a stranger’s word?",
+    "origin": "The 2009 comedy The Invention of Lying imagines a world where everyone can only tell the truth.[2] The story follows the first person to discover he can say something he knows is false.[2]",
+    "agree": "Imagine how much time we’d save if a seller had to give an honest answer about a used car. Even a refusal to answer would tell me where to look for trouble.",
+    "disagree": "Someone trying to find a person who’s hiding from them could ask me directly if I’d seen them. Silence might give the game away. I’d want the freedom to send them looking somewhere else.",
+    "facts": "In a study published in 2018, people asked to be honest for three days found it more enjoyable and felt closer to others than people imagining the task expected.[1] In research published in 2017, negotiators used true statements to give others a false impression.[3] A world without lies could still have plenty of deception.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "You can handle the truth: Mispredicting the consequences of honest communication",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30148388/",
+        "from": "PubMed",
+        "date": "2018-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "The Invention of Lying",
+        "url": "https://en.wikipedia.org/wiki/The_Invention_of_Lying",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Artful paltering: The risks and rewards of using truthful statements to mislead others",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27936834/",
+        "from": "PubMed",
+        "date": "2017-03"
+      },
+      {
+        "kind": "video",
+        "title": "Ethical dilemma: Would you lie? - Sarah Stroud",
+        "url": "https://www.youtube.com/watch?v=OI-G23HF6Sw",
+        "from": "TED-Ed",
+        "date": "2022-06-02"
+      }
+    ]
+  },
+  "honesty-9": {
+    "about": "You enjoyed being close to your partner, even though you didn’t reach a climax. You can tell they’re anxious to know how it felt for you. You could say what you liked or let them believe you had an orgasm.",
+    "origin": "In the 1989 film When Harry Met Sally, Harry and Sally argue about whether a man can tell if a woman is faking an orgasm.[2] Sally puts on a demonstration over lunch at a New York deli.[2]",
+    "agree": "If we both had a lovely time and my partner is feeling a little unsure, I might want to spare them a pang of disappointment. A small pretense can let us end the evening happy.",
+    "disagree": "I’d want to know what felt good so I could do it again. If you pretend, I might keep doing something you barely enjoy and feel hurt when I learn how long I’ve been getting it wrong.",
+    "facts": "In a 2010 study of college students, both men and women said they had pretended to spare a partner’s feelings or because they wanted sex to end.[1] In a survey across six European countries reported in 2024, people who stopped faking it often said they found it easier to say what they wanted.[3] Neither finding tells us how much comfort the pretense gave a partner.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Men’s and women’s reports of pretending orgasm",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19707929/",
+        "from": "PubMed",
+        "date": "2010-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "When Harry Met Sally...",
+        "url": "https://en.wikipedia.org/wiki/When_Harry_Met_Sally...",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "This is why we stop faking orgasms",
+        "url": "https://healthsciences.ku.dk/newsfaculty-news/2024/10/this-is-why-we-stop-faking-0rgasms/",
+        "from": "University of Copenhagen",
+        "date": "2024-10-15"
+      },
+      {
+        "kind": "video",
+        "title": "The truth about faking orgasms",
+        "url": "https://www.ted.com/talks/karen_gurney_the_truth_about_faking_orgasms",
+        "from": "TEDxLondonWomen",
+        "date": "2022-02"
+      }
+    ]
+  },
+  "honesty-10": {
+    "about": "There’s a difference between naming the salary you want and giving a false answer about what you earn. Imagine a recruiter asks for your pay before saying what the new job pays.",
+    "origin": "In 2018, a Massachusetts law took effect barring employers from seeking a job applicant’s pay history before making an offer that includes pay.[2]",
+    "agree": "If I took a low wage when I was desperate, an honest answer could cost me money for years. I’d give a figure closer to what my work is worth to get a fair starting point.",
+    "disagree": "I can ask for the full value of my work and keep my old pay private. I’d hate to land a job and spend my first weeks wondering if my new boss would catch me in a lie.",
+    "facts": "In a study updated in 2024, recruiters evaluated over 2,000 job applications and offered more when they saw a higher past salary.[1] Some saw high earners as too expensive to hire.[3] In 2026, the European Commission explained that new EU rules would require employers to share starting pay or a range and bar questions about pay history.[4]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Salary History and Employer Demand: Evidence from a Two-Sided Audit",
+        "url": "https://research.upjohn.org/up_workingpapers/379/",
+        "from": "Upjohn Institute",
+        "date": "2024-02"
+      },
+      {
+        "kind": "law",
+        "title": "Learn more details about the Massachusetts Equal Pay Act",
+        "url": "https://www.mass.gov/info-details/learn-more-details-about-the-massachusetts-equal-pay-act",
+        "from": "Massachusetts"
+      },
+      {
+        "kind": "read",
+        "title": "Salary History Bans: What Does Your Number Say About You?",
+        "url": "https://business.columbia.edu/press-release/cbs-press-releases/salary-history-bans-what-does-your-number-say-about-you",
+        "from": "Columbia Business School",
+        "date": "2022-04-07"
+      },
+      {
+        "kind": "read",
+        "title": "New EU rules on pay transparency explained",
+        "url": "https://commission.europa.eu/news-and-media/news/new-eu-rules-pay-transparency-explained-2026-06-05_en",
+        "from": "European Commission",
+        "date": "2026-06-05"
+      }
+    ]
+  },
+  "honesty-11": {
+    "about": "Imagine a playful exchange with someone you find attractive. You erase a message because you don’t want your partner to see it. Nothing physical has happened.",
+    "origin": "In a 2020 study, researchers asked people whose partners had online affairs where they drew the line.[2] Their answers showed how hard it was to say which online exchanges counted as being unfaithful.[2]",
+    "agree": "The moment I start covering my tracks, I’m keeping a little part of my romantic life for someone else. My partner has to take my word for what happened, and I’ve made that word less trustworthy.",
+    "disagree": "I could be embarrassed by a silly joke or afraid my partner would read too much into it. Hiding it may be dishonest, but I’d save the word cheating for breaking an agreement about intimacy.",
+    "facts": "In a 2026 US poll by Talker Research, 36% counted hiding or deleting messages as cheating and 41% counted ongoing flirting by text.[1] Each fell short of a majority.[1] In a 2023 German study, readers judged an exchange of sexual messages between people with feelings for each other as cheating even without physical contact.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Innocent texting or infidelity? Americans have different ideas on cheating",
+        "url": "https://www.deseret.com/family/2026/08/20/talker-research-survey-cheating-infidelity-acceptable-behavior-romantic-relationship/",
+        "from": "Deseret News",
+        "date": "2026-08-20"
+      },
+      {
+        "kind": "study",
+        "title": "Internet Affairs: Partners’ Perceptions and Experiences of Internet Infidelity",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31876266/",
+        "from": "PubMed",
+        "date": "2020"
+      },
+      {
+        "kind": "study",
+        "title": "What is Infidelity? A Vignette Study on Norms and Attitudes toward Infidelity",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35920802/",
+        "from": "PubMed",
+        "date": "2023-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Emotional affair",
+        "url": "https://en.wikipedia.org/wiki/Emotional_affair",
+        "from": "Wikipedia"
+      }
+    ]
+  }
+}

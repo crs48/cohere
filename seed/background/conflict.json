@@ -1,0 +1,320 @@
+{
+  "conflict-1": {
+    "about": "Your friend replies “fine” to a plan you’ve spent all morning working out. They might be relieved to have it settled or furious that you went ahead without asking.",
+    "origin": "In 2021, researchers put a familiar worry about texting to a test.[1] They asked couples to discuss a disagreement and let chance decide who sat together and who typed.[1]",
+    "agree": "I can spend an hour trying to read the mood behind a few words. In person I can see the moment I’ve hurt you and stop to put it right before we get any further.",
+    "disagree": "When we talk, whoever can think fastest gets the last word. Over text I can go back to what you actually said, cool off and give you an answer I mean.",
+    "facts": "In the 2021 experiment with 43 couples, partners reported fewer friendly gestures like joking by text, but similar progress toward settling the disagreement.[1] A 2026 review of 15 studies found broadly similar results for couples talking through technology and in person, with some differences from couple to couple.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Effects of mediated communication on conflict behavior, resolution, and affect in romantic couples",
+        "url": "https://journals.sagepub.com/doi/10.1177/02654075211040806",
+        "from": "Journal of Social and Personal Relations",
+        "date": "2021-11-08"
+      },
+      {
+        "kind": "study",
+        "title": "A systematic review of technology-mediated conflict management in couples",
+        "url": "https://journals.sagepub.com/doi/10.1177/02654075261420989",
+        "from": "Journal of Social and Personal Relations",
+        "date": "2026-01-27"
+      },
+      {
+        "kind": "wiki",
+        "title": "Text messaging",
+        "url": "https://en.wikipedia.org/wiki/Text_messaging",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "conflict-2": {
+    "about": "You can let go of a grudge while still wanting someone held responsible. You can also make peace with what happened and feel you have no right to forgive on someone else’s behalf.",
+    "origin": "In his 1969 book The Sunflower, Holocaust survivor Simon Wiesenthal recalled a dying Nazi soldier asking him for forgiveness.[2] He left without answering and kept wondering what he should have done.[2]",
+    "agree": "Some wrongs take away things nobody can give back. Refusing to forgive can be a way of standing by the people who were hurt, especially those who can no longer speak for themselves.",
+    "disagree": "I wouldn’t put any wrong beyond the reach of forgiveness. If the person who was hurt can find peace that way, nobody else should get to tell them they owe it to us to stay angry.",
+    "facts": "A trial reported in 2024 with 4,598 people from Colombia, Hong Kong, Indonesia, South Africa and Ukraine tested a workbook on forgiveness.[1] Those given it right away reported fewer symptoms of anxiety and depression after two weeks than those still waiting.[1] In a 2026 paper, both granting and refusing forgiveness could help people feel they’d stood by their values.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "International REACH forgiveness intervention: a multisite randomised controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40018096/",
+        "from": "PubMed",
+        "date": "2024-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "The Sunflower (book)",
+        "url": "https://en.wikipedia.org/wiki/The_Sunflower_%28book%29",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Refusing to forgive can have psychological benefits",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0022103125001295",
+        "from": "Journal of Experimental Social Psych.",
+        "date": "2026-01"
+      },
+      {
+        "kind": "read",
+        "title": "Forgiveness",
+        "url": "https://plato.stanford.edu/archives/sum2026/entries/forgiveness/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+        "kind": "video",
+        "title": "How We Forgive | Richard Balkin | TEDxUniversityofMississippi",
+        "url": "https://www.youtube.com/watch?v=2AbHUNG1Qvk",
+        "from": "TEDx Talks",
+        "date": "2022-04-15"
+      }
+    ]
+  },
+  "conflict-3": {
+    "about": "You told a friend you couldn’t come to their show. They missed the message and saved you a seat. You’re sorry they spent the evening looking for you, even though you gave them fair warning.",
+    "origin": "Ontario’s Apology Act of 2009 draws a line between expressing regret and taking the blame.[2] In a civil case, an apology generally can’t be used to prove fault.[2]",
+    "agree": "I can be sorry about the evening my friend had. If my first move is to show them the message, they may never hear how much I wish I’d been there.",
+    "disagree": "If I say sorry to end a row, my friend may think I agree I let them down. We could leave with very different ideas about what I’ve promised to do next time.",
+    "facts": "In a paper published in 2013, researchers found that apologizing for something beyond your control could make people trust you more.[1] At a train station, a stranger asking to borrow a phone succeeded 47% of the time when he first apologized for the rain and 9% without that opening.[3] It’s harder to tell what an apology would do when the two people disagree over fault.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "I’m Sorry About the Rain! Superfluous Apologies Demonstrate Empathic Concern and Increase Trust",
+        "url": "https://journals.sagepub.com/doi/full/10.1177/1948550613506122",
+        "from": "Social Psychological and Personality Sci",
+        "date": "2013-09-26"
+      },
+      {
+        "kind": "law",
+        "title": "Apology Act, 2009, S.O. 2009, c. 3 - Bill 108",
+        "url": "https://www.ontario.ca/laws/statute/s09003",
+        "from": "Ontario",
+        "date": "2009"
+      },
+      {
+        "kind": "read",
+        "title": "Why It Might Be Helpful to Apologize for Something That’s Not Your Fault",
+        "url": "https://hbr.org/2013/10/why-it-might-be-helpful-to-apologize-for-something-thats-not-your-fault",
+        "from": "Harvard Business Review",
+        "date": "2013-10"
+      },
+      {
+        "kind": "video",
+        "title": "The best way to apologize (according to science)",
+        "url": "https://www.youtube.com/watch?v=q-ApAdEOm5s",
+        "from": "TED-Ed",
+        "date": "2022-12-15"
+      }
+    ]
+  },
+  "conflict-4": {
+    "about": "You’ve both been repeating yourselves for an hour. A pause could mean agreeing to talk over breakfast, or one of you turning out the light while the other is still talking.",
+    "origin": "The old advice about never going to bed angry echoes a passage in the Bible’s letter to the Ephesians about setting anger aside before sunset.[2] In 2025, the Associated Press asked whether that makes a good bedtime rule.[2]",
+    "agree": "When I’m exhausted I’ll pick a fight over the way you said good night. A hug and a promise to finish talking in the morning can do more for us than another hour of that.",
+    "disagree": "I can’t sleep when I’m wondering if we’re still all right. Even a small agreement before bed can keep me from lying awake rehearsing the fight until morning.",
+    "facts": "In a Swiss experiment published in 2021, researchers assigned 30 couples to sleep normally or stay awake all night before discussing a recurring disagreement.[1] Those who lost sleep felt less positive before and after the talk.[1] Staying up all night is a much bigger change than delaying bedtime a little.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Quarreling After a Sleepless Night: Preliminary Evidence of the Impact of Sleep Deprivation on Interpersonal Conflict",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9249692/",
+        "from": "Affective Science",
+        "date": "2021-12-07"
+      },
+      {
+        "kind": "news",
+        "title": "Couples should never go to bed angry, right? It might be time to rethink that",
+        "url": "https://medicalxpress.com/news/2025-10-couples-bed-angry-rethink.html",
+        "from": "Associated Press",
+        "date": "2025-10-04"
+      },
+      {
+        "kind": "video",
+        "title": "Why It’s Okay to Go to Bed Angry | Dr. Julie Gottman",
+        "url": "https://www.youtube.com/watch?v=QkgSUOdahnc",
+        "from": "The Gottman Institute",
+        "date": "2024-12-13"
+      },
+      {
+        "kind": "wiki",
+        "title": "Ephesians 4",
+        "url": "https://en.wikipedia.org/wiki/Ephesians_4",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "conflict-5": {
+    "about": "A friend is late again. Reminding them of the last time they kept you waiting might explain your frustration. Reminding them of a secret they let slip at school may do something else entirely.",
+    "origin": "In 2016, researchers in Canada studied what happens when past hurts come to mind during a new disagreement.[2] They borrowed an idea from the saying about throwing in everything but the kitchen sink.[2]",
+    "agree": "If we settled something and I made it right, I need to know I can put it behind me. Having to defend myself all over again makes it harder to hear what’s bothering you today.",
+    "disagree": "Each time you leave me waiting, you say it was just a few minutes. The only way I can explain why I’ve stopped making plans with you is to talk about all those other times.",
+    "facts": "In the 2016 research, people were more likely to think about old hurts during a fight when the bad memories felt fresher than the good ones.[1] People who thought back to old hurts also reported more intense fights, even when the memories stayed unspoken.[2] The research leaves open what happens when both people want to discuss a pattern.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "When Slights Beget Slights: Attachment Anxiety, Subjective Time, and Intrusion of the Relational Past in the Present",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27856726/",
+        "from": "PubMed",
+        "date": "2016-12"
+      },
+      {
+        "kind": "read",
+        "title": "Past misdeeds haunt relationships when they feel recent, study finds",
+        "url": "https://uwaterloo.ca/news/news/past-misdeeds-haunt-relationships-when-they-feel-recent",
+        "from": "University of Waterloo",
+        "date": "2016-12-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Gunnysacking",
+        "url": "https://en.wikipedia.org/wiki/Gunnysacking",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How to Heal and Process a Fight - The Gottmans Act it out",
+        "url": "https://www.youtube.com/watch?v=1xBCYkvoMAg",
+        "from": "The Gottman Institute",
+        "date": "2025-10-10"
+      }
+    ]
+  },
+  "conflict-6": {
+    "about": "A couple might both get louder as they warm to a debate. It’s a different scene when one person raises their voice and the other falls silent for fear of what comes next.",
+    "origin": "In 2014, psychologist John Gottman described happy couples who loved to argue.[2] He called them volatile and drew attention to how often they laughed together, even in the middle of a disagreement.[2]",
+    "agree": "We’re both loud when we’re excited, happy or cross. I’d sooner we spoke up, heard each other out and made up than tiptoed around something that matters to us.",
+    "disagree": "When voices rise, I start listening for a chance to get a word in. Even if we both feel fine afterward, the people in the next room may have spent the evening on edge.",
+    "facts": "A 2009 study of 1,983 couples found that partners who saw one of them as fiery and the other as eager to avoid conflict reported less satisfaction than other mismatched pairs.[1] They also reported more trouble with one person shutting the other out.[1] Those descriptions cover much more than the volume of anyone’s voice.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Perceived match or mismatch on the Gottman conflict styles: associations with relationship outcome variables",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19930437/",
+        "from": "PubMed",
+        "date": "2009-12"
+      },
+      {
+        "kind": "read",
+        "title": "The 5 Types of Couples",
+        "url": "https://www.gottman.com/blog/the-5-couple-types/",
+        "from": "The Gottman Institute",
+        "date": "2014-11-22"
+      },
+      {
+        "kind": "wiki",
+        "title": "John Gottman",
+        "url": "https://en.wikipedia.org/wiki/John_Gottman",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "conflict-7": {
+    "about": "Both friends want to come to the same birthday dinner. You could listen to each separately, offer to help them talk or leave them to sort it out. None of those requires picking a side.",
+    "origin": "Some schools teach children how to help classmates settle disputes.[1] In a 1998 study at three schools, fifth graders trained for 15 hours before trying it on the playground.[1]",
+    "agree": "Once the whole group has heard both stories, making up gets harder. A private hurt turns into a public test of loyalty and someone has to admit they were wrong in front of everyone.",
+    "disagree": "I might be the only person who knows they both want to make up. With their permission I can bring them together and give each a chance to finish a sentence.",
+    "facts": "In a 2017 study of disputes with an acquaintance, people felt just as badly about a friend who stayed neutral as one who sided against them.[2] In the school study, trained students helped settle about 90% of the playground conflicts they stepped into.[1] Taking sides and helping people talk are different choices.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The effects of primary division, student-mediated conflict resolution programs on playground aggression",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/9690929/",
+        "from": "PubMed",
+        "date": "1998-07"
+      },
+      {
+        "kind": "study",
+        "title": "Whoever is not with me is against me: The costs of neutrality among friends",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S002210311630734X",
+        "from": "Journal of Experimental Social Psych.",
+        "date": "2017-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Mediation",
+        "url": "https://en.wikipedia.org/wiki/Mediation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Elementary kids use peer mediation to help one another",
+        "url": "https://www.youtube.com/watch?v=5sMw4prqbMI",
+        "from": "North East ISD",
+        "date": "2020-01-31"
+      }
+    ]
+  },
+  "conflict-8": {
+    "about": "A teammate took credit for your work. You get the chance to leave their name off the next project. Would the satisfaction of doing it last longer than the relief of letting the slight go?",
+    "origin": "In 1625, the English writer Francis Bacon published an essay called Of Revenge.[3] In 2008, psychologists tested whether people who punished someone felt as good afterward as they expected to.[4]",
+    "agree": "When someone makes a fool of me on purpose, getting even lets me choose how the story ends. Seeing them finally understand what it felt like could be worth a lot.",
+    "disagree": "To get even I have to keep the hurt fresh until my chance comes. I’d rather forgive, make sure my work gets noticed next time and spend the evening thinking about something I enjoy.",
+    "facts": "A 2026 review of research on 14,612 people found that revenge felt good most clearly in the moment, with a weaker link to pleasure afterward.[1] In two studies published in 2020, revenge helped people feel powerful when the harm seemed deliberate.[2] Forgiveness had that effect whether or not the harm seemed deliberate.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Sweet or bitter? A meta-analytic review on pleasantness and unpleasantness of revenge",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42956249/",
+        "from": "PubMed",
+        "date": "2026-10-29"
+      },
+      {
+        "kind": "study",
+        "title": "When transgressors intend to cause harm: The empowering effects of revenge and forgiveness on victim well-being",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31823388/",
+        "from": "PubMed",
+        "date": "2020-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Essays (Francis Bacon)",
+        "url": "https://en.wikipedia.org/wiki/Essays_%28Francis_Bacon%29",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "The paradoxical consequences of revenge",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19025285/",
+        "from": "PubMed",
+        "date": "2008-12"
+      },
+      {
+        "kind": "video",
+        "title": "Why We Crave Revenge | Michael McCullough",
+        "url": "https://www.youtube.com/watch?v=15kF4ZIK_Os",
+        "from": "John Templeton Foundation",
+        "date": "2026-01-20"
+      }
+    ]
+  },
+  "conflict-9": {
+    "about": "You read your partner’s messages without permission and find evidence of an affair. When you decided to look, you couldn’t yet know what you’d find.",
+    "origin": "In a 2025 study, researchers asked 246 people who suspected a partner of cheating how they handled the uncertainty.[3] Some tried talking about it, some snooped and some avoided finding out.[3]",
+    "agree": "If my partner keeps denying what’s happening, I need a way to find out the truth. The messages let me make an informed choice about staying in a relationship built on a lie.",
+    "disagree": "Whether I had good grounds to look should depend on what I knew when I picked up the phone. Finding what I feared can’t give me permission to read other people’s private messages.",
+    "facts": "In a 2019 US poll by Pew, 70% said secretly checking a partner’s phone was rarely or never acceptable and 29% said it was acceptable at least sometimes.[1] In a US poll by YouGov that year, a third of people who had looked without permission said they found evidence for a suspicion.[2] The report didn’t say how often that suspicion was about cheating.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Dating and Relationships in the Digital Age",
+        "url": "https://www.pewresearch.org/internet/2020/05/08/dating-and-relationships-in-the-digital-age/",
+        "from": "Pew Research Center",
+        "date": "2020-05-08"
+      },
+      {
+        "kind": "data",
+        "title": "Ever snooped through a partner’s phone? You’re not alone",
+        "url": "https://yougov.com/en-us/articles/23920-snooping-partner-phone-poll-survey",
+        "from": "YouGov",
+        "date": "2019-06-21"
+      },
+      {
+        "kind": "study",
+        "title": "Are you Cheating on Me? Identifying Factors Contributing to the Use of Suspicion Confirmation and Avoidance Strategies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39830090/",
+        "from": "PubMed",
+        "date": "2025"
+      }
+    ]
+  }
+}

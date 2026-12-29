@@ -1,0 +1,202 @@
+{
+  "emergencies-1": {
+    "about": "A hospital can lose access to its appointment list even if every medical device still works. At a water plant, losing a screen that tells staff whether the water is safe can disrupt service.",
+    "origin": "In May 2017 a computer virus called WannaCry hit England’s National Health Service.[1] In five areas people had to travel farther for emergency care.[1]",
+    "agree": "A delay that costs a store a day’s sales could cost a hospital a life. Everyone depends on clean water and emergency care, including the people who keep other services running.",
+    "disagree": "An unsafe bridge or an old water main may be the bigger danger in a particular town. Spend first where the money will keep the most people safe, whatever the cause of the risk.",
+    "facts": "After WannaCry, NHS England counted 6,912 canceled appointments and estimated the full number exceeded 19,000.[1] In 2026, the US Environmental Protection Agency said it had found security weaknesses at 277 water systems in 2025 and helped address them.[2] That figure counts systems with weaknesses, not attacks.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Investigation: WannaCry cyber attack and the NHS",
+        "url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/",
+        "from": "National Audit Office",
+        "date": "2017-10-27"
+      },
+      {
+        "kind": "news",
+        "title": "EPA Actions Help Safeguard Water Systems from Cyberattacks",
+        "url": "https://www.epa.gov/newsreleases/epa-actions-help-safeguard-water-systems-cyberattacks",
+        "from": "US Environmental Protection Agency",
+        "date": "2026-02-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Critical infrastructure",
+        "url": "https://en.wikipedia.org/wiki/Critical_infrastructure",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "emergencies-2": {
+    "about": "A supermarket might take cash when its card readers go down. A hospital might need paper records and a way to check the day’s changes against its computers once service returns.",
+    "origin": "In July 2024 a faulty software update from CrowdStrike disrupted businesses around the world.[3] Microsoft estimated that it affected 8.5 million Windows devices.[2]",
+    "agree": "People still need medicine and groceries on a day the network fails. Even a slow way to serve the most urgent cases is worth practicing before a line forms at the door.",
+    "disagree": "An old record can leave out a new allergy. A bank can pay out the same money twice. Sometimes stopping briefly while staff restore a safe connection protects customers better.",
+    "facts": "In 2025 the Bank of England studied ways a possible digital pound might work offline.[1] One would record the instruction to pay but move the money later.[1] Another would let money pass directly between devices.[1] The bank said ways of controlling the risks of the second approach had yet to prove themselves on a large scale.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Design note – Offline payments",
+        "url": "https://www.bankofengland.co.uk/report/2025/offline-payments-design-note",
+        "from": "Bank of England",
+        "date": "2025-10-23"
+      },
+      {
+        "kind": "read",
+        "title": "Helping our customers through the CrowdStrike outage",
+        "url": "https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/",
+        "from": "Microsoft",
+        "date": "2024-07-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "2024 CrowdStrike-related IT outages",
+        "url": "https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "CrowdStrike IT outage continues to cause global disruption | BBC News",
+        "url": "https://www.youtube.com/watch?v=AAnERLr8BAw",
+        "from": "BBC News",
+        "date": "2024-07-20"
+      }
+    ]
+  },
+  "emergencies-3": {
+    "about": "The electricity that runs a military base may come from the same grid that powers a hospital. Losing it can hurt people far from any fighting.",
+    "origin": "In 2018 the UN General Assembly backed a rule against deliberately damaging essential systems through computer networks in breach of international law.[1] It also covered knowingly helping someone else do it.[1]",
+    "agree": "Both countries gain if a family can turn on the tap even during a bitter dispute. A clear promise can also help leaders resist pressure to strike back at civilians after an outage.",
+    "disagree": "A government that keeps the promise could face one that breaks it and denies everything. A useful agreement needs a way to tell who caused an outage and deal with violations.",
+    "facts": "In its 2018 resolution the UN described these rules as voluntary.[1] They stop short of a promise to leave every power plant alone.[1] In December 2026 the International Committee of the Red Cross drew attention to the danger of attacks disrupting civilian services across borders during wars.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Developments in the field of information and telecommunications in the context of international security",
+        "url": "https://digitallibrary.un.org/record/1655670/files/A_RES_73_27-EN.pdf",
+        "from": "United Nations General Assembly",
+        "date": "2018-12-05"
+      },
+      {
+        "kind": "read",
+        "title": "The protection of civilian critical infrastructure from ICT threats during armed conflict",
+        "url": "https://www.icrc.org/en/article/protection-civilian-critical-infrastructure-ict-threats-during-armed-conflict",
+        "from": "International Committee of the Red Cross",
+        "date": "2026-12-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Tallinn Manual",
+        "url": "https://en.wikipedia.org/wiki/Tallinn_Manual",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "emergencies-4": {
+    "about": "A confidential warning to a regulator and a public announcement serve different purposes. A company may know that a service has stopped long before it knows who was affected.",
+    "origin": "In July 2023 the US Securities and Exchange Commission adopted rules requiring public companies to disclose cyber incidents important enough to matter to investors.[1]",
+    "agree": "An early warning gives other companies time to check for trouble. If the business that got hit controls the clock, it can keep quiet while customers or investors make decisions in the dark.",
+    "disagree": "A team racing to restore a service may have few answers on the first day. An inaccurate public warning can send people scrambling to protect the wrong accounts and bury a later correction.",
+    "facts": "Under the US rule the usual deadline is four business days after the company decides an incident matters to investors.[1] Under the EU’s NIS2 rules, covered organizations generally have to warn authorities within 24 hours of learning of a significant incident, then send more details within 72 hours.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "SEC Adopts Rules on Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure by Public Companies",
+        "url": "https://www.sec.gov/newsroom/press-releases/2023-139",
+        "from": "US Securities and Exchange Commission",
+        "date": "2023-07-26"
+      },
+      {
+        "kind": "read",
+        "title": "NIS 2: A Quick Reference Guide",
+        "url": "https://www.ncsc.gov.ie/pdfs/NCSC_NIS2_Guide.pdf",
+        "from": "Ireland’s National Cyber Security Centre"
+      },
+      {
+        "kind": "wiki",
+        "title": "NIS2 Directive",
+        "url": "https://en.wikipedia.org/wiki/NIS2_Directive",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "emergencies-5": {
+    "about": "A drug made at home may depend on an ingredient produced at a single factory overseas. A country that imports most of its wheat may have a choice of dozens of suppliers.",
+    "origin": "Shortages of medicines such as antibiotics and insulin prompted the Council of the European Union to adopt new rules in December 2026.[1]",
+    "agree": "In a crisis, exporting countries may put their own people first. It can take years to get a farm or factory running, and a patient who needs medicine cannot wait for that.",
+    "disagree": "A drought can hit every farm in a country at once. Buying from several parts of the world can keep food on the shelves when the local harvest fails.",
+    "facts": "Britain’s 2026 farm report said imports can cover local shortages and that producing a high share of food at home does not guard against every disruption.[2] The EU’s 2026 medicines rules aim both to spread purchases across more suppliers and to expand production of key medicines and ingredients in Europe.[1]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Critical medicines act: Council adopts new rules to tackle shortages",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/critical-medicines-act-council-adopts-new-rules-to-tackle-shortages/",
+        "from": "Council of the European Union",
+        "date": "2026-12-11"
+      },
+      {
+        "kind": "data",
+        "title": "Chapter 14: The food chain",
+        "url": "https://www.gov.uk/government/statistics/agriculture-in-the-united-kingdom-2025/chapter-14-the-food-chain",
+        "from": "Defra",
+        "date": "2026-09-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Food security",
+        "url": "https://en.wikipedia.org/wiki/Food_security",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "emergencies-6": {
+    "about": "If a storm closes roads and knocks out power, a full freezer may be less useful than a cupboard with drinking water and food that needs no cooking.",
+    "origin": "In March 2025 the European Commission proposed drawing up guidance to help people manage on their own for at least 72 hours in a crisis.[3]",
+    "agree": "A few extra groceries mean I can stay off the roads and check on a neighbor. That leaves emergency crews free to reach people who need help most urgently.",
+    "disagree": "Water takes a lot of space and buying ahead is hard when money is tight. A neighborhood supply with a plan for delivering it can reach people a household rule leaves out.",
+    "facts": "The UK government suggests keeping three days of bottled water and food that lasts without refrigeration, buying a little at a time.[1] In 2025 the US Centers for Disease Control and Prevention advised storing at least a gallon of water per person per day for three days.[2] That includes water for cooking and brushing teeth.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Be ready for emergencies",
+        "url": "https://beready.campaign.gov.uk/be-ready-for-emergencies/",
+        "from": "UK Government"
+      },
+      {
+        "kind": "read",
+        "title": "How to Create an Emergency Water Supply",
+        "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+        "from": "US CDC",
+        "date": "2025-06-27"
+      },
+      {
+        "kind": "law",
+        "title": "EU preparedness union strategy",
+        "url": "https://commission.europa.eu/topics/preparedness/eu-preparedness-union-strategy_en",
+        "from": "European Commission",
+        "date": "2025-03-26"
+      },
+      {
+        "kind": "wiki",
+        "title": "Survival kit",
+        "url": "https://en.wikipedia.org/wiki/Survival_kit",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "What the EU recommends to be in your everyday survival kit | DW News",
+        "url": "https://www.youtube.com/watch?v=_5PBFW5xFNg",
+        "from": "DW News",
+        "date": "2025-04-03"
+      },
+      {
+        "kind": "video",
+        "title": "How to Prepare an Emergency Kit",
+        "url": "https://www.youtube.com/watch?v=o4enqHGluLI",
+        "from": "FEMA",
+        "date": "2025-09-25"
+      }
+    ]
+  }
+}

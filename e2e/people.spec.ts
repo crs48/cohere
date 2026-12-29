@@ -425,6 +425,21 @@ const list = (page: Page, title: string): Locator =>
 const heading = (list: Locator): Locator => list.getByRole("heading", { level: 2 })
 const idsInList = async (list: Locator): Promise<string[]> => (await idsOf(list.locator(".question-row"))).sort()
 
+test("whoever looks at a profile chooses whether to see its spicy questions", async ({ page, context }) => {
+  const [me, ann] = meetAll("Mia Maple", "Ann Alder")
+  await arrive(me, ann)
+  await say(ann, { "honesty-1": 1, "honesty-9": -1 })
+  await enter(context, me)
+  await page.goto(`/u/${ann.did}`)
+  await expect(question(page, "honesty-1")).toBeAttached()
+  await expect(question(page, "honesty-9")).toHaveCount(0)
+  await page.goto("/")
+  await press(page.getByRole("button", { name: "Spicy questions", exact: true }))
+  await page.goto(`/u/${ann.did}`)
+  await expect(question(page, "honesty-1")).toBeAttached()
+  await expect(question(page, "honesty-9")).toBeAttached()
+})
+
 test("somebody's page says how much you agree, where you do and where you don't", async ({ page, context }) => {
   const [me, ann] = meetAll("Mia Maple", "Ann Alder")
   follow(me, ann)

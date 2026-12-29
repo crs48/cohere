@@ -1,0 +1,566 @@
+{
+  "money-politics-1": {
+    "about": "Imagine a factory owner and a worker who disagree about a new pollution rule. Their votes count equally. Only one of them can afford to run ads across town or hire someone to keep making the case at city hall.",
+    "origin": "In 1889 the magazine Puck printed a cartoon called The Bosses of the Senate.[2] Joseph Keppler drew US senators as tiny figures at their desks, dwarfed by bags of money representing industries such as steel and oil.[2] He drew the public entrance bolted shut.[2]",
+    "agree": "A candidate who needs a few wealthy backers can learn what will upset them before ever running for office. A plan that would cost those backers money may never even reach the ballot.",
+    "disagree": "Rich people back rival causes and can waste a fortune trying to change voters’ minds. A union with thousands of members who will knock on doors can offer a candidate something a check can’t buy.",
+    "facts": "A 2021 review of 25 studies covering the US and other democracies found that policy generally came closer to what people with higher incomes wanted.[1] Some studies found little difference or even the reverse.[1] In 2025 Elon Musk spent millions backing a losing candidate for Wisconsin’s Supreme Court.[3] In July 2026 two billionaires gave the political party Reform UK £36 million each.[4]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Economic Inequality and Political Responsiveness: A Systematic Review",
+        "url": "https://www.cambridge.org/core/journals/perspectives-on-politics/article/economic-inequality-and-political-responsiveness-a-systematic-review/3364318C95A3D608048BA1800013C7E1",
+        "from": "Perspectives on Politics",
+        "date": "2021-10-11"
+      },
+      {
+        "kind": "read",
+        "title": "The Bosses of the Senate.",
+        "url": "https://www.senate.gov/art-artifacts/historical-images/political-cartoons-caricatures/38_00392_001.htm",
+        "from": "US Senate Collection",
+        "date": "1889-01-23"
+      },
+      {
+        "kind": "news",
+        "title": "In Wisconsin court race, megadonor Musk’s role helps fuel Democratic turnout",
+        "url": "https://www.investing.com/news/world-news/in-wisconsin-court-race-megadonor-musks-role-helps-fuel-democratic-turnout-3963703",
+        "from": "Reuters via Investing.com",
+        "date": "2025-04-02"
+      },
+      {
+        "kind": "news",
+        "title": "Two £36m donations to Reform UK came days before rules were tightened",
+        "url": "https://www.theguardian.com/politics/2026/dec/03/two-36m-donations-reform-uk-days-before-rules-tightened",
+        "from": "The Guardian",
+        "date": "2026-12-03"
+      },
+      {
+        "kind": "study",
+        "title": "Evidence that Legislators Grant Special Access to Donors",
+        "url": "https://www.scholars.org/contribution/evidence-legislators-grant-special-access",
+        "from": "Scholars Strategy Network",
+        "date": "2016-02-22"
+      },
+      {
+        "kind": "wiki",
+        "title": "Plutocracy",
+        "url": "https://en.wikipedia.org/wiki/Plutocracy",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Are the £72m donations to Reform a threat to democracy? | BBC Question Time",
+        "url": "https://www.youtube.com/watch?v=WBtqQviCPMQ",
+        "from": "BBC Politics",
+        "date": "2026-09-18"
+      }
+    ]
+  },
+  "money-politics-2": {
+    "about": "Giving money to a candidate and paying for your own ad in support of that candidate can be very different under the law. A cap on donations might still leave you free to spend a fortune on ads.",
+    "origin": "In 1974, after the Watergate scandal, the US set a $1,000 limit on what one person could give each federal candidate per election.[3] In 1976 the Supreme Court upheld limits on donations to guard against corruption but struck down limits on independent spending.[4]",
+    "agree": "A candidate who has to ask lots of people for small gifts has a reason to listen to them. A firm limit would make it easier to turn down a big donor’s request for a favor without risking the whole campaign.",
+    "disagree": "A newcomer may need a few generous supporters to get heard over someone already in office. A tight cap can also push money toward outside groups whose ads the candidate has no power to stop.",
+    "facts": "In the 2026 US federal elections, individuals could give each candidate $3,500 per election.[5] Canada’s 2026 limit was $1,775 per registered party, plus $1,775 shared across its local groups, candidates and people seeking nomination.[1] The UK Electoral Commission modeled a £100,000 yearly cap for nine parties from 2020 to 2025.[2] It estimated a 57% cut in reported donations if donors changed nothing else.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Annual Limits on Contributions – 2026",
+        "url": "https://elections.ca/content.aspx?dir=lim&document=lim2026&lang=e&section=pol",
+        "from": "Elections Canada",
+        "date": "2026"
+      },
+      {
+        "kind": "data",
+        "title": "How different levels of donation caps could affect political parties: sensitivity analysis",
+        "url": "https://www.electoralcommission.org.uk/research-reports-and-data/how-different-levels-donation-caps-could-affect-political-parties-sensitivity-analysis",
+        "from": "UK Electoral Commission",
+        "date": "2026-07-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Federal Election Campaign Act Amendments of 1974",
+        "url": "https://en.wikipedia.org/wiki/Federal_Election_Campaign_Act_Amendments_of_1974",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Buckley v. Valeo",
+        "url": "https://www.fec.gov/legal-resources/court-cases/buckley-v-valeo/",
+        "from": "Federal Election Commission",
+        "date": "1976-01-30"
+      },
+      {
+        "kind": "law",
+        "title": "Contribution limits for 2025-2026",
+        "url": "https://www.fec.gov/updates/contribution-limits-for-2025-2026/",
+        "from": "Federal Election Commission",
+        "date": "2025-01-30"
+      },
+      {
+        "kind": "video",
+        "title": "Should political donations be capped?",
+        "url": "https://www.youtube.com/watch?v=gvcK3J_ccMQ",
+        "from": "ITV News",
+        "date": "2026-09-14"
+      },
+      {
+        "kind": "post",
+        "title": "Transparency International UK on how campaign spending limits shape the race for donations",
+        "url": "https://bsky.app/profile/transparencyuk.bsky.social/post/3mfccf2xxw32a",
+        "from": "Transparency International UK on Bluesky",
+        "date": "2026-02-20"
+      }
+    ]
+  },
+  "money-politics-3": {
+    "about": "A lobbyist might speak for a drug company or a group of patients. A public diary could tell you who met the health minister, when they met and what they discussed, without publishing every word.",
+    "origin": "Canada began requiring paid lobbyists to register in 1989.[1] In 2008 it made them report details of certain conversations arranged in advance with ministers and other senior officials.[1] In 2010 it extended the rule to cover all members of Parliament and senators.[1]",
+    "agree": "If a minister keeps meeting drug companies while patients wait for a reply, voters should be able to ask why. A list of meetings can show whose voices were missing while a law took shape.",
+    "disagree": "A union might need to warn a minister about layoffs before the news is public. Even the names on a calendar could give the game away. People with sensitive news might keep it to themselves.",
+    "facts": "In the year to March 2026, Canada’s lobbying register listed 13,752 reports of prearranged conversations with members of Parliament.[2] Transparency International UK found that in the second half of 2025, UK ministers’ disclosures used an average of 11 words to explain each meeting’s purpose.[3] In December 2026 the UK government announced plans to publish details of ministers’ meetings monthly instead of quarterly.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "History of the lobbying regime in Canada",
+        "url": "https://lobbycanada.gc.ca/en/rules/history-of-the-lobbying-regime-in-canada/",
+        "from": "Canada’s Commissioner of Lobbying"
+      },
+      {
+        "kind": "data",
+        "title": "Annual report 2025-26",
+        "url": "https://lobbycanada.gc.ca/en/reports-and-publications/annual-report-2025-26/",
+        "from": "Canada’s Commissioner of Lobbying",
+        "date": "2026"
+      },
+      {
+        "kind": "study",
+        "title": "Lobbying, disclosure and access to government",
+        "url": "https://www.transparency.org.uk/publications/lobbying-disclosure-and-access-government",
+        "from": "Transparency International UK",
+        "date": "2026-04-17"
+      },
+      {
+        "kind": "law",
+        "title": "Government Response to the Ethics and Integrity Commission’s Report (HTML)",
+        "url": "https://www.gov.uk/government/publications/government-response-to-the-ethics-and-integrity-commissions-report/government-response-to-the-ethics-and-integrity-commissions-report-html",
+        "from": "GOV.UK",
+        "date": "2026-12-16"
+      },
+      {
+        "kind": "wiki",
+        "title": "Lobby register",
+        "url": "https://en.wikipedia.org/wiki/Lobby_register",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Lobbying: Participatory Democracy, or Crony Capitalism?",
+        "url": "https://www.youtube.com/watch?v=O7ghTqpqM8k",
+        "from": "UCL Political Science",
+        "date": "2025-02-05"
+      },
+      {
+        "kind": "news",
+        "title": "New lobbying register welcome, but reform must land “well before the next election”",
+        "url": "https://www.transparency.org.uk/news/new-lobbying-register-welcome-reform-must-land-well-next-election",
+        "from": "Transparency International UK",
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "money-politics-4": {
+    "about": "Imagine a minister who wrote the rules for banks taking a high-paying job at a bank. That move from government to business is one turn of what people call the “revolving door”.[1]",
+    "origin": "In 1975 Britain set up a committee to review jobs public servants wanted to take after leaving office.[1] A 1995 report raised concerns about ministers joining firms they had dealt with.[1] Britain then extended the rules to ministers too.[1] In 2025 the UK closed the committee and divided its duties among other bodies.[4]",
+    "agree": "A minister hoping for a job at a bank has a reason to go easy on it. Even without a promise or a favor, a big paycheck soon afterward can leave voters wondering who the rules were written for.",
+    "disagree": "Someone who helped write a rule may be just the person to help a bank follow it. A waiting period and an independent review of the job offer could guard against favors without wasting that skill.",
+    "facts": "Former Canadian ministers generally must wait two years to join a firm they had direct, significant official dealings with in their final year in office.[2] In 2025, 75% of OECD countries had waiting periods for public officials, but few tracked whether former ministers followed the rules.[3] In December 2026 the UK government said it would review its rules but had no plans to widen their reach.[4]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Propriety of Governance in Light of Greensill",
+        "url": "https://publications.parliament.uk/pa/cm5803/cmselect/cmpubadm/888/report.html",
+        "from": "UK Parliament",
+        "date": "2022-12-02"
+      },
+      {
+        "kind": "law",
+        "title": "Summary of Rules for Ministers or Parliamentary Secretaries",
+        "url": "https://www.canada.ca/en/canadian-heritage/corporate/transparency/open-government/standing-committee/chagger-information-privacy-ethics/summary-rules-ministers.html",
+        "from": "Government of Canada",
+        "date": "2020-12-09"
+      },
+      {
+        "kind": "study",
+        "title": "Conflict of interest",
+        "url": "https://www.oecd.org/en/publications/anti-corruption-and-integrity-outlook-2026_16708b78-en/full-report/component-7.html",
+        "from": "OECD",
+        "date": "2026-03-24"
+      },
+      {
+        "kind": "law",
+        "title": "Government Response to the Ethics and Integrity Commission’s Report (HTML)",
+        "url": "https://www.gov.uk/government/publications/government-response-to-the-ethics-and-integrity-commissions-report/government-response-to-the-ethics-and-integrity-commissions-report-html",
+        "from": "GOV.UK",
+        "date": "2026-12-16"
+      },
+      {
+        "kind": "wiki",
+        "title": "Revolving door (politics)",
+        "url": "https://en.wikipedia.org/wiki/Revolving_door_(politics)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The Political Economy of the Revolving Door with Benjamin C.K. Egerod - Part 1 of 2",
+        "url": "https://www.youtube.com/watch?v=f-12jrtqygo",
+        "from": "Stigler Center",
+        "date": "2020-02-18"
+      }
+    ]
+  },
+  "money-politics-5": {
+    "about": "Think of a building inspector who takes money to overlook a fault. The person paying is happy with the deal. The people who move in may never know what risk they took.",
+    "origin": "In 1621 England’s Lord Chancellor, Francis Bacon, was found guilty of corruption.[1] He said the gifts he took from people whose cases he judged had never swayed him.[1] He spent just days in the Tower of London and the king canceled his fine, but Parliament barred him from public office.[1]",
+    "agree": "A single bribe can put a whole neighborhood at risk. If you can buy the inspector, honest builders have to compete with cheats. The harm can last long after a bank has replaced the money a robber took.",
+    "disagree": "Even a robber who leaves empty-handed can leave a bank teller afraid to go back to work. Taking money to move a permit up the line is wrong, but losing the job and paying a fine might be enough.",
+    "facts": "A US federal official who takes a bribe faces up to fifteen years in prison.[2] For a bank robbery by intimidation alone, the federal limit is twenty years.[3] In England and Wales, sentencing guidelines updated in 2026 set a starting point of 7 years for the most serious cases of taking a bribe.[4] For the most serious cases of professionally planned robbery against a business, judges start at 16 years.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Francis Bacon",
+        "url": "https://en.wikipedia.org/wiki/Francis_Bacon",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "18 U.S. Code § 201 - Bribery of public officials and witnesses",
+        "url": "https://www.law.cornell.edu/uscode/text/18/201",
+        "from": "Legal Information Institute"
+      },
+      {
+        "kind": "law",
+        "title": "18 U.S. Code § 2113 - Bank robbery and incidental crimes",
+        "url": "https://www.law.cornell.edu/uscode/text/18/2113",
+        "from": "Legal Information Institute"
+      },
+      {
+        "kind": "law",
+        "title": "Bribery",
+        "url": "https://sentencingcouncil.org.uk/guidelines/bribery/",
+        "from": "Sentencing Council",
+        "date": "2026-10-05"
+      },
+      {
+        "kind": "law",
+        "title": "Robbery – professionally planned commercial",
+        "url": "https://sentencingcouncil.org.uk/guidelines/robbery-professionally-planned-commercial",
+        "from": "Sentencing Council",
+        "date": "2026-10-05"
+      },
+      {
+        "kind": "news",
+        "title": "Ex-New Jersey Sen. Bob Menendez sentenced to 11 years in prison for bribery conviction",
+        "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2025/01/29/judge-set-to-sentence-former-sen-bob-menendez-who-was-convicted-of-taking-bribes-of-cash-and-gold",
+        "from": "Associated Press",
+        "date": "2025-01-29"
+      },
+      {
+        "kind": "video",
+        "title": "Menendez sentenced to 11 years for corruption scandal",
+        "url": "https://www.youtube.com/watch?v=Rrtp2oUWtRQ",
+        "from": "NJ PBS News",
+        "date": "2025-01-29"
+      }
+    ]
+  },
+  "money-politics-6": {
+    "about": "Imagine a lawmaker who buys shares in a drug company before voting on what the government will pay for its medicines. Even if the vote is public and the trade legal, the lawmaker stands to gain.",
+    "origin": "In 2011 the TV show 60 Minutes asked whether members of the US Congress were trading on inside information.[1] Senators from both parties revived bills to curb the practice.[1] The 2012 STOCK Act confirmed that insider trading laws cover lawmakers and required them to report stock trades over $1,000.[2]",
+    "agree": "Voters shouldn’t have to guess whether a lawmaker is trying to bring down drug prices or make a profit. A politician can still save for retirement through a fund that spreads money across many companies.",
+    "disagree": "A tax vote can affect almost every company in the country. Why stop someone selling shares to pay for college? Publish the trades and punish anyone who uses secrets learned on the job.",
+    "facts": "On December 9, 2026, the US House passed a bill to bar lawmakers from buying individual stocks and require public notice before sales.[2] The Senate had yet to pass it by December 22.[2] Canadian ministers generally have 120 days after appointment to sell publicly traded shares or put them in a blind trust managed by someone else.[3] A 2026 study of US lawmakers’ trades from 2012 to 2023 found they did no better than the market on average.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "STOCK Act",
+        "url": "https://en.wikipedia.org/wiki/STOCK_Act",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Proposals to Limit Member of Congress Financial Activities: Analysis of Introduced Legislation in the 119th Congress",
+        "url": "https://www.everycrsreport.com/reports/R48641.html",
+        "from": "Congressional Research Service",
+        "date": "2026-12-22"
+      },
+      {
+        "kind": "read",
+        "title": "Divestment of assets and blind trusts",
+        "url": "https://www.ethicscanada.ca/en/rules/219f6ae62b9c22507dd9f81cfe91bf40",
+        "from": "Ethics Canada",
+        "date": "2023-10-15"
+      },
+      {
+        "kind": "study",
+        "title": "Capital in the Capitol: Congressional Trades Resemble Uninformed Retail Trading",
+        "url": "https://ideas.repec.org/p/nbr/nberwo/35041.html",
+        "from": "National Bureau of Economic Research",
+        "date": "2026-04"
+      },
+      {
+        "kind": "news",
+        "title": "House passes bill to curb stock trading by government officials",
+        "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/09/house-passes-bill-to-curb-stock-trading-by-government-officials",
+        "from": "Associated Press",
+        "date": "2026-12-09"
+      },
+      {
+        "kind": "video",
+        "title": "Lawmakers discuss congressional stock trading ban",
+        "url": "https://www.youtube.com/watch?v=SrxYWT_QDQg",
+        "from": "C-SPAN",
+        "date": "2026-12-11"
+      },
+      {
+        "kind": "post",
+        "title": "Senator Maggie Hassan proposes a ban on owning individual stocks",
+        "url": "https://bsky.app/profile/hassan.senate.gov/post/3n4q4n7taxy2m",
+        "from": "Senator Maggie Hassan on Bluesky",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  "money-politics-7": {
+    "about": "Tax money can go straight to a campaign or follow a voter’s choice. A city could add money each time a resident gives a small gift, or give voters vouchers to spend on candidates.",
+    "origin": "After a string of corruption scandals, New York City voters set up a campaign finance board in 1988 to curb the influence of private money.[2] In 1989 the board matched the first $1,000 each city resident gave to a participating candidate, dollar for dollar.[2]",
+    "agree": "A candidate who can pay for a campaign with small gifts from neighbors can afford to turn down a big donor. Someone with good ideas and few wealthy friends has a reason to run.",
+    "disagree": "Why should my taxes pay for ads that attack the things I care about? If the parties in office get to decide who qualifies, they can set a bar that keeps their challengers out.",
+    "facts": "Seattle gave each registered voter four $25 vouchers for city campaigns.[1] A 2022 study estimated that vouchers drew 350% more donors to council races in the first two election cycles but found no clear drop in private donations.[1] In 2025 South Australia paired public funding with a ban on most state campaign donations.[3] In March 2026 state parties could still raise money for federal races.[4]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The effects of public campaign funding: Evidence from Seattle’s Democracy Voucher program",
+        "url": "https://ideas.repec.org/a/eee/pubeco/v211y2022ics0047272722000780.html",
+        "from": "Journal of Public Economics",
+        "date": "2022-07"
+      },
+      {
+        "kind": "read",
+        "title": "CFB Milestones",
+        "url": "https://www.nyccfb.info/about/cfb-milestones/",
+        "from": "New York City Campaign Finance Board"
+      },
+      {
+        "kind": "law",
+        "title": "SA’s world leading political donations ban now in force",
+        "url": "https://www.agd.sa.gov.au/news/sas-world-leading-political-donations-ban-now-in-force",
+        "from": "Attorney-General’s Department",
+        "date": "2025-07-01"
+      },
+      {
+        "kind": "news",
+        "title": "Parties raise federal campaign funds amid South Australia’s political donation ban",
+        "url": "https://www.abc.net.au/news/2026-03-03/sa-parties-raise-funds-for-federal-counterparts/106395962",
+        "from": "ABC News",
+        "date": "2026-03-03"
+      },
+      {
+        "kind": "video",
+        "title": "Matching Funds Program Explained | Amplify Your Voice in NYC Elections",
+        "url": "https://www.youtube.com/watch?v=D2Zvwdw_SUg",
+        "from": "NYC Votes and NYC Campaign Finance Board",
+        "date": "2025-10-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Campaign finance",
+        "url": "https://en.wikipedia.org/wiki/Campaign_finance",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "money-politics-8": {
+    "about": "Suppose a country asks a social network to pay newspapers for sharing their stories. If the network stops showing news instead, who stands to lose more? The answer can shape the deal each side is willing to accept.",
+    "origin": "Britain’s East India Company was a private trading firm.[2] Victories in battle in 1757 and 1764 gave it control of the revenues of Bengal, Bihar and Orissa in India.[2] In 1858 the British Crown took over the company’s Indian territories and its army.[3]",
+    "agree": "A company can move its next factory abroad. A town can’t move its workers and their families to follow it. The threat of losing jobs can be enough to make a government rewrite a tax law.",
+    "disagree": "A company needs customers, and a government can shut it out of a whole market. Governments can also tax a company, break it up or take it over. A company can’t do the same to them.",
+    "facts": "Canada passed a law in 2023 to get big online platforms to pay news outlets for their work.[1] Meta responded by blocking news links on Facebook and Instagram in Canada.[6] Canada let Google skip the required talks with publishers after it agreed to pay into a fund for Canadian news outlets.[4] In 2026 the fund had 102.5 million Canadian dollars to distribute.[4]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Minister says discussions with Meta ‘confidential’ following reports of possible deal",
+        "url": "https://vancouver.citynews.ca/2026/11/18/minister-says-discussions-with-meta-confidential-following-reports-of-possible-deal/",
+        "from": "The Canadian Press",
+        "date": "2026-11-18"
+      },
+      {
+        "kind": "read",
+        "title": "Parliament and the East India Company",
+        "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-empire/parliament-and-the-american-colonies-before-1765/parliament-and-the-east-india-company/",
+        "from": "UK Parliament"
+      },
+      {
+        "kind": "read",
+        "title": "East India Company and Raj 1785-1858",
+        "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-empire/parliament-and-the-american-colonies-before-1765/east-india-company-and-raj-1785-1858/",
+        "from": "UK Parliament"
+      },
+      {
+        "kind": "data",
+        "title": "Independent Auditor’s Report on the Impact of the Online News Act 2025-2026",
+        "url": "https://crtc.gc.ca/eng/publications/reports/ona26.htm",
+        "from": "CRTC",
+        "date": "2026-10-23"
+      },
+      {
+        "kind": "video",
+        "title": "Google to pay $100M to Canadian news publishers",
+        "url": "https://www.youtube.com/watch?v=AJ1Z9oHiLcM",
+        "from": "CBC News",
+        "date": "2023-11-29"
+      },
+      {
+        "kind": "wiki",
+        "title": "Online News Act",
+        "url": "https://en.wikipedia.org/wiki/Online_News_Act",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "money-politics-9": {
+    "about": "Suppose lawmakers want to cut plastic waste. They might ask packaging companies to explain how their machines work, invite them to suggest changes to a bill or give them seats on the panel drafting it.",
+    "origin": "In Britain, people could approach lawmakers in the lobbies of Parliament before and after debates.[1] In 1893 Parliament required officials to seek views on certain proposed rules.[2] In 1946 the US made public comment part of the way federal agencies write rules.[2]",
+    "agree": "Ask the people who run a bottling plant how long it takes to replace a machine. They might spot a cheaper way to save just as much plastic, or a loophole a rival could use to get around the rule.",
+    "disagree": "A company has a clear reason to ask for a delay. The people who pay to clean up the waste may never get a seat at that table. Engineers can explain the machines without giving their employers a hand in writing the law.",
+    "facts": "In 2026 the UK asked how to check claims about recycled plastic in packaging.[3] Of 116 replies, 83 came from businesses and 26 from trade groups.[3] The government then said it planned to require independent checks.[3] In 2026 the Guardian reported that an EU rule keeping environmental data for individual data centers private closely followed wording Microsoft and trade groups proposed in 2024.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Lobbying",
+        "url": "https://en.wikipedia.org/wiki/Lobbying",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "The Lost English Roots of Notice-and-Comment Rulemaking",
+        "url": "https://yalelawjournal.org/article/the-lost-english-roots-of-notice-and-comment-rulemaking",
+        "from": "Yale Law Journal",
+        "date": "2025-04-30"
+      },
+      {
+        "kind": "law",
+        "title": "Plastic Packaging Tax — Potential certification for mechanically recycled plastic packaging",
+        "url": "https://www.gov.uk/government/consultations/plastic-packaging-tax-mechanically-recycled-plastic-packaging/outcome/plastic-packaging-tax-potential-certification-for-mechanically-recycled-plastic-packaging",
+        "from": "HM Revenue & Customs",
+        "date": "2026-10-28"
+      },
+      {
+        "kind": "news",
+        "title": "US tech firms successfully lobbied EU to keep datacentre emissions secret",
+        "url": "https://www.theguardian.com/technology/2026/apr/17/microsoft-us-tech-firms-lobbied-eu-secrecy-rules-datacentre-emissions",
+        "from": "The Guardian",
+        "date": "2026-04-17"
+      },
+      {
+        "kind": "video",
+        "title": "The corporate lobbying playbook: 4 tactics shaping EU laws",
+        "url": "https://www.youtube.com/watch?v=U6Bslf5_5Z8",
+        "from": "CEO | Corporate Europe Observatory",
+        "date": "2026-03-03"
+      }
+    ]
+  },
+  "money-politics-10": {
+    "about": "A labor union brings workers together to bargain over pay and conditions. A union can also back candidates, organize volunteers to knock on doors or press for laws that cover workers outside the union.",
+    "origin": "In 1899 a member of a railway union in Doncaster proposed bringing groups on the left together to back candidates for Britain’s Parliament.[1] In London in 1900, unions and socialist groups formed the Labour Representation Committee.[1] In 1906 its lawmakers chose the name Labour Party.[1]",
+    "agree": "When a union helps elect a mayor and then negotiates pay with that mayor, who speaks for everyone paying the bill? Workers without a union may have just as good a claim on public money and far less say.",
+    "disagree": "A hospital cleaner can hardly take a day off to argue for better sick pay at the legislature. Hospital owners can hire people to do that work. Joining forces gives workers a chance to be heard too.",
+    "facts": "A 2020 study found that in districts with strong unions, US House members gave about equal weight to the views of rich and poor residents.[2] From February 18, 2026, new union members in Great Britain had to opt out if they wanted to avoid paying into their union’s political fund.[3] In March 2026, the union Unite announced a 40% cut in its fees to Labour over a garbage collectors’ strike in Birmingham.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Labour Representation Committee (1900)",
+        "url": "https://en.wikipedia.org/wiki/Labour_Representation_Committee_(1900)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Reducing Unequal Representation: The Impact of Labor Unions on Legislative Responsiveness in the U.S. Congress",
+        "url": "https://www.cambridge.org/core/journals/perspectives-on-politics/article/abs/reducing-unequal-representation-the-impact-of-labor-unions-on-legislative-responsiveness-in-the-us-congress/D72A0BDB4EA513DFE988331D5380E8DE",
+        "from": "Perspectives on Politics",
+        "date": "2020-07-21"
+      },
+      {
+        "kind": "law",
+        "title": "Trade union political funds: a guide for trade unions, their members and others",
+        "url": "https://www.gov.uk/government/publications/trade-union-political-funds/trade-union-political-funds-a-guide-for-trade-unions-their-members-and-others",
+        "from": "UK Government",
+        "date": "2026-12-09"
+      },
+      {
+        "kind": "news",
+        "title": "Unite announces cut to Labour membership fees by £580,000",
+        "url": "https://www.theguardian.com/uk-news/2026/mar/11/unite-announces-cut-to-labour-membership-fees-by-more-than-half-a-million-pounds",
+        "from": "The Guardian",
+        "date": "2026-03-11"
+      },
+      {
+        "kind": "video",
+        "title": "Unite boss questions what Labour stands for and predicts Starmer will be ousted",
+        "url": "https://www.youtube.com/watch?v=mg0O5gBopzs",
+        "from": "Sky News",
+        "date": "2026-03-19"
+      }
+    ]
+  },
+  "trust-government-1": {
+    "about": "A mayor voting on a new train line might collect rent on shops near a proposed station. An ethics officer could check for a conflict in private, or the whole town could see where the mayor’s income comes from.",
+    "origin": "In 1952, US vice presidential candidate Richard Nixon went on TV and listed what he earned from his Senate job and from giving speeches.[1] After Watergate, the 1978 Ethics in Government Act required presidents and other US officials to report their sources of income.[2]",
+    "agree": "A local shopkeeper might spot a connection that an official in the capital would miss. Letting people see who pays their leaders gives them a chance to ask about a deal before it goes through.",
+    "disagree": "Publishing every source of income could cost a leader’s family its privacy. A leader could give an independent watchdog the full list, then make any conflicts public and sit out those decisions.",
+    "facts": "Canadian ministers must tell the ethics commissioner the sources and amounts of their income.[3] Most details stay private, but ministers must publicly declare interests in private companies.[3] In 2026 Reuters used a US presidential filing to report what Donald Trump’s businesses earned from selling digital tokens.[4] In September 2026 the UK government said publishing a tax return was a personal choice.[5]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "September 23, 1952: “Checkers” Speech",
+        "url": "https://millercenter.org/the-presidency/presidential-speeches/september-23-1952-checkers-speech",
+        "from": "Miller Center",
+        "date": "1952-09-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "Ethics in Government Act",
+        "url": "https://en.wikipedia.org/wiki/Ethics_in_Government_Act",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Reporting (Rules for ministers and parliamentary secretaries)",
+        "url": "https://www.ethicscanada.ca/en/rules-for-ministers-and-parliamentary-secretaries-reporting",
+        "from": "Ethics Canada"
+      },
+      {
+        "kind": "news",
+        "title": "Trump reports over $1.4 billion in income from crypto ventures",
+        "url": "https://www.investing.com/news/politics-news/trump-reports-over-14-billion-in-income-from-crypto-ventures-4809802",
+        "from": "Reuters via Investing.com",
+        "date": "2026-07-23"
+      },
+      {
+        "kind": "law",
+        "title": "Written questions and answers",
+        "url": "https://questions-statements.parliament.uk/written-questions/detail/2026-07-15/HL2136",
+        "from": "UK Parliament",
+        "date": "2026-09-01"
+      },
+      {
+        "kind": "video",
+        "title": "Checkers Speech (full version)",
+        "url": "https://www.youtube.com/watch?v=JpWwgwytdzk",
+        "from": "Richard Nixon Foundation",
+        "date": "2012-01-16"
+      }
+    ]
+  }
+}

@@ -25,7 +25,7 @@ const arrangements = new Map<string, Arrangement>()
 export function useArrangement(key: string, wanted: Omit<Wanted, "seed">) {
   const catalogue = useSubject("catalogue")
   const [, redraw] = useState(0)
-  const signature = JSON.stringify(wanted)
+  const signature = JSON.stringify({ ...wanted, spicy: store.showSpicy })
 
   // The list you came from is still there while you search.
   const nameOf = (key: string) => (wanted.search ? `${key} search` : key)

@@ -1,0 +1,503 @@
+{
+  "food-health-1": {
+    "about": "A store could make a bag of apples cheaper than a bag of chips in two ways. Someone could help pay for the apples, or a tax could raise the price of the chips.",
+    "origin": "In 2024 the World Health Organization urged governments to use prices to encourage healthier diets.[2] It recommended help with the cost of foods like fruit and vegetables.[2]",
+    "agree": "When I have a little money left for dinner, it matters which bag is on sale. Give me a discount on fresh food and I can put something different on the table tonight.",
+    "disagree": "I’d give families money to spend as they see fit. A bargain on apples does little for someone who needs a filling meal, and a tax on chips could leave them with even less.",
+    "facts": "A 2022 review found that stores sold more fruit and vegetables when someone helped pay for them.[1] Most of the subsidies were aimed at people with low incomes.[1] In studies that measured how much people actually ate, the change was too small or uncertain to draw a firm conclusion.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Evaluation of Economic and Health Outcomes Associated With Food Taxes and Subsidies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35648401/",
+        "from": "PubMed",
+        "date": "2022-06-01"
+      },
+      {
+        "kind": "news",
+        "title": "WHO launches new guideline on fiscal policies to promote healthy diets",
+        "url": "https://www.who.int/news/item/14-06-2024-who-launches-new-guideline-on-fiscal-policies-to-promote-healthy-diets",
+        "from": "World Health Organization",
+        "date": "2024-06-14"
+      },
+      {
+        "kind": "wiki",
+        "title": "Fat tax",
+        "url": "https://en.wikipedia.org/wiki/Fat_tax",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "1 in 3 People Cannot Afford a Healthy Diet - Press Conference | United Nations",
+        "url": "https://www.youtube.com/watch?v=whLAp1FcVkI",
+        "from": "United Nations",
+        "date": "2026-07-16"
+      }
+    ]
+  },
+  "food-health-2": {
+    "about": "A cartoon selling cookies during a children’s show is an easy case to spot. What about a sports star in a commercial for the whole family, or a company logo in a game?",
+    "origin": "On January 5, 2026, the UK began restricting TV ads before 9 pm and paid online ads at any hour for certain foods and drinks.[1] The rules cover products high in fat, sugar and salt but allow brand ads that don’t show an identifiable product.[2]",
+    "agree": "Children learn the songs and ask for the cereal long before they can judge a sales pitch. Parents shouldn’t have to compete at breakfast with a campaign designed to get around them.",
+    "disagree": "Keep sales pitches out of children’s shows. Trying to stop children from seeing any ad for a treat could also keep adults from hearing about it almost anywhere they go.",
+    "facts": "A 2022 review found that children and teenagers exposed to food marketing tended to eat more and were more likely to choose the foods on offer.[3] There was little evidence on changes in body weight.[3] That makes it hard to predict how much a ban would change children’s health.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Landmark junk food ad ban to protect kids’ health",
+        "url": "https://www.gov.uk/government/news/landmark-junk-food-ad-ban-to-protect-kids-health",
+        "from": "UK Department of Health and Social Care",
+        "date": "2026-01-05"
+      },
+      {
+        "kind": "news",
+        "title": "Ban on TV junk food advertising before 9pm comes into force in UK",
+        "url": "https://www.theguardian.com/media/2026/jan/05/ban-tv-junk-food-advertising-9pm-online-obesity",
+        "from": "The Guardian",
+        "date": "2026-01-05"
+      },
+      {
+        "kind": "study",
+        "title": "Association of Food and Nonalcoholic Beverage Marketing With Children and Adolescents’ Eating Behaviors and Health",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35499839/",
+        "from": "PubMed",
+        "date": "2022-07-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Food marketing toward children",
+        "url": "https://en.wikipedia.org/wiki/Food_marketing_toward_children",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Is Your Favorite Snack Banned? | Newsround | News For Kids",
+        "url": "https://www.youtube.com/watch?v=xzjj0AvnUek",
+        "from": "BBC Newsround",
+        "date": "2026-01-05"
+      },
+      {
+        "kind": "post",
+        "title": "A British health researcher welcomes the limits on TV ads",
+        "url": "https://bsky.app/profile/nihr-phirst.bsky.social/post/3mborqnm5ds2x",
+        "from": "NIHR PHIRST on Bluesky",
+        "date": "2026-01-05"
+      }
+    ]
+  },
+  "food-health-3": {
+    "about": "A single grade lets you compare two cereals at a glance. A warning can tell you which is high in sugar, even if it has enough fiber to earn a good grade overall.",
+    "origin": "In 2022 Canada gave food makers until January 2026 to put a symbol on the front of packaged foods high in saturated fat, sugars or sodium.[1] Some foods were exempt.[2]",
+    "agree": "I want to compare two boxes while the kids are pulling on my sleeve. If every brand has to use the same clear sign, the one with the prettiest picture has less of an advantage.",
+    "disagree": "A jar of sauce may last a month and a box of cereal a few mornings. A grade can’t tell me how much I’ll eat, and I may care more about salt than sugar.",
+    "facts": "A 2024 review found that labels on the front probably helped shoppers understand what was in food and make healthier purchases.[3] Signs that explained what the numbers meant worked better than plain figures.[3] No single kind of sign came out ahead every time.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Government of Canada unveils new front-of-package nutrition symbol",
+        "url": "https://www.canada.ca/en/health-canada/news/2022/06/government-of-canada-unveils-new-front-of-package-nutrition-symbol.html",
+        "from": "Health Canada",
+        "date": "2022-06-30"
+      },
+      {
+        "kind": "read",
+        "title": "Nutrition labelling: Front-of-package nutrition symbol",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/nutrition-labelling/front-package.html",
+        "from": "Health Canada"
+      },
+      {
+        "kind": "study",
+        "title": "The Potential Effectiveness of Front-of-Pack Nutrition Labeling for Improving Population Diets",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38857543/",
+        "from": "PubMed",
+        "date": "2024-08-12"
+      },
+      {
+        "kind": "wiki",
+        "title": "Nutrition facts label",
+        "url": "https://en.wikipedia.org/wiki/Nutrition_facts_label",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Are the new labels on high fat, sugar and sodium foods visible enough?",
+        "url": "https://www.youtube.com/watch?v=KAX4hdAqoj8",
+        "from": "CBC News: The National",
+        "date": "2026-01-01"
+      }
+    ]
+  },
+  "food-health-4": {
+    "about": "Some schools serve everyone the same lunch and send no bills home. Others ask about family income to decide who eats free. Both have to decide what goes on the tray.",
+    "origin": "Finland passed a law in 1943 giving schools five years to provide meals for all pupils.[2] By 1948 all schools offered a free meal.[2]",
+    "agree": "Nobody needs to know whose parents can pay. Children whose families miss a form or have a bad month get lunch too. Eating together can be as ordinary a part of school as reading together.",
+    "disagree": "I’d spend the money on better food and enough time to eat it. Cover the full price for families who need help and let the rest pay something toward a meal their children enjoy.",
+    "facts": "A 2024 US review covering more than 11,000 schools linked free meals for all with more children eating school lunch.[1] School attendance stayed the same or improved, with less certainty.[1] At the start of the 2026 school year England expanded free meals to all children in families receiving a benefit called Universal Credit.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Universal Free School Meals and School and Student Outcomes: A Systematic Review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39120904/",
+        "from": "PubMed",
+        "date": "2024-08-01"
+      },
+      {
+        "kind": "read",
+        "title": "School Meals for All",
+        "url": "https://www.oph.fi/sites/default/files/documents/um_casestudyfinland_schoolfeeding_june2019_netti.pdf",
+        "from": "Finnish National Agency for Education",
+        "date": "2019-06"
+      },
+      {
+        "kind": "law",
+        "title": "Implementing changes to free school meals",
+        "url": "https://www.gov.uk/government/publications/free-school-meals-guidance-for-schools-and-local-authorities/implementing-changes-to-free-school-meals",
+        "from": "UK Department for Education",
+        "date": "2026-10-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "School meal",
+        "url": "https://en.wikipedia.org/wiki/School_meal",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "School food in England",
+        "url": "https://www.gov.uk/government/publications/standards-for-school-food-in-england/school-food-in-england",
+        "from": "UK Department for Education",
+        "date": "2026-12-14"
+      }
+    ]
+  },
+  "food-health-5": {
+    "about": "A company can tell officials how much it would cost to change a recipe. It can also help decide which recipes have to change. Those roles give it a different kind of power.",
+    "origin": "In 2024 a committee of Britain’s House of Lords called for keeping food companies that miss healthy sales targets out of talks on making food policy.[1]",
+    "agree": "An executive paid to sell more snacks is in a poor position to decide how to sell fewer. Give companies a public hearing and let people with nothing to sell write the rules.",
+    "disagree": "A baker can tell you which changes will shorten the life of a loaf or push up the price. I want to hear that while there’s still time to change a plan.",
+    "facts": "The UK government replied in 2025 that it sought companies’ views but kept control of policy.[2] In 2026 the UK put limits on ads for certain foods.[3] After a threat of legal action from industry, the government had allowed brand ads that don’t show an identifiable product.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Recipe for health: a plan to fix our broken food system",
+        "url": "https://publications.parliament.uk/pa/ld5901/ldselect/ldmfdo/19/19.pdf",
+        "from": "House of Lords",
+        "date": "2024-10-24"
+      },
+      {
+        "kind": "law",
+        "title": "Government response to the House of Lords Food, Diet and Obesity Committee’s report ‘Recipe for health…’",
+        "url": "https://www.gov.uk/government/publications/government-response-to-the-house-of-lords-food-and-health-report/government-response-to-the-house-of-lords-food-diet-and-obesity-committees-report-recipe-for-health-a-plan-to-fix-our-broken-food-system",
+        "from": "UK government",
+        "date": "2025-01-30"
+      },
+      {
+        "kind": "news",
+        "title": "Ban on TV junk food advertising before 9pm comes into force in UK",
+        "url": "https://www.theguardian.com/media/2026/jan/05/ban-tv-junk-food-advertising-9pm-online-obesity",
+        "from": "The Guardian",
+        "date": "2026-01-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Food politics",
+        "url": "https://en.wikipedia.org/wiki/Food_politics",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Government is failing to protect public from ultraprocessed foods, says BMA",
+        "url": "https://www.bmj.com/content/392/bmj.s317",
+        "from": "The BMJ",
+        "date": "2026-02-16"
+      },
+      {
+        "kind": "post",
+        "title": "A children’s doctor criticizes the food industry and calls for stronger rules",
+        "url": "https://bsky.app/profile/us.theguardian.com/post/3n5ownywhrd2a",
+        "from": "Guardian US on Bluesky",
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  "food-health-6": {
+    "about": "Imagine trying to eat well on a short lunch break. What you order is up to you. Which meals are close by, ready in time and within your budget may be out of your hands.",
+    "origin": "In 2019 a US research team tried changing the meals on offer while letting people eat as much as they liked.[1] Everyone spent two weeks on each menu.[1]",
+    "agree": "Expecting someone to turn down what’s cheap and close at hand, day after day, asks a lot. I’d rather make a good meal easier to find than make anyone feel bad about their size.",
+    "disagree": "I can recognize someone’s difficult circumstances and still take their own decisions seriously. If I want to change how I eat, it helps to think through the choices that are open to me.",
+    "facts": "The US study included 20 adults.[1] On the menu of highly processed foods they ate more calories and gained about two pounds on average.[1] On the other menu they lost about two pounds.[1] In 2026 the World Health Organization described how access to affordable food, genes and behavior can all affect a person’s weight.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Highly Processed Foods Linked to Weight Gain",
+        "url": "https://newsinhealth.nih.gov/2019/07/highly-processed-foods-linked-weight-gain",
+        "from": "NIH News in Health",
+        "date": "2019-07"
+      },
+      {
+        "kind": "read",
+        "title": "Obesity and overweight",
+        "url": "https://www.who.int/en/news-room/fact-sheets/detail/obesity-and-overweight",
+        "from": "World Health Organization",
+        "date": "2026-10-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Obesity and the environment",
+        "url": "https://en.wikipedia.org/wiki/Obesity_and_the_environment",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "WHO’s Science in 5 - Obesity – 1 March 2024",
+        "url": "https://www.youtube.com/watch?v=JoiiJrhIVxU",
+        "from": "World Health Organization (WHO)",
+        "date": "2024-03-01"
+      }
+    ]
+  },
+  "food-health-7": {
+    "about": "A warning about processing would tell you how a food was made. Under a widely used definition, foods as different as packaged bread, flavored yogurt and instant noodles can all count as ultra-processed.[2]",
+    "origin": "Brazilian researchers helped popularize the term in 2009.[2] In 2026 California chose a different kind of label.[3] Its law lets makers mark foods that fall outside the state’s definition of ultra-processed.[3]",
+    "agree": "I can see the sugar on a label, but it takes detective work to figure out how the food was made. A clear warning could help me choose and give manufacturers a reason to change.",
+    "disagree": "A warning like the one on cigarettes makes a strong claim about danger. I’d like evidence about the particular food before putting the same sign on a loaf of bread and a bag of candy.",
+    "facts": "In 2025 Britain’s scientific advisers on nutrition found consistent links between eating more ultra-processed food and poorer health.[1] They also found that the risk varied by type of food.[1] A small US experiment in 2019 found people ate more on a highly processed menu even when researchers matched the foods for calories, sugar, salt, fat and fiber.[4]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Processed foods and health: SACN’s rapid evidence update summary",
+        "url": "https://www.gov.uk/government/publications/processed-foods-and-health-sacns-rapid-evidence-update/processed-foods-and-health-sacns-rapid-evidence-update-summary",
+        "from": "UK nutrition advisory committee",
+        "date": "2025-04-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "Ultra-processed food",
+        "url": "https://en.wikipedia.org/wiki/Ultra-processed_food",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "California enacts non-ultraprocessed label despite food industry concerns",
+        "url": "https://www.fooddive.com/news/california-nonultraprocessed-label-food-policy/831633/",
+        "from": "Food Dive",
+        "date": "2026-09-29"
+      },
+      {
+        "kind": "read",
+        "title": "Highly Processed Foods Linked to Weight Gain",
+        "url": "https://newsinhealth.nih.gov/2019/07/highly-processed-foods-linked-weight-gain",
+        "from": "NIH News in Health",
+        "date": "2019-07"
+      },
+      {
+        "kind": "video",
+        "title": "Why not all processed foods are bad for you | BBC News",
+        "url": "https://www.youtube.com/watch?v=MTJtw7doyMs",
+        "from": "BBC News",
+        "date": "2026-10-27"
+      }
+    ]
+  },
+  "food-health-8": {
+    "about": "A government can add the same charge to every bottle or make a company pay more for putting more sugar in it. The second kind gives the company a reason to change the recipe.",
+    "origin": "In 2014 Mexico put an 8% tax on certain foods that pack a lot of calories into a small serving and offer little nutrition.[2]",
+    "agree": "A small price difference can make water a more tempting buy and a less sugary drink more attractive to sell. The money could help pay for clean drinking water in schools.",
+    "disagree": "If a family keeps buying the same treats, it has less to spend on everything else. I’d put the money into making better choices cheaper and leave an occasional soda alone.",
+    "facts": "A 2022 review found that sales of sugary drinks fell by an average of 15% after taxes, with big differences between studies.[1] Evidence for how much people drank was less clear.[1] Mexican households bought about 5% less of the taxed foods per person after the tax, with no clear drop in rural areas.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Outcomes Following Taxation of Sugar-Sweetened Beverages: A Systematic Review and Meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35648398/",
+        "from": "PubMed",
+        "date": "2022-06-01"
+      },
+      {
+        "kind": "study",
+        "title": "Reduction in purchases of energy-dense nutrient-poor foods in Mexico associated with the introduction of a tax in 2014",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30287330/",
+        "from": "PubMed",
+        "date": "2018-10-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Sugary drink tax",
+        "url": "https://en.wikipedia.org/wiki/Sugary_drink_tax",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Soft drinks levy extended to protect children and improve health",
+        "url": "https://www.gov.uk/government/news/soft-drink-levy-extended-to-protect-children-and-improve-health",
+        "from": "UK government",
+        "date": "2025-11-25"
+      },
+      {
+        "kind": "video",
+        "title": "Sugar tax on soft drinks: Can it cut sugar consumption? | DW News",
+        "url": "https://www.youtube.com/watch?v=G85gh5wHzuA",
+        "from": "DW News",
+        "date": "2026-11-03"
+      }
+    ]
+  },
+  "food-health-9": {
+    "about": "A prescription answers one question about a medicine. A public health plan has to answer another. Who should get it at public expense if more people could benefit than the budget can cover?",
+    "origin": "In July 2026 the US Medicare program began offering certain weight loss drugs to people who met its conditions for $50 a month.[1]",
+    "agree": "Two people can face the same risk of a heart attack and leave the doctor’s office with the same prescription. It seems unfair that only the one with money can fill it.",
+    "disagree": "I’d pay first for the people most likely to avoid serious illness. Promising everyone years of treatment at a high price could leave too little for other care, including help to prevent illness.",
+    "facts": "A 2023 trial funded by Novo Nordisk tested the drug semaglutide in adults with excess weight and a history of heart or blood vessel disease but no diabetes.[2] Over about 40 months, 6.5% on the drug had a heart attack or stroke or died of heart or blood vessel disease, compared with 8% on a dummy treatment.[2] More people on the drug stopped treatment after health problems.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "CMS Launches Medicare GLP-1 Bridge, Expanding Access to GLP-1 Medications",
+        "url": "https://www.cms.gov/newsroom/press-releases/cms-launches-medicare-glp-1-bridge-expanding-access-glp-1-medications",
+        "from": "Centers for Medicare & Medicaid Services",
+        "date": "2026-07-01"
+      },
+      {
+        "kind": "study",
+        "title": "Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes | New England Journal of Medicine",
+        "url": "https://www.nejm.org/doi/full/10.1056/nejmoa2307563",
+        "from": "New England Journal of Medicine",
+        "date": "2023-11-11"
+      },
+      {
+        "kind": "read",
+        "title": "WHO issues global guideline on the use of GLP-1 medicines in treating obesity",
+        "url": "https://www.who.int/news/item/01-12-2025-who-issues-global-guideline-on-the-use-of-glp-1-medicines-in-treating-obesity",
+        "from": "World Health Organization",
+        "date": "2025-12-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Anti-obesity medication",
+        "url": "https://en.wikipedia.org/wiki/Anti-obesity_medication",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Some Medicare beneficiaries eligible for weight loss drug discounts",
+        "url": "https://www.youtube.com/watch?v=j-UAC238Yao",
+        "from": "PBS NewsHour",
+        "date": "2026-07-09"
+      }
+    ]
+  },
+  "food-health-10": {
+    "about": "A government can tell a restaurant to list ingredients, stop it using one of them or limit the size of a serving. People who welcome more information may draw the line elsewhere.",
+    "origin": "In 2012 New York City’s health board adopted a rule limiting the size of cups for certain sugary drinks to 16 fluid ounces.[1] In 2014 the state’s Court of Appeals ruled the board lacked that power.[1]",
+    "agree": "The person eating a meal knows what else they’ve eaten, what they can afford and what the dish means to them. Give me honest information and let me decide.",
+    "disagree": "I can see how big my cup is. I can’t see which fat went into the fryer or easily persuade a restaurant to change it. Some choices are easier to make together.",
+    "facts": "A 2017 study compared New York counties that restricted artificial trans fats in food with counties that didn’t.[2] After at least three years, hospital admissions for heart attacks and strokes combined had fallen about 6% more in places with the limits.[2] That comparison can’t rule out other differences between counties.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Matter of New York Statewide Coalition of Hispanic Chambers of Commerce v New York City Dept. of Health & Mental Hygiene",
+        "url": "https://www.nycourts.gov/REPORTER/3dseries/2014/2014_04804.htm",
+        "from": "New York Court of Appeals",
+        "date": "2014-06-26"
+      },
+      {
+        "kind": "study",
+        "title": "Hospital Admissions for Myocardial Infarction and Stroke Before and After the Trans-Fatty Acid Restrictions in New York",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28403435/",
+        "from": "PubMed",
+        "date": "2017-06-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Sugary drinks portion cap rule",
+        "url": "https://en.wikipedia.org/wiki/Sugary_drinks_portion_cap_rule",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "New York court rules large sugary drinks ban illegal",
+        "url": "https://www.youtube.com/watch?v=ExXYYth2iWs",
+        "from": "CNN",
+        "date": "2014-06-26"
+      }
+    ]
+  },
+  "food-health-11": {
+    "about": "Some weight loss medicines reduce appetite.[4] They can change how hungry you feel when you walk into a store. The prices and the food on the shelves will be the same when you get there.",
+    "origin": "In 2025 the World Health Organization gave qualified support to drugs called GLP-1 medicines for treating obesity over the long term.[1] It also said medicines alone couldn’t solve the problem.[1]",
+    "agree": "If everyone on a block has to travel across town for fresh food, writing prescriptions won’t fix that. I want the next child growing up there to have better choices from the start.",
+    "disagree": "Hunger is part of what drives eating. Treating it can get at a cause of weight gain. People who could benefit shouldn’t have to wait for the shops on their block to change.",
+    "facts": "A 2026 review of 37 studies found that after people stopped taking weight loss medicines they regained about 0.4 kilograms a month on average.[2] The World Health Organization also points to genes and access to affordable food as reasons why people’s risks differ.[3] What happens after treatment ends can’t tell us why a particular person gained weight in the first place.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "WHO issues global guideline on the use of GLP-1 medicines in treating obesity",
+        "url": "https://www.who.int/news/item/01-12-2025-who-issues-global-guideline-on-the-use-of-glp-1-medicines-in-treating-obesity",
+        "from": "World Health Organization",
+        "date": "2025-12-01"
+      },
+      {
+        "kind": "study",
+        "title": "Weight regain after cessation of medication for weight management: systematic review and meta-analysis",
+        "url": "https://www.bmj.com/content/392/bmj-2025-085304.abstract",
+        "from": "The BMJ",
+        "date": "2026-01-07"
+      },
+      {
+        "kind": "read",
+        "title": "Obesity and overweight",
+        "url": "https://www.who.int/en/news-room/fact-sheets/detail/obesity-and-overweight",
+        "from": "World Health Organization",
+        "date": "2026-10-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Anti-obesity medication",
+        "url": "https://en.wikipedia.org/wiki/Anti-obesity_medication",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "WHO backs GLP-1 medications to treat obesity",
+        "url": "https://www.youtube.com/watch?v=2gvbynjei24",
+        "from": "CBC News: The National",
+        "date": "2025-12-01"
+      }
+    ]
+  },
+  "healthy-living-5": {
+    "about": "Calories measure how much energy a meal provides. A number beside the price lets you compare dishes, though the cook may vary a portion and the number says little about the nutrients in it.",
+    "origin": "In April 2022 England started requiring calorie counts at restaurants run by businesses with at least 250 employees.[1] A restaurant may offer a menu without the numbers to a customer who asks for one.[1]",
+    "agree": "The difference between two similar dishes can be hard to guess. I’d like the same chance to compare them at a small café as at a chain, without asking the waiter in front of everyone.",
+    "disagree": "A cook who shops at the market each morning shouldn’t have to calculate a new figure for every special. Some diners also find the numbers distressing and would rather enjoy a meal without seeing them.",
+    "facts": "A 2025 review of 25 studies in restaurants, stores and other settings found that labels slightly reduced the calories people chose.[2] For a meal of 600 calories the difference came to about 11.[2] A 2026 study of England’s rule found no clear change in the total calories people bought when eating away from home.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Calorie labelling in the out of home sector: implementation guidance",
+        "url": "https://www.gov.uk/government/publications/calorie-labelling-in-the-out-of-home-sector/calorie-labelling-in-the-out-of-home-sector-implementation-guidance",
+        "from": "UK Department of Health and Social Care",
+        "date": "2021-09-17"
+      },
+      {
+        "kind": "news",
+        "title": "Calorie labelling leads to modest reductions in selection and consumption",
+        "url": "https://www.cochrane.org/about-us/news/calorie-labelling-leads-modest-reductions-selection-and-consumption",
+        "from": "Cochrane",
+        "date": "2025-01-16"
+      },
+      {
+        "kind": "study",
+        "title": "Changes in out-of-home food purchasing following the introduction of England’s calorie labelling regulations",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42094650/",
+        "from": "PubMed",
+        "date": "2026-04-27"
+      },
+      {
+        "kind": "wiki",
+        "title": "Calorie count laws",
+        "url": "https://en.wikipedia.org/wiki/Calorie_count_laws",
+        "from": "Wikipedia"
+      }
+    ]
+  }
+}

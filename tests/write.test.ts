@@ -215,6 +215,18 @@ describe("a new thread", () => {
     )
   })
 
+  test("about a spicy question does not show its words to people who never chose to see them", async () => {
+    const ann = await writer()
+    const id = question()
+    await server.sql`update questions set spicy = true where id = ${id}`
+    written(await ann.write(id, { text: "Yes." }))
+    const { thumb, ...card } = cardOf(fake.written[0]!) as Record<string, unknown>
+    assert.equal(thumb, undefined)
+    assert.deepEqual([card.uri, card.title], [page(id), "Spicy question"])
+    assert.ok(!JSON.stringify(fake.written[0]!.record).includes(`Is this ${id}`))
+    assert.deepEqual(asks(), ["createRecord"])
+  })
+
   test("goes without the picture if that cannot be had, and is written all the same", async () => {
     const ann = await writer()
     render = async () => Promise.reject(new Error("No picture today"))

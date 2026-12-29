@@ -4,7 +4,7 @@ import type { WriteProblem, WriteRequest } from "../shared/talk.ts"
 import { type Author, type Bluesky, ownPost, type Posted } from "./bluesky.ts"
 import { type Blob, compose, isBlob, isLanguageTag, LARGEST_PICTURE, unfit } from "./compose.ts"
 import type { Sql } from "./db.ts"
-import { ABOUT_A_QUESTION } from "./pages.ts"
+import { A_SPICY_QUESTION, ABOUT_A_QUESTION } from "./pages.ts"
 import type { Card } from "./picture.ts"
 import type { Pictures } from "./pictures.ts"
 import type { Posting, Turn } from "./posting.ts"
@@ -199,7 +199,8 @@ export function createWriter(options: WriterOptions) {
 
   interface Draft {
     question: string
-    card: Card
+    /** What is on its card. A spicy question goes without its words, because the post reaches people who never chose to see them. */
+    card: Card | "spicy"
     text: string
     parent: string | null
     lang: string | null
@@ -225,7 +226,7 @@ export function createWriter(options: WriterOptions) {
 
     const where = parent === null ? null : await above(turn, author, question, parent)
     if (typeof where === "string") return no(where)
-    const thumb = where ? null : await pictureOf(turn, question, card)
+    const thumb = where || card === "spicy" ? null : await pictureOf(turn, question, card)
     if (thumb === "ask") return no("ask")
     const record = compose({
       text,
@@ -236,7 +237,7 @@ export function createWriter(options: WriterOptions) {
         : {
             card: {
               uri: `${origin()}/q/${question}`,
-              title: card.body,
+              title: card === "spicy" ? A_SPICY_QUESTION : card.body,
               description: ABOUT_A_QUESTION,
               ...(thumb && { thumb }),
             },

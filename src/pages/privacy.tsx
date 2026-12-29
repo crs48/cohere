@@ -28,6 +28,7 @@ export function Privacy() {
               What you agree and disagree with. Whoever is signed in can read it on your page. Next to a question,
               people only see how many, and never who.
             </li>
+            <li>Turning off spicy questions only hides them in this browser. Your answers to them stay public.</li>
             <li>The questions you ask, once they have been approved, with your name on them.</li>
             <li>
               What you post on Bluesky, if it links to a question here, or replies to or quotes such a post. It shows up

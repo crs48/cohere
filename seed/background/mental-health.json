@@ -1,0 +1,658 @@
+{
+  "mental-health-1": {
+    "about": "Think of the last time you missed a deadline. Would you call a friend lazy for doing the same thing, or ask what got in the way? The difference can be easier to hear out loud.",
+    "origin": "In 2003 psychologist Kristin Neff wrote about treating yourself with compassion.[2] Her questionnaire asks about both kindness toward yourself and how harshly you judge yourself.[2]",
+    "agree": "I know how easy it is to make a mistake, so I give friends the benefit of the doubt. When I slip up, I can list every chance I had to get it right.",
+    "disagree": "I know what else I was dealing with that day. A friend who lets me down may have just as good a reason, but I can be slow to imagine it.",
+    "facts": "A 2022 review pooled results for 1,350 people.[1] Those who practiced being kinder to themselves became less self-critical than comparison groups, though the results varied widely.[1] A 2026 review of 57 trials found that a fall in self-criticism helped explain some of the improvement in symptoms such as anxiety.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Effectiveness of self-compassion-related interventions for reducing self-criticism…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33749936/",
+        "from": "Clinical Psychology & Psychotherapy",
+        "date": "2022-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Self-compassion",
+        "url": "https://en.wikipedia.org/wiki/Self-compassion",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Self-Criticism as a Mechanism of Change in Compassion-Based Interventions…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42831492/",
+        "from": "Clinical Psychology & Psychotherapy",
+        "date": "2026-09"
+      },
+      {
+        "kind": "read",
+        "title": "How to stand up to your inner critic",
+        "url": "https://www.ted.com/ideas/how-to-stand-up-to-your-inner-critic/",
+        "from": "TED Ideas",
+        "date": "2018-05-18"
+      },
+      {
+        "kind": "video",
+        "title": "The Space Between Self-Esteem and Self Compassion: Kristin Neff at TEDxCentennialParkWomen",
+        "url": "https://www.youtube.com/watch?v=IvtZBUSplr4",
+        "from": "TEDx Talks",
+        "date": "2013-02-06"
+      }
+    ]
+  },
+  "mental-health-2": {
+    "about": "An hour outside might take your mind off an argument. An hour with a friend might help you work out what to say when you go back home.",
+    "origin": "In 2022 researchers asked whether the setting of a walk mattered for mood.[1] They sent adults with depression on an hour’s walk, either in nature or in a city setting.[1]",
+    "agree": "When I’m upset I can tell the same story over and over and wind myself up all over again. The rhythm of walking gives my thoughts a chance to settle.",
+    "disagree": "Putting a problem into words helps me see where I’m stuck. A friend can hear the worry beneath my anger and point out a way forward I hadn’t considered.",
+    "facts": "Among the 37 walkers, those sent into nature reported fewer negative feelings.[1] Positive feelings were similar in both groups.[1] A 2024 review linked sharing troubles with less distress, except when people kept dwelling on the bad parts together.[2] Neither comparison tells us whether a walk beats a good conversation.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The effects of walking in nature on negative and positive affect in adult psychiatric outpatients…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36058362/",
+        "from": "Journal of Affective Disorders",
+        "date": "2022-12-01"
+      },
+      {
+        "kind": "study",
+        "title": "Contexts Matter in ‘a Distress Shared Is a Distress Halved’…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38769633/",
+        "from": "Clinical Psychology & Psychotherapy",
+        "date": "2024-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Walking",
+        "url": "https://en.wikipedia.org/wiki/Walking",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "mental-health-3": {
+    "about": "A therapist can help someone cope with a loss, sort out a relationship or practice a new way of handling stress.[1] A person can want that kind of help without feeling ill.",
+    "origin": "In its 2024 guide, the US National Institute of Mental Health listed trouble at work, the loss of a loved one and family problems among the reasons people seek therapy.[1]",
+    "agree": "Even the best friend has a stake in the story. At some point most of us could use a trained listener who can ask a difficult question without having to take sides.",
+    "disagree": "I’d rather work through a loss with someone who knew the person I miss. Some people get all the support they need from people who share their history.",
+    "facts": "A 2024 review studied adults who had some signs of depression but fell short of a diagnosis.[2] Psychological help lowered the rate of new cases of major depression over a year.[2] The smaller set of studies that followed people for two years found no clear difference then.[2] That leaves open how much people without symptoms would gain.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Psychotherapies",
+        "url": "https://www.nimh.nih.gov/health/topics/psychotherapies",
+        "from": "National Institute of Mental Health",
+        "date": "2024-02"
+      },
+      {
+        "kind": "study",
+        "title": "Psychological interventions to prevent the onset of major depression in adults…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39572120/",
+        "from": "The Lancet Psychiatry",
+        "date": "2024-12"
+      },
+      {
+        "kind": "wiki",
+        "title": "Psychotherapy",
+        "url": "https://en.wikipedia.org/wiki/Psychotherapy",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How changing your story can change your life",
+        "url": "https://www.ted.com/talks/lori_gottlieb_how_changing_your_story_can_change_your_life",
+        "from": "TED",
+        "date": "2019-09"
+      }
+    ]
+  },
+  "mental-health-4": {
+    "about": "There’s a difference between telling a friend what’s on your mind and spending every conversation picking over the same fear. Keeping a worry private for a while can also be a choice about timing.",
+    "origin": "In 2002 researcher Amanda Rose asked 608 students about a habit she called co-rumination.[2] Friends go over a problem again and again, guessing what might happen and focusing on painful feelings.[2]",
+    "agree": "Sometimes I’m still sorting out what I really think. Telling a friend too soon can leave me trying to calm their fears on top of my own.",
+    "disagree": "A worry I keep to myself can grow until it seems certain to happen. Saying it out loud gives someone who knows me a chance to put it in perspective.",
+    "facts": "In Rose’s study, dwelling on problems together went with closer friendships as well as signs of anxiety and depression.[2] A 2024 review found a link between that habit and more distress in Western cultures, but no clear link in Eastern ones.[1] Sharing troubles in general went with less distress in both.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Contexts Matter in ‘a Distress Shared Is a Distress Halved’…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38769633/",
+        "from": "Clinical Psychology & Psychotherapy",
+        "date": "2024-05"
+      },
+      {
+        "kind": "study",
+        "title": "Co-rumination in the friendships of girls and boys",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12487497/",
+        "from": "Child Development",
+        "date": "2002-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Co-rumination",
+        "url": "https://en.wikipedia.org/wiki/Co-rumination",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "mental-health-5": {
+    "about": "Someone who hasn’t slept for worry might be unable to drive a bus safely or give a patient the right medicine. A day off can also mean someone else has to cover the shift.",
+    "origin": "In 2025 Britain’s workplace advice service Acas said time off could give a worker space to recover from stress.[1] It advised using the employer’s usual sickness policy.[1]",
+    "agree": "The fair test is whether I’m well enough to do the job. I’d rather a tired colleague call in sick than try to prove a point and make a dangerous mistake.",
+    "disagree": "Flu gives me an extra reason to stay home because I might make others sick. For a stressful deadline, I’d rather ask the team to change the workload before leaving them short.",
+    "facts": "In 2026 the World Health Organization estimated that depression and anxiety cost the world 12 billion working days a year.[3] That estimate doesn’t tell us how often an extra day off would help. From April 6, 2026, eligible UK employees could get statutory sick pay from the first full day off sick.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Time off with stress",
+        "url": "https://www.acas.org.uk/managing-work-related-stress/time-off-with-stress",
+        "from": "Acas",
+        "date": "2025-01-16"
+      },
+      {
+        "kind": "law",
+        "title": "Statutory Sick Pay Changes: guidance for employers",
+        "url": "https://www.business.gov.uk/campaign/employment-changes/employers/statutory-sick-pay/",
+        "from": "UK Government",
+        "date": "2026-11-30"
+      },
+      {
+        "kind": "read",
+        "title": "Mental health at work",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work",
+        "from": "World Health Organization",
+        "date": "2026-09-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "Sick leave",
+        "url": "https://en.wikipedia.org/wiki/Sick_leave",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "mental-health-6": {
+    "about": "Imagine having the whole weekend to yourself, knowing you could call someone if you wanted to. That can feel quite different from being alone because nobody called.",
+    "origin": "In Walden, published in 1854, Henry David Thoreau wrote about the pleasures of solitude and how a person can feel lonely even in company.[2]",
+    "agree": "I’d read until I got hungry and eat when I felt like it. After a week of fitting in with other people, the thought of making no arrangements at all is bliss.",
+    "disagree": "A quiet morning sounds good. By dinner I’d be looking for someone to tell about the book I read or laugh with over the strange meal I just made.",
+    "facts": "In a 2023 study, 178 adults in the UK and US kept diaries for up to 21 days.[1] On days with more time alone, they reported less stress and more loneliness.[1] The downsides were smaller or disappeared when people chose to spend the time alone.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Alone but not lonely: how solitude boosts wellbeing",
+        "url": "https://reading.ac.uk/news/2023/Research-News/How-solitude-boosts-wellbeing",
+        "from": "University of Reading",
+        "date": "2023-12-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Walden",
+        "url": "https://en.wikipedia.org/wiki/Walden",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The power of introverts | Susan Cain | TED",
+        "url": "https://www.youtube.com/watch?v=c0KYU2j0TM4",
+        "from": "TED",
+        "date": "2012-03-02"
+      },
+      {
+        "kind": "post",
+        "title": "The WHO introduces a podcast on loneliness and health",
+        "url": "https://bsky.app/profile/who.int/post/3mtszapqgrk2u",
+        "from": "World Health Organization on Bluesky",
+        "date": "2026-08-24"
+      }
+    ]
+  },
+  "mental-health-7": {
+    "about": "Getting through a terrible experience, returning to your old self and feeling better equipped for the next difficulty are three different outcomes. Someone can be proud of surviving and still feel the loss.",
+    "origin": "Friedrich Nietzsche wrote Twilight of the Idols in 1888.[4] The book appeared in 1889.[4] It contains the saying “What does not kill me makes me stronger.”[3]",
+    "agree": "Once I’ve got through a loss I thought I couldn’t bear, I know a little more about what I can handle. I also know whom to call when things go wrong.",
+    "disagree": "A person can carry on and still have lost years of peace, health or trust. Praising their strength can make it harder for them to say how much they still hurt.",
+    "facts": "A 2018 review of 54 studies found that resilience was the most common response to potentially traumatic events.[1] That means coping, which is different from growing stronger. In a 2010 study, people who had faced some hardship reported better mental health than those who had faced none or a great deal.[2] The comparison can’t prove hardship helped them.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Trajectories of resilience and dysfunction following potential trauma: A review and statistical evaluation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29902711/",
+        "from": "Clinical Psychology Review",
+        "date": "2018-07"
+      },
+      {
+        "kind": "study",
+        "title": "Whatever does not kill us: cumulative lifetime adversity, vulnerability, and resilience",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20939649/",
+        "from": "Mark Seery and colleagues",
+        "date": "2010-12"
+      },
+      {
+        "kind": "wiki",
+        "title": "What does not kill me makes me stronger",
+        "url": "https://en.wikipedia.org/wiki/What_does_not_kill_me_makes_me_stronger",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Twilight of the Idols",
+        "url": "https://en.wikipedia.org/wiki/Twilight_of_the_Idols",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "3 secrets of resilient people | Lucy Hone",
+        "url": "https://www.youtube.com/watch?v=9-5SMpg7Q0k",
+        "from": "TED",
+        "date": "2020-07-06"
+      }
+    ]
+  },
+  "mental-health-8": {
+    "about": "You might tell a manager you need a quieter desk or time for appointments without explaining everything you’re going through. How much to share can depend on what you want to change.",
+    "origin": "In 2016 the US agency that enforces workplace discrimination law published guidance on privacy and mental health.[2] It explained when workers can ask for changes such as a different schedule.[2]",
+    "agree": "If my work starts to slip, I’d rather my boss know why than think I’ve stopped caring. Together we could plan around the hardest parts of the day.",
+    "disagree": "My boss also decides who gets the next big assignment. I can ask for a change in workload without sharing something I might later wish I could take back.",
+    "facts": "A 2026 review of 71 studies found that telling people at work could bring practical help and better relationships.[1] It also found cases of refused help, regret and unfair treatment by colleagues or managers.[1] US guidance says workers can usually keep a condition private, though there are exceptions.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Disclosure Impact of Mental Health Conditions in the Workplace: A Scoping Review and a Thematic Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40192917/",
+        "from": "Journal of Occupational Rehabilitation",
+        "date": "2026-03"
+      },
+      {
+        "kind": "law",
+        "title": "Depression, PTSD, & Other Mental Health Conditions in the Workplace: Your Legal Rights",
+        "url": "https://www.eeoc.gov/laws/guidance/depression-ptsd-other-mental-health-conditions-workplace-your-legal-rights",
+        "from": "Equal Employment Opportunity Commission",
+        "date": "2016-12-12"
+      },
+      {
+        "kind": "read",
+        "title": "Mental health at work",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work",
+        "from": "World Health Organization",
+        "date": "2026-09-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "Occupational burnout",
+        "url": "https://en.wikipedia.org/wiki/Occupational_burnout",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "mental-health-9": {
+    "about": "Picture two people too ill to work. One has a heart condition and the other has severe depression. Equal concern could mean the same right to care, the same waiting time or the same share of a health budget.",
+    "origin": "When the World Health Organization’s constitution took effect in 1948, its definition of health included physical, mental and social well-being.[3]",
+    "agree": "Being unable to sleep, work or look after your family is serious whatever the cause. I want to be able to tell a doctor about it and get help without having to prove the illness is real.",
+    "disagree": "I’d give priority to the person most at risk and the care most likely to help. Setting equal targets for two big groups of illnesses could leave less room to do that.",
+    "facts": "The World Health Organization estimates that nearly one in seven people worldwide had a mental disorder in 2023.[1] Most people with a disorder lacked access to effective care.[1] In 2025 the agency reported that the median share of government health budgets going to mental health was 2%, unchanged since 2017.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Mental disorders",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/mental-disorders",
+        "from": "World Health Organization",
+        "date": "2026-09-11"
+      },
+      {
+        "kind": "news",
+        "title": "Over a billion people living with mental health conditions – services require urgent scale-up",
+        "url": "https://www.who.int/news/item/02-09-2025-over-a-billion-people-living-with-mental-health-conditions-services-require-urgent-scale-up",
+        "from": "World Health Organization",
+        "date": "2025-09-02"
+      },
+      {
+        "kind": "law",
+        "title": "Constitution of the World Health Organization",
+        "url": "https://www.who.int/about/governance/constitution",
+        "from": "World Health Organization"
+      },
+      {
+        "kind": "wiki",
+        "title": "Mental Health Parity Act of 1996",
+        "url": "https://en.wikipedia.org/wiki/Mental_Health_Parity_Act_of_1996",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Mental health for all by involving all",
+        "url": "https://www.ted.com/talks/vikram_patel_mental_health_for_all_by_involving_all",
+        "from": "TED",
+        "date": "2012-06"
+      }
+    ]
+  },
+  "mental-health-10": {
+    "about": "Someone who can’t stay safe needs help straight away.[2] An urgent assessment, a place to go that night and the start of longer treatment can be different parts of that help.",
+    "origin": "England’s Care Quality Commission reported in 2026 that people couldn’t always reach crisis care when they needed it.[1] One local provider said it lacked funding for an evening response at home.[1]",
+    "agree": "Someone who has found the courage to ask for help might be in much worse trouble before an appointment comes around. A real person should be there to help them through the first night.",
+    "disagree": "I’d promise an immediate safety check, but a deadline for every kind of care could pull staff away from the people in greatest danger. Some specialist treatment can wait if someone stays in touch.",
+    "facts": "In England, standards cited in the 2026 report called for the most urgent referrals to be seen in person within four hours and other urgent ones within a day.[1] The report found that 25% of the most urgent referrals got care within four hours.[1] In the other urgent group, 18% were seen within a day.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Secondary mental health care",
+        "url": "https://www.cqc.org.uk/publications/major-report/state-care/2025-2026/mh/secondary",
+        "from": "Care Quality Commission",
+        "date": "2026-10-23"
+      },
+      {
+        "kind": "read",
+        "title": "Where to get urgent help for mental health",
+        "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+        "from": "NHS"
+      },
+      {
+        "kind": "read",
+        "title": "Find A Helpline",
+        "url": "https://findahelpline.com/",
+        "from": "Find A Helpline"
+      }
+    ]
+  },
+  "mental-health-11": {
+    "about": "A teacher could practice what to say when a friend leaves you out or how to cool down after losing a game. That can be a lesson without asking anyone to talk about trouble at home.",
+    "origin": "In 1994 educators, researchers and advocates formed a group called CASEL to make social and emotional skills part of school from the early years through high school.[2]",
+    "agree": "The playground is where so much of it happens. If a whole class practices how to get through an argument, both kids in the next one have something to try.",
+    "disagree": "People have different ways of showing hurt and anger. I’d rather have a teacher model kindness and help when something happens than see a child graded on how they express a feeling.",
+    "facts": "A 2023 review covered 424 studies of school programs in 53 countries.[1] Compared with other students, those taking part did better on average in their behavior, relationships with classmates and schoolwork.[1] Results varied with what the programs taught and how schools put them into practice.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The state of evidence for social and emotional learning: A contemporary meta-analysis…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37448158/",
+        "from": "Child Development",
+        "date": "2023-09"
+      },
+      {
+        "kind": "read",
+        "title": "Our History",
+        "url": "https://casel.org/about-us/our-history/",
+        "from": "CASEL"
+      },
+      {
+        "kind": "wiki",
+        "title": "Social–emotional learning",
+        "url": "https://en.wikipedia.org/wiki/Social%E2%80%93emotional_learning",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Should emotions be taught in schools?",
+        "url": "https://ideas.ted.com/should-emotions-be-taught-in-schools/",
+        "from": "TED Ideas",
+        "date": "2017-02-10"
+      }
+    ]
+  },
+  "mental-health-12": {
+    "about": "Imagine you’re still making it to work but have been lying awake with worry for weeks. Getting help early could be as simple as being able to book a first conversation yourself.",
+    "origin": "In 2008 England started a program to widen access to psychological therapy.[4] Its NHS talking therapies service lets adults ask for help with anxiety or depression without already having a diagnosis.[1]",
+    "agree": "I can explain what’s happening and make a plan much more easily while I’m still managing daily life. Waiting until I fall apart could cost me my job or my home.",
+    "disagree": "If therapists are scarce, making it easier for everyone to get an appointment could lengthen the wait for those who are already very ill. I’d put the next available hour there first.",
+    "facts": "For courses of NHS talking therapy completed in England in October 2026, 84% started less than six weeks after referral.[2] That count leaves out people still waiting.[2] A 2024 review found fewer new cases of major depression within a year when adults with milder symptoms got psychological help.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Find NHS talking therapies for anxiety and depression",
+        "url": "https://www.nhs.uk/nhs-services/mental-health-services/find-nhs-talking-therapies-for-anxiety-and-depression/",
+        "from": "NHS"
+      },
+      {
+        "kind": "data",
+        "title": "Waiting Times",
+        "url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026/waiting-times",
+        "from": "NHS England",
+        "date": "2026-12-10"
+      },
+      {
+        "kind": "study",
+        "title": "Psychological interventions to prevent the onset of major depression in adults…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39572120/",
+        "from": "The Lancet Psychiatry",
+        "date": "2024-12"
+      },
+      {
+        "kind": "wiki",
+        "title": "Improving Access to Psychological Therapies",
+        "url": "https://en.wikipedia.org/wiki/Improving_Access_to_Psychological_Therapies",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Find A Helpline",
+        "url": "https://findahelpline.com/",
+        "from": "Find A Helpline"
+      }
+    ]
+  },
+  "mental-health-13": {
+    "about": "A peer worker is someone who draws on their own experience of a mental health problem to support another person.[2][3] They might meet one person at a time or join a group.",
+    "origin": "In 2021 the World Health Organization published a guide to services where people share their own experiences.[2] It stressed hope and the importance of giving people a choice about taking part.[2]",
+    "agree": "I can ask someone who’s been there what it felt like to tell their family or go back to work. Seeing them on the other side might make that future feel possible for me.",
+    "disagree": "Sharing a diagnosis doesn’t mean we have the same needs. I’d be wary of feeling pushed to follow someone else’s path, especially when I’m already unsure of my own judgment.",
+    "facts": "A 2026 review looked at 36 studies of peer support in UK mental health services.[1] People receiving it often described more hope and a stronger sense of connection.[1] Most of the evidence came from people describing their experiences, and findings on other aspects of recovery were less consistent.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Does intentional peer support impact the recovery of health service-users receiving it and peer-workers providing it?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43097491/",
+        "from": "Journal of Mental Health",
+        "date": "2026-11-26"
+      },
+      {
+        "kind": "read",
+        "title": "Peer support mental health services: Promoting person-centred and rights-based approaches",
+        "url": "https://www.who.int/publications/i/item/9789240025783",
+        "from": "World Health Organization",
+        "date": "2021-06-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Peer support",
+        "url": "https://en.wikipedia.org/wiki/Peer_support",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "mental-health-14": {
+    "about": "A rise in diagnoses could mean more people are unwell, more are asking for help or doctors are recognizing problems they used to miss. A survey can reach people who have never seen a doctor.",
+    "origin": "In 2023 researchers Lucy Foulkes and Jack Andrews suggested that awareness campaigns might do two things.[2] People might recognize symptoms they once missed or start seeing milder distress as an illness.[2]",
+    "agree": "When people learn the name for a problem and feel less ashamed of it, more will say what’s been happening. That can change the numbers even if daily life hasn’t got harder.",
+    "disagree": "A better vocabulary for distress doesn’t explain every change in how people feel. If a whole group is sleeping worse or finding daily tasks harder, I’d look at what’s happening in their lives.",
+    "facts": "England has used the same interview to assess common conditions such as depression and anxiety across several surveys.[1] Among people ages 16 to 64, the share meeting the threshold rose from 15.5% in 1993 to 18.9% in 2014 and 22.6% in 2023/24.[1] The survey can’t tell us how much greater awareness affected the answers.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Chapter 1: Common mental health conditions",
+        "url": "https://digital.nhs.uk/data-and-information/publications/statistical/adult-psychiatric-morbidity-survey/survey-of-mental-health-and-wellbeing-england-2023-24/common-mental-health-conditions",
+        "from": "NHS England",
+        "date": "2025-11-27"
+      },
+      {
+        "kind": "study",
+        "title": "Are mental health awareness efforts contributing to the rise in reported mental health problems?",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0732118X2300003X",
+        "from": "New Ideas in Psychology",
+        "date": "2023-04"
+      },
+      {
+        "kind": "read",
+        "title": "Mental disorders",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/mental-disorders",
+        "from": "World Health Organization",
+        "date": "2026-09-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Lucy Foulkes",
+        "url": "https://en.wikipedia.org/wiki/Lucy_Foulkes",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "mental-health-15": {
+    "about": "A rent increase might cost someone sleep and make it harder to concentrate. A spell of depression might leave them unable to work and short of rent. The same family can go through both.",
+    "origin": "In 2020 researchers reviewed studies from economics and mental health to sort out which way cause and effect run between poverty, anxiety and depression.[1]",
+    "agree": "If the threat of losing your home keeps you awake, help with rent goes straight to the source of the fear. Making life more secure could spare whole communities that strain.",
+    "disagree": "People with money can become seriously ill too, and families facing the same bills can be affected very differently. Financial help alone might leave someone with a condition that still needs treatment.",
+    "facts": "The 2020 review found evidence in both directions.[1] Financial shocks could harm mental health, while illness could reduce employment and income.[1] The World Health Organization lists both poverty and biological factors such as genes among the risks.[2] That evidence doesn’t rank one above the other across all mental illnesses.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Poverty, depression, and anxiety: Causal evidence and mechanisms",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33303583/",
+        "from": "Science",
+        "date": "2020-12-11"
+      },
+      {
+        "kind": "read",
+        "title": "Mental disorders",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/mental-disorders",
+        "from": "World Health Organization",
+        "date": "2026-09-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Social determinants of mental health",
+        "url": "https://en.wikipedia.org/wiki/Social_determinants_of_mental_health",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Depression",
+        "url": "https://www.nimh.nih.gov/health/publications/depression",
+        "from": "National Institute of Mental Health",
+        "date": "2024"
+      }
+    ]
+  },
+  "mental-health-16": {
+    "about": "A prescription and a regular chance to talk can go together. The hard question is whether someone offered medicine would have chosen it if a therapist had been available just as quickly.",
+    "origin": "In 2022 England’s treatment guide advised against routinely starting with antidepressants for less severe depression.[1] It made an exception when that was the person’s informed choice.[1]",
+    "agree": "It’s much easier to accept the treatment that’s on offer than to spend months waiting for a different one. People deserve a chance to talk through what’s going wrong before deciding.",
+    "disagree": "When getting out of bed feels impossible, medicine might help someone get well enough to start talking. I’d hate to see people made to feel they’d taken a shortcut.",
+    "facts": "England’s NHS recorded antidepressant prescriptions for an estimated 9.1 million people in 2025/26.[3] The count can’t tell us who would have done better without them. A 2026 review of adult depression trials found that adding therapy to medicine eased symptoms more than medicine alone, including after a year.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Depression in adults: treatment and management",
+        "url": "https://www.nice.org.uk/guidance/ng222/resources/depression-in-adults-treatment-and-management-pdf-66143832307909",
+        "from": "NICE",
+        "date": "2022-06-29"
+      },
+      {
+        "kind": "study",
+        "title": "Modifiers in Effects of Combined Pharmacotherapy and Psychotherapy versus Pharmacotherapy Alone for Adult Depression…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41563926/",
+        "from": "Psychotherapy and Psychosomatics",
+        "date": "2026-01-21"
+      },
+      {
+        "kind": "data",
+        "title": "Medicines used in mental health – England – 2016/17 to 2025/26",
+        "url": "https://www.nhsbsa.nhs.uk/statistical-collections/medicines-used-mental-health-england/medicines-used-mental-health-england-201617-202526",
+        "from": "NHS Business Services Authority",
+        "date": "2026-07-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "Antidepressant",
+        "url": "https://en.wikipedia.org/wiki/Antidepressant",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "mental-health-17": {
+    "about": "Sadness after a loss can be intense. To decide whether it’s also depression, it matters how long the feelings last and how much they get in the way of daily life.[1][2]",
+    "origin": "In 2013 the American Psychiatric Association dropped a rule that discouraged diagnosing major depression soon after a loved one died.[2] It replaced the rule with guidance on telling ordinary grief and depression apart.[2]",
+    "agree": "A person who’s lost a job might need time, company and a way to pay the bills. A medical label can make a painful but understandable response feel like something wrong with them.",
+    "disagree": "Being able to point to a reason for the sadness doesn’t make it bearable. Calling it ordinary can mean leaving someone alone with an illness that could be treated.",
+    "facts": "US guidance describes major depression as symptoms that interfere with daily life and persist most of the day, nearly every day, for at least two weeks.[1] They must include a low mood or loss of interest or pleasure.[1] Being sad for two weeks by itself doesn’t establish a diagnosis.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Depression",
+        "url": "https://www.nimh.nih.gov/health/publications/depression",
+        "from": "National Institute of Mental Health",
+        "date": "2024"
+      },
+      {
+        "kind": "read",
+        "title": "Grief and Major Depression—Controversy Over Changes in DSM-5 Diagnostic Criteria",
+        "url": "https://www.aafp.org/afp/2014/1115/p690",
+        "from": "American Family Physician",
+        "date": "2014-11-15"
+      },
+      {
+        "kind": "study",
+        "title": "Are mental health awareness efforts contributing to the rise in reported mental health problems?",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0732118X2300003X",
+        "from": "New Ideas in Psychology",
+        "date": "2023-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Overdiagnosis",
+        "url": "https://en.wikipedia.org/wiki/Overdiagnosis",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Depression, the secret we share",
+        "url": "https://www.ted.com/talks/andrew_solomon_depression_the_secret_we_share",
+        "from": "TED",
+        "date": "2013-10"
+      }
+    ]
+  },
+  "mental-health-18": {
+    "about": "A phone in a teenager’s pocket could mean a late night scrolling, a lifeline to a close friend or both. To explain a rise across a whole generation, the timing and size of any harm matter.",
+    "origin": "In his 2024 book The Anxious Generation, Jonathan Haidt argued that childhood had changed as smartphones and social media spread and parents became more protective.[3]",
+    "agree": "A phone can follow you into bed, bring school gossip home and fill every quiet minute. It’s hard to think of another change that could disturb sleep and friendships on such a scale.",
+    "disagree": "A teen who already feels lonely might reach for a phone more often. I’d want to know what else changed at school, at home and in the world before making phones the main explanation.",
+    "facts": "A 2026 paper on 10,588 young people linked owning a smartphone at age 12 with higher odds of depression and too little sleep.[1] In 2025 the World Health Organization’s European office reported both positive and negative links between technology and young people’s well-being.[2] Neither finding shows that phones account for most of a rise in mental illness.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Smartphone Ownership, Age of Smartphone Acquisition, and Health Outcomes in Early Adolescence",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41324306/",
+        "from": "Pediatrics",
+        "date": "2026-01-01"
+      },
+      {
+        "kind": "read",
+        "title": "Addressing the digital determinants of youth mental health and well-being: policy brief",
+        "url": "https://www.who.int/europe/publications/i/item/WHO-EURO-2025-12187-51959-79685",
+        "from": "WHO Europe",
+        "date": "2025-05-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "The Anxious Generation",
+        "url": "https://en.wikipedia.org/wiki/The_Anxious_Generation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How screens stole childhood — and how to get it back",
+        "url": "https://www.ted.com/talks/jonathan_haidt_how_screens_stole_childhood_and_how_to_get_it_back",
+        "from": "TED",
+        "date": "2026-04"
+      },
+      {
+        "kind": "post",
+        "title": "Pew reports how teens rate the effects on sleep and productivity",
+        "url": "https://bsky.app/profile/pewresearch.org/post/3lnnnh42jvg25",
+        "from": "Pew Research Center on Bluesky",
+        "date": "2025-04-25"
+      }
+    ]
+  }
+}

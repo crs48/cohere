@@ -10,6 +10,7 @@ import { Nowhere } from "@/components/nowhere"
 import { SkeletonRows } from "@/components/question-list"
 import { Count, QuestionRow } from "@/components/question-row"
 import { SitButton } from "@/components/sit-sign"
+import { SpicyInvitation, SpicyMark, SpicyToggle } from "@/components/spicy"
 import { Talk } from "@/components/talk"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Waiting } from "@/components/waiting"
@@ -35,12 +36,14 @@ export function QuestionPage({ id }: { id: string }) {
   const answered = choice !== null
   const { caughtUp, online } = useConnection()
   useSubject("catalogue")
-  useTitle(question?.body)
+  const hidden = !question && store.questions.get(id)?.spicy
+  useTitle(hidden ? "Spicy question" : question?.body)
   const more = useMore(id, question?.topicId)
-  const all = useMemo(() => [id, ...more], [id, more])
+  const all = useMemo(() => (question ? [id, ...more] : NONE), [id, more, question])
   // The keys are about this question, answered or not, until you go on to another one.
   useStart(key, all, { atFirst: true })
 
+  if (hidden) return <SpicyInvitation />
   if (!question && (caughtUp || !online)) {
     return (
       <Nowhere title="This question isn’t here">
@@ -60,7 +63,8 @@ export function QuestionPage({ id }: { id: string }) {
   return (
     <>
       <Header back title={<TopicPath topicId={question.topicId} inBar />}>
-        {!waiting && <ShareButton id={id} text={question.body} />}
+        {question.spicy && <SpicyToggle />}
+        {!waiting && <ShareButton id={id} />}
       </Header>
       <Column>
         <article
@@ -88,6 +92,7 @@ export function QuestionPage({ id }: { id: string }) {
               data-shared={`q/${id}`}
               className="mb-6 text-2xl leading-[1.25] font-semibold text-balance outline-none lg:text-[1.75rem]"
             >
+              {question.spicy && <SpicyMark />}
               {question.body}
             </h1>
             <Answers id={id} open exact={!waiting} />
@@ -189,7 +194,7 @@ function Line({ shown, className, children }: { shown: boolean; className: strin
 }
 
 /** Up in the bar, where a list has its search. */
-function ShareButton({ id, text }: { id: string; text: string }) {
+function ShareButton({ id }: { id: string }) {
   return (
     <Button
       variant="ghost"
@@ -198,7 +203,7 @@ function ShareButton({ id, text }: { id: string; text: string }) {
       data-rise="fade"
       data-same="share"
       className="size-11 px-0 lg:h-8 lg:w-auto lg:px-2.5 lg:text-2sm lg:text-muted-foreground"
-      onClick={() => shareQuestion(id, text)}
+      onClick={() => shareQuestion(id, store.question(id))}
     >
       <Share className="size-5 lg:size-4" strokeWidth={1.75} />
       <span className="max-lg:hidden">Share</span>

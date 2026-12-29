@@ -31,7 +31,7 @@ export interface Arranged {
 }
 
 export function arrange(store: Store, { topicId, from, sort, show, search, seed, also }: Wanted): Arranged {
-  const all = [...store.questions.values()]
+  const all = [...store.visibleQuestions()]
   // Your own that nobody else can see yet.
   for (const { question, status } of store.asked.values())
     if (status !== "rejected" && !store.questions.has(question.id)) all.push(question)
@@ -76,7 +76,29 @@ export function arrange(store: Store, { topicId, from, sort, show, search, seed,
       // The best match comes first, unless somebody asks for the newest.
       return (sort === "new" ? byRank || byMatch : byMatch || byRank) || a.tie - b.tie
     })
-  return { ids: sorted.map(({ id }) => id), close: close && sorted.length > 0 }
+  const ids = sorted.map(({ id }) => id)
+  const mix = store.showSpicy && !search && sort === "popular" && (show === "unanswered" || show === "all")
+  return { ids: mix ? mixInSpicy(store, ids) : ids, close: close && ids.length > 0 }
+}
+
+/** Keep the order within each kind. Without a place near the top, a new question could be hundreds of rows down. */
+function mixInSpicy(store: Store, ids: string[]): string[] {
+  const regular: string[] = []
+  const spicy: string[] = []
+  for (const id of ids) {
+    if (store.question(id)?.spicy) spicy.push(id)
+    else regular.push(id)
+  }
+  if (spicy.length === 0) return ids
+  // One in five, or closer together on a topic where there are more of them.
+  const every = Math.max(1, Math.min(4, Math.floor(regular.length / spicy.length)))
+  const mixed: string[] = []
+  let next = 0
+  for (const [i, id] of regular.entries()) {
+    mixed.push(id)
+    if (i % every === 0 && next < spicy.length) mixed.push(spicy[next++]!)
+  }
+  return mixed.concat(spicy.slice(next))
 }
 
 interface Found {

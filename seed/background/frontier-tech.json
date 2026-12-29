@@ -1,0 +1,336 @@
+{
+  "frontier-tech-1": {
+    "about": "Imagine you could call up any day of your life as clearly as yesterday. Being able to recall every word of a conversation still wouldn’t tell you what the other person meant.",
+    "origin": "In 2018, a US team tested a memory aid in patients who already had electrodes in their brains for epilepsy tests.[1] The researchers studied a part of the brain that helps form memories.[1]",
+    "agree": "I’d love to hear a parent’s voice again exactly as it sounded or remember everything a teacher showed me. That would be worth an operation.",
+    "disagree": "Forgetting lets an old embarrassment fade and gives a friendship a fresh start after a fight. I’d miss that more than I miss the details of a lesson.",
+    "facts": "In the US study, eight people took a memory test with the device.[1] The team reported a 37% improvement on a short memory task.[2] On another test, participants had to recognize photos they had seen up to 75 minutes earlier.[1] That’s a long way from perfect recall over a lifetime.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Prosthetic Memory System Successful in Humans, Study Finds",
+        "url": "https://newsroom.wakehealth.edu/news-releases/2018/03/prosthetic-memory-system-successful-in-humans-study-finds",
+        "from": "Atrium Health Wake Forest Baptist",
+        "date": "2018-03-27"
+      },
+      {
+        "kind": "study",
+        "title": "Developing a hippocampal neural prosthetic to facilitate human memory encoding and recall",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29589592/",
+        "from": "Journal of Neural Engineering",
+        "date": "2018-03-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Hippocampal prosthesis",
+        "url": "https://en.wikipedia.org/wiki/Hippocampal_prosthesis",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Restoring brains one implant at a time",
+        "url": "https://www.ted.com/talks/clayton_bingham_restoring_brains_one_implant_at_a_time",
+        "from": "TEDxUSC",
+        "date": "2019-03"
+      }
+    ]
+  },
+  "frontier-tech-2": {
+    "about": "If a fertility clinic has several embryos to choose from, parents might pick one based on a prediction about looks. That choice doesn’t involve changing the embryo’s genes.[1]",
+    "origin": "In December 2026, CBS reported that a New York company was offering parents predictions about a future child’s eye and hair color alongside estimates of disease risk.[1]",
+    "agree": "I’d hate to grow up knowing I’d been picked from a list for looking a certain way. A clinic ought to draw the line at helping families have a healthy child.",
+    "disagree": "If parents have to choose anyway, I see nothing wrong with hoping for eyes like a beloved grandparent’s. They can still love the child whatever the outcome.",
+    "facts": "Several genes help determine eye color.[2] Even two blue-eyed parents can have a brown-eyed child, though it’s uncommon.[2] The American Society for Reproductive Medicine said in a 2026 opinion that using embryo tests to select traits like eye color falls outside its field.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "A fertility start-up offering embryo testing says it helps parents “have your best baby.” It’s raising ethics concerns.",
+        "url": "https://www.cbsnews.com/news/nucleus-genomics-fertility-start-up-embryo-testing/",
+        "from": "CBS News",
+        "date": "2026-12-03"
+      },
+      {
+        "kind": "read",
+        "title": "Is eye color determined by genetics?",
+        "url": "https://medlineplus.gov/genetics/understanding/traits/eyecolor/",
+        "from": "MedlinePlus Genetics"
+      },
+      {
+        "kind": "opinion",
+        "title": "Use of preimplantation genetic testing for polygenic disorders (PGT-P): an Ethics Committee opinion",
+        "url": "https://www.asrm.org/practice-guidance/ethics-opinions/use-of-preimplantation-genetic-testing-for-polygenic-disorders-pgt-p-an-ethics-committee-opinion-2026",
+        "from": "ASRM Ethics and Practice Committees",
+        "date": "2026-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Eye color",
+        "url": "https://en.wikipedia.org/wiki/Eye_color",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The ethical dilemma of designer babies | Paul Knoepfler",
+        "url": "https://www.youtube.com/watch?v=nOHbn8Q1fBM",
+        "from": "TED",
+        "date": "2017-02-10"
+      }
+    ]
+  },
+  "frontier-tech-3": {
+    "about": "Treating a baby after birth can affect just that child.[2] A change made to an early embryo could also pass to the child’s descendants.[2] The risks and choices are different.",
+    "origin": "In 2018 a scientist in China announced the birth of children whose genes had been edited as embryos.[5] In 2019 the World Health Organization warned against using changes that could be inherited to start a pregnancy.[2]",
+    "agree": "If a child faces a deadly illness and a safe change could prevent it, I’d want to spare them the suffering. Parents already make life-changing medical decisions for their children.",
+    "disagree": "A mistake could affect generations of children who have no say in the decision. I’d put the effort into treatments that doctors can adjust as they learn how a child responds.",
+    "facts": "In 2025 US researchers reported early improvement in a baby treated for a life-threatening inherited illness at six months old.[1] For changes that could pass to future generations, an international summit committee said in 2023 that safety standards had not been met.[3] In 2025 three groups in the field called for a ten-year pause on that use.[4] A national discussion in South Africa examined when, if ever, to allow it in 2026.[6]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Infant with rare, incurable disease is first to successfully receive personalized gene therapy treatment",
+        "url": "https://www.nih.gov/news-events/news-releases/infant-rare-incurable-disease-first-successfully-receive-personalized-gene-therapy-treatment",
+        "from": "National Institutes of Health",
+        "date": "2025-05-15"
+      },
+      {
+        "kind": "read",
+        "title": "Human genome editing",
+        "url": "https://www.who.int/health-topics/human-genome-editing",
+        "from": "World Health Organization"
+      },
+      {
+        "kind": "read",
+        "title": "Statement from the Organising Committee of the Third International Summit on Human Genome Editing",
+        "url": "https://royalsociety.org/news/2023/03/statement-third-international-summit-human-genome-editing/",
+        "from": "The Royal Society",
+        "date": "2023-03-08"
+      },
+      {
+        "kind": "opinion",
+        "title": "Global Scientific Consortium Reaffirms Position on Human Heritable Genome Editing",
+        "url": "https://www.isctglobal.org/blogs/isct-head-office1/2025/11/18/global-scientific-consortium-re-affirms-position-o",
+        "from": "ISCT, ARM and ASGCT",
+        "date": "2025-11-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "Designer baby",
+        "url": "https://en.wikipedia.org/wiki/Designer_baby",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "South Africa weighs the science and ethics of heritable genome editing",
+        "url": "https://www.wits.ac.za/news/latest-news/research-news/2026/2026-11/south-africa-weighs-the-science-and-ethics-of-heritable-genome-editing.html",
+        "from": "Wits University",
+        "date": "2026-11-11"
+      }
+    ]
+  },
+  "frontier-tech-4": {
+    "about": "A car might drive more safely than a person on familiar city streets. Whether to let people keep driving may depend on how well the comparison holds on a snowy mountain road.",
+    "origin": "In 2026 the Insurance Institute for Highway Safety compared driverless Waymo cars with human drivers in San Francisco, Phoenix, Los Angeles and Austin.[1] It counted crashes people would usually report to police.[1]",
+    "agree": "A careful driver should be free to keep a car they can afford and take it where they need to go. A better average doesn’t make every person a danger on every road.",
+    "disagree": "The person on the crosswalk has no say in who drives toward them. Where a machine can do the job more safely, the pleasure of driving doesn’t justify putting others at extra risk.",
+    "facts": "In those four US cities, Waymo cars had 68% fewer crashes per mile and 81% fewer injury crashes per mile.[1] The study covered a limited range of driving conditions.[1] In November 2026 US regulators opened an inquiry into whether a software fix had stopped Waymo cars from passing stopped school buses.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Waymo’s driverless cars crash less often than people",
+        "url": "https://www.iihs.org/news/detail/waymos-driverless-cars-crash-less-often-than-people",
+        "from": "Insurance Institute for Highway Safety",
+        "date": "2026-07-23"
+      },
+      {
+        "kind": "news",
+        "title": "US opens new probe into Waymo vehicles over school bus safety violations",
+        "url": "https://www.reuters.com/legal/litigation/us-opens-probe-into-2895-waymo-vehicles-over-school-bus-safety-violations-2026-11-09/",
+        "from": "Reuters",
+        "date": "2026-11-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Self-driving car",
+        "url": "https://en.wikipedia.org/wiki/Self-driving_car",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "New study shows Waymo driverless cars are in fewer crashes than humans",
+        "url": "https://www.youtube.com/watch?v=JvOS5Ioxrgk",
+        "from": "WQAD News 8",
+        "date": "2026-07-24"
+      },
+      {
+        "kind": "post",
+        "title": "The Chronicle reports on a Waymo car during a traffic break in San Francisco",
+        "url": "https://bsky.app/profile/sfchronicle.com/post/3n257xeqoxp22",
+        "from": "San Francisco Chronicle on Bluesky",
+        "date": "2026-11-12"
+      }
+    ]
+  },
+  "frontier-tech-5": {
+    "about": "Picture a robot dog stumbling and then righting itself. Even if no one gets hurt and nothing breaks, you might care about the reason for the kick or what a child watching learns from it.",
+    "origin": "In 2015 a video showed someone kicking Spot, a four-legged robot made by Boston Dynamics.[2] CNN reported that some viewers were upset at the sight.[5]",
+    "agree": "Practicing cruelty for fun seems wrong to me even with a pretend victim. I wouldn’t want a child watching me to think it’s funny to knock a smaller creature over.",
+    "disagree": "If it’s my machine and it can’t suffer, a kick might be a perfectly good test of its balance. Looking like a dog doesn’t give a machine the same claim to kindness.",
+    "facts": "A 2026 paper describes two experiments in which people watched videos of customers mistreating service robots.[1] The sight could make rudeness seem more acceptable or stir sympathy and a wish to help.[1] The researchers asked what people might do, leaving the effect on real behavior less clear.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Witnessing robot mistreatment: A dual-path model of behavioral contagion and empathy in customer observers",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0969698925002619",
+        "from": "J. of Retailing and Consumer Services",
+        "date": "2026-01"
+      },
+      {
+        "kind": "news",
+        "title": "People Can’t Stop Kicking Robots",
+        "url": "https://www.vice.com/en/article/people-cant-stop-kicking-robots/",
+        "from": "Vice",
+        "date": "2015-02-09"
+      },
+      {
+        "kind": "study",
+        "title": "Why Indirect Harms do not Support Social Robot Rights",
+        "url": "https://link.springer.com/article/10.1007/s11023-022-09593-y",
+        "from": "Minds and Machines",
+        "date": "2022-03-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Robot ethics",
+        "url": "https://en.wikipedia.org/wiki/Robot_ethics",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Robot dog Spot runs just for kicks",
+        "url": "https://www.youtube.com/watch?v=zGmmUFSpQVM",
+        "from": "CNN",
+        "date": "2015-02-10"
+      },
+      {
+        "kind": "video",
+        "title": "Why we have an emotional connection to robots",
+        "url": "https://www.ted.com/talks/kate_darling_why_we_have_an_emotional_connection_to_robots",
+        "from": "TED",
+        "date": "2018-09"
+      }
+    ]
+  },
+  "frontier-tech-6": {
+    "about": "An animal that looks like a lost species might do the same job in a forest. Bringing back a wild population would also mean finding it a place to live and raise young.",
+    "origin": "In April 2025 the company Colossal Biosciences announced that it had brought back the dire wolf.[1][2] The announcement centered on three pups with some of the extinct wolf’s features.[2]",
+    "agree": "If people wiped out a species, we owe it a second chance. Bringing back an animal that used to spread seeds or keep grazers in check could help a whole forest recover.",
+    "disagree": "We could spend that money keeping living species from disappearing. The very problems that drove an animal to extinction may still be waiting for it.",
+    "facts": "The pups were gray wolves with genetic changes meant to reproduce traits such as the white coat the company says dire wolves had.[1][2] Britain’s Mammal Society said in 2026 that matching a few traits did not bring the species back.[2] Conservationists have also asked what might happen if the animals bred with wild wolves.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Are dire wolves back and what would that mean?",
+        "url": "https://wildlife.org/are-dire-wolves-back-and-what-would-that-mean/",
+        "from": "The Wildlife Society",
+        "date": "2025-09-23"
+      },
+      {
+        "kind": "opinion",
+        "title": "De-extinction and gene editing of extinct species",
+        "url": "https://mammal.org.uk/position-statements/de-extinction-and-gene-editing-of-extinct-species",
+        "from": "The Mammal Society",
+        "date": "2026-11-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "De-extinction",
+        "url": "https://en.wikipedia.org/wiki/De-extinction",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Stewart Brand: The dawn of de-extinction. Are you ready?",
+        "url": "https://www.youtube.com/watch?v=XKc9MJDeqj0",
+        "from": "TED",
+        "date": "2013-03-13"
+      },
+      {
+        "kind": "post",
+        "title": "Hank Green questions whether the dire wolf is back",
+        "url": "https://bsky.app/profile/hankgreen.bsky.social/post/3lmbp6yhruc2s",
+        "from": "Hank Green on Bluesky",
+        "date": "2025-04-08"
+      }
+    ]
+  },
+  "frontier-tech-7": {
+    "about": "A discovery can have peaceful and military uses. Keeping it secret might mean a delay while people work out safeguards, or a lasting ban on telling other researchers what was found.",
+    "origin": "The United States enacted its Invention Secrecy Act in 1952.[4] It allows officials to keep a patent application secret for national security reasons, even when the inventor did the work privately.[1]",
+    "agree": "Once dangerous knowledge is public, there’s no calling it back. Even a short delay could give people time to put defenses in place before someone tries to use it against them.",
+    "disagree": "An enemy might discover the same thing independently. Keeping it from everyone else also stops people with good intentions from spotting mistakes or finding ways to protect us.",
+    "facts": "The Federation of American Scientists counted 6,653 US patent secrecy orders in force at the end of the 2026 budget year.[1] An order ordinarily lasts up to a year, but officials can renew it.[2] A study of US orders during World War II found they appeared to keep sensitive technology out of public view.[3] They also slowed efforts to build on those inventions.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Invention Secrecy",
+        "url": "https://sgp.fas.org/othergov/invention/",
+        "from": "Federation of American Scientists",
+        "date": "2026"
+      },
+      {
+        "kind": "law",
+        "title": "35 U.S.C. 181: Secrecy of certain inventions and withholding of patent",
+        "url": "https://uscode.house.gov/us/usc/119-120/t35/s181/",
+        "from": "US House of Representatives"
+      },
+      {
+        "kind": "study",
+        "title": "The Hidden Costs of Securing Innovation: The Manifold Impacts of Compulsory Invention Secrecy",
+        "url": "https://www.nber.org/papers/w25545",
+        "from": "Daniel P. Gross",
+        "date": "2019-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "Invention Secrecy Act",
+        "url": "https://en.wikipedia.org/wiki/Invention_Secrecy_Act",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "frontier-tech-8": {
+    "about": "You might welcome a machine to lift you into the bath but want a person close by when you stand up. Washing, getting in and out and calling for help are different jobs.",
+    "origin": "By 2018 a European project had tested a shower system with older people.[2] It used soft robot arms and let the person washing give directions by speaking or making gestures.[2]",
+    "agree": "I’d feel less exposed alone with a machine. I could take my time, ask it to go over the same spot again and choose when to wash without fitting into someone else’s rounds.",
+    "disagree": "I’d rather have someone who can spot that I’m getting dizzy or notice a sore patch I can’t see. A stranger who takes good care of me could soon feel familiar.",
+    "facts": "A 2024 study asked 385 older adults in Hong Kong which tasks they would prefer a person or robot to help with.[1] On average, people who managed daily life independently preferred human help with bathing.[1] Those who needed some or a lot of help leaned toward robots.[1] A trusted helper and a stranger might get different answers.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Comparison of assistance preferences of older adults with different functional dependence levels on domestic tasks…",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10790266/",
+        "from": "BMC Geriatrics",
+        "date": "2024-01-13"
+      },
+      {
+        "kind": "read",
+        "title": "Robots to help the elderly bathe",
+        "url": "https://cordis.europa.eu/article/id/239582-robots-to-help-the-elderly-bathe",
+        "from": "European Commission",
+        "date": "2018-09-17"
+      },
+      {
+        "kind": "study",
+        "title": "How Do People Feel About Robot Caregivers? Evidence from Japan",
+        "url": "https://crr.bc.edu/how-do-people-feel-about-robot-caregivers-evidence-from-japan/",
+        "from": "Boston College",
+        "date": "2026-11-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Service robot",
+        "url": "https://en.wikipedia.org/wiki/Service_robot",
+        "from": "Wikipedia"
+      }
+    ]
+  }
+}

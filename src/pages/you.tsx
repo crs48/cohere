@@ -35,8 +35,10 @@ export function You() {
   const summary = summarize(store)
   const { all } = summary
   // Chosen once. A question must not disappear from under your finger when you change your mind.
-  const [apart, setApart] = useState<string[]>([])
-  if (apart.length === 0 && summary.apart.length > 0) setApart(summary.apart.slice(0, 5).map(({ id }) => id))
+  const [saved, setSaved] = useState<{ spicy: boolean; ids: string[] }>()
+  const apart = saved?.spicy === store.showSpicy ? saved.ids : []
+  if (apart.length === 0 && summary.apart.length > 0)
+    setSaved({ spicy: store.showSpicy, ids: summary.apart.slice(0, 5).map(({ id }) => id) })
 
   if (!me) {
     return (
@@ -160,7 +162,9 @@ function Standing({ summary: { all } }: { summary: Summary }) {
 
 /** Only for you, and only if there are any. */
 function ToRevisit() {
-  const count = [...store.votes.values()].filter((vote) => vote.choice !== null && vote.revisit).length
+  const count = [...store.votes.values()].filter(
+    (vote) => vote.choice !== null && vote.revisit && store.question(vote.questionId),
+  ).length
   if (count === 0) return null
   return (
     <Link

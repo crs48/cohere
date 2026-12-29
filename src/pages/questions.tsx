@@ -4,6 +4,7 @@ import { ListEnd } from "@/components/list-end"
 import { Nowhere } from "@/components/nowhere"
 import { QuestionList } from "@/components/question-list"
 import { SearchField } from "@/components/search-field"
+import { SpicyToggle } from "@/components/spicy"
 import { SHOW_NAMES, SORT_NAMES, Toolbar } from "@/components/toolbar"
 import { TopicPicker, Where } from "@/components/where"
 import { useStart } from "@/lib/answering"
@@ -57,6 +58,7 @@ export function Questions({ topicId }: { topicId: string | null }) {
   return (
     <>
       <Header title={<Where topicId={topic?.id ?? null} address={address} />} stays={term !== ""}>
+        {store.hasSpicy && <SpicyToggle list={address({})} covered={search.open} />}
         <SearchField search={search} />
       </Header>
       <div data-moves data-rise data-apart>

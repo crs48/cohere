@@ -132,11 +132,14 @@ export const test = base.extend<Options, { bluesky: Bluesky; site: string }>({
 })
 
 const areas = JSON.parse(readFileSync(new URL("../seed/questions.json", import.meta.url), "utf8")) as {
-  topics: { id: string; questions: { id: string }[] }[]
+  topics: { id: string; questions: { id: string; spicy?: boolean }[] }[]
 }[]
-/** How many starter questions a topic has. Anybody may add some, and no test should mind. */
+/** How many starter questions a topic shows by default. */
 export const countOf = (topicId: string): number =>
-  areas.flatMap(({ topics }) => topics).find(({ id }) => id === topicId)!.questions.length
+  areas
+    .flatMap(({ topics }) => topics)
+    .find(({ id }) => id === topicId)!
+    .questions.filter((q) => !q.spicy).length
 
 /** What there is to know about one of them. */
 export function backgroundOf(id: string): Background {
@@ -151,7 +154,7 @@ export const openQuestions = (): string[] =>
     .flatMap(({ id, questions }) => {
       const file = new URL(`../seed/background/${id}.json`, import.meta.url)
       const known = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}
-      return questions.map(({ id }) => id).filter((id) => !(id in known))
+      return questions.filter((q) => !q.spicy && !(q.id in known)).map(({ id }) => id)
     })
 
 export const rows = (page: Page): Locator => page.locator("main .question-row")

@@ -1,16 +1,17 @@
 {
   "hot-takes-1": {
-    "about": "Researchers usually define gossip as any talk about somebody who is not there. It can be kind, unkind or neither. In everyday speech, the word mostly means juicy or mean talk.",
-    "origin": "“Gossip” comes from an Old English word for a godparent, and later meant a close friend. By the 1600s it also meant someone who loves idle talk.[2] In 1994 the researcher Robin Dunbar argued that gossip does for people what grooming does for other primates, which is to hold groups together.[1]",
+    "about": "If a friend tells you how well a neighbor’s new shop is doing, would you call it gossip? Researchers often count any talk about someone who is away, whether it is kind, unkind or neither.[3]",
+    "origin": "The Old English word behind “gossip” meant a godparent.[2] It came to mean a close friend and around the 1600s someone fond of idle talk.[2] In 1993, Robin Dunbar suggested that conversation helps people bond much as grooming does for other primates.[1]",
     "agree": "We are social creatures, and other people’s lives are the best stories we know. Sharing them brings friends closer and tells us whom to trust. Many who say they hate gossip still lean in to listen.",
     "disagree": "“Everyone” goes too far. Some people feel uneasy when somebody is discussed behind their back, and change the subject. They have seen how a story can hurt, and they would not want it done to them.",
-    "facts": "A 2019 study from the University of California, Riverside recorded parts of people’s daily talk.[3] They gossiped about 52 minutes a day, and almost three-fourths of it was neutral.[3] That shows how common gossip is, but not that everybody enjoys it. In a 2024 poll in the United States, 21% said they like gossiping, and 74% said they like it not very much or not at all.[4] But a poll only counts what people admit.",
+    "facts": "In a study reported in 2019, UC Riverside researchers recorded bits of everyday talk and estimated that people gossiped for 52 minutes a day on average.[3] Nearly three quarters of the gossip was neutral.[3] In a 2024 US YouGov poll, 21% said they liked gossiping at least somewhat and 74% liked it little or not at all.[4] Neither a recording nor a poll can tell us what someone secretly enjoys.",
     "links": [
       {
-        "kind": "wiki",
-        "title": "Gossip",
-        "url": "https://en.wikipedia.org/wiki/Gossip",
-        "from": "Wikipedia"
+        "kind": "study",
+        "title": "Coevolution of neocortical size, group size and language in humans",
+        "url": "https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/abs/coevolution-of-neocortical-size-group-size-and-language-in-humans/4290FF4D7362511136B9A15A96E74FEF",
+        "from": "Behavioral and Brain Sciences",
+        "date": "1993-12"
       },
       {
         "kind": "read",
@@ -22,7 +23,7 @@
       {
         "kind": "study",
         "title": "UC Riverside study busts myths about gossip",
-        "url": "https://webarchive.ucr.edu/news.ucr.edu/articles/2019/05/03/uc-riverside-study-busts-myths-about-gossip.html",
+        "url": "https://news.ucr.edu/articles/2019/05/03/uc-riverside-study-busts-myths-about-gossip",
         "from": "UC Riverside",
         "date": "2019-05-03"
       },
@@ -35,26 +36,19 @@
       },
       {
         "kind": "study",
-        "title": "Narcissistic Men Are Drawn to Gossip, Study Finds",
-        "url": "https://olemiss.edu/news/2025/05/narcissists-and-gossip-research/index.html",
-        "from": "University of Mississippi",
-        "date": "2025-05"
-      },
-      {
-        "kind": "news",
-        "title": "Experts say 2026 is the year of ‘in-person’ gossip",
-        "url": "https://www.goodgoodgood.co/articles/gossip-good-for-you-healthy-expert",
-        "from": "Good Good Good",
-        "date": "2026-01-28"
+        "title": "What Makes People so Prone to Share Celebrity Gossip? A Combination of Less Guilt and More Excitement",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1002/mar.70120",
+        "from": "Psychology & Marketing",
+        "date": "2026-02-26"
       }
     ]
   },
   "hot-takes-2": {
-    "about": "Most fireworks use small explosions to throw colored light into the sky, and the bang comes with it. There are quieter kinds, which use smaller charges and leave out the loudest bursts.",
-    "origin": "Fireworks come from China, where they were made during the Song dynasty (960–1279).[1] The noise is even older. Under the Han dynasty, people threw bamboo stems into a fire to make them explode with a loud sound.[1]",
+    "about": "A fireworks show can fill the sky over a whole neighborhood. You can choose whether to go out and watch, but even with the curtains drawn you can hear the bangs.",
+    "origin": "In China under the Han dynasty, people tossed bamboo into fires to hear the stalks burst.[1] By the Song dynasty, from 960 to 1279, the Chinese were making fireworks for celebrations.[1] One account tells how a rocket went off near an empress at a feast in her honor and gave her a fright.[1]",
     "agree": "A few minutes of sparkle can mean hours of fear for pets, small children and people with bad memories of war. Nobody nearby can choose not to hear it. Light shows and drones are beautiful too.",
-    "disagree": "Few things bring a whole town outside to look up together. The boom you feel in your chest is part of the thrill. It is only a few nights a year, and people can plan for it.",
-    "facts": "In a 2019 study of 1,225 dogs, based on an online survey of owners, 52% were at least partly affected by fear of fireworks.[4] The Netherlands banned most consumer fireworks in August 2026, and a broadcaster’s survey found 68% in favor.[2] In the United States, 52% of adults asked in 2025 were against banning private fireworks.[5] By the end of 2025, central Athens had switched to low-noise shows.[3]",
+    "disagree": "Few things bring a whole town outside to look up together. The boom you feel in your chest is part of the thrill. If the town limits shows to a few dates and gives notice, people can plan ahead.",
+    "facts": "In a 2026 UK government survey, 58% of adults enjoyed fireworks and 41% did not.[5] Of 352 people who put on private shows, 40% preferred to buy loud fireworks and 40% quiet ones.[5] In an international survey published in 2019, owners reported some fear of fireworks in 52% of the 1,225 dogs.[4] To welcome 2026, central Athens used quieter fireworks while Nicosia switched to drones.[3]",
     "links": [
       {
         "kind": "wiki",
@@ -71,9 +65,9 @@
       },
       {
         "kind": "news",
-        "title": "Greece and Cyprus are welcoming 2026 without the bang, embracing quiet New Year’s celebrations",
-        "url": "https://www.pbs.org/newshour/world/greece-and-cyprus-are-welcoming-2026-without-the-bang-embracing-quiet-new-years-celebrations",
-        "from": "PBS News",
+        "title": "Greece and Cyprus are welcoming 2026 without the bang",
+        "url": "https://toronto.citynews.ca/2025/12/31/greece-and-cyprus-are-welcoming-2026-without-the-bang/",
+        "from": "Associated Press",
         "date": "2025-12-31"
       },
       {
@@ -85,68 +79,69 @@
       },
       {
         "kind": "data",
-        "title": "Millennials Most Likely to Support Fireworks Ban",
-        "url": "https://www.statista.com/chart/35491/support-for-fireworks-ban-us/",
-        "from": "Statista",
-        "date": "2025-11-20"
-      },
-      {
-        "kind": "post",
-        "title": "Dogs Trust with last-minute tips to help dogs during fireworks",
-        "url": "https://x.com/DogsTrust/status/1853377911379943667",
-        "from": "Dogs Trust on X",
-        "date": "2024-11-04"
+        "title": "OPSS Product Safety and Consumer Survey: Topical Research Wave One",
+        "url": "https://assets.publishing.service.gov.uk/media/6a5e337f13cf36b2315a5e97/product-safety-and-consumer-survey-topical-research-wave-one.pdf",
+        "from": "Office for Product Safety and Standards",
+        "date": "2026-07-21"
       }
     ]
   },
   "hot-takes-3": {
-    "about": "On some flights, passengers break into applause when the wheels touch the ground. Some do it out of relief, some to thank the crew, and some because everybody around them has started.",
-    "origin": "Nobody knows who began it. The first case on record comes from an American newspaper in 1948.[2] A plane had trouble with its landing gear, and the passengers clapped with relief when it came down safely.[2]",
+    "about": "On some flights, passengers break into applause when the wheels touch the ground. Some clap out of relief, some to thank the crew, and some because others around them have started.[1]",
+    "origin": "In 1948 the Cincinnati Enquirer reported that a plane circling the airport had trouble with the instrument panel for its landing gear.[2] The pilots got word by radio that searchlights showed the wheels were in place.[2] Passengers applauded in relief after the plane landed safely.[2]",
     "agree": "Flying is a small miracle, and it is nice when people notice. For a moment, a cabin full of strangers shares the same joy. Saying thank you for work done well costs nothing and hurts nobody.",
-    "disagree": "Landing safely is what pilots are trained to do every day, and we do not clap for bus drivers. The crew in front may not even hear it. After a long flight, many people would just like some quiet.",
-    "facts": "The numbers differ widely. In an undated survey of 1,000 British air travelers, about 4% said they clap at every landing, and 25% said they hate it.[4] The airline Wizz Air reported far higher numbers in 2025, with 45 to 48% in Hungary, Bulgaria and Romania.[1] It found that people who fly once a year clap more often than frequent flyers.[1] In Australia, one in four said in 2025 that it puts them off.[3]",
+    "disagree": "I’d save applause for something out of the ordinary. The pilots may not even hear it through the cockpit door.[4] After a long flight, I’d rather have a few quiet minutes before the rush to get off.",
+    "facts": "In 2019 a Finnish pilot said he liked the gesture, though some of his colleagues found it funny to get applause for doing their job.[6] In 2025 Wizz Air surveyed 4,500 passengers and 150 flight attendants.[1] In Central and Eastern Europe, 38% of respondents said they clapped to celebrate a safe landing and 23% to thank the crew.[1] In Western Europe the figures were 31% and 28%.[1]",
     "links": [
       {
         "kind": "news",
-        "title": "Why do some passengers clap after landing? Wizz Air study reveals surprising patterns",
-        "url": "https://dailynewshungary.com/why-do-passengers-clap-landing-wizz-air-study/",
-        "from": "Daily News Hungary",
-        "date": "2025-08-26"
-      },
-      {
-        "kind": "read",
-        "title": "When did clapping on a plane become so divisive?",
-        "url": "https://nzherald.co.nz/travel/when-did-applause-on-a-plane-become-so-divisive/ISFI2JJ6ES2FG5W2UMXLY3E74I",
-        "from": "NZ Herald",
-        "date": "2019-09-19"
+        "title": "Wizz Air Study Sheds Light on Why Passengers Clap After Landing",
+        "url": "https://bbj.hu/economy/statistics/analysis/wizz-air-study-sheds-light-on-why-passengers-clap-after-landing/",
+        "from": "Budapest Business Journal",
+        "date": "2025-08-18"
       },
       {
         "kind": "news",
-        "title": "Australia’s biggest travel ick has been revealed – and it’s not clapping when the plane lands",
+        "title": "Here’s why people clap when planes land",
+        "url": "https://www.mic.com/articles/180047/heres-why-people-clap-when-planes-land",
+        "from": "Mic",
+        "date": "2017-06-26"
+      },
+      {
+        "kind": "news",
+        "title": "Australia’s biggest travel icks have been revealed in a new survey",
         "url": "https://www.timeout.com/australia/news/australias-biggest-travel-icks-have-been-revealed-in-a-new-survey-110325",
         "from": "Time Out",
         "date": "2025-11-03"
       },
       {
-        "kind": "read",
-        "title": "Who’s that clapping the plane?",
-        "url": "https://www.holidayextras.com/whos-that-clapping-the-plane.html",
-        "from": "Holiday Extras"
+        "kind": "news",
+        "title": "Is Clapping When a Plane Lands Cute or Deeply Embarrassing?",
+        "url": "https://parade.com/living/is-clapping-when-a-plane-lands-cute-or-embarrassing",
+        "from": "Parade",
+        "date": "2026-11-10"
       },
       {
         "kind": "wiki",
         "title": "Applause",
         "url": "https://en.wikipedia.org/wiki/Applause",
         "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Can airplanes fly upside down? Is it ok to clap as the plane is landing? A pilot answers 7 questions about flying",
+        "url": "https://www.finavia.fi/en/newsroom/2019/can-airplanes-fly-upside-down-it-ok-clap-plane-landing-pilot-answers-7-questions",
+        "from": "Finavia",
+        "date": "2019-09-04"
       }
     ]
   },
   "hot-takes-4": {
     "about": "A spoiler is a piece of news that gives away what happens in a story before you get there. Some films depend on one big surprise. Others are loved by people who have seen them many times.",
-    "origin": "Alfred Hitchcock asked audiences in 1960 not to give away the ending of his thriller Psycho.[1] The word “spoiler” in this sense first appeared in print in April 1971, when the American magazine National Lampoon gave away the endings of famous films and novels.[1]",
+    "origin": "Alfred Hitchcock asked audiences to keep the ending of his 1960 thriller Psycho a secret.[1] In April 1971, the American magazine National Lampoon published a piece called “Spoilers” that gave away the endings of famous movies and novels.[1]",
     "agree": "You can see a film for the first time only once. Not knowing is what makes your heart race, and a great twist works because you did not see it coming. No second viewing can give that back.",
     "disagree": "A good film is much more than its last five minutes. We happily watch old favorites again and see plays whose endings we know. Without the worry about what comes next, you notice how well it is made.",
-    "facts": "The evidence is mixed, and much of it is about short stories, not films. In a 2011 study in California, readers liked stories more when they knew the ending.[2] A 2016 study found the opposite.[3] A test with scenes from horror films, reported in 2019, found no clear effect.[4] In a British survey from 2022, 40% said spoilers would bother them and 54% were not too concerned.[5]",
+    "facts": "In a 2022 YouGov survey, 40% of Britons said spoilers for shows or movies would bother them and 54% were less concerned.[5] A 2019 study found spoilers could cut enjoyment of TV episodes but found no such effect for short stories.[3] A test using horror movie scenes found no clear effect on enjoyment.[4] In a 2026 study, viewers who saw video spoilers said they could follow the plot of suspenseful clips better than those who saw no spoiler.[7]",
     "links": [
       {
         "kind": "wiki",
@@ -162,14 +157,14 @@
         "date": "2016-05-24"
       },
       {
-        "kind": "read",
-        "title": "Research Bulletin: Spoiler Alert! Not all Spoilers Reduce Enjoyment of Short Stories",
-        "url": "https://www.onfiction.ca/2017/04/research-bulletin-spoiler-alert-not-all.html",
-        "from": "OnFiction",
-        "date": "2017-04"
+        "kind": "study",
+        "title": "Spoilers Affect the Enjoyment of Television Episodes but Not Short Stories",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30115003/",
+        "from": "Psychological Reports",
+        "date": "2019-10"
       },
       {
-        "kind": "study",
+        "kind": "read",
         "title": "Spoilers Go Bump in the Night",
         "url": "https://www.jou.ufl.edu/insights/spoilers-go-bump-in-the-night/",
         "from": "University of Florida",
@@ -187,7 +182,200 @@
         "title": "Spoiler alert: spoilers make you enjoy stories more",
         "url": "https://www.youtube.com/watch?v=HH86XMZ8vn8",
         "from": "Fig. 1 by University of California",
-        "date": "2016"
+        "date": "2016-05-24"
+      },
+      {
+        "kind": "study",
+        "title": "The effects of spoiler types on audience immersion: an inter-subject correlation study of heart rate",
+        "url": "https://link.springer.com/article/10.1186/s41235-026-00733-x",
+        "from": "Cognitive Research",
+        "date": "2026-05-21"
+      }
+    ]
+  },
+  "hot-takes-5": {
+    "about": "A pair of loose cotton pants with a drawstring can pass for daywear. Add a matching top covered in tiny ducks and people may have quite a different opinion of the same pants.",
+    "origin": "In the 1920s, beachgoers on the French Riviera began wearing pajamas over swimsuits.[2] Soon people wore beach pajamas to cocktail parties too.[2] The fabric gave a clue to where a pair belonged.[2] Lace or silk satin suggested bedtime, while linen and cotton suited the beach.[2]",
+    "agree": "If I’m clean, covered and wearing shoes, why should I have to change to pick up milk? The cashier has enough to do without having to tell pajamas from sweatpants.",
+    "disagree": "Getting dressed is a small courtesy to the people you meet. Even at the grocery store, it says you know you’re sharing the place with strangers who might prefer to leave bedroom clothes at home.",
+    "facts": "In 2002 the Los Angeles Times described shoppers in pajamas or nightgowns bargaining over fish at a street market in Shanghai.[3] In 2010 a Tesco in Cardiff, Wales, put up signs requiring shoes and banning nightwear.[1] In 2017, after a dispute over pajamas at a Tesco in Salford, Lidl and Marks & Spencer said they had no formal dress code for shoppers.[4]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Tesco bans shopping for bananas in pyjamas ... or bare feet",
+        "url": "https://www.theguardian.com/business/2010/jan/28/tesco-bans-shopping-bananas-pyjamas",
+        "from": "The Guardian",
+        "date": "2010-01-28"
+      },
+      {
+        "kind": "read",
+        "title": "Lounge pajamas, c. 1935",
+        "url": "https://fidmmuseum.org/learn/articles/lounge-pajamas-c-1935",
+        "from": "ASU FIDM Museum"
+      },
+      {
+        "kind": "news",
+        "title": "Fashion Never Sleeps in China",
+        "url": "https://www.latimes.com/archives/la-xpm-2002-sep-22-adfg-pjs22-story.html",
+        "from": "Los Angeles Times",
+        "date": "2002-09-22"
+      },
+      {
+        "kind": "news",
+        "title": "Major supermarkets say they welcome shoppers wearing nightwear in stores",
+        "url": "https://www.itv.com/news/2017-01-06/major-supermarkets-say-they-will-welcome-shoppers-wearing-nightwear-in-stores",
+        "from": "ITV News",
+        "date": "2017-01-06"
+      },
+      {
+        "kind": "video",
+        "title": "Why You Should NOT Shop in Pajamas",
+        "url": "https://www.ted.com/talks/sheri_sanders_why_you_should_not_shop_in_pajamas",
+        "from": "TEDxIdahoFalls",
+        "date": "2019-03"
+      }
+    ]
+  },
+  "hot-takes-6": {
+    "about": "There’s quite a gap between a call from an old friend and a weekend away that everyone has to save up for. It can be hard to tell how much fuss the birthday person wants.",
+    "origin": "A commander’s wife sent a birthday invitation that dates to around AD 100.[1] She told a friend at the Roman fort of Vindolanda how much happier she’d be if her friend came on September 11.[2] A scribe wrote most of the letter on wood, but the host probably added the last four lines herself.[1]",
+    "agree": "I love hearing from my friends. I’d hate to think any of them had to give up a rare free Saturday or spend money they don’t have just because the calendar says I’m a year older.",
+    "disagree": "As a kid I saw my friends every day at school. A birthday gives us a reason to set a date, get everyone around the same table and tell someone how glad we are they’re here.",
+    "facts": "In Japan, turning 60 marks the end of a full cycle of the traditional calendar.[3] People once wore a red jacket like a baby’s to mark the fresh start.[3] In 2020 YouGov asked British adults how much they saw a big birthday as a chance to celebrate.[4] 18% said very much, 34% somewhat, 28% not very much and 16% not at all, while 4% were unsure.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "A birthday invitation",
+        "url": "https://vestigian.org/vindolanda/291",
+        "from": "Vestigian"
+      },
+      {
+        "kind": "read",
+        "title": "Evidence of Roman Women",
+        "url": "https://www.vindolanda.com/blog/fact-file-roman-women",
+        "from": "The Vindolanda Trust",
+        "date": "2022-10-24"
+      },
+      {
+        "kind": "read",
+        "title": "Japanese Names for Age Milestones from 60 to 100",
+        "url": "https://www.nippon.com/en/articles/-/18620",
+        "from": "Nippon.com",
+        "date": "2024-01-05"
+      },
+      {
+        "kind": "data",
+        "title": "To what extent do you view a ‘big birthday’ as a chance to celebrate?",
+        "url": "https://yougov.com/en-gb/daily-results/20200108-299c0-2",
+        "from": "YouGov",
+        "date": "2020-01-08"
+      },
+      {
+        "kind": "news",
+        "title": "Attack of the birthdayzillas: the people turning their big days into epic events – at huge cost to their guests",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/aug/02/birthdayzillas-people-birthdays-epic-events-huge-cost-guests",
+        "from": "The Guardian",
+        "date": "2026-08-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "Birthday",
+        "url": "https://en.wikipedia.org/wiki/Birthday",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "hot-takes-7": {
+    "about": "Your friend texts to say dinner is off. If you’re still on the couch, you’ve just gained a free evening. If you’re already at the restaurant, you’ve got a table to yourself.",
+    "origin": "In 1922, Emily Post wrote that dropping a dinner date for a grander invitation made you a snob.[2] She made an exception for close friends who agreed up front that either could cancel.[2] In his 2012 show New in Town, John Mulaney joked about the rush of relief that comes with calling off plans.[3]",
+    "agree": "A night I kept free for dinner is a night I didn’t fill with errands. If my friend calls it off, I get a whole evening to spend as I please, and I haven’t let anyone down.",
+    "disagree": "Dinner with a friend gives me something to look forward to all week. We might need another month to find a night we’re both free, and by then the news I was saving to tell in person will be old.",
+    "facts": "In a 2018 YouGov poll of US adults, 46% said canceled plans usually meant disappointment, 23% relief, 13% something else and 18% were unsure.[4] In 2026 YouGov asked adults in Great Britain how often they felt relieved when social plans fell through.[1] Of those asked, 18% said very often and 34% fairly often.[1] Another 34% said not very often, 6% never and 8% didn’t know.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "When plans to go out/socialise with others are cancelled, how often do you find yourself relieved?",
+        "url": "https://yougov.com/en-gb/daily-results/20261015-6b4a4-4",
+        "from": "YouGov",
+        "date": "2026-10-15"
+      },
+      {
+        "kind": "read",
+        "title": "Etiquette in Society, in Business, in Politics and at Home",
+        "url": "https://www.gutenberg.org/files/14314/old/14314-h/14314-h.htm",
+        "from": "Emily Post",
+        "date": "1922-07"
+      },
+      {
+        "kind": "read",
+        "title": "Our FOMO Has Given Way to JOMO — The Joy of Missing Out",
+        "url": "https://melmagazine.com/en-us/story/jomo-meaning",
+        "from": "MEL Magazine",
+        "date": "2022-03-09"
+      },
+      {
+        "kind": "data",
+        "title": "When it comes to cancelled plans, how do you usually feel?",
+        "url": "https://yougov.com/en-us/daily-results/20180531-62ffd-3",
+        "from": "YouGov",
+        "date": "2018-05-31"
+      },
+      {
+        "kind": "video",
+        "title": "John Mulaney - New In Town - Doing Nothing",
+        "url": "https://www.youtube.com/watch?v=vKaijlTs2Ns",
+        "from": "Comedy Central Stand-Up",
+        "date": "2012-01-31"
+      },
+      {
+        "kind": "study",
+        "title": "How to Cancel Plans With Friends: A Mixed Methods Study of Strategy and Experience",
+        "url": "https://online.ucpress.edu/collabra/article/9/1/57549/195121/How-to-Cancel-Plans-With-Friends-A-Mixed-Methods",
+        "from": "Collabra: Psychology",
+        "date": "2023-01-19"
+      }
+    ]
+  },
+  "hot-takes-8": {
+    "about": "Imagine a whole day off with no errands and no one waiting for you. What leaves you feeling rested by bedtime might be a change of scene or a chance to stay put.",
+    "origin": "In 1846 a new train station brought crowds to the English seaside town of Blackpool.[3] In Charlotte Brontë’s 1847 novel Jane Eyre, Jane is glad the rain rules out a walk.[2] Tucked behind a red curtain in a window seat, she reads about seabirds on the coast of Norway.[2]",
+    "agree": "On a sunny day I feel guilty if I waste the afternoon. With rain tapping on the window I can read until I fall asleep, wake up and pick up where I left off. That’s a day well spent.",
+    "disagree": "I can read a book at the beach too, and when I get hot I can put it down and run into the waves. At home I can always see that pile of laundry waiting for me.",
+    "facts": "A 2011 study compared the weather with the daily moods of Dutch teenagers and their mothers.[1][4] Some felt better on warm, sunny days and some felt worse.[1] Others felt especially low on rainy days.[1] For nearly half the people studied, a change from rain to sunshine seemed to make little difference.[4]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Come rain or come shine: individual differences in how weather affects mood",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21842988/",
+        "from": "Emotion",
+        "date": "2011-08-15"
+      },
+      {
+        "kind": "read",
+        "title": "Chapter I | Jane Eyre",
+        "url": "https://etc.usf.edu/lit2go/69/jane-eyre/1204/chapter-i/",
+        "from": "Charlotte Brontë",
+        "date": "1847"
+      },
+      {
+        "kind": "wiki",
+        "title": "Blackpool",
+        "url": "https://en.wikipedia.org/wiki/Blackpool",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Under The Weather",
+        "url": "https://www.psychologytoday.com/us/articles/201309/under-the-weather",
+        "from": "Psychology Today",
+        "date": "2013-09-02"
+      },
+      {
+        "kind": "video",
+        "title": "1974: A Day Trip to Margate | Man Alive | BBC Archive",
+        "url": "https://www.youtube.com/watch?v=EBEwzvr7PGw",
+        "from": "BBC Archive",
+        "date": "2026-07-18"
       }
     ]
   }

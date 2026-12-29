@@ -49,6 +49,32 @@
   }
 }
 
+/* With large text and a pepper beside Search, let the two waves stand for the name on their own. */
+@media (width < 64rem) {
+  header:has(> [data-same="spicy"]) {
+    container: questions / inline-size;
+  }
+}
+@container questions (width < 18rem) {
+  .wordmark {
+    display: none;
+  }
+  [data-same="spicy"],
+  [data-same="search"],
+  [data-same="share"] {
+    width: min(2.75rem, 18cqi);
+  }
+  button:has(> [data-same="back"]) {
+    width: min(2.75rem, 18cqi);
+    margin-left: -5cqi;
+  }
+  [data-same="signin"] {
+    margin-left: 0;
+    padding-inline: 3cqi;
+    font-size: min(0.875rem, 7cqi);
+  }
+}
+
 /* A ring that closes as you go through a topic. */
 @layer components {
   .progress-track {

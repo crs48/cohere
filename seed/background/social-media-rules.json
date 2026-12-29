@@ -1,0 +1,362 @@
+{
+  "social-media-rules-1": {
+    "about": "A furious reply can look much like an enthusiastic one to a program counting reactions. If it shows more people the posts that get replies, an insult can travel farther than an apology.",
+    "origin": "In 2021, Yale researchers reported a pattern on Twitter.[3] People who got more likes and shares when they voiced outrage were more likely to express outrage again.[3]",
+    "agree": "If the loudest insults are all we hear from the other side, we start to think everyone over there talks that way. Even a fair compromise begins to feel like a betrayal.",
+    "disagree": "Anger can bring people together against an injustice. And a person can learn to write sharper posts to get attention without changing how they feel about their neighbors.",
+    "facts": "During the 2024 US campaign, researchers moved posts showing hostility toward political opponents or democracy up or down on X.[1] Seeing more made people feel colder toward the other party and seeing less made them feel warmer.[1] A different switch, to newest posts first on Facebook and Instagram in 2020, had no clear effect on political divisions.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Reranking partisan animosity in algorithmic social media feeds alters affective polarization",
+        "url": "https://culture-emotion-lab.stanford.edu/sites/culture_emotion_lab/files/media/file/science.adu5584.pdf",
+        "from": "Science",
+        "date": "2025-11-27"
+      },
+      {
+        "kind": "study",
+        "title": "How do social media feed algorithms affect attitudes and behavior in an election campaign?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37498999/",
+        "from": "Science",
+        "date": "2023-07-27"
+      },
+      {
+        "kind": "news",
+        "title": "‘Likes’ and ‘shares’ teach people to express more outrage online",
+        "url": "https://news.yale.edu/2021/08/13/likes-and-shares-teach-people-express-more-outrage-online",
+        "from": "Yale University",
+        "date": "2021-08-13"
+      },
+      {
+        "kind": "news",
+        "title": "How ‘For You’ feeds amplify outrage",
+        "url": "https://news.stanford.edu/stories/2026/08/social-media-for-you-algorithms-engagement-outrage",
+        "from": "Stanford University",
+        "date": "2026-08-18"
+      },
+      {
+        "kind": "video",
+        "title": "WATCH: Social media rewards ‘more extreme ideas,’ Washington Post technology reporter says",
+        "url": "https://www.youtube.com/watch?v=KWfFwCNdaH0",
+        "from": "PBS NewsHour",
+        "date": "2021-10-29"
+      }
+    ]
+  },
+  "social-media-rules-2": {
+    "about": "A video may appear because you watched a similar one, because your friends shared it or because someone paid to put it there. An explanation can be as simple as telling you which mattered most.",
+    "origin": "In 2023, Meta announced it would expand a feature called “Why Am I Seeing This?” to short videos on Facebook and Instagram.[2] It would explain how your past activity influenced the choice.[2]",
+    "agree": "If I keep seeing stories about crime, I want to know whether crime is up or I just paused on a few alarming headlines. Without an explanation I can easily mistake one for the other.",
+    "disagree": "There is a limit to what a simple label can explain. Forcing a company to reveal exactly how it ranks posts could give spammers a recipe for getting to the top.",
+    "facts": "Under the European Union’s 2022 Digital Services Act, large platforms have to explain how they rank posts.[4][1] Very large ones also have to offer a way out of personalized recommendations.[1] Meta says it ranks posts partly by predicting how likely you are to share them.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "The impact of the Digital Services Act on digital platforms",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/dsa-impact-platforms",
+        "from": "European Commission",
+        "date": "2026-11-06"
+      },
+      {
+        "kind": "read",
+        "title": "How AI Influences What You See on Facebook and Instagram",
+        "url": "https://about.fb.com/news/2023/06/how-ai-ranks-content-on-facebook-and-instagram/",
+        "from": "Meta",
+        "date": "2023-06-29"
+      },
+      {
+        "kind": "news",
+        "title": "How ‘For You’ feeds amplify outrage",
+        "url": "https://news.stanford.edu/stories/2026/08/social-media-for-you-algorithms-engagement-outrage",
+        "from": "Stanford University",
+        "date": "2026-08-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "Digital Services Act",
+        "url": "https://en.wikipedia.org/wiki/Digital_Services_Act",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "social-media-rules-3": {
+    "about": "Imagine a service that starts another video the instant one ends. A lawsuit might be about the decision to keep the videos running, even if there is nothing wrong with any individual clip.",
+    "origin": "A lawsuit that began in Los Angeles in 2023 put this distinction to the test.[3] A young woman argued that the way social media apps were built had harmed her mental health as a child.[1]",
+    "agree": "Companies can see patterns of harm across millions of people that no family could spot alone. Having to pay for injuries they could have prevented gives them a reason to act early.",
+    "disagree": "Many things shape a young person’s health. If a company can lose a lawsuit whenever someone suffers while using a popular feature, it may drop useful tools that most people handle well.",
+    "facts": "In March 2026 a Los Angeles jury found Meta and YouTube careless in how they designed or ran their services.[1] It found that this played a substantial part in the harm to the woman who sued.[1] Both companies appealed in July 2026.[2][3] The verdict concerns her case.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Jury finds Instagram and YouTube liable in a landmark social media addiction trial",
+        "url": "https://apnews.com/article/5e54075023d837ccdc76c4ca512e925d",
+        "from": "Associated Press",
+        "date": "2026-03-25"
+      },
+      {
+        "kind": "news",
+        "title": "YouTube joins Meta in appealing a jury verdict that faulted them for users’ social media addiction",
+        "url": "https://apnews.com/article/97ef05e5492888240cbf4ccbb0fc6777",
+        "from": "Associated Press",
+        "date": "2026-07-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "K.G.M. v. Meta et al.",
+        "url": "https://en.wikipedia.org/wiki/K.G.M._v._Meta_et_al.",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "social-media-rules-4": {
+    "about": "A feed sorted by time puts the newest post at the top. A feed sorted by predicted interest may put a friend’s wedding photo from last weekend ahead of a dozen updates from this morning.",
+    "origin": "In 2022, Instagram introduced a view called Following.[2] It showed posts from the accounts you followed in time order.[2]",
+    "agree": "During a storm I want the latest road closures first. Even on a quiet day I want to know when I have caught up, without a program deciding which of my friends to skip.",
+    "disagree": "Time order favors whoever posts most often. A good filter can rescue a friend’s rare update from a flood of sales pitches, and it is worth making that work well for everyone.",
+    "facts": "During the 2020 US election, Facebook and Instagram users whose feeds researchers sorted by time spent less time on the sites but saw more unreliable content.[1] EU rules require very large platforms to offer a way to turn off personalized recommendations.[3] In 2026, a Dutch appeals court upheld an order requiring Meta to let users in the Netherlands choose time order on both apps.[5]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "How do social media feed algorithms affect attitudes and behavior in an election campaign?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37498999/",
+        "from": "Science",
+        "date": "2023-07-27"
+      },
+      {
+        "kind": "read",
+        "title": "Two New Ways to Control Your Instagram Feed",
+        "url": "https://about.fb.com/news/2022/03/two-new-ways-to-control-your-instagram-feed/",
+        "from": "Meta",
+        "date": "2022-03-23"
+      },
+      {
+        "kind": "law",
+        "title": "The impact of the Digital Services Act on digital platforms",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/dsa-impact-platforms",
+        "from": "European Commission",
+        "date": "2026-11-06"
+      },
+      {
+        "kind": "news",
+        "title": "How ‘For You’ feeds amplify outrage",
+        "url": "https://news.stanford.edu/stories/2026/08/social-media-for-you-algorithms-engagement-outrage",
+        "from": "Stanford University",
+        "date": "2026-08-18"
+      },
+      {
+        "kind": "news",
+        "title": "Dutch court upholds ruling forcing Meta to offer chronological feeds",
+        "url": "https://www.reuters.com/legal/litigation/dutch-court-upholds-ruling-forcing-meta-offer-chronological-feeds-2026-03-10/",
+        "from": "Reuters",
+        "date": "2026-03-10"
+      }
+    ]
+  },
+  "social-media-rules-5": {
+    "about": "Public posts show what someone wrote. To tell how often an app put that post in front of a child, a researcher might also need records that only the company holds.",
+    "origin": "In 2025 the European Commission set out how qualified researchers could apply for internal records from the biggest online services to study risks in the European Union.[1]",
+    "agree": "If only the company can see who got which recommendation, only the company can test its claim that a new safety feature works. Independent teams need to be able to check.",
+    "disagree": "The story of what I read can be more intimate than anything I have posted. Another copy in a lab means another place where a mistake could expose it.",
+    "facts": "Under the EU rules for internal records, applicants must show how they will protect privacy, disclose their funding and agree to publish results.[1] Access to public posts can be hard too.[2] In July 2026 the European Commission accepted a plan from X to give eligible researchers free access to public data and speed up applications.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Commission adopts delegated act on data access under the Digital Services Act",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-adopts-delegated-act-data-access-under-digital-services-act",
+        "from": "European Commission",
+        "date": "2025-07-02"
+      },
+      {
+        "kind": "law",
+        "title": "Commission accepts X’s corrective measures to terminate breaches of the DSA",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-accepts-xs-corrective-measures-terminate-breaches-dsa",
+        "from": "European Commission",
+        "date": "2026-07-15"
+      },
+      {
+        "kind": "study",
+        "title": "Reranking partisan animosity in algorithmic social media feeds alters affective polarization",
+        "url": "https://culture-emotion-lab.stanford.edu/sites/culture_emotion_lab/files/media/file/science.adu5584.pdf",
+        "from": "Science",
+        "date": "2025-11-27"
+      },
+      {
+        "kind": "wiki",
+        "title": "Digital Services Act",
+        "url": "https://en.wikipedia.org/wiki/Digital_Services_Act",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "social-media-rules-6": {
+    "about": "Moving a photo album is like copying files. Rebuilding a circle of friends is harder. A list of names is little help if the new app cannot reach those people or they want to stay put.",
+    "origin": "In 2019, Facebook announced a tool for sending photos and videos directly to another service, starting with Google Photos.[2] In June 2020 it made the tool available worldwide.[2]",
+    "agree": "Years of photos and friendships are a steep price to pay for leaving a service. If we could bring them along, a better app could win customers even when it is small.",
+    "disagree": "I agreed to let a friend find me in one place. I may have good reasons to keep my name, contact details and connections out of the next place they join.",
+    "facts": "EU law lets people take certain personal data they supplied in a form another computer can read.[1] It covers data handled automatically under a contract or with consent.[1] Sending it straight to another provider is required only when technically possible.[1] Moving a list cannot make anyone on it join.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Dealing with requests from individuals",
+        "url": "https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/dealing-requests-individuals_en",
+        "from": "European Commission"
+      },
+      {
+        "kind": "read",
+        "title": "Driving Innovation in Data Portability With a New Photo Transfer Tool",
+        "url": "https://about.fb.com/news/2019/12/data-portability-photo-transfer-tool/",
+        "from": "Meta",
+        "date": "2019-12-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "Data portability",
+        "url": "https://en.wikipedia.org/wiki/Data_portability",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "social-media-rules-7": {
+    "about": "Money can change hands when someone reads a false story even if the writer never gets paid. An app may sell space for an ad beside the story and keep the proceeds.",
+    "origin": "In 2022, companies signing a European code on disinformation pledged to keep ads away from deliberately misleading material.[2] In 2025 EU officials brought the code under the Digital Services Act.[2]",
+    "agree": "Once a company knows a claim is false, it should have to give up the money it makes by pushing it. Otherwise every fresh wave of outrage makes a correction less attractive.",
+    "disagree": "A rule about what a company knows can reward it for avoiding difficult questions. To be safe it might also pull ads from honest reporting on disputed events just when good reporting matters most.",
+    "facts": "A 2024 study in Nature found that automated ad placement helped fund websites that publish false information.[1] Most of the company decision makers surveyed were unaware that their ads appeared on such sites and wanted to avoid them.[1] An ad beside a false story tells you little on its own about who knew what.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Companies inadvertently fund online misinformation despite consumer backlash",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38840014/",
+        "from": "Nature",
+        "date": "2024-06-05"
+      },
+      {
+        "kind": "law",
+        "title": "The Code of Conduct on Disinformation",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/code-conduct-disinformation",
+        "from": "European Commission",
+        "date": "2026-10-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Fake news",
+        "url": "https://en.wikipedia.org/wiki/Fake_news",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "social-media-rules-8": {
+    "about": "A power company can face rules about whom it has to serve and how it handles complaints. For a social network, a similar duty might mean having to explain why it closed an account and hear an appeal.",
+    "origin": "In 2021, Florida and Texas passed laws limiting how large social media companies could restrict posts or accounts.[3] Challenges to both laws reached the US Supreme Court.[1]",
+    "agree": "Losing an account can cut a shop off from its customers or a family from local warnings. If the whole town uses one service, telling people to try a rival is little comfort.",
+    "disagree": "A power line carries the same electricity to everyone. A network has to choose what to recommend and what to leave out. Giving officials too much say in that choice puts speech at risk.",
+    "facts": "In 2024, the US Supreme Court sent both cases back because the lower courts had not fully examined the free speech questions.[1] In the EU, people already have a way to appeal many decisions within the app.[4] The European Commission reported in 2026 that very large services had reversed nearly 30% of decisions appealed this way since 2024.[4]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Moody v. NetChoice, LLC",
+        "url": "https://www.supremecourt.gov/opinions/23pdf/22-277new_8mjp.pdf",
+        "from": "US Supreme Court",
+        "date": "2024-07-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Public utility",
+        "url": "https://en.wikipedia.org/wiki/Public_utility",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Moody v. NetChoice, LLC",
+        "url": "https://en.wikipedia.org/wiki/Moody_v._NetChoice,_LLC",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "The impact of the Digital Services Act on digital platforms",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/dsa-impact-platforms",
+        "from": "European Commission",
+        "date": "2026-11-06"
+      }
+    ]
+  },
+  "social-media-rules-9": {
+    "about": "There is a difference between using a nickname in public and never having to give the service your legal name. A private identity check still leaves a record that could be exposed.",
+    "origin": "In 2007, South Korea introduced a rule requiring people to verify their identity before posting on some public message boards.[1] The aim was to curb attacks made under cover of anonymity.[1]",
+    "agree": "A worker describing unsafe conditions or a teenager asking about their identity may need to keep a name private even from the company running the forum. Losing that protection can silence them.",
+    "disagree": "Someone who gets thrown out for harassing a neighbor can come straight back under another name. A private check can make a ban stick without putting anyone’s name on public display.",
+    "facts": "In 2012, South Korea’s Constitutional Court struck down the rule.[1] It found no meaningful drop in illegal posts and said people had moved to sites abroad.[1] In a 2017 US survey by Pew, 89% thought being able to post anonymously made it easier to be cruel or harass someone.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Law on real name use on Internet ruled illegal",
+        "url": "https://www.koreajoongangdaily.com/korea/law-on-real-name-use-on-internet-ruled-illegal/11848266",
+        "from": "Korea JoongAng Daily",
+        "date": "2012-08-23"
+      },
+      {
+        "kind": "data",
+        "title": "Key takeaways on how Americans view – and experience – online harassment",
+        "url": "https://www.pewresearch.org/short-reads/2017/07/11/key-takeaways-online-harassment/",
+        "from": "Pew Research Center",
+        "date": "2017-07-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Anonymity",
+        "url": "https://en.wikipedia.org/wiki/Anonymity",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "The online disinhibition effect",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15257832/",
+        "from": "John Suler",
+        "date": "2004-06"
+      }
+    ]
+  },
+  "social-media-rules-10": {
+    "about": "A company can hire people to check claims, let readers write notes for each other or leave the checking to whoever reads a post. Even a system run by readers needs rules about which notes appear.",
+    "origin": "In April 2025, Meta said it was ending new fact check labels in the US and would gradually show notes written and rated by readers instead.[2] FactCheck.org had been one of its partners.[3]",
+    "agree": "The same business that earns money from attention should have as little power as possible over what counts as true. Let people see the evidence and challenge one another in public.",
+    "disagree": "The app decides how far a claim travels. If it sends a false warning about drinking water to a whole town, it owes those same readers a correction just as prominent.",
+    "facts": "A 2025 study looked at 40,078 posts on X for which readers proposed notes.[1] Researchers estimated that adding a note cut further reposts by 46% on average.[1] Count the shares before the note appeared too and the estimated drop over the life of a post was about 12%.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Community notes reduce engagement with and diffusion of false information online",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40966290/",
+        "from": "PNAS",
+        "date": "2025-09-18"
+      },
+      {
+        "kind": "read",
+        "title": "Testing Begins for Community Notes on Facebook, Instagram and Threads",
+        "url": "https://about.fb.com/news/2025/03/testing-begins-community-notes-facebook-instagram-threads/",
+        "from": "Meta",
+        "date": "2025-03-13"
+      },
+      {
+        "kind": "read",
+        "title": "Our Partnership with Meta Is Ending",
+        "url": "https://www.factcheck.org/2025/01/our-partnership-with-meta-is-ending/",
+        "from": "FactCheck.org",
+        "date": "2025-01-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Community Notes",
+        "url": "https://en.wikipedia.org/wiki/Community_Notes",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Board Provides Country-Level Factors to Guide Community Notes Rollout",
+        "url": "https://www.oversightboard.com/news/board-provides-country-level-factors-to-guide-community-notes-rollout/",
+        "from": "Oversight Board",
+        "date": "2026-03-26"
+      }
+    ]
+  }
+}

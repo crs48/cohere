@@ -1,0 +1,277 @@
+{
+  "parenting-1": {
+    "about": "A child hears their parents disagree over a bill. What they take away may depend on whether the argument gets personal and whether they see the two adults make up.",
+    "origin": "In 1994 researchers proposed that a child’s sense of safety could help explain why arguments between parents affect children so differently.[3]",
+    "agree": "Kids can hear a quarrel about paying for their lessons and think they caused it. Adults can wait until they have some privacy before working out a painful disagreement.",
+    "disagree": "If the kids hear only the first sharp words before we shut the door, they miss the apology. I’d like them to see how people who love each other work things out.",
+    "facts": "A 2026 review of 23 studies linked respectful disagreements between parents with children feeling more secure and getting better at solving problems with other people.[1] Other factors often played a part.[1] Frequent, fierce fights that go unresolved are a particular worry, according to the University of Missouri.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Constructive Interparental Conflict and Children’s Outcomes: A Systematic Research Synthesis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13409171/",
+        "from": "Journal of Marital and Family Therapy",
+        "date": "2026-04-14"
+      },
+      {
+        "kind": "read",
+        "title": "Helping Children Stay Out of Parental Conflict",
+        "url": "https://extension.missouri.edu/publications/gh6135",
+        "from": "University of Missouri Extension",
+        "date": "2026-06"
+      },
+      {
+        "kind": "study",
+        "title": "Marital conflict and child adjustment: an emotional security hypothesis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7809306/",
+        "from": "PubMed",
+        "date": "1994-11"
+      }
+    ]
+  },
+  "parenting-2": {
+    "about": "A parent might insist on finishing homework before dinner and still let a child decide when to start. A firm limit can leave room for a lot of choice.",
+    "origin": "In the 1960s psychologist Diana Baumrind described three styles of parenting.[2] One, called authoritative, aimed to balance limits with independence.[2]",
+    "agree": "When I know what happens next and the same rule holds tomorrow, I can stop worrying about whether I’m about to get in trouble. It helps when my parents keep their word too.",
+    "disagree": "Having a say in what I wear, when I study and who I see makes me feel trusted. Having to ask about every little thing turns even a good day into a string of negotiations.",
+    "facts": "A 2019 review linked both limits on behavior and room to make choices with fewer signs of distress in teenagers.[1] Harsh control went with more anxiety and depression.[1] A 2026 review of 155 studies linked positive parenting to greater life satisfaction, but that leaves open how many rules work best.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Parenting Styles and Internalizing Symptoms in Adolescence: A Systematic Literature Review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31480548/",
+        "from": "PubMed",
+        "date": "2019-09-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Parenting styles",
+        "url": "https://en.wikipedia.org/wiki/Parenting_styles",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Parenting Style and Subjective Well-Being in Children and Youth: A Meta-Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38772039/",
+        "from": "PubMed",
+        "date": "2026-04"
+      },
+      {
+        "kind": "video",
+        "title": "5 parenting tips for raising resilient, self-reliant kids",
+        "url": "https://www.ted.com/talks/tameka_montgomery_5_parenting_tips_for_raising_resilient_self_reliant_kids",
+        "from": "Tameka Montgomery",
+        "date": "2022-02"
+      }
+    ]
+  },
+  "parenting-3": {
+    "about": "A baby might need a feed, a dry diaper or just a familiar voice. Responding to a cry can mean picking the baby up, resting a hand on them or talking softly.[1]",
+    "origin": "In a 1986 experiment researchers asked some parents to carry their babies more.[2] They wanted to see whether extra time in someone’s arms would change how much babies cried.[2]",
+    "agree": "A baby can’t come looking for me or explain what hurts. Picking them up lets me check what’s wrong and gives them comfort while I figure it out.",
+    "disagree": "If my baby settles at the sound of my voice, I’d let them rest. Sometimes the safest thing I can do when I’m overwhelmed is to put them down safely and take a short break.[3]",
+    "facts": "The American Academy of Pediatrics advises responding quickly in the first few months and says that attention won’t spoil a young baby.[1] In the trial of 99 babies, those carried more cried and fussed 43% less at six weeks old.[2] The trial tested extra carrying, so it can’t settle what to do at every cry.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Responding To Your Baby’s Cries",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/crying-colic/pages/Responding-to-Your-Babys-Cries.aspx",
+        "from": "American Academy of Pediatrics",
+        "date": "2025-02-20"
+      },
+      {
+        "kind": "study",
+        "title": "Increased carrying reduces infant crying: a randomized controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/3517799/",
+        "from": "Pediatrics",
+        "date": "1986-05"
+      },
+      {
+        "kind": "read",
+        "title": "How to Calm a Fussy Baby: Tips for Parents & Caregivers",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Calming-A-Fussy-Baby.aspx",
+        "from": "American Academy of Pediatrics",
+        "date": "2022-03-21"
+      }
+    ]
+  },
+  "parenting-4": {
+    "about": "A child refuses the stew. You could cook another meal, offer something familiar alongside the stew or let them eat just the bread that’s already on the table.",
+    "origin": "In 1994 researchers tried giving babies repeated chances to eat peas or green beans.[3] They measured how much the babies ate as the taste became familiar.[3]",
+    "agree": "A shared meal gives a child chances to get used to unfamiliar foods without a battle. I can put something they like on the table without cooking twice.",
+    "disagree": "Some textures make my child gag. I’d rather heat up a familiar dinner and spend the evening talking together than watch them dread sitting down with us.",
+    "facts": "In the 1994 study babies ate more of the vegetable after ten chances to try it.[3] In 2026 the US Centers for Disease Control and Prevention said young children may need to see a food eight to ten times before they’ll even try it.[2] The American Academy of Pediatrics suggests including a food the child likes and letting them choose what to eat from the meal on offer.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "How do I help my picky eater try more healthy foods?",
+        "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/How-Do-I-Help-My-Picky-Eater-Try-More-Foods.aspx",
+        "from": "American Academy of Pediatrics",
+        "date": "2024-06-21"
+      },
+      {
+        "kind": "read",
+        "title": "Picky Eaters and What to Do",
+        "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/picky-eaters.html",
+        "from": "CDC",
+        "date": "2026-04-14"
+      },
+      {
+        "kind": "study",
+        "title": "Infant dietary experience and acceptance of solid foods",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8121740/",
+        "from": "PubMed",
+        "date": "1994-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "Selective eating",
+        "url": "https://en.wikipedia.org/wiki/Selective_eating",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "parenting-5": {
+    "about": "The paycheck a family gives up may be partly offset by saving on child care and commuting. Harder to price are the time together and what a long break could cost the parent’s career.",
+    "origin": "In 1993 a US law gave eligible workers time off for family and medical reasons while protecting their jobs.[3] The leave it guaranteed was unpaid, leaving families to work out what they could afford.[3]",
+    "agree": "I’d trade a bigger home for afternoons together and a little breathing room when someone gets sick. The years when a child wants me there for every story are short.",
+    "disagree": "I want both of us to have savings and a job to fall back on. Money worries can take much of the joy out of that extra time together.",
+    "facts": "A 2026 Pew report on US mothers living with a partner put 46% of stay-at-home mothers in lower-income households, compared with 11% of those working full time.[1] Mothers at home spent about twice as much time on child care as mothers working full time.[1] A 2026 review found little effect of mothers’ paid work on children’s development overall.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "About 1 in 5 U.S. Mothers Living With a Partner Are Stay-at-Home Moms",
+        "url": "https://www.pewresearch.org/social-trends/2026/12/10/about-1-in-5-u-s-mothers-living-with-a-partner-are-stay-at-home-moms/",
+        "from": "Pew Research Center",
+        "date": "2026-12-10"
+      },
+      {
+        "kind": "study",
+        "title": "Maternal work and children’s development: A review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42207876/",
+        "from": "Science",
+        "date": "2026-05-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Family and Medical Leave Act of 1993",
+        "url": "https://en.wikipedia.org/wiki/Family_and_Medical_Leave_Act_of_1993",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The US needs paid family leave -- for the sake of its future",
+        "url": "https://www.ted.com/talks/jessica_shortall_the_us_needs_paid_family_leave_for_the_sake_of_its_future",
+        "from": "Jessica Shortall",
+        "date": "2015-10"
+      }
+    ]
+  },
+  "parenting-6": {
+    "about": "Time off after birth serves two purposes. A parent who has given birth needs time to recover, and both parents may want time to learn how to care for the baby.",
+    "origin": "In 1993 Norway set aside four weeks of leave for fathers.[3] A family that passed up those weeks lost them instead of adding them to the mother’s leave.[3]",
+    "agree": "I want to learn my baby’s cries and be the person who can get them back to sleep. Equal leave gives us both practice and gives employers less reason to expect only mothers to take time off.",
+    "disagree": "Birth and recovery can take up much of a mother’s leave. If paid weeks are scarce, I’d protect time for her health first and let the family divide the rest.",
+    "facts": "In Finland each parent in a family with two parents can get an allowance for 160 working days.[1] Each can give up to 63 days to someone else caring for the child.[1] In 2025 the OECD reported that fathers still took leave less often than mothers and that time off could help fathers do more child care.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Parental allowance and partial parental allowance",
+        "url": "https://www.kela.fi/on-parental-leave",
+        "from": "Kela"
+      },
+      {
+        "kind": "study",
+        "title": "Paid leave for fathers: Recent OECD policy trends",
+        "url": "https://www.oecd.org/en/publications/paid-leave-for-fathers_07442bed-en.html",
+        "from": "OECD",
+        "date": "2025-10-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "Father’s quota",
+        "url": "https://en.wikipedia.org/wiki/Father%27s_quota",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "Oxford sociologists on unpaid work and paid leave",
+        "url": "https://bsky.app/profile/sociologyoxford.bsky.social/post/3ljusmumr5s2w",
+        "from": "Sociology at Oxford on Bluesky",
+        "date": "2025-03-08"
+      }
+    ]
+  },
+  "parenting-7": {
+    "about": "You notice your child left their science project at home. There’s time to drive it to school. There’s also time for your child to explain the mistake to the teacher and ask for another chance.",
+    "origin": "In his 1969 book Between Parent and Teenager, Haim Ginott included a teenager’s complaint about a mother who hovered like a helicopter.[2] That image stuck as a way to describe a parent who steps in too often.[2]",
+    "agree": "It’s a relief to make a mistake and find out I can fix it. If my parents always get there first, I never find out what I could have done on my own.",
+    "disagree": "A child who keeps failing may decide there’s no point in trying. A little help at the right moment can show them how to succeed next time without me.",
+    "facts": "In a 2016 study, children could tell how their parents viewed failure.[1] Parents who saw it as harmful focused more on performance than on learning.[1] Their children were more likely to see intelligence as something they couldn’t change.[1] That tells us more about how parents react than about when to step in.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Parents’ Views of Failure Predict Children’s Fixed and Growth Intelligence Mind-Sets",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27113733/",
+        "from": "Psychological Science",
+        "date": "2016-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Helicopter parent",
+        "url": "https://en.wikipedia.org/wiki/Helicopter_parent",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Teach girls bravery, not perfection",
+        "url": "https://www.ted.com/talks/reshma_saujani_teach_girls_bravery_not_perfection",
+        "from": "Reshma Saujani",
+        "date": "2016-02"
+      },
+      {
+        "kind": "video",
+        "title": "How to raise successful kids -- without over-parenting",
+        "url": "https://www.ted.com/talks/julie_lythcott_haims_how_to_raise_successful_kids_without_over_parenting",
+        "from": "Julie Lythcott-Haims",
+        "date": "2015-11"
+      }
+    ]
+  },
+  "parenting-8": {
+    "about": "Setting a bedtime is different from setting the alarm. A teenager might have a say in when to turn out the light and no say in when the school bus comes.",
+    "origin": "In 2014 the American Academy of Pediatrics called for middle and high schools to start no earlier than 8:30 in the morning.[3] That puts part of the responsibility for teenagers’ sleep on schools.",
+    "agree": "I’m the one who knows when I feel sleepy and whether I need another hour to finish an essay. I’d like to learn how to plan a night while someone is still around to help.",
+    "disagree": "The next episode looks a lot more tempting at night than it will at breakfast. A family rule gives me a reason to log off while my friends are still talking.",
+    "facts": "In 2026 the American Academy of Pediatrics advised eight to ten hours of sleep for teens and noted that their bodies tend to favor later nights.[1] In a study of 2,509 adolescents published in 2024, those whose parents introduced a bedtime reported about 20 minutes more sleep than those without one.[2] The study followed families over time, so other differences could help explain the gap.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "How to Help Your Teen Succeed in School: Sleep, Study Habits & More",
+        "url": "https://www.healthychildren.org/English/ages-stages/teen/school/Pages/Helping-Your-Teen-Succeed-In-School.aspx",
+        "from": "American Academy of Pediatrics",
+        "date": "2026-08-26"
+      },
+      {
+        "kind": "study",
+        "title": "How longitudinal changes in bedtime rules relate to adolescents’ sleep",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37192612/",
+        "from": "PubMed",
+        "date": "2024-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Start school later movement",
+        "url": "https://en.wikipedia.org/wiki/Start_school_later_movement",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Why school should start later for teens",
+        "url": "https://www.ted.com/talks/wendy_troxel_why_school_should_start_later_for_teens",
+        "from": "Wendy Troxel",
+        "date": "2016-11"
+      }
+    ]
+  }
+}
