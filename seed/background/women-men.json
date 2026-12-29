@@ -504,5 +504,71 @@
         "date": "2019-09-17"
       }
     ]
+  },
+  "women-men-10": {
+    "about": "Imagine a woman who wants equal power in daily life and enjoys letting a man take control during sex. She chooses the role, sets limits and can change her mind at any point.[4]",
+    "origin": "At a 1982 conference at Barnard College, feminists tried to address both sexual violence and women’s right to pleasure.[2] One point of disagreement among feminists was what to make of choosing to give up power during sex.[3]",
+    "agree": "Having a say over my own body includes choosing when I’d enjoy giving someone else the lead. What I like in bed says little about how I want decisions made at work or at home.",
+    "disagree": "The roles we grow up seeing can shape what feels exciting. If the woman gives up power and the man takes it, that can reinforce a pattern feminism is trying to change.",
+    "facts": "In a 2015 YouGov poll of 1,552 adults in Britain, 50% thought a woman could be a feminist and want a man to dominate her sexually.[1] Another 10% thought the two were incompatible and 40% were unsure.[1] The question asked what people thought was possible, so it tells us little about their own desires.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "YouGov Survey Results",
+        "url": "https://cdn.yougov.com/cumulus_uploads/document/h38baes6ei/InternalResults_150209_BDSM_Website.pdf",
+        "from": "YouGov",
+        "date": "2015-02-09"
+      },
+      {
+        "kind": "read",
+        "title": "Introduction: Feminism is Dead",
+        "url": "https://sfonline.barnard.edu/introductionfeminism-is-dead/2/",
+        "from": "The Scholar & Feminist Online",
+        "date": "2005"
+      },
+      {
+        "kind": "wiki",
+        "title": "Feminist views on BDSM",
+        "url": "https://en.wikipedia.org/wiki/Feminist_views_on_BDSM",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Consent 101: Respect, Boundaries, & Building Trust",
+        "url": "https://rainn.org/share-the-facts/consent-101-respect-boundaries-and-building-trust",
+        "from": "RAINN",
+        "date": "2026-05-31"
+      }
+    ]
+  },
+  "women-men-11": {
+    "about": "A couple wants to share a last name. Would relatives react differently if the husband changed his? People can think either choice deserves the same welcome without expecting an even split.",
+    "origin": "California’s Name Equality Act of 2007 gave either spouse a way to take the other’s last name on the marriage license.[2] Changing what people expect of a groom is a different matter.",
+    "agree": "Her name might be the last of its line, or he might feel closer to her family. A shared name can say just as much about their commitment whichever family it comes from.",
+    "disagree": "Taking the husband’s name ties a family to generations who did the same. I’d leave the choice to the couple, but I like having a familiar custom to start from.",
+    "facts": "In a 2023 Pew survey of US adults married to someone of the opposite sex, 79% of women and 5% of men said they took their spouse’s last name.[1] In Britain in 2025, YouGov found 27% felt positive about a man taking his spouse’s name, 25% negative and 47% neutral.[3] For a woman doing so, 53% felt positive, 5% negative and 41% neutral.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "About 8 in 10 women in opposite-sex marriages say they took their husband’s last name",
+        "url": "https://www.pewresearch.org/short-reads/2023/09/07/about-eight-in-ten-women-in-opposite-sex-marriages-say-they-took-their-husbands-last-name/",
+        "from": "Pew Research Center",
+        "date": "2023-09-07"
+      },
+      {
+        "kind": "law",
+        "title": "The Name Equality Act of 2007",
+        "url": "https://www.cdph.ca.gov/Programs/CHSI/CDPH%20Document%20Library/ADA_The%20Name%20Equality%20Act%20of%202007%20%2801-18%29.pdf",
+        "from": "California Department of Public Health",
+        "date": "2018-01"
+      },
+      {
+        "kind": "data",
+        "title": "How do Britons think couples should choose their married name?",
+        "url": "https://yougov.com/en-gb/articles/52012-how-do-britons-think-couples-should-choose-their-married-name",
+        "from": "YouGov",
+        "date": "2025-04-14"
+      }
+    ]
   }
 }

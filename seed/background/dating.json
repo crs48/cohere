@@ -464,5 +464,382 @@
         "date": "2026-12"
       }
     ]
+  },
+  "dating-16": {
+    "about": "Imagine meeting someone you like and finding out they watch porn. You haven’t talked yet about how often they watch it or what either of you would want to keep private.",
+    "origin": "A study published online in 2018 asked both partners in 240 straight US couples about porn.[2] It looked at watching alone and watching together, two experiences a simple yes or no could lump together.[2]",
+    "agree": "What someone likes to watch in private tells me very little about how they’ll treat me. I’d be more interested in how easily we can talk about what we each enjoy.",
+    "disagree": "I’d worry about being compared with the people on screen. I’d feel freer to explore sex with someone who shares my wish to leave porn out of our lives.",
+    "facts": "In a 2024 YouGov survey of 4,121 British adults, 44% would consider dating someone who watched porn, 42% were unwilling and 15% were unsure.[1] In the US study, men’s own use went with lower relationship satisfaction for both partners.[2] Watching together went with higher sexual satisfaction for both.[2] Those links can’t tell us what caused either result.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "YouGov Survey Results",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/YouGov_-_Sex_work_part_2.pdf",
+        "from": "YouGov",
+        "date": "2024-01-16"
+      },
+      {
+        "kind": "study",
+        "title": "Behind Closed Doors: Individual and Joint Pornography Use Among Romantic Couples",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30485135/",
+        "from": "PubMed",
+        "date": "2018-11-28"
+      },
+      {
+        "kind": "study",
+        "title": "Watching Pornography Alone or Together: Longitudinal Associations With Romantic Relationship Quality",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33107786/",
+        "from": "PubMed",
+        "date": "2020-10-27"
+      },
+      {
+        "kind": "data",
+        "title": "Women unwilling to date OnlyFans users",
+        "url": "https://yougov.com/en-gb/articles/48949-women-unwilling-to-date-onlyfans-users",
+        "from": "YouGov",
+        "date": "2024-03-18"
+      }
+    ]
+  },
+  "dating-17": {
+    "about": "Your partner tells you that long before you met, they paid someone for sex. You have no reason to think they’ve broken any agreement with you. What might their past choice mean to you?",
+    "origin": "In 2014, a British study reported how many men said they’d paid for sex.[2] In 2024, YouGov asked people in Britain whether they’d consider a relationship with someone who had paid for sex.[1]",
+    "agree": "I’d wonder how they knew the other person was free to choose. How someone thinks about money and consent matters to me, even when I wasn’t part of their life.",
+    "disagree": "I can imagine a fair exchange between consenting adults. I’d rather hear what the experience meant to my partner than judge them on the fact that money changed hands.",
+    "facts": "In a 2024 YouGov poll in Britain, 18% of adults said they’d consider dating someone who had paid for sex and 61% were unwilling.[1] Another 20% were unsure.[3] Deciding whether to start a relationship could feel different from learning about the past of someone you already love.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Women unwilling to date OnlyFans users",
+        "url": "https://yougov.com/en-gb/articles/48949-women-unwilling-to-date-onlyfans-users",
+        "from": "YouGov",
+        "date": "2024-03-18"
+      },
+      {
+        "kind": "news",
+        "title": "1 in 10 British men say they have paid for sex",
+        "url": "https://www.lshtm.ac.uk/newsevents/news/2014/british_men_sex.html",
+        "from": "LSHTM",
+        "date": "2014-11-18"
+      },
+      {
+        "kind": "data",
+        "title": "YouGov Survey Results",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/YouGov_-_Sex_work_part_2.pdf",
+        "from": "YouGov",
+        "date": "2024-01-16"
+      }
+    ]
+  },
+  "dating-18": {
+    "about": "Both people are adults. They may have plenty in common and still be at very different points in their careers, family plans or finances. Is the age gap alone enough to rule it out?",
+    "origin": "In 2011, YouGov asked Britons to picture someone their own age dating someone 20 years younger.[2] It also asked them to imagine someone their age dating a person that much older.[2]",
+    "agree": "It can be hard to push back against someone who’s had decades longer to earn money and learn the ropes. Even deciding where to live could mean giving up the younger partner’s chance to get started.",
+    "disagree": "I’d look at who gets a say in big decisions and whether each person has room for friends and plans of their own. I’d trust an adult to judge that better than I could from their birth year alone.",
+    "facts": "YouGov asked US adults in 2018 how far apart romantic partners could be in age.[1] About 60% chose a limit under 20 years, 9% chose 20 years or more, 4% picked another answer and 27% were unsure.[1] The poll gave no ages for the couple.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "What is the largest acceptable age gap between romantic partners?",
+        "url": "https://yougov.com/en-us/daily-results/20180710-0f054-2",
+        "from": "YouGov",
+        "date": "2018-07-10"
+      },
+      {
+        "kind": "data",
+        "title": "Mind the age gap",
+        "url": "https://yougov.com/en-gb/articles/2066-mind-age-gap",
+        "from": "YouGov",
+        "date": "2011-08-12"
+      },
+      {
+        "kind": "study",
+        "title": "The Marital Satisfaction of Differently Aged Couples",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6785043/",
+        "from": "PubMed Central",
+        "date": "2017-07-15"
+      }
+    ]
+  },
+  "dating-19": {
+    "about": "Suppose one adult agrees to cover another’s rent in return for regular dates. They haven’t said whether sex is part of the deal. The sticking point is what the money buys.",
+    "origin": "In 2019, a University of Colorado Denver researcher described several kinds of “sugar” relationships, where people offer money or gifts for company or intimacy.[2] They ranged from paid companionship to paying for sex.[2]",
+    "agree": "Someone’s livelihood depends on keeping a date happy. A sexual expectation can be part of the bargain even when both people would rather leave it unspoken.",
+    "disagree": "The deal might be for dinner and conversation. Even if the pair end up sleeping together, I’d want to know whether the rent depended on sex before calling it sex work.",
+    "facts": "In 2024, YouGov asked British adults about a younger person dating a wealthy older one for material benefits.[1] Of those asked, 64% counted it as sex work, 24% didn’t and 12% were unsure.[1] In interviews reported in 2019, 40% of 48 US women in sugar relationships said they’d never had sex with the person supporting them.[2] Those interviews can’t tell us how common that is.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "YouGov Survey Results",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/YouGov_-_Sex_work_part_1.pdf",
+        "from": "YouGov",
+        "date": "2024-01-11"
+      },
+      {
+        "kind": "news",
+        "title": "The 7 types of sugar baby relationships",
+        "url": "https://news.ucdenver.edu/the-7-types-of-sugar-baby-relationships/",
+        "from": "University of Colorado Denver",
+        "date": "2019-10-14"
+      },
+      {
+        "kind": "study",
+        "title": "Sugaring: Understanding the World of Sugar Daddies and Sugar Babies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33433242/",
+        "from": "PubMed",
+        "date": "2021-01-12"
+      }
+    ]
+  },
+  "dating-20": {
+    "about": "It’s Monday and you’ve agreed to meet at a café on Friday. The time and place are set. Nobody’s left a question hanging. The next message arrives on Friday morning.",
+    "origin": "In 2024, the dating app Hinge described how people read interest into small details of a message, from the punctuation to how long a reply takes.[1] OkCupid asks daters how often they like to hear from someone new.[2]",
+    "agree": "When we made a plan, I put it on my calendar. I’m looking forward to hearing your stories over coffee, when I can see your face and laugh with you.",
+    "disagree": "A quick note about something we joked about tells me you’re still excited to meet. After days of silence I’d start to wonder whether to keep Friday free.",
+    "facts": "Hinge surveyed over 15,000 users worldwide in 2023.[1] It reported that 77% felt a match’s messaging habits told them a lot about the person’s intentions.[1] Yet 56% said they’d read too much into those clues.[1] The survey doesn’t tell us what a few quiet days mean once plans are firm.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Hinge’s First Gen Z Report Reveals Top Dating Trends and Tips to Find a Relationship in 2024",
+        "url": "https://hinge.co/newsroom/2024-GenZ-Report",
+        "from": "Hinge",
+        "date": "2024-02-06"
+      },
+      {
+        "kind": "read",
+        "title": "What’s Your Dating Rhythm?",
+        "url": "https://www.okcupid.com/okquizzy/quiz/4-what-s-your-dating-rhythm",
+        "from": "OkCupid"
+      },
+      {
+        "kind": "news",
+        "title": "This Dating App Habit Could Be Killing Your Chances of a Good First Date",
+        "url": "https://www.vice.com/en/article/this-dating-app-habit-could-be-killing-your-chances-of-a-good-first-date/",
+        "from": "VICE",
+        "date": "2026-11-28"
+      }
+    ]
+  },
+  "dating-21": {
+    "about": "A saver can be generous, too. Imagine two people who both pay their bills. When there’s money left, one likes treating friends to dinner and the other would put it away for a rainy day.",
+    "origin": "In 2026, the dating app OkCupid published a survey of younger adults about money and attraction.[1] It reported that 68% of the millennials and Gen Z adults it surveyed found financial responsibility more attractive than generosity.[1]",
+    "agree": "I love the person who quietly covers a friend’s share so everyone can come along. Watching someone use money to make other people happy makes me want to be around them.",
+    "disagree": "The person who saves enough to take time off when a loved one gets sick is generous too. I’d feel safer building a life with someone who thinks that far ahead.",
+    "facts": "In a 2020 study, 285 women recruited online and at an English university watched a man withdraw £30 in a video.[2] Those who saw him give it all to a homeless man rated him more attractive than those who saw him give £1 or nothing.[2] A reaction to a single gift tells us little about who would make a good partner over time.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Why Financial Compatibility Is the New Love Language",
+        "url": "https://medium.com/okcupid/why-financial-compatibility-is-the-new-love-language-e893c74c93db",
+        "from": "OkCupid",
+        "date": "2026-02-03"
+      },
+      {
+        "kind": "study",
+        "title": "Men Appear More Desirable to the Opposite Sex When Displaying Costly Donations to the Homeless",
+        "url": "https://www.mdpi.com/2076-0760/9/8/141",
+        "from": "Social Sciences",
+        "date": "2020-08-11"
+      },
+      {
+        "kind": "data",
+        "title": "86% of singles would choose a $70K saver over a $250K spender, new CMB report finds",
+        "url": "https://www.coffeemeetsbagel.com/press/86-of-singles-would-choose-a-70k-saver-over-a-250k-spender-new-coffee-meets-bagel-report-finds",
+        "from": "Coffee Meets Bagel",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "video",
+        "title": "Navigating Relationship Finances | Michigan Ross Research",
+        "url": "https://www.youtube.com/watch?v=-PZ6ZbDLWS8",
+        "from": "Ross School of Business",
+        "date": "2024-12-13"
+      }
+    ]
+  },
+  "dating-22": {
+    "about": "Someone you like asks you out. They and their spouse have agreed they can see other people. Everyone knows about the date and is free to say no. The couple plans to stay married.",
+    "origin": "In 2024, OkCupid added questions to help people find dates who shared their views on having more than one partner with everyone’s agreement.[3] A person could welcome that freedom and still feel hesitant about dating someone who’s already married.",
+    "agree": "I’d be happy to have someone to spend time with without having to build a household together. If we can make our own plans and keep them, I can feel loved that way.",
+    "disagree": "I’d worry that the two people who share a home would make decisions about my relationship at their kitchen table. I want an equal say if our plans need to change.",
+    "facts": "In a 2023 Pew survey, about a third of US adults found open marriages acceptable, half found them unacceptable and 16% took neither side.[1] Whether they’d date a married person is a separate question. In a 2017 study, 1,308 people with more than one partner reported, on average, that friends and family were more accepting of the relationship they considered primary.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "3. Views of divorce and open marriages",
+        "url": "https://www.pewresearch.org/social-trends/2023/09/14/views-of-divorce-and-open-marriages/",
+        "from": "Pew Research Center",
+        "date": "2023-09-14"
+      },
+      {
+        "kind": "study",
+        "title": "Perceptions of primary and secondary relationships in polyamory",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0177841",
+        "from": "PLOS One",
+        "date": "2017-05-18"
+      },
+      {
+        "kind": "read",
+        "title": "The Biggest Dating Trends Happening this Cuffing Season",
+        "url": "https://medium.com/okcupid/the-biggest-dating-trends-happening-this-cuffing-season-83c95dfc4010",
+        "from": "OkCupid",
+        "date": "2024-10-07"
+      },
+      {
+        "kind": "data",
+        "title": "YouGov Survey: Relationships and Valentine’s Day",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/Relationships_and_Valentine_s_Day_poll_results.pdf",
+        "from": "YouGov",
+        "date": "2026-02-01"
+      }
+    ]
+  },
+  "dating-23": {
+    "about": "Imagine you meet someone you really like, but seeing each other means a long trip. You’d start out apart, before either of you knew whether you’d ever live in the same place.",
+    "origin": "How far counts as far? In 2018, a study of couples in Germany drew the line at an hour’s travel.[2] A couple with good train service might feel closer than one with fewer miles and no easy way to cross them.",
+    "agree": "I can make room for a long call after work and take turns traveling. I’d rather see where this goes than rule out someone I’m excited about just because of an address.",
+    "disagree": "I want to know how we get along on a dull Tuesday when we’re both tired. If every visit is a special occasion, we might make big plans before we know that.",
+    "facts": "In 2019, Pew asked 956 US adults looking for or open to a relationship about a partner who lived far away.[1] Some 35% would consider it, 51% probably or definitely wouldn’t and 14% had already done it.[1] In the German study, couples farther apart were more likely to split up.[2] A study of 870 people found similar breakup rates at follow-up for couples near and far.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "2019 Pew Research Center’s American Trends Panel, Wave 56 October, Topline",
+        "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2020/08/PSDT_08.20.20_dating-relationships.topline.pdf",
+        "from": "Pew Research Center",
+        "date": "2020-08-20"
+      },
+      {
+        "kind": "study",
+        "title": "Moving in or Breaking Up? The Role of Distance in the Development of Romantic Relationships",
+        "url": "https://ideas.repec.org/a/spr/eurpop/v34y2018i3d10.1007_s10680-017-9428-2.html",
+        "from": "European Journal of Population",
+        "date": "2018-08"
+      },
+      {
+        "kind": "study",
+        "title": "Relationship quality, commitment, and stability in long-distance relationships",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23763685/",
+        "from": "PubMed",
+        "date": "2012-09-18"
+      }
+    ]
+  },
+  "dating-24": {
+    "about": "Dating a parent can mean getting close to a child who already has a family routine. There’s room to talk about whether you’d be another trusted adult, share in parenting or stay out of that part of life.",
+    "origin": "In a 2014 study of married stepfamilies, teenagers varied widely in how close they felt to their stepfathers.[3] Australia’s Raising Children Network suggests talking about the role each partner has in mind.[4]",
+    "agree": "Watching someone care for a child tells me how they handle responsibility and show affection. I could enjoy slowly finding my own place in a family that already has its traditions.",
+    "disagree": "I want us to be free to decide where to live and how to spend the holidays together. And if we split up, a child who had grown close to me might lose someone too.",
+    "facts": "In 2019, Pew asked 956 US adults looking for or open to a relationship whether they’d consider a partner raising children from an earlier one.[1] About 48% would, 36% probably or definitely wouldn’t and 16% had already done it.[1] Among those under 40, 42% were reluctant, compared with 28% of those 40 or older.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "2019 Pew Research Center’s American Trends Panel, Wave 56 October, Topline",
+        "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2020/08/PSDT_08.20.20_dating-relationships.topline.pdf",
+        "from": "Pew Research Center",
+        "date": "2020-08-20"
+      },
+      {
+        "kind": "data",
+        "title": "Personal experiences and attitudes of daters",
+        "url": "https://www.pewresearch.org/social-trends/2020/08/20/personal-experiences-and-attitudes-of-daters/",
+        "from": "Pew Research Center",
+        "date": "2020-08-20"
+      },
+      {
+        "kind": "study",
+        "title": "Factors associated with positive relationships between stepfathers and adolescent stepchildren",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24913942/",
+        "from": "PubMed",
+        "date": "2014-04-02"
+      },
+      {
+        "kind": "read",
+        "title": "Being a step-parent in a blended family",
+        "url": "https://raisingchildren.net.au/grown-ups/family-diversity/blended-families-stepfamilies/being-a-step-parent",
+        "from": "Raising Children Network"
+      },
+      {
+        "kind": "video",
+        "title": "How to thrive as a stepfamily | BBC Ideas",
+        "url": "https://www.youtube.com/watch?v=GnkxZT1NTUc",
+        "from": "BBC Ideas",
+        "date": "2019-06-13"
+      }
+    ]
+  },
+  "dating-25": {
+    "about": "You both want to kiss and have made that clear to each other. Would hearing the question make the moment sweeter? If either person is unsure, pause and ask.[3]",
+    "origin": "By 1992, Antioch College in Ohio had adopted a student proposal for partners to agree out loud to each step of a sexual encounter.[2] Critics argued that asking would spoil the romance.[2]",
+    "agree": "It takes a little courage to say what you want and wait for an answer. Hearing the question gives me a moment to look them in the eye and say yes.",
+    "disagree": "I’d rather we both say we want to kiss each other. There’s a little thrill in finding out we’ve been thinking the same thing without either of us having to ask.",
+    "facts": "In October 2019, Pew asked US adults whether kissing someone on a date without asking permission first was acceptable.[1][4] Of those asked, 60% said rarely or never and 39% said sometimes or always.[1] The question covered any kiss on a date and asked about what was acceptable. It left open what makes a first kiss feel romantic.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "3. Public attitudes about today’s dating landscape",
+        "url": "https://www.pewresearch.org/social-trends/2020/08/20/public-attitudes-about-todays-dating-landscape/",
+        "from": "Pew Research Center",
+        "date": "2020-08-20"
+      },
+      {
+        "kind": "study",
+        "title": "Policy Relay: How Affirmative Consent Went from Controversy to Convention",
+        "url": "https://journals.sagepub.com/doi/10.1177/07311214221100836",
+        "from": "Sociological Perspectives",
+        "date": "2022-06-20"
+      },
+      {
+        "kind": "read",
+        "title": "Consent 101: Respect, Boundaries, & Building Trust",
+        "url": "https://rainn.org/share-the-facts/consent-101-respect-boundaries-and-building-trust",
+        "from": "RAINN",
+        "date": "2026-05-31"
+      },
+      {
+        "kind": "data",
+        "title": "2019 Pew Research Center’s American Trends Panel Wave 56 October Topline",
+        "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2020/08/PSDT_08.20.20_dating-relationships.topline.pdf",
+        "from": "Pew Research Center",
+        "date": "2019-10-28"
+      },
+      {
+        "kind": "video",
+        "title": "How Do You Know if Someone Wants to Have Sex with You? | Planned Parenthood Video",
+        "url": "https://www.youtube.com/watch?v=qNN3nAevQKY",
+        "from": "Planned Parenthood",
+        "date": "2015-09-21"
+      }
+    ]
+  },
+  "dating-26": {
+    "about": "You had a good evening, but a horoscope warns that your signs make a poor match. Checking for fun is easy. The harder choice comes when the other person suggests meeting again.",
+    "origin": "In 2025, the dating app OkCupid surveyed more than 1,200 singles.[2] Before a first date, 13% said they looked up the other person’s zodiac sign.[2] Looking it up says little about how much weight they gave it.",
+    "agree": "Sometimes a warning puts words to a doubt I brushed aside during dinner. If I feel relieved at the thought of calling it off, that tells me something worth listening to.",
+    "disagree": "I’d like to see how this person treats me when the first round of nerves has worn off. Their birthday can’t tell me whether they’ll laugh at my jokes or remember what I said.",
+    "facts": "A 2020 study examined Swedish records from 1968 to 2001.[1] It found no consistent evidence that people with supposedly compatible sun signs were more likely to marry each other or less likely to divorce.[1] In a 2024 Pew survey, 30% of US adults consulted astrology, tarot or a fortune teller at least yearly, most of them for fun.[3] Neither study tested decisions about second dates.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The validity of astrological predictions on marriage and divorce: a longitudinal analysis of Swedish register data",
+        "url": "https://link.springer.com/article/10.1186/s41118-020-00103-5",
+        "from": "Genus",
+        "date": "2020-10-19"
+      },
+      {
+        "kind": "data",
+        "title": "Today’s Dating is Intentional, Not Instant",
+        "url": "https://medium.com/okcupid/todays-dating-is-intentional-not-instant-over-1-200-okcupid-singles-reveal-how-they-re-dating-f12c3dad7dc7",
+        "from": "OkCupid",
+        "date": "2025-07-11"
+      },
+      {
+        "kind": "data",
+        "title": "30% of Americans Consult Astrology, Tarot Cards or Fortune Tellers",
+        "url": "https://www.pewresearch.org/religion/2025/05/21/3-in-10-americans-consult-astrology-tarot-cards-or-fortune-tellers/",
+        "from": "Pew Research Center",
+        "date": "2025-05-21"
+      }
+    ]
   }
 }

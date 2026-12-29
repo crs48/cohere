@@ -335,5 +335,41 @@
         "date": "2016-12-01"
       }
     ]
+  },
+  "aging-9": {
+    "about": "Human composting is a funeral option. At a facility in Washington state, a person’s body breaks down with straw, wood chips and alfalfa into material like garden soil.[2]",
+    "origin": "In 2019, Washington became the first US state to pass a law allowing human composting.[3] It took effect in 2020.[3] The name in state law is natural organic reduction.[4]",
+    "agree": "I like the thought of becoming soil that helps a garden grow. My family could remember me whenever the flowers bloom.",
+    "disagree": "I’d feel more at peace choosing a funeral that fits my family’s traditions. I’d want them to have a familiar way to say goodbye.",
+    "facts": "In a 2023 YouGov poll of British adults, 21% would definitely consider being composted and 23% probably would.[1] Another 15% probably would not, 17% definitely would not and 23% were unsure.[1] The poll asked about considering the option rather than choosing it over burial or cremation.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Would you consider being turned into compost when you die?",
+        "url": "https://yougov.com/en-gb/daily-results/20230208-e3dd4-3",
+        "from": "YouGov",
+        "date": "2023-02-08"
+      },
+      {
+        "kind": "video",
+        "title": "Human Composting",
+        "url": "https://www.pbs.org/video/human-composting-yyixbc/",
+        "from": "PBS",
+        "date": "2024-01-26"
+      },
+      {
+        "kind": "read",
+        "title": "Natural Composting of Human Remains - A First for Washington State",
+        "url": "https://mrsc.org/stay-informed/mrsc-insight/may-2019/bill-allows-natural-composting-of-human-remains",
+        "from": "MRSC",
+        "date": "2019-05-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "Human composting",
+        "url": "https://en.wikipedia.org/wiki/Human_composting",
+        "from": "Wikipedia"
+      }
+    ]
   }
 }

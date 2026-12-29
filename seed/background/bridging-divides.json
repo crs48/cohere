@@ -558,5 +558,42 @@
         "date": "2025-12-09"
       }
     ]
+  },
+  "bridging-divides-16": {
+    "about": "Imagine two dates who can both vote. One makes a point of voting for candidates you oppose. The other chooses to sit elections out. Either choice could matter to you.",
+    "origin": "In 2020 the dating app OkCupid ran an ad campaign built around questions singles answered on the app.[3] One asked whether people would go out with someone who had no interest in voting.[3]",
+    "agree": "When we disagree, at least we both care enough to show up. I’d love to come home from the polls and hear what convinced my partner.",
+    "disagree": "My partner could skip elections and still spend Saturdays helping neighbors. A vote for someone who wants to take away my rights would be much harder to live with.",
+    "facts": "In 2024, Generation Lab asked 1,004 Americans ages 18 to 34 how they’d feel about a date who didn’t vote.[1] It made no difference to 65%, while 28% saw the person less favorably and 6% more favorably.[1] In a 2019 US YouGov poll, 43% said they’d be comfortable dating across party lines and 44% said they’d be uncomfortable.[2] Those answers leave open which date people would prefer.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Exclusive poll: Young Americans swipe left on Trump voters",
+        "url": "https://www.axios.com/2024/10/17/gen-z-dating-election-trump-harris",
+        "from": "Axios",
+        "date": "2024-10-17"
+      },
+      {
+        "kind": "data",
+        "title": "Fewer than half of Americans would date across party lines",
+        "url": "https://yougov.com/en-us/articles/25970-politics-beliefs-friends-partners-poll-survey",
+        "from": "YouGov",
+        "date": "2019-10-24"
+      },
+      {
+        "kind": "read",
+        "title": "OkCupid Unveils Provocative New “Ask Yourself” Campaign Highlighting the Most Important Issues to Young Daters",
+        "url": "https://mtch.com/news/491-2/",
+        "from": "Match Group",
+        "date": "2020-01-07"
+      },
+      {
+        "kind": "video",
+        "title": "Political divides cut through marriages and families in the run-up to the 2024 election",
+        "url": "https://www.youtube.com/watch?v=TOdEmAZ9kDY",
+        "from": "PBS NewsHour",
+        "date": "2024-03-13"
+      }
+    ]
   }
 }

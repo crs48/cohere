@@ -438,5 +438,34 @@
         "from": "Wikipedia"
       }
     ]
+  },
+  "ai-companions-9": {
+    "about": "Imagine a chatbot trained on your messages and recordings. Your family could ask it a question you never heard and get a new answer in your voice. It could get things wrong.",
+    "origin": "In 2021, people read about a man using a service called Project December to have a simulated conversation with his late fiancée.[2] The name deadbot is one term for this kind of chatbot.[3]",
+    "agree": "My grandchildren could ask about the place I grew up and hear a familiar voice tell the stories. I’d like them to have that choice.",
+    "disagree": "I’d worry that something the model invented would slowly take the place of my family’s memories of me. I’d leave them recordings instead.",
+    "facts": "In a US experiment published in 2023, 58% found it acceptable to recreate someone digitally if the person had agreed before dying.[1] Only 3% did if the person had objected.[1] Asked about themselves, 59% opposed being recreated.[1] In 2024, researchers proposed asking both the person being copied and the person who would chat with the copy for permission.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Digital Cloning of the Dead: Exploring the Optimal Default Rule",
+        "url": "https://www.degruyterbrill.com/document/doi/10.1515/ajle-2023-0125/pdf?licenseType=open-access",
+        "from": "Asian Journal of Law and Economics",
+        "date": "2023-12-27"
+      },
+      {
+        "kind": "study",
+        "title": "Griefbots, Deadbots, Postmortem Avatars: on Responsible Applications of Generative AI in the Digital Afterlife Industry",
+        "url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/eab1da74-fe91-494d-ac19-3eec1f06a270/content",
+        "from": "Philosophy & Technology",
+        "date": "2024-05-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Deadbot",
+        "url": "https://en.wikipedia.org/wiki/Deadbot",
+        "from": "Wikipedia"
+      }
+    ]
   }
 }

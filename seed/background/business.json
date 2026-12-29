@@ -305,5 +305,72 @@
         "from": "Wikipedia"
       }
     ]
+  },
+  "business-10": {
+    "about": "Your friend runs a bakery and offers to make your wedding cake at cost. You could accept the gift or insist on paying what any other customer would.",
+    "origin": "In 2014, a freelance writer in New York City asked the Freelancers Union how to charge friends for work.[2] The union laid out the choices, from charging the usual fee to doing a favor.[2]",
+    "agree": "Baking my cake takes up a weekend when my friend could fill a paying order. Buying at the regular price is a way to help a business I care about stay open.",
+    "disagree": "I’d never ask for a discount. But if a friend wants to give me a piece of their craft as a gift, I’d like them to have that pleasure.",
+    "facts": "In two lab studies published in 1994, Jennifer Halpern found that buyers expected to pay more when buying from a friend than from a stranger.[1] Sellers expected to charge a friend less.[1] Even without talking it over, friends agreed on prices more readily than strangers did.[1] The studies looked at personal sales, leaving open what happens when a friend depends on the business for a living.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The Effect of Friendship on Personal Business Transactions",
+        "url": "https://journals.sagepub.com/doi/10.1177/0022002794038004003",
+        "from": "Journal of Conflict Resolution",
+        "date": "1994-12"
+      },
+      {
+        "kind": "read",
+        "title": "What to Do When Your Friend Becomes Your Client",
+        "url": "https://blog.freelancersunion.org/2014/02/20/when-your-client-friend/",
+        "from": "Freelancers Union",
+        "date": "2014-02-20"
+      },
+      {
+        "kind": "opinion",
+        "title": "How to Handle Friends Asking for Discounts on Your Photo and Video Services",
+        "url": "https://fstoppers.com/business/how-handle-friends-asking-discounts-your-photo-and-video-services-200298",
+        "from": "Fstoppers",
+        "date": "2017-10-20"
+      }
+    ]
+  },
+  "business-11": {
+    "about": "At the counter, you can tap a suggested tip while the cashier waits. Skipping it might be just as quick, or you might have to hunt for a small button and enter zero yourself.",
+    "origin": "In 2026, Ireland’s consumer watchdog recommended asking first whether a customer wanted to tip.[1] If the screen went straight to suggested amounts, it wanted the option to skip to stand out most.[1]",
+    "agree": "I want the tip to reflect the service. Someone in a hurry who can’t find the way to say no might pay extra just to get the line moving.",
+    "disagree": "I almost always leave a tip. I’d give the biggest buttons to the amounts people use most. A smaller, clearly labeled option to skip is enough for me.",
+    "facts": "In an Irish survey of 1,048 consumers in 2025, 49% preferred a yes or no screen, 28% preferred suggested amounts and the rest had no preference.[1] In the US in 2023, Pew found 40% opposed businesses suggesting tips, 24% favored it and 32% took neither side.[2] Customers could like suggestions and still want an easy way to decline.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Are You Being Served?",
+        "url": "https://assets.ccpc.ie/data/docs/default-source/about-us/rai-publications/2026/research-report-tipping.pdf",
+        "from": "CCPC",
+        "date": "2026-01"
+      },
+      {
+        "kind": "data",
+        "title": "Tipping Culture in America: Public Sees a Changed Landscape",
+        "url": "https://www.pewresearch.org/2023/11/09/tipping-culture-in-america-public-sees-a-changed-landscape/",
+        "from": "Pew Research Center",
+        "date": "2023-11-09"
+      },
+      {
+        "kind": "study",
+        "title": "More tips, fewer customers: Downstream consequences of higher vs. lower levels of default tipping options",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0278431926001532",
+        "from": "ScienceDirect",
+        "date": "2026-08"
+      },
+      {
+        "kind": "video",
+        "title": "WATCH: When and how are you supposed to tip?",
+        "url": "https://www.youtube.com/watch?v=UXpsDAfsuXA",
+        "from": "PBS NewsHour",
+        "date": "2023-06-05"
+      }
+    ]
   }
 }

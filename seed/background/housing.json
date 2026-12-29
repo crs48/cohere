@@ -956,5 +956,41 @@
         "date": "2026-06-05"
       }
     ]
+  },
+  "housing-20": {
+    "about": "Divide the rent by income and it takes the same share of each paycheck. Split it down the middle and the lower earner spends a bigger share of their pay on housing.",
+    "origin": "In a 2021 video for CNBC Make It, Suze Orman explained how couples could keep their bank accounts separate and still share the household bills.[3]",
+    "agree": "If I want us to live somewhere nicer because I got a raise, my partner shouldn’t have to give up evenings out to afford it. I’d want the same deal if our paychecks switched.",
+    "disagree": "We get the same use of the place. I’d pick a home we could both comfortably afford at half the rent and let each of us decide what to do with a raise.",
+    "facts": "YouGov asked 4,093 British adults in 2023 and 2024 how working couples should divide household expenses.[2] Of those asked, 48% favored a split by income and 37% favored equal shares.[2] In practice, among people in couples where both worked, 46% reported an even split and 38% went by income.[1] The questions covered bills in general, including rent.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "What is the fairest way for couples to split household bills?",
+        "url": "https://yougov.com/en-gb/articles/50381-what-is-the-fairest-way-for-couples-to-split-household-bills",
+        "from": "YouGov",
+        "date": "2024-08-29"
+      },
+      {
+        "kind": "data",
+        "title": "YouGov Survey Results",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/Copy_of_Internal_HouseholdExpenses_240205.pdf",
+        "from": "YouGov",
+        "date": "2024-02"
+      },
+      {
+        "kind": "video",
+        "title": "How Couples Should Split Their Finances",
+        "url": "https://www.youtube.com/watch?v=d-c2tOFxgFw",
+        "from": "CNBC Make It",
+        "date": "2021-10-12"
+      },
+      {
+        "kind": "read",
+        "title": "How to Manage Household Finances",
+        "url": "https://www.penfed.org/learn/how-to-manage-household-finances-if-youre-not-married",
+        "from": "PenFed"
+      }
+    ]
   }
 }

@@ -510,5 +510,35 @@
         "from": "eSafety Commissioner"
       }
     ]
+  },
+  "kids-screens-15": {
+    "about": "A parent can check a map to see where their teenager’s phone is. Imagine the teenager carries it everywhere and has no idea the parent can follow along.",
+    "origin": "In a US report published in 2016, Pew found that 16% of parents of teens used tools on their teen’s phone to follow their location.[2] The poll measured the practice without asking whether it was a secret.[2]",
+    "agree": "If my teenager went missing, I’d want a way to find them. I’d worry that if they knew about the map, they might leave the phone behind.",
+    "disagree": "Finding out you’ve been watched in secret could make home feel like the last place to ask for help. We could agree on when to share locations.",
+    "facts": "In a 2024 YouGov poll in Britain, 41% accepted tracking whether or not the child knew.[1] Another 49% required the child to know, 4% opposed it either way and 6% were unsure.[1] The question gave no age.[1] In a 2026 diary study of 142 families, teens were more likely to feel their privacy had been invaded the day after parents used monitoring technology.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Do you think it is acceptable or unacceptable for a parent to have a tracking app on their child’s phone…",
+        "url": "https://yougov.com/en-gb/daily-results/20240919-92d48-2",
+        "from": "YouGov",
+        "date": "2024-09-19"
+      },
+      {
+        "kind": "data",
+        "title": "How parents monitor their teen’s digital behavior",
+        "url": "https://www.pewresearch.org/internet/2016/01/07/how-parents-monitor-their-teens-digital-behavior/",
+        "from": "Pew Research Center",
+        "date": "2016-01-07"
+      },
+      {
+        "kind": "study",
+        "title": "Association between daily parental surveillance and adolescent privacy and autonomy",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42956214/",
+        "from": "Developmental Psychology",
+        "date": "2026-10-29"
+      }
+    ]
   }
 }

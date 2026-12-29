@@ -387,5 +387,86 @@
         "date": "2002"
       }
     ]
+  },
+  "justice-9": {
+    "about": "A court could have the power to sentence someone to death for murder and still decide on prison in a particular case. The question is whether any murder warrants giving the state that power.",
+    "origin": "In 1976 the US Supreme Court upheld Georgia’s rules for sentencing people convicted of murder.[2] Before choosing death, a jury had to find at least one fact on a list that made the crime especially serious.[2]",
+    "agree": "For a carefully planned series of murders, even life in prison can feel too lenient. A jury should be able to weigh the harm done to each victim and reserve the severest punishment for the worst cases.",
+    "disagree": "Even a careful jury can convict the wrong person. Life in prison can protect the public while leaving a chance to free someone if new evidence comes to light. An execution closes that door forever.",
+    "facts": "In July 2026, Pew found that 66% of US adults favored the death penalty for murder and 32% opposed it.[1] The Death Penalty Information Center reported that two people who had faced death sentences in the US were cleared in 2026.[3] Amnesty International, which campaigns against executions, counted 113 countries that had abolished the death penalty for all crimes by the end of 2025.[4]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Most Americans Favor the Death Penalty for Those Convicted of Murder",
+        "url": "https://www.pewresearch.org/politics/2026/08/06/most-americans-favor-the-death-penalty-for-those-convicted-of-murder/",
+        "from": "Pew Research Center",
+        "date": "2026-08-06"
+      },
+      {
+        "kind": "law",
+        "title": "Gregg v. Georgia, 428 U.S. 153 (1976)",
+        "url": "https://supreme.justia.com/cases/federal/us/428/153/",
+        "from": "US Supreme Court",
+        "date": "1976-07-02"
+      },
+      {
+        "kind": "data",
+        "title": "Innocence & Clemency",
+        "url": "https://deathpenaltyinfo.org/research/analysis/reports/year-end-reports/the-death-penalty-in-2026/innocence-clemency",
+        "from": "Death Penalty Information Center",
+        "date": "2026-12-15"
+      },
+      {
+        "kind": "data",
+        "title": "Death penalty in 2025 – Facts and figures",
+        "url": "https://www.amnesty.org/en/latest/news/2026/05/death-penalty-in-2025-facts-and-figures/",
+        "from": "Amnesty International",
+        "date": "2026-05-18"
+      }
+    ]
+  },
+  "justice-10": {
+    "about": "The test is whether someone willing to risk life in prison would stop for fear of execution. Keeping a convicted person from hurting someone again is a different question.",
+    "origin": "In 1976, the US Supreme Court let Georgia weigh the possibility that a death sentence could prevent murders.[2] In a 2026 Pew survey, 39% of US adults thought it discouraged serious crime and 59% thought it didn’t.[3]",
+    "agree": "Someone planning a crime has time to weigh the risks. Even if a long prison term seems bearable, the thought of losing every remaining year of life could make that person back out.",
+    "disagree": "Someone acting in a rage may never think about a sentence. Someone planning ahead may be sure they’ll get away with it. In either case, a harsher penalty gives them little reason to stop.",
+    "facts": "In 2012 the US National Research Council found that studies could not tell whether the death penalty raised or lowered murder rates.[1] A 2021 US study found no evidence that just having a death penalty law prevented murders.[4] An Australian study published online in 2025 linked executions to fewer homicides but couldn’t show that the death penalty worked better than long prison terms.[5]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Deterrence and the Death Penalty",
+        "url": "https://www.nationalacademies.org/read/13363/chapter/2",
+        "from": "National Research Council",
+        "date": "2012"
+      },
+      {
+        "kind": "law",
+        "title": "Gregg v. Georgia, 428 U.S. 153 (1976)",
+        "url": "https://supreme.justia.com/cases/federal/us/428/153/",
+        "from": "US Supreme Court",
+        "date": "1976-07-02"
+      },
+      {
+        "kind": "data",
+        "title": "Most Americans Favor the Death Penalty for Those Convicted of Murder",
+        "url": "https://www.pewresearch.org/politics/2026/08/06/most-americans-favor-the-death-penalty-for-those-convicted-of-murder/",
+        "from": "Pew Research Center",
+        "date": "2026-08-06"
+      },
+      {
+        "kind": "study",
+        "title": "Death Penalty Statutes and Murder Rates: Evidence From Synthetic Controls",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1111/jels.12291",
+        "from": "Journal of Empirical Legal Studies",
+        "date": "2021-09-13"
+      },
+      {
+        "kind": "study",
+        "title": "Homicide, punishment and deterrence in Australia",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1002/soej.12771",
+        "from": "Southern Economic Journal",
+        "date": "2025-04-04"
+      }
+    ]
   }
 }

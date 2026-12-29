@@ -273,5 +273,35 @@
         "date": "2016-11"
       }
     ]
+  },
+  "parenting-9": {
+    "about": "Imagine a friend who regularly laughs off a child’s worries. You could talk about the last time you saw it happen or tell them what you think of their parenting as a whole.",
+    "origin": "In 2017, a US poll by Mott Children’s Hospital asked mothers of young children about criticism of their parenting.[3] Some said it led them to change what they did, and some avoided people who criticized them too much.[3]",
+    "agree": "I’d want a close friend to tell me if they saw a pattern I was missing. If I soften it into a comment about a single bad day, my friend might miss how serious I am.",
+    "disagree": "I see a small part of their life. I can tell them what worried me and ask how things are going. Calling them a bad parent could be the last conversation we have.",
+    "facts": "In a December 2024 US poll by YouGov, 43% said they would probably or definitely tell a close friend and 44% said they would probably or definitely keep quiet.[1] Another 13% were unsure.[2] Among adults under 45, 55% said they would speak up, compared with 34% of older adults.[1] The question gave no reason for thinking the friend was a bad parent.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Would you tell your friend if they have bad body odor or bad breath? Here’s what Americans say",
+        "url": "https://yougov.com/en-us/articles/51508-would-you-tell-your-friend-bad-body-odor-bad-breath-what-americans-say-poll",
+        "from": "YouGov",
+        "date": "2025-01-31"
+      },
+      {
+        "kind": "data",
+        "title": "YouGov Survey: Telling a Friend",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/Telling_a_Friend_poll_results.pdf",
+        "from": "YouGov",
+        "date": "2024-12"
+      },
+      {
+        "kind": "data",
+        "title": "Mom shaming or constructive criticism? Perspectives of mothers",
+        "url": "https://www.mottnpch.org/reports-surveys/mom-shaming-or-constructive-criticism-perspectives-mothers",
+        "from": "Mott Children’s Hospital",
+        "date": "2017-06-19"
+      }
+    ]
   }
 }

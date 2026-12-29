@@ -126,6 +126,10 @@
           {
             "id": "ai-jobs-8",
             "body": "Life would feel empty if AI did all the work for us."
+          },
+          {
+            "id": "ai-jobs-9",
+            "body": "I’d be comfortable with AI rating how friendly I sound to customers."
           }
         ]
       },
@@ -165,6 +169,10 @@
           {
             "id": "ai-creativity-8",
             "body": "AI will bring out the artist in people who think they have no talent."
+          },
+          {
+            "id": "ai-creativity-9",
+            "body": "If AI wrote your wedding vows, you owe it to your partner to tell them."
           }
         ]
       },
@@ -204,6 +212,10 @@
           {
             "id": "ai-companions-8",
             "body": "Young children should be kept away from AI friends."
+          },
+          {
+            "id": "ai-companions-9",
+            "body": "I’d want my family to be able to talk to an AI version of me after I die."
           }
         ]
       }
@@ -963,6 +975,14 @@
           {
             "id": "justice-8",
             "body": "Victims should have a say in how the person who hurt them is punished."
+          },
+          {
+            "id": "justice-9",
+            "body": "The death penalty should be an option for people convicted of murder."
+          },
+          {
+            "id": "justice-10",
+            "body": "The death penalty discourages people from committing serious crimes."
           }
         ]
       },
@@ -1101,6 +1121,10 @@
             "id": "housing-19",
             "body": "If you pay rent to a partner who owns the home, you should earn a share of it.",
             "spicy": true
+          },
+          {
+            "id": "housing-20",
+            "body": "If I earn twice what my partner earns, I should pay twice as much of our rent."
           }
         ]
       },
@@ -1284,6 +1308,11 @@
             "id": "working-life-18",
             "body": "Everyone at work should be able to look up my salary.",
             "spicy": true
+          },
+          {
+            "id": "working-life-19",
+            "body": "I’d hire a qualified friend over a better-qualified stranger.",
+            "spicy": true
           }
         ]
       },
@@ -1366,6 +1395,14 @@
           {
             "id": "business-9",
             "body": "Every store should have to accept cash."
+          },
+          {
+            "id": "business-10",
+            "body": "Good friends pay full price at each other’s businesses."
+          },
+          {
+            "id": "business-11",
+            "body": "Checkout screens should make skipping a tip as easy as leaving one."
           }
         ]
       },
@@ -1612,6 +1649,10 @@
           {
             "id": "kids-screens-14",
             "body": "People’s screen habits are their own responsibility, not the government’s."
+          },
+          {
+            "id": "kids-screens-15",
+            "body": "It’s okay for parents to track a 15-year-old’s phone without telling them."
           }
         ]
       },
@@ -1651,6 +1692,10 @@
           {
             "id": "privacy-8",
             "body": "Private messages should be off limits to the police, even with a judge’s order."
+          },
+          {
+            "id": "privacy-9",
+            "body": "It’s okay for DNA testing companies to share customers’ genetic data with police to solve crimes."
           }
         ]
       },
@@ -1722,6 +1767,11 @@
           {
             "id": "news-truth-16",
             "body": "“Fighting fake news” is often just an excuse for censorship."
+          },
+          {
+            "id": "news-truth-17",
+            "body": "A politician’s affair is news even if no public money was spent.",
+            "spicy": true
           }
         ]
       },
@@ -2246,6 +2296,10 @@
           {
             "id": "aging-8",
             "body": "Knowing the exact day I will die would help me live better."
+          },
+          {
+            "id": "aging-9",
+            "body": "I’d be open to having my body turned into compost when I die."
           }
         ]
       },
@@ -2413,6 +2467,10 @@
           {
             "id": "parenting-8",
             "body": "Teenagers should be free to set their own bedtime."
+          },
+          {
+            "id": "parenting-9",
+            "body": "I’d tell a close friend if I thought they were a bad parent."
           }
         ]
       },
@@ -2923,6 +2981,15 @@
           {
             "id": "women-men-9",
             "body": "Women and men are naturally suited to different roles in life."
+          },
+          {
+            "id": "women-men-10",
+            "body": "A woman can be a feminist and want a man to dominate her in bed.",
+            "spicy": true
+          },
+          {
+            "id": "women-men-11",
+            "body": "A husband taking his wife’s last name should be as ordinary as the reverse."
           }
         ]
       },
@@ -3005,6 +3072,16 @@
           {
             "id": "birth-rates-8",
             "body": "Immigration is the answer for a country with too few young people."
+          },
+          {
+            "id": "birth-rates-9",
+            "body": "I’d consider donating sperm or eggs for money.",
+            "spicy": true
+          },
+          {
+            "id": "birth-rates-10",
+            "body": "A surrogate mother should be paid for her time on top of her expenses.",
+            "spicy": true
           }
         ]
       },
@@ -3330,6 +3407,10 @@
           {
             "id": "faith-10",
             "body": "Therapy and meditation have taken the place of faith and community."
+          },
+          {
+            "id": "faith-11",
+            "body": "A river can have a spirit of its own."
           }
         ]
       },
@@ -3397,6 +3478,10 @@
           {
             "id": "bridging-divides-15",
             "body": "Inequality divides people more than social media does."
+          },
+          {
+            "id": "bridging-divides-16",
+            "body": "I’d rather date someone who votes differently from me than someone who chooses not to vote."
           }
         ]
       },
@@ -3524,6 +3609,56 @@
           {
             "id": "dating-15",
             "body": "A first kiss tells you more about chemistry than a whole evening of conversation."
+          },
+          {
+            "id": "dating-16",
+            "body": "I’d date someone who watches porn.",
+            "spicy": true
+          },
+          {
+            "id": "dating-17",
+            "body": "It would bother me if my partner had paid for sex before we met.",
+            "spicy": true
+          },
+          {
+            "id": "dating-18",
+            "body": "A 45-year-old is too old to date a 25-year-old.",
+            "spicy": true
+          },
+          {
+            "id": "dating-19",
+            "body": "Dating someone in exchange for rent money counts as sex work.",
+            "spicy": true
+          },
+          {
+            "id": "dating-20",
+            "body": "Once we’ve set a date, I’m happy to go a few days without texting."
+          },
+          {
+            "id": "dating-21",
+            "body": "I’d rather date a generous spender than a careful saver.",
+            "spicy": true
+          },
+          {
+            "id": "dating-22",
+            "body": "I’d date someone who was already married if everyone involved agreed.",
+            "spicy": true
+          },
+          {
+            "id": "dating-23",
+            "body": "I’d start a serious relationship with someone who lives far away."
+          },
+          {
+            "id": "dating-24",
+            "body": "I’d be open to a serious relationship with someone raising children from a previous relationship."
+          },
+          {
+            "id": "dating-25",
+            "body": "A first kiss is more romantic when someone asks out loud."
+          },
+          {
+            "id": "dating-26",
+            "body": "I’d let a horoscope talk me out of a second date."
           }
         ]
       },
@@ -3606,6 +3741,89 @@
           {
             "id": "commitment-17",
             "body": "Couples should tell each other how much debt they have before moving in together."
+          },
+          {
+            "id": "commitment-18",
+            "body": "An emotional affair would hurt me more than a purely sexual one.",
+            "spicy": true
+          },
+          {
+            "id": "commitment-19",
+            "body": "I could marry someone I wasn’t in love with if everything else felt right.",
+            "spicy": true
+          },
+          {
+            "id": "commitment-20",
+            "body": "I’d sign a prenup before getting married for the first time."
+          },
+          {
+            "id": "commitment-21",
+            "body": "I’d find a hidden debt of six months’ rent harder to forgive than a one-night stand.",
+            "spicy": true
+          },
+          {
+            "id": "commitment-22",
+            "body": "Same-sex couples should have the legal right to marry."
+          },
+          {
+            "id": "commitment-23",
+            "body": "Sharing chores fairly matters more to a marriage than great sex.",
+            "spicy": true
+          }
+        ]
+      },
+      {
+        "id": "intimacy",
+        "name": "Intimacy and boundaries",
+        "description": "Trust, closeness, attraction, sex, and the lines we draw in a relationship",
+        "questions": [
+          {
+            "id": "intimacy-1",
+            "body": "I’d be comfortable with my partner staying friends with an ex."
+          },
+          {
+            "id": "intimacy-2",
+            "body": "Falling for someone else counts as cheating even if nothing physical happens."
+          },
+          {
+            "id": "intimacy-3",
+            "body": "Putting sex on the calendar kills the mood.",
+            "spicy": true
+          },
+          {
+            "id": "intimacy-4",
+            "body": "I’d want to hear my partner’s wildest sexual fantasy even if they never wanted to try it.",
+            "spicy": true
+          },
+          {
+            "id": "intimacy-5",
+            "body": "Making orgasm the goal takes the fun out of sex.",
+            "spicy": true
+          },
+          {
+            "id": "intimacy-6",
+            "body": "If my partner and I had a threesome, I’d rather invite a stranger than a friend.",
+            "spicy": true
+          },
+          {
+            "id": "intimacy-7",
+            "body": "Even couples who like vanilla sex should have a safe word.",
+            "spicy": true
+          },
+          {
+            "id": "intimacy-8",
+            "body": "I’d be fine with my partner going skinny-dipping with friends without me.",
+            "spicy": true
+          },
+          {
+            "id": "intimacy-9",
+            "body": "I’d rather hear suggestions during sex than afterward.",
+            "spicy": true
+          },
+          {
+            "id": "intimacy-10",
+            "body": "I’d want to talk about how often we like having sex before we sleep together.",
+            "spicy": true
           }
         ]
       },
@@ -3660,6 +3878,15 @@
             "id": "friendship-11",
             "body": "A best friend’s ex is off limits, even years later.",
             "spicy": true
+          },
+          {
+            "id": "friendship-12",
+            "body": "When friends stop sleeping together, they should take a break from the friendship.",
+            "spicy": true
+          },
+          {
+            "id": "friendship-13",
+            "body": "I’d tell a close friend if they kept turning every conversation back to themselves."
           }
         ]
       },
@@ -3704,6 +3931,23 @@
             "id": "family-9",
             "body": "I would feel cheated if my parents left more money to a sibling who needed it more.",
             "spicy": true
+          },
+          {
+            "id": "family-10",
+            "body": "Parents with a spare room owe their grown kids a place to live if they can’t afford rent."
+          },
+          {
+            "id": "family-11",
+            "body": "Grown children with a spare room owe their parents a place to live if they can’t afford rent."
+          },
+          {
+            "id": "family-12",
+            "body": "If the man who raised me wasn’t my biological father, I’d want to know.",
+            "spicy": true
+          },
+          {
+            "id": "family-13",
+            "body": "At 18, people conceived with donated eggs or sperm should have the right to know the donor’s name."
           }
         ]
       },
@@ -3945,6 +4189,11 @@
           {
             "id": "honesty-11",
             "body": "Deleting a flirty text to hide it from your partner counts as cheating.",
+            "spicy": true
+          },
+          {
+            "id": "honesty-12",
+            "body": "If I’d slept with a close friend’s new partner before they met, I’d tell my friend.",
             "spicy": true
           }
         ]
@@ -4396,6 +4645,22 @@
           {
             "id": "travel-8",
             "body": "Tourists should pay more than locals to see famous sights."
+          },
+          {
+            "id": "travel-9",
+            "body": "If I bought both tickets, I’d take first class and let my partner fly economy."
+          },
+          {
+            "id": "travel-10",
+            "body": "The friend with the least money should set the budget for a group trip."
+          },
+          {
+            "id": "travel-11",
+            "body": "It’s fine to recline your seat on a daytime flight."
+          },
+          {
+            "id": "travel-12",
+            "body": "I’d rather spend our savings on a year away together than on a down payment."
           }
         ]
       },
@@ -4435,6 +4700,10 @@
           {
             "id": "manners-8",
             "body": "It is okay to slip out of a party without saying goodbye."
+          },
+          {
+            "id": "manners-9",
+            "body": "Fancy restaurants should seat families with children in a separate section."
           }
         ]
       },
@@ -4474,6 +4743,10 @@
           {
             "id": "home-habits-8",
             "body": "Sharing a small bathroom is the truest test of love."
+          },
+          {
+            "id": "home-habits-9",
+            "body": "The person who wants a tidier home should do the extra cleaning."
           }
         ]
       },
