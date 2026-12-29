@@ -1,3 +1,4 @@
+import { holdsBack } from "@/sync/client"
 import { answer, idOf, inSight, meantBy } from "./answering"
 import { cursor, isWide } from "./cursor"
 import { between, type Feel, isCalm, type Playing, play } from "./motion"
@@ -46,6 +47,9 @@ interface Pull {
 }
 
 let pull: Pull | null = null
+// A page under an address that the site had before moves on when it may, and hears no finger from then on. So it
+// stays while a finger is down on a question: whoever pulls one aside is shown what they say, and means it.
+holdsBack(() => pull !== null && !pull.isHint)
 /** Questions on their way back. A finger can catch them. */
 const returning = new WeakMap<HTMLElement, { playing: Playing; end: () => void }>()
 let swallowUntil = 0

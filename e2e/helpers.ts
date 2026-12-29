@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process"
+import { type ChildProcess, spawn } from "node:child_process"
 import { createHash, randomBytes } from "node:crypto"
 import { once } from "node:events"
 import { existsSync, readFileSync } from "node:fs"
@@ -35,6 +35,63 @@ interface Options {
   visitor: boolean
 }
 
+/** An empty database with a name of its own, and what takes it away again. */
+export async function newDatabase() {
+  const name = `e2e_${randomBytes(6).toString("hex")}`
+  const admin = postgres(DATABASE, { max: 1, onnotice: () => {} })
+  await admin`create database ${admin(name)}`
+  const url = new URL(DATABASE)
+  url.pathname = `/${name}`
+  return {
+    url: url.href,
+    async drop(): Promise<void> {
+      await admin`drop database ${admin(name)} with (force)`
+      await admin.end()
+    },
+  }
+}
+
+/** Servers that have not said yet where they listen. Until then only this file knows of them. */
+const starting = new Set<ChildProcess>()
+
+/** Ends a server, and waits until it is gone. One that has stopped already has nothing left to wait for. */
+async function end(server: ChildProcess): Promise<void> {
+  if (server.exitCode !== null || server.signalCode !== null) return
+  server.kill()
+  await once(server, "exit")
+}
+
+/** The real server as it runs in production, with these settings on top. It picks a port unless they name one. */
+export async function startServer(settings: Record<string, string>) {
+  const server = spawn(process.execPath, ["server/main.ts"], {
+    env: {
+      ...process.env,
+      NODE_ENV: "production",
+      PORT: "0",
+      PUBLIC_URL: "",
+      CONTACT: "owner@example.com",
+      REVIEW_KEY,
+      ...settings,
+    },
+    stdio: ["ignore", "pipe", "inherit"],
+  })
+  starting.add(server)
+  const port = await new Promise<string>((done, fail) => {
+    server.once("exit", () => fail(new Error("The server did not start")))
+    createInterface({ input: server.stdout }).on("line", (line) => {
+      const [, port] = line.match(/listening on port (\d+)/) ?? []
+      if (port) done(port)
+    })
+  }).finally(() => starting.delete(server))
+  return { port, stop: () => end(server) }
+}
+
+/**
+ * Ends the servers that somebody began to start and then gave up on, like a test whose time ran out meanwhile. It was
+ * never told of them, so it cannot stop them itself, and they would go on running after it.
+ */
+export const stopUnfinished = (): Promise<unknown> => Promise.all(Array.from(starting, end))
+
 export const test = base.extend<Options, { bluesky: Bluesky; site: string }>({
   /** Nobody knows the real one here. Whoever is on the list can sign in, and there are no passwords. */
   bluesky: [
@@ -53,41 +110,15 @@ export const test = base.extend<Options, { bluesky: Bluesky; site: string }>({
   site: [
     async ({ bluesky }, use) => {
       if (process.env.LIVE_URL) return use(new URL(process.env.LIVE_URL).origin)
-      const name = `e2e_${randomBytes(6).toString("hex")}`
-      const admin = postgres(DATABASE, { max: 1, onnotice: () => {} })
-      await admin`create database ${admin(name)}`
-      const url = new URL(DATABASE)
-      url.pathname = `/${name}`
-      const server = spawn(process.execPath, ["server/main.ts"], {
-        env: {
-          ...process.env,
-          DATABASE_URL: url.href,
-          NODE_ENV: "production",
-          PORT: "0",
-          PUBLIC_URL: "",
-          BLUESKY_API: bluesky.url,
-          CONTACT: "owner@example.com",
-          REVIEW_KEY,
-        },
-        stdio: ["ignore", "pipe", "inherit"],
-      })
-      const port = new Promise<string>((done, fail) => {
-        server.once("exit", () => fail(new Error("The server did not start")))
-        createInterface({ input: server.stdout }).on("line", (line) => {
-          const [, port] = line.match(/listening on port (\d+)/) ?? []
-          if (port) done(port)
-        })
-      })
-      // Bluesky sends people back to this address, but never to "localhost".
-      const site = `http://127.0.0.1:${await port}`
-      database = postgres(url.href, { max: 2 })
+      const { url, drop } = await newDatabase()
+      const server = await startServer({ DATABASE_URL: url, BLUESKY_API: bluesky.url })
+      database = postgres(url, { max: 2 })
       fake = bluesky
-      await use(site)
-      server.kill()
-      await once(server, "exit")
+      // Bluesky sends people back to this address, but never to "localhost".
+      await use(`http://127.0.0.1:${server.port}`)
+      await server.stop()
       await database.end()
-      await admin`drop database ${admin(name)} with (force)`
-      await admin.end()
+      await drop()
     },
     { scope: "worker" },
   ],
@@ -255,8 +286,15 @@ export async function still(page: Page): Promise<void> {
   })
 }
 
+interface Held {
+  /** How long the finger holds the question there before it lets go, in milliseconds. */
+  hold?: number
+  /** What happens while it holds the question there. */
+  meanwhile?: () => Promise<void>
+}
+
 /** Pulls a question aside with a finger, so many pixels to the right or to the left, and lets go of it. */
-export async function pull(row: Locator, by: number, { hold = 0 } = {}): Promise<void> {
+export async function pull(row: Locator, by: number, { hold = 0, meanwhile }: Held = {}): Promise<void> {
   const box = (await row.boundingBox())!
   const [x, y] = [box.x + box.width / 2, box.y + 24]
   const at = (dx: number) => [{ identifier: 1, clientX: x + dx, clientY: y }]
@@ -264,6 +302,7 @@ export async function pull(row: Locator, by: number, { hold = 0 } = {}): Promise
     row.dispatchEvent(type, { touches, targetTouches: touches, changedTouches: at(dx) })
   await touch("touchstart", 0)
   for (let step = 1; step <= 10; step++) await touch("touchmove", (by * step) / 10)
+  await meanwhile?.()
   if (hold) await row.page().waitForTimeout(hold)
   await touch("touchend", by, [])
 }
