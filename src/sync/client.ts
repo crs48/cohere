@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { askPath, explain, hasDraft, unmarkSent, welcome } from "@/lib/asking"
+import { drafts } from "@/lib/drafts"
 import { createMove, leaveFor, wayOn } from "@/lib/moved"
 import { notify } from "@/lib/notice"
 import { navigate } from "@/lib/router"
@@ -17,6 +18,7 @@ import { Engine } from "./engine.ts"
 import { keptHere } from "./kept.ts"
 import { Local } from "./local.ts"
 import { type Neighbors, People, type Portrait } from "./people.ts"
+import { Posting, type Standing } from "./posting.ts"
 import { type Asked, Store, type Subject, type View } from "./store.ts"
 import { nameOfCopy, whoIn } from "./who.ts"
 
@@ -32,6 +34,7 @@ spicy.watch(() => store.setSpicy(spicy.get()))
 /** Whether something is written on this page that has not been sent. It would stay behind. */
 const writing = (): boolean =>
   hasDraft() ||
+  drafts.any() ||
   Array.from(
     document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("textarea, input:not([type]), input[type=text]"),
   ).some((field) => field.value.trim() !== "")
@@ -114,12 +117,24 @@ export const circle = new CircleKeeper({ store, engine, local })
 export const people = new People(engine)
 export const backgrounds = new Backgrounds(engine, edition)
 export const conversations = new Conversations(engine)
+export const posting = new Posting(engine)
 export const { before, adopt, discard } = createBefore(engine)
 
 store.watch("me", () => {
   const { me } = store
   // Until the server has said more, the DID stands in for the handle.
   if (me && me.handle !== me.did) lastHandle.set(me.handle)
+})
+
+// Whether posts can be written from here is asked once, as early as can be, so that the page seldom has to change
+// under anybody. It is asked again when it turns out that nobody is signed in any more, and when there was no answer
+// and the connection is back.
+void posting.look()
+let lastConnection = store.connection
+store.watch("connection", () => {
+  const [was, now] = [lastConnection, store.connection]
+  lastConnection = now
+  if (was.signedOut !== now.signedOut || (now.online && !was.online && !posting.known.get())) void posting.look()
 })
 
 /** On another tab, somebody may have signed in or out. Then this page makes room for one that is theirs. */
@@ -220,9 +235,29 @@ export function useConversation(id: string): Conversation {
   const conversation = useSignal(conversations.of(id))
   // biome-ignore lint/correctness/useExhaustiveDependencies: both are a reason to ask again
   useEffect(() => void conversations.refresh(id), [id, online, posts])
+  useEffect(() => conversations.counted(id, posts), [id, posts])
+  // What was just written from here is only shown on the word of this page for a while.
+  const { until } = conversation
+  useEffect(() => {
+    if (until === null) return
+    const timer = setTimeout(() => conversations.tidy(id), Math.max(0, until - Date.now()) + 50)
+    return () => clearTimeout(timer)
+  }, [id, until])
   useRetry(conversation, () => void conversations.refresh(id))
   return conversation
 }
+
+/**
+ * How many posts there are about a question. One that was written from here a moment ago counts at once, whether or
+ * not the server has got round to it.
+ */
+export function usePosts(id: string): number {
+  const { posts } = useView(id)
+  return Math.max(posts, useSignal(conversations.of(id)).atLeast)
+}
+
+/** Whether posts can be written on Bluesky from here, and what it takes: see Posting. */
+export const usePosting = (): Standing => useSignal(posting.now)
 
 /** Draw this component again whenever something changes in the whole of a subject. */
 export const useSubject = (subject: Subject): number => useWatched(subject, () => store.revision(subject))

@@ -1,4 +1,5 @@
 import { type ComponentType, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { AllowPosting } from "@/components/allow-posting"
 import { Sidebar, TabBar } from "@/components/chrome"
 import { Messages, Spoken } from "@/components/messages"
 import { Nowhere } from "@/components/nowhere"
@@ -81,6 +82,8 @@ export function App() {
       <Tips />
       <Overlays />
       <Sit />
+      {/* Before the sheet to sign in: if one makes way for the other, the focus is back before the next one asks where it was. */}
+      <AllowPosting />
       <SignIn />
     </>
   )

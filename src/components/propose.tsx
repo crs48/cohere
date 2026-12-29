@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react"
 import { useId, useState } from "react"
 import { Avatar } from "@/components/avatar"
-import { Out } from "@/components/talk"
+import { Out } from "@/components/out"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ConnectButton } from "@/components/writer"
 import { markSent } from "@/lib/asking"

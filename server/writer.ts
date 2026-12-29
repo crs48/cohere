@@ -208,7 +208,8 @@ function actions(did: string, send: (path: `/${string}`, init?: RequestInit) => 
       }
       // The first reply may have been lost. A retry must never replace an existing post or claim different words.
       await response.body?.cancel()
-      if (response.status === 400 || response.status === 409) {
+      // By its source, a server of Bluesky answers a key that is taken with a 500, like a failure of its own.
+      if ([400, 409, 500].includes(response.status)) {
         const query = new URLSearchParams({ repo: did, collection: POST, rkey })
         const previous = await send(`/xrpc/com.atproto.repo.getRecord?${query}`)
         if (previous.ok) {

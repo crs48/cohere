@@ -885,7 +885,7 @@ test("visitors can read both policies from You before signing in", async ({ page
   await expect(page).toHaveURL("/privacy")
   await expect(main).toContainText("Your answers to them stay public")
   await expect(main.getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms")
-  await press(main.getByRole("link", { name: "You", exact: true }))
+  await press(main.getByRole("link", { name: "You", exact: true }).first())
   await expect(page).toHaveURL("/you")
   await expect(main).toContainText("See where you stand")
 })

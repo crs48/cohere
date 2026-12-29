@@ -10,10 +10,13 @@ import { createBluesky } from "./bluesky.ts"
 import { closeGently } from "./close.ts"
 import { connect, type Sql } from "./db.ts"
 import { startLive } from "./live.ts"
+import { createLocks } from "./lock.ts"
 import { migrate, seed } from "./migrate.ts"
+import { createPosting, tidyUpWithoutKey } from "./posting.ts"
 import { isDid } from "./profiles.ts"
 import { startNotices } from "./proposal-notices.ts"
 import { createRefresher } from "./refresh.ts"
+import { keyFrom } from "./seal.ts"
 import { createTalk } from "./talk.ts"
 
 const { env } = process
@@ -54,6 +57,12 @@ if (behindProxy && !address) console.log("Nobody can sign in until PUBLIC_URL sa
 const standIn = env.BLUESKY_API ? new URL(env.BLUESKY_API).origin : null
 if (standIn) console.log(`Something else plays Bluesky here, at ${standIn}. Anybody can be anybody.`)
 
+// What people allow here is kept sealed with this key. It is not in the database, so a copy of that alone lets
+// nobody post. Without it nobody can write from here, and everything else is as it would be anyway.
+const postingKey = keyFrom(env.POSTING_KEY?.trim() ?? "")
+if (env.POSTING_KEY?.trim() && !postingKey)
+  console.log("POSTING_KEY has to be 64 hex characters (32 bytes). Until it is, nobody can post on Bluesky from here.")
+
 const setup = connect(databaseUrl, { max: 1, patient: true })
 await waitForDatabase(setup)
 const { applied } = await migrate(setup, root)
@@ -64,9 +73,12 @@ await setup.end()
 const sql = connect(databaseUrl)
 const live = await startLive(sql)
 const bluesky = createBluesky(standIn)
-const refresher = createRefresher(sql, bluesky)
 const proposalDid = env.PROPOSAL_DID?.trim() || undefined
 if (proposalDid && !isDid(proposalDid)) throw new Error("PROPOSAL_DID must be the DID of @cohere.fyi.")
+const locks = postingKey && createLocks(databaseUrl)
+const posting = postingKey && locks ? createPosting({ sql, bluesky, origin, key: postingKey, locks }) : null
+// Without a key nothing can be given back, but what was only kept for a while still goes, and so does whoever has left.
+const refresher = createRefresher(sql, bluesky, { tidy: posting?.sweep ?? (() => tidyUpWithoutKey(sql)) })
 const talk = createTalk({ sql, bluesky, origin, proposalDid, others: others.map((other) => new URL(other).host) })
 // The demo and tests must never be able to post to the real service.
 const password = !standIn && address?.protocol === "https:" && env.PROPOSAL_APP_PASSWORD?.trim()
@@ -78,6 +90,7 @@ const app = createApp({
   bluesky,
   refresher,
   talk,
+  posting,
   origin,
   others,
   site: existsSync(join(site, "index.html")) ? site : undefined,
@@ -107,6 +120,7 @@ async function stop(): Promise<void> {
   await live.close()
   await Promise.all([refresher.close(), talk.close(), stopNotices?.()])
   await closed
+  if (locks) await locks.close()
   await sql.end({ timeout: 5 })
   process.exit(0)
 }

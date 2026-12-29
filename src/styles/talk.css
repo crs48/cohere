@@ -2,8 +2,17 @@
 @layer components {
   .threads {
     margin-top: 0.5rem;
+    /* How large the steps of a thread are goes by the room that there is for them: see the end of this part. */
+    container-type: inline-size;
   }
   .thread {
+    /* How far apart two posts are, how large a face is, how far in the answers to a post begin, and where the line to
+       them runs: below the middle of the face that they answer. */
+    --row: 0.875rem;
+    --face: 2rem;
+    --in: 2.75rem;
+    --rail: 1rem;
+    --thread: color-mix(in srgb, var(--foreground) 13%, var(--background));
     position: relative;
     padding-block: 0.875rem;
   }
@@ -14,16 +23,120 @@
     border-top: 1px solid var(--border);
   }
   /* The replies are below the words of what they reply to. */
-  .thread > ol {
+  .thread ol {
     display: grid;
-    gap: 0.875rem;
-    margin: 0.875rem 0 0 2.75rem;
+    /* Whatever somebody wrote, a row is as wide as the list and no wider. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--row);
+    margin: var(--row) 0 0 var(--in);
+  }
+  .thread li {
+    --face: 1.5rem;
+    position: relative;
+  }
+  /* What was said to a reply is a step further in. On a phone that step is small, so that the words keep their width. */
+  .thread ol ol {
+    --in: 1.25rem;
+    --rail: 0.75rem;
+  }
+  /*
+   * Lines lead from a post to everything that answers it. One goes down from its face, and at each answer it bends
+   * towards the face of that. The first and the last piece meet where one post ends and the next begins. Only a thread
+   * that says so has them (`data-led`): the ones under Proposals have other steps.
+   */
+  .thread[data-led] > .post::before,
+  .thread li[data-led] > .post::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--face) + 0.25rem);
+    bottom: 0;
+    left: calc(var(--face) / 2 - 0.5px);
+    width: 1px;
+    background: var(--thread);
+  }
+  .thread[data-led] ol > li::before,
+  .thread[data-led] .thread-more::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--row) * -1);
+    left: calc(var(--rail) - var(--in) - 0.5px);
+    width: calc(var(--in) - var(--rail) - 0.1875rem);
+    height: calc(var(--row) + var(--face) / 2 + 0.5px);
+    border: solid var(--thread);
+    border-width: 0 0 1px 1px;
+    border-bottom-left-radius: 0.5rem;
+  }
+  .thread[data-led] ol > li:not(:last-child)::after,
+  .thread[data-led] > ol:not(:last-child) > li:last-child::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--row) * -1);
+    bottom: 0;
+    left: calc(var(--rail) - var(--in) - 0.5px);
+    width: 1px;
+    background: var(--thread);
   }
   .post {
     position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     column-gap: 0.75rem;
+    /* What is behind it stays behind it, and in front of everything else. */
+    isolation: isolate;
+    outline: none;
+    /* What stays at the top and at the bottom of the screen must not lie over it when somebody goes there. */
+    scroll-margin: 4.5rem 0 6rem;
+  }
+  /* The post you are on, when you go by keys. It moves along with you: see post-mark.ts. */
+  .post-mark {
+    position: absolute;
+    z-index: -1;
+    inset: -0.5rem;
+    border-radius: 0.625rem;
+    pointer-events: none;
+  }
+  .post:focus-visible > .post-mark {
+    background: var(--lens);
+    box-shadow: inset 0 0 0 1px var(--lens-edge);
+  }
+  /* What somebody has just sent goes to its place in front of everything else, and stands out there for a moment. */
+  .post[data-fresh] {
+    z-index: 2;
+  }
+  .post[data-fresh] > .post-mark {
+    animation: post-fresh 1.8s ease-out;
+  }
+  @keyframes post-fresh {
+    0% {
+      background: color-mix(in srgb, var(--foreground) 6%, var(--background));
+      box-shadow:
+        inset 0 0 0 1px var(--lens-edge),
+        0 0.5rem 1.5rem rgb(0 0 0 / 0.12);
+    }
+    35% {
+      background: color-mix(in srgb, var(--foreground) 6%, var(--background));
+      box-shadow:
+        inset 0 0 0 1px var(--lens-edge),
+        0 0 0 rgb(0 0 0 / 0);
+    }
+  }
+  /* Which key answers it, once you are on it. */
+  .post-reply > .key {
+    display: none;
+    margin-left: 0.25rem;
+  }
+  .post:focus-visible .post-reply > .key {
+    display: inline-flex;
+  }
+  /* A phone's own keyboard has no such keys, and whoever sent something with it is not going by keys. */
+  @media (pointer: coarse) {
+    html:not([data-input="keys"]) .post:focus-visible > .post-mark {
+      background: none;
+      box-shadow: none;
+    }
+    html:not([data-input="keys"]) .post-reply > .key {
+      display: none !important;
+    }
   }
   .post-head {
     display: flex;
@@ -58,6 +171,10 @@
   }
   .post-head > a:focus-visible {
     box-shadow: 0 0 0 2px var(--ring-soft);
+  }
+  /* On the last step in, whom it answers. */
+  .post-to {
+    margin-left: -0.125rem;
   }
   .post-words {
     margin-top: 0.125rem;
@@ -154,6 +271,10 @@
   .post-act:focus-visible {
     box-shadow: 0 0 0 2px var(--ring-soft);
   }
+  /* The field for a reply is open below this post. */
+  .post-act[aria-expanded="true"] {
+    color: var(--foreground);
+  }
   .post-act > svg,
   .post-likes > svg {
     flex: none;
@@ -161,10 +282,81 @@
     height: 0.875rem;
   }
   .thread-more {
-    margin: 0.75rem 0 0 2.75rem;
+    --face: 1.25rem;
+    --in: 2.75rem;
+    margin: var(--row) 0 0 var(--in);
     font-size: 0.8125rem;
     line-height: 1.25rem;
     color: var(--muted-foreground);
+  }
+  /* The rest of the thread is on its way. */
+  .thread-more[aria-busy="true"] {
+    opacity: 0.5;
+    cursor: progress;
+  }
+
+  /* Where somebody writes a post or a reply. It is one voice among many, so its letters are those of a post and not
+     those of a question. */
+  .composer.say-box > textarea {
+    /* Two lines to begin with and eight at most. From there on it scrolls. */
+    min-height: 4.25rem;
+    max-height: 13.25rem;
+    padding: 0.625rem 0.875rem;
+    overflow-y: auto;
+    /* Any smaller, and iPhones zoom in on it. */
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 400;
+    letter-spacing: -0.011em;
+    overflow-wrap: anywhere;
+  }
+  /* The field for a new post, and who is writing. */
+  .saying {
+    display: flex;
+    gap: 0.625rem;
+    scroll-margin: 4.5rem 0 6rem;
+  }
+  .saying > :first-child:not(:last-child) {
+    margin-top: 0.5rem;
+  }
+  /* What becomes of it and what sends it belong to the field, and are inside its edge. */
+  .say-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.125rem 0.5rem 0.5rem 0.875rem;
+  }
+  /* On a button, keys are no more than a hint. */
+  .say-keys .key {
+    min-width: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    opacity: 0.6;
+  }
+  /* The same way out, in the words that Cohere says before Bluesky asks. */
+  .say-out::after {
+    inset-block: -0.75rem;
+  }
+  /* The way out to Bluesky, for whoever would rather write it there. A finger gets more of it than there is to see. */
+  .say-away {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--muted-foreground);
+  }
+  .say-away::after {
+    inset: -0.5rem;
+  }
+  /* A reply is written right below the post that it answers. */
+  .replying {
+    position: relative;
+    margin-top: 0.75rem;
+    /* What stays at the top and at the bottom of the screen must not lie over it when it is shown. */
+    scroll-margin: 4.5rem 0 6rem;
   }
   /* Rarely needed, so it is quiet. */
   .post-report {
@@ -190,21 +382,46 @@
   }
   @media (min-width: 64rem) {
     .thread {
+      --row: 0.75rem;
+      --face: 1.5rem;
+      --in: 2.125rem;
+      --rail: 0.75rem;
       padding-block: 0.75rem;
     }
     .thread + .thread::before {
       left: 2.125rem;
     }
-    .thread > ol {
-      gap: 0.75rem;
-      margin: 0.75rem 0 0 2.125rem;
+    /* Here there is room for a whole step: below the words of what it replies to, like the first one. */
+    .thread ol ol,
+    .thread-more {
+      --in: 2.125rem;
     }
     .thread-more {
-      margin-left: 2.125rem;
       font-size: 0.75rem;
+    }
+    /* The line to the answers goes on beside the field. */
+    [data-led] > .replying::before {
+      content: "";
+      position: absolute;
+      top: -0.75rem;
+      bottom: 0;
+      left: calc(var(--rail) - var(--in) - 0.5px);
+      width: 1px;
+      background: var(--thread);
+    }
+    .say-foot {
+      padding: 0 0.375rem 0.375rem 0.75rem;
+    }
+    .say-away::after {
+      inset: 0;
+    }
+    .replying {
+      margin-left: 2.125rem;
+      scroll-margin: 4.5rem 0 2rem;
     }
     .post {
       column-gap: 0.625rem;
+      scroll-margin: 4.5rem 0 2rem;
     }
     .post-head {
       font-size: 0.75rem;
@@ -242,6 +459,46 @@
       .post:not(:hover, :focus-within) .post-report:not([data-popup-open]) {
         opacity: 0;
       }
+    }
+  }
+
+  /* With a mouse there is no keyboard on the screen that could zoom in, so the letters are those of a post there too. */
+  @media (min-width: 64rem) and (pointer: fine) {
+    .composer.say-box > textarea {
+      min-height: 3.75rem;
+      max-height: 12rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.375rem;
+      letter-spacing: -0.008em;
+    }
+  }
+  /*
+   * Where a whole step would leave too little room for the words, every step is a small one with a line: on the
+   * narrowest phones, for whoever has zoomed far in, and with very large letters. It goes by the width of the list in
+   * letters, because the width of the screen says nothing about how large they are.
+   */
+  @container (max-width: 19.375rem) {
+    .thread[data-led] ol,
+    .thread[data-led] ol ol {
+      margin-left: 0;
+      padding-left: 0.75rem;
+      border-left: 1px solid var(--thread);
+    }
+    .thread-more {
+      margin-left: 0.75rem;
+    }
+    .thread :is(li, .post, .thread-more, .replying)::before,
+    .thread[data-led] .thread-more::before,
+    .thread[data-led] > .post::before,
+    .thread li[data-led] > .post::before,
+    .thread[data-led] ol > li::before,
+    .thread[data-led] ol > li:not(:last-child)::after,
+    .thread[data-led] > ol:not(:last-child) > li:last-child::after {
+      content: none;
+    }
+    .replying {
+      margin-left: 0;
     }
   }
 

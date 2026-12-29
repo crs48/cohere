@@ -1,9 +1,9 @@
 import { Dialog } from "@base-ui/react/dialog"
 import { ArrowRight, ArrowUpRight, MessageCircle, X } from "lucide-react"
-import { useEffect, useLayoutEffect, useRef } from "react"
+import { type MouseEvent, useEffect, useLayoutEffect, useRef } from "react"
 import { Everything, From, Part, Sides, Unknown, whyUnknown } from "@/components/background"
 import { Keys } from "@/components/kbd"
-import { Out } from "@/components/talk"
+import { Out } from "@/components/out"
 import { Button } from "@/components/ui/button"
 import { composerFor } from "@/lib/bluesky"
 import { plain } from "@/lib/citing"
@@ -17,7 +17,8 @@ import { type Look, useComing, usePresence } from "@/lib/presence"
 import { usePullDown } from "@/lib/pull-down"
 import { cover, Link, usePlace } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
-import { useBackground, useQuestion, useView } from "@/sync/client"
+import { talkAbout } from "@/lib/talking"
+import { useBackground, usePosting, useQuestion, useView } from "@/sync/client"
 import type { Background } from "../../shared/background.ts"
 
 /** What there is to know about a question, beside the question. When it comes and goes is told in src/lib/peek.ts. */
@@ -202,6 +203,13 @@ function Pages({ id }: { id: string | null }) {
   const about = last.current ?? ""
   const question = useQuestion(about)
   const { posts } = useView(about)
+  const canPost = usePosting() !== "off"
+  // In a new tab it is an address like any other. Here it also says what they came for.
+  const leadTo = (event: MouseEvent) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    talkAbout(about)
+  }
   // On a large screen it is in the middle, and has not come from below.
   const wide = isWide()
   const from = usePullDown({ sheet, veil, shown: shown && !wide, close })
@@ -231,6 +239,13 @@ function Pages({ id }: { id: string | null }) {
           <Link to={`/q/${about}#talk`} className={ON}>
             <MessageCircle className={ICON} strokeWidth={1.75} aria-hidden />
             <span>{`${plural(posts, "post")} on Bluesky`}</span>
+            <ArrowRight className={ARROW} strokeWidth={1.75} aria-hidden />
+          </Link>
+        ) : canPost ? (
+          // That is the field on the question's own page, which takes the focus once it is there.
+          <Link to={`/q/${about}#talk`} className={ON} onClick={leadTo}>
+            <MessageCircle className={ICON} strokeWidth={1.75} aria-hidden />
+            <span>Talk about it</span>
             <ArrowRight className={ARROW} strokeWidth={1.75} aria-hidden />
           </Link>
         ) : (

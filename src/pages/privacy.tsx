@@ -1,7 +1,10 @@
 import { Part, Policy, YouLink } from "@/components/policy"
+import { usePosting } from "@/sync/client"
 
 /** Keep this in step with what the site stores, shows and deletes. */
 export function Privacy() {
+  // Where nobody can write posts from here, there is nothing to say about it.
+  const canPost = usePosting() !== "off"
   return (
     <Policy
       title="Privacy policy"
@@ -61,6 +64,24 @@ export function Privacy() {
           list. The question it inspired and people’s answers can stay.
         </p>
       </Part>
+      {canPost && (
+        <Part title="What happens if I post under a question?">
+          <p>
+            Posting or replying under a question takes a separate yes, apart from the one for proposals. Bluesky asks
+            you for it the first time you send one. It lets us create posts in your name when you send them from here.
+            We can’t read your messages, and we can’t change or delete a post.
+          </p>
+          <p>
+            We keep that permission encrypted on our server until you take it back under <YouLink />, sign out
+            everywhere or delete everything. For a day we also keep a note of which posts you sent, without their words,
+            so none goes out twice.
+          </p>
+          <p>
+            What you send is a public post on Bluesky. It stays there after you delete your Cohere account. What you
+            haven’t sent yet stays in your browser.
+          </p>
+        </Part>
+      )}
       <Part title="What stays on my device?">
         <p>
           A cookie lasting up to an hour helps complete sign-in. Two cookies keep you signed in for up to 400 days at a

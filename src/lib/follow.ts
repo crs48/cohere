@@ -122,7 +122,8 @@ function scrolled(): void {
 /** You have scrolled away from the question you were on. The next one that is waiting where you are now opens. */
 function settle(): void {
   isHeld = fingers > 0
-  if (isHeld) return
+  // While somebody writes a comment, a phone's keyboard moves the page. The list waits until they are done.
+  if (isHeld || document.activeElement?.closest(".remark")) return
   if (dataset.gliding !== undefined || isUnderway()) {
     // Nothing is where it seems to be yet.
     timer = window.setTimeout(settle, SETTLED_MS)
@@ -175,6 +176,8 @@ function keepInPlace(): void {
 
 function focused({ target }: FocusEvent): void {
   if (lastInput() !== "keys") return
+  // A comment is about a question that is done. You are still on the one that comes next.
+  if ((target as Element).closest(".remark")) return
   const place = (target as Element).closest<HTMLElement>("[data-question]")
   if (place && idOf(place) !== cursor.id) goTo(place, { focus: false })
 }

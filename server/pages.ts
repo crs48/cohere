@@ -29,6 +29,12 @@ const DEFAULT: Meta = {
   page: "list",
 }
 
+/** What a link to a question says below its words. A post that is written from here has the same on its card. */
+export const ABOUT_A_QUESTION = "Agree, disagree or pass? Answer to see where everyone stands."
+
+/** What stands for the words of a spicy one, wherever people see it who have never chosen to. */
+export const A_SPICY_QUESTION = "Spicy question"
+
 /** Past this size it is quicker to show the page first and fetch the questions after. */
 const MAX_SNAPSHOT = 600_000
 /** However busy the site is, rebuild the shared snapshot at most this often. Browsers catch up from it. */
@@ -129,13 +135,12 @@ export function createPages({ sql, live, pictures, contact, review, template, or
       const card = await pictures.cardOf(id)
       if (!card) return missing(c)
       if (card === "spicy") {
-        const heading = "Spicy question"
+        const heading = A_SPICY_QUESTION
         return render(c, { ...DEFAULT, title: `${heading} · Cohere`, heading, page: "question" }, reader)
       }
-      const description = "Agree, disagree or pass? Answer to see where everyone stands."
       const title = `${card.body} · Cohere`
       const picture = pictures.of(id, card) ?? undefined
-      return render(c, { title, heading: card.body, description, page: "question", picture }, reader)
+      return render(c, { title, heading: card.body, description: ABOUT_A_QUESTION, page: "question", picture }, reader)
     },
 
     missing,

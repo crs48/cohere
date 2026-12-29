@@ -2,10 +2,13 @@ const BLUESKY = "https://bsky.app"
 
 /**
  * Where somebody writes a post about a question. The link in it is how it finds its way back here, and Bluesky makes a
- * card with the question out of it. They begin to write below that.
+ * card with the question out of it. They begin to write below that. What they have written here already is in front
+ * of the link, where they go on with it.
  */
-export const composerFor = (question: string): string =>
-  `${BLUESKY}/intent/compose?text=${encodeURIComponent(`${location.origin}/q/${question}\n\n`)}`
+export function composerFor(question: string, written = ""): string {
+  const [link, text] = [`${location.origin}/q/${question}`, written.trim()]
+  return `${BLUESKY}/intent/compose?text=${encodeURIComponent(text ? `${text}\n\n${link}` : `${link}\n\n`)}`
+}
 
 export const profileOn = (did: string): string => `${BLUESKY}/profile/${encodeURIComponent(did).replaceAll("%3A", ":")}`
 

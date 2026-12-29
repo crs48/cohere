@@ -89,9 +89,19 @@ export function createSessions(
     return forgotten ? c.json({ error: "forgotten" }, 410) : signedOut(c)
   }
 
-  const drop = async (c: Context) => {
+  /** Ends the session of this browser. Returns who it was, if that was the last one they had anywhere. */
+  const drop = async (c: Context): Promise<string | null> => {
     const token = getCookie(c, nameFor(c))
-    if (token) await sql`delete from sessions where token_hash = any(${keptOf(c, token)}::text[])`
+    if (!token) return null
+    // What is deleted here is still there for the rest of the statement, so it is told apart by what is kept of it.
+    const mine = keptOf(c, token)
+    const [left] = await sql<{ did: string }[]>`
+      with gone as (delete from sessions where token_hash = any(${mine}::text[]) returning user_id)
+      select u.did from gone join users u on u.id = gone.user_id
+      where not exists (
+        select from sessions s where s.user_id = gone.user_id and s.token_hash <> all(${mine}::text[]))
+      limit 1`
+    return left?.did ?? null
   }
 
   return {
@@ -112,9 +122,11 @@ export function createSessions(
       setCookies(c, token, whoIs(me))
     },
 
-    async end(c: Context): Promise<void> {
-      await drop(c)
+    /** Says who has left, if they are signed in nowhere else: what was kept for all of their browsers can go now. */
+    async end(c: Context): Promise<string | null> {
+      const left = await drop(c)
       clearCookies(c)
+      return left
     },
   }
 }

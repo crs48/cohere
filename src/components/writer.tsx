@@ -64,7 +64,7 @@ export function WriterSetting() {
   const connected = state !== "failed" && state.connected
   return (
     <div className="mt-4 border-t pt-4">
-      <h3 className="text-md font-medium lg:text-2sm">Posting to Bluesky</h3>
+      <h3 className="text-md font-medium lg:text-2sm">Proposals on Bluesky</h3>
       <p className="mt-0.5 mb-3 text-sm text-pretty wrap-anywhere text-muted-foreground lg:text-2sm">
         {state === "failed"
           ? "Couldn’t check your Bluesky connection."

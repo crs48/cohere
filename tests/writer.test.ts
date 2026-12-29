@@ -143,7 +143,7 @@ test("if Bluesky revokes permission the user stays signed in and a failed post i
   await phone.connect()
   const before = fake.posts.size
   const action = { action: "propose", body: "More roads should be safe for bikes.", key: randomUUID() } as const
-  fake.trouble = (what) => (what === "createRecord app.bsky.feed.post" ? 401 : undefined)
+  fake.trouble = (what) => (what === "createRecord" ? 401 : undefined)
   try {
     assert.deepEqual(await phone.act(action), { error: "connect" })
   } finally {

@@ -12,6 +12,8 @@ import {
   type PostRecord,
   proposalIn,
   quotedBy,
+  type Reference,
+  threadOf,
   wordsOf,
   writtenAt,
 } from "./record.ts"
@@ -60,9 +62,7 @@ export interface Account extends Omit<Person, "handle"> {
 /** What Bluesky says about a post. */
 export interface Posted extends Pick<Post, "uri" | "at" | "words" | "likes"> {
   by: Account
-  cid?: string
   proposal: ReturnType<typeof proposalIn>
-  parent: string | null
   quote: string | null
   replies: number
   /** Every address that it leads to. */
@@ -75,6 +75,13 @@ export interface Posted extends Pick<Post, "uri" | "at" | "words" | "likes"> {
   torn: boolean
   /** The answers that its author does not want to have below it. */
   hides: string[]
+  /** The name Bluesky has for what it says right now. Whoever answers it has to say that as well. */
+  cid: string | null
+  /** The post that it answers, and the first one of the thread that it is in there, as it says itself. */
+  parent: string | null
+  thread: Reference | null
+  /** Its author has said who may answer below it. Who that is, only Bluesky can tell for sure. */
+  gated: boolean
 }
 
 interface Label {
@@ -101,7 +108,8 @@ interface PostView {
   labels?: Label[]
   likeCount?: number
   indexedAt: string
-  threadgate?: { record?: { hiddenReplies?: string[] } }
+  /** Only the first post of a thread has it. Without `allow`, anybody may answer, and with an empty one nobody. */
+  threadgate?: { record?: { allow?: unknown; hiddenReplies?: string[] } }
 }
 interface Embedded {
   $type?: string
@@ -288,6 +296,28 @@ function orGiveUp<T>(work: Promise<T>, signal?: AbortSignal): Promise<T> {
 const isForEverybody = ({ author, labels = [] }: PostView): boolean =>
   ![...labels, ...(author.labels ?? [])].some(({ src, neg }) => src === MODERATORS && !neg)
 
+/**
+ * A post that somebody has just written from here, as Bluesky is going to show it. It takes a moment until it does,
+ * and whoever wrote it must not have to wait for that.
+ */
+export function ownPost(by: Author, uri: string, cid: string, record: PostRecord, at: number): Posted {
+  const { did, handle, name, avatar } = by
+  const embed = record.embed as (Embedded & { $type?: string }) | undefined
+  const shown = embed && { ...embed, $type: `${embed.$type}#view` }
+  const post = toPost({
+    uri,
+    cid,
+    author: { did, handle },
+    record,
+    embed: shown,
+    indexedAt: new Date(at).toISOString(),
+  })
+  // Whoever is only to be seen by people who are signed in is so from the first moment.
+  return { ...post, by: { did, handle, name, avatar, private: by.private, hidden: false, follows: 0 } }
+}
+/** Who has written a post from here: what is known about them here, which is what Bluesky said last. */
+export type Author = Person & Pick<Account, "private">
+
 function toPost({
   uri,
   cid,
@@ -309,9 +339,7 @@ function toPost({
   return {
     uri,
     by: toAccount(author),
-    cid,
     proposal: proposalIn(record),
-    parent: answeredBy(record),
     quote: quotedBy(record),
     replies: replyCount + quoteCount,
     at: writtenAt(record, Date.parse(indexedAt)),
@@ -325,6 +353,10 @@ function toPost({
     torn: /#view(Detached|Blocked)$/.test(quoted?.$type ?? ""),
     likes: likeCount,
     hides: threadgate?.record?.hiddenReplies ?? [],
+    cid: typeof cid === "string" && cid ? cid : null,
+    parent: answeredBy(record),
+    thread: threadOf(record),
+    gated: Array.isArray(threadgate?.record?.allow),
   }
 }
 const nameOf = ({ name, handle, did }: Account): string => name ?? handle ?? did

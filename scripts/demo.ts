@@ -1,6 +1,9 @@
 /**
  * Fills the database on this computer with made-up people and their answers, and then plays a Bluesky
  * where you can be any of them, so that there is something to look at while developing:  npm run demo
+ *
+ * The server beside it runs with a POSTING_KEY (see package.json), so whoever signs in can also write there. The
+ * made-up Bluesky asks for their yes like the real one, and keeps what they write to itself.
  */
 import { createHash } from "node:crypto"
 import { join } from "node:path"
@@ -104,10 +107,12 @@ const talk = everything.flatMap(({ id: question }, at) =>
       const key = createHash("md5").update(`${question} ${n}`).digest("hex").slice(0, 13)
       return `at://${people[(at * 37 + n * 101) % people.length]!.did}/app.bsky.feed.post/${key}`
     }
-    // Two out of three answer the one before them.
+    // Two out of three answer the one before them: the first of them a new thread, and the second that answer.
     const root = n % 3 === 0 ? null : uri(n - (n % 3))
+    const parent = root && uri(n - 1)
     const minutes = 3 + ((at * 13) % 50) + (11 - n) ** 2 * 170
-    return { question, uri: uri(n), root, minutes, text: SAYINGS[(at + n * 5) % SAYINGS.length]!, likes: (at * n) % 7 }
+    const text = SAYINGS[(at + n * 5) % SAYINGS.length]!
+    return { question, uri: uri(n), root, parent, minutes, text, likes: (at * n) % 7 }
   }),
 )
 const said = await sql`
@@ -121,13 +126,17 @@ console.log(`${count} made-up answers and ${said.count} posts about the question
 
 const newcomer = somebody("New", "Here", people[190]!.follows)
 const bluesky = await startBluesky([newcomer, ...people], PORT)
-for (const { uri, text, minutes, likes } of talk) {
+for (const { uri, root, parent, text, minutes, likes } of talk) {
   const at = Date.now() - minutes * 60_000
   const [link] = text.match(/https:\S+/) ?? []
   // Bluesky counts in bytes, but there is nothing but plain English in here.
   const index = link && { byteStart: text.indexOf(link), byteEnd: text.indexOf(link) + link.length }
   const facets = index ? [{ index, features: [{ $type: "app.bsky.richtext.facet#link", uri: link }] }] : []
-  const record = { text, createdAt: new Date(at).toISOString(), langs: ["en"], facets }
+  // An answer says which post it answers and where its thread begins, by the names that Bluesky has for them. The
+  // page puts each one below its own, and whoever answers one from here passes these on.
+  const named = (uri: string) => ({ uri, cid: bluesky.cid(uri) })
+  const reply = root && parent ? { root: named(root), parent: named(parent) } : undefined
+  const record = { text, createdAt: new Date(at).toISOString(), langs: ["en"], facets, ...(reply && { reply }) }
   bluesky.posts.set(uri, { uri, did: uri.split("/")[2]!, record, at, likes })
 }
 console.log(`A made-up Bluesky is at ${bluesky.url}. Everybody follows ${people[0]!.handle}. Sign in as her,`)

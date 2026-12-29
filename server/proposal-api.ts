@@ -21,7 +21,7 @@ import { POST } from "./record.ts"
 import type { Talk } from "./talk.ts"
 import type { createWriter } from "./writer.ts"
 
-interface Options extends ConversationOptions {
+interface Options extends Omit<ConversationOptions, "writer"> {
   proposalDid?: string
   writer: ReturnType<typeof createWriter>
   caller: (c: Context) => string

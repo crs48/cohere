@@ -17,6 +17,7 @@ export default defineConfig({
         "feel.spec.ts",
         "people.spec.ts",
         "proposals.spec.ts",
+        "remark.spec.ts",
         "review.spec.ts",
         "review-proposals.spec.ts",
         "signin.spec.ts",
