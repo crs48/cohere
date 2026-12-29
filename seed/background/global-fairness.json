@@ -1,0 +1,382 @@
+{
+  "global-fairness-1": {
+    "about": "Imagine swapping birthplaces with a child on another continent. Would you have had the same chance to grow up healthy, finish school and use what you learned?",
+    "origin": "In 2008 economist Branko Milanovic asked how much you could tell about someone’s place on the world income ladder from their citizenship and their parents’ place on the local ladder.[2]",
+    "agree": "A baby hasn’t done anything to earn a safer start. I’d want children everywhere to have a decent chance before we start talking about how much talent they have or how hard they work.",
+    "disagree": "I’d expect the work people put into making their country safer and more prosperous to benefit their children. Differences in what families and communities can pass on seem fair to me if everyone has enough.",
+    "facts": "In a model where nobody moved countries, citizenship and family income group together explained about 80% of the variation in people’s worldwide income rank.[2] In 2024 a child in sub-Saharan Africa was about 19 times as likely to die before age five as one in Western Europe.[1] UNICEF also found large gaps between richer and poorer families within countries.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Child Mortality",
+        "url": "https://data.unicef.org/topic/child-survival/under-five-mortality/",
+        "from": "UNICEF",
+        "date": "2026-03"
+      },
+      {
+        "kind": "study",
+        "title": "Global inequality of opportunity",
+        "url": "https://microdata.worldbank.org/index.php/citations/605",
+        "from": "World Bank",
+        "date": "2008"
+      },
+      {
+        "kind": "news",
+        "title": "Progress in reducing child deaths slows as 4.9 million children under five die in 2024",
+        "url": "https://www.unicef.org/press-releases/progress-reducing-child-deaths-slows-49-million-children-under-five-die-2024",
+        "from": "UNICEF",
+        "date": "2026-03-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "Child mortality",
+        "url": "https://en.wikipedia.org/wiki/Child_mortality",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "New insights on poverty",
+        "url": "https://www.ted.com/talks/hans_rosling_new_insights_on_poverty",
+        "from": "TED",
+        "date": "2007-03"
+      }
+    ]
+  },
+  "global-fairness-3": {
+    "about": "Should an hour of the same work bring in the same number of dollars, or enough to buy the same things locally? A week’s wages might cover a month’s rent in one town and a few days in another.",
+    "origin": "An international agreement in 1951 called for equal pay for men and women doing work of equal value.[2] Extending that principle to people working in different countries would take it further.",
+    "agree": "If we make the same shirt in the same time for the same company, I’d like to know why my address entitles me to more of the sale price. The work is worth as much whichever of us does it.",
+    "disagree": "A bakery has to pay its staff out of what local customers can afford to pay for bread. A single world wage could price the bread out of reach or put the bakers out of work.",
+    "facts": "A 2012 study compared pay at McDonald’s in 2007.[1] In countries including China and India, crew members earned about 10% of what their counterparts in richer countries made in dollars.[1] Measured in the number of Big Macs an hour’s pay would buy locally, the figure rose to about 15%.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Comparing Real Wages",
+        "url": "https://www.nber.org/system/files/working_papers/w18006/w18006.pdf",
+        "from": "National Bureau of Economic Research",
+        "date": "2012-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Equal pay for equal work",
+        "url": "https://en.wikipedia.org/wiki/Equal_pay_for_equal_work",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Cross-Country Comparisons of Wage Rates: The Big Mac Index",
+        "url": "https://economics.princeton.edu/working-papers/cross-country-comparisons-of-wage-rates-the-big-mac-index/",
+        "from": "Princeton University",
+        "date": "2000-08"
+      },
+      {
+        "kind": "video",
+        "title": "Comparing Real Wages: the McWage Index",
+        "url": "https://www.youtube.com/watch?v=SqqNVcb5dZ4",
+        "from": "LSE",
+        "date": "2012-03-06"
+      }
+    ]
+  },
+  "global-fairness-5": {
+    "about": "A government can stop paying its lenders on its own, or ask them to forgive some of the debt. The second route gives lenders a say in what the country must do in return.",
+    "origin": "A movement called Jubilee 2000 asked for poor countries’ debts to be canceled by the turn of the century.[3] The International Monetary Fund and the World Bank started a program in 1996 to reduce debts that very poor countries couldn’t manage.[1]",
+    "agree": "A child shouldn’t miss school because a government borrowed more than it could repay before that child was born. Lenders who took a risk for a profit should bear some of the loss.",
+    "disagree": "A government may need to borrow again after the next drought. If it can leave old debts behind without an agreement, lenders might refuse to help or charge the next poor country more.",
+    "facts": "In 2023 Somalia became the 37th country to complete the program run by the International Monetary Fund and the World Bank.[2] The two lenders put its savings on debt payments at $4.5 billion.[2] Somalia had to meet conditions, including carrying out a plan to reduce poverty for at least a year.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Debt Relief Under the Heavily Indebted Poor Countries Initiative",
+        "url": "https://www.imf.org/en/about/factsheets/sheets/2023/debt-relief-under-the-heavily-indebted-poor-countries-initiative-hipc",
+        "from": "International Monetary Fund",
+        "date": "2023-02-03"
+      },
+      {
+        "kind": "news",
+        "title": "IMF and World Bank Announce US$4.5 billion in Debt Relief for Somalia",
+        "url": "https://www.imf.org/en/news/articles/2023/12/13/pr23438-imf-and-world-bank-announce-us-4-5-billion-in-debt-relief-for-somalia",
+        "from": "International Monetary Fund",
+        "date": "2023-12-13"
+      },
+      {
+        "kind": "wiki",
+        "title": "Jubilee 2000",
+        "url": "https://en.wikipedia.org/wiki/Jubilee_2000",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "A world of debt 2026: Rising debt costs and stalling development",
+        "url": "https://unctad.org/system/files/official-document/osginf2026d11_en.pdf",
+        "from": "UN Trade and Development",
+        "date": "2026-10"
+      },
+      {
+        "kind": "video",
+        "title": "Somalia’s Heavily Indebted Poor Countries (HIPC) Initiative Completion Journey",
+        "url": "https://www.youtube.com/watch?v=peT63SqlVoU",
+        "from": "IMF",
+        "date": "2023-12-19"
+      }
+    ]
+  },
+  "global-fairness-6": {
+    "about": "A tariff is a tax on imports. It can help a local steel mill compete with cheaper steel from abroad, while making life harder for a local factory that buys steel to make bicycles.",
+    "origin": "In March 2018 the United States announced a 25% tariff on steel imports, with temporary exceptions for several trading partners.[3] One aim of the tariff increases was to help US manufacturing.[1]",
+    "agree": "If a town’s main employer shuts down, the shops can close and young people move away. I’d pay a little more to keep those jobs and the skills it took years to learn.",
+    "disagree": "Why should a job at the mill count more than a job at the bicycle factory? I’d use public money to help people find good work without making everyone pay more for bikes.",
+    "facts": "US trade officials estimated that tariffs raised US steel output by 1.9% on average from 2018 to 2021.[2] A 2019 Federal Reserve study found that manufacturing jobs fared worse in industries more exposed to tariff increases.[1] Higher costs for parts and materials and other countries’ tariffs outweighed the protection from imports.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Disentangling the Effects of the 2018-2019 Tariffs on a Globally Connected U.S. Manufacturing Sector",
+        "url": "https://www.federalreserve.gov/econres/feds/disentangling-the-effects-of-the-2018-2019-tariffs-on-a-globally-connected-us-manufacturing-sector.htm",
+        "from": "Federal Reserve",
+        "date": "2019-12"
+      },
+      {
+        "kind": "study",
+        "title": "Economic Impact of Tariffs Under Sections 232 and 301 on U.S. Industries",
+        "url": "https://www.usitc.gov/publications/332/pub5405.pdf",
+        "from": "US International Trade Commission",
+        "date": "2023-03-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "Tariffs in the first Trump administration",
+        "url": "https://en.wikipedia.org/wiki/Tariffs_in_the_first_Trump_administration",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Trump cuts US duty rates on steel, aluminum and copper derivative products",
+        "url": "https://www.reuters.com/world/us/trump-cuts-us-duty-rates-steel-aluminum-copper-derivative-products-2026-04-02/",
+        "from": "Reuters",
+        "date": "2026-04-02"
+      },
+      {
+        "kind": "video",
+        "title": "What are tariffs, and how do they work?",
+        "url": "https://www.youtube.com/watch?v=BSdEiOYvKpE",
+        "from": "TED-Ed",
+        "date": "2026-09-03"
+      }
+    ]
+  },
+  "global-fairness-7": {
+    "about": "A former colony could ask for the return of a payment named in a treaty or for compensation for generations of lost work and income. The second bill would be much harder to work out.",
+    "origin": "In 1825 France demanded 150 million francs in exchange for recognizing Haiti’s independence.[2] The money was meant to compensate former owners for losses that included the people they had enslaved.[2] France agreed to reduce the debt in 1838.[2]",
+    "agree": "If a government can inherit buildings, land and investments, it can inherit debts too. The people who paid for those assets had less to pass on to their children.",
+    "disagree": "I’d help places still struggling with the effects of colonial rule. A payment from one government to another could miss the families who suffered most and charge people whose own families suffered too.",
+    "facts": "In 2025 France announced a joint commission with Haiti to examine their history.[1] The announcement didn’t promise the payments Haitian groups had sought.[1] In October 2026 Caribbean calls for compensation from Britain over slavery were growing, but the British prime minister ruled out payments while leaving open the possibility of an apology.[3][5]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Macron says joint Franco-Haiti commission will examine “painful” past",
+        "url": "https://www.reuters.com/world/europe/macron-announces-joint-franco-haiti-commission-examine-shared-past-2025-04-17/",
+        "from": "Reuters",
+        "date": "2025-04-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "Haitian independence debt",
+        "url": "https://en.wikipedia.org/wiki/Haitian_independence_debt",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "King Charles says Commonwealth to confront slavery’s injustices, as calls for reparations grow",
+        "url": "https://www.reuters.com/world/uk/king-charles-heads-caribbean-calls-slavery-reparations-grow-2026-10-27/",
+        "from": "Reuters",
+        "date": "2026-10-27"
+      },
+      {
+        "kind": "video",
+        "title": "France faces calls for slavery reparations | DW News",
+        "url": "https://www.youtube.com/watch?v=-t9zp9_rv20",
+        "from": "DW News",
+        "date": "2026-05-25"
+      },
+      {
+        "kind": "news",
+        "title": "UK PM Burnham says he is ‘open’ to formal apology for slavery, but rules out reparations",
+        "url": "https://www.reuters.com/world/uk/uk-pm-burnham-says-he-is-open-formal-apology-slavery-rules-out-reparations-2026-10-31/",
+        "from": "Reuters",
+        "date": "2026-10-31"
+      }
+    ]
+  },
+  "global-fairness-9": {
+    "about": "When a government repays a loan, part of the bill can be interest and the rest the money it borrowed. Before comparing that bill with schools and hospitals, check which payments and which services the figures include.",
+    "origin": "Before a debt relief program began in 1996, the poor countries eligible for it spent a little more on debt payments than on education and health together, on average.[2]",
+    "agree": "Lenders can wait or accept less. Children can’t wait years to learn to read and a hospital can’t go without medicine. Protecting schools and hospitals may even make a country better able to pay later.",
+    "disagree": "A country might borrow for a national rail network and have a big payment fall due just as enrollment in schools drops. What matters is whether people are getting good care and education.",
+    "facts": "A UN report in 2026 counted 3.7 billion people in developing countries where interest payments alone exceeded government spending on health or on education in 2023.[1] The comparison is with either budget, so it doesn’t show how many lived where interest exceeded both added together.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "A world of debt 2026: Rising debt costs and stalling development",
+        "url": "https://unctad.org/system/files/official-document/osginf2026d11_en.pdf",
+        "from": "UN Trade and Development",
+        "date": "2026-10"
+      },
+      {
+        "kind": "read",
+        "title": "Debt Relief Under the Heavily Indebted Poor Countries Initiative",
+        "url": "https://www.imf.org/en/about/factsheets/sheets/2023/debt-relief-under-the-heavily-indebted-poor-countries-initiative-hipc",
+        "from": "International Monetary Fund",
+        "date": "2023-02-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Sovereign default",
+        "url": "https://en.wikipedia.org/wiki/Sovereign_default",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Rising debt costs are stalling development",
+        "url": "https://unctad.org/news/rising-debt-costs-are-stalling-development",
+        "from": "UN Trade and Development",
+        "date": "2026-10-07"
+      },
+      {
+        "kind": "post",
+        "title": "UNCTAD compares the size of developing countries’ debts with their cost",
+        "url": "https://bsky.app/profile/unctad.bsky.social/post/3lsqndbtlec2p",
+        "from": "UNCTAD on Bluesky",
+        "date": "2025-06-29"
+      },
+      {
+        "kind": "video",
+        "title": "“The debt crisis is a silent crisis” - UN Deputy Secretary-General’s Presser FFD4 | United Nations",
+        "url": "https://www.youtube.com/watch?v=szTcei6E_j4",
+        "from": "United Nations",
+        "date": "2025-06-28"
+      }
+    ]
+  },
+  "global-fairness-10": {
+    "about": "A lender can agree in advance that after a disaster a country may skip some payments and make them up later. That frees cash for rebuilding without wiping out the debt.",
+    "origin": "When Hurricane Beryl hit Grenada in 2024, the government already had a promise of this kind from investors.[1] Six Caribbean countries signed up for a similar option with the World Bank around the time of the storm.[3]",
+    "agree": "When people need clean water and roads are blocked, days count. An automatic break lets a government spend money where it’s needed instead of having to negotiate in the middle of an emergency.",
+    "disagree": "A country may be rebuilding for years when the delayed bills come due together. I’d rather pay into a disaster fund that can cover losses without leaving people a bigger bill later.",
+    "facts": "In August 2024 Grenada announced it would defer two payments totaling just over $12.5 million.[1] Investors would get the money in later payments through 2030.[1] Under World Bank terms published in 2026, some small countries can pause both interest and loan repayments for up to two years after certain disasters.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Beryl-battered Grenada becomes first to use government bond hurricane clause",
+        "url": "https://www.reuters.com/business/environment/beryl-battered-grenada-becomes-first-utilise-government-bond-hurricane-clause-2024-08-19/",
+        "from": "Reuters",
+        "date": "2024-08-19"
+      },
+      {
+        "kind": "read",
+        "title": "IBRD Financial Products Overview",
+        "url": "https://thedocs.worldbank.org/en/doc/65cb7e623135c1795cc7acb8dce48bfa-0340012024/original/IBRD-financial-products-overview.pdf",
+        "from": "World Bank",
+        "date": "2026-04-08"
+      },
+      {
+        "kind": "read",
+        "title": "How the World Bank’s Crisis Toolkit Is Empowering Caribbean Small States",
+        "url": "https://www.worldbank.org/en/news/feature/2025/04/28/how-the-world-bank-s-crisis-toolkit-is-empowering-caribbean-small-states",
+        "from": "World Bank",
+        "date": "2025-04-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Hurricane Beryl",
+        "url": "https://en.wikipedia.org/wiki/Hurricane_Beryl",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "global-fairness-11": {
+    "about": "A country might count a grant, a loan that has to be paid back or money it persuades investors to put in. The total says little about how much the country receiving help will owe later.",
+    "origin": "In 2009 rich countries agreed to raise $100 billion a year by 2020 to help developing countries cut emissions and cope with climate change.[2] They later extended that goal through 2025.[2]",
+    "agree": "If a coastal town plans flood defenses on the strength of a promise, breaking it can leave the whole town exposed. Why would its government trust the next deal?",
+    "disagree": "A government that promised money years ago may face new needs at home. It should be able to renegotiate the amount if it can show a cheaper way to protect just as many people.",
+    "facts": "The OECD says developed countries first met the annual target in 2022, two years late.[1] Its count reached $136.7 billion in 2024, including $30.5 billion in private money.[2] In November 2024 countries agreed on a new goal of at least $300 billion a year by 2035, with developed countries taking the lead.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Climate Finance Provided and Mobilised by Developed Countries in 2013-2024",
+        "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/05/climate-finance-provided-and-mobilised-by-developed-countries-in-2013-2024_532c847f/ab5eb9ad-en.pdf",
+        "from": "OECD",
+        "date": "2026-05-21"
+      },
+      {
+        "kind": "news",
+        "title": "Developed countries exceed USD 100 billion climate finance goal for third consecutive year",
+        "url": "https://www.oecd.org/en/about/news/press-releases/2026/05/developed-countries-exceed-usd-100-billion-climate-finance-goal-for-third-consecutive-year.html",
+        "from": "OECD",
+        "date": "2026-05-21"
+      },
+      {
+        "kind": "wiki",
+        "title": "Copenhagen climate summit",
+        "url": "https://en.wikipedia.org/wiki/Copenhagen_climate_summit",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "$300bn cash deal agreed at COP29 to help poorer countries fight climate change | BBC News",
+        "url": "https://www.youtube.com/watch?v=xGu5UFFk8_Q",
+        "from": "BBC News",
+        "date": "2024-11-24"
+      },
+      {
+        "kind": "post",
+        "title": "Carbon Brief charts how countries reached the $100 billion climate finance goal",
+        "url": "https://bsky.app/profile/carbonbrief.org/post/3m5l4avrxkx2d",
+        "from": "Carbon Brief on Bluesky",
+        "date": "2025-11-14"
+      }
+    ]
+  },
+  "global-fairness-12": {
+    "about": "A solar farm can pay investors by selling electricity. A sea wall protects a whole neighborhood, including people who can’t pay. Should a government pay the bill or help someone find a way to earn a return?",
+    "origin": "At the UN climate conference in Baku in 2024, countries called for public and private money together to reach $1.3 trillion a year for developing countries by 2035.[2]",
+    "agree": "If investors can earn money selling clean power, let them put up the cash and take the risk. That leaves taxpayers’ money for work like flood protection that’s harder to sell.",
+    "disagree": "A profitable power line might run right past a village where few can pay the bill. Using public money gives residents a better chance to insist the line reach their homes too.",
+    "facts": "The OECD tracked private money that public efforts drew into climate projects from 2021 to 2024.[1] It averaged $26.2 billion a year.[1] Nearly 70% went only to cutting emissions, 8% only to adapting to climate change and 22% to both.[1] The figures leave out private investment that didn’t need public help.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Trends in private finance mobilisation: Private Finance Mobilisation Report 2026",
+        "url": "https://www.oecd.org/en/publications/private-finance-mobilisation-report-2026_a871a032-en/full-report/trends-in-private-finance-mobilisation_b2e9782d.html",
+        "from": "OECD",
+        "date": "2026-07-28"
+      },
+      {
+        "kind": "read",
+        "title": "UN Climate Change Conference Baku - November 2024",
+        "url": "https://unfccc.int/cop29",
+        "from": "UN Climate Change",
+        "date": "2024-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Climate finance",
+        "url": "https://en.wikipedia.org/wiki/Climate_finance",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Developed countries exceed USD 100 billion climate finance goal for third consecutive year",
+        "url": "https://www.oecd.org/en/about/news/press-releases/2026/05/developed-countries-exceed-usd-100-billion-climate-finance-goal-for-third-consecutive-year.html",
+        "from": "OECD",
+        "date": "2026-05-21"
+      },
+      {
+        "kind": "video",
+        "title": "A growing gap between adaptation finance and climate impacts",
+        "url": "https://www.youtube.com/watch?v=SZ9TdAwD8bY",
+        "from": "UN Environment Programme",
+        "date": "2026-11-04"
+      }
+    ]
+  }
+}
