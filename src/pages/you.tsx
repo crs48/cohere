@@ -97,8 +97,8 @@ export function You() {
         <Section title="Your account">
           <Card>
             <p className="text-sm text-pretty text-muted-foreground lg:text-2sm">
-              Your answers and published questions are public with your name. Passes and how much you care only appear
-              in totals.
+              Your answers are public with your name. Published questions can show your name too. Passes and how much
+              you care only appear in totals.
             </p>
             <div className="mt-3.5 flex flex-wrap gap-2">
               <SignOut />

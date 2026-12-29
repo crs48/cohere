@@ -455,21 +455,25 @@ test("the first tap of a visitor says what it takes, and whoever closes that has
     })
   }
 
-  // Reading either policy leaves the question in place without sending an answer.
+  // Reading a policy in its own tab leaves the choice in place without sending it.
+  await open()
   for (const [name, path] of [
     ["Terms", "/terms"],
     ["Privacy policy", "/privacy"],
   ] as const) {
-    await open()
+    const opening = page.context().waitForEvent("page")
     await press(sheet(page).getByRole("link", { name, exact: true }))
-    await expect(page).toHaveURL(path)
-    await page.goBack()
+    const policy = await opening
+    await expect(policy).toHaveURL(path)
+    await policy.close()
     await expect(page).toHaveURL("/t/local-decisions")
-    await expect(sheet(page)).toHaveCount(0)
-    await expect(disagree).toBeInViewport()
-    await expect(disagree).toHaveAttribute("aria-pressed", "false")
+    await expect(sheet(page)).toContainText("You disagree")
     expect(await tally(id)).toEqual(before)
   }
+  await press(sheet(page).getByRole("button", { name: "Close" }))
+  await expect(sheet(page)).toHaveCount(0)
+  await expect(disagree).toBeInViewport()
+  await expect(disagree).toHaveAttribute("aria-pressed", "false")
   // Nothing of all that is left to go back through.
   await page.goBack()
   await expect(page).toHaveURL("/topics")
@@ -564,7 +568,7 @@ test("a question that somebody writes before they sign in goes out as soon as th
   await page.goto("/ask?topic=social-media-rules")
   await page.getByLabel("Your question").fill(text)
   await press(page.getByRole("button", { name: "Send it in" }))
-  await expect(sheet(page, "Sign in to ask")).toContainText("Everybody can see who asks a question.")
+  await expect(sheet(page, "Sign in to ask")).toContainText("We’ll send your question when you get back.")
   await expect(sheet(page)).toContainText(text)
   await leave(page, ann.handle)
   await authorize(page, ann.handle)

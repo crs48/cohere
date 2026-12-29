@@ -13,8 +13,8 @@ export function Privacy() {
           with. Turning off spicy questions only hides them in this browser. Your answers to them stay public.
         </p>
         <p>
-          A published question can show who asked it. If you limit your Bluesky profile to signed-in viewers, we hide
-          your name from visitors who haven’t signed in. People can copy or share what they see.
+          A published question can show who asked it. If you limit your Bluesky profile to signed-in viewers, we leave
+          your name off the question. People can copy or share what they see.
         </p>
         <p>
           The results next to a question show counts. A pass adds to the total without showing your name. Once at least
@@ -42,8 +42,8 @@ export function Privacy() {
         </p>
         <p>
           A public post that links to a question, replies to a linked post or quotes it can appear here even if its
-          author has never joined Cohere. We store the post’s address, author, timing and moderation status. We fetch
-          the words from Bluesky and keep a copy for up to a minute.
+          author has never joined Cohere. We store the post’s address, author, timing and moderation status. We can
+          reuse the words from Bluesky for up to a minute before checking again.
         </p>
       </Part>
       <Part title="What stays on my device?">
