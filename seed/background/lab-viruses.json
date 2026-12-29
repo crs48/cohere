@@ -1,0 +1,239 @@
+{
+  "lab-viruses-1": {
+    "about": "DNA carries genetic information. A supplier could be asked to check what a customer wants to buy and whether the customer has a legitimate reason for buying it. Who should settle a doubtful case?",
+    "origin": "In October 2024 the UK published guidance encouraging suppliers and users of lab-made genetic material to take part in safety checks.[2]",
+    "agree": "I’d want every seller to owe the same duty of care. A company that spends time and money checking orders shouldn’t lose business to a rival that skips the checks.",
+    "disagree": "A supplier may know much less about a research project than the people who approved it. Repeated checks could delay work and expose private information. I’d put more responsibility on the institution doing the research.",
+    "facts": "In November 2026 the US announced a national policy to replace its 2024 screening framework.[1] The new policy ties federal funding for life sciences research to buying from suppliers that check orders and customers.[1] A condition on public funding is narrower than a law covering every sale.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Synthetic Nucleic Acid Screening",
+        "url": "https://www.aspr.gov/s3/synthetic-nucleic-acid-screening",
+        "from": "ASPR"
+      },
+      {
+        "kind": "read",
+        "title": "UK screening guidance on synthetic nucleic acids",
+        "url": "https://www.gov.uk/government/publications/uk-screening-guidance-on-synthetic-nucleic-acids",
+        "from": "UK Government",
+        "date": "2024-10-08"
+      },
+      {
+        "kind": "read",
+        "title": "Dual-use research of concern",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/dual-use-research-of-concern",
+        "from": "World Health Organization",
+        "date": "2026-12-23"
+      },
+      {
+        "kind": "news",
+        "title": "WHO launches guide to safely unlock benefits of the life sciences",
+        "url": "https://www.who.int/news/item/13-09-2022-who-launches-guide-to-safely-unlock-benefits-of-the-life-sciences",
+        "from": "World Health Organization",
+        "date": "2022-09-13"
+      }
+    ]
+  },
+  "lab-viruses-2": {
+    "about": "Countries could agree on a minimum standard and let national authorities enforce it. A stronger version would let an international body refuse permission even after local experts had approved the work.",
+    "origin": "In 2022 the World Health Organization issued guidance for research that could do good but could also be misused.[1] It invited countries to adapt the guidance to their needs.[1]",
+    "agree": "People far beyond the host country could bear the consequences of a mistake. They deserve a say in what risks are acceptable and a way to check that the rules are being followed.",
+    "disagree": "The people who can actually stop unsafe work are close to where it happens. I’d hold national regulators responsible and let them share findings without waiting for a worldwide committee to agree.",
+    "facts": "In February 2026 US government auditors reported wide differences in how closely the guidance of 10 members of the Group of Twenty matched US safeguards.[2] They cautioned that national documents tell only part of the story.[2] In July 2026 the US announced funding bans for some research and extra review requirements for other work.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "WHO launches guide to safely unlock benefits of the life sciences",
+        "url": "https://www.who.int/news/item/13-09-2022-who-launches-guide-to-safely-unlock-benefits-of-the-life-sciences",
+        "from": "World Health Organization",
+        "date": "2022-09-13"
+      },
+      {
+        "kind": "study",
+        "title": "Biosafety and Biosecurity: Comparing the U.S. and Selected G20 Members",
+        "url": "https://www.gao.gov/products/gao-26-107338",
+        "from": "US Government Accountability Office",
+        "date": "2026-02-10"
+      },
+      {
+        "kind": "news",
+        "title": "White House Releases New U.S. Government Policy for Stopping High-Risk Life Sciences Research",
+        "url": "https://osp.od.nih.gov/white-house-releases-new-u-s-government-policy-for-stopping-high-risk-life-sciences-research/",
+        "from": "National Institutes of Health",
+        "date": "2026-07-28"
+      },
+      {
+        "kind": "read",
+        "title": "Dual-use research of concern",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/dual-use-research-of-concern",
+        "from": "World Health Organization",
+        "date": "2026-12-23"
+      }
+    ]
+  },
+  "lab-viruses-3": {
+    "about": "A lab can notify a regulator in confidence. Publishing a summary, naming the lab and releasing a full investigation are different steps. Even a short account could identify a worker on a small team.",
+    "origin": "Canada’s national licensing system took effect in 2015.[2] Licensed facilities have to report incidents involving regulated germs, including some in which nobody was exposed.[2]",
+    "agree": "A pattern of minor accidents could be the first warning that a lab needs help. Neighbors shouldn’t have to take the regulator’s word for it that the problems have been fixed.",
+    "disagree": "If an honest mistake could end up in the news, staff might hesitate to report it. I’d require confidential reports and public warnings whenever anyone beyond the lab might be at risk.",
+    "facts": "Canada’s published figures for 2024 show 71 confirmed incidents of exposure involving 132 people.[1] An exposure doesn’t necessarily mean someone fell ill.[1] A US review of safety reporting in several industries found that protecting people’s identities helped encourage reports.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Surveillance of laboratory exposures to human pathogens and toxins, Canada, 2024",
+        "url": "https://www.canada.ca/en/public-health/services/reports-publications/canada-communicable-disease-report-ccdr/monthly-issue/2025-51/issue-10-11-12-october-november-december-2025/surveillance-laboratory-exposures-human-pathogens-toxins-canada-2024.html",
+        "from": "Canada Communicable Disease Report",
+        "date": "2025-12-12"
+      },
+      {
+        "kind": "read",
+        "title": "Biosecurity Program Annual Report 2017-2018",
+        "url": "https://www.canada.ca/en/public-health/services/publications/health-risks-safety/centre-biosecurity-annual-report-2017-2018.html",
+        "from": "Public Health Agency of Canada"
+      },
+      {
+        "kind": "study",
+        "title": "Biological Laboratories: Design and Implementation Considerations for Safety Reporting Systems",
+        "url": "https://www.gao.gov/assets/gao-10-850-highlights.pdf",
+        "from": "US Government Accountability Office",
+        "date": "2010-09"
+      },
+      {
+        "kind": "study",
+        "title": "High Risk Research: HHS Should Publicly Share More Information on How Risk Is Assessed and Mitigated",
+        "url": "https://www.gao.gov/products/gao-26-107348",
+        "from": "US Government Accountability Office",
+        "date": "2026-01-20"
+      }
+    ]
+  },
+  "lab-viruses-4": {
+    "about": "An invited visit lets a government decide what an outside team can see. Would inspectors also have the right to visit a country that refused, and who would decide when there was enough reason to go?",
+    "origin": "The Biological Weapons Convention opened for signature in 1972 and took effect in 1975.[4] It bans making and stockpiling biological weapons.[4]",
+    "agree": "A country that keeps its promise needs a way to find out whether its rivals do too. A neutral inspection could also put a false accusation to rest before a crisis gets worse.",
+    "disagree": "An accusation could be an excuse to pry into private medical work. I’d require independent evidence and a limited order for a particular inspection before a country had to admit outsiders.",
+    "facts": "A UN research institute counted six voluntary reviews by other countries between 2013 and 2024.[3] In October 2026 it reported that the treaty had 189 members but no system to verify compliance.[2] In December a working group recommended further talks on ways to check, including possible binding rules.[1] Its proposals still needed approval.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "States Parties reach consensus on recommendations to strengthen the Biological Weapons Convention",
+        "url": "https://unidir.org/states-parties-reach-consensus-on-recommendations-to-strengthen-the-biological-weapons-convention/",
+        "from": "UNIDIR",
+        "date": "2026-12-22"
+      },
+      {
+        "kind": "news",
+        "title": "Montreux retreat advances work towards a stronger Biological Weapons Convention",
+        "url": "https://unidir.org/montreux-retreat-advances-work-towards-a-stronger-biological-weapons-convention/",
+        "from": "UNIDIR",
+        "date": "2026-10-02"
+      },
+      {
+        "kind": "study",
+        "title": "Voluntary Transparency Initiatives: The Case of Peer Review Exercises in the Context of the BWC",
+        "url": "https://unidir.org/publication/voluntary-transparency-initiatives-the-case-of-peer-review-exercises-in-the-context-of-the-bwc/",
+        "from": "UNIDIR",
+        "date": "2024-08-19"
+      },
+      {
+        "kind": "read",
+        "title": "Biological Weapons Convention (BWC)",
+        "url": "https://www.armscontrol.org/treaties/biological-weapons-convention",
+        "from": "Arms Control Association"
+      },
+      {
+        "kind": "wiki",
+        "title": "Biological Weapons Convention",
+        "url": "https://en.wikipedia.org/wiki/Biological_Weapons_Convention",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The Biological Weapons Convention at 50: Taking stock and looking ahead",
+        "url": "https://www.youtube.com/watch?v=dF_vkzYns4E",
+        "from": "UNIDIR",
+        "date": "2025-04-04"
+      }
+    ]
+  },
+  "lab-viruses-5": {
+    "about": "Suppose a study promises useful knowledge but carries a small risk of grave harm. A ban would rule it out in advance. A review would let someone decide whether the hoped-for benefit is worth that risk.",
+    "origin": "In October 2014 the US National Institutes of Health announced a pause in new funding for certain studies so the government could weigh their risks and benefits.[3]",
+    "agree": "The people taking the risk on everyone’s behalf can’t promise that the knowledge will save lives. Some risks are too serious to take without the consent of everyone who might be hurt.",
+    "disagree": "A permanent ban could leave us less prepared for dangers that arise on their own. I’d allow independent reviewers to consider an exception if the public benefit is strong and safer work can’t answer the question.",
+    "facts": "In July 2026 the US announced a ban on federal support for certain research it considers especially dangerous.[2] A funding ban doesn’t itself outlaw a study. In December the World Health Organization advised weighing likely benefits and possible harm in the circumstances of each project.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Dual-use research of concern",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/dual-use-research-of-concern",
+        "from": "World Health Organization",
+        "date": "2026-12-23"
+      },
+      {
+        "kind": "news",
+        "title": "White House Releases New U.S. Government Policy for Stopping High-Risk Life Sciences Research",
+        "url": "https://osp.od.nih.gov/white-house-releases-new-u-s-government-policy-for-stopping-high-risk-life-sciences-research/",
+        "from": "National Institutes of Health",
+        "date": "2026-07-28"
+      },
+      {
+        "kind": "law",
+        "title": "Funding Pause for Certain Types of Gain-of-Function Research Projects",
+        "url": "https://www.grants.nih.gov/grants/guide/notice-files/NOT-OD-15-011.html",
+        "from": "National Institutes of Health",
+        "date": "2014-10-17"
+      },
+      {
+        "kind": "study",
+        "title": "High Risk Research: HHS Should Publicly Share More Information on How Risk Is Assessed and Mitigated",
+        "url": "https://www.gao.gov/products/gao-26-107348",
+        "from": "US Government Accountability Office",
+        "date": "2026-01-20"
+      }
+    ]
+  },
+  "lab-viruses-6": {
+    "about": "How likely someone is to try, how likely they are to succeed and how much harm they might do are separate questions. A very unlikely event can still be worth spending money to prevent.",
+    "origin": "The international ban on making biological weapons took effect in 1975.[3] In 2022 countries set up a working group to consider how to strengthen the treaty.[2]",
+    "agree": "The fact that someone can imagine a terrible outcome tells us little about whether anyone intends to bring it about. I’d want evidence of a real threat before diverting money from illness we already face.",
+    "disagree": "A group planning to hurt people would have every reason to hide its intentions. If we wait for proof before taking precautions, it may be too late to protect anyone.",
+    "facts": "In December 2026 the World Health Organization said new technologies were becoming more accessible.[1] It advised assessing both the likelihood of harm and the consequences in each case.[1] A UN review that year found no treaty system for checking compliance.[2] Neither finding tells us the odds that someone will deliberately create a deadly virus.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Dual-use research of concern",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/dual-use-research-of-concern",
+        "from": "World Health Organization",
+        "date": "2026-12-23"
+      },
+      {
+        "kind": "news",
+        "title": "Montreux retreat advances work towards a stronger Biological Weapons Convention",
+        "url": "https://unidir.org/montreux-retreat-advances-work-towards-a-stronger-biological-weapons-convention/",
+        "from": "UNIDIR",
+        "date": "2026-10-02"
+      },
+      {
+        "kind": "read",
+        "title": "Biological Weapons Convention (BWC)",
+        "url": "https://www.armscontrol.org/treaties/biological-weapons-convention",
+        "from": "Arms Control Association"
+      },
+      {
+        "kind": "video",
+        "title": "The Biological Weapons Convention at 50: Taking stock and looking ahead",
+        "url": "https://www.youtube.com/watch?v=dF_vkzYns4E",
+        "from": "UNIDIR",
+        "date": "2025-04-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Biological Weapons Convention",
+        "url": "https://en.wikipedia.org/wiki/Biological_Weapons_Convention",
+        "from": "Wikipedia"
+      }
+    ]
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "foreign-aid-1": {
+    "about": "A government deciding where to save money could protect help that keeps people alive while cutting other aid. It has to judge which programs prevent deaths and who might take them over.",
+    "origin": "In 2025 the World Health Organization asked its offices around the world what happened to care when donors suddenly stopped or reduced health aid.[2] The offices reported problems with services including care for mothers and children.[2]",
+    "agree": "When money is tight, I want to spend it where it can save the most lives. A child who needs treatment abroad has as much to lose as a child who lives down the street.",
+    "disagree": "A government has a special duty to the people who rely on it for their own care. If a recession leaves local clinics short of staff, I’d ask other donors to cover more of the cost abroad.",
+    "facts": "A 2026 study followed 93 low- and middle-income countries from 2002 to 2021.[1] It linked higher levels of aid to a 23% lower death rate after adjusting for age, and a 39% lower death rate among children under five.[1] Comparing countries can’t tell us exactly how many lives any single program saved.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Impact of two decades of humanitarian and development assistance and the projected mortality consequences…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41643687/",
+        "from": "PubMed",
+        "date": "2026-02-02"
+      },
+      {
+        "kind": "news",
+        "title": "Countries are already experiencing significant health system disruptions – WHO",
+        "url": "https://www.who.int/news/item/10-04-2025-countries-are-already-experiencing-significant-health-system-disruptions---who",
+        "from": "World Health Organization",
+        "date": "2025-04-10"
+      },
+      {
+        "kind": "read",
+        "title": "Foreign aid from the United States saved millions of lives each year",
+        "url": "https://ourworldindata.org/us-foreign-aid-saved-millions",
+        "from": "Our World in Data",
+        "date": "2025-09-29"
+      },
+      {
+        "kind": "wiki",
+        "title": "Official development assistance",
+        "url": "https://en.wikipedia.org/wiki/Official_development_assistance",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Is this an existential threat to the UN and the people who depend on its support? | DW News",
+        "url": "https://www.youtube.com/watch?v=3r3SA_5L4eE",
+        "from": "DW News",
+        "date": "2025-06-18"
+      },
+      {
+        "kind": "post",
+        "title": "Our World in Data shares its analysis of lives saved by US aid",
+        "url": "https://bsky.app/profile/ourworldindata.org/post/3m2273nc36d23",
+        "from": "Our World in Data on Bluesky",
+        "date": "2025-09-30"
+      }
+    ]
+  },
+  "foreign-aid-2": {
+    "about": "A donor might publish how much it spent on wells and where each one went. A family nearby may want to know how many still give clean water a year later and who checks.",
+    "origin": "In 2008 governments and aid groups met in Ghana for the launch of the International Aid Transparency Initiative.[2][3] It set a common way to share records so people can compare what different organizations do.[3]",
+    "agree": "People who depend on a project can spot a false success story faster than someone in an office far away. Give them the same figures donors see and a chance to say what’s missing.",
+    "disagree": "A public report can put people who receive help in danger. And if every result has to be easy to count, people who fund aid may choose a new well over years of work to keep it running.",
+    "facts": "In 2026 the campaign group Publish What You Fund rated 20 of 33 aid organizations good or very good at sharing information.[1] Three rated poor or very poor.[1] The weakest area was reporting on performance, including goals, results and reviews, where organizations averaged 7.5 points out of 20.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Aid Transparency Index 2026",
+        "url": "https://www.publishwhatyoufund.org/app/uploads/dlm_uploads/2026/11/2026-aid-transparency-index-summary.pdf",
+        "from": "Publish What You Fund",
+        "date": "2026-11"
+      },
+      {
+        "kind": "read",
+        "title": "The IATI story so far",
+        "url": "https://reference.iatistandard.org/en/about/iati-history/",
+        "from": "IATI"
+      },
+      {
+        "kind": "wiki",
+        "title": "International Aid Transparency Initiative",
+        "url": "https://en.wikipedia.org/wiki/International_Aid_Transparency_Initiative",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Aid data, impact, and the Sustainable Development Goals",
+        "url": "https://www.youtube.com/watch?v=SbK6QOnwVvM",
+        "from": "Brookings Institution",
+        "date": "2024-07-16"
+      },
+      {
+        "kind": "post",
+        "title": "Andrew Heiss on keeping US foreign assistance data available",
+        "url": "https://bsky.app/profile/andrew.heiss.phd/post/3lhcmolv37k26",
+        "from": "Andrew Heiss on Bluesky",
+        "date": "2025-02-03"
+      }
+    ]
+  },
+  "foreign-aid-3": {
+    "about": "An outside donor might pay for a clinic at first and ask the country to cover a growing share of the costs. A deadline to take over the whole bill makes a difference if taxes fall short.",
+    "origin": "Gavi, a partnership set up in 2000 to help poorer countries get vaccines, gives an example.[3] It asks countries to help pay for the vaccines and eventually cover the cost themselves.[1]",
+    "agree": "A health minister shouldn’t have to wait for the outcome of an election abroad to know whether the clinics can stay open. I’d put local staff and a steady source of money first.",
+    "disagree": "Some countries have fewer taxpayers than they need to cover even basic care. If help from outside keeps children healthy year after year, why measure success by whether the payments stop?",
+    "facts": "In 2025 Gavi reported that 19 countries had taken over the full cost of vaccine programs begun with its help.[1] In 2022 it extended one stage of the handover from five years to eight.[1] In 2024 governments in low-income countries spent an average of $9 per person on health, compared with $2,814 in high-income countries.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "How Gavi’s pioneering co-financing model ensures sustainable vaccine programmes",
+        "url": "https://www.gavi.org/vaccineswork/how-gavis-pioneering-co-financing-model-ensures-sustainable-vaccine-programmes",
+        "from": "Gavi",
+        "date": "2025-05-23"
+      },
+      {
+        "kind": "news",
+        "title": "High-income countries spend over 300 times more on health per person than low-income countries – new WHO report",
+        "url": "https://www.who.int/news/item/11-12-2026-high-income-countries-spend-over-300-times-more-on-health-per-person-than-low-income-countries-new-who-report",
+        "from": "World Health Organization",
+        "date": "2026-12-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "GAVI",
+        "url": "https://en.wikipedia.org/wiki/GAVI",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Implementing country governments",
+        "url": "https://www.gavi.org/about-us/our-partners/implementing-country-governments",
+        "from": "Gavi",
+        "date": "2026-05-12"
+      },
+      {
+        "kind": "video",
+        "title": "Why do Gavi implementing countries contribute to the cost of their vaccines?",
+        "url": "https://www.youtube.com/watch?v=Lk5NDhowAe8",
+        "from": "Gavi, the Vaccine Alliance",
+        "date": "2023-06-12"
+      }
+    ]
+  },
+  "foreign-aid-4": {
+    "about": "A clinic that knows its grant will end in a year might find another supplier or arrange for patients to get care elsewhere. If the money stops tomorrow, those same patients may face a gap.",
+    "origin": "In January 2025 the US ordered a 90-day pause in foreign aid that affected its program for HIV care abroad.[1] Some essential services later got an exception.[3]",
+    "agree": "A patient whose treatment stops for a month can’t get that month back. Even if donors can’t keep paying indefinitely, a little notice could give local clinics time to take over.",
+    "disagree": "A slow cut can spread too little money across too many programs. Closing some right away could leave enough to keep the most important care running without interruption.",
+    "facts": "A 2025 study modeled disruptions to HIV care in seven African countries.[1] It projected 60,000 to 74,000 extra deaths through 2030 with a 90-day freeze, compared with 21,000 to 28,000 if treatment resumed after four or eight weeks.[1] The model compared interruptions of different lengths.[1] It didn’t test gradual cuts directly.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The impact of the PEPFAR funding freeze on HIV deaths and infections: a mathematical modelling study…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40626258/",
+        "from": "PubMed",
+        "date": "2025-04-25"
+      },
+      {
+        "kind": "news",
+        "title": "Countries are already experiencing significant health system disruptions – WHO",
+        "url": "https://www.who.int/news/item/10-04-2025-countries-are-already-experiencing-significant-health-system-disruptions---who",
+        "from": "World Health Organization",
+        "date": "2025-04-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "President’s Emergency Plan for AIDS Relief",
+        "url": "https://en.wikipedia.org/wiki/President%27s_Emergency_Plan_for_AIDS_Relief",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "US aid cuts hit South Africa’s HIV programmes | BBC News",
+        "url": "https://www.youtube.com/watch?v=aKCVr033mQ8",
+        "from": "BBC News",
+        "date": "2026-02-06"
+      },
+      {
+        "kind": "opinion",
+        "title": "Financing the transition: a roadmap for sustaining disease control in low- and middle-income countries…",
+        "url": "https://www.frontiersin.org/journals/health-services/articles/10.3389/frhs.2026.1902705/full",
+        "from": "Frontiers in Health Services",
+        "date": "2026-08-19"
+      }
+    ]
+  },
+  "foreign-aid-5": {
+    "about": "A bigger aid budget could pay for relief after a disaster, help build public services or make a loan cheaper. How far the money goes depends on what countries count as aid.",
+    "origin": "In 1970 the UN General Assembly set a target for rich countries to spend 0.7% of their national income on development aid.[2] That’s seven dollars for every thousand.[2]",
+    "agree": "An extra dollar can buy a lot more where wages are low and clinics have very little. If there’s work ready to start and people who can do it, I want my country to help pay.",
+    "disagree": "I’d judge the next project on what it would do. A promise to spend more can leave officials looking for ways to meet a target when the biggest need may be better trade terms or debt relief.",
+    "facts": "In December 2026 the OECD put development aid from countries on its aid committee at $180.1 billion for 2025, down 20.5% after inflation from 2024.[1] A study of aid from 1970 to 2007 found that it helped reduce poverty on average over time.[3] That average can’t tell donors where the next dollar will do most good.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Final OECD statistics on official development assistance (ODA) and other resource flows to developing countries in 2025",
+        "url": "https://www.oecd.org/en/data/insights/data-explainers/2026/12/final-oecd-statistics-on-official-development-assistance-oda-and-other-resource-flows-to-developing-countries-in-2025.html",
+        "from": "OECD",
+        "date": "2026-12-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "Official development assistance",
+        "url": "https://en.wikipedia.org/wiki/Official_development_assistance",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Does Aid Promote Development?",
+        "url": "https://www.wider.unu.edu/publication/does-aid-promote-development",
+        "from": "UNU-WIDER",
+        "date": "2012-08"
+      },
+      {
+        "kind": "news",
+        "title": "UK to focus reduced aid budget on conflict-hit countries, cuts funding for Africa",
+        "url": "https://www.reuters.com/world/uk/uk-focus-reduced-aid-budget-conflict-hit-countries-cuts-funding-africa-2026-03-19/",
+        "from": "Reuters",
+        "date": "2026-03-19"
+      },
+      {
+        "kind": "post",
+        "title": "Our World in Data on six decades of foreign aid from wealthy countries",
+        "url": "https://bsky.app/profile/ourworldindata.org/post/3lhw4xo33m22o",
+        "from": "Our World in Data on Bluesky",
+        "date": "2025-02-11"
+      }
+    ]
+  },
+  "foreign-aid-6": {
+    "about": "A payment can benefit a government even if every dollar reaches a school. Money the government would have spent on teachers is free for other uses. That’s different from someone stealing the payment.",
+    "origin": "A 2020 World Bank paper tried to trace what happened after aid payments to 22 countries that depended heavily on the bank.[1] Researchers looked for changes in deposits in places known for banking secrecy.[1]",
+    "agree": "An official who controls the list of contractors or the villages that get new roads can reward loyal friends. Even a well-built road could help a bad government stay in power.",
+    "disagree": "Donors can pay suppliers directly and ask local groups to check deliveries. A government might take credit for a clinic, but the families who use it are the ones getting the biggest benefit.",
+    "facts": "In those countries from 1990 to 2010, World Bank payments tended to coincide with jumps in deposits in offshore banking centers.[1] Researchers couldn’t see who owned the accounts.[1] When they widened the sample to include countries less dependent on aid, the evidence for that pattern weakened.[1] The bank said the study couldn’t establish cause and effect.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Elite Capture of Foreign Aid: Evidence from Offshore Bank Accounts",
+        "url": "https://documents1.worldbank.org/curated/en/493201582052636710/pdf/Elite-Capture-of-Foreign-Aid-Evidence-from-Offshore-Bank-Accounts.pdf",
+        "from": "World Bank",
+        "date": "2020-02"
+      },
+      {
+        "kind": "read",
+        "title": "Anticorruption Fact Sheet",
+        "url": "https://www.worldbank.org/en/news/factsheet/2020/02/19/anticorruption-fact-sheet",
+        "from": "World Bank",
+        "date": "2020-02-19"
+      },
+      {
+        "kind": "news",
+        "title": "ICAI welcomes government progress on fraud prevention but warns over staff cuts",
+        "url": "https://icai.independent.gov.uk/icai-welcomes-government-progress-on-fraud-prevention-but-warns-over-staff-cuts/",
+        "from": "Independent Commission for Aid Impact",
+        "date": "2026-03-25"
+      },
+      {
+        "kind": "wiki",
+        "title": "Aid effectiveness",
+        "url": "https://en.wikipedia.org/wiki/Aid_effectiveness",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Enhancing Government Effectiveness & Transparency: The Fight Against Corruption",
+        "url": "https://www.youtube.com/watch?v=HEU-qNftgHw",
+        "from": "World Bank Group",
+        "date": "2020-09-23"
+      }
+    ]
+  },
+  "foreign-aid-7": {
+    "about": "Aid can serve both countries if a healthier neighbor becomes a better trading partner. A harder case is making that neighbor buy supplies from the donor even when someone else charges less.",
+    "origin": "In 1948 the United States adopted the Marshall Plan to help rebuild Western Europe.[3] It also aimed to open up trade and limit the spread of communism.[3]",
+    "agree": "A country can help its neighbors and make life safer for its own people with the same money. Showing people what they get for their taxes may keep support for aid alive through a change of government.",
+    "disagree": "If a donor’s friends get food first, a hungry child is paying for a quarrel between governments. And a requirement to buy from the donor’s companies can mean fewer meals for the money.",
+    "facts": "In May 2026 a US official said a new $1.8 billion aid pledge through the UN would serve US foreign policy goals.[1] A UN official said aid would remain neutral.[1] On purchasing rules, the OECD estimates that limiting which countries can supply an aid project can raise costs by 15% to 30%.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "US pledges new humanitarian aid to UN, says it must align with Trump’s interests",
+        "url": "https://www.reuters.com/world/us-pledges-new-humanitarian-aid-un-says-must-align-with-trumps-interest-2026-05-14/",
+        "from": "Reuters",
+        "date": "2026-05-14"
+      },
+      {
+        "kind": "read",
+        "title": "Untying ODA",
+        "url": "https://www.oecd.org/en/publications/development-co-operation-tips-tools-insights-practices_be69e0cf-en/untying-oda_251efd69-en.html",
+        "from": "OECD",
+        "date": "2026-07-24"
+      },
+      {
+        "kind": "wiki",
+        "title": "Marshall Plan",
+        "url": "https://en.wikipedia.org/wiki/Marshall_Plan",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Tied aid",
+        "url": "https://en.wikipedia.org/wiki/Tied_aid",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "UN / United States Humanitarian System Funding - Press Conference | United Nations",
+        "url": "https://www.youtube.com/watch?v=XN9X_NSAtys",
+        "from": "United Nations",
+        "date": "2026-05-14"
+      }
+    ]
+  },
+  "foreign-aid-8": {
+    "about": "A donor might agree to pay for education while leaving the choice of schools, teachers and books to the country receiving the money. It still matters whether parents have a say.",
+    "origin": "In the 2005 Paris Declaration, countries receiving aid agreed to lead their own development plans and involve groups outside government.[2] Donors agreed to respect that leadership.[2]",
+    "agree": "The people running a school system know which towns need new classrooms and which need buses instead. They also have to keep the service going after the donor leaves.",
+    "disagree": "A government can ignore a region that votes against it. I’d want donors to be able to insist on helping people there or send money directly to a local group.",
+    "facts": "A 2026 report found that 91% of newly approved projects used goals drawn from the receiving government’s plans.[1] Only 54% used that country’s measures of success.[1] Having a goal in common doesn’t tell us who had the final say on spending.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Using and strengthening country systems",
+        "url": "https://www.oecd.org/en/publications/making-development-co-operation-more-effective-progress-report-2026_3a427ab2-en/full-report/using-and-strengthening-country-systems_f576468d.html",
+        "from": "OECD and UNDP",
+        "date": "2026-09-15"
+      },
+      {
+        "kind": "law",
+        "title": "Paris Declaration on Aid Effectiveness",
+        "url": "https://legalinstruments.oecd.org/api/print?ids=141&lang=en",
+        "from": "OECD",
+        "date": "2005-03-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "Budget support",
+        "url": "https://en.wikipedia.org/wiki/Budget_support",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Opening Up Aid: Better Data, Better Use",
+        "url": "https://www.youtube.com/watch?v=gmcQ328xyo0",
+        "from": "Brookings Institution",
+        "date": "2013-10-28"
+      }
+    ]
+  },
+  "global-fairness-2": {
+    "about": "If a government diverts money from overseas aid to local housing, it may help its own citizens. Aid that helps stop a disease spreading across borders can protect people at home too.",
+    "origin": "In February 2025 Britain’s prime minister announced a plan to cut aid from 0.5% to 0.3% of national income to pay for more defense spending.[2]",
+    "agree": "People who pay taxes have a claim on their government that they don’t have on any other. I’d make sure everyone here has a home and a doctor before promising money abroad.",
+    "disagree": "If the same money can save far more lives a few miles across a border, I’d hate to hold it back. There will always be something else we could spend money on at home.",
+    "facts": "In the US, foreign aid accounted for 0.67% of federal spending in the 2025 budget year.[1] That came to $47.3 billion, about $26 billion less than the previous year.[1] In Britain the 2026 spending plans protected funding for places including Sudan and Ukraine despite the planned cut.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "U.S. foreign aid is plunging in second Trump administration",
+        "url": "https://www.pewresearch.org/short-reads/2026/07/21/us-foreign-aid-is-plunging-in-second-trump-administration/",
+        "from": "Pew Research Center",
+        "date": "2026-07-21"
+      },
+      {
+        "kind": "news",
+        "title": "UK to focus reduced aid budget on conflict-hit countries, cuts funding for Africa",
+        "url": "https://www.reuters.com/world/uk/uk-focus-reduced-aid-budget-conflict-hit-countries-cuts-funding-africa-2026-03-19/",
+        "from": "Reuters",
+        "date": "2026-03-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "International Development (Official Development Assistance Target) Act 2015",
+        "url": "https://en.wikipedia.org/wiki/International_Development_(Official_Development_Assistance_Target)_Act_2015",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "UK Prime Minister Keir Starmer cuts foreign aid budget to boost defence spending | BBC News",
+        "url": "https://www.youtube.com/watch?v=TXYv4q8oy_o",
+        "from": "BBC News",
+        "date": "2025-02-25"
+      }
+    ]
+  },
+  "global-fairness-4": {
+    "about": "A minister can make sure a school budget reaches the schools. A donor can make that budget bigger. Which change helps more depends in part on what was keeping children out of class.",
+    "origin": "In 2005 economists Benjamin Jones and Benjamin Olken studied what happened to growth after national leaders died in office.[1] An unexpected change in leadership gave them a way to study how much one person mattered.[1]",
+    "agree": "A leader who makes it safe to start a business, stops officials asking for favors and hires good teachers can change what millions of people do with their own money.",
+    "disagree": "An honest government can still come up short when a storm destroys a harvest and tax receipts fall. Money from abroad might let a good leader keep the schools open.",
+    "facts": "A study of 57 changes of leadership between 1945 and 2000 found the strongest effects on growth where leaders faced few checks on their power.[1] UN researchers studying 1970 to 2007 found aid helped economies grow and reduced poverty over time.[2] Neither study tested what a better leader could do with a smaller aid budget.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Do Leaders Matter? National Leadership and Growth Since World War II",
+        "url": "https://economics.mit.edu/sites/default/files/publications/DO%20LEADERS%20MATTER.pdf",
+        "from": "MIT",
+        "date": "2005-02"
+      },
+      {
+        "kind": "study",
+        "title": "Does Aid Promote Development?",
+        "url": "https://www.wider.unu.edu/publication/does-aid-promote-development",
+        "from": "UNU-WIDER",
+        "date": "2012-08"
+      },
+      {
+        "kind": "read",
+        "title": "They provided an explanation for why some countries are rich and others poor",
+        "url": "https://www.nobelprize.org/uploads/2024/10/popular-economicsciencesprize2024.pdf",
+        "from": "Royal Swedish Academy of Sciences",
+        "date": "2024"
+      },
+      {
+        "kind": "wiki",
+        "title": "Development aid",
+        "url": "https://en.wikipedia.org/wiki/Development_aid",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Want to help Africa? Do business here",
+        "url": "https://www.ted.com/talks/ngozi_okonjo_iweala_want_to_help_africa_do_business_here",
+        "from": "TED",
+        "date": "2007-03"
+      }
+    ]
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "hunger-poverty-1": {
+    "about": "There’s a difference between saying a child should always have enough to eat and promising that no child will ever miss a meal. Even with enough food, someone has to get it to the table.",
+    "origin": "The United Nations adopted the Convention on the Rights of the Child in 1989.[3] It calls on countries to fight malnutrition by making nutritious food and clean drinking water available to children.[2]",
+    "agree": "A child can’t earn a living or choose where to grow up. If there’s enough wealth to feed every child, the adults who control it have a duty to make that happen.",
+    "disagree": "I’d put a lasting supply of good food first. Trying to prevent every missed meal, even in the middle of a disaster, could take money away from clean water and farms families will need for years.",
+    "facts": "In 2024 UNICEF estimated that 181 million children under five worldwide ate foods from at most two of the eight groups it tracks.[1] In a 2026 UN report, just 30.8% of children aged 6 to 23 months had enough variety in their diets.[4] These figures measure what kinds of food children eat, so they can’t tell us how often they went hungry.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "1 in 4 children globally live in severe child food poverty due to inequity, conflict, and climate crises – UNICEF",
+        "url": "https://www.unicef.org/press-releases/1-4-children-globally-live-severe-child-food-poverty-due-inequity-conflict-and",
+        "from": "UNICEF",
+        "date": "2024-06-05"
+      },
+      {
+        "kind": "law",
+        "title": "Convention on the Rights of the Child text",
+        "url": "https://www.unicef.org/child-rights-convention/convention-text",
+        "from": "UNICEF",
+        "date": "1989-11-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "Convention on the Rights of the Child",
+        "url": "https://en.wikipedia.org/wiki/Convention_on_the_Rights_of_the_Child",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "The State of Food Security and Nutrition in the World 2026",
+        "url": "https://data.unicef.org/resources/sofi-2026/",
+        "from": "UNICEF",
+        "date": "2026-07"
+      },
+      {
+        "kind": "video",
+        "title": "Ending hunger now",
+        "url": "https://www.ted.com/talks/josette_sheeran_ending_hunger_now",
+        "from": "TEDGlobal",
+        "date": "2011-07"
+      }
+    ]
+  },
+  "hunger-poverty-2": {
+    "about": "The World Bank’s extreme poverty line is $3 a day per person, adjusted for what money could buy locally in 2021.[1] A family just above it could still be a missed paycheck away from hunger.",
+    "origin": "In 2015 the UN adopted a goal of ending extreme poverty everywhere by 2030.[3] A generation gives more time, but the last families to reach may be the hardest.",
+    "agree": "A generation is long enough for children to finish school and take jobs that didn’t exist when they were born. Even where jobs are scarce, regular payments could get families over that low line.",
+    "disagree": "Getting someone over the line once is different from keeping them there. A war or a failed harvest can leave people with nothing, including families who were doing fine a year earlier.",
+    "facts": "The World Bank puts the worldwide share in extreme poverty at 43% in 1990 and 10% in 2026.[2] Its 2026 estimate of 811 million people represented about the same share as in 2019.[1] Without faster growth per person, the bank expected the number to rise by 2030.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Poverty, Prosperity, and Planet Report 2026",
+        "url": "https://www.worldbank.org/en/publication/poverty-prosperity-and-planet",
+        "from": "World Bank",
+        "date": "2026-10-26"
+      },
+      {
+        "kind": "read",
+        "title": "Why an extreme poverty line is still needed",
+        "url": "https://blogs.worldbank.org/en/opendata/why-an-extreme-poverty-line-is-still-needed",
+        "from": "World Bank",
+        "date": "2026-08-25"
+      },
+      {
+        "kind": "wiki",
+        "title": "Sustainable Development Goal 1",
+        "url": "https://en.wikipedia.org/wiki/Sustainable_Development_Goal_1",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "More and Better Jobs Key to Putting Poverty Reduction Back on Track",
+        "url": "https://www.worldbank.org/en/news/press-release/2026/10/26/more-and-better-jobs-key-to-putting-poverty-reduction-back-on-track",
+        "from": "World Bank",
+        "date": "2026-10-26"
+      },
+      {
+        "kind": "post",
+        "title": "Our World in Data on the share of people below different poverty lines",
+        "url": "https://bsky.app/profile/ourworldindata.org/post/3myhwlhwrhn2l",
+        "from": "Our World in Data on Bluesky",
+        "date": "2026-10-22"
+      }
+    ]
+  },
+  "hunger-poverty-3": {
+    "about": "Owning a field can give a family reason to plant trees that won’t bear fruit for years. Getting the fruit to a buyer might still mean paying for a truck, a road and a place to keep it cool.",
+    "origin": "In 2015 the United Nations set a goal of doubling small food producers’ incomes and productivity by 2030.[2] One way it proposed to get there was to improve access to land and markets.[3]",
+    "agree": "A family shouldn’t have to risk losing the land it improves or take the first price a buyer offers. A secure claim and a way to reach other buyers could let it keep more of what it earns.",
+    "disagree": "I’d put money into shared land, storage and transport. Making individual ownership a priority could break up a common pasture or leave a family paying off a loan on too little land to make a living.",
+    "facts": "A 2026 report found that the largest 10% of landholders operated 89% of the world’s farmland.[1] Across all kinds of land, only 35% had formal records of who owned it or had rights to use it.[1] A missing document doesn’t mean nobody has a claim, especially where families share land under local custom.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "New global report highlights slow progress in expanding secure land tenure",
+        "url": "https://www.fao.org/statistics/highlights-archive/highlights-detail/new-global-report-highlights-slow-progress-in-expanding-secure-land-tenure/",
+        "from": "Food and Agriculture Organization",
+        "date": "2026-02-25"
+      },
+      {
+        "kind": "wiki",
+        "title": "Sustainable Development Goal 2",
+        "url": "https://en.wikipedia.org/wiki/Sustainable_Development_Goal_2",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Goal 2",
+        "url": "https://sdgs.un.org/goals/goal2",
+        "from": "United Nations"
+      },
+      {
+        "kind": "wiki",
+        "title": "Smallholding",
+        "url": "https://en.wikipedia.org/wiki/Smallholding",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "hunger-poverty-4": {
+    "about": "A family given cash can decide whether the biggest need is rent, food or a tool to earn a living. How far the money goes depends on what people nearby can sell them.",
+    "origin": "In an experiment reported in 2019, the group GiveDirectly gave cash to more than 10,500 poor households in rural Kenya.[1] Researchers also watched what happened to families and businesses that didn’t get a payment.[1]",
+    "agree": "I know which bill will cost me more if I put it off and what I could do with a sewing machine. Someone choosing a box of supplies for every family in town has to guess.",
+    "disagree": "If the only well in the village has run dry, I’d rather pay to fix it. Giving each family money to buy water might drive up the price and still leave everyone making a long trip.",
+    "facts": "In Kenya, families that got cash spent more and owned more lasting goods 18 months after payments began.[1] Nearby families also spent more and prices barely rose.[1] A 2022 review of 34 studies found that giving cash without conditions might improve access to food but made little clear difference to use of health services.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "General equilibrium effects of cash transfers: experimental evidence from Kenya",
+        "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/General-Equilibrium-Effects-of-Cash-Transfers_Egger-et-al.%2C_November2019.pdf",
+        "from": "J-PAL",
+        "date": "2019-11-21"
+      },
+      {
+        "kind": "study",
+        "title": "Does giving money to people, in low- and middle-income countries, without conditions attached lead to better health…",
+        "url": "https://www.cochrane.org/evidence/CD011135_does-giving-money-people-low-and-middle-income-countries-without-conditions-attached-lead-better",
+        "from": "Cochrane",
+        "date": "2022-03-29"
+      },
+      {
+        "kind": "wiki",
+        "title": "Cash and Voucher Assistance",
+        "url": "https://en.wikipedia.org/wiki/Cash_and_Voucher_Assistance",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "To end extreme poverty, give cash — not advice",
+        "url": "https://www.ted.com/talks/rory_stewart_to_end_extreme_poverty_give_cash_not_advice",
+        "from": "TED",
+        "date": "2024-04"
+      }
+    ]
+  },
+  "hunger-poverty-5": {
+    "about": "A grant can pay for a road that lets farmers reach a port. If they earn a better living selling their crops abroad, how much credit goes to the grant and how much to trade?",
+    "origin": "In 1817 David Ricardo explained how trade could benefit both countries even if one could make everything more efficiently.[3] Whether the poorest workers get a share is a separate question.",
+    "agree": "A steady order from abroad can pay wages for years. A growing business hires more people and pays taxes that can keep schools open even after the last donor has gone home.",
+    "disagree": "Growth can bypass a family with no land or education. Aid that pays for school, clean water and healthcare may be what gives those children a chance at the new jobs.",
+    "facts": "A 2021 World Bank report found that trade helped reduce poverty but that gains and losses could be concentrated in particular regions and jobs.[1] UN researchers studying aid from 1970 to 2007 found it helped economies grow and reduced poverty on average over time.[2] These findings don’t separate the two contributions enough to rank them.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Spreading the Gains from Trade More Widely",
+        "url": "https://www.worldbank.org/en/news/press-release/2021/05/19/spreading-the-gains-from-trade-more-widely",
+        "from": "World Bank",
+        "date": "2021-05-19"
+      },
+      {
+        "kind": "study",
+        "title": "Does Aid Promote Development?",
+        "url": "https://www.wider.unu.edu/publication/does-aid-promote-development",
+        "from": "UNU-WIDER",
+        "date": "2012-08"
+      },
+      {
+        "kind": "wiki",
+        "title": "Comparative advantage",
+        "url": "https://en.wikipedia.org/wiki/Comparative_advantage",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Want to help Africa? Do business here",
+        "url": "https://www.ted.com/talks/ngozi_okonjo_iweala_want_to_help_africa_do_business_here",
+        "from": "TED",
+        "date": "2007-03"
+      },
+      {
+        "kind": "post",
+        "title": "Our World in Data on falling poverty inside and outside China",
+        "url": "https://bsky.app/profile/ourworldindata.org/post/3mffg6aiih42d",
+        "from": "Our World in Data on Bluesky",
+        "date": "2026-02-21"
+      }
+    ]
+  },
+  "hunger-poverty-6": {
+    "about": "A farmer might lose a sale because another country pays its farmers to export cheaply, or because the road to the nearest market is impassable. Which problem does more to keep whole countries poor?",
+    "origin": "In the late 1940s Raúl Prebisch and Hans Singer argued that over time, countries selling raw materials would have to sell more of them to buy the same manufactured goods.[3]",
+    "agree": "A weak country has little say over the price of its exports or the interest on its debts. Even an honest government can struggle to build schools when so much money has to go abroad.",
+    "disagree": "Countries facing the same trade rules can do very differently. Whether a small business can keep its earnings, trust a court and borrow from a bank depends a lot on decisions closer to home.",
+    "facts": "In 2015 members of the World Trade Organization agreed to phase out payments to support farm exports.[2] Research honored by the 2024 economics prize linked differences in prosperity to political and economic systems that European powers set up in their colonies.[1] That history makes it hard to separate rules at home from power abroad.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "They provided an explanation for why some countries are rich and others poor",
+        "url": "https://www.nobelprize.org/uploads/2024/10/popular-economicsciencesprize2024.pdf",
+        "from": "Royal Swedish Academy of Sciences",
+        "date": "2024"
+      },
+      {
+        "kind": "read",
+        "title": "Export competition/subsidies",
+        "url": "https://www.wto.org/english/tratoP_e/agric_e/ag_intro04_export_e.htm",
+        "from": "World Trade Organization"
+      },
+      {
+        "kind": "wiki",
+        "title": "Prebisch–Singer hypothesis",
+        "url": "https://en.wikipedia.org/wiki/Prebisch%E2%80%93Singer_hypothesis",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "A world of debt 2026: Rising debt costs and stalling development",
+        "url": "https://unctad.org/system/files/official-document/osginf2026d11_en.pdf",
+        "from": "UN Trade and Development",
+        "date": "2026-10"
+      },
+      {
+        "kind": "video",
+        "title": "Is foreign aid from Western countries and China robbing Africa of its economic independence?",
+        "url": "https://www.youtube.com/watch?v=V-klCwMFu2E",
+        "from": "DW The 77 Percent",
+        "date": "2020-04-03"
+      }
+    ]
+  },
+  "hunger-poverty-7": {
+    "about": "A farmer can agree on a price for the harvest months ahead. Someone who never wants the grain may take the other side of the deal, hoping to profit if the price changes.",
+    "origin": "In the 1860s the Chicago Board of Trade listed standard contracts for grain to be delivered later.[2] People could trade the contracts themselves.[2]",
+    "agree": "When investors with deep pockets all expect prices to rise, a poor family can’t afford to find out whether they’re right. I’d keep the market for people who grow, sell or use the food.",
+    "disagree": "If every farmer wants to lock in a price today and the millers want to wait, somebody has to take the risk. Letting others do that for a profit gives the farmer a choice.",
+    "facts": "A 2021 review of 54 studies found no clear overall effect of speculation on the prices of goods including farm products.[1] The authors warned that the tests might miss one.[1] In 2023 UN researchers found a link between financial trading profits and periods of sharp price swings, but couldn’t establish that speculation drove food prices up.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The impact of speculation on commodity prices: A Meta-Granger analysis",
+        "url": "https://www.sciencedirect.com/science/article/pii/S2405851320300258",
+        "from": "Journal of Commodity Markets",
+        "date": "2021-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Futures contract",
+        "url": "https://en.wikipedia.org/wiki/Futures_contract",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Food Commodities, Corporate Profiteering and Crises: Revisiting the International Regulatory Agenda",
+        "url": "https://unctad.org/system/files/official-document/tdr2023ch3_en.pdf",
+        "from": "UN Trade and Development",
+        "date": "2023"
+      },
+      {
+        "kind": "news",
+        "title": "How a hedge fund exodus reshaped global cocoa markets",
+        "url": "https://www.reuters.com/markets/commodities/how-hedge-fund-exodus-reshaped-global-cocoa-markets-2024-12-20/",
+        "from": "Reuters",
+        "date": "2024-12-20"
+      }
+    ]
+  },
+  "global-fairness-8": {
+    "about": "Take a look at what you’d have left to live on after giving up a tenth of every paycheck. The question offers a guarantee that even the most careful charity couldn’t give you.",
+    "origin": "Jewish law reserves a share of the harvest for people in need in certain years.[2] The custom of giving a tenth, called tithing, has also taken the form of gifts of money.[3]",
+    "agree": "I’d miss the things I’d have to cut back on. But if that sacrifice meant no one would ever go to bed hungry again, I can’t think of another use of the money that comes close.",
+    "disagree": "The people who depend on my paycheck have a claim on it too. I’d give what I could spare and ask much more from people who could lose half their income and still live well.",
+    "facts": "In 2025 an estimated 645 million people faced hunger worldwide, about 14 million fewer than in 2024.[1] Some 2.69 billion people couldn’t afford a healthy diet in 2025, a much larger group.[1] Depending on how long conflict in the Middle East affects food prices, the UN projected that 510 million to 520 million people could still face hunger in 2030.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "UN report: Global hunger levels ease for third consecutive year as regional disparities persist",
+        "url": "https://www.unicef.org/press-releases/un-report-global-hunger-levels-ease-third-consecutive-year-regional-disparities",
+        "from": "UNICEF",
+        "date": "2026-07-21"
+      },
+      {
+        "kind": "wiki",
+        "title": "Poor man’s tithe",
+        "url": "https://en.wikipedia.org/wiki/Poor_man%27s_tithe",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Tithe",
+        "url": "https://en.wikipedia.org/wiki/Tithe",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "FAO: 7.8% of the global population undernourished in 2025 - Press Conference | United Nations",
+        "url": "https://www.youtube.com/watch?v=YodH009-K1w",
+        "from": "United Nations",
+        "date": "2026-07-21"
+      },
+      {
+        "kind": "post",
+        "title": "FAO on hunger and the cost of a healthy diet worldwide",
+        "url": "https://bsky.app/profile/fao.org/post/3mr5v6cxwuw25",
+        "from": "FAO on Bluesky",
+        "date": "2026-07-21"
+      }
+    ]
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "antibiotics-1": {
+    "about": "An antibiotic can be given to a sick animal to treat an infection. The issue here is giving it to healthy animals solely to help them reach market weight sooner.",
+    "origin": "In 2017 the World Health Organization called for an end to using antibiotics important to human medicine to speed up growth in farm animals.[1]",
+    "agree": "We may need the same medicine to treat a sick child or a sick animal. A little extra growth is a poor reason to risk losing that protection.",
+    "disagree": "I’d judge each use by the risk it poses to health. If a farmer can produce more food with less feed at little risk, banning that practice could put cheaper food out of reach.",
+    "facts": "A 2017 review found less antibiotic resistance in farm animals when farms restricted antibiotic use.[1] It covered more than growth alone.[1] In 2026 the World Organisation for Animal Health reported that 19% of members surveyed still used medicines against germs to speed up growth, 74% did not and 7% were unsure.[2] In September 2026 the EU extended restrictions on such use to imports of animals and food from them.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Stop using antibiotics in healthy animals to prevent the spread of antibiotic resistance",
+        "url": "https://www.who.int/news-room/detail/07-11-2017-stop-using-antibiotics-in-healthy-animals-to-prevent-the-spread-of-antibiotic-resistance",
+        "from": "World Health Organization",
+        "date": "2017-11-07"
+      },
+      {
+        "kind": "data",
+        "title": "ANIMUSE – Animal Antimicrobial Use Global Report",
+        "url": "https://www.woah.org/app/uploads/2026/11/amu-report-2026-factsheet-english-1.pdf",
+        "from": "World Organisation for Animal Health",
+        "date": "2026-11-17"
+      },
+      {
+        "kind": "read",
+        "title": "EU antimicrobial rules for imports of animals and animal products",
+        "url": "https://food.ec.europa.eu/animals/animal-health/veterinary-medicines/eu-antimicrobial-rules-imports-animals-and-animal-products_en",
+        "from": "European Commission"
+      },
+      {
+        "kind": "wiki",
+        "title": "Antibiotic use in livestock",
+        "url": "https://en.wikipedia.org/wiki/Antibiotic_use_in_livestock",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The role of agriculture in preventing the development of antimicrobial resistance",
+        "url": "https://www.youtube.com/watch?v=d3YXW_gWNz4",
+        "from": "Food and Agriculture Organization",
+        "date": "2017-01-13"
+      }
+    ]
+  },
+  "antibiotics-2": {
+    "about": "A doctor may already have enough information from an examination. A test might be most useful when the decision could still go either way.",
+    "origin": "In 2023 England’s health guidance body NICE published advice on assessing people with breathing infections.[2] The guidance suggests considering a blood test when it’s unclear whether a chest infection needs antibiotics.[2]",
+    "agree": "It’s easy to prescribe just in case. A quick test could give both doctor and patient the confidence to skip medicine that won’t help and might cause side effects.",
+    "disagree": "A doctor who already knows what a patient needs shouldn’t have to wait for a result that won’t change the decision. A blanket rule could delay care most where tests are scarce.",
+    "facts": "A 2022 Cochrane review looked at tests for inflammation in people with airway infections.[1] Across 12 trials, about 397 in every 1,000 patients left with a prescription when doctors used one blood test, compared with 516 without it.[1] Patients recovered about as well either way.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Can tests for inflammation help doctors decide whether to use antibiotics for airway infections?",
+        "url": "https://www.cochrane.org/evidence/CD010130_can-tests-inflammation-help-doctors-decide-whether-use-antibiotics-airway-infections",
+        "from": "Cochrane",
+        "date": "2022-10-17"
+      },
+      {
+        "kind": "read",
+        "title": "Suspected acute respiratory infection in over 16s: assessment at first presentation and initial management",
+        "url": "https://www.nice.org.uk/guidance/ng237/resources/suspected-acute-respiratory-infection-in-over-16s-assessment-at-first-presentation-and-initial-management-pdf-66143901172165",
+        "from": "NICE",
+        "date": "2025-09-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "Rapid diagnostic test",
+        "url": "https://en.wikipedia.org/wiki/Rapid_diagnostic_test",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "“Do I need antibiotics?” - discussing antibiotic use with patients",
+        "url": "https://www.youtube.com/watch?v=_M9oBkShSSE",
+        "from": "Royal College of General Practitioners",
+        "date": "2021-12-24"
+      }
+    ]
+  },
+  "antibiotics-3": {
+    "about": "A new antibiotic might be valuable precisely because it’s kept in reserve. A company paid by the dose could earn very little even if the drug were a major success.",
+    "origin": "In 2016 CARB-X began at Boston University to support work on new antibiotics and other products.[4] Its backers include governments and charitable foundations.[4]",
+    "agree": "We all benefit from knowing there’s another medicine to try if the usual one fails. Paying for that insurance together makes more sense than expecting a company to rely on selling lots of doses.",
+    "disagree": "Taxpayers could pay for years of research that goes nowhere or end up paying twice if the company charges a high price. I’d pay for useful medicines once they’re ready.",
+    "facts": "In 2025 the World Health Organization counted 90 potential antibacterial treatments in clinical development, down from 97 in 2023.[3] In 2026 the European Commission announced €30 million for work ranging from early research to clinical development.[2] The UK has also devised a way to pay a fixed yearly sum for certain antibiotics regardless of how much doctors use.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "UK 2024 to 2029 antimicrobial resistance national action plan: year 2 progress report",
+        "url": "https://www.gov.uk/government/publications/uk-5-year-action-plan-for-amr-year-2-progress-report/uk-2024-to-2029-antimicrobial-resistance-national-action-plan-year-2-progress-report",
+        "from": "UK Government",
+        "date": "2026-12-04"
+      },
+      {
+        "kind": "news",
+        "title": "Commission invests €30 million to strengthen the global response to antimicrobial resistance",
+        "url": "https://health.ec.europa.eu/latest-updates/commission-invests-eu30-million-strengthen-global-response-antimicrobial-resistance-2026-04-07_en",
+        "from": "European Commission",
+        "date": "2026-04-07"
+      },
+      {
+        "kind": "news",
+        "title": "WHO releases new reports on new tests and treatments in development for bacterial infections",
+        "url": "https://www.who.int/news/item/02-10-2025-who-releases-new-reports-on-new-tests-and-treatments-in-development-for-bacterial-infections",
+        "from": "World Health Organization",
+        "date": "2025-10-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "CARB-X",
+        "url": "https://en.wikipedia.org/wiki/CARB-X",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Drug companies aren’t making new antibiotics. Is there an economic cure?",
+        "url": "https://www.youtube.com/watch?v=YU5mPUF99BE",
+        "from": "PBS NewsHour",
+        "date": "2017-08-04"
+      }
+    ]
+  },
+  "antibiotics-4": {
+    "about": "Preventing an infection can spare someone a course of medicine. It can also protect them from an infection for which the usual medicine no longer works.[4]",
+    "origin": "In 2015 UN member countries adopted a goal of water and sanitation for all.[3] In 2026 delegates at the World Health Assembly singled out those services as part of the fight against drug resistance.[5]",
+    "agree": "Clean water protects people long before a doctor has to decide which medicine to try. A whole neighborhood gains every day, including people who can’t afford a visit to a clinic.",
+    "disagree": "Where homes already have clean water and toilets, extra money may do more good preventing infections in hospitals or helping doctors avoid unnecessary prescriptions.",
+    "facts": "A 2024 study estimated that universal access to good water, sanitation and hygiene services could prevent about 248,000 deaths a year linked to drug resistance in low- and middle-income countries.[1][2] It estimated about 337,000 for better infection control in health care alone.[1][2] Those are predictions from a model.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Preventing Infections From Happening in the First Place - One Health Trust",
+        "url": "https://onehealthtrust.org/publications/infographics/preventing-infections-from-happening-in-the-first-place/",
+        "from": "One Health Trust",
+        "date": "2024-09-30"
+      },
+      {
+        "kind": "study",
+        "title": "Burden of bacterial antimicrobial resistance in low-income and middle-income countries…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38797180/",
+        "from": "The Lancet",
+        "date": "2024-05-23"
+      },
+      {
+        "kind": "read",
+        "title": "Water and Sanitation",
+        "url": "https://sdgs.un.org/topics/water-and-sanitation",
+        "from": "United Nations"
+      },
+      {
+        "kind": "read",
+        "title": "How does community water and sanitation access impact AMR?",
+        "url": "https://www.lshtm.ac.uk/research/centres/amr/news/447081/how-does-community-water-and-sanitation-access-impact-amr",
+        "from": "Jackie Knee",
+        "date": "2025-01-23"
+      },
+      {
+        "kind": "news",
+        "title": "The World Health Assembly adopts updated Global Action Plan on Antimicrobial Resistance (2026–2036)",
+        "url": "https://www.who.int/news/item/25-05-2026-the-world-health-assembly-adopts-updated-global-action-plan-on-antimicrobial-resistance-%282026-2036%29",
+        "from": "World Health Organization",
+        "date": "2026-05-25"
+      },
+      {
+        "kind": "wiki",
+        "title": "WASH",
+        "url": "https://en.wikipedia.org/wiki/WASH",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Antimicrobial Resistance (AMR) threatens our health, food security, economies and planet.",
+        "url": "https://www.youtube.com/watch?v=Z2K55BvWUnY",
+        "from": "World Health Organization (WHO)",
+        "date": "2026-11-18"
+      }
+    ]
+  },
+  "antibiotics-5": {
+    "about": "A cold or the flu can make you feel sick enough to want a prescription. What matters for antibiotics is what’s causing the illness, even when the symptoms are severe.[1]",
+    "origin": "Alexander Fleming discovered penicillin in 1928.[4] Its success against bacterial infections helps explain the appeal of antibiotics when you feel ill.[4]",
+    "agree": "Asking a doctor to check what’s wrong makes sense. Asking for a particular medicine before you know whether it can help puts pressure on the doctor to prescribe it.",
+    "disagree": "When I ask about antibiotics, what I want to know is whether there’s a second infection that needs treating. I’d hate to miss something serious because it started like an ordinary cold.",
+    "facts": "Antibiotics don’t work against the viruses that cause colds and flu.[1] A 2025 Cochrane review found no evidence that antibiotics help with colds and found more side effects in adults who took them.[2] A separate bacterial infection can sometimes follow and may need antibiotics.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Healthy Habits: Antibiotic Do’s and Don’ts",
+        "url": "https://www.cdc.gov/antibiotic-use/about/",
+        "from": "CDC",
+        "date": "2026-12-16"
+      },
+      {
+        "kind": "study",
+        "title": "Antibiotics for the common cold, an infection of the upper respiratory tract",
+        "url": "https://www.cochrane.org/evidence/CD000247_antibiotics-common-cold-infection-upper-respiratory-tract",
+        "from": "Cochrane",
+        "date": "2025-11-24"
+      },
+      {
+        "kind": "read",
+        "title": "Manage Common Cold",
+        "url": "https://www.cdc.gov/common-cold/treatment/",
+        "from": "CDC",
+        "date": "2026-03-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Antibiotic",
+        "url": "https://en.wikipedia.org/wiki/Antibiotic",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Antibiotics: Know When and How to Use Them",
+        "url": "https://www.youtube.com/watch?v=ZE_1_3TRvIk",
+        "from": "U.S. Food and Drug Administration",
+        "date": "2024-11-18"
+      },
+      {
+        "kind": "post",
+        "title": "WHO advises against routine antibiotics for COVID",
+        "url": "https://bsky.app/profile/who.int/post/3lvnwk4ei6c2e",
+        "from": "WHO on Bluesky",
+        "date": "2025-08-05"
+      }
+    ]
+  },
+  "antibiotics-6": {
+    "about": "A prescription rule means someone with authority to prescribe has to decide whether the medicine is needed. That person could be a trained local health worker if the law allows it.",
+    "origin": "In November 2023 the World Health Organization held a meeting on whether to start a global campaign to end sales of antibiotics without a prescription.[1]",
+    "agree": "The wrong medicine can leave a serious illness untreated. I’d give more local health workers the training and authority to prescribe so people can get care close to home.",
+    "disagree": "For someone who would have to travel all day to see a doctor, a prescription rule might amount to a ban. The local pharmacist may be the only person they can afford to see.",
+    "facts": "A review published online in 2018 covered pharmacies in 24 countries.[3] All but one required prescriptions, yet across the studies pharmacies supplied antibiotics without one about 62% of the time.[3] In a Texas survey published in 2023, patients who saw doctor visits as expensive were more likely to say they intended to use antibiotics without a prescription.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Global campaign to phase out over-the-counter (OTC) antibiotic sales Consultation Report",
+        "url": "https://www.who.int/publications/m/item/global-campaign-to-phase-out-over-the-counter-%28otc%29-antibiotic-sales-consultation-report",
+        "from": "World Health Organization",
+        "date": "2023-12-21"
+      },
+      {
+        "kind": "study",
+        "title": "Antibiotic Use Without a Prescription: A Multisite Survey of Patient, Health System, and Encounter Characteristics",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37094252/",
+        "from": "Clinical Infectious Diseases",
+        "date": "2023-08-22"
+      },
+      {
+        "kind": "study",
+        "title": "Global access to antibiotics without prescription in community pharmacies: A systematic review and meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29981773/",
+        "from": "Journal of Infection",
+        "date": "2018-07-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Antimicrobial resistance",
+        "url": "https://en.wikipedia.org/wiki/Antimicrobial_resistance",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "antibiotics-7": {
+    "about": "A label about how often an animal received medicine tells you about the farm. Whether a particular cut of meat contains traces of that medicine is a separate question.",
+    "origin": "US producers can volunteer information about how they raised their animals, including claims that they used no antibiotics.[1] In 2024 the US Department of Agriculture updated its guidance on checking those claims.[1]",
+    "agree": "A warning would let me avoid supporting farms that routinely rely on antibiotics. It would also give farmers a reason to prevent illness by improving the conditions animals live in.",
+    "disagree": "A warning on a package sounds like a warning about eating the food. It could also punish a farmer for treating sick animals. I’d prefer a plain account of why the medicine was used.",
+    "facts": "A 2017 review found that limits on antibiotic use reduced resistance in farm animals.[3] In a US study reported in 2024, inspectors found antibiotic residues in 37 of 189 cattle intended for sale as raised without antibiotics.[1] The study checked whether the claim was accurate.[1] It didn’t measure whether a warning would change what shoppers buy.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Availability of FSIS Guideline on Substantiating Animal-Raising or Environment-Related Labeling Claims",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-09-10/html/2024-19696.htm",
+        "from": "US Department of Agriculture",
+        "date": "2024-09-10"
+      },
+      {
+        "kind": "news",
+        "title": "Research Shows ‘Raised without Antibiotics’ Label Claim in Beef Cattle Lacks Integrity",
+        "url": "https://gwtoday.gwu.edu/research-shows-raised-without-antibiotics-label-claim-beef-cattle-lacks-integrity",
+        "from": "George Washington University",
+        "date": "2022-04-07"
+      },
+      {
+        "kind": "news",
+        "title": "Stop using antibiotics in healthy animals to prevent the spread of antibiotic resistance",
+        "url": "https://www.who.int/news-room/detail/07-11-2017-stop-using-antibiotics-in-healthy-animals-to-prevent-the-spread-of-antibiotic-resistance",
+        "from": "World Health Organization",
+        "date": "2017-11-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Antibiotic use in livestock",
+        "url": "https://en.wikipedia.org/wiki/Antibiotic_use_in_livestock",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Antibiotic in antibiotic-free meat?",
+        "url": "https://www.youtube.com/watch?v=ndj7NqSZN8I",
+        "from": "Good Morning America",
+        "date": "2022-04-11"
+      }
+    ]
+  }
+}
