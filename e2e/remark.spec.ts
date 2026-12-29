@@ -139,9 +139,9 @@ test("whoever has to say yes at Bluesky first finds their words on the question�
   expect(bluesky.written.filter(({ did }) => did === me.did)).toEqual([])
 })
 
-test("where nobody can post from here, the button leads to Bluesky", async ({ page, context }) => {
+test("a comment starts in the list even when direct posting is off", async ({ page, context, bluesky, isMobile }) => {
   await postingOff(context)
-  await enter(context)
+  const me = await enter(context)
   await page.goto("/t/birth-rates?show=all")
   const [first] = firstOf(page)
   const [id] = (await idsOf(first)) as [string]
@@ -151,11 +151,28 @@ test("where nobody can post from here, the button leads to Bluesky", async ({ pa
     const opened: string[] = []
     Object.assign(window, { opened, open: (to: string) => void opened.push(String(to)) })
   })
-  await press(first.getByRole("button", { name: "Comment on Bluesky" }))
-  expect(await page.evaluate(() => (window as unknown as { opened: string[] }).opened)).toEqual([
-    `https://bsky.app/intent/compose?text=${encodeURIComponent(`${pageOf(id)}\n\n`)}`,
-  ])
-  await expect(field(page)).toHaveCount(0)
+  await press(comment(first))
+  await expect(field(first)).toBeFocused()
+  await expect(send(first)).toHaveCount(0)
+  await expect(first).toContainText("Direct posting is off. You can review your draft on Bluesky.")
+  const text = "I’ve been there too."
+  await field(first).fill(text)
+  const way = first.getByRole("link", { name: "Continue on Bluesky" })
+  await expect(way).toHaveAttribute(
+    "href",
+    `https://bsky.app/intent/compose?text=${encodeURIComponent(`${text}\n\n${pageOf(id)}`)}`,
+  )
+  await expect(way).toHaveAttribute("target", "_blank")
+  if (!isMobile) {
+    await page.keyboard.press("Escape")
+    await expect(field(page)).toHaveCount(0)
+    await page.keyboard.press("e")
+    await expect(field(first)).toBeFocused()
+    await expect(field(first)).toHaveValue(text)
+  }
+  await expect(page).toHaveURL("/t/birth-rates?show=all")
+  expect(await page.evaluate(() => (window as unknown as { opened: string[] }).opened)).toEqual([])
+  expect(bluesky.written.filter(({ did }) => did === me.did)).toEqual([])
 })
 
 test("E, a few words and ⌘ Enter are all it takes with a keyboard", async ({ page, context, bluesky, isMobile }) => {

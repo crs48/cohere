@@ -76,13 +76,14 @@ export function Privacy() {
             everywhere or delete everything. For a day we also keep a note of which posts you sent, without their words,
             so none goes out twice.
           </p>
-          <p>
-            What you send is a public post on Bluesky. It stays there after you delete your Cohere account. What you
-            haven’t sent yet stays in your browser.
-          </p>
+          <p>What you send is a public post on Bluesky. It stays there after you delete your Cohere account.</p>
         </Part>
       )}
       <Part title="What stays on my device?">
+        <p>
+          This tab saves drafts of posts and replies under questions. If you choose “Continue on Bluesky,” your draft
+          and the question link go with you.
+        </p>
         <p>
           A cookie lasting up to an hour helps complete sign-in. Two cookies keep you signed in for up to 400 days at a
           time. We renew them as you use Cohere.

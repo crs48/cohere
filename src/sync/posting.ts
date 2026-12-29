@@ -12,14 +12,13 @@ const ASKING_MS = 20_000
 const STOPPING_MS = 20_000
 
 /**
- * Whether posts can be written on Bluesky from here, for whoever looks at this page. The whole page goes by this one
- * answer: where it is "off", there is no field and no button that could fail.
+ * Whether posts can be sent from here. The field can open before we know, but the way to send depends on the answer.
  */
 export class Posting {
   readonly #engine: Engine
   /** "off" until the server has said otherwise, and again whenever it cannot be reached. */
   readonly now = new Signal<Standing>("off")
-  /** Whether that is what the server said. Until then nobody knows, and the page only behaves as if it were off. */
+  /** A missing or unfamiliar answer is different from the server switching posting off. */
   readonly known = new Signal(false)
   #latest = 0
 
@@ -33,13 +32,17 @@ export class Posting {
     const reply = await this.#engine.read<PostingState>("/api/posting", { forVisitors: true }).catch(() => null)
     if (mine !== this.#latest) return
     // A server that is newer than this page may know states that it does not.
-    this.now.set(reply && ALL.includes(reply.state) ? reply.state : "off")
-    this.known.set(reply !== null)
+    if (!reply || !ALL.includes(reply.state)) {
+      this.known.set(false)
+      this.now.set("off")
+      return
+    }
+    this.now.set(reply.state)
+    this.known.set(true)
   }
 
   /**
-   * What the page knew when it left for Bluesky, for the moment until the server has answered again. Whoever comes
-   * back from there left from a field, and finds it again at once that way.
+   * What the page knew when it left for Bluesky, until the server has answered again.
    */
   assume(state: Standing): void {
     if (!this.known.get()) this.now.set(state)

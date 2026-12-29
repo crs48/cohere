@@ -1,6 +1,4 @@
-import { posting } from "@/sync/client"
 import { focusOn, inSight } from "./answering"
-import { composerFor } from "./bluesky"
 import { cursor, lastInput } from "./cursor"
 import { drafts } from "./drafts"
 import { rearrange } from "./glide"
@@ -46,10 +44,6 @@ export function remark(id: string): void {
   }
   if (isRemarking(id)) {
     leaveRemark()
-    return
-  }
-  if (posting.now.get() === "off") {
-    window.open(composerFor(id, drafts.of(id)?.text), "_blank", "noopener,noreferrer")
     return
   }
   const on = cursor.id === null ? null : placeOf(cursor.id)

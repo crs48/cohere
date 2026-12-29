@@ -25,6 +25,7 @@ import { hasBackground } from "@/lib/peek"
 import { type Look, usePresence } from "@/lib/presence"
 import { Link, usePlace } from "@/lib/router"
 import { shareQuestion } from "@/lib/sharing"
+import { talkAbout } from "@/lib/talking"
 import { useTitle } from "@/lib/title"
 import { cn } from "@/lib/utils"
 import { store, useConnection, usePosts, useQuestion, useSubject, useView } from "@/sync/client"
@@ -134,7 +135,12 @@ function ToTalk({ id }: { id: string }) {
   const posts = usePosts(id)
   const text = posts > 0 ? plural(posts, "post") : "Talk about it"
   return (
-    <button type="button" className="to-talk" aria-label={text} onClick={() => goTo("talk")}>
+    <button
+      type="button"
+      className="to-talk"
+      aria-label={text}
+      onClick={() => (posts > 0 ? goTo("talk") : talkAbout(id))}
+    >
       <MessageCircle strokeWidth={1.75} aria-hidden />
       <span className="max-lg:hidden">{text}</span>
       <span className="lg:hidden">{posts > 0 && formatCount(posts)}</span>

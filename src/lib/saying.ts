@@ -1,13 +1,13 @@
-import { useState } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
 import { allowing } from "@/lib/allowing"
-import { composerFor, postOn } from "@/lib/bluesky"
+import { composerFor, postOn, textForBluesky } from "@/lib/bluesky"
 import { type Draft, drafts, newDraft, newKey } from "@/lib/drafts"
 import { roomFor } from "@/lib/letters"
 import { notify } from "@/lib/notice"
 import { asking } from "@/lib/signin"
 import type { Place } from "@/lib/talking"
 import { isUnknown, OFFLINE, troubleWith, withoutAnswer } from "@/lib/trouble"
-import { conversations, posting } from "@/sync/client"
+import { conversations, posting, usePostingOff } from "@/sync/client"
 import { HttpError } from "@/sync/engine"
 import { says } from "@/sync/written"
 import type { Post } from "../../shared/talk.ts"
@@ -15,6 +15,8 @@ import type { Post } from "../../shared/talk.ts"
 /** What somebody is writing in one field, and what becomes of it when they send it. */
 export interface Saying {
   text: string
+  /** The server has confirmed that this draft can only be finished on Bluesky. */
+  off: boolean
   write: (text: string) => void
   /** How many more letters fit. Below zero, so many have to go. */
   room: number
@@ -57,6 +59,14 @@ export function turnedOff({ question, parent }: Place): void {
  */
 export function useSaying(place: Place): Saying {
   const { question, parent } = place
+  const off = usePostingOff()
+  const here = useRef(false)
+  useLayoutEffect(() => {
+    here.current = true
+    return () => {
+      here.current = false
+    }
+  }, [])
   const [draft, setDraft] = useState<Draft>(() => drafts.of(question, parent) ?? newDraft())
   const [isBusy, setBusy] = useState(false)
   const [problem, setProblem] = useState("")
@@ -64,12 +74,28 @@ export function useSaying(place: Place): Saying {
     drafts.keep(question, parent, next)
     setDraft(next)
   }
-  const room = roomFor(draft.text)
+  // Only the handoff to Bluesky needs the link in the text. A post sent here carries a card.
+  const room = roomFor(off && parent === null ? textForBluesky(question, draft.text) : draft.text)
   const isFit = draft.text.trim() !== "" && room >= 0
 
   const send = async (): Promise<Post | null> => {
     if (isBusy || !isFit) return null
     setProblem("")
+    // The field is available immediately, even if the first check was slow or the connection failed.
+    if (!posting.known.get()) {
+      if (!navigator.onLine) {
+        setProblem(OFFLINE)
+        return null
+      }
+      setBusy(true)
+      await posting.look()
+      setBusy(false)
+      if (!here.current) return null
+      if (!posting.known.get()) {
+        setProblem("Couldn’t check posting permission. Try again.")
+        return null
+      }
+    }
     const standing = posting.now.get()
     if (standing === "sign-in") asking.set({ say: place })
     if (standing === "ask") allowing.set(place)
@@ -117,6 +143,7 @@ export function useSaying(place: Place): Saying {
   }
 
   return {
+    off,
     text: draft.text,
     write: (text) => {
       keep({ ...draft, text })

@@ -4,7 +4,7 @@ import { useSlidingPill } from "@/components/tabs"
 import { care, revisit } from "@/lib/caring"
 import { play } from "@/lib/motion"
 import { hasRemark, isRemarking, remark, remarking } from "@/lib/remark"
-import { usePosting, useView } from "@/sync/client"
+import { useView } from "@/sync/client"
 import type { Care } from "../../shared/protocol.ts"
 
 const CARES: Record<Care, string> = { "-1": "A little", 0: "Normal", 1: "A lot" }
@@ -75,16 +75,15 @@ export function Signs({ id }: { id: string }) {
 /** Opens a field right below the question. It is filled as long as something is written there, or once it has been sent. */
 function Comment({ id }: { id: string }) {
   const isOpen = useSyncExternalStore(remarking.watch, () => isRemarking(id))
-  const isOff = usePosting() === "off"
   const isFilled = hasRemark(id)
   return (
     <Sign
       name="remark"
-      label={isOff ? "Comment on Bluesky" : "Comment"}
-      tip={isOff ? "Comment on Bluesky" : "Add a comment"}
+      label="Comment"
+      tip="Add a comment"
       keys="E"
       state={isFilled}
-      expanded={isOff ? undefined : isOpen}
+      expanded={isOpen}
       onClick={() => remark(id)}
     >
       <Bubble filled={isFilled} />

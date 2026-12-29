@@ -259,6 +259,13 @@ export function usePosts(id: string): number {
 /** Whether posts can be written on Bluesky from here, and what it takes: see Posting. */
 export const usePosting = (): Standing => useSignal(posting.now)
 
+/** Only offer to finish elsewhere once the server has actually switched posting off. */
+export function usePostingOff(): boolean {
+  const state = usePosting()
+  const known = useSignal(posting.known)
+  return known && state === "off"
+}
+
 /** Draw this component again whenever something changes in the whole of a subject. */
 export const useSubject = (subject: Subject): number => useWatched(subject, () => store.revision(subject))
 

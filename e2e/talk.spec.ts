@@ -29,7 +29,7 @@ const talk = (page: Page): Locator => page.getByRole("region", { name: /on Blues
 const title = (page: Page): Locator => talk(page).getByRole("heading", { level: 2 })
 const post = (page: Page, text: string | RegExp): Locator => talk(page).getByRole("article").filter({ hasText: text })
 const threads = (page: Page): Locator => talk(page).locator(".thread")
-const begin = (page: Page): Locator => talk(page).getByRole("link", { name: "Talk about it on Bluesky" })
+const continueOnBluesky = (page: Page): Locator => talk(page).getByRole("link", { name: "Continue on Bluesky" })
 const message = (page: Page, text: string): Locator => page.getByRole("status").filter({ hasText: text })
 /** Where something is on Bluesky. */
 const profileOn = (did: string) => `https://bsky.app/profile/${did}`
@@ -169,6 +169,73 @@ const cutOff = (within: Locator): Promise<string[]> =>
       .map((each) => each.outerHTML.slice(0, 90)),
   )
 const tooWide = (page: Page): Promise<number> => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+
+test("Talk about it opens the field while Cohere is still checking posting permission", async ({
+  page,
+  context,
+  bluesky,
+}) => {
+  const id = "wildlife-1"
+  const me = await enter(context)
+  await allowPosting(me)
+  const begun = await beginnings(page)
+  const asked = await holdUp(page, /^\/api\/posting$/, 1_500)
+  const text = "Even in a small reserve."
+  await page.goto(`/q/${id}`)
+  await press(page.locator("#question").getByRole("button", { name: "Talk about it" }))
+  await expect(field(page)).toBeFocused()
+  await field(page).fill(text)
+  expect(await asked()).toContain("/api/posting")
+  await expect(continueOnBluesky(page)).toHaveCount(0)
+  await expect(field(page)).toHaveValue(text)
+  expect(await begun()).toEqual(["TEXTAREA"])
+  expect(saidBy(bluesky, me.did)).toEqual([])
+  await press(send(page))
+  await expect(post(page, text)).toBeVisible()
+  expect(saidBy(bluesky, me.did)).toEqual([text])
+})
+
+test("Post checks again after a failed permission lookup and keeps the draft through another failure", async ({
+  page,
+  context,
+  bluesky,
+}) => {
+  const id = "wildlife-16"
+  const me = await enter(context)
+  await allowPosting(me)
+  const begun = await beginnings(page)
+  // As in postingOff, answer where the page asks so it works even with a service worker on an iPhone.
+  await page.addInitScript(() => {
+    const { fetch } = window
+    window.fetch = async (to, init) => {
+      const { pathname } = new URL(to instanceof Request ? to.url : String(to), location.href)
+      if (pathname === "/api/posting") return new Response(null, { status: 503 })
+      return fetch(to, init)
+    }
+    window.addEventListener(
+      "restore-posting",
+      () => {
+        window.fetch = fetch
+      },
+      { once: true },
+    )
+  })
+  await page.goto(`/q/${id}`)
+  const text = "Where they can roam."
+  await field(page).fill(text)
+  await press(send(page))
+  await expect(problem(page, "Couldn’t check posting permission. Try again.")).toBeVisible()
+  await expect(field(page)).toHaveValue(text)
+  await expect(continueOnBluesky(page)).toHaveCount(0)
+  expect(await begun()).toEqual(["TEXTAREA"])
+  expect(saidBy(bluesky, me.did)).toEqual([])
+
+  await page.evaluate(() => window.dispatchEvent(new Event("restore-posting")))
+  await press(send(page))
+  await expect(post(page, text)).toBeVisible()
+  await expect(field(page)).toHaveValue("")
+  expect(saidBy(bluesky, me.did)).toEqual([text])
+})
 
 test("the first post takes a yes at Bluesky, and then it is on the page at once", async ({
   page,
@@ -852,10 +919,11 @@ test("where posting is switched off while somebody writes, they hear of it and t
   await press(send(page))
   const notice = message(page, "You can’t post from here right now.")
   await expect(notice).toBeVisible()
-  // The page is the one that it was before posts could be written here, and what they wrote goes along to Bluesky.
-  await expect(begin(page)).toBeFocused()
-  await expect(begin(page)).toHaveAttribute("href", composerFor(id, text))
-  await expect(talk(page).getByRole("textbox")).toHaveCount(0)
+  await expect(continueOnBluesky(page)).toHaveAttribute("href", composerFor(id, text))
+  await expect(send(page)).toHaveCount(0)
+  await expect(field(page)).toHaveValue(text)
+  await expect(field(page)).toBeFocused()
+  expect(await elsewhere()).toEqual([])
   await press(notice.getByRole("button", { name: "Write it on Bluesky" }))
   expect(await elsewhere()).toEqual([composerFor(id, text)])
   expect(writtenBy(bluesky, me.did)).toEqual([])
@@ -874,11 +942,12 @@ test("where posting is switched off before somebody has said yes, they hear of i
   await confirm(page, "Continue at Bluesky")
   const notice = message(page, "You can’t post from here right now.")
   await expect(notice).toBeVisible()
-  // What asked them has gone, and so has the field. The focus is on what there is instead.
   await expect(asks(page)).toHaveCount(0)
-  await expect(talk(page).getByRole("textbox")).toHaveCount(0)
-  await expect(begin(page)).toBeFocused()
-  await expect(begin(page)).toHaveAttribute("href", composerFor(id, text))
+  await expect(continueOnBluesky(page)).toHaveAttribute("href", composerFor(id, text))
+  await expect(send(page)).toHaveCount(0)
+  await expect(field(page)).toHaveValue(text)
+  await expect(field(page)).toBeFocused()
+  expect(await elsewhere()).toEqual([])
   await press(notice.getByRole("button", { name: "Write it on Bluesky" }))
   expect(await elsewhere()).toEqual([composerFor(id, text)])
 })
@@ -1741,22 +1810,23 @@ test.describe("where nobody can post from here", () => {
     for (const each of [page, visitor]) {
       await each.goto(`/q/${id}`)
       await expect(title(each)).toHaveText("On Bluesky")
-      await expect(talk(each)).toContainText(
-        "Nobody has yet. Your post shows up here, as long as you leave the link in it.",
-      )
+      await expect(talk(each)).toContainText("Direct posting is off. You can review your draft on Bluesky.")
+      await expect(field(each)).toBeVisible()
+      await expect(send(each)).toHaveCount(0)
+      await expect(continueOnBluesky(each)).toHaveAttribute("href", composerFor(id))
+      await expect(continueOnBluesky(each)).toHaveAttribute("target", "_blank")
+      await expect(continueOnBluesky(each)).toHaveAttribute("rel", "nofollow ugc noopener noreferrer")
     }
-    const words = `${pageOf(id)}\n\n`
-    await expect(begin(page)).toHaveAttribute(
-      "href",
-      `https://bsky.app/intent/compose?text=${encodeURIComponent(words)}`,
-    )
-    await expect(begin(page)).toHaveAttribute("target", "_blank")
-    await expect(begin(page)).toHaveAttribute("rel", "nofollow ugc noopener noreferrer")
-    // There is no field, and no button that could fail.
-    for (const each of [page, visitor]) {
-      await expect(talk(each).getByRole("textbox")).toHaveCount(0)
-      await expect(talk(each).getByRole("button")).toHaveCount(0)
-    }
+    const elsewhere = await opened(page)
+    // On Bluesky the link counts towards the limit. Posts sent here use a card.
+    await field(page).fill("x".repeat(300 - pageOf(id).length - 2))
+    await expect(counter(page)).toHaveText("0 characters left")
+    const draft = "One more thing. 🍃"
+    await field(page).fill(draft)
+    await page.keyboard.press("Control+Enter")
+    await expect(continueOnBluesky(page)).toHaveAttribute("href", composerFor(id, draft))
+    await expect(field(page)).toHaveValue(draft)
+    expect(await elsewhere()).toEqual([])
 
     // Nobody has to load the page again to see it, and nobody has to sign in.
     const bob = somebody({ name: "Bob Builder" })
@@ -1765,10 +1835,10 @@ test.describe("where nobody can post from here", () => {
       await expect(title(each)).toHaveText("1 post on Bluesky")
       await expect(post(each, "I have thought about this for years.")).toContainText("just now")
       // Whoever is here already does not need the way to here.
-      await expect(talk(each)).not.toContainText(new URL(words).host)
+      await expect(talk(each)).not.toContainText(new URL(pageOf(id)).host)
       await expect(talk(each)).not.toContainText("A question")
     }
-    await expect(talk(page)).toContainText("Your post shows up here, as long as you leave the link in it.")
+    await expect(field(page)).toHaveValue(draft)
     await expect(talk(page)).not.toContainText("Nobody has yet.")
     const theirs = post(page, "I have thought about this for years.")
     await expect(theirs.getByRole("link", { name: "Reply to Bob Builder on Bluesky" })).toHaveAttribute(
@@ -1821,7 +1891,8 @@ test.describe("where nobody can post from here", () => {
       postOn(within),
     )
     await expect(talk(page).getByRole("button", { name: /^Reply/ })).toHaveCount(0)
-    await expect(talk(page).getByRole("textbox")).toHaveCount(0)
+    await expect(answerFields(page)).toHaveCount(0)
+    await expect(field(page)).toBeVisible()
   })
 
   test("while Bluesky doesn’t answer it says so, and then it goes on by itself", async ({ page, bluesky }) => {
@@ -1830,7 +1901,7 @@ test.describe("where nobody can post from here", () => {
     try {
       somebody().say("Hello?", id)
       await page.goto(`/q/${id}`)
-      await expect(begin(page)).toBeVisible()
+      await expect(continueOnBluesky(page)).toBeVisible()
     } finally {
       bluesky.trouble = null
     }
@@ -1841,11 +1912,12 @@ test.describe("where nobody can post from here", () => {
     const id = "food-farming-2"
     await page.goto(`/q/${id}?posting=ready`)
     await expect(page).toHaveURL(`/q/${id}#talk`)
-    await expect(begin(page)).toBeFocused()
+    await expect(field(page)).toBeFocused()
     // Whatever it would have said, it would have said by now.
     await page.waitForTimeout(1_000)
     await expect(page.getByRole("status")).toHaveText("")
-    await expect(talk(page).getByRole("textbox")).toHaveCount(0)
+    await expect(send(page)).toHaveCount(0)
+    await expect(continueOnBluesky(page)).toHaveAttribute("href", composerFor(id))
   })
 
   test("the pages You and Privacy say nothing about it", async ({ page }) => {
@@ -1862,14 +1934,14 @@ test.describe("where nobody can post from here", () => {
   test.describe("with a keyboard", () => {
     test.skip(({ isMobile }) => isMobile, "phones have none")
 
-    test("T leads to the way to Bluesky, and from there back to the list", async ({ page }) => {
+    test("T opens the field even when direct posting is off, and Escape returns to the list", async ({ page }) => {
       await page.goto("/t/women-men")
       await rows(page).first().waitFor()
       const [, second] = (await idsOf(rows(page))) as [string, string]
       await page.keyboard.press("j")
       await page.keyboard.press("t")
       await expect(page).toHaveURL(`/q/${second}#talk`)
-      await expect(begin(page)).toBeFocused()
+      await expect(field(page)).toBeFocused()
       await page.keyboard.press("Escape")
       await expect(page).toHaveURL("/t/women-men")
       await expect(question(page, second)).toHaveAttribute("data-current")
@@ -1878,8 +1950,12 @@ test.describe("where nobody can post from here", () => {
       await page.keyboard.press("o")
       await expect(page).toHaveURL(`/q/${second}`)
       await page.keyboard.press("t")
-      await expect(begin(page)).toBeFocused()
-      await expect(begin(page)).toBeInViewport()
+      await expect(field(page)).toBeFocused()
+      await expect(field(page)).toBeInViewport()
+      await page.keyboard.type("I wonder whether")
+      await expect(continueOnBluesky(page)).toHaveAttribute("href", composerFor(second, "I wonder whether"))
+      await page.keyboard.press("Escape")
+      await expect(field(page)).not.toBeFocused()
 
       // The list of keys names it, and no keys for what is not there.
       await page.keyboard.press("?")
@@ -1892,16 +1968,19 @@ test.describe("where nobody can post from here", () => {
   test.describe("with a finger", () => {
     test.skip(({ isMobile }) => !isMobile, "this is for phones")
 
-    test("the sheet of a question that nobody has talked about leads to Bluesky", async ({ page }) => {
+    test("the sheet leads to the field even when direct posting is off", async ({ page }) => {
       await page.goto("/t/water")
       await still(page)
       const [, , third] = (await idsOf(rows(page))) as [string, string, string]
       await reach(question(page, third))
       await press(question(page, third).getByRole("button", { name: "Background" }))
-      const on = page.getByRole("dialog").getByRole("link", { name: /on Bluesky$/ })
-      await expect(on).toHaveText("Talk about it on Bluesky")
-      await expect(on).toHaveAttribute("href", composerFor(third))
-      await expect(on).toHaveAttribute("target", "_blank")
+      const on = page.getByRole("dialog").getByRole("link", { name: "Talk about it" })
+      await expect(on).toHaveAttribute("href", `/q/${third}#talk`)
+      await press(on)
+      await expect(page).toHaveURL(`/q/${third}#talk`)
+      await expect(field(page)).toBeFocused()
+      await expect(field(page)).toBeInViewport()
+      await expect(continueOnBluesky(page)).toHaveAttribute("href", composerFor(third))
     })
   })
 })

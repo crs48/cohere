@@ -64,8 +64,8 @@ test("a visitor can read everything, with a connection and without", async ({ pa
     await page.goto(`/q/${known}`)
     expect((await reply).status()).toBe(200)
     const talk = page.getByRole("region", { name: /on Bluesky$/i })
-    // Where people can post from here, there is a field for that, and the way to Bluesky is the link below it.
-    const way = talk.getByRole("link", { name: /^(Talk about it on Bluesky|Write it on Bluesky instead)$/ })
+    await expect(talk.getByRole("textbox", { name: "Say something about this question" })).toBeVisible()
+    const way = talk.getByRole("link", { name: /^(Continue on Bluesky|Write it on Bluesky instead)$/ })
     await expect(way).toHaveAttribute("href", /^https:\/\/bsky\.app\/intent\/compose\?text=/)
     await expect(talk).not.toContainText(/can’t be loaded right now|doesn’t answer right now/)
   })
