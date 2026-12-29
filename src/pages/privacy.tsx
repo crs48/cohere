@@ -65,11 +65,11 @@ export function Privacy() {
         </p>
       </Part>
       {canPost && (
-        <Part title="Posting from here">
+        <Part title="What happens if I post under a question?">
           <p>
-            Writing a post or a reply on Cohere takes a separate yes. Bluesky asks you for it the first time you send
-            one. It lets us create posts in your name when you send them from here. We can’t read your messages, and we
-            can’t change or delete a post.
+            Posting or replying under a question takes a separate yes, apart from the one for proposals. Bluesky asks
+            you for it the first time you send one. It lets us create posts in your name when you send them from here.
+            We can’t read your messages, and we can’t change or delete a post.
           </p>
           <p>
             We keep that permission encrypted on our server until you take it back under <YouLink />, sign out

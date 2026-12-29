@@ -41,7 +41,8 @@
   }
   /*
    * Lines lead from a post to everything that answers it. One goes down from its face, and at each answer it bends
-   * towards the face of that. The first and the last piece meet where one post ends and the next begins.
+   * towards the face of that. The first and the last piece meet where one post ends and the next begins. Only a thread
+   * that says so has them (`data-led`): the ones under Proposals have other steps.
    */
   .thread[data-led] > .post::before,
   .thread li[data-led] > .post::before {
@@ -53,8 +54,8 @@
     width: 1px;
     background: var(--thread);
   }
-  .thread ol > li::before,
-  .thread-more::before {
+  .thread[data-led] ol > li::before,
+  .thread[data-led] .thread-more::before {
     content: "";
     position: absolute;
     top: calc(var(--row) * -1);
@@ -65,8 +66,8 @@
     border-width: 0 0 1px 1px;
     border-bottom-left-radius: 0.5rem;
   }
-  .thread ol > li:not(:last-child)::after,
-  .thread > ol:not(:last-child) > li:last-child::after {
+  .thread[data-led] ol > li:not(:last-child)::after,
+  .thread[data-led] > ol:not(:last-child) > li:last-child::after {
     content: "";
     position: absolute;
     top: calc(var(--row) * -1);
@@ -478,8 +479,8 @@
    * letters, because the width of the screen says nothing about how large they are.
    */
   @container (max-width: 19.375rem) {
-    .thread ol,
-    .thread ol ol {
+    .thread[data-led] ol,
+    .thread[data-led] ol ol {
       margin-left: 0;
       padding-left: 0.75rem;
       border-left: 1px solid var(--thread);
@@ -488,12 +489,12 @@
       margin-left: 0.75rem;
     }
     .thread :is(li, .post, .thread-more, .replying)::before,
-    .thread .thread-more::before,
+    .thread[data-led] .thread-more::before,
     .thread[data-led] > .post::before,
     .thread li[data-led] > .post::before,
-    .thread ol > li::before,
-    .thread ol > li:not(:last-child)::after,
-    .thread > ol:not(:last-child) > li:last-child::after {
+    .thread[data-led] ol > li::before,
+    .thread[data-led] ol > li:not(:last-child)::after,
+    .thread[data-led] > ol:not(:last-child) > li:last-child::after {
       content: none;
     }
     .replying {

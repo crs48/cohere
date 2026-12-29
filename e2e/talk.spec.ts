@@ -1184,10 +1184,8 @@ test("on the page You they take their yes back, and the next post asks for it ag
 test("the page about privacy says what a yes to posting allows, and what is kept", async ({ page }) => {
   await page.goto("/privacy")
   const part = page.getByRole("main")
-  await expect(part).toContainText(
-    "Signing in gives us no permission to read your messages, post or change your account.",
-  )
-  await expect(part).toContainText("Writing a post or a reply on Cohere takes a separate yes.")
+  await expect(part).toContainText("It gives us no permission to post or read your messages.")
+  await expect(part).toContainText("Posting or replying under a question takes a separate yes")
   await expect(part).toContainText(
     "It lets us create posts in your name when you send them from here. We can’t read your messages, and we can’t " +
       "change or delete a post.",
@@ -1856,10 +1854,8 @@ test.describe("where nobody can post from here", () => {
     await expect(page.getByText("Move on after each answer")).toBeVisible()
     await expect(page.getByText("Posting on Bluesky")).toHaveCount(0)
     await page.goto("/privacy")
-    await expect(page.getByRole("main")).toContainText(
-      "Signing in gives us no permission to read your messages, post or change your account.",
-    )
-    await expect(page.getByRole("main")).not.toContainText("Posting from here")
+    await expect(page.getByRole("main")).toContainText("It gives us no permission to post or read your messages.")
+    await expect(page.getByRole("main")).not.toContainText("What happens if I post under a question?")
     await expect(page.getByRole("main")).not.toContainText("a separate yes")
   })
 

@@ -90,6 +90,8 @@ test("only a deliberate post sends the preview, and likes and replies are public
   await page.getByLabel(/^Reply to /).fill(reply)
   await press(posts(page).getByRole("button", { name: "Reply on Bluesky" }))
   await expect(posts(page).getByText(reply)).toBeVisible({ timeout: 12_000 })
+  // The words are in the field before they are a post.
+  await expect.poll(() => mine().length).toBe(2)
   expect(mine()[1]!.record.reply).toMatchObject({ parent: { uri: mine()[0]!.uri } })
   await press(page.getByRole("link", { name: "All proposals" }))
   await press(page.getByRole("link", { name: "Yours", exact: true }))
