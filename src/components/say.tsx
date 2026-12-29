@@ -1,10 +1,10 @@
 import { ArrowUpRight } from "lucide-react"
-import { type KeyboardEvent, type RefObject, useEffect, useId, useLayoutEffect, useRef } from "react"
+import { type KeyboardEvent, useEffect, useId, useLayoutEffect, useRef } from "react"
 import { Avatar } from "@/components/avatar"
 import { Out } from "@/components/out"
-import { ACT, ACTS, Counter, Field, goOnIn, LINE, Sends } from "@/components/say-field"
+import { ACT, ACTS, Counter, FINISH_ELSEWHERE, Field, goOnIn, LINE, PostAction, Sends } from "@/components/say-field"
 import { Button } from "@/components/ui/button"
-import { composerFor } from "@/lib/bluesky"
+import { composerFor, postOn } from "@/lib/bluesky"
 import { goToPosts } from "@/lib/conversing"
 import { type Spot, spotIn } from "@/lib/flight"
 import { isCalm } from "@/lib/motion"
@@ -18,19 +18,16 @@ import type { Post } from "../../shared/talk.ts"
 
 /**
  * Where somebody writes a post about a question. It becomes a post of theirs on Bluesky, and is on this page at once.
- * `handOver` says whether the focus was on what stood here before, and is told whether it is on this when it goes.
  */
 export function SayIt({
   id,
   isQuiet,
   me,
-  handOver,
   onDone,
 }: {
   id: string
   isQuiet: boolean
   me: Person | null
-  handOver: RefObject<boolean>
   /** The post is there. What it says stood in the field until then, at this place on the screen. */
   onDone: (post: Post, from: Spot | null) => void
 }) {
@@ -38,14 +35,8 @@ export function SayIt({
   const field = useRef<HTMLTextAreaElement>(null)
   const line = useId()
   useLayoutEffect(() => {
-    const { current } = field
-    const isWanted = takeWanted(id)
-    if (handOver.current || isWanted) goOnIn(current)
-    handOver.current = false
-    return () => {
-      handOver.current = document.activeElement === current
-    }
-  }, [id, handOver])
+    if (takeWanted(id)) goOnIn(field.current)
+  }, [id])
   const send = async () => {
     // Safari leaves the focus where it was when a button is pressed, and it belongs here for what comes next.
     field.current?.focus({ preventScroll: true })
@@ -66,25 +57,26 @@ export function SayIt({
         onDown={goToPosts}
       >
         <p id={line} className={LINE}>
-          {isQuiet
-            ? "Nobody has yet. It becomes a post of yours on Bluesky, with this question attached."
-            : "It becomes a post of yours on Bluesky, with this question attached."}
+          {saying.off
+            ? FINISH_ELSEWHERE
+            : isQuiet
+              ? "Nobody has yet. It becomes a post of yours on Bluesky, with this question attached."
+              : "It becomes a post of yours on Bluesky, with this question attached."}
         </p>
         <div className={ACTS}>
           <Counter saying={saying} className="mr-1" />
-          <Out
-            href={composerFor(id, saying.text)}
-            className="post-act say-away"
-            data-tip="Write it on Bluesky instead"
-            data-tip-above
-          >
-            <span className="sr-only">Write it on Bluesky instead</span>
-            <ArrowUpRight strokeWidth={1.75} aria-hidden />
-          </Out>
-          <Button size="lg" className={ACT} disabled={!saying.isFit || saying.isBusy} onClick={send}>
-            {saying.isBusy ? "Posting…" : "Post"}
-            {!saying.isBusy && <Sends />}
-          </Button>
+          {!saying.off && (
+            <Out
+              href={composerFor(id, saying.text)}
+              className="post-act say-away"
+              data-tip="Write it on Bluesky instead"
+              data-tip-above
+            >
+              <span className="sr-only">Write it on Bluesky instead</span>
+              <ArrowUpRight strokeWidth={1.75} aria-hidden />
+            </Out>
+          )}
+          <PostAction id={id} saying={saying} onSend={send} />
         </div>
       </Field>
     </div>
@@ -153,17 +145,25 @@ export function Reply({
         onEscape={leave}
       >
         <p id={line} className={LINE}>
-          It becomes a reply of yours on Bluesky.
+          {saying.off
+            ? "Direct posting is off. Copy your reply before opening Bluesky."
+            : "It becomes a reply of yours on Bluesky."}
         </p>
         <div className={ACTS}>
           <Counter saying={saying} className="mr-1" />
           <Button variant="ghost" size="lg" className={cn(ACT, "text-muted-foreground")} onClick={onLeave}>
             Cancel
           </Button>
-          <Button size="lg" className={ACT} disabled={!saying.isFit || saying.isBusy} onClick={send}>
-            {saying.isBusy ? "Posting…" : "Reply"}
-            {!saying.isBusy && <Sends />}
-          </Button>
+          {saying.off ? (
+            <Out href={postOn(to.uri)} className={cn(ACT, "post-act wrap-anywhere")}>
+              Open on Bluesky <ArrowUpRight aria-hidden />
+            </Out>
+          ) : (
+            <Button size="lg" className={ACT} disabled={!saying.isFit || saying.isBusy} onClick={send}>
+              {saying.isBusy ? "Posting…" : "Reply"}
+              {!saying.isBusy && <Sends />}
+            </Button>
+          )}
         </div>
       </Field>
     </div>

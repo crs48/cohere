@@ -203,7 +203,7 @@ test("whoever has not said yes at Bluesky is told to, and nothing is on the page
   // Asking where to go leads to Bluesky, and from there back to the page that they were on.
   const asked = await ann.posting.ask(`/q/${question}`)
   assert.ok("url" in asked && asked.url.startsWith(fake.url), JSON.stringify(asked))
-  // Without a connection nobody can tell, and the page offers what never fails.
+  // Without a connection the page cannot tell whether posting is available.
   ann.connect(offline)
   await ann.posting.look()
   assert.deepEqual([ann.posting.now.get(), ann.posting.known.get()], ["off", false])
@@ -216,6 +216,11 @@ test("who can post from here is asked of the server, and taking it back is heard
   assert.deepEqual([ann.posting.now.get(), ann.posting.known.get()], ["off", false])
   await ann.posting.look()
   assert.equal(ann.posting.now.get(), "ready")
+  // An unfamiliar reply leaves the page free to check again, even if posting used to work.
+  ann.connect(async () => Response.json({ state: "unrecognized" }))
+  await ann.posting.look()
+  assert.deepEqual([ann.posting.now.get(), ann.posting.known.get()], ["off", false])
+  ann.connect(online)
   await ann.posting.stop()
   assert.equal(ann.posting.now.get(), "ask")
   assert.deepEqual(await ann.write("Too late."), { problem: "ask" })
