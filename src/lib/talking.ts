@@ -43,7 +43,9 @@ export function talkAbout(question: string): void {
  * is new, so it shows them the place again, and the field takes the focus once it is there.
  */
 export function backTo(place: Place): void {
-  if (location.pathname !== `/q/${place.question}`) return
   wanted = place
-  navigate(`${location.pathname}${location.search}#talk`, { replace: true })
+  const isThere = location.pathname === `/q/${place.question}`
+  // From a list they go to the question's own page, since the list may not show it any more. The way back leads there.
+  if (isThere) navigate(`${location.pathname}${location.search}#talk`, { replace: true })
+  else navigate(`/q/${place.question}#talk`)
 }

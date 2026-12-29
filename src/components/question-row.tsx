@@ -5,6 +5,7 @@ import { useHasAround, WithYou } from "@/components/around"
 import { Signs } from "@/components/caring"
 import { Status } from "@/components/glyph"
 import { Tally } from "@/components/progress"
+import { Remark } from "@/components/remark"
 import { Unsure } from "@/components/sit-sign"
 import { SpicyMark } from "@/components/spicy"
 import { answer, meantBy, open } from "@/lib/answering"
@@ -52,7 +53,7 @@ export const QuestionRow = memo(function QuestionRow({ id, within = null }: { id
       navigate(`/q/${id}`)
       return
     }
-    if (target.closest(".answer, .sign")) return
+    if (target.closest(".answer, .sign, .remark")) return
     const down = byHand && pressed && event.currentTarget.contains(pressed.target) ? pressed : null
     // Whoever presses a button and slides off it has thought better of it.
     const hasSlid = down !== null && Math.hypot(event.clientX - down.x, event.clientY - down.y) > SLID
@@ -113,6 +114,7 @@ export const QuestionRow = memo(function QuestionRow({ id, within = null }: { id
           <Answers id={id} open={current} />
           <WithYou id={id} />
           {waiting ? current && <Unsure id={id} /> : <Signs id={id} />}
+          {!waiting && <Remark id={id} choice={choice} />}
         </div>
       </div>
     </li>

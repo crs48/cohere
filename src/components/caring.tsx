@@ -1,9 +1,10 @@
-import { type RefObject, useId, useLayoutEffect, useRef } from "react"
+import { type RefObject, useId, useLayoutEffect, useRef, useSyncExternalStore } from "react"
 import { AFTER_RESULT } from "@/components/around"
 import { useSlidingPill } from "@/components/tabs"
 import { care, revisit } from "@/lib/caring"
 import { play } from "@/lib/motion"
-import { useView } from "@/sync/client"
+import { hasRemark, isRemarking, remark, remarking } from "@/lib/remark"
+import { usePosting, useView } from "@/sync/client"
 import type { Care } from "../../shared/protocol.ts"
 
 const CARES: Record<Care, string> = { "-1": "A little", 0: "Normal", 1: "A lot" }
@@ -23,9 +24,15 @@ export const Bookmark = ({ filled }: { filled: boolean }) => (
   </svg>
 )
 
+const Bubble = ({ filled }: { filled: boolean }) => (
+  <svg viewBox="0 0 18 18" className="bubble" data-filled={filled || undefined} fill="none" aria-hidden>
+    <path d="M9 3c-3.6 0-6.5 2.4-6.5 5.5 0 1.7.9 3.2 2.3 4.2l-.6 2.6 3-1.45c.6.1 1.2.15 1.8.15 3.6 0 6.5-2.4 6.5-5.5S12.6 3 9 3Z" />
+  </svg>
+)
+
 /**
- * What else there is to say about a question in a list once you have answered it: how much you care, and that you
- * want to come back to it. There is room for that where nothing has to move for it, and whoever does not care for
+ * What else there is to say about a question in a list once you have answered it: how much you care, why you see it that
+ * way, and that you want to come back to it. There is room for that where nothing has to move for it, and whoever does not care for
  * it never has to touch it.
  */
 export function Signs({ id }: { id: string }) {
@@ -50,6 +57,7 @@ export function Signs({ id }: { id: string }) {
           <Bars care={much} />
         </Sign>
       )}
+      <Comment id={id} />
       <Sign
         name="revisit"
         label="Revisit later"
@@ -64,12 +72,33 @@ export function Signs({ id }: { id: string }) {
   )
 }
 
+/** Opens a field right below the question. It is filled as long as something is written there, or once it has been sent. */
+function Comment({ id }: { id: string }) {
+  const isOpen = useSyncExternalStore(remarking.watch, () => isRemarking(id))
+  const isOff = usePosting() === "off"
+  const isFilled = hasRemark(id)
+  return (
+    <Sign
+      name="remark"
+      label={isOff ? "Comment on Bluesky" : "Comment"}
+      tip={isOff ? "Comment on Bluesky" : "Add a comment"}
+      keys="E"
+      state={isFilled}
+      expanded={isOff ? undefined : isOpen}
+      onClick={() => remark(id)}
+    >
+      <Bubble filled={isFilled} />
+    </Sign>
+  )
+}
+
 function Sign({
   name,
   label,
   tip,
   keys,
   state,
+  expanded,
   onClick,
   children,
 }: {
@@ -78,6 +107,8 @@ function Sign({
   tip: string
   keys: string
   state: Care | boolean
+  /** Only for one that opens something, and whether that is open. */
+  expanded?: boolean | undefined
   onClick: () => void
   children: React.ReactNode
 }) {
@@ -96,7 +127,8 @@ function Sign({
       data-sign={name}
       data-set={(state !== 0 && state !== false) || undefined}
       aria-label={label}
-      aria-pressed={typeof state === "boolean" ? state : undefined}
+      aria-pressed={typeof state === "boolean" && name !== "remark" ? state : undefined}
+      aria-expanded={expanded}
       data-tip={tip}
       data-tip-above
       data-keys={keys}

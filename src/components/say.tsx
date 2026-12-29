@@ -1,47 +1,20 @@
 import { ArrowUpRight } from "lucide-react"
-import { type KeyboardEvent, type ReactNode, type RefObject, useEffect, useId, useLayoutEffect, useRef } from "react"
+import { type KeyboardEvent, type RefObject, useEffect, useId, useLayoutEffect, useRef } from "react"
 import { Avatar } from "@/components/avatar"
-import { Keys } from "@/components/kbd"
 import { Out } from "@/components/out"
+import { ACT, ACTS, Counter, Field, goOnIn, LINE, Sends } from "@/components/say-field"
 import { Button } from "@/components/ui/button"
 import { composerFor } from "@/lib/bluesky"
 import { goToPosts } from "@/lib/conversing"
 import { type Spot, spotIn } from "@/lib/flight"
-import { useGrowing } from "@/lib/growing"
-import { countOf } from "@/lib/letters"
 import { isCalm } from "@/lib/motion"
-import { say } from "@/lib/notice"
 import { holdOn, isHolding } from "@/lib/part"
 import { firstNameOf } from "@/lib/people"
-import { type Saying, useSaying } from "@/lib/saying"
+import { useSaying } from "@/lib/saying"
 import { takeWanted } from "@/lib/talking"
 import { cn } from "@/lib/utils"
 import type { Person } from "../../shared/protocol.ts"
 import type { Post } from "../../shared/talk.ts"
-
-/**
- * As high as the other buttons of the page, and with very large letters it can take more than one line. As long as
- * there is nothing to send, it does not ask for anything.
- */
-const ACT =
-  "h-auto min-h-11 max-w-full px-4 py-1.5 text-md whitespace-normal lg:min-h-7 lg:rounded-md lg:px-2.5 lg:py-0.5 lg:text-2sm disabled:bg-lens disabled:text-muted-foreground disabled:opacity-100"
-/** What becomes of what they write. It is right where they write it. */
-const LINE = "min-w-0 flex-[1_1_12rem] text-xs text-muted-foreground"
-const ACTS = "ml-auto flex max-w-full flex-wrap items-center justify-end gap-1 lg:gap-2"
-
-/** On the button that sends it, for whoever has a keyboard in front of them. */
-const Sends = () => (
-  <span aria-hidden className="say-keys max-lg:hidden pointer-coarse:hidden">
-    <Keys of={["⌘", "Enter"]} className="gap-0.5" />
-  </span>
-)
-
-/** Puts the cursor where somebody goes on writing: after what is there already. */
-function goOnIn(field: HTMLTextAreaElement | null): void {
-  if (!field) return
-  field.focus({ preventScroll: true })
-  field.setSelectionRange(field.value.length, field.value.length)
-}
 
 /**
  * Where somebody writes a post about a question. It becomes a post of theirs on Bluesky, and is on this page at once.
@@ -194,103 +167,5 @@ export function Reply({
         </div>
       </Field>
     </div>
-  )
-}
-
-/** The field itself, and what went wrong with what was written in it. */
-function Field({
-  field,
-  saying,
-  label,
-  placeholder,
-  describedBy,
-  className,
-  onSend,
-  onEscape,
-  onDown,
-  children,
-}: {
-  field: RefObject<HTMLTextAreaElement | null>
-  saying: Saying
-  label: string
-  placeholder: string
-  describedBy: string
-  className?: string
-  onSend: () => void
-  onEscape?: (event: KeyboardEvent) => void
-  /** The arrow that leads out of a field with nothing in it. Returns whether there was somewhere to go. */
-  onDown?: () => boolean
-  /** What becomes of it, and what sends it. */
-  children: ReactNode
-}) {
-  const id = useId()
-  const { text, room, isBusy, problem } = saying
-  useGrowing(field, text)
-  const press = (event: KeyboardEvent) => {
-    // A key that only picks one of the letters a keyboard offers is not meant for the page.
-    if (event.nativeEvent.isComposing) return
-    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
-      event.preventDefault()
-      onSend()
-    } else if (event.key === "Escape") onEscape?.(event)
-    else if (event.key === "ArrowDown" && text === "" && onDown?.()) event.preventDefault()
-  }
-  return (
-    <div className="min-w-0 flex-1">
-      <div className="composer say-box">
-        <textarea
-          ref={field}
-          className={className}
-          aria-label={label}
-          placeholder={placeholder}
-          rows={2}
-          // Enter makes a new line, so a phone's keyboard should not promise anything else.
-          enterKeyHint="enter"
-          value={text}
-          // Not disabled, because then the focus would be gone, and with it a phone's keyboard.
-          readOnly={isBusy}
-          onChange={(event) => saying.write(event.target.value)}
-          onKeyDown={press}
-          aria-describedby={`${describedBy} ${id}-count ${id}-problem`}
-          aria-invalid={room < 0 || undefined}
-        />
-        <div className="say-foot">{children}</div>
-      </div>
-      <p id={`${id}-problem`} role="alert" className="composer-problem">
-        {problem}
-      </p>
-      {/* What the counter says, for whoever reads the field's description. The one that people see is by the button. */}
-      <span id={`${id}-count`} hidden>
-        {wordsOf(room)}
-      </span>
-    </div>
-  )
-}
-
-/** How much room is left, in whole words. */
-function wordsOf(room: number): string {
-  const count = countOf(room)
-  return count ? `${count.count} ${count.count === 1 ? "character" : "characters"} ${count.says}` : ""
-}
-
-/** Says how much room is left once that is little, like the one for a question. Whoever listens hears it change. */
-function Counter({ saying: { room }, className }: { saying: Saying; className?: string }) {
-  const count = countOf(room)
-  const words = wordsOf(room)
-  const first = useRef(true)
-  useEffect(() => {
-    // Not what was there when the page came, only what their writing does to it.
-    if (!first.current && words) say(words)
-    first.current = false
-  }, [words])
-  if (!count) return null
-  return (
-    <p
-      className={cn("animate-in fade-in text-2sm text-muted-foreground data-wrong:text-destructive", className)}
-      data-wrong={room < 0 || undefined}
-    >
-      <span className="tabular-nums">{count.count}</span> <span className="sr-only">characters </span>
-      <span>{count.says}</span>
-    </p>
   )
 }

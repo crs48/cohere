@@ -10,6 +10,7 @@ import { goTo as goFurther } from "./part"
 import { listEnd, placeOf } from "./parts"
 import { toggle } from "./peek"
 import { openUp } from "./pull-out"
+import { remark } from "./remark"
 import { giveWay } from "./reveal"
 import { back, navigate } from "./router"
 import { sitting } from "./sitting"
@@ -24,6 +25,7 @@ export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string;
       { keys: [["S"]], does: "Pass" },
       { keys: [["D"]], does: "Disagree" },
       { keys: [["W"]], does: "Care a lot, or a little" },
+      { keys: [["E"]], does: "Add a comment" },
       { keys: [["R"]], does: "Revisit later" },
       { keys: [["I"]], does: "Background" },
       { keys: [["T"]], does: "Talk about it" },
@@ -173,6 +175,8 @@ function press(key: string, event: KeyboardEvent): boolean {
     }
     case "w":
       return sayMore(care)
+    case "e":
+      return sayMore(remark)
     case "r":
       return sayMore(revisit)
     case "i":

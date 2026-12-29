@@ -85,6 +85,11 @@ function begin({ touches, timeStamp: time }: TouchEvent): void {
     letGo(null)
     return
   }
+  // A finger in a field moves the cursor in it.
+  if ((target as Element).closest(".remark")) {
+    letGo(null)
+    return
+  }
   let row = (target as Element).closest<HTMLElement>(".question-row")
   // Whoever swipes again this soon means the next one.
   if (row && row === last?.row && time - last.time < BLIND && cursor.id) row = placeOf(cursor.id)

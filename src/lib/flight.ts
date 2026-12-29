@@ -1,4 +1,5 @@
 import { isCalm, play, still } from "./motion"
+import { depthOf } from "./parts"
 
 /** Where the first letter stands in a field, on the screen. */
 export interface Spot {
@@ -10,6 +11,18 @@ export function spotIn(field: HTMLTextAreaElement): Spot {
   const { left, top } = field.getBoundingClientRect()
   const { paddingLeft, paddingTop } = getComputedStyle(field)
   return { left: left + Number.parseFloat(paddingLeft), top: top + Number.parseFloat(paddingTop) - field.scrollTop }
+}
+
+/**
+ * Scrolls as far as it takes to have all of a post in view once everything has come to rest. The browser would go by
+ * where the post is right now, but the ones around it are still making room, and take it along.
+ */
+export function showWhereItLands(post: HTMLElement): void {
+  const { scrollMarginTop, scrollMarginBottom } = getComputedStyle(post)
+  const top = depthOf(post) - scrollY - Number.parseFloat(scrollMarginTop)
+  const bottom = depthOf(post) - scrollY + post.offsetHeight + Number.parseFloat(scrollMarginBottom) - innerHeight
+  const by = top < 0 ? top : Math.min(Math.max(0, bottom), top)
+  if (by !== 0) scrollBy({ top: by, behavior: isCalm() ? "auto" : "smooth" })
 }
 
 /**

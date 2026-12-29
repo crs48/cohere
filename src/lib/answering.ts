@@ -8,6 +8,7 @@ import { type Feel, play } from "./motion"
 import { say } from "./notice"
 import { percent, shares } from "./numbers"
 import { article, depthOf, listEnd, placeOf, tabs, toolbar } from "./parts"
+import { remarking } from "./remark"
 import { again, linger, placeAmong, press, SIDES, type Side, settledAlready, withCue } from "./reveal"
 import { autoAdvance } from "./settings"
 import { asking, type Waiting } from "./signin"
@@ -225,6 +226,7 @@ export function takeBack(id: string): void {
   firsts.delete(id)
   const change = () => {
     engine.takeBack(id)
+    if (remarking.get() === id) remarking.set(null)
     cursor.set(id)
   }
   const isByKeys = lastInput() === "keys"

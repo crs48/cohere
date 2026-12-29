@@ -57,7 +57,7 @@
     pointer-events: none;
     transition: opacity 250ms;
   }
-  .question-row:not([data-current], [data-pulled]):active:not(:has(.answer:active)) .card::before {
+  .question-row:not([data-current], [data-pulled]):active:not(:has(:is(.answer, .remark):active)) .card::before {
     opacity: 1;
     transition: opacity 60ms 70ms;
   }
@@ -491,7 +491,7 @@
     .question-list {
       --edge: 1.25rem;
       --icon: 1rem;
-      --signs: 2rem;
+      --signs: 3.375rem;
       --lens-radius: 0.5rem;
     }
     .question-row .face {
@@ -607,7 +607,7 @@
   /* A finger needs more room than a mouse, on a large screen as well. */
   @media (min-width: 64rem) and (pointer: coarse) {
     .question-list {
-      --signs: 3rem;
+      --signs: 5.25rem;
     }
     .question-row .face {
       min-height: 3.75rem;
@@ -872,6 +872,7 @@
     opacity: 1;
   }
   .bars,
+  .bubble,
   .bookmark {
     flex: none;
     width: var(--sign, 1.125rem);
@@ -882,7 +883,7 @@
   }
   /* The name of the topic makes room for them. */
   .question-row[data-answered] .meta {
-    padding-right: 4.375rem;
+    padding-right: 6.875rem;
   }
   /* One bar for a little. The others are still to be seen, or nobody would know that it is little. */
   .bars > rect {
@@ -891,13 +892,13 @@
   .bars[data-care="-1"] > rect + rect {
     opacity: 0.28;
   }
-  .bookmark > path {
+  :is(.bubble, .bookmark) > path {
     stroke: currentColor;
     stroke-width: 1.5;
     stroke-linejoin: round;
     transition: fill 150ms;
   }
-  .bookmark[data-filled] > path {
+  :is(.bubble, .bookmark)[data-filled] > path {
     fill: currentColor;
     transition: none;
   }
@@ -905,7 +906,7 @@
   @media (min-width: 64rem) {
     .question-row .signs {
       /* All of the room between a question and its result belongs to them. */
-      --wide: 1.75rem;
+      --wide: 1.625rem;
       --high: 2rem;
       --sign: 1rem;
       grid-area: 1 / 3;
@@ -945,6 +946,33 @@
     }
     .sign:hover::before {
       opacity: 1;
+    }
+  }
+}
+
+/* A comment of your own, right below the question and its result. Everything else stays where it is. */
+@layer components {
+  .remark {
+    grid-column: 1 / -1;
+    position: relative;
+    z-index: 1;
+    margin: 0.875rem 0 0.125rem;
+    cursor: auto;
+    touch-action: auto;
+  }
+  /* One line is enough to begin with. */
+  .remark .composer.say-box > textarea {
+    min-height: 2.75rem;
+  }
+  @media (min-width: 64rem) {
+    .question-row .remark {
+      grid-area: 3 / 2 / auto / -1;
+      margin: 0.5rem 0 0.375rem;
+    }
+  }
+  @media (min-width: 64rem) and (pointer: fine) {
+    .remark .composer.say-box > textarea {
+      min-height: 2.375rem;
     }
   }
 }

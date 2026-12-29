@@ -10,9 +10,8 @@ import { ago, useNow, when } from "@/lib/ago"
 import { threadOf, withAnswered } from "@/lib/answered"
 import { composerFor, postOn, profileOn, siteOf } from "@/lib/bluesky"
 import { drafts } from "@/lib/drafts"
-import { land, type Spot } from "@/lib/flight"
+import { land, type Spot, showWhereItLands } from "@/lib/flight"
 import { useMakingRoom } from "@/lib/making-room"
-import { isCalm } from "@/lib/motion"
 import { type Answer, nest } from "@/lib/nesting"
 import { notify } from "@/lib/notice"
 import { formatCount, plural } from "@/lib/numbers"
@@ -106,8 +105,7 @@ function Conversation({ id }: { id: string }) {
       // In a thread that is not shown here, it has no place. Then the post that it answers is the nearest thing.
       const post = place ?? find(to) ?? document.getElementById("talk")
       post?.focus({ preventScroll: true })
-      // This has to be before it sets off, or the page goes to where it is then and not to where it lands.
-      post?.scrollIntoView({ block: "nearest", behavior: isCalm() ? "auto" : "smooth" })
+      if (post) showWhereItLands(post)
     }
     if (place && from) land(place, from)
   })
