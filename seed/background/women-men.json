@@ -1,10 +1,236 @@
 {
+  "women-men-1": {
+    "about": "If someone needs a safe place to stay tonight, who makes sure a shelter has room? Treating violence against women as an emergency could mean putting a national team in charge of getting help where it is needed most.",
+    "origin": "In 2018, women marched in South Africa to demand a national summit on gender-based violence.[2] At the summit, survivors and government officials called the violence a national crisis.[2] In 2024, Australian campaigners held rallies and urged their government to declare a national emergency.[3]",
+    "agree": "A woman in danger may need help from police, a doctor and a shelter all on the same night. An emergency response could bring them together, move money quickly and make someone answer for delays that put lives at risk.",
+    "disagree": "An emergency response can end when public attention moves on. Shelters need to know they can keep staff for years. Steady funding and work in schools to prevent abuse may do more than a burst of urgent action.",
+    "facts": "In 2026 the World Health Organization reported that an estimated 31.6% of women worldwide had faced physical violence by a partner or sexual violence by anyone in their lifetime.[1] South Africa classified gender-based violence and femicide as a national disaster in 2025.[4] This gave it no extra powers or emergency funds.[4] In December 2026, police and prosecutors were reviewing dropped cases for a possible return to court.[5]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Violence against women",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/violence-against-women",
+        "from": "World Health Organization",
+        "date": "2026-06-18"
+      },
+      {
+        "kind": "law",
+        "title": "Declaration of the Presidential Summit Against Gender-Based Violence and Femicide",
+        "url": "https://www.gov.za/news/media-statements/declaration-presidential-summit-against-gender-based-violence-and-femicide-02",
+        "from": "South African Government",
+        "date": "2018-11-02"
+      },
+      {
+        "kind": "news",
+        "title": "Advocates demand violence against women be declared ‘national emergency’",
+        "url": "https://www.abc.net.au/news/2024-04-27/marches-against-violence-against-women-in-australia/103775840",
+        "from": "ABC News",
+        "date": "2024-04-27"
+      },
+      {
+        "kind": "news",
+        "title": "COGTA: GBVF’s classification as national disaster doesn’t grant govt access to emergency powers, funds",
+        "url": "https://www.ewn.co.za/cogta-gbvfs-classification-as-national-disaster-doesnt-grant-govt-access-to-emergency-powers-funds/",
+        "from": "Eyewitness News",
+        "date": "2025-11-21"
+      },
+      {
+        "kind": "law",
+        "title": "Minister Sindisiwe Chikunga: Progress Report on Four-Point Plan to end GBVF",
+        "url": "https://www.gov.za/news/speeches/minister-sindisiwe-chikunga-progress-report-four-point-plan-end-gbvf-28-dec-2026",
+        "from": "South African Government",
+        "date": "2026-12-28"
+      },
+      {
+        "kind": "video",
+        "title": "Dr Shaheda Omar on government’s GBVF emergency plan",
+        "url": "https://www.youtube.com/watch?v=IOeqN3f6gM4",
+        "from": "SABC News",
+        "date": "2026-10-03"
+      },
+      {
+        "kind": "read",
+        "title": "Find A Helpline",
+        "url": "https://findahelpline.com/",
+        "from": "Find A Helpline"
+      }
+    ]
+  },
+  "women-men-2": {
+    "about": "Here the comparison is between coworkers doing the same job. The overall pay gap compares men’s and women’s average hourly earnings across different jobs.[1] That gap alone can’t tell you if a coworker earns more for doing your job.",
+    "origin": "In 1888 Britain’s Trades Union Congress called for equal rates for men and women doing the same work.[1] In 1968 women who sewed car seat covers at Ford’s Dagenham factory went on strike over how their work was rated and paid.[4] The strike helped bring about Britain’s Equal Pay Act of 1970.[1]",
+    "agree": "If we do the same work equally well, why should either of us take home less for the same shift? A clear rate for the job makes it harder to hide favoritism behind a private deal.",
+    "disagree": "An experienced mechanic may spot a fault in minutes that takes a newcomer all day to find. Even in the same job, a higher rate can reward skill and give people a reason to stay.",
+    "facts": "The US Equal Pay Act of 1963 bans paying less for equal work because of sex but allows pay systems based on seniority or merit.[2] A 2022 study of 15 countries found pay gaps even within jobs at the same employer.[3] EU rules let workers ask for average pay by sex for the same work or work of equal value.[5] In December 2026 the European Commission warned seven countries that had yet to report putting the rules into law.[5]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "50 years of the Equal Pay Act",
+        "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-11481/",
+        "from": "House of Commons Library",
+        "date": "2020-05-28"
+      },
+      {
+        "kind": "law",
+        "title": "Equal Pay Act of 1963",
+        "url": "https://www.eeoc.gov/history/equal-pay-act-1963",
+        "from": "US EEOC",
+        "date": "1963-06-10"
+      },
+      {
+        "kind": "study",
+        "title": "Within-job gender pay inequality in 15 countries",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36424396/",
+        "from": "Nature Human Behaviour",
+        "date": "2022-11-24"
+      },
+      {
+        "kind": "wiki",
+        "title": "Ford sewing machinists strike of 1968",
+        "url": "https://en.wikipedia.org/wiki/Ford_sewing_machinists_strike_of_1968",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "December infringements package: key decisions",
+        "url": "https://malta.representation.ec.europa.eu/news/december-infringements-package-key-decisions-2026-12-16_en",
+        "from": "European Commission",
+        "date": "2026-12-16"
+      },
+      {
+        "kind": "video",
+        "title": "1968: Should Women Get EQUAL PAY? | 24 Hours | Voice of the People | BBC Archive",
+        "url": "https://www.youtube.com/watch?v=2NZ96QjTrZU",
+        "from": "BBC Archive",
+        "date": "2022-08-23"
+      },
+      {
+        "kind": "post",
+        "title": "The European Commission on the gaps in hourly pay and pensions",
+        "url": "https://bsky.app/profile/ec.europa.eu/post/3n2qajit2sk2v",
+        "from": "European Commission on Bluesky",
+        "date": "2026-11-20"
+      }
+    ]
+  },
+  "women-men-3": {
+    "about": "A free place in a classroom can still cost a family money. A girl may need bus fare and books, and someone else has to mind her little brother while she studies.",
+    "origin": "In 1848, Savitribai Phule and her husband opened a girls’ school in Pune, India.[2] People threw mud at her for teaching girls from castes usually denied an education.[2] In 2015, world leaders set a goal for every girl and boy to finish primary and secondary school free of charge by 2030.[3]",
+    "agree": "A girl should get to decide what to do with her life. Leaving school early to care for others can close the door on a job she wants before she is old enough to choose it.",
+    "disagree": "Where teachers are scarce and children still struggle to read, the first call on public money should be a good primary school for everyone. Older students could learn a trade through paid apprenticeships.",
+    "facts": "In 2024 an estimated 133 million girls and 140 million boys worldwide were out of school.[1] In 2026 UNESCO reported that girls worldwide had a lead over boys in finishing primary and secondary school close to the expected age.[1] The gap shrank or disappeared when those who finished later counted too.[1] In November 2026, UNICEF and UNESCO said Afghanistan’s ban had kept more than 2.6 million girls out of secondary school since 2021.[4]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Gender and education: What is the latest data and evidence?",
+        "url": "https://www.unesco.org/gem-report/en/articles/gender-and-education-what-latest-data-and-evidence",
+        "from": "UNESCO",
+        "date": "2026-10-09"
+      },
+      {
+        "kind": "read",
+        "title": "Remembering Savitribai Phule, the rebel reformer on her birth anniversary",
+        "url": "https://indianexpress.com/article/parenting/learning/teachers-day-savitribai-phule-rebel-reformer-5331148/",
+        "from": "The Indian Express",
+        "date": "2018-09-04"
+      },
+      {
+        "kind": "law",
+        "title": "Transforming our world: the 2030 Agenda for Sustainable Development",
+        "url": "https://sdgs.un.org/2030agenda",
+        "from": "United Nations",
+        "date": "2015-09-25"
+      },
+      {
+        "kind": "news",
+        "title": "More than half of primary school-age children in Afghanistan outside formal education, UNESCO and UNICEF warn",
+        "url": "https://www.unicef.org/afghanistan/press-releases/more-half-primary-school-age-children-afghanistan-outside-formal-education-unesco",
+        "from": "UNICEF",
+        "date": "2026-11-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Female education",
+        "url": "https://en.wikipedia.org/wiki/Female_education",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Afghanistan School Ban Steals Girls’ Futures",
+        "url": "https://www.youtube.com/watch?v=rpO-XXSpdWc",
+        "from": "UNICEF USA",
+        "date": "2026-08-21"
+      },
+      {
+        "kind": "post",
+        "title": "UNICEF Afghanistan on why getting children into school is only part of teaching them to read",
+        "url": "https://bsky.app/profile/afghanistan.unicef.org/post/3muzid5blvk2b",
+        "from": "UNICEF Afghanistan on Bluesky",
+        "date": "2026-09-08"
+      }
+    ]
+  },
+  "women-men-4": {
+    "about": "A walk home from a late shift can mean taking the long way around to stay on busy streets. A count of crimes misses the walks people avoid and the money they spend on rides instead.",
+    "origin": "After a series of murders, police advised women to stay off the streets after dark.[2] In 1977 women in Leeds and other English cities marched under the name Reclaim the Night.[3] They wanted to be free to walk the streets at night like anyone else.[3]",
+    "agree": "If a woman needs a ride or a friend to get home, her choice of jobs, classes and nights out depends on who can come along and what she can afford. The street belongs to her too.",
+    "disagree": "Fear can be a useful warning on a deserted street. A town should be judged on whether it prevents harm and offers a safe way home, even if that means a late bus. No town can promise to take away every fear.",
+    "facts": "In Gallup’s 2024 World Poll across 144 countries and territories, 67% of women said they felt safe walking alone at night and 32% felt unsafe.[1] In a 2026 study of Brazilian cities, people who rated street lighting poorly felt less safe walking alone at night, especially women.[4] Even where residents rated lighting as adequate, a gap between women and men remained.[4]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Global Women’s Health Shows Signs of Progress; Gaps Remain",
+        "url": "https://news.gallup.com/poll/702947/global-women-health-shows-signs-progress-gaps-remain.aspx",
+        "from": "Gallup",
+        "date": "2026-03-16"
+      },
+      {
+        "kind": "read",
+        "title": "“Reclaim the Night poster, 1986” [NMLH.1993.527.3]",
+        "url": "https://phm.org.uk/collections-display/?irn=45389",
+        "from": "People’s History Museum"
+      },
+      {
+        "kind": "wiki",
+        "title": "Reclaim the Night",
+        "url": "https://en.wikipedia.org/wiki/Reclaim_the_Night",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "The impact of public lighting quality on residents’ safety perceptions in Brazilian cities",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0264275126004865",
+        "from": "Cities",
+        "date": "2026-05-27"
+      },
+      {
+        "kind": "news",
+        "title": "Nationwide plans announced to design safer streets as 9 in 10 women report feeling unsafe walking at night",
+        "url": "https://www.activetravelengland.gov.uk/news/nationwide-plans-announced-design-safer-streets-9-10-women-report-feeling-unsafe-walking-night",
+        "from": "Active Travel England",
+        "date": "2026-03-25"
+      },
+      {
+        "kind": "video",
+        "title": "Male violence against women - The origin of ‘Reclaim the Night’ marches | BBC Sounds",
+        "url": "https://www.youtube.com/watch?v=HOTnH8cMuEQ",
+        "from": "BBC Sounds",
+        "date": "2021-10-25"
+      },
+      {
+        "kind": "read",
+        "title": "Find A Helpline",
+        "url": "https://findahelpline.com/",
+        "from": "Find A Helpline"
+      }
+    ]
+  },
   "women-men-5": {
-    "about": "An abortion ends a pregnancy, with medicine or a small procedure. Laws differ widely. Some countries allow it on request up to a certain week, some only for reasons such as danger to health, and some never.",
-    "origin": "Soviet Russia was the first modern state to allow abortion on request, in 1920.[1] Britain widened its law in 1967.[1] In the United States, the Supreme Court made it legal nationwide in 1973 and reversed that in 2022.[1]",
+    "about": "An abortion ends a pregnancy, with medicine or a medical procedure. Laws differ widely. Some countries allow it on request up to a certain week, some only for reasons such as danger to health, and some never.",
+    "origin": "In 1920, Soviet Russia allowed abortions in state hospitals.[1] Britain widened its law in 1967.[1] In 1973, the US Supreme Court recognized a right to abortion nationwide.[1] In 2022 it reversed that decision.[1]",
     "agree": "Pregnancy changes a woman’s body, health and whole life, so the decision should be hers and not the state’s. Where abortion is banned, some women turn to unsafe ways of ending a pregnancy.",
     "disagree": "Abortion ends a human life that has already begun and cannot speak for itself. The law should protect the weakest, and support for mothers and adoption are better answers to a hard situation.",
-    "facts": "A 2025 count by a group that campaigns for abortion rights found 77 countries that allow it on request and 21 that ban it entirely.[2] The World Health Organization says that limits do not lower the number of abortions, but make more of them unsafe.[5] In US states with bans, however, a 2025 study found about 1.7 percent more births than expected.[6] In a 2026 US survey, 60 percent wanted it legal in all or most cases, and 38 percent illegal.[4]",
+    "facts": "The World Health Organization reported in 2025 that countries with tight limits have a higher share of unsafe abortions.[5] A 2025 study of 14 US states with total bans or bans at six weeks found birth rates 1.7% above what researchers expected without the bans.[6] In a 2026 Pew survey, 60% of US adults wanted abortion legal in all or most cases and 38% wanted it illegal in all or most cases.[4]",
     "links": [
       {
         "kind": "wiki",
@@ -13,17 +239,17 @@
         "from": "Wikipedia"
       },
       {
-        "kind": "data",
-        "title": "World’s Abortion Laws",
+        "kind": "read",
+        "title": "World Abortion Laws",
         "url": "https://reproductiverights.org/maps/world-abortion-laws/",
-        "from": "Center for Reproductive Rights",
-        "date": "2025-05-22"
+        "from": "Center for Reproductive Rights"
       },
       {
         "kind": "read",
         "title": "The Ethics of Abortion",
         "url": "https://plato.stanford.edu/entries/abortion/",
-        "from": "Stanford Encyclopedia of Philosophy"
+        "from": "Stanford Encyclopedia of Philosophy",
+        "date": "2025-05-14"
       },
       {
         "kind": "data",
@@ -36,14 +262,15 @@
         "kind": "read",
         "title": "Abortion",
         "url": "https://www.who.int/news-room/fact-sheets/detail/abortion",
-        "from": "World Health Organization"
+        "from": "World Health Organization",
+        "date": "2025-12-08"
       },
       {
-        "kind": "news",
-        "title": "Two new studies provide broadest evidence to date of unequal impacts of abortion bans",
-        "url": "https://www.eurekalert.org/news-releases/1073653",
-        "from": "Johns Hopkins University",
-        "date": "2025-02-13"
+        "kind": "study",
+        "title": "US Abortion Bans and Fertility",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39946144/",
+        "from": "JAMA",
+        "date": "2025-04-15"
       },
       {
         "kind": "video",
@@ -55,11 +282,11 @@
     ]
   },
   "women-men-6": {
-    "about": "A quota is a share fixed by law. Most quotas for women in business cover the board, the group that oversees a company and picks its chief executive. Few reach the managers who run it from day to day.",
-    "origin": "Norway led the way. In late 2003 it passed a law that at least 40 percent of the board seats in public companies must go to each sex.[3] Companies that did not comply could be shut down.[5] Several other European countries followed.[5]",
-    "agree": "Boards long picked people from the same circles, so able women were passed over. A fixed share breaks that habit quickly, where goodwill alone has taken decades. It also gives younger women examples to follow.",
-    "disagree": "Jobs should go to the best person, whatever their sex. A quota can be unfair to individual men and leaves women suspected of being there only to fill a number. Owners should choose who runs their company.",
-    "facts": "Big listed companies in the European Union had until June 2026 to reach 40 percent of each sex among non-executive directors, or 33 percent of all directors.[2] By then women held about a third of board seats, but under 10 percent of chief executive jobs.[4] Since March 2026, France also sets 30 percent for senior executives.[7] A study in Norway found little gain for women below the board.[3] Studies disagree on whether the quota hurt firms.[5][6]",
+    "about": "A board oversees a company, while senior managers run it day to day. A quota can apply to either group. In France, a 2021 law set a target of at least 30% of each sex among senior managers at some large companies from March 2026.[7]",
+    "origin": "In 2003, Norway passed a law reserving at least 40% of board seats for each sex in public limited companies.[3] Firms that refused could be shut down.[5] Several European countries followed Norway’s lead but set lighter penalties.[5]",
+    "agree": "When boards hire from the same circles, they can miss capable women. A fixed share gives them a reason to look further, and women in senior roles can show younger colleagues a path to the top.",
+    "disagree": "If a board picks one of two equally qualified candidates because of sex, the other loses a fair chance at the job. A quota can also leave women having to prove they earned their place.",
+    "facts": "The EU set a June 2026 target for large listed firms of 40% of each sex among nonexecutive directors or 33% on the whole board.[2] Firms below target must use clear, fair selection rules.[2] Figures reported in June for the EU’s largest listed firms put women at about a third of board members and under 10% of CEOs.[4] In Norway, the board pay gap shrank after quotas, with no clear gains for other women at those firms.[3]",
     "links": [
       {
         "kind": "wiki",
@@ -75,10 +302,10 @@
       },
       {
         "kind": "study",
-        "title": "Breaking the Glass Ceiling? The Effect of Board Quotas on Female Labor Market Outcomes in Norway",
-        "url": "https://www.nber.org/papers/w20256",
-        "from": "NBER",
-        "date": "2014-06"
+        "title": "Breaking the Glass Ceiling? The Effect of Board Quotas on Female Labour Market Outcomes in Norway",
+        "url": "https://ideas.repec.org/a/oup/restud/v86y2019i1p191-239..html",
+        "from": "The Review of Economic Studies",
+        "date": "2019-01"
       },
       {
         "kind": "opinion",
@@ -99,7 +326,7 @@
         "title": "The Changing of the Boards: The Impact on Firm Valuation of Mandated Female Board Representation",
         "url": "https://gap.hks.harvard.edu/changing-boards-impact-firm-valuation-mandated-female-board-representation",
         "from": "Harvard Kennedy School",
-        "date": "2012"
+        "date": "2012-01-06"
       },
       {
         "kind": "read",
@@ -111,11 +338,11 @@
     ]
   },
   "women-men-7": {
-    "about": "The pay gap compares what all women and all men earn on average. It is not the same as unequal pay for the same job. Part of it comes from different fields, hours and time off for children. The question is why those differ.",
-    "origin": "Economists such as Jacob Mincer and Gary Becker made “human capital” a common idea from 1958 on.[7] It says that pay depends partly on what people invest in their skills.[7] Others answer that bias and custom shape both pay and choices.",
-    "agree": "Men more often choose better paid fields, longer hours and less flexible jobs, and fewer cut back when children come. Compare people with the same job, hours and experience, and much of the gap is gone.",
-    "disagree": "Choices are not made freely when mothers are expected to stay home and women are steered away from some fields. Work done mostly by women is often paid less, and bias can decide who gets promoted.",
-    "facts": "Worldwide, women earn about 20 percent less than men, the UN said in 2026.[6] In a 2015 study, field and occupation explained half of the US gap and left 38 percent unexplained.[5] Nobel winner Claudia Goldin found that most of it is within the same occupations and largely starts with the first child.[2] For bus and train drivers under equal rules, a 2022 study traced the gap to overtime and unpaid leave.[4] How free such choices are is disputed.",
+    "about": "The pay gap compares what men and women earn on average.[6] Even when the hourly rate is the same, working overtime or taking unpaid leave can change a paycheck.[4] The hard part is knowing how freely people choose their hours and jobs.",
+    "origin": "In 1958, Jacob Mincer wrote about how investing in your skills affects your earnings.[7] Gary Becker’s 1964 book Human Capital helped spread the idea.[7] One question it leaves open is who gets the chance to learn those skills.",
+    "agree": "A parent may value a predictable shift more than the extra pay for working late. If more women take that option, men can earn more on average even when everyone gets the same rate for the same work.",
+    "disagree": "When employers steer women away from higher paying jobs or expect mothers to put family first, they help shape those choices. Even with the same experience, bias can decide who gets promoted.",
+    "facts": "In 2026 the International Labour Organization put women’s average earnings worldwide about 18% below men’s.[6] A US study linked about half the 2010 gap to industry and occupation and left 38% unexplained.[5] Claudia Goldin found most of the gap within occupations, opening largely after the first child.[2] A 2022 study of transit workers under the same pay rules traced their gap to overtime and unpaid leave.[4]",
     "links": [
       {
         "kind": "wiki",
@@ -125,9 +352,9 @@
       },
       {
         "kind": "read",
-        "title": "Press release: The Prize in Economic Sciences 2023",
-        "url": "https://www.nobelprize.org/prizes/economic-sciences/2023/press-release/",
-        "from": "The Nobel Prize",
+        "title": "The Prize in Economic Sciences 2023",
+        "url": "https://www.nobelprize.org/uploads/2023/10/press-economicsciencesprize2023.pdf",
+        "from": "Royal Swedish Academy of Sciences",
         "date": "2023-10-09"
       },
       {
@@ -142,21 +369,21 @@
         "title": "Why Do Women Earn Less than Men? Evidence from Bus and Train Operators",
         "url": "https://ideas.repec.org/a/ucp/jlabec/doi10.1086-715835.html",
         "from": "Journal of Labor Economics",
-        "date": "2022"
+        "date": "2022-02-23"
       },
       {
-        "kind": "read",
-        "title": "Is the gender pay gap really the result of discrimination?",
-        "url": "https://www.weforum.org/stories/economic-growth/is-the-gender-pay-gap-really-the-result-of-discrimination/",
-        "from": "World Economic Forum",
-        "date": "2016-07-01"
+        "kind": "study",
+        "title": "The Gender Wage Gap: Extent, Trends, and Explanations",
+        "url": "https://docs.iza.org/dp9656.pdf",
+        "from": "Institute for the Study of Labor",
+        "date": "2016-01"
       },
       {
-        "kind": "opinion",
-        "title": "Op-ed: The cost of motherhood and the gender pay gap",
-        "url": "https://www.unwomen.org/en/news-stories/op-ed/2026/03/op-ed-the-cost-of-motherhood-and-the-gender-pay-gap",
-        "from": "UN Women",
-        "date": "2026-03"
+        "kind": "news",
+        "title": "The gender pay gap narrows by just two percentage points in a decade",
+        "url": "https://www.ilo.org/resource/news/gender-pay-gap-narrows-just-two-percentage-points-decade",
+        "from": "International Labour Organization",
+        "date": "2026-09-21"
       },
       {
         "kind": "wiki",
@@ -167,11 +394,11 @@
     ]
   },
   "women-men-8": {
-    "about": "Nearly everybody agrees that a newborn has a right to life. People differ on when that right begins: at conception, at some point in the pregnancy, or at birth. The answer matters for abortion, and also for fertility treatment.",
-    "origin": "Aristotle thought that the human soul develops step by step before birth.[1] The Catholic Church teaches that life must be fully protected from conception.[1] In 1983, Irish voters put an equal right to life for the unborn into their constitution.[5] In 2018 they voted to take it out again.[5]",
+    "about": "Nearly everybody agrees that a newborn has a right to life. People differ on whether that right begins at conception, later in pregnancy or at birth. The answer matters for abortion and for fertility treatment.",
+    "origin": "Aristotle thought that the soul developed in stages before birth.[1] The Catholic Church places the start of a person’s life at fertilization.[1] In 1983, Irish voters gave the unborn and the mother equal rights to life in the constitution.[5] In 2018, they repealed that amendment.[5]",
     "agree": "A new human being begins at conception and grows without a break from then on. Size, age or needing somebody else’s body does not make a life worth less. Human rights belong to every human being.",
     "disagree": "An early embryo cannot feel, think or live on its own, so it is not yet a person in the full sense. Even if it has some rights, nobody else’s right to life includes the use of another person’s body.",
-    "facts": "Biology can describe how an embryo grows, but not settle what rights it has. The American Convention on Human Rights of 1969 protects life “in general, from the moment of conception”.[4] Its court ruled in 2012 that an embryo is not a person under it, and that protection grows step by step.[4] Europe’s human rights court left the question open in 2004.[6] Alabama’s top court ruled in 2024 that frozen embryos count as children under a state law.[2]",
+    "facts": "In 2004, Europe’s human rights court left open when the right to life begins.[6] In 2012, the Inter-American Court of Human Rights held that an embryo was not a person under the treaty’s right to life clause and that protection grew in stages.[4] In 2024, Alabama’s top court counted frozen embryos as children in wrongful death cases.[2] The state then shielded doctors from liability for embryo loss during in vitro fertilization.[2]",
     "links": [
       {
         "kind": "wiki",
@@ -181,29 +408,30 @@
       },
       {
         "kind": "news",
-        "title": "Alabama Supreme Court rules frozen embryos are ‘children’ under state law",
-        "url": "https://www.npr.org/2024/02/20/1232815486/alabama-supreme-court-frozen-embryos",
-        "from": "NPR",
-        "date": "2024-02-20"
+        "title": "Alabama governor signs legislation protecting IVF providers from legal liability into law",
+        "url": "https://www.13abc.com/2024/03/06/alabama-lawmakers-advance-legislation-protect-ivf-providers-after-frozen-embryo-ruling/",
+        "from": "Associated Press",
+        "date": "2024-03-06"
       },
       {
         "kind": "read",
         "title": "The Ethics of Abortion",
         "url": "https://plato.stanford.edu/entries/abortion/",
-        "from": "Stanford Encyclopedia of Philosophy"
+        "from": "Stanford Encyclopedia of Philosophy",
+        "date": "2025-05-14"
       },
       {
         "kind": "law",
         "title": "Case of Artavia Murillo et al. (“In Vitro Fertilization”) v. Costa Rica",
-        "url": "https://www.corteidh.or.cr/docs/casos/articulos/seriec_257_ing.pdf",
+        "url": "https://www.globalhealthrights.org/wp-content/uploads/2016/03/Artavia-Murillo-v.-Costa-Rica-1.pdf",
         "from": "Inter-American Court of Human Rights",
         "date": "2012-11-28"
       },
       {
-        "kind": "read",
-        "title": "Eighth Amendment Repealed",
-        "url": "https://www.rte.ie/archives/2023/0509/1382596-eighth-amendment-repealed",
-        "from": "RTÉ Archives"
+        "kind": "law",
+        "title": "Referendums",
+        "url": "https://www.electoralcommission.ie/referendums/",
+        "from": "Electoral Commission of Ireland"
       },
       {
         "kind": "wiki",
@@ -212,20 +440,20 @@
         "from": "Wikipedia"
       },
       {
-        "kind": "video",
-        "title": "The role of fetal personhood in the anti-abortion movement and legislation",
-        "url": "https://www.youtube.com/watch?v=zz9LsfZHAPk",
-        "from": "PBS NewsHour",
-        "date": "2024-03-10"
+        "kind": "news",
+        "title": "IVF Patients, Doctors Navigate Fetal Personhood Laws’ Unknowns",
+        "url": "https://kffhealthnews.org/courts/ivf-fertility-abortion-bans-fetal-personhood-laws-dobbs-roe-v-wade/",
+        "from": "KFF Health News",
+        "date": "2026-11-04"
       }
     ]
   },
   "women-men-9": {
     "about": "The question is whether nature makes women and men fit for different tasks, such as caring for children or leading, or whether upbringing and custom do. Averages for a group also say little about any one person.",
-    "origin": "The idea is ancient. Aristotle described the home and the city as two separate spheres.[1] It took its modern form in the Industrial Revolution, when men went out to work for wages and women did unpaid work at home.[1]",
+    "origin": "In ancient Greece, Aristotle drew a line between life at home and life in the city.[1] During the Industrial Revolution, an ideal took hold in Europe and North America that men should earn wages and women should do unpaid work at home.[1]",
     "agree": "Women bear and nurse children, and men are stronger on average. Many differences in interests show up all over the world. Roles that fit those differences can suit people well, and different does not mean less.",
     "disagree": "People within each sex differ so much that talent and wishes matter more than sex. Roles have changed fast when laws and schools changed, which nature cannot explain. Calling them natural has kept many people out.",
-    "facts": "In a study of 42 countries, women on average preferred working with people and men working with things.[3] A 2005 review of 46 earlier analyses found the sexes alike on most psychological traits, but not all.[4] Personality gaps tend to be larger in more equal countries.[5] Researchers still disagree on how much is biology and how much is upbringing. In a 2026 survey in 29 countries, 17 percent said women should do most of the childcare.[6]",
+    "facts": "A 2005 review found men and women alike on most psychological traits.[4] In a 2022 study of 42 countries, women showed a stronger preference than men for working with people over things.[3] Neither finding separates nature from upbringing. In a 2026 Ipsos survey across 29 countries, an average of 51% thought women had a natural advantage in caring for children, 21% disagreed and 24% were neutral.[6]",
     "links": [
       {
         "kind": "wiki",
@@ -235,31 +463,24 @@
       },
       {
         "kind": "data",
-        "title": "How Americans see differences between men and women",
+        "title": "5. How Americans see differences between men and women",
         "url": "https://www.pewresearch.org/social-trends/2024/10/17/how-americans-see-differences-between-men-and-women/",
         "from": "Pew Research Center",
         "date": "2024-10-17"
       },
       {
-        "kind": "news",
-        "title": "Women like working with people, men like working with things, all across the world",
-        "url": "https://psypost.org/women-like-working-with-people-men-like-working-with-things-all-across-the-world",
-        "from": "PsyPost",
-        "date": "2022-12-11"
+        "kind": "study",
+        "title": "Are Gender Differences in Vocational Interests Universal?: Moderating Effects of Cultural Dimensions",
+        "url": "https://ifp.nyu.edu/2022/journal-article-abstracts/s11199-022-01318-w/",
+        "from": "Sex Roles",
+        "date": "2022-08-19"
       },
       {
         "kind": "study",
-        "title": "The Gender Similarities Hypothesis",
-        "url": "https://digitalcommons.usu.edu/advance/142",
+        "title": "The gender similarities hypothesis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16173891/",
         "from": "American Psychologist",
-        "date": "2005"
-      },
-      {
-        "kind": "study",
-        "title": "Linking gender differences with gender equality: A systematic-narrative literature review",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9978710",
-        "from": "Frontiers in Psychology",
-        "date": "2023-02"
+        "date": "2005-09"
       },
       {
         "kind": "news",
@@ -267,6 +488,13 @@
         "url": "https://www.kcl.ac.uk/news/almost-a-third-of-gen-z-men-agree-a-wife-should-obey-her-husband",
         "from": "King’s College London",
         "date": "2026-03-05"
+      },
+      {
+        "kind": "data",
+        "title": "International Women’s Day 2026",
+        "url": "https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-03/Womens-Day_1.pdf",
+        "from": "Ipsos",
+        "date": "2026-03"
       },
       {
         "kind": "video",

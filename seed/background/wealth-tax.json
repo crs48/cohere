@@ -1,10 +1,10 @@
 {
   "wealth-tax-2": {
-    "about": "A limit would be a cap on what one person may own, however the money was made. A wealth tax is milder: it takes a share, but sets no ceiling. Those who want a cap differ on whether it should be a law or a personal choice.",
-    "origin": "Ingrid Robeyns, a philosopher in the Netherlands, calls the idea limitarianism.[1] In 2024, she suggested a cap of about 10 million euros for a country like hers.[2] In 1974, the American philosopher Robert Nozick argued that a fortune is just if it comes from fair and free exchange.[3]",
+    "about": "A cap sets a ceiling on what you can own, however you got it. A wealth tax takes a share but lets you keep building a fortune. A limit could be a rule you set for yourself or one written into law.",
+    "origin": "In 1974, Robert Nozick argued that what matters is how property was acquired and passed on.[3] The philosopher Ingrid Robeyns argues for a ceiling, an idea called limitarianism.[1] In 2024, she put it at about 10 million euros for a country like the Netherlands.[2]",
     "agree": "Huge fortunes can buy influence over politics and the media, so a few people count for more than everybody else. Beyond a certain point, more money adds little to one life, but it could do a lot for many others.",
     "disagree": "If people freely pay for what you make, the money is yours, however much it is. A cap could drive away founders and investors, and any line would be arbitrary. Bad influence on politics can be tackled directly.",
-    "facts": "In a study of 20 countries published in 2025, most people did not find it morally wrong to have too much money.[4] Views were stricter in Switzerland and Ireland than in Peru or Mexico.[4] In November 2026, a little over half of voters in California rejected a one-time 5% tax on billionaires’ wealth.[5] Oxfam, which campaigns against inequality, put the wealth of all billionaires at a record $18.3 trillion in 2025.[6]",
+    "facts": "A survey in 20 countries published in PNAS Nexus in 2025 asked how wrong it was to have too much money.[4] Average disapproval was at most moderate, but stronger in Switzerland and Ireland than in Peru and Mexico.[4] In November 2026, California voters rejected a one-time 5% tax on billionaires’ wealth.[5] Oxfam, which campaigns against inequality, put global billionaire wealth at a record $18.3 trillion in 2025.[6]",
     "links": [
       {
         "kind": "wiki",
@@ -26,41 +26,41 @@
         "from": "Wikipedia"
       },
       {
-        "kind": "read",
-        "title": "What people really think about ultra-wealthy billionaires",
-        "url": "https://dornsife.usc.edu/news/stories/what-drives-judgment-of-ultra-wealthy-billionaires/",
-        "from": "USC Dornsife",
-        "date": "2025-08-14"
+        "kind": "study",
+        "title": "The immorality of too much money",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199241/",
+        "from": "PNAS Nexus",
+        "date": "2025-06-24"
       },
       {
         "kind": "news",
-        "title": "Billionaires spent $378 million to kill California’s wealth tax. It worked",
+        "title": "California voters reject Prop. 40 billionaire tax",
         "url": "https://calmatters.org/politics/elections/2026/11/prop-40-billionaire-tax-defeated/",
         "from": "CalMatters",
-        "date": "2026-11-10"
+        "date": "2026-11-09"
       },
       {
         "kind": "read",
-        "title": "Billionaire wealth jumps three times faster in 2025 to highest peak ever",
+        "title": "Billionaire wealth jumps three times faster in 2025 to highest peak ever, sparking dangerous political inequality",
         "url": "https://www.oxfam.org/en/press-releases/billionaire-wealth-jumps-three-times-faster-2025-highest-peak-ever-sparking",
         "from": "Oxfam International",
-        "date": "2026-01"
+        "date": "2026-01-19"
       }
     ]
   },
   "wealth-tax-4": {
-    "about": "Being rich changes daily life: less worry about bills, more people who want something, and less need to ask others for help. Whether it also changes a person’s character is something researchers have tried to test.",
-    "origin": "The worry is ancient. In the Gospel of Matthew, Jesus says that a camel passes through the eye of a needle more easily than a rich man enters the kingdom of God.[5] In 2012, a team led by the psychologist Paul Piff reported that people of higher social class behaved less ethically.[2]",
+    "about": "Imagine you can pay for help with just about anything. You might feel more able to help others in turn. Or you might lose touch with what it feels like to need a favor.",
+    "origin": "In the Gospel of Matthew, Jesus compares a rich man’s chances of entering heaven to a camel’s chances of passing through the eye of a needle.[5] In 2012, psychologist Paul Piff and his team reported more unethical behavior among people of higher social class.[2]",
     "agree": "When you can pay for everything, you need other people less and may stop noticing their troubles. It is easy to believe that you earned it all, to surround yourself with people who flatter you, and to always want more.",
     "disagree": "Money mostly gives you more room to be who you already are. Without money worries, I could be calmer, freer with my time and more generous. Plenty of rich people stay kind, and plenty of people are selfish without being rich.",
-    "facts": "The evidence is mixed. Of later tests of Piff’s finding that drivers of costly cars are less considerate, one agreed and one did not.[2] A 2015 study with large surveys found that people of higher class gave a larger share of their income to charity.[3] Most such studies compare rich and poor, so they cannot show that money changes anyone. Big lottery winners in Sweden stayed more satisfied with life for over a decade.[4]",
+    "facts": "Later studies disagreed on whether drivers of expensive cars were less likely to yield to pedestrians.[2] A 2024 study found that winners of an Ethiopian housing lottery gave slightly more to charity than those who lost, but no larger share of income.[3] A 2025 review of 471 studies across 60 societies found a slight tendency for people of higher social class to help more.[4] None of this predicts how wealth would change you.",
     "links": [
       {
         "kind": "video",
         "title": "Does money make you mean?",
         "url": "https://www.ted.com/talks/paul_piff_does_money_make_you_mean",
         "from": "TED",
-        "date": "2013"
+        "date": "2013-10"
       },
       {
         "kind": "wiki",
@@ -70,17 +70,17 @@
       },
       {
         "kind": "study",
-        "title": "A Large Scale Test of the Effect of Social Class on Prosocial Behavior",
-        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0133193",
-        "from": "PLOS ONE",
-        "date": "2015-07-20"
+        "title": "Wealth and charitable giving – Evidence from an Ethiopian lottery",
+        "url": "https://ideas.repec.org/a/eee/deveco/v167y2024ics0304387823002067.html",
+        "from": "Journal of Development Economics",
+        "date": "2024-03"
       },
       {
         "kind": "study",
-        "title": "Long-run Effects of Lottery Wealth on Psychological Well-being",
-        "url": "https://www.nber.org/papers/w24667",
-        "from": "NBER",
-        "date": "2018-06"
+        "title": "Social class and prosociality: A meta-analytic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40167549/",
+        "from": "Psychological Bulletin",
+        "date": "2025-03"
       },
       {
         "kind": "wiki",
@@ -89,20 +89,20 @@
         "from": "Wikipedia"
       },
       {
-        "kind": "study",
-        "title": "Are the Rich More Selfish than the Poor, or Do They Just Have More Money? A Natural Field Experiment",
-        "url": "https://www.nber.org/papers/w23229",
-        "from": "NBER",
-        "date": "2017-03"
+        "kind": "news",
+        "title": "Who Helps More—Low-Income Earners or the Wealthy? It Depends on the Situation",
+        "url": "https://www.klu.org/article/who-helps-more-low-income-earners-or-the-wealthy-it-depends-on-the-situation",
+        "from": "Kühne Logistics University",
+        "date": "2026-08-20"
       }
     ]
   },
   "wealth-tax-6": {
     "about": "Nobody chooses their parents, their country, their talents or their health, and all of these shape how life goes. The question is whether good luck brings a duty to share, or whether helping is kind but not owed.",
-    "origin": "Philosophers who say that nobody should be worse off through bad luck alone are called luck egalitarians. They build on John Rawls, who called inborn talent a “natural lottery”.[1] The investor Warren Buffett used a similar image, the “ovarian lottery”, to explain why he was giving his fortune away.[2]",
+    "origin": "John Rawls described the talents we are born with as the result of a “natural lottery”.[1] His work inspired luck egalitarianism, the idea that nobody should be worse off through bad luck alone.[1] In his 2010 giving pledge, Warren Buffett credited his wealth partly to being born in the US and to the genes he inherited.[2]",
     "agree": "If I did nothing to deserve my head start, I cannot claim that all it brought me is mine alone. It could just as well have been me who drew the short straw, and then I would hope that others did their part.",
     "disagree": "Being lucky wrongs nobody, so it creates no debt. People may keep what they came by honestly, and giving means more when it is free. Luck and effort are also so tangled that no one can work out who owes what to whom.",
-    "facts": "Luck and effort both count in the public’s eyes. A survey of 36 countries was published in 2025.[4] In the typical one, about four in ten said that being born with more opportunities adds a great deal to inequality.[4] About as many said so of some people working harder.[4] What the lucky owe is a question of values that no study can settle, and philosophers still disagree about whether justice should even out luck.[5]",
+    "facts": "In a 2025 Pew report on 36 countries, the typical share saying unequal chances at birth add a great deal to inequality was about four in ten.[4] About as many said the same of differences in how hard people work.[4] In a US study published in 2026, people were more willing to accept unequal pay for talent than for luck.[7] This held even after researchers took account of how much control people thought they had over each.[7]",
     "links": [
       {
         "kind": "wiki",
@@ -112,7 +112,7 @@
       },
       {
         "kind": "opinion",
-        "title": "Warren Buffett: My Philanthropic Pledge",
+        "title": "My Philanthropic Pledge",
         "url": "https://www.givingpledge.org/pledger/warren-buffett/",
         "from": "The Giving Pledge",
         "date": "2010"
@@ -134,23 +134,31 @@
         "kind": "read",
         "title": "Justice and Bad Luck",
         "url": "https://plato.stanford.edu/entries/justice-bad-luck/",
-        "from": "Stanford Encyclopedia of Philosophy"
+        "from": "Stanford Encyclopedia of Philosophy",
+        "date": "2005-06-20"
       },
       {
         "kind": "video",
         "title": "The tyranny of merit",
         "url": "https://www.ted.com/talks/michael_sandel_the_tyranny_of_merit",
         "from": "TED",
-        "date": "2020"
+        "date": "2020-05"
+      },
+      {
+        "kind": "study",
+        "title": "The talent paradox: Why is it fair to reward talent but not luck?",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0014292126000127",
+        "from": "European Economic Review",
+        "date": "2026-05"
       }
     ]
   },
   "wealth-tax-7": {
-    "about": "Great fortunes come from many places: starting a company, investing, inheriting, or knowing the right people. “Self-made” only means that the money was not inherited. It does not say whether it was made fairly.",
-    "origin": "The admired “self-made man” is an old American idea, and Benjamin Franklin has been called the first.[1] Since 2014, Forbes has scored the richest Americans on how far they made their own fortunes.[1] In 2025, the aid group Oxfam argued that most billionaire wealth is not earned.[3]",
-    "agree": "Most of them built something that millions of people chose to buy, and took risks that others would not. Customers, workers and investors all came freely. Breaking the law is the exception, and being envied is not proof of cheating.",
-    "disagree": "Few get that rich by work alone. Many began with family money, faced little competition, paid workers poorly or had rules bent in their favor. Legal is not the same as fair, and nobody works a million times harder than a nurse.",
-    "facts": "No study can count who earned money fairly, because people mean different things by it. In 2026, the bank UBS, which serves the very rich, said that self-made billionaires held over two-thirds of billionaire wealth.[2] Oxfam, which campaigns against inequality, traced 60% of it to inheritance, monopoly power or cronyism in 2024.[3] In a 2020 US survey, 65% said the rich mainly had more advantages, and 33% that they worked harder.[4]",
+    "about": "A founder might build a business from scratch and still have had help paying for school or getting a first loan. Calling a fortune “self-made” leaves open how much help counts and whether the way it was made was fair.",
+    "origin": "Benjamin Franklin’s autobiography inspired Frederick Douglass to give talks on the “self-made man” in the US.[1] Douglass argued that even those who rose from poverty built on the ideas of others.[1] In 2014, Forbes began scoring the richest Americans on how much of their fortune they made themselves.[1]",
+    "agree": "A business can earn a little on each sale and make a fortune by serving a lot of people. If the owner took the risk, paid workers fairly and offered something people wanted, success on that scale can be deserved.",
+    "disagree": "A head start can grow into a huge lead. A business owner might make money by keeping rivals out or paying workers as little as they can bear. Even if every deal is legal, the rewards can be unfair.",
+    "facts": "In a 2020 Pew survey, 65% of US adults said the rich mainly had more advantages and 33% said they worked harder.[4] In 2026, the bank UBS said self-made billionaires held over two-thirds of billionaire wealth across 47 markets.[2] In 2025, Oxfam, which campaigns against inequality, traced 60% of billionaire wealth to inheritance, monopoly power, favoritism or corruption.[3] Someone who builds a monopoly could count in both groups.",
     "links": [
       {
         "kind": "wiki",
@@ -161,14 +169,14 @@
       {
         "kind": "data",
         "title": "Billionaire Ambitions Report 2026",
-        "url": "https://www.ubs.com/global/en/wealthmanagement/family-office-uhnw/reports/billionaire-ambitions-report.html",
+        "url": "https://www.ubs.com/global/en/wealthmanagement/who-we-serve/family-office-and-uhnw/billionaire-ambitions-report.html",
         "from": "UBS",
-        "date": "2026"
+        "date": "2026-12-03"
       },
       {
         "kind": "read",
-        "title": "Billionaire wealth surges by $2 trillion in 2024, three times faster than the year before",
-        "url": "https://www.oxfam.org/en/press-releases/billionaire-wealth-surges-2-trillion-2024-three-times-faster-year-while-number",
+        "title": "Takers not Makers: The unjust poverty and unearned wealth of colonialism",
+        "url": "https://www.oxfam.org/en/research/takers-not-makers-unjust-poverty-and-unearned-wealth-colonialism",
         "from": "Oxfam International",
         "date": "2025-01-20"
       },
@@ -182,16 +190,173 @@
       {
         "kind": "study",
         "title": "The Origins of the Superrich: The Billionaire Characteristics Database",
-        "url": "https://www.piie.com/publications/working-papers/origins-superrich-billionaire-characteristics-database",
+        "url": "https://www.piie.com/publications/working-papers/2016/origins-superrich-billionaire-characteristics-database",
         "from": "Peterson Institute",
-        "date": "2016"
+        "date": "2016-02"
+      }
+    ]
+  },
+  "wealth-tax-9": {
+    "about": "Income is money coming in, like wages or rent. Wealth is what you own after subtracting what you owe. Neighbors with the same pay can be far apart if one owns a home outright and the other owes more than it is worth.",
+    "origin": "In his 1762 book The Social Contract, Jean-Jacques Rousseau argued that freedom required some equality of wealth.[3] He drew the line where one citizen could afford to buy another and poverty forced the other to give up their freedom.[3]",
+    "agree": "A fortune can buy access to lawmakers and a say in which stories get heard. Even if everyone has enough to eat, a gap that wide can leave most people with little power over decisions that affect them.",
+    "disagree": "A person who invents something useful can earn a fortune by saving millions of customers a little money each. The gap alone tells us neither whether the deal was fair nor how much better off those customers are.",
+    "facts": "The World Inequality Lab estimates that in 2025 the richest 1% of adults held 37% of global wealth and the bottom half held 2%.[1] The World Bank tracks income in some countries and consumption in others.[2] From 1990 to 2026 the daily cutoff for the richest tenth worldwide rose by about $18, roughly half its starting value, after adjusting for prices.[2] The cutoff for the poorest tenth rose by about $1.80, more than doubling.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Global Economic Inequality",
+        "url": "https://wir2026.wid.world/insight/global-economic-inequity/",
+        "from": "World Inequality Lab",
+        "date": "2025-12-10"
+      },
+      {
+        "kind": "read",
+        "title": "Economic Inequality",
+        "url": "https://ourworldindata.org/economic-inequality",
+        "from": "Our World in Data",
+        "date": "2023"
+      },
+      {
+        "kind": "read",
+        "title": "The Social Contract. Jean Jacques Rousseau (1762)",
+        "url": "https://www.marxists.org/reference/subject/economics/rousseau/social-contract/ch02.htm",
+        "from": "Jean-Jacques Rousseau",
+        "date": "1762"
+      },
+      {
+        "kind": "video",
+        "title": "Is the world becoming more equal? | The Economist",
+        "url": "https://www.youtube.com/watch?v=6G1oON_gL9Q",
+        "from": "The Economist",
+        "date": "2026-11-16"
+      },
+      {
+        "kind": "news",
+        "title": "As the number of billionaires rises, how are they spending their wealth?",
+        "url": "https://www.aljazeera.com/news/2026/12/4/as-the-number-of-billionaires-rises-how-are-they-spending-their-wealth",
+        "from": "Al Jazeera",
+        "date": "2026-12-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Economic inequality",
+        "url": "https://en.wikipedia.org/wiki/Economic_inequality",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "World Inequality Lab compares the wealth of the richest 0.001% with that of the poorest half",
+        "url": "https://bsky.app/profile/wid.world/post/3m7ruc7khps2r",
+        "from": "World Inequality Lab on Bluesky",
+        "date": "2025-12-12"
+      }
+    ]
+  },
+  "wealth-tax-10": {
+    "about": "If a manager and a lower-paid cashier get the same percentage raise, both can buy more as long as prices stay put. The gap in dollars between their paychecks still grows.",
+    "origin": "In his 1971 book A Theory of Justice, John Rawls argued that a fair economy should do as much as possible for those with the least.[2] In 1990, British Prime Minister Margaret Thatcher answered a question about the growing gap by saying living standards had risen across the income scale since 1979.[3]",
+    "agree": "If a business owner takes a risk that pays off, a large reward can make that risk worth taking. A worker who can finally afford a home has good reason to welcome the change, even if the owner gains more.",
+    "disagree": "A pay raise can be worth having and still be unfair. Workers who help a factory make more goods in less time may deserve a larger share of the gains, especially if they still struggle to pay rent.",
+    "facts": "In the UK, median household income after taxes and benefits rose an estimated 5.6% to £18,300 for the poorest fifth in the year to March 2025.[1] For the richest fifth it rose 5% to £77,000.[1] The figures account for inflation and household size.[1] Each year covers a different group of households, so we cannot tell which families gained.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Average household income, UK: financial year ending 2025",
+        "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/householddisposableincomeandinequality/financialyearending2025",
+        "from": "Office for National Statistics",
+        "date": "2026-10-02"
+      },
+      {
+        "kind": "read",
+        "title": "John Rawls",
+        "url": "https://plato.stanford.edu/entries/rawls/",
+        "from": "Stanford Encyclopedia of Philosophy",
+        "date": "2008-03-25"
+      },
+      {
+        "kind": "law",
+        "title": "Commons Chamber",
+        "url": "https://hansard.parliament.uk/commons/1990-11-22/debates/b106b25f-a81f-4a32-9493-0417195b6b42/CommonsChamber",
+        "from": "UK Parliament",
+        "date": "1990-11-22"
+      },
+      {
+        "kind": "news",
+        "title": "Where in the world are wealth and income most unequal?",
+        "url": "https://www.aljazeera.com/news/2025/12/10/where-in-the-world-are-wealth-and-income-most-unequal",
+        "from": "Al Jazeera",
+        "date": "2025-12-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Sufficientarianism",
+        "url": "https://en.wikipedia.org/wiki/Sufficientarianism",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Justice: What’s The Right Thing To Do? Episode 08: “WHATS A FAIR START?”",
+        "url": "https://www.youtube.com/watch?v=VcL66zx_6No",
+        "from": "Harvard University",
+        "date": "2009-09-09"
+      }
+    ]
+  },
+  "wealth-tax-11": {
+    "about": "A pay limit tied to the bottom wage would vary from company to company. Once the boss hits the limit, the firm could give the boss another raise only by raising the lowest wages too.",
+    "origin": "In 2013 Switzerland’s Young Social Democrats took a proposal to a national vote.[2] They wanted to limit a company’s top salary to 12 times what its lowest-paid worker earned.[2] Of those who voted, 34.7% backed the plan and 65.3% rejected it.[2]",
+    "agree": "It takes the whole team to keep a company running. A boss who stands to gain when the cleaners get a raise has a reason to share the rewards of a good year with them.",
+    "disagree": "A manager who can save a factory from closing might be worth more than the limit allows. If that person takes a job elsewhere, workers could lose a good boss without getting a penny more.",
+    "facts": "Israel’s 2016 law capped executive pay in certain financial firms at 35 times the pay of their lowest-paid worker.[1] A 2024 study found lower executive pay and more bosses leaving, but no clear drop in company performance.[3] A 2026 study found pay also fell for some highly paid bosses outside the law’s reach.[1] In Portland, Oregon, publicly traded firms pay extra business license tax if CEO pay reaches 100 times median employee pay.[4]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Unintended Consequences of Executive Compensation Restriction",
+        "url": "https://www.boi.org.il/media/53kpvqdi/unintended-consequences-of-executive-compensation-restriction.pdf",
+        "from": "Bank of Israel",
+        "date": "2026-06-03"
+      },
+      {
+        "kind": "news",
+        "title": "No upper limit put on executive salaries",
+        "url": "https://www.swissinfo.ch/eng/archive-democracy/no-upper-limit-put-on-executive-salaries/37398340",
+        "from": "SWI swissinfo.ch",
+        "date": "2013-11-24"
       },
       {
         "kind": "study",
-        "title": "Schumpeterian Profits in the American Economy: Theory and Measurement",
-        "url": "https://www.nber.org/papers/w10433",
-        "from": "NBER",
-        "date": "2004-04"
+        "title": "Effectiveness of Executive Compensation Cap Law: Evidence from Israel",
+        "url": "https://boi.org.il/en/economic-roles/research-and-publications/all-research/discussion-paper-series-research-department/effectiveness-of-executive-compensation-cap-law-evidence-from-israel/",
+        "from": "Bank of Israel",
+        "date": "2024-07-10"
+      },
+      {
+        "kind": "law",
+        "title": "LIC-5.02 - Pay Ratio Surtax",
+        "url": "https://www.portland.gov/policies/licensing-and-income-taxes/fees/lic-502-pay-ratio-surtax",
+        "from": "City of Portland",
+        "date": "2017-09-26"
+      },
+      {
+        "kind": "wiki",
+        "title": "Wage ratio",
+        "url": "https://en.wikipedia.org/wiki/Wage_ratio",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Swiss say no to cap on executive pay",
+        "url": "https://www.youtube.com/watch?v=DolvJZ63-5w",
+        "from": "Al Jazeera English",
+        "date": "2013-11-24"
+      },
+      {
+        "kind": "post",
+        "title": "Michael Sainato on CEO pay compared with median wages at low-paying US companies",
+        "url": "https://bsky.app/profile/msainato.bsky.social/post/3mu2x5t53dk2u",
+        "from": "Michael Sainato on Bluesky",
+        "date": "2026-08-27"
       }
     ]
   }

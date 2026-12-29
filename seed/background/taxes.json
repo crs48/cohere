@@ -1,0 +1,730 @@
+{
+  "taxes-1": {
+    "about": "A surgeon with a high salary and a business owner whose shares keep rising can both be rich. A higher tax on top incomes might reach the surgeon but miss the owner who keeps the shares.",
+    "origin": "In Britain’s 1909 People’s Budget, David Lloyd George proposed higher taxes on high incomes and land to help pay for pensions.[2] The land taxes led the House of Lords to reject the bill.[2] It became law in April 1910.[2]",
+    "agree": "A tax bill that costs a rich family a vacation could cost a poor family its home. People who have done especially well can afford to pay more for the schools, courts and roads that helped them succeed.",
+    "disagree": "People should get to keep the rewards for years of extra work or taking a chance on a business. Raise taxes far enough and it can pay better to spend time finding ways around the tax than to expand the business.",
+    "facts": "Among UK income taxpayers in the 2023 to 2024 tax year, the top 1% received 12.4% of total income and owed 27.2% of total income tax.[1] Ahead of a UK rate rise in 2010, some people took income early, making the long-term gain hard to measure.[3] The US state of Massachusetts charged an extra 4% on income above about $1.1 million.[5] Its preliminary estimate for the 2026 budget year put receipts from that tax at $3.38 billion.[4]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Summary Statistics",
+        "url": "https://www.gov.uk/government/statistics/income-tax-liabilities-statistics-tax-year-2023-to-2024-to-tax-year-2026-to-2027/summary-statistics",
+        "from": "HM Revenue & Customs",
+        "date": "2026-07-15"
+      },
+      {
+        "kind": "read",
+        "title": "New directions, new taxes",
+        "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/private-lives/taxation/overview/newtaxes/",
+        "from": "UK Parliament"
+      },
+      {
+        "kind": "study",
+        "title": "How do the rich respond to higher income tax rates?",
+        "url": "https://ifs.org.uk/articles/how-do-rich-respond-higher-income-tax-rates",
+        "from": "Institute for Fiscal Studies",
+        "date": "2017-08-22"
+      },
+      {
+        "kind": "data",
+        "title": "Fiscal Year 2026 Revenue Collections Totaled $45.542 Billion",
+        "url": "https://www.mass.gov/news/fiscal-year-2026-revenue-collections-totaled-45542-billion",
+        "from": "Massachusetts Department of Revenue",
+        "date": "2026-08-13"
+      },
+      {
+        "kind": "news",
+        "title": "‘Millionaire’s tax’ supporters say $3.4B haul shows wealthy are staying in Mass.",
+        "url": "https://www.wbur.org/news/2026/07/22/massachusetts-wealthier-households-revenue-rich-taxes",
+        "from": "WBUR News",
+        "date": "2026-07-22"
+      },
+      {
+        "kind": "video",
+        "title": "How to tax the rich? | IFS Zooms In",
+        "url": "https://www.youtube.com/watch?v=ozyyVXxDaSM",
+        "from": "Institute for Fiscal Studies",
+        "date": "2023-02-24"
+      },
+      {
+        "kind": "wiki",
+        "title": "Progressive tax",
+        "url": "https://en.wikipedia.org/wiki/Progressive_tax",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "taxes-2": {
+    "about": "A wealth tax starts with what you own, like shares, land and savings, and subtracts what you owe. You could pay each year on the part above a high cutoff, even in a year when you earn nothing.",
+    "origin": "Swiss regions called cantons began taxing wealth in the early eighteenth century, before the modern income tax.[1] It was their main source of money until the First World War.[1] From 1915 to 1959 the national government also taxed wealth from time to time to pay for war.[1]",
+    "agree": "Someone who owns a fortune can live on loans against rising shares and show very little income. An annual tax asks them to contribute while they enjoy the security and power the fortune gives them.",
+    "disagree": "An owner might have to sell part of a family business to pay the tax in a bad year. Even working out what the business would sell for can be costly, and you’d have to do it every year.",
+    "facts": "A 2023 Swiss study found that after cantons made big cuts to their top wealth tax rates, the richest held a larger share of reported wealth there.[1] In 2026 Norway began letting some business owners apply to delay payment for up to three years, with interest.[2] In 2026 California voters rejected a one-time tax on billionaires.[3] They also barred new state taxes on personal property.[4]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Does a progressive wealth tax reduce top wealth inequality? Evidence from Switzerland",
+        "url": "https://academic.oup.com/oxrep/article/39/3/513/7245729",
+        "from": "Oxford Review of Economic Policy",
+        "date": "2023-08-18"
+      },
+      {
+        "kind": "law",
+        "title": "Defer payment of net wealth tax calculated on business assets",
+        "url": "https://www.skatteetaten.no/en/person/taxes/tax-deduction-card-and-advance-tax/defer-business-asset-wealth-tax/",
+        "from": "The Norwegian Tax Administration"
+      },
+      {
+        "kind": "news",
+        "title": "California voters reject Prop. 40 billionaire tax",
+        "url": "https://calmatters.org/politics/elections/2026/11/prop-40-billionaire-tax-defeated/",
+        "from": "CalMatters",
+        "date": "2026-11-09"
+      },
+      {
+        "kind": "data",
+        "title": "November 3, 2026 Official Declaration of the Vote Results for the State Ballot Measures",
+        "url": "https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/92-official-dec-vote-results-bm.pdf",
+        "from": "California Secretary of State",
+        "date": "2026-12-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Wealth tax",
+        "url": "https://en.wikipedia.org/wiki/Wealth_tax",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "Elizabeth Warren introduces her wealth tax proposal",
+        "url": "https://bsky.app/profile/warren.senate.gov/post/3mhy6dqfbt22t",
+        "from": "Elizabeth Warren on Bluesky",
+        "date": "2026-03-26"
+      }
+    ]
+  },
+  "taxes-3": {
+    "about": "A fortune split among many heirs could leave each with a modest sum. Some countries tax the whole estate a person leaves behind.[1] Others tax each heir’s share.[1] Either way, a high rate could apply only to the slice above a set amount.",
+    "origin": "In his 1889 essay “Wealth”, Andrew Carnegie called for heavy taxes on large estates.[2] He hoped the rich would give more away while alive.[2] In 1969 Britain set a rate of 85% on the part above £750,000, with a cap of 80% of the whole estate.[3]",
+    "agree": "Someone can inherit more in a day than a neighbor earns in a lifetime. A high tax on the biggest windfalls could give children who stand to inherit little a start in life and still leave the heirs wealthy.",
+    "disagree": "A farm can be worth millions yet barely pay a wage. Heirs who get cash can pay a steep tax out of the money they inherit. Those who get land may have to sell the very thing that earns them a living.",
+    "facts": "Across 16 countries, the wealthiest fifth of households inherited more on average than the poorest fifth, the OECD reported in 2021.[1] In 2025 Swiss voters rejected a 50% federal tax on estates and gifts above 50 million francs.[4] In April 2026 the UK capped full tax relief on qualifying farm and business property at £2.5 million, with 50% relief above that.[5] Unused relief from a late spouse or civil partner can double the cap.[5]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Summary and recommendations: Inheritance Taxation in OECD Countries",
+        "url": "https://www.oecd.org/en/publications/inheritance-taxation-in-oecd-countries_e2879a7d-en/full-report/component-7.html",
+        "from": "OECD",
+        "date": "2021-05-11"
+      },
+      {
+        "kind": "read",
+        "title": "Andrew Carnegie: The Gospel of Wealth, 1889",
+        "url": "https://sourcebooks.fordham.edu/Mod/1889carnegie.asp",
+        "from": "Fordham University",
+        "date": "1889-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Inheritance tax in the United Kingdom",
+        "url": "https://en.wikipedia.org/wiki/Inheritance_tax_in_the_United_Kingdom",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Initiative for a Future",
+        "url": "https://www.admin.ch/en/initiative-for-a-future",
+        "from": "Swiss Federal Council"
+      },
+      {
+        "kind": "law",
+        "title": "Work out how to apportion Agricultural and Business Relief for Inheritance Tax",
+        "url": "https://www.gov.uk/guidance/work-out-how-to-apportion-agricultural-and-business-relief-for-inheritance-tax",
+        "from": "HM Revenue & Customs",
+        "date": "2026-04-06"
+      },
+      {
+        "kind": "news",
+        "title": "Ministers raise inheritance tax threshold for farms after backlash",
+        "url": "https://www.theguardian.com/environment/2025/dec/23/ministers-raise-inheritance-tax-threshold-for-farms-after-backlash",
+        "from": "The Guardian",
+        "date": "2025-12-23"
+      },
+      {
+        "kind": "video",
+        "title": "Switzerland rejects inheritance tax after super rich threaten to leave",
+        "url": "https://www.youtube.com/watch?v=dqA0Nm3MOpA",
+        "from": "CNBC International Live",
+        "date": "2025-12-01"
+      }
+    ]
+  },
+  "taxes-4": {
+    "about": "Moving a bank account, moving a business and moving a family are different decisions. The owner of a factory could move abroad and still pay the same people to run it back home.",
+    "origin": "In 1776 the Scottish economist Adam Smith published The Wealth of Nations.[3] He pointed out that a landowner can’t take a field abroad, but an investor can take money.[4] He warned that a heavy tax and prying questions might drive investors away, taking jobs with them.[4]",
+    "agree": "A founder with offices in several countries can choose where to live and where to hire the next team. A tax difference that barely covers a moving van for me might pay for a new house for a wealthy family.",
+    "disagree": "It takes years to build a team, earn customers’ trust and put down roots. Even a big tax saving might not make up for leaving family behind or giving up the chance to work with the best people in your field.",
+    "facts": "A 2026 study using Scandinavian data estimated that raising the top wealth tax rate by one percentage point meant about 2% fewer wealthy taxpayers because of migration.[1] Businesses suffered when owners left, but the estimated fall in total employment was 0.02%.[1] A 2016 study found that taxes mattered less to top inventors choosing where to live if their employer did a larger share of its research there.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Taxing Top Wealth: Migration Responses and Their Aggregate Economic Implications",
+        "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20241596",
+        "from": "American Economic Review",
+        "date": "2026-10"
+      },
+      {
+        "kind": "study",
+        "title": "Taxation and the International Mobility of Inventors",
+        "url": "https://ideas.repec.org/a/aea/aecrev/v106y2016i10p2930-81.html",
+        "from": "American Economic Review",
+        "date": "2016-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "The Wealth of Nations",
+        "url": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Book V, Chapter 2",
+        "url": "https://www.adamsmithworks.org/documents/wealth-of-nations-reading-guide-book-v-chapter-2",
+        "from": "Adam Smith Works"
+      },
+      {
+        "kind": "news",
+        "title": "Truth or tale: Would inheritance taxes trigger a mass exodus of millionaires from Switzerland?",
+        "url": "https://www.swissinfo.ch/eng/various/truth-or-tale-would-inheritance-taxes-trigger-a-mass-exodus-of-millionaires-from-switzerland/90659260",
+        "from": "SWI swissinfo.ch",
+        "date": "2025-12-19"
+      },
+      {
+        "kind": "video",
+        "title": "TAX THE RICH: Should Britain bring in a wealth tax?",
+        "url": "https://www.youtube.com/watch?v=1jDN7h7-S5E",
+        "from": "Channel 4 News",
+        "date": "2026-08-20"
+      },
+      {
+        "kind": "post",
+        "title": "Linnaeus University shares a study on whether wealth taxes drive billionaires away",
+        "url": "https://bsky.app/profile/linnaeus-econ.bsky.social/post/3mwtvhdhf7k2w",
+        "from": "Linnaeus University Economics on Bluesky",
+        "date": "2026-10-01"
+      }
+    ]
+  },
+  "taxes-5": {
+    "about": "A company can belong to another company, which belongs to yet another. The person who owns or controls the business at the end of that chain is called a beneficial owner.[1]",
+    "origin": "In 2013 the UK government promised a public list of people who control companies to help expose tax evasion and money laundering.[2] In 2016 Companies House announced that anyone could search the list for free from June 30, as companies began filing names.[3]",
+    "agree": "If a mayor’s family secretly owns the firm that wins a city contract, a local reporter might spot the link. So might a rival bidder or a neighbor. Sometimes the person who knows what to look for is the one nobody thought to ask.",
+    "disagree": "An owner who has escaped an abusive partner could be traced through a small business. Let investigators and reporters with good reason check the records without giving every stranger the same access.",
+    "facts": "In 2026 anyone could search the UK register, but home addresses and full birth dates were generally private.[4] In 2022 the EU’s top court struck down a public access rule on privacy grounds.[5] Most EU countries missed a July 2026 deadline to give journalists and watchdogs access.[5] In October 2026, US states sued over a federal rule exempting domestic companies from reporting their owners to the government.[6]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Beneficial ownership",
+        "url": "https://en.wikipedia.org/wiki/Beneficial_ownership",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Public register to boost company transparency",
+        "url": "https://www.gov.uk/government/news/public-register-to-boost-company-transparency",
+        "from": "UK Government",
+        "date": "2013-10-31"
+      },
+      {
+        "kind": "read",
+        "title": "The new ‘people with significant control’ register",
+        "url": "https://companieshouse.blog.gov.uk/2016/04/13/the-new-people-with-significant-control-register/",
+        "from": "Companies House",
+        "date": "2016-04-13"
+      },
+      {
+        "kind": "law",
+        "title": "Your personal information on the Companies House register",
+        "url": "https://www.gov.uk/guidance/your-personal-information-on-the-companies-house-register",
+        "from": "Companies House",
+        "date": "2026-05-12"
+      },
+      {
+        "kind": "news",
+        "title": "EU states are shirking requirements to bolster access to beneficial ownership registries",
+        "url": "https://www.icij.org/news/2026/12/eu-states-are-shirking-requirements-to-bolster-access-to-beneficial-ownership-registries/",
+        "from": "ICIJ",
+        "date": "2026-12-15"
+      },
+      {
+        "kind": "law",
+        "title": "Attorney General Bonta Sues Trump Administration for Rolling Back Financial Crime Enforcement",
+        "url": "https://www.oag.ca.gov/news/press-releases/attorney-general-bonta-sues-trump-administration-rolling-back-financial-crime",
+        "from": "California Department of Justice",
+        "date": "2026-10-27"
+      },
+      {
+        "kind": "video",
+        "title": "Webinar: Who really owns it? Using company ownership data for investigations",
+        "url": "https://www.youtube.com/watch?v=XCoMcr6BBg4",
+        "from": "Open Ownership",
+        "date": "2023-05-10"
+      }
+    ]
+  },
+  "taxes-6": {
+    "about": "A company can design an app in one country, run its servers in another and sell ads to reach people in a third. The question is how to divide the profit among them for tax purposes.",
+    "origin": "In the nineteenth century, Prussian towns faced the problem of taxing the same business twice.[1] One test was whether the business had a fixed place there, called a permanent establishment.[1] In 1928 the League of Nations drew up a model for countries facing the same problem.[1]",
+    "agree": "An online store depends on roads to deliver goods and courts to enforce contracts wherever it sells. It should help pay for those services. A crowded order book tells you more about where it does business than an address on a form.",
+    "disagree": "The country where a small exporter makes its goods has roads and schools to pay for too. If every sale abroad means another country can tax the profits, even working out what to pay could put exporting out of reach.",
+    "facts": "A 2021 OECD plan would let countries with customers tax some profits of the largest, most profitable multinationals even without a local office.[2] A digital services tax can apply to revenue before costs.[3] Google added a fee for ads shown in Canada and dropped it in 2025 when Canada said it would scrap such a tax.[4] In March 2026 Canada repealed its 3% tax on certain digital services revenue tied to users there.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Permanent establishment",
+        "url": "https://en.wikipedia.org/wiki/Permanent_establishment",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Reallocation of taxing rights to market jurisdictions",
+        "url": "https://www.oecd.org/en/topics/reallocation-of-taxing-rights-to-market-jurisdictions.html",
+        "from": "OECD"
+      },
+      {
+        "kind": "study",
+        "title": "Taxing Cross-Border Services",
+        "url": "https://www.imf.org/en/publications/wp/issues/2026/07/17/taxing-cross-border-services-577853",
+        "from": "International Monetary Fund",
+        "date": "2026-07-17"
+      },
+      {
+        "kind": "news",
+        "title": "Google kills ad fee in response to Canada removing digital services tax",
+        "url": "https://globalnews.ca/news/11294819/google-kills-ad-fee/",
+        "from": "The Canadian Press",
+        "date": "2025-07-18"
+      },
+      {
+        "kind": "law",
+        "title": "Digital services tax repealed",
+        "url": "https://www.canada.ca/en/services/taxes/excise-taxes-duties-and-levies/digital-services-tax.html",
+        "from": "Canada Revenue Agency",
+        "date": "2026-09-01"
+      },
+      {
+        "kind": "video",
+        "title": "What is Canada’s digital services tax, and who pays it?",
+        "url": "https://www.youtube.com/watch?v=4LeFMZV8_CM",
+        "from": "CBC News: The National",
+        "date": "2025-06-27"
+      }
+    ]
+  },
+  "taxes-7": {
+    "about": "Keeping money abroad can be legal.[1] Imagine a saver who owes tax at home on interest from a foreign bank and keeps it secret. The amount missing from the public purse is the unpaid tax.",
+    "origin": "In 2000 the charity Oxfam argued that tax havens deprived poorer countries of money for basic services.[2] In 2016 reporters drew on more than 11.5 million files from a law firm for the Panama Papers, an investigation into offshore companies and tax evasion.[3]",
+    "agree": "A nurse and a teacher pay tax out of their wages. When someone who can afford an offshore company hides income, everyone else has to pay more, borrow more or make do with fewer services.",
+    "disagree": "A tax bill left unpaid doesn’t tell you which budget will shrink. A government could protect classrooms and clinics by trimming other spending. It might use any money it recovers to pay down debt.",
+    "facts": "In 2026 the journalists behind the Panama Papers estimated that their investigation had helped governments worldwide recover at least $1.3 billion.[3] A 2024 study estimated that sharing bank records across borders closed about 70% of the gap between tax owed and paid on offshore money in Denmark.[4] Neither figure tells us how much went to schools or hospitals.",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Panama Papers",
+        "url": "https://en.wikipedia.org/wiki/Panama_Papers",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "opinion",
+        "title": "Tax Havens: Releasing the hidden billions for poverty eradication",
+        "url": "https://policy-practice.oxfam.org/resources/tax-havens-releasing-the-hidden-billions-for-poverty-eradication-114611/",
+        "from": "Oxfam",
+        "date": "2000-06-01"
+      },
+      {
+        "kind": "news",
+        "title": "Ten years after the Panama Papers, enablers and tax cheats are still being brought to justice",
+        "url": "https://www.icij.org/investigations/panama-papers/ten-years-after-the-panama-papers-enablers-and-tax-cheats-are-still-being-brought-to-justice/",
+        "from": "ICIJ",
+        "date": "2026-04-02"
+      },
+      {
+        "kind": "study",
+        "title": "Taxing Capital in a Globalized World: The Effects of Automatic Information Exchange",
+        "url": "https://ideas.repec.org/p/nbr/nberwo/32714.html",
+        "from": "National Bureau of Economic Research",
+        "date": "2024-07"
+      },
+      {
+        "kind": "opinion",
+        "title": "How Much Do We Really Know about Multinational Tax Avoidance and How Much Is it Really Worth? Comments Welcome!",
+        "url": "https://www.cgdev.org/blog/how-much-do-we-really-know-about-multinational-tax-avoidance-and-how-much-it-really-worth",
+        "from": "Center for Global Development",
+        "date": "2015-07-12"
+      },
+      {
+        "kind": "video",
+        "title": "The Panama Papers at 10: What Changed - and What Hasn’t",
+        "url": "https://www.youtube.com/watch?v=tMJH2_MycrQ",
+        "from": "ICIJ",
+        "date": "2026-04-01"
+      }
+    ]
+  },
+  "taxes-8": {
+    "about": "A company based in a rich country might sell goods in a poorer one. Both might want to tax the same profit. An equal say in the rules could mean an equal vote and the same right to put a proposal on the table.",
+    "origin": "In 2022 Nigeria, speaking for African countries, asked the UN to give more nations a say in tax rules.[1] At the 2025 talks France proposed deciding by consensus.[1] Ghana argued that consensus would sideline developing countries and called for a vote.[1] France’s proposal lost by 98 votes to 42, with 10 abstentions.[1]",
+    "agree": "A small country can lose a large share of its tax money under a rule that barely matters to a rich one. An equal vote gives it a chance to change that rule before the damage is done.",
+    "disagree": "A vote for each country gives a small island as much say as a country with millions more people. Giving more weight to the number of people affected could be fairer to taxpayers.",
+    "facts": "In 2026 the OECD said Guatemala joined its tax forum as the 148th member with equal standing.[2] Tax Justice Network Africa argues that developing countries often have little say in OECD decisions.[3] At UN talks in Nairobi in 2026, Kenya argued that countries should be able to tax firms doing business there without a local office.[4] The EU and Japan warned of competing tax claims.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Summary report, 3–6 February 2025",
+        "url": "https://enb.iisd.org/un-framework-convention-international-tax-cooperation-organizational-session-summary",
+        "from": "Earth Negotiations Bulletin",
+        "date": "2025-02-10"
+      },
+      {
+        "kind": "read",
+        "title": "Guatemala joins the Inclusive Framework on BEPS, a global platform for international tax collaboration",
+        "url": "https://www.oecd.org/en/about/news/announcements/2025/12/guatemala-joins-the-inclusive-framework-on-beps-a-global-platform-for-international-tax-collaboration.html",
+        "from": "OECD",
+        "date": "2026-01-12"
+      },
+      {
+        "kind": "read",
+        "title": "UN Tax Convention",
+        "url": "https://taxjusticeafrica.net/policy-priorities/un-tax-convention",
+        "from": "Tax Justice Network Africa"
+      },
+      {
+        "kind": "read",
+        "title": "Tracking the UN Tax Convention: updates from the sixth negotiating session",
+        "url": "https://cesr.org/tracking-the-un-tax-convention-updates-from-the-sixth-negotiating-session/",
+        "from": "Center for Economic and Social Rights",
+        "date": "2026-11-30"
+      },
+      {
+        "kind": "wiki",
+        "title": "UN Framework Convention on International Tax Cooperation",
+        "url": "https://en.wikipedia.org/wiki/UN_Framework_Convention_on_International_Tax_Cooperation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Can the Global South rewrite the world’s tax rules? | DW News",
+        "url": "https://www.youtube.com/watch?v=OquQomw5g4A",
+        "from": "DW News",
+        "date": "2026-12-07"
+      }
+    ]
+  },
+  "taxes-9": {
+    "about": "One plan would ask people worth over $1 billion to pay at least 2% of their wealth in tax each year.[1] Someone already paying that much in income tax would owe nothing extra.[1]",
+    "origin": "In 2021 more than 130 countries and territories agreed on a minimum tax for large multinational companies.[1] In 2023 the EU Tax Observatory sketched a similar idea for billionaires.[1] As host of the G20 in 2024, Brazil asked economist Gabriel Zucman to work out the details.[2]",
+    "agree": "A billionaire can play countries off against each other by threatening to move. If the same minimum follows you wherever you live, governments have less reason to offer special deals at other taxpayers’ expense.",
+    "disagree": "A country might prefer to tax profits when owners sell a business. A worldwide minimum could force it to put a price on private companies every year and collect tax even when their owners have lost money.",
+    "facts": "In 2024 Zucman estimated that his plan could raise $200 billion to $250 billion a year worldwide from about 3,000 people.[1] The US Treasury secretary and Germany’s finance ministry objected.[2] G20 finance leaders agreed to cooperate but set no rate.[2] A UN draft discussed in Nairobi in December 2026 called for exploring joint approaches while leaving each country to set its own tax rates.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "A blueprint for a coordinated minimum effective taxation standard for ultra-high-net-worth individuals",
+        "url": "https://gabriel-zucman.eu/files/report-g20.pdf",
+        "from": "Gabriel Zucman",
+        "date": "2024-06-25"
+      },
+      {
+        "kind": "news",
+        "title": "US, Germany key holdouts as G20 nations push for a plan to tax world’s billionaires",
+        "url": "https://www.icij.org/news/2024/07/us-germany-key-holdouts-as-g20-nations-push-for-a-plan-to-tax-worlds-billionaires/",
+        "from": "ICIJ",
+        "date": "2024-07-31"
+      },
+      {
+        "kind": "opinion",
+        "title": "UN Tax Convention: A historic opportunity or a bare-minimum compromise?",
+        "url": "https://www.globalpolicy.org/en/news/2026-12-10/un-tax-convention-historic-opportunity-or-bare-minimum-compromise",
+        "from": "Global Policy Forum Europe",
+        "date": "2026-12-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Global minimum tax on billionaires",
+        "url": "https://en.wikipedia.org/wiki/Global_minimum_tax_on_billionaires",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Zucman: A blueprint for a coordinated minimum tax on the ultra-high-net-worth individuals. English",
+        "url": "https://www.youtube.com/watch?v=MJqQfyBdMPM",
+        "from": "ICRICT",
+        "date": "2024-06-25"
+      },
+      {
+        "kind": "post",
+        "title": "International Tax Observatory shares economists’ support for a minimum tax on the very rich",
+        "url": "https://bsky.app/profile/taxobservatory.bsky.social/post/3lteqoaiops2f",
+        "from": "International Tax Observatory on Bluesky",
+        "date": "2025-07-07"
+      }
+    ]
+  },
+  "taxes-10": {
+    "about": "A country can try to win a new factory by taxing profits less than its neighbors do. But a company might also find a way to report profits there without moving much of the work.",
+    "origin": "When jets could cross the Atlantic without stopping to refuel at Shannon Airport, Ireland set up a manufacturing zone beside it in 1959.[2] Foreign manufacturers could rent factories at a discount and pay no tax on export income for 25 years.[3] By 1966 the site employed 3,000 people.[3]",
+    "agree": "A small country far from big markets needs a way to compete. Even a low rate can bring in money from a factory that would otherwise have gone elsewhere. Local workers and suppliers get a chance at new business.",
+    "disagree": "If every country cuts its rate to match the others, the same factory may end up in the same place. The company pays less, and local families pick up more of the bill for the roads its trucks use.",
+    "facts": "The IMF reported in 2026 that lower company taxes can attract investment.[1] A cut of one percentage point in other countries’ main rates went with an average cut of 0.4 points at home.[1] In the IMF’s model, the country that cut first gained less when others followed.[1] In January 2026 governments kept a 15% minimum tax deal for large multinationals but made exceptions to accommodate US rules.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Policies to Curb Tax Avoidance Are Changing How Countries Court Global Business",
+        "url": "https://www.imf.org/en/blogs/articles/2026/10/05/blog-policies-to-curb-tax-avoidance-are-changing-how-countries-court-global-business",
+        "from": "IMF",
+        "date": "2026-10-05"
+      },
+      {
+        "kind": "read",
+        "title": "Overview of Freeports or Free Zones",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/libraryResearch/2020/2020-11-27_l-rs-note-overview-of-freeports-or-free-zones_en.pdf",
+        "from": "Oireachtas Library & Research Service",
+        "date": "2020-11-27"
+      },
+      {
+        "kind": "read",
+        "title": "O’Regan, Brendan",
+        "url": "https://www.dib.ie/biography/oregan-brendan-a9695",
+        "from": "Dictionary of Irish Biography",
+        "date": "2014-12"
+      },
+      {
+        "kind": "news",
+        "title": "More than 145 countries agree on update to global minimum tax deal, addressing US concerns",
+        "url": "https://www.reuters.com/business/more-than-145-countries-agree-update-global-minimum-tax-deal-addressing-us-2026-01-05/",
+        "from": "Reuters",
+        "date": "2026-01-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Tax competition",
+        "url": "https://en.wikipedia.org/wiki/Tax_competition",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Analyze This! Global Corporate Minimum Tax",
+        "url": "https://www.youtube.com/watch?v=_dgNT_Y27hk",
+        "from": "IMF",
+        "date": "2021-06-25"
+      }
+    ]
+  },
+  "wealth-tax-1": {
+    "about": "One way to make a taxpayer receipt is to divide your tax bill the way the government divides its spending.[1] The pie chart is the same for everyone, but the amounts next to each slice depend on what you paid.[1]",
+    "origin": "In his 2011 State of the Union speech, US President Obama promised an online tax receipt.[2] You could enter your tax details and see your share of spending on education or veterans’ benefits.[2] In 2014 the UK announced personal summaries for over 24 million people.[1]",
+    "agree": "I can’t picture a budget in billions. Tell me what foreign aid costs me in a year and I can judge for myself whether cutting it would save me much. I shouldn’t need a spreadsheet to do that.",
+    "disagree": "The government gets to pick the labels. It can make a program look expensive by lumping it in with others. Give us a budget we can explore, with a chance to see what each program achieved.",
+    "facts": "A 2018 study found that encouraging UK taxpayers to read their receipts helped them learn how the government spent money.[3] The researchers found no evidence that this changed their views on government or on redistributing income.[3] The UK Treasury’s 2026 guide says summaries are generally online, with paper copies on request.[4] The welfare figure includes both unemployment benefits and public employees’ pensions.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "HMRC’s new annual tax summary: what’s in ‘welfare’?",
+        "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-11983/",
+        "from": "House of Commons Library",
+        "date": "2014-11-04"
+      },
+      {
+        "kind": "read",
+        "title": "Your Taxpayer Receipt",
+        "url": "https://obamawhitehouse.archives.gov/blog/2011/04/15/your-taxpayer-receipt",
+        "from": "The White House",
+        "date": "2011-04-15"
+      },
+      {
+        "kind": "study",
+        "title": "Information, Knowledge, and Attitudes: An Evaluation of the Taxpayer Receipt",
+        "url": "https://www.journals.uchicago.edu/doi/10.1086/695672",
+        "from": "The Journal of Politics",
+        "date": "2018-02-23"
+      },
+      {
+        "kind": "law",
+        "title": "How public spending was calculated in your tax summary",
+        "url": "https://www.gov.uk/government/publications/how-public-spending-was-calculated-in-your-tax-summary/how-public-spending-was-calculated-in-your-tax-summary",
+        "from": "HM Treasury",
+        "date": "2026-03-04"
+      },
+      {
+        "kind": "data",
+        "title": "The Effects of a Tax Receipt",
+        "url": "https://yougov.com/en-us/articles/500-effects-tax-receipt",
+        "from": "YouGov",
+        "date": "2011-06-20"
+      },
+      {
+        "kind": "video",
+        "title": "President Obama on the Federal Taxpayer Receipt",
+        "url": "https://www.youtube.com/watch?v=TsvWjMuMOIA",
+        "from": "The Obama White House",
+        "date": "2012-04-06"
+      }
+    ]
+  },
+  "wealth-tax-3": {
+    "about": "A child can inherit a home, a business or a bank account. A tax exemption for children could cover the whole inheritance, however much it was worth, even if other people named in the same will had to pay.",
+    "origin": "In AD 6 the emperor Augustus put his own money into a pension fund for Roman soldiers.[2] It fell short, so he pushed through a 5% inheritance tax.[2] Children generally inherited from their parents tax-free, but the exemption did not always extend to new Roman citizens.[3]",
+    "agree": "Parents may spend less on themselves for years so their children will have a secure home. If I can spend every penny of my savings on myself, I should be just as free to leave it all to my children.",
+    "disagree": "A parent could leave a fortune to a child who already has plenty, while a childless aunt leaves a modest home to the niece who cared for her. Giving only the first family a complete exemption is hard to justify.",
+    "facts": "In Portugal in 2026, children were exempt from the 10% stamp duty on inheritances.[4] In October 2026 Ireland raised the usual tax-free limit for children to €420,000 and for nieces and nephews to €44,000.[1][5] In the Irish tax office’s example, a mother left property worth €900,000 equally to her two children.[5] With no earlier gifts or inheritances from either parent, each owed €9,900 on a €450,000 share.[5]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Campaigners accuse Government of U-turn on reforming inheritance tax laws",
+        "url": "https://www.irishexaminer.com/business/economy/arid-41920624.html",
+        "from": "Irish Examiner",
+        "date": "2026-10-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Aerarium militare",
+        "url": "https://en.wikipedia.org/wiki/Aerarium_militare",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "The Impact of Wars on Roman Legislation Regarding vicesima hereditatis and caducum",
+        "url": "https://dlibra.umcs.lublin.pl/Content/34625/PDF/czas23585_28_3_2019_8.pdf",
+        "from": "Studia Iuridica Lublinensia",
+        "date": "2019-12-21"
+      },
+      {
+        "kind": "law",
+        "title": "Obrigações tributárias sobre transmissão de bens por morte",
+        "url": "https://www.gov.pt/guias/obrigacoes-tributarias-sobre-transmissao-de-bens-por-morte",
+        "from": "Government of Portugal",
+        "date": "2026-05-11"
+      },
+      {
+        "kind": "law",
+        "title": "CAT group thresholds",
+        "url": "https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-thresholds-rates-and-aggregation-rules/cat-thresholds.aspx",
+        "from": "Revenue",
+        "date": "2026-10-07"
+      },
+      {
+        "kind": "video",
+        "title": "Should we abolish inheritance tax? | Paul Johnson on 5 Live",
+        "url": "https://www.youtube.com/watch?v=biqD4uOFmD0",
+        "from": "Institute for Fiscal Studies",
+        "date": "2023-06-07"
+      }
+    ]
+  },
+  "wealth-tax-5": {
+    "about": "If everyone pays the same share of all their income, doubling your pay doubles your tax bill. A flat rate above a tax-free amount works differently. Once you pass that amount, the share of your total pay going to tax rises with your income.[1]",
+    "origin": "In his book “Principles of Political Economy”, first published in 1848, John Stuart Mill asked whether paying the same percentage meant making the same sacrifice.[2] He favored a fixed rate above the cost of basic needs.[2] In 1994 Estonia applied a rate of 26% and kept a tax-free allowance.[3]",
+    "agree": "People who earn more would still pay more. And if you took an extra shift, you’d keep the same share of that pay as you kept from your first shift, however much you’d earned so far.",
+    "disagree": "Giving up a slice of a low wage can mean skipping meals. Giving up the same slice of a high salary might mean saving a little less. People with money to spare could pay a larger share and still live well.",
+    "facts": "In 2026 Bulgaria had a 10% personal income tax with no general tax-free allowance.[5] Some people, including those with disabilities, qualified for exemptions.[5] Estonia kept its rate for tax withheld from wages at 22% in 2026 but stopped shrinking the basic allowance as income rose.[4] Workers below retirement age could claim €8,400 a year even on a high salary.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Flat tax",
+        "url": "https://en.wikipedia.org/wiki/Flat_tax",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Principles Of Political Economy",
+        "url": "https://www.gutenberg.org/files/30107/30107-h/30107-h.html",
+        "from": "John Stuart Mill",
+        "date": "1848"
+      },
+      {
+        "kind": "read",
+        "title": "Annual Report 1994. Estonian Economy in 1994",
+        "url": "https://www.eestipank.ee/en/annual-report-1994-estonian-economy-1994",
+        "from": "Eesti Pank"
+      },
+      {
+        "kind": "law",
+        "title": "Tax rates",
+        "url": "https://www.emta.ee/en/private-client/taxes-and-payment/declaration-income/tax-rates",
+        "from": "Estonian Tax and Customs Board",
+        "date": "2025-11-11"
+      },
+      {
+        "kind": "study",
+        "title": "2026 Country Report - Bulgaria",
+        "url": "https://economy-finance.ec.europa.eu/document/download/fa789d72-0011-4d03-af69-974a7b3321ea_en?filename=BG_SWD_2026_202_1_EN_autre_document_travail_service_part1_v3.pdf&prefLang=it",
+        "from": "European Commission",
+        "date": "2026-06-03"
+      },
+      {
+        "kind": "news",
+        "title": "Overview: 2026 excise duties and other tax changes",
+        "url": "https://news.err.ee/1609893193/overview-2026-excise-duties-and-other-tax-changes",
+        "from": "ERR",
+        "date": "2025-12-22"
+      },
+      {
+        "kind": "video",
+        "title": "Regressive, Proportional, and Progressive Taxes",
+        "url": "https://www.youtube.com/watch?v=diEHAyVi5Zs",
+        "from": "Edspira",
+        "date": "2021-10-26"
+      }
+    ]
+  },
+  "wealth-tax-8": {
+    "about": "Imagine two neighbors who earn the same pay. One hides part of it and pays less tax. The question is whether the other neighbor has a claim on the missing money.",
+    "origin": "In his 1776 book The Wealth of Nations,[1] Adam Smith blamed smugglers for breaking the law but said they could still have a strong sense of justice.[2] The Catholic Church’s catechism, first published in 1992,[3] lists tax evasion among the wrongs covered by the commandment against stealing.[4]",
+    "agree": "We both use the roads and rely on the fire department. If you keep your share of the bill, the rest of us have to pay more or make do with less. Splitting the loss among many people still leaves us poorer.",
+    "disagree": "My neighbor has a clear right to the cash in her wallet. Her claim on my earnings depends on whether the tax itself is fair. I can owe the government money without having taken anything of hers.",
+    "facts": "In 2026 the UK tax office estimated that £59.2 billion of the tax due in 2024 to 2025 went unpaid.[5] It put deliberate evasion at about 12% of that gap and mistakes made despite reasonable care at 16%.[6] It counted organized fraud separately.[6] Those estimates can’t tell you who bore the cost of any one unpaid bill.",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "The Wealth of Nations",
+        "url": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Chapter II",
+        "url": "https://www.adamsmithworks.org/documents/chapter-ii-of-the-sources-of-the-general-or-public-revenue-of-the-society",
+        "from": "Adam Smith Works",
+        "date": "1776"
+      },
+      {
+        "kind": "read",
+        "title": "Laetamur magnopere (August 15, 1997)",
+        "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1997/documents/hf_jp-ii_apl_15081997_laetamur.html",
+        "from": "Pope John Paul II",
+        "date": "1997-08-15"
+      },
+      {
+        "kind": "read",
+        "title": "II. Respect for Persons and Their Goods",
+        "url": "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_7/ii_respect_for_persons_and_their_goods.index.html",
+        "from": "The Holy See"
+      },
+      {
+        "kind": "news",
+        "title": "Tax Gap 2024-25 estimated at 6.4%",
+        "url": "https://www.gov.uk/government/news/tax-gap-2024-25-estimated-at-64",
+        "from": "HM Revenue & Customs",
+        "date": "2026-06-23"
+      },
+      {
+        "kind": "data",
+        "title": "7. Tax gaps: Illustrative tax gap by behaviour",
+        "url": "https://www.gov.uk/government/statistics/measuring-tax-gaps/7-tax-gaps-illustrative-tax-gap-by-behaviour",
+        "from": "HM Revenue & Customs",
+        "date": "2026-06-23"
+      }
+    ]
+  }
+}
