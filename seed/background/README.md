@@ -121,7 +121,7 @@ Somebody checked the first texts, and had to change nearly all of them. These we
 - Forums, social networks other than those two, shops, petitions, collections of homework and wikis that anybody fills are no sources: Reddit, Quora, Facebook, Instagram, TikTok, LinkedIn, Amazon, Fandom, wikiHow, Scribd, change.org and their like.
 - A newspaper or magazine that most people cannot read without paying gets a “(look)”: is there a free page that says the same?
 
-**`links`** needs the network. It asks a few sites at a time, each at most once a second, and keeps what comes back for a day in `node_modules/.cache/background`, so a second run costs them nothing.
+**`links`** needs the network. It asks a few sites at a time, each at most once a second unless a site sent it there, and keeps most answers for a day in `node_modules/.cache/background`.
 
 - A page that is not there has to go: find another one.
 - A title that the page gives differently has to be put right. For a Wikipedia page, that is the title and the address that Wikipedia gives it, and for a video, its name, its channel and the day it came out. Nothing compares the `from` of any other page, so make sure of it yourself.

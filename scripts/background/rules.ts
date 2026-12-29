@@ -30,11 +30,22 @@ const FAIR = 1.6
 
 const FILLER =
   /\b(this statement|the statement|complex(ity)? (issue|topic|question)|multifaceted|nuanced|landscape|delve|crucial|pivotal|testament|sparks? (a )?(debate|discussion)|raises questions|ongoing debate|it is important to|it's important to|it’s important to|in today['’]s world|ultimately|game.changer|ever.evolving|tapestry|underscores?|highlights the)\b/i
-/** People also want time “to date and to marry”. Meant as “until now”, it ends a clause or comes before a verb. */
+/**
+ * People also want time “to date and to marry”. So “to date” is only refused where it surely means “until now”: at
+ * the end of a clause, and before a few words that follow it then, like “has” and “there”.
+ */
 const STALE =
   /\b(recently|currently|nowadays|these days|this year|last year|next year|this month|last month|today['’]s|as of now|to date(?= (?:has|have|had|is|are|was|were|there|no|nobody|nothing|only)\b|[^ a-z]|$)|so far this)\b/i
+/**
+ * Anywhere else “to date” may mean the same, as in “the largest count to date found”, and only a person can tell.
+ * But nobody is “up to date” until now, a wall may “date from” or “date back to” a year, and “to date and to dance”
+ * is what two people do.
+ */
+const TO_DATE = /(?<!\bup )\bto date\b(?! (?:back|from|(?:and|or) to)\b)/i
 /** “Now” may be about this year or about this age of the world, and only a person can tell which. */
 const NOW = /\bnow\b/i
+/** A short form that a sentence may end with. After “Dr.” or “Prof.” a name follows, and nobody has to be asked. */
+const MAY_END = /(?:^|[^\p{L}\p{N}])(?:\p{Lu}|St|Jr|Sr)\.$/u
 /** Where a text reports. In a reason, “now” is how people talk. */
 const REPORTS: Name[] = ["about", "origin", "facts"]
 /** So much of a sentence has room in a message. */
@@ -60,15 +71,54 @@ export function check(background: unknown, now: string = today()): Verdict {
   wrong.push(...checkBalance(entry.agree, entry.disagree))
   if (typeof entry.facts === "string" && marks(entry.facts).length === 0) wrong.push("facts has no source")
   const sources = checkSources(links, now)
-  const look = REPORTS.flatMap((name) => checkTime(name, entry[name]))
+  const look = NAMES.flatMap((name) => [...checkTime(name, entry[name]), ...checkEnds(name, entry[name])])
   return { wrong: [...wrong, ...sources.wrong], look: [...look, ...sources.look] }
 }
 
-/** The guide wants no “now” in a text. But the word is in too many good sentences for a program to forbid it. */
+/**
+ * The guide wants no “now” in a text. But the word is in too many good sentences for a program to forbid it. And
+ * “to date” is asked about wherever the rule for words of time lets it pass.
+ */
 function checkTime(name: Name, text: unknown): string[] {
-  if (typeof text !== "string" || !NOW.test(bare(text))) return []
-  return [`${name}: will “now” still be true in a year? If it may not be, say when, like “in 2026”`]
+  if (typeof text !== "string") return []
+  const said = bare(text)
+  const look: string[] = []
+  if (REPORTS.includes(name) && NOW.test(said))
+    look.push(`${name}: will “now” still be true in a year? If it may not be, say when, like “in 2026”`)
+  if (TO_DATE.test(said.replaceAll(new RegExp(STALE, "gi"), "")))
+    look.push(`${name}: is “to date” meant as “until now”? Then it will be wrong in a year. Say when, like “in 2026”`)
+  return look
 }
+
+/**
+ * A full stop after a short form like “D.C.” or “Jr.” may end a sentence after all, and only a person can tell that
+ * from “John F. Kennedy”. So where a sentence may be two or more, it is asked about each stretch of it that would
+ * then have a number and no mark. Those are the places where the rules complained while they still cut it there.
+ */
+function checkEnds(name: Name, text: unknown): string[] {
+  if (typeof text !== "string") return []
+  return sentences(text).flatMap((sentence) => {
+    const cut = parts(sentence)
+    // Without any mark, the whole sentence is refused already if it has a number.
+    if (marks(sentence).length === 0) return []
+    const mayEnd = (at: number): boolean => at === cut.length - 1 || MAY_END.test(cut[at]!)
+    return cut.flatMap((_, last) => {
+      if (!mayEnd(last)) return []
+      // What would be a sentence that ends here: all that has no mark, from where a sentence may begin.
+      const marked = cut.slice(0, last + 1).findLastIndex((part) => marks(part).length > 0)
+      const first = cut.findIndex((_, at) => at > marked && at <= last && (at === 0 || mayEnd(at - 1)))
+      const alone = first < 0 ? "" : bare(cut.slice(first, last + 1).join(" "))
+      if (!/\d/.test(alone)) return []
+      return [`${name}: is “${outline(alone)}” a sentence of its own? Then its number needs a mark`]
+    })
+  })
+}
+
+/** The beginning and the end of what may be a sentence, because the question is where it begins and ends. */
+const outline = (said: string): string =>
+  said.length <= SHOWN
+    ? said
+    : `${said.slice(0, SHOWN / 2).replace(/\s+\S*$/, "")} … ${said.slice(-SHOWN / 2).replace(/^\S*\s+/, "")}`
 
 function checkText(name: Name, text: unknown, links: number): string[] {
   if (typeof text !== "string") return [`${name} is missing`]

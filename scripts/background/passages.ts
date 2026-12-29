@@ -18,8 +18,12 @@ const MOST_OF_ONE = 500
 /** Less than this around a number does not say what the number is. */
 const LEAST_OF_ONE = 100
 
-/** Where a sentence of a page ends. Wikipedia sets its footnotes behind the full stop, like “high. [ 55 ] Aging”. */
-const END = /(?<=[.!?]["”’)]?(?:\s?\[[^\]]{1,12}\])*)\s+(?=[\p{Lu}“"\d$€£])/gu
+/**
+ * Where a sentence of a page ends. Wikipedia sets its footnotes behind the full stop, like “high. [ 55 ] Aging”.
+ * It looks back over eight of them at most: without a limit, a page that is one long row of them is looked through
+ * again from every space in it, and one page must not hold up a run.
+ */
+const END = /(?<=[.!?]["”’)]?(?:\s?\[[^\]]{1,12}\]){0,8})\s+(?=[\p{Lu}“"\d$€£])/gu
 
 /** The numbers and names of a sentence without its marks. */
 export const wantedIn = (sentence: string): Wanted => ({
@@ -62,7 +66,7 @@ function best<Each extends { has: string[] }>(
   return chosen
 }
 
-/** So much of a long line as there is room for, around the place where it first has something, cut between words. */
+/** So much of a long line as there is room for, around the place where it first has something. */
 function around(line: string, one: Wanted, room: number): string {
   const words = line.split(" ")
   // The shortest beginning of the line that has it ends where it is.
@@ -72,7 +76,11 @@ function around(line: string, one: Wanted, room: number): string {
     if (held(words.slice(0, half).join(" "), one).length > 0) most = half
     else fewest = half + 1
   }
-  const at = words.slice(0, fewest).join(" ").length
+  return cut(line, words.slice(0, fewest).join(" ").length, room)
+}
+
+/** So much of a long line as there is room for, around the place `at`, cut between words, with “…” where it was cut. */
+export function cut(line: string, at: number, room: number): string {
   const end = Math.min(line.length, Math.max(at + Math.floor(room / 2), room))
   const start = Math.max(0, end - room)
   const [gap, last] = [line.indexOf(" ", start), line.lastIndexOf(" ", end)]

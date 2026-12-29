@@ -1,10 +1,10 @@
 /** Opens every link of a background, and compares what is there with what the background says about it. */
 import type { Source } from "../../shared/background.ts"
 import { day, isReadable, namesOf, type Page } from "./pages.ts"
-import { type Known, SITES, type Sites, Unhelpful } from "./places.ts"
+import { type Known, Miswritten, SITES, type Sites, Unhelpful } from "./places.ts"
 import type { Statement } from "./seed.ts"
 import { plain, type Verdict } from "./sources.ts"
-import { isText, offline } from "./web.ts"
+import { Inside, isText, offline } from "./web.ts"
 import { alike, counted, curly, straight } from "./words.ts"
 
 /**
@@ -51,19 +51,38 @@ async function visit(link: Source, sites: Sites): Promise<Opened> {
   try {
     about = await sites.known(address)
   } catch (error) {
-    const { message } = error as Error
-    if (!(error instanceof Unhelpful)) return silent(shut(site, message, false))
-    return unread(`${site} could not be asked (${message}). Try again later`)
+    return unasked(site, error as Error)
   }
   if (about === null) return broken("there is no such thing at that address")
   if (about) return { state: "opens", ...comparedWithPlace(link, address, about) }
   const found = await sites.page(address)
+  if (found.inside) return unread(notPublic(site, found.inside))
   if (found.status === 404 || found.status === 410) return broken(`there is nothing at that address (${found.status})`)
   if (found.status === 429) return unread(`${site} has had too many requests for now. Try again later`)
+  // No search result stands in for a site that has trouble of its own. It may be well again in an hour.
+  if (found.status >= 500) return unread(`${site} has trouble of its own for now (${found.status}). Try again later`)
   const wall = keptOut(link, found)
   if (!wall) return { state: "opens", ...comparedWithPage(link, found) }
   return found.status > 0 ? unread(shut(site, wall, true)) : silent(shut(site, wall, false))
 }
+
+/** Why its place could not be asked about a video, a post or a Wikipedia page. Only silence may be the network. */
+function unasked(site: string, error: Error): Opened {
+  if (error instanceof Inside) return unread(notPublic(error.first, error.host))
+  if (error instanceof Miswritten) return unread(`its address ${error.message}`)
+  if (error instanceof Unhelpful) return unread(`${site} could not be asked (${error.message}). Try again later`)
+  return silent(shut(site, error.message, false))
+}
+
+/**
+ * What to say of an address that is not on the public internet. The commands ask no such computer, and a reader of
+ * the writer's own must not either: it may be this very computer, or the one that hands a rented computer its
+ * keys, and a site may send a reader there on purpose. So it is not a site that “may be gone”. A name may lead
+ * there from this computer alone, and only then can it be a link.
+ */
+export const notPublic = (site: string, host: string): string =>
+  `${host === site ? site : `${site} sends on to ${host}, which`} is not on the public internet as seen from here, ` +
+  "so the commands did not ask it, and no reader of your own should either. If that is so for everybody, it is no link"
 
 /**
  * Why a page could not be read, and what to do about it. A site that keeps programs out has answered, and a search
@@ -102,9 +121,12 @@ export function comparedWithPlace(link: Source, address: string, about: Known): 
   return { wrong, look }
 }
 
-/** Of a PDF file and its like nothing is read, so there is neither a title nor a date to compare, and nobody to ask. */
+/** What to call a PDF file and its like, with what its site says it is. */
+export const noPage = (kind: string): string => `a file and no page (${kind || "of no known kind"})`
+
+/** Of such a file nothing is read, so there is neither a title nor a date to compare, and nobody to ask. */
 const onlyFile = (kind: string): string =>
-  `it is a file and no page (${kind || "of no known kind"}), so nothing of it was compared. ` +
+  `it is ${noPage(kind)}, so nothing of it was compared. ` +
   "Its address and title must be word for word from a search result"
 
 export function comparedWithPage(link: Source, found: Page): Verdict {
@@ -177,11 +199,15 @@ export function reach(statements: Statement[]): { pages: number; sites: number }
   return { pages: pages.size, sites: new Set([...pages].map((page) => new URL(page).hostname)).size }
 }
 
-/** What `links` and `facts` say to whoever names no text. Nobody asks every site there is by leaving out a word. */
-export function tooMany(command: string, statements: Statement[]): string {
+/**
+ * What `links` and `facts` say to whoever names no text. Nobody asks every site there is by leaving out a word. The
+ * options that were given are said again, so that the way out is the command that was meant.
+ */
+export function tooMany(command: string, statements: Statement[], options: string[] = []): string {
   const { pages, sites } = reach(statements)
+  const all = [command, ...options, "--all"].join(" ")
   return (
     `That would be every text there is: ${pages.toLocaleString("en")} pages on ${sites.toLocaleString("en")} sites. ` +
-    `Name a statement or a topic by its id. If you do mean all of them:  node scripts/background.ts ${command} --all`
+    `Name a statement or a topic by its id. If you do mean all of them:  node scripts/background.ts ${all}`
   )
 }

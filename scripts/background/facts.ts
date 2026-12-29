@@ -3,9 +3,10 @@
  * tell whether the page says the same. But it finds the sentences where a person has to look first.
  */
 import type { Background, Source } from "../../shared/background.ts"
+import { notPublic } from "./links.ts"
 import * as names from "./names.ts"
 import * as numbers from "./numbers.ts"
-import { day, isReadable } from "./pages.ts"
+import { day, isReadable, type Page } from "./pages.ts"
 import { held, passages, type Wanted, wantedIn } from "./passages.ts"
 import { SITES, type Sites } from "./places.ts"
 import { LENGTHS } from "./rules.ts"
@@ -19,6 +20,10 @@ export interface Read {
   mark: number
   url: string
   isRead: boolean
+  /** Why not, where there is more to say than that it cannot be read from here. */
+  why?: string
+  /** Whether its site or its place said anything at all. If none did, this computer may have no network. */
+  hasAnswered?: boolean
   /** All that is known of the link: what the background says about it, what its place knows, and the page itself. */
   said: string
   /** Only what the background says about it: its title, its date and its sender. `links` compares those. */
@@ -47,10 +52,23 @@ async function read(link: Source, mark: number, sites: Sites): Promise<Read> {
     mark,
     url: link.url,
     isRead: isReadable(it),
-    said: [...own, ...theirs].join(" "),
-    own: own.join(" "),
+    why: unread(it, new URL(link.url).hostname),
+    hasAnswered: it.status > 0 || Boolean(it.inside) || Boolean(about),
+    // Each on a line of its own. With a space between them, the date of a page and a number that its text begins
+    // with would be one number, like “12 345”.
+    said: [...own, ...theirs].join("\n"),
+    own: own.join("\n"),
     paragraphs: each.join("\n").split("\n").filter(Boolean),
   }
+}
+
+/**
+ * What to say of a page that was not read, where “cannot be read from here” is not all of it. The few words that a
+ * page did send are held against the sentence and shown, so it does not say of them that they could not be read.
+ */
+function unread(it: Page, site: string): string | undefined {
+  if (it.inside) return notPublic(site, it.inside)
+  return it.status === 200 && it.text ? "hardly anything of it can be read from here" : undefined
 }
 
 export interface Finding {
@@ -60,6 +78,8 @@ export interface Finding {
   missing: string[]
   /** Whether at least one of its pages could be read. If none could, nothing is known. */
   isRead: boolean
+  /** Whether at least one of their sites answered, or was not asked on purpose. */
+  hasAnswered: boolean
   /** Its pages, and for each number the nearest ones that are there. Under each, its passages if they are asked for. */
   pages: string[]
 }
@@ -86,13 +106,15 @@ export function examine(where: string, sentence: string, sources: Read[], withPa
   const noNames = wanted.names.filter((name) => !forNames.some((text) => names.says(text, name)))
   const pages = sources.flatMap((source, at) => {
     const close = noNumbers.map((number) => `near ${number}: ${numbers.near(forNumbers[at]!, number).join(" ") || "-"}`)
-    const line = `[${source.mark}] ${source.url} ${source.isRead ? close.join(", ") : "(cannot be read from here)"}`
+    const why = `(${source.why ?? "cannot be read from here"})`
+    const line = `[${source.mark}] ${source.url} ${source.isRead ? close.join(", ") : why}`
     return [line.trimEnd(), ...(withPassages ? passagesOf(source, wanted) : [])]
   })
   return {
     where: `${where}: ${sentence}`,
     missing: [...noNumbers, ...noNames],
     isRead: sources.some((source) => source.isRead),
+    hasAnswered: sources.some((source) => source.isRead || source.hasAnswered),
     pages,
   }
 }
@@ -141,7 +163,7 @@ export async function examineAll(
   withPassages = false,
   sites: Sites = SITES,
 ): Promise<void> {
-  const count = { sentences: 0, read: 0, notThere: 0, unread: 0 }
+  const count = { sentences: 0, read: 0, answered: 0, notThere: 0, unread: 0 }
   // All of them begin at once. How many pages are asked for at a time is up to web.ts.
   const waiting = statements.map(({ id, background }) => examineBackground(id, background!, withPassages, sites))
   if (withPassages) for (const line of ABOUT_PASSAGES) say(line)
@@ -150,18 +172,34 @@ export async function examineAll(
     for (const line of report(id, findings, withPassages)) say(line)
     count.sentences += findings.length
     count.read += findings.filter(({ isRead }) => isRead).length
+    count.answered += findings.filter(({ hasAnswered }) => hasAnswered).length
     for (const { missing, isRead } of findings) count[isRead ? "notThere" : "unread"] += missing.length
   }
   for (const line of sum(count)) say(line)
 }
 
-/** The last lines: what was counted, and what to do about it. `read` is how many sentences had a page to read. */
-export function sum(count: { sentences: number; read: number; notThere: number; unread: number }): string[] {
+/**
+ * The last lines: what was counted, and what to do about it. `read` is how many sentences had a page to read, and
+ * `answered` how many had a page whose site said anything at all.
+ */
+export function sum(count: {
+  sentences: number
+  read: number
+  answered: number
+  notThere: number
+  unread: number
+}): string[] {
   const counts =
     `${counted(count.sentences, "sentence")} with a mark. Numbers and names that are not on a page that their ` +
     `sentence names: ${count.notThere}. On pages that cannot be read from here: ${count.unread}.`
-  // Then nothing was compared, whatever the numbers say.
-  if (count.sentences > 0 && count.read === 0) return [counts, `None of the pages could be read. ${offline()}`]
+  // Then nothing was compared, whatever the numbers say. Only where no site answered may it be the network.
+  if (count.sentences > 0 && count.answered === 0) return [counts, `None of the pages could be read. ${offline()}`]
+  if (count.sentences > 0 && count.read === 0)
+    return [
+      counts,
+      "None of the pages could be read from here. Open each with a reader of your own, " +
+        "unless it is a PDF file or not on the public internet.",
+    ]
   if (count.notThere + count.unread === 0) return [counts]
   const advice =
     "Open the page for each line, and make sure. Most of what is NOT THERE is only worded differently on it."

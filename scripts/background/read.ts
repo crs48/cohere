@@ -1,9 +1,10 @@
 /** Prints what a page says, for whoever wants to rely on it: the passages with some words, or how it begins. */
-import { shut } from "./links.ts"
+import { noPage, notPublic, shut } from "./links.ts"
 import { day, isReadable, type Page } from "./pages.ts"
-import { type Known, SITES, type Sites, Unhelpful } from "./places.ts"
+import { cut } from "./passages.ts"
+import { type Known, Miswritten, SITES, type Sites, Unhelpful } from "./places.ts"
 import { plain } from "./sources.ts"
-import { offline } from "./web.ts"
+import { Inside, isText, offline } from "./web.ts"
 
 const BEGINNING = 5_000
 const MOST_PASSAGES = 14
@@ -19,12 +20,12 @@ const isFootnote = (line: string): number => Number(/^(?:[↑^]|1 2(?: \d+)*) /.
 /** What to make of it when a page is somewhere else than where it was asked for. */
 function led(asked: string, address: string): string {
   const [from, to] = [new URL(asked), new URL(address)]
+  // Some send whatever is gone to a front page, their own or another, and say that all is well.
+  if (to.pathname === "/" && from.pathname !== "/")
+    return `${asked} leads to the front page, ${address}. Is the page still there?`
   // That is what such an address is for: the page may move, and the address stays.
   if (/(^|\.)doi\.org$/.test(from.hostname))
     return `That is where ${asked} leads today. An address at doi.org is made to last, so keep it as the link.`
-  // Some send whatever is gone to their front page, and say that all is well.
-  if (to.pathname === "/" && from.pathname !== "/")
-    return `${asked} leads to the front page of its site. Is the page still there?`
   return `That is where ${asked} leads. If it is the page you were after, link to the address above.`
 }
 
@@ -60,7 +61,8 @@ export const place = ({ title, from, date }: Pick<Known, "title" | "from" | "dat
  * Why a page did not come, and what to do about it. Nothing if it came. Only a site that has answered keeps a
  * program out, and only for that a search result can stand in.
  */
-export function trouble({ status, problem, kind, text }: Page, site: string): string[] {
+export function trouble({ status, problem, inside, kind, text }: Page, site: string): string[] {
+  if (inside) return [`${notPublic(site, inside)}.`]
   if (status === 429) return ["That site has had too many requests for now. Try again later."]
   if (status === 404 || status === 410)
     return [
@@ -74,7 +76,13 @@ export function trouble({ status, problem, kind, text }: Page, site: string): st
       `This address cannot be read from here (${status}). The answer is kept for a day, so do not ask for it again.`,
       "If a reader of your own opens the page, read it there. If not, go by the search result, or use another source.",
     ]
-  return text ? [] : [`Nothing to read here (${kind}). Use another source, or go by the search results.`]
+  if (text) return []
+  if (!isText(kind)) return [`It is ${noPage(kind)}. Use another source, or go by the search results.`]
+  // A page that a program builds in the browser of whoever opens it. A reader that is a browser shows it.
+  return [
+    "This page has no text for a program. If a reader of your own opens it, read it there. " +
+      "If not, go by the search result, or use another source.",
+  ]
 }
 
 export async function read(
@@ -89,6 +97,8 @@ export async function read(
   const site = new URL(url).hostname
   const about = await sites.known(url).catch((error: Error) => error)
   if (about === null) return say("There is no such thing at that address.")
+  // Nobody was asked about it, so there is nothing to try again later.
+  if (about instanceof Miswritten) return say(`That address ${about.message}.`)
   // A video and a post have no more to read than what their place knows of them.
   if (about && site !== WIKIPEDIA) {
     const lines = about instanceof Error ? unasked(site, about) : place(about)
@@ -103,18 +113,23 @@ export async function read(
     say("There is hardly anything to read here. Some sites show a program a puzzle and not the page.")
   // The page is there without Wikipedia's word for it. Only its name and its address are then the page's own.
   if (about instanceof Error) say(`Wikipedia did not say what it calls this page (${about.message}). Try again later.`)
-  for (const line of heading(found, url, about instanceof Error ? undefined : about)) say(line)
+  // What a page calls itself is somebody else's text as well, so the notice comes before it, as it does for a post.
   say(NOTICE)
+  for (const line of heading(found, url, about instanceof Error ? undefined : about)) say(line)
   say("---")
   for (const passage of words.length === 0 ? [found.text.slice(0, BEGINNING)] : passages(found.text, words))
     say(passage)
 }
 
 /** A place that could not be asked about a video or a post. If nobody answered at all, the network may be missing. */
-const unasked = (site: string, error: Error): string[] =>
-  error instanceof Unhelpful
-    ? [`${site} could not be asked (${error.message}). Try again later.`]
-    : [`${shut(site, error.message, false)}.`, offline()]
+function unasked(site: string, error: Error): string[] {
+  if (error instanceof Inside) return [`${notPublic(error.first, error.host)}.`]
+  if (error instanceof Unhelpful) return [`${site} could not be asked (${error.message}). Try again later.`]
+  return [`${shut(site, error.message, false)}.`, offline()]
+}
+
+/** Where a word ends in a line. */
+const at = (line: string, word: string): number => line.toLowerCase().indexOf(word) + word.length
 
 /**
  * The paragraphs that have most of the words, those with more of them first, and the footnotes after the rest. A
@@ -135,7 +150,9 @@ export function passages(text: string, words: string[]): string[] {
   let left = MOST_IN_ALL
   for (const { line } of long.slice(0, MOST_PASSAGES)) {
     if (left <= 0) break
-    some.push(`• ${line.slice(0, MOST_OF_ONE)}`)
+    // Of a long line, the part around the first of the words, or the word would be asked for and not be shown.
+    const first = Math.min(...wanted.flatMap((word) => (line.toLowerCase().includes(word) ? [at(line, word)] : [])))
+    some.push(`• ${line.length > MOST_OF_ONE ? cut(line, first, MOST_OF_ONE) : line}`)
     left -= Math.min(MOST_OF_ONE, line.length)
   }
   const short = found.filter(({ line }) => line.length <= SHORT).slice(0, MOST_PASSAGES)

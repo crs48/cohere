@@ -1,10 +1,12 @@
 /** What a page says, as far as a program can read it: its title, its date and its words. */
 import { inside, tagsNamed, tagWith, untagged, without } from "./tags.ts"
-import { get, type Reply, remember } from "./web.ts"
+import { get, Inside, type Memory, type Reply, remember } from "./web.ts"
 import { seen } from "./words.ts"
 
 /** More than this of one page is not kept. */
 const MOST_TEXT = 200_000
+/** More than this is no title. Whatever a page calls itself is printed, and looked through for numbers and names. */
+const MOST_TITLE = 300
 /** A page with less text than this did not let itself be read: a file, a wall, or only a frame for a program. */
 const FEWEST_LETTERS = 400
 
@@ -12,6 +14,8 @@ export interface Page {
   /** 200 if it is there. 0 if nobody answered, and then `problem` says why. */
   status: number
   problem?: string
+  /** The computer that it leads to, if that is not on the public internet. Then it was not asked. */
+  inside?: string
   /** Where it led in the end. */
   url: string
   /** What the site says it is, like text/html. */
@@ -106,10 +110,12 @@ const MOST_OF_DATE = 40
 const TYPED = /\sdata-mw=(?:'[^']*'|"[^"]*")/g
 /** Stands where a paragraph ends, until the tags are gone. */
 const BREAK = "\uE000"
+/** Between two cells of a table. With only a space there, “2021 120” would be read as one number, like “12 345”. */
+const NEXT_CELL = /<\/t[dh]>(?=\s*<t[dh]\b)/gi
 
 export function read({ status, url, kind, body }: Reply): Page {
   const meta = about(body)
-  const title = tidy(meta("og:title") ?? inside(body, /<title/i, /<\/title>/i) ?? "")
+  const title = tidy(meta("og:title") ?? inside(body, /<title/i, /<\/title>/i) ?? "").slice(0, MOST_TITLE)
   const headline = tidy(untagged(inside(body, /<h1\b/i, /<\/h1>/i) ?? ""))
   const dates = [
     ...DATES.map(meta),
@@ -121,6 +127,7 @@ export function read({ status, url, kind, body }: Reply): Page {
   const words = untagged(
     without(body, AROUND)
       .replace(TYPED, "")
+      .replace(NEXT_CELL, " | ")
       .replace(/<\/(p|div|li|h\d|tr|section)>/gi, BREAK),
   )
   const text = tidy(words)
@@ -136,17 +143,25 @@ export const isReadable = ({ status, text }: Page): boolean => status === 200 &&
 export const namesOf = ({ title, headline = "" }: Page): string => `${title} ${headline}`
 
 /**
- * It never throws: that a page is not there, that its site does not answer, or that nothing can be made of what it
- * sent, is an answer as well.
+ * What is worth keeping for a day: a page that came, and a site that keeps programs out. Whoever did not answer, or
+ * had too much to do, may answer the next time. And a page that was not there may only have been away for a
+ * moment, so it is asked for again: that costs its site one small answer, and a good link is not taken for a
+ * broken one all day.
  */
-export function page(address: string): Promise<Page> {
+const lasts = ({ status }: Page): boolean => status > 0 && status < 500 && ![404, 410, 429].includes(status)
+
+/**
+ * It never throws: that a page is not there, that its site does not answer, or that nothing can be made of what it
+ * sent, is an answer as well. A test hands it a made-up internet, and a memory of its own.
+ */
+export function page(address: string, made?: Promise<typeof fetch>, memory?: Memory): Promise<Page> {
   const ask = () =>
-    get(address)
+    get(address, undefined, made)
       .then(read)
       .catch((error: Error & { cause?: { code?: string } }) => {
         const problem = error.name === "TimeoutError" ? "no answer in time" : String(error.cause?.code ?? error.message)
-        return { status: 0, problem, url: address, kind: "", title: "", date: "", text: "" }
+        const refused = error instanceof Inside ? error.host : undefined
+        return { status: 0, problem, inside: refused, url: address, kind: "", title: "", date: "", text: "" }
       })
-  // Whoever did not answer, or had too much to do, may answer the next time.
-  return remember(`page ${address}`, ask, ({ status }) => status > 0 && status !== 429 && status < 500)
+  return remember(`page ${address}`, ask, lasts, memory)
 }

@@ -27,9 +27,15 @@ interface Embed {
 /** A place that answered, but did not say what it was asked. Any other error means that nobody reached it. */
 export class Unhelpful extends Error {}
 
-/** What they answer, or null if they know no such thing. It throws if they do not say. */
-async function ask<T>(where: string): Promise<T | null> {
-  const { status, body } = await get(where, "application/json")
+/** An address that nobody can take apart, so its place was not asked about it. The message says how to put it right. */
+export class Miswritten extends Error {}
+
+/**
+ * What they answer, or null if they know no such thing. It throws if they do not say. A test puts a made-up
+ * internet in the place of the careful fetch.
+ */
+export async function ask<T>(where: string, made?: Promise<typeof fetch>): Promise<T | null> {
+  const { status, body } = await get(where, "application/json", made)
   if ([400, 404, 410].includes(status)) return null
   if (status === 200) {
     try {
@@ -104,8 +110,22 @@ function together(): Batch {
   return batch
 }
 
+/**
+ * The name of a page in its address. A “%” that begins no sign, as in “100%_renewable_energy”, cannot be taken
+ * apart. Nobody is asked about such an address, so it is neither a site that is gone nor a missing network.
+ */
+export function nameIn(address: string): string {
+  try {
+    return decodeURIComponent(new URL(address).pathname.replace("/wiki/", ""))
+  } catch {
+    throw new Miswritten(
+      "cannot be taken apart, because of a “%” in it. Copy it from the page itself: there “%” is “%25”",
+    )
+  }
+}
+
 async function wikipedia(address: string): Promise<Known | null> {
-  const name = decodeURIComponent(new URL(address).pathname.replace("/wiki/", ""))
+  const name = nameIn(address)
   if (!gathering || gathering.names.length === MOST_TOGETHER) gathering = together()
   gathering.names.push(name)
   const { query } = (await gathering.answer) ?? {}

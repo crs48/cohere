@@ -65,7 +65,11 @@ const COMMON = new Set(
 /** Names of two words. A page that says "EU" has the European Union, and neither "European" nor "Union". */
 const TWO_WORDS = Object.keys(SAME).filter((words) => words.includes(" "))
 
-const name = (word: string): string => flat(word).replace(/'s$|[.'-]+$/g, "")
+/** A word as a name: without the signs at its end, and then without its “'s”, as in “higher than Britain’s.” */
+const name = (word: string): string =>
+  flat(word)
+    .replace(/[.'-]+$/, "")
+    .replace(/'s$/, "")
 
 /** The names in a sentence without its marks: every word with a capital letter that is not a common one. */
 export function namesIn(sentence: string): string[] {

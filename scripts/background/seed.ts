@@ -45,6 +45,28 @@ export interface Untidy {
 /** The file that the backgrounds of a topic are in. It goes by the topic, which is not always how an id begins. */
 export const fileOf = (topic: Topic): string => `seed/background/${topic.id}.json`
 
+export interface Written {
+  /** Those of the named statements that have a background. */
+  texts: Statement[]
+  /** What is wrong with the files, and what was named and has no text at all. No text is to blame for either. */
+  other: string[]
+  /** Of the files that are not written like the others, those that these texts are in. */
+  untidy: Untidy[]
+}
+
+/** What there is of the statements that somebody names. Whoever asks for one by its id is told if it has none. */
+export function written({ statements, misplaced, untidy }: Seed, names: string[]): Written {
+  const chosen = pick(statements, names)
+  const none = chosen.filter(({ id, background }) => !background && names.includes(id))
+  const texts = chosen.filter(({ background }) => background)
+  const files = texts.map(({ topic }) => fileOf(topic))
+  return {
+    texts,
+    other: [...misplaced, ...none.map(({ id }) => `${id}: it has no background yet`)],
+    untidy: untidy.filter(({ file }) => files.includes(file)),
+  }
+}
+
 export function readSeed(root: string = ROOT): Seed {
   const areas = readJson(root, "seed/questions.json") as Area[]
   const written = new Map<string, Record<string, Background>>()

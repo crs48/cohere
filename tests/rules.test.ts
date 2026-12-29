@@ -3,8 +3,9 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { test } from "node:test"
+import { checked, isCommand, noSuch, typed } from "../scripts/background/commands.ts"
 import { check, summed } from "../scripts/background/rules.ts"
-import { ROOT, readSeed, type Statement } from "../scripts/background/seed.ts"
+import { ROOT, readSeed, type Seed, type Statement } from "../scripts/background/seed.ts"
 import { shown } from "../scripts/background/show.ts"
 import { plain } from "../scripts/background/sources.ts"
 import { listed, todo } from "../scripts/background/todo.ts"
@@ -170,10 +171,43 @@ test("words that say nothing are left out, and so are words that will be wrong i
   assert.match(withAgree("It sparks debate."), /agree: "sparks debate" says nothing/)
   assert.match(withAgree("Many towns have recently done it."), /agree: "recently" will be wrong in a year/)
   assert.match(withAgree("This year it is the fashion."), /agree: "This year" will be wrong in a year/)
-  // “To date” is “until now” at the end of what is said, and before a verb. People also go out to date.
+  // “To date” is surely “until now” at the end of what is said, and before a few words like “has” and “there”.
+  // People also go out to date.
   assert.match(withAgree("It is the biggest change to date."), /agree: "to date" will be wrong in a year/)
   assert.match(withAgree("No town to date has opened it again."), /agree: "to date" will be wrong in a year/)
+  assert.match(withAgree("No town to date had opened it again."), /agree: "to date" will be wrong in a year/)
+  assert.match(withAgree("To date there is no count of them."), /agree: "To date" will be wrong in a year/)
   assert.equal(withAgree("The young want room to date and to dance."), "")
+})
+
+test("“to date” in any other place is something to look at, in a reason as well", () => {
+  const withAbout = (sentence: string) =>
+    check(
+      { ...good(), about: `Some towns close their main square to cars, so that people can walk there. ${sentence}` },
+      TODAY,
+    )
+  const asks = (name: string) =>
+    `${name}: is “to date” meant as “until now”? Then it will be wrong in a year. Say when, like “in 2026”`
+  const untilNow = [
+    "The largest count to date found that most shops on the square sold more.",
+    "To date the town has kept its square closed to all cars.",
+    "Evenwick is to date the only town in the valley that has closed its square.",
+    "It is the largest trial to date and the first of its kind in the valley.",
+  ]
+  for (const sentence of untilNow) assert.deepEqual(withAbout(sentence), { wrong: [], look: [asks("about")] }, sentence)
+  // Nobody is “up to date” until now, a custom may date from a year or back to it, and two people date and dance.
+  const other = [
+    "The young want room to date and to dance on the square in the evening.",
+    "The custom is said to date from the time when the market was held there.",
+    "The rules are said to date back to the first market on the square.",
+    "The town keeps its list of closed streets up to date for everybody to see.",
+  ]
+  for (const sentence of other) assert.deepEqual(withAbout(sentence), { wrong: [], look: [] }, sentence)
+  // Where it is refused, that is all there is to say.
+  assert.deepEqual(withAbout("No town has opened its square again to date.").look, [])
+  // A reason will be read in a year as well. That is another matter than “now”, which is how people talk.
+  const agree = good().agree.replace("Cafes put out", "Cafes have to date put out")
+  assert.deepEqual(check({ ...good(), agree }, TODAY), { wrong: [], look: [asks("agree")] })
 })
 
 test("the word “now” is something to look at where a text reports, and nothing to put right", () => {
@@ -187,6 +221,10 @@ test("the word “now” is something to look at where a text reports, and nothi
       wrong: [],
       look: [`${name}: will “now” still be true in a year? If it may not be, say when, like “in 2026”`],
     })
+  // It is the same word where a sentence begins with it.
+  assert.deepEqual(check({ ...good(), about: `${good().about} Now most shops there sell more.` }, TODAY).look, [
+    "about: will “now” still be true in a year? If it may not be, say when, like “in 2026”",
+  ])
   // In a reason, it is how people talk: “whatever we open now will run for decades”.
   assert.deepEqual(withNow("agree"), { wrong: [], look: [] })
   assert.deepEqual(check({ ...good(), about: `${good().about} Nobody knows how it began.` }, TODAY).look, [])
@@ -228,12 +266,28 @@ test("a full stop after a single letter or a title does not end a sentence", () 
       [],
       origin,
     )
+  for (const title of ["Mr", "Mrs", "Ms", "Prof", "Jr", "Sr"]) {
+    const signed = `The law is of 1889, and ${title}. Otto von Evenwick signed it in the old town hall on the square.[1]`
+    assert.deepEqual(
+      spoiled((b) => (b.origin = signed)),
+      [],
+      title,
+    )
+  }
   // With a mark behind it, such a full stop ends a sentence after all, and the next one stands alone.
   const ended = "For a time, the square was run by the U.S.[1] In 1986 that ended, and Evenwick got it back."
   assert.deepEqual(
     spoiled((b) => (b.origin = ended)),
     ['origin: this has a number but no source: "In 1986 that ended, and Evenwick got it back."'],
   )
+  // A word in capital letters is no short form, so a full stop after “EU” or “NASA” ends a sentence as before.
+  for (const name of ["EU", "NASA"]) {
+    const counted = `In 2021, 30 percent more people came to the square from the ${name}.`
+    assert.deepEqual(
+      spoiled((b) => (b.origin = `${counted} Most of them stayed for the day, a count found.[2]`)),
+      [`origin: this has a number but no source: "${counted}"`],
+    )
+  }
   // The limit of 32 words is counted as before, up to such a full stop. Otherwise a text that passed would fail.
   const words = (count: number, word: string) => Array.from({ length: count }, () => word).join(" ")
   const long = `${words(20, "word")} in the U.S. ${words(14, "Word")}.`
@@ -242,6 +296,60 @@ test("a full stop after a single letter or a title does not end a sentence", () 
     [],
   )
   assert.match(spoiled((b) => (b.about = `${words(33, "word")}.`)).join(), /about: this sentence is too long/)
+})
+
+test("a short form that may end a sentence after all is something to look at, if a number is left without a mark", () => {
+  const looks = (facts: string) => {
+    const { wrong, look } = check({ ...good(), facts }, TODAY)
+    assert.deepEqual(wrong, [], facts)
+    return look
+  }
+  const asks = (alone: string) => `facts: is “${alone}” a sentence of its own? Then its number needs a mark`
+  // Each of these may be two sentences, and then the first has a number and no mark. Only a person can tell.
+  const ends = [
+    "In 2025, 8,750 adults were asked by a center in Washington, D.C.",
+    "In 2025, 30 percent more people than before came to the U.S.",
+    "In 2025, the wish to reach 91 was told to John Gramlich Jr.",
+    "In 2025, 91 was the wish of the people who were asked in group B.",
+    "In 1961, John F.",
+  ]
+  for (const end of ends)
+    assert.deepEqual(
+      looks(`${end} Kennedy and his people had asked every one of them without any promise at all.[3]`),
+      [asks(end)],
+    )
+  // Of a long one, its beginning and its end are shown, because the question is where it begins and ends.
+  const long = "In 2025, the largest count that the town has ever made found 8,750 adults in Washington, D.C."
+  assert.deepEqual(looks(`${long} They had been asked without any promise.[3]`), [
+    asks("In 2025, the largest count that … 8,750 adults in Washington, D.C."),
+  ])
+  // Where two short forms follow each other, each is asked about, with all that would then be a sentence before it.
+  const two = "In 1961, John F. Kennedy came to Washington, D.C. He had asked them without any promise at all.[3]"
+  assert.deepEqual(looks(two), [asks("In 1961, John F."), asks("In 1961, John F. Kennedy came to Washington, D.C.")])
+  // The number may come after the short form, and the mark before it.
+  const after = "The square, which was opened in 1950,[2] was run by the U.S. In 1986 it got 40 new benches."
+  assert.deepEqual(looks(`${after} More people came from then on, the town says.[2]`), [
+    asks("In 1986 it got 40 new benches."),
+  ])
+  // A mark before a name does not stand for what comes after the name, if the name ends a sentence.
+  const between = "In 1961,[2] John F. Kennedy came to 40 squares in Washington, D.C. He liked them all, he said.[3]"
+  assert.deepEqual(looks(between), [asks("Kennedy came to 40 squares in Washington, D.C.")])
+  // Nothing is asked where the number has its mark, where there is no number, or after a title, which a name follows.
+  const none = [
+    "For a time, the square was run by the U.S. Congress, which closed it to all cars for good in 1986.[2]",
+    "For years the square was run by the U.S. Evenwick got it back in the end, as its council had asked.[2]",
+    "The law is of 1889, and Dr. Otto von Evenwick signed it in the old town hall on the square.[2]",
+    "In 1950,[2] Dr. Otto von Evenwick ran 40 squares in Washington, D.C. They were closed later on.[3]",
+  ]
+  for (const facts of none) assert.deepEqual(looks(facts), [], facts)
+  // A sentence without any mark is refused as it is, and nothing more is asked about it.
+  const bare = "In 1961, John F. Kennedy came to the square with 40 of his people. They liked it, a count found.[3]"
+  assert.deepEqual(check({ ...good(), facts: bare }, TODAY), {
+    wrong: [
+      'facts: this has a number but no source: "In 1961, John F. Kennedy came to the square with 40 of his people."',
+    ],
+    look: [],
+  })
 })
 
 test("sentences are short, and the words are the writer’s own", () => {
@@ -434,6 +542,15 @@ test("a file that is not written like the others is something to look at, and no
       { file: "seed/background/squares.json", where: "from line 4 on" },
       { file: "seed/background/streets.json", where: "at its end" },
     ])
+    // A line break too many is at the end as well, and no line that anybody could point at.
+    await write("background/streets.json", `${tidy.replace("squares-1", "streets-1")}\n`)
+    // The fields of a link have their order too: this one has its kind last, and nothing else is different.
+    const turned = { "lanes-1": { ...good(), links: links.map(({ kind, ...link }) => ({ ...link, kind })) } }
+    await write("background/lanes.json", `${JSON.stringify(turned, null, 2)}\n`)
+    assert.deepEqual(readSeed(root).untidy.slice(0, 1).concat(readSeed(root).untidy.slice(2)), [
+      { file: "seed/background/lanes.json", where: "from line 10 on" },
+      { file: "seed/background/streets.json", where: "at its end" },
+    ])
   } finally {
     await rm(root, { recursive: true })
   }
@@ -475,6 +592,87 @@ test("the last line of a check does not say that all is well when a text is miss
   ])
   const order = "seed/background/squares.json: keep the statements in the order of seed/questions.json"
   assert.deepEqual(summed(1, 1, [order]), ["1 text: 1 to put right in it. But, as said above:", `  - ${order}`])
+})
+
+test("`check` says how the named texts are, how their files alone are written, and whether anything is to be put right", () => {
+  const area = { id: "town", name: "Town", topics: [] }
+  const text = (name: string, background?: Background): Statement => {
+    const topic = { id: name, name, description: "", questions: [] }
+    return { id: `${name}-1`, body: `This is the statement ${name}-1.`, topic, area, background }
+  }
+  const seed: Seed = {
+    statements: [
+      text("squares", good()),
+      text("streets", good()),
+      text("lanes"),
+      text("paths", { ...good(), agree: 7 } as unknown as Background),
+    ],
+    misplaced: [],
+    untidy: [{ file: "seed/background/streets.json", where: "from line 3 on" }],
+  }
+  assert.deepEqual(checked(seed, ["squares-1"]), {
+    lines: ["squares-1: ok", "1 text: nothing to put right."],
+    isFine: true,
+  })
+  // A file that is only written differently is something to look at, and it is said to whoever asks for its texts.
+  const untidy = checked(seed, ["streets"])
+  assert.match(
+    untidy.lines[1]!,
+    /^\(look\) seed\/background\/streets\.json is not written like the other files, from line 3 on: /,
+  )
+  assert.deepEqual(
+    [untidy.lines.length, untidy.lines[0], untidy.lines[2]],
+    [3, "streets-1: ok", "1 text: nothing to put right."],
+  )
+  assert.equal(untidy.isFine, true)
+  // A text that was asked for by its id and is not there is something to put right, and so is one that breaks a rule.
+  assert.deepEqual(checked(seed, ["squares-1", "lanes-1"]), {
+    lines: [
+      "lanes-1: it has no background yet",
+      "squares-1: ok",
+      "1 text: nothing to put right in it. But, as said above:",
+      "  - lanes-1: it has no background yet",
+    ],
+    isFine: false,
+  })
+  assert.deepEqual(checked(seed, ["paths"]), {
+    lines: ["paths-1: 1 to put right", "  - agree is missing", "1 text: 1 to put right."],
+    isFine: false,
+  })
+  // With no name, it is all of them. That a statement has no text yet is then nothing to say.
+  const all = checked(seed, [])
+  assert.deepEqual([all.lines.length, all.lines.at(-1), all.isFine], [6, "3 texts: 1 to put right.", false])
+})
+
+test("a word that the tool does not know is said, and no command runs without it", () => {
+  assert.deepEqual(typed(["facts", "aging", "--passages"]), {
+    command: "facts",
+    names: ["aging"],
+    options: ["--passages"],
+  })
+  assert.deepEqual(typed(["read", "https://example.org/a", "40"]), {
+    command: "read",
+    names: ["https://example.org/a", "40"],
+    options: [],
+  })
+  // A slip of the hand would run the command without the option, and a program that asked for JSON would get a list.
+  const unknown: [string[], string][] = [
+    [["todo", "--jsno"], 'There is no option "--jsno" for "todo". It has --json.'],
+    [["links", "aging", "--passages"], 'There is no option "--passages" for "links". It has --all.'],
+    [["facts", "--al"], 'There is no option "--al" for "facts". It has --passages and --all.'],
+    [["check", "--all"], 'There is no option "--all" for "check". It has none.'],
+  ]
+  for (const [words, message] of unknown) assert.throws(() => typed(words), { message })
+  // Whoever asks for the help gets it with nothing above it, and that is no mistake.
+  for (const words of [[], ["help"], ["--help"], ["-h"], ["links", "aging", "--help"]])
+    assert.deepEqual(noSuch(typed(words).command), [], words.join(" "))
+  // A command that there is not is named, above the help.
+  assert.deepEqual(noSuch(typed(["lnks", "aging", "--al"]).command), ['There is no command "lnks".', ""])
+  assert.deepEqual(noSuch(typed(["--all", "links"]).command), [
+    'There is no command "--all". The command comes first, and its options after it.',
+    "",
+  ])
+  assert.deepEqual(["links", "constructor", "help"].map(isCommand), [true, false, false])
 })
 
 test("whoever asks what is missing is told how much of the whole topic that is", () => {
