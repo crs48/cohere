@@ -1,0 +1,267 @@
+{
+  "healthy-living-1": {
+    "about": "Suppose you knew the trade would work. A few more years of whatever life has in store would cost you every slice of birthday cake and every last spoonful of a favorite pudding.",
+    "origin": "In 2015 the World Health Organization called for limits on sugar added to food and drinks and the sugars in honey, syrups and juice.[2] That’s a different bargain from giving up a whole course.",
+    "agree": "I could get used to finishing dinner with a cup of tea. More time with a partner or the chance to meet a grandchild would mean much more to me than any dessert.",
+    "disagree": "I’d be paying for those extra years every time someone made a pie from the first berries of summer. Sharing those little pleasures is part of what makes me want a long life.",
+    "facts": "A 2024 study in seven countries estimated how many years people might gain by changing their whole diet for good.[1] For 40-year-olds switching to the diet the model rated best for a long life, estimated gains ranged from 6.2 years in Chinese women to 9.7 in US men.[1] The model didn’t test giving up dessert alone and can’t promise any one person five extra years.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Life expectancy gains from dietary modifications: a comparative modeling study in 7 countries",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38692410/",
+        "from": "PubMed",
+        "date": "2024-04-29"
+      },
+      {
+        "kind": "read",
+        "title": "WHO calls on countries to reduce sugars intake among adults and children",
+        "url": "https://www.who.int/news-room/detail/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children",
+        "from": "World Health Organization",
+        "date": "2015-03-04"
+      },
+      {
+        "kind": "read",
+        "title": "Healthy diet",
+        "url": "https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet",
+        "from": "World Health Organization",
+        "date": "2026-01-26"
+      },
+      {
+        "kind": "wiki",
+        "title": "Dessert",
+        "url": "https://en.wikipedia.org/wiki/Dessert",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Sugar: Hiding in plain sight - Robert Lustig",
+        "url": "https://www.youtube.com/watch?v=Q4CZ81EmAsw",
+        "from": "TED-Ed",
+        "date": "2014-03-31"
+      }
+    ]
+  },
+  "healthy-living-2": {
+    "about": "A meal can nourish you and be a pleasure. The choice gets harder when following every rule means turning down a dish someone made especially for you.",
+    "origin": "In the 1990s dietitians Evelyn Tribole and Elyse Resch gave a name to an approach called intuitive eating.[2] One part of it is noticing what makes a meal satisfying.[2]",
+    "agree": "I want to look forward to dinner. Learning to cook food I enjoy is a better way to eat well for years than trying to get every meal right and dreading the next one.",
+    "disagree": "A meal can be over in minutes, while how I feel afterward can shape my whole day. If I have to choose, I’d put what my body needs ahead of what tastes best.",
+    "facts": "In a 2020 review, 45 studies looked at how pleasure in eating related to diet or health.[1] Most of the evidence on eating habits pointed toward better diets among people who enjoyed their food, but the findings on health were less consistent.[1] The studies mostly looked at a single point in time.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Can eating pleasure be a lever for healthy eating? A systematic scoping review…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33347469/",
+        "from": "PubMed",
+        "date": "2020-12-21"
+      },
+      {
+        "kind": "wiki",
+        "title": "Intuitive eating",
+        "url": "https://en.wikipedia.org/wiki/Intuitive_eating",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Healthy diet",
+        "url": "https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet",
+        "from": "World Health Organization",
+        "date": "2026-01-26"
+      },
+      {
+        "kind": "video",
+        "title": "Intuitive eating explained: Stop dieting and trust your body | Mayo Clinic On Nutrition Podcast",
+        "url": "https://www.youtube.com/watch?v=fLu7Z7HsO0A",
+        "from": "Mayo Clinic",
+        "date": "2026-07-21"
+      }
+    ]
+  },
+  "healthy-living-3": {
+    "about": "Cooking after a short shift with a stocked kitchen takes a different kind of effort from getting dinner together between jobs. The same person might eat very differently in each situation.",
+    "origin": "In 2019 researchers at the US National Institutes of Health tested what would happen if the same people could eat as much as they liked from two very different menus.[1]",
+    "agree": "I can’t control everything that happens to my health. But it’s my repeated decisions, especially on the days I don’t feel like taking a walk or turning in early, that shape most of my routine.",
+    "disagree": "Money, time, disability and the air where I live can matter before I make a single choice. The person putting in the most effort can still end up the sickest.",
+    "facts": "In the US study, 20 adults spent two weeks on each menu.[1] They ate more calories on the menu of highly processed foods, even though both menus offered similar amounts of energy and nutrients.[1] In 2026 the World Health Organization reported that income and education can affect exposure to health risks and access to care.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Ultra-Processed Diets Cause Excess Calorie Intake and Weight Gain: An Inpatient Randomized Controlled Trial…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31105044/",
+        "from": "PubMed",
+        "date": "2019-05-16"
+      },
+      {
+        "kind": "read",
+        "title": "WHO report examines inequalities in noncommunicable diseases and their risk factors",
+        "url": "https://www.who.int/news/item/20-10-2026-who-report-examines-inequalities-in-noncommunicable-diseases-and-their-risk-factors",
+        "from": "World Health Organization",
+        "date": "2026-10-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "Social determinants of health",
+        "url": "https://en.wikipedia.org/wiki/Social_determinants_of_health",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The Health Gap: Achieving Social Justice in Public Health - Michael Marmot",
+        "url": "https://www.youtube.com/watch?v=nTZoLVtkM8A",
+        "from": "Gresham College",
+        "date": "2026-06-16"
+      }
+    ]
+  },
+  "healthy-living-4": {
+    "about": "A nap break could mean a quiet room and time to sleep or a longer day to make up the time. Someone still has to cover the counter, the phones or the ward.",
+    "origin": "The Spanish word siesta comes from the Latin for the sixth hour after dawn, around noon.[2] A long lunch break in Spain or Portugal needn’t mean anyone actually goes to sleep.[2]",
+    "agree": "When I’m fighting to keep my eyes open I’m slow and I miss things. A short rest could give me a better afternoon and spare a colleague the job of fixing my mistakes.",
+    "disagree": "I wake up foggy, and I can’t fall asleep on cue. I’d rather take a walk or finish earlier than have the whole team arrange its shifts around a daily nap.",
+    "facts": "A 2021 review of 11 studies with 381 participants found that napping helped adults do better on mental tasks, especially ones that required alertness.[1] Results right after waking were mixed.[1] Almost all the tests took place in labs, leaving less evidence about an ordinary workday.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Effects of a Short Daytime Nap on the Cognitive Performance: A Systematic Review and Meta-Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34639511/",
+        "from": "PubMed",
+        "date": "2021-09-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Siesta",
+        "url": "https://en.wikipedia.org/wiki/Siesta",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Nap Duration",
+        "url": "https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod7/05.html",
+        "from": "CDC"
+      },
+      {
+        "kind": "video",
+        "title": "Are naps actually good for us? | Sleeping with Science",
+        "url": "https://www.youtube.com/watch?v=uEHu8LIZUKI",
+        "from": "TED",
+        "date": "2021-11-17"
+      }
+    ]
+  },
+  "healthy-living-6": {
+    "about": "A regular workout can be time alone or a chance to meet a friend. If you felt short of both exercise and company, which would you make room for first?",
+    "origin": "In 1979 researchers reported what happened to 6,928 adults in Alameda County, California, over nine years.[2] People with fewer social ties were more likely to die during that time.[2]",
+    "agree": "A friend notices when I stop going out, brings dinner when I’m sick and gives me a reason to get out of bed on a bad day. That kind of help reaches into almost every part of my life.",
+    "disagree": "Friends can give me every encouragement, but they can’t build my strength or endurance for me. I’d protect the time I need to stay fit enough to keep up with them.",
+    "facts": "A 2010 review of 148 studies linked stronger social relationships to better odds of survival.[1] A 2023 review following more than 30 million people linked exercise outside work to a lower risk of death.[3] The studies counted different things. Neither compared making a good friend with joining a gym.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Social relationships and mortality risk: a meta-analytic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20668659/",
+        "from": "PubMed",
+        "date": "2010-07-27"
+      },
+      {
+        "kind": "study",
+        "title": "Social networks, host resistance, and mortality: a nine-year follow-up study of Alameda County residents",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/425958/",
+        "from": "PubMed",
+        "date": "1979-02"
+      },
+      {
+        "kind": "study",
+        "title": "Non-occupational physical activity and risk of cardiovascular disease, cancer and mortality outcomes…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36854652/",
+        "from": "PubMed",
+        "date": "2023-02-28"
+      },
+      {
+        "kind": "video",
+        "title": "Living in a lonely world, with Julianne Holt-Lunstad, PhD | Speaking of Psychology",
+        "url": "https://www.youtube.com/watch?v=ryywscj4KVI",
+        "from": "American Psychological Association",
+        "date": "2019-02-13"
+      },
+      {
+        "kind": "post",
+        "title": "WHO on why social connection matters",
+        "url": "https://bsky.app/profile/who.int/post/3lsspo6xwmc2j",
+        "from": "World Health Organization on Bluesky",
+        "date": "2025-06-30"
+      }
+    ]
+  },
+  "healthy-living-7": {
+    "about": "Someone whose size has changed may be delighted, worried or simply tired of talking about it. Even a compliment lets them know you’ve been keeping track.",
+    "origin": "In a 2017 study researchers asked college women how often they heard positive remarks about their weight or shape and how they felt about hearing them.[1]",
+    "agree": "You don’t know what caused the change or whether I wanted it. Hearing how good I look today can also leave me wondering what you thought of me before.",
+    "disagree": "If a friend tells me they’re pleased about a change and asks if I’ve noticed, it seems cold to dodge the question. I know them well enough to share their pleasure.",
+    "facts": "In a 2017 study of 280 college women, African American and Latina participants reported stronger negative reactions to praise about weight or shape than European American participants did.[1] In a 2006 experiment, women especially conscious of how others saw them felt better after praise for their appearance or character than after a neutral remark.[2] Neither study tells us what an individual wants to hear.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Positive comments, negative outcomes? The potential downsides of appearance-related commentary…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28226304/",
+        "from": "PubMed",
+        "date": "2017-02-20"
+      },
+      {
+        "kind": "study",
+        "title": "Self-objectification and compliment type: Effects on negative mood",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18089221/",
+        "from": "PubMed",
+        "date": "2006-03-20"
+      },
+      {
+        "kind": "study",
+        "title": "Parental Communication About Body Weight and Adolescent Health…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37377019/",
+        "from": "PubMed",
+        "date": "2023-08-29"
+      },
+      {
+        "kind": "wiki",
+        "title": "Fat talk",
+        "url": "https://en.wikipedia.org/wiki/Fat_talk",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "healthy-living-8": {
+    "about": "An adult with a stuffy nose and a sore throat might want to get through a meeting, get some sleep or get well sooner. Something that helps with one goal may do little for the others.",
+    "origin": "From 1946 to 1989 the Common Cold Unit near Salisbury, England, studied what caused colds and how to prevent and treat them.[2]",
+    "agree": "If a warm drink soothes my throat enough to sleep, that’s all I want. I’d rather start with something I have at home and avoid taking medicine for symptoms I don’t even have.",
+    "disagree": "When the pain keeps me awake, a hot drink only helps until the cup is empty. I’d rather ask a pharmacist what might ease the particular symptom that’s bothering me.",
+    "facts": "In 2026 the US Centers for Disease Control and Prevention said colds have no cure.[1] The agency listed honey for coughs in adults and medicine for pain or fever among ways to feel better.[1] A 2022 review found that combinations of cold medicines gave adults some overall relief, though effects on individual symptoms were small.[3] Some combinations caused more side effects than the treatments they were compared with.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Manage Common Cold",
+        "url": "https://www.cdc.gov/common-cold/treatment/",
+        "from": "CDC",
+        "date": "2026-03-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Common Cold Unit",
+        "url": "https://en.wikipedia.org/wiki/Common_Cold_Unit",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Oral antihistamine-decongestant-analgesic combinations for the common cold",
+        "url": "https://www.cochrane.org/evidence/CD004976_oral-antihistamine-decongestant-analgesic-combinations-common-cold",
+        "from": "Cochrane",
+        "date": "2022-01-21"
+      },
+      {
+        "kind": "read",
+        "title": "Common cold",
+        "url": "https://www.nhs.uk/conditions/common-cold/",
+        "from": "NHS"
+      }
+    ]
+  }
+}
