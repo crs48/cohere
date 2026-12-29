@@ -1,0 +1,938 @@
+{
+  "working-life-1": {
+    "about": "Reading a story to a toddler takes your full attention. Cooking dinner with that toddler underfoot means keeping an eye on them while you do something else. Both take time, but it can be hard to say when the work begins and ends.",
+    "origin": "On October 24, 1975, women across Iceland took the day off to show the value of their work at home and on the job.[1] Fathers took over child care.[2] Some turned up at the office with children in tow because schools and nurseries were closed.[1] Sausages, an easy dinner, sold out.[1]",
+    "agree": "If I pay someone to feed a baby, change diapers and watch for signs of illness, nobody doubts it’s work. Doing it myself takes the same skill, and I’m still on call in the middle of the night.",
+    "disagree": "A parent reading a favorite book with a child can be enjoying family time as much as providing care. Counting every hour of responsibility as a shift on the job misses what makes that relationship special.",
+    "facts": "In 2013 international labor statisticians distinguished work, which includes unpaid child care at home, from employment, which requires pay or profit.[3] In a 2025 US survey, adults living with children under 6 spent an average of 2.3 hours a day on child care as their main activity.[4] They averaged another 5.26 hours a day caring for children under 13 while doing other things.[4]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "50 years ago, the women of Iceland took a day off—and inspired the world",
+        "url": "https://www.nationalgeographic.com/history/article/icelandic-womens-strike",
+        "from": "National Geographic",
+        "date": "2025-10-24"
+      },
+      {
+        "kind": "read",
+        "title": "When Icelandic women brought the country to a stand-still",
+        "url": "https://unric.org/en/when-icelandic-women-brought-the-country-to-a-stand-still/",
+        "from": "United Nations Western Europe",
+        "date": "2026-03-13"
+      },
+      {
+        "kind": "read",
+        "title": "Forms of work: An overview of the new statistical standards",
+        "url": "https://ilostat.ilo.org/methods/concepts-and-definitions/forms-of-work/",
+        "from": "ILOSTAT"
+      },
+      {
+        "kind": "data",
+        "title": "American Time Use Survey - 2025 Results",
+        "url": "https://www.bls.gov/news.release/archives/atus_06252026.pdf",
+        "from": "U.S. Bureau of Labor Statistics",
+        "date": "2026-06-25"
+      },
+      {
+        "kind": "study",
+        "title": "Unpaid Household Work: Estimated Value and Time Spent on Domestic Tasks and Caregiving",
+        "url": "https://www.gao.gov/products/gao-26-107871",
+        "from": "U.S. Government Accountability Office",
+        "date": "2026-09-17"
+      },
+      {
+        "kind": "video",
+        "title": "What is the real value of unpaid work?",
+        "url": "https://www.youtube.com/watch?v=fcqt0QzgUFU",
+        "from": "UN Women",
+        "date": "2017-03-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "1975 Icelandic women’s strike",
+        "url": "https://en.wikipedia.org/wiki/1975_Icelandic_women%27s_strike",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "working-life-2": {
+    "about": "A design team might spend the morning sketching ideas together, the afternoon building separate parts and the evening choosing what to keep. The best setting for each task might be different.",
+    "origin": "In February 2001, seventeen people met at a Utah ski resort to find a way to build software with less paperwork.[2] They wrote the Agile Manifesto.[2] Its guiding principles call a face-to-face conversation the best way to pass information around a team.[3]",
+    "agree": "When somebody looks puzzled, you can stop and sketch the missing step. A teammate passing by might see what you missed. It’s hard to schedule a call for a question you didn’t know you had.",
+    "disagree": "In a busy room the quickest voice can set the direction before anyone else has thought it through. Sharing a draft gives quieter teammates time to test an idea and leaves a record of how the team decided.",
+    "facts": "In 2022 researchers reported that teams on video came up with fewer creative ideas in a lab and in field tests across five countries.[1] They found no clear disadvantage in choosing ideas and some signs of an advantage.[1] A 2026 study at a Fortune 500 company found that software engineers sitting near teammates got 18.3% more feedback on their code.[4] Code quality improved, but experienced engineers wrote less code.[4]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Virtual communication curbs creative idea generation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35477754/",
+        "from": "Nature",
+        "date": "2022-04-27"
+      },
+      {
+        "kind": "read",
+        "title": "History: The Agile Manifesto",
+        "url": "https://agilemanifesto.org/history.html",
+        "from": "Agile Alliance",
+        "date": "2001"
+      },
+      {
+        "kind": "read",
+        "title": "Principles behind the Agile Manifesto",
+        "url": "https://agilemanifesto.org/principles.html",
+        "from": "Agile Manifesto"
+      },
+      {
+        "kind": "study",
+        "title": "The Power of Proximity to Coworkers",
+        "url": "https://academic.oup.com/qje/article/141/3/1825/8676722",
+        "from": "The Quarterly Journal of Economics",
+        "date": "2026-05-12"
+      },
+      {
+        "kind": "news",
+        "title": "Study finds hybrid work benefits companies and employees",
+        "url": "https://news.stanford.edu/stories/2024/06/hybrid-work-is-a-win-win-win-for-companies-workers",
+        "from": "Stanford Report",
+        "date": "2024-06-12"
+      },
+      {
+        "kind": "video",
+        "title": "4 Ways to Make Hybrid Work Better for Everyone | The Way We Work, a TED series",
+        "url": "https://www.youtube.com/watch?v=40TumEHQk8A",
+        "from": "TED",
+        "date": "2023-04-12"
+      },
+      {
+        "kind": "wiki",
+        "title": "Virtual team",
+        "url": "https://en.wikipedia.org/wiki/Virtual_team",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "working-life-3": {
+    "about": "Imagine having every Friday off and a smaller paycheck. How much you’d miss the money could depend on what you’d save on child care and travel, and whether Friday’s work would still be waiting for you on Monday.",
+    "origin": "When Volkswagen’s sales fell in 1993, the German carmaker and the union IG Metall agreed on a four-day week to avoid layoffs.[1] Hours fell by 20% and average pay before taxes by 16%.[1] Spreading bonus money across the year helped workers keep their regular monthly pay.[1]",
+    "agree": "I could pick up my kids from school, help my parents or take a class in daylight. I might be able to earn the money back later. I can’t buy back those afternoons.",
+    "disagree": "I’d rather keep the pay and build up savings. If a broken boiler or a rent increase meant I had to find extra work, I’d have given up a day’s pay without getting the free day.",
+    "facts": "In a 2015 US poll by YouGov and the Huffington Post, 20% would drop a workday for 20% less pay, 61% would decline and 19% were unsure.[2] In a 2026 BadCredit.org survey, 760 US adults answered a similar question.[3] For a permanent four-day week, 34% would accept a 10% or 15% pay cut, 63% would decline and 3% already worked four days.[3] The pollsters did not adjust those results to match the US population.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Volkswagen returns to three-shift system",
+        "url": "https://www.eurofound.europa.eu/en/publications/all/volkswagen-returns-three-shift-system",
+        "from": "Eurofound",
+        "date": "1999-03-27"
+      },
+      {
+        "kind": "data",
+        "title": "Poll Results: Work",
+        "url": "https://yougov.com/en-us/articles/12911-poll-results-work",
+        "from": "YouGov",
+        "date": "2015-07-29"
+      },
+      {
+        "kind": "news",
+        "title": "Republicans, Young Adults Most Willing To Take 4-Day Workweek Pay Cut",
+        "url": "https://studyfinds.com/4-day-workweek-pay-cut/",
+        "from": "StudyFinds",
+        "date": "2026-10-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Four-day workweek",
+        "url": "https://en.wikipedia.org/wiki/Four-day_workweek",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How a 4-day workweek could help with employee burnout",
+        "url": "https://www.youtube.com/watch?v=lJeoZfhFjQE",
+        "from": "Yahoo Finance",
+        "date": "2024-05-01"
+      }
+    ]
+  },
+  "working-life-4": {
+    "about": "Imagine two job offers with the same hours, commute and security. The dull one leaves enough for savings and hobbies. The other barely covers the bills, but you’d look forward to going in.",
+    "origin": "In “The Wealth of Nations”, first published in 1776, Adam Smith used fishing to explain why some enjoyable jobs paid so little.[1] He argued that so many people loved fishing that more tried to earn a living at it than the trade could support comfortably.[1]",
+    "agree": "A boring job ends when I clock out. Worrying about money can keep me up all night. A good paycheck buys me the freedom to enjoy my evenings and to walk away if the job gets worse.",
+    "disagree": "My time at work counts as part of my life. If I spend it watching the clock, I might have little energy left for the things that paycheck buys. I’d trade some comforts for days I enjoy.",
+    "facts": "In 2023 YouGov gave US adults a starker choice.[2] A low-paying job they loved appealed to 50%, a high-paying job they hated to 26%, and 24% were unsure.[2] A 2026 US study looked at people who changed jobs from 2021 to 2023.[3] More interesting work predicted a better overall rating for the new job more reliably than a rise in pay and benefits did.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "An Inquiry into the Nature and Causes of the Wealth of Nations",
+        "url": "https://www.econlib.org/library/Smith/smWN.html?chapter_num=13",
+        "from": "Adam Smith",
+        "date": "1776"
+      },
+      {
+        "kind": "data",
+        "title": "Would you rather have a low-paying job that you love or a high-paying job that you hate?",
+        "url": "https://yougov.com/en-us/daily-results/20230313-b0556-2",
+        "from": "YouGov",
+        "date": "2023-03-13"
+      },
+      {
+        "kind": "study",
+        "title": "What makes a job better? Survey evidence from job changers",
+        "url": "https://www.bls.gov/opub/mlr/2026/article/what-makes-a-job-better-survey-evidence-from-job-changers.htm",
+        "from": "US Bureau of Labor Statistics",
+        "date": "2026-06-23"
+      },
+      {
+        "kind": "news",
+        "title": "What makes one job better than the next? Interesting work, BLS says.",
+        "url": "https://www.hrdive.com/news/what-makes-one-job-better-than-the-next-interesting-work-bls/823972/",
+        "from": "HR Dive",
+        "date": "2026-06-29"
+      },
+      {
+        "kind": "read",
+        "title": "It’s Not Just the Paycheck: Total Compensation is Under Pressure",
+        "url": "https://hiringlab.indeed.com/2026/11/18/total-compensation-is-under-pressure/",
+        "from": "Indeed Hiring Lab",
+        "date": "2026-11-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "Compensating differential",
+        "url": "https://en.wikipedia.org/wiki/Compensating_differential",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Can Work Make You Happy? Should It?",
+        "url": "https://www.youtube.com/watch?v=dNlow1wdRgM",
+        "from": "Harvard Business Review",
+        "date": "2024-09-24"
+      }
+    ]
+  },
+  "working-life-5": {
+    "about": "Imagine a mechanic who keeps missing the same fault. The garage might be free to let the mechanic go, or it might first have to show what went wrong and what help it offered.",
+    "origin": "In 1884 a Tennessee court said employers should be free to fire workers for any reason.[1] Britain’s Industrial Relations Act of 1971 let employees challenge unfair dismissals.[2] In the 2009 to 2010 school year Washington DC began rating teachers under a system that tied low scores to dismissal.[3]",
+    "agree": "Someone has to fix those mistakes. Once the problem is clear and keeps happening, making the rest of the team cover for a coworker is unfair. Customers pay for the delay too.",
+    "disagree": "A rushed decision can cost a good worker a livelihood. Asking a boss to show the evidence and give the worker a chance to improve can uncover faulty equipment, poor training or favoritism.",
+    "facts": "In the Washington DC program’s first year, a warning about possible dismissal had no clear effect on teachers’ scores or whether they stayed.[3] After the second year, teachers just below the cutoff were more likely to leave.[3] Those who stayed improved their scores more than teachers just above it.[3] Britain’s 2025 law was set to cut the usual wait for unfair dismissal protection from two years to six months in January 2027.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "At-will employment",
+        "url": "https://en.wikipedia.org/wiki/At-will_employment",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Unfair dismissal: qualifying service rule",
+        "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-8347/",
+        "from": "House of Commons Library",
+        "date": "2018-06-20"
+      },
+      {
+        "kind": "news",
+        "title": "Incentive plan for Washington DC teachers drives performance gains, Stanford/Virginia researchers say",
+        "url": "https://ed.stanford.edu/news/incentive-plan-washington-dc-teachers-drives-performance-gains-stanford-study-suggests",
+        "from": "Stanford Graduate School of Education",
+        "date": "2013-10-17"
+      },
+      {
+        "kind": "law",
+        "title": "Unfair dismissal",
+        "url": "https://www.gov.uk/government/publications/employment-rights-bill-factsheets/unfair-dismissal",
+        "from": "UK Government",
+        "date": "2026-11-25"
+      },
+      {
+        "kind": "read",
+        "title": "Dismissals for capability or conduct",
+        "url": "https://www.acas.org.uk/performance-management/dismissals-for-capability-or-conduct",
+        "from": "Acas",
+        "date": "2026-06-23"
+      },
+      {
+        "kind": "news",
+        "title": "Finland approves law to ease job dismissal grounds",
+        "url": "https://yle.fi/a/74-20200745",
+        "from": "Yle News",
+        "date": "2025-12-19"
+      }
+    ]
+  },
+  "working-life-6": {
+    "about": "A right to ignore a message is different from a ban on sending it. Under rules Australia extended to small businesses in 2025, bosses can call after work but employees can decline to answer unless that would be unreasonable.[1]",
+    "origin": "An ambulance worker in France lost his job after missing three calls on his own phone.[2] In 2004 a French court ruled that being unreachable after hours didn’t count as misconduct.[2] The right to disconnect became part of French labor law in 2017.[3]",
+    "agree": "Even a quick question can pull you back into work for the rest of the evening. When the person asking decides your next raise, it’s hard to believe you’re free to ignore it.",
+    "disagree": "I’d want to know tonight if tomorrow’s shift was canceled. And if I leave early to pick up my kids, I might prefer to catch up later. We can agree on what needs an answer and what can wait.",
+    "facts": "In Eurofound’s 2024 EU survey, 59% of workers contacted daily after hours said they felt stressed at work all or nearly all the time.[4] Among those never contacted after hours, it was 17%.[4] Workers short of time to finish their tasks were more likely to hear from work after hours.[4] In December 2026 the European Commission proposed a right to disconnect across the EU.[5]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Right to disconnect",
+        "url": "https://www.fairwork.gov.au/employment-conditions/right-to-disconnect",
+        "from": "Fair Work Ombudsman",
+        "date": "2026-06-18"
+      },
+      {
+        "kind": "law",
+        "title": "Cour de cassation, Chambre sociale, 17 février 2004, 01-45.889",
+        "url": "https://justice.pappers.fr/decision/a2f2122038f4513a28a942e25a72dce61563d935",
+        "from": "Cour de cassation",
+        "date": "2004-02-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "Right to disconnect",
+        "url": "https://en.wikipedia.org/wiki/Right_to_disconnect",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "The never-ending workday in flexible-working Europe",
+        "url": "https://www.eurofound.europa.eu/en/publications/all/the-never-ending-workday-in-flexible-working-europe",
+        "from": "Eurofound",
+        "date": "2026-06-19"
+      },
+      {
+        "kind": "news",
+        "title": "Commission proposes Quality Jobs Act to strengthen workers’ rights and give businesses clearer rules",
+        "url": "https://employment-social-affairs.ec.europa.eu/news/commission-proposes-quality-jobs-act-strengthen-workers-rights-and-give-businesses-clearer-rules-2026-12-15_en",
+        "from": "European Commission",
+        "date": "2026-12-15"
+      },
+      {
+        "kind": "video",
+        "title": "The right to disconnect: French law lets employees switch off after work (part 2)",
+        "url": "https://www.youtube.com/watch?v=pTvwOTQ_E7M",
+        "from": "FRANCE 24 English",
+        "date": "2017-01-03"
+      },
+      {
+        "kind": "post",
+        "title": "The European Commission outlines its proposed right to disconnect",
+        "url": "https://bsky.app/profile/ec.europa.eu/post/3n4rzvb3edk25",
+        "from": "European Commission on Bluesky",
+        "date": "2026-12-16"
+      }
+    ]
+  },
+  "working-life-7": {
+    "about": "An extra job can be a chance to try out the work you want. It can also be a chore that takes time away from the work your boss will judge you on.",
+    "origin": "Ralph Parlette’s book The University of Hard Knocks came out in 1917.[5] In it he shakes a jar of beans and walnuts.[4] The walnuts rise to the top.[4] He told young workers that taking on more than their pay called for would help them grow until a promotion was just as certain.[4]",
+    "agree": "If you want to run a team, offer to train a new hire. You get practice, and when a job opens up you can point to someone you helped succeed. You can tell that story at another company too.",
+    "disagree": "If you always cover the late shift, your boss has a good reason to keep you right where you are. You could spend that time learning a skill another employer would pay for.",
+    "facts": "In an experiment published in 2023, business students played bosses and workers earning a fixed wage in points.[1][3] Those who won promotions had chosen effort levels 18% higher on average.[1] A study published online in 2011 compared consultants at a US firm who billed clients for similar hours.[2] More time on voluntary tasks went with smaller raises and no clear difference in promotion chances.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Harder Work Pays Off for Promotions",
+        "url": "https://news.mccombs.utexas.edu/research/harder-work-pays-off-for-promotions/",
+        "from": "McCombs School of Business",
+        "date": "2023-05-24"
+      },
+      {
+        "kind": "study",
+        "title": "Organizational Citizenship Behavior and Career Outcomes: The Cost of Being a Good Citizen",
+        "url": "https://www.researchgate.net/publication/258154174_Organizational_Citizenship_Behavior_and_Career_Outcomes_The_Cost_of_Being_a_Good_Citizen",
+        "from": "Journal of Management",
+        "date": "2011-05-23"
+      },
+      {
+        "kind": "study",
+        "title": "Promote Internally or Hire Externally? The Role of Gift Exchange and Performance Measurement Precision",
+        "url": "https://dare.uva.nl/id/9c40b8a8-6072-4592-ace3-2d8afd7b7f7e",
+        "from": "Journal of Accounting Research",
+        "date": "2023-05"
+      },
+      {
+        "kind": "read",
+        "title": "The University of Hard Knocks",
+        "url": "https://www.gutenberg.org/files/455/455-h/455-h.htm",
+        "from": "Project Gutenberg",
+        "date": "2008-09-13"
+      },
+      {
+        "kind": "read",
+        "title": "The University of Hard Knocks: The School that Completes Our Education",
+        "url": "https://books.google.com/books/about/The_University_of_Hard_Knocks.html?id=3e0NAAAAYAAJ",
+        "from": "Google Books",
+        "date": "1917"
+      },
+      {
+        "kind": "news",
+        "title": "Navigating the New Path to Promotion",
+        "url": "https://www.rhsmith.umd.edu/news/navigating-new-path-promotion",
+        "from": "Robert H. Smith School of Business",
+        "date": "2026-03-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "Organizational citizenship behavior",
+        "url": "https://en.wikipedia.org/wiki/Organizational_citizenship_behavior",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "working-life-8": {
+    "about": "A team could interview candidates and settle the choice by vote. The people who own the business could still set the budget and decide what the manager has to deliver.",
+    "origin": "In the 1980s, candidates for a manager’s job at Semco in Brazil faced an unusual interview panel.[1] Under Ricardo Semler, the people they would supervise got to question them and vote on who got the job.[1] By 2003, staff could also decide their own hours and pay.[2]",
+    "agree": "Workers see who spots trouble early, teaches newcomers and gives credit where it belongs. A boss who needs their votes has a reason to listen when they say a deadline is impossible.",
+    "disagree": "A manager may have to stop a popular coworker from taking all the best shifts. Someone who depends on the team for votes may find it hard to stand up for the person everyone else leaves out.",
+    "facts": "In an experiment published in 2012, farmers in Uganda contributed more to the group when they elected a leader than when a lottery picked one.[3] That leaves open how a manager picked by the owner would compare. In May 2015, the Berlin Philharmonic spent over 11 hours trying to pick a chief conductor without settling on one.[4] The orchestra announced its choice in June.[5]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Workplace democracy",
+        "url": "https://en.wikipedia.org/wiki/Workplace_democracy",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Who’s in charge here? No one",
+        "url": "https://www.theguardian.com/business/2003/apr/27/theobserver.observerbusiness7",
+        "from": "The Guardian",
+        "date": "2003-04-26"
+      },
+      {
+        "kind": "study",
+        "title": "The Impact of Elections on Cooperation: Evidence from a Lab-in-the-Field Experiment in Uganda",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3666592/",
+        "from": "American Journal of Political Science",
+        "date": "2012-06-18"
+      },
+      {
+        "kind": "news",
+        "title": "Berlin Philharmonic deadlocked over Simon Rattle’s successor",
+        "url": "https://www.theguardian.com/music/2015/may/11/berlin-philharmonic-imon-rattle-orchestra-vote-chief-conductor",
+        "from": "The Guardian",
+        "date": "2015-05-11"
+      },
+      {
+        "kind": "news",
+        "title": "Kirill Petrenko is new Berlin Phil chief conductor",
+        "url": "https://www.classical-music.com/news/kirill-petrenko-new-berlin-phil-chief-conductor",
+        "from": "Classical Music",
+        "date": "2015-06-22"
+      },
+      {
+        "kind": "video",
+        "title": "How to run a company with (almost) no rules",
+        "url": "https://www.ted.com/talks/ricardo_semler_how_to_run_a_company_with_almost_no_rules",
+        "from": "TED",
+        "date": "2015-02"
+      }
+    ]
+  },
+  "working-life-9": {
+    "about": "Suppose factory dust makes a worker sick. Making the boss answer for it could mean covering lost wages or paying a fine. A key question is whether the boss could reasonably have prevented the illness.",
+    "origin": "In 1888 women went on strike at a London match factory where white phosphorus damaged workers’ jaws.[1] There was no separate place to eat.[1] Britain’s 1897 compensation law left out industrial diseases.[2] A 1906 law covered six, including phosphorus poisoning in certain jobs.[2]",
+    "agree": "The boss chooses the materials, sets the pace and decides how much to spend on safety. Making the boss bear the cost of illness gives workers a better chance of getting safer conditions before anyone gets sick.",
+    "disagree": "A boss can take every reasonable precaution and still have a worker fall ill. Employers could pay into a common insurance fund so sick workers get help without anyone having to blame an individual manager.",
+    "facts": "In Great Britain, an estimated 1.8 million workers reported work-related illness in 2025 to 2026.[3] In December 2026 a court in Birmingham fined Morgan Motor Company £240,000 for failing to protect workers from wood dust.[4] In British Columbia, employers pay for insurance that covers work-related illness without workers having to prove fault.[5]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "The match girls’ strike of 1888",
+        "url": "https://www.londonmuseum.org.uk/collections/london-stories/match-girls-strike-1888/",
+        "from": "London Museum"
+      },
+      {
+        "kind": "law",
+        "title": "IIAC annual report: 2025 to 2026",
+        "url": "https://www.gov.uk/government/publications/iiac-annual-report-2025-to-2026/iiac-annual-report-2025-to-2026",
+        "from": "Industrial Injuries Advisory Council",
+        "date": "2026-10-21"
+      },
+      {
+        "kind": "data",
+        "title": "Work-related ill health and occupational disease in Great Britain",
+        "url": "https://www.hse.gov.uk/statistics/causdis/overview.htm",
+        "from": "Health and Safety Executive",
+        "date": "2026-10-28"
+      },
+      {
+        "kind": "news",
+        "title": "Motor company faces action after worker’s cancer diagnosis",
+        "url": "https://www.hsmsearch.com/news/motor-company-faces-action-after-workers-cancer-diagnosis/",
+        "from": "Health & Safety Matters",
+        "date": "2026-12-10"
+      },
+      {
+        "kind": "read",
+        "title": "Benefits of coverage",
+        "url": "https://www.worksafebc.com/en/insurance/need-coverage/benefits-of-coverage",
+        "from": "WorkSafeBC",
+        "date": "2026-05-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "Occupational disease",
+        "url": "https://en.wikipedia.org/wiki/Occupational_disease",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Tunnel workers exposed to toxic silica dust levels far beyond safe limits | ABC NEWS",
+        "url": "https://www.youtube.com/watch?v=6fgGV-al4b0",
+        "from": "ABC News (Australia)",
+        "date": "2026-07-27"
+      }
+    ]
+  },
+  "working-life-10": {
+    "about": "The same paycheck might cover rent and groceries for someone sharing an apartment and leave a single parent short. A living wage depends on where you live, who relies on your pay and what counts as a necessity.",
+    "origin": "In Australia’s 1907 Harvester case, a judge heard from factory workers and their wives about expenses from boots to books.[1] He settled on seven shillings a day for a man supporting a family of five.[1] The High Court struck down the ruling in 1908, but its approach shaped wage talks for decades.[1]",
+    "agree": "If a business needs someone’s whole working week, the job should cover the cost of living near it. Otherwise workers have to give up evenings with their families for extra shifts, or taxpayers have to make up the gap.",
+    "disagree": "A job can be worth the same whoever does it. A small shop might be able to pay for the work but not the rent and child care of every family. Public benefits can reach those who need more without putting the job at risk.",
+    "facts": "In 2025 and 2026, UK researchers asked the public what private renters need in towns and cities outside London.[2] At £12.71 an hour, the April 2026 minimum for ages 21 and up, a single adult without children working 37.5 hours weekly reached 73% of the minimum budget after housing costs.[2] A couple without children both working those hours at that rate reached 112% of theirs.[2] The UK announced a rise to £13.21 an hour for April 2027.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Harvester Judgement",
+        "url": "https://www.nma.gov.au/defining-moments/resources/harvester-judgement",
+        "from": "National Museum of Australia",
+        "date": "2023-09-12"
+      },
+      {
+        "kind": "study",
+        "title": "A Minimum Income Standard for the United Kingdom in 2026",
+        "url": "https://www.jrf.org.uk/income-savings-and-debt/a-minimum-income-standard-for-the-united-kingdom-in-2026",
+        "from": "Joseph Rowntree Foundation",
+        "date": "2026-09-08"
+      },
+      {
+        "kind": "law",
+        "title": "LPC recommendations take the National Living Wage to £13.21",
+        "url": "https://www.gov.uk/government/news/lpc-recommendations-take-the-national-living-wage-to-1321",
+        "from": "Low Pay Commission",
+        "date": "2026-10-28"
+      },
+      {
+        "kind": "news",
+        "title": "Increases to Real Living Wage hourly rates",
+        "url": "https://www.itv.com/news/2026-10-14/increases-to-real-living-wage-hourly-rates",
+        "from": "ITV News",
+        "date": "2026-10-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "Living wage",
+        "url": "https://en.wikipedia.org/wiki/Living_wage",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Real Living Wage Rises To £14.10 As Minimum Wage Stays At £12.71 | Storm & Alexis",
+        "url": "https://www.youtube.com/watch?v=cRECgnWfXww",
+        "from": "Jeremy Vine & Daytime on 5",
+        "date": "2026-10-18"
+      },
+      {
+        "kind": "post",
+        "title": "Bernie Sanders calls for a living wage for full-time workers",
+        "url": "https://bsky.app/profile/sanders.senate.gov/post/3mbck33tq5c2j",
+        "from": "Senator Bernie Sanders on Bluesky",
+        "date": "2025-12-31"
+      }
+    ]
+  },
+  "working-life-11": {
+    "about": "Knowing your hourly rate won’t tell you what you’ll earn if you have to keep Friday night free and wait for a call. A schedule can be an estimate or a promise to pay even if the shift falls through.",
+    "origin": "In 2014 San Francisco voted to make certain retail chains give staff two weeks’ notice of shifts.[2] The rules also called for pay when workers stayed on call but got no work.[2] In 2016 Seattle voted for similar rules covering workers at large retail and restaurant chains.[3]",
+    "agree": "The store can change its mind about opening late. I can’t get a refund from the babysitter or pick up the shift I turned down elsewhere. I need to know what I’ll earn before I commit.",
+    "disagree": "A café can’t tell in advance whether rain will empty the patio. If the owner has to promise hours and pay ahead of time, I might lose chances to pick up work on busy days.",
+    "facts": "A 2021 study found that Seattle’s law improved workers’ sleep and financial security but had no clear effect on mental distress.[1] A 2026 US review found no firm evidence that such laws cut jobs or hours in the industries they covered.[4] In December 2026 Britain had yet to announce when its new shift notice rights for workers with few or no guaranteed hours would start.[5]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Improving health and economic security by reducing work schedule uncertainty",
+        "url": "https://shift.hks.harvard.edu/improving-health-and-economic-security-by-reducing-work-schedule-uncertainty/",
+        "from": "The Shift Project",
+        "date": "2021-10-07"
+      },
+      {
+        "kind": "law",
+        "title": "Formula Retail Employee Rights Ordinances",
+        "url": "https://www.sf.gov/sites/default/files/2024-03/FRERO_FAQs%20%282015%29_0.pdf",
+        "from": "City of San Francisco",
+        "date": "2015-08-05"
+      },
+      {
+        "kind": "news",
+        "title": "Mayor Murray, Councilmembers applaud unanimous adoption of secure scheduling legislation",
+        "url": "https://council.seattle.gov/2016/09/19/mayor-murray-councilmembers-applaud-unanimous-adoption-of-secure-scheduling-legislation/",
+        "from": "Seattle City Council",
+        "date": "2016-09-19"
+      },
+      {
+        "kind": "study",
+        "title": "How Well is Fair Workweek Working? A Review of Existing Research",
+        "url": "https://shift.hks.harvard.edu/fair-workweek-research-review/",
+        "from": "The Shift Project",
+        "date": "2026-07-14"
+      },
+      {
+        "kind": "law",
+        "title": "Employment Rights Act 2025",
+        "url": "https://www.acas.org.uk/employment-rights-act-2025",
+        "from": "Acas",
+        "date": "2026-12-24"
+      },
+      {
+        "kind": "video",
+        "title": "DCWP Commissioner encourages workers to report scheduling violations",
+        "url": "https://www.youtube.com/watch?v=zFU-gYm149g",
+        "from": "NY1",
+        "date": "2026-03-24"
+      },
+      {
+        "kind": "wiki",
+        "title": "Shift work",
+        "url": "https://en.wikipedia.org/wiki/Shift_work",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "working-life-12": {
+    "about": "A company might call a worker an independent contractor to avoid paying for time off or contributing to a retirement fund.[1] The hard part is telling whether the worker really runs a business of their own.",
+    "origin": "In 1947 the US Supreme Court treated men unloading coal as employees for Social Security.[2] Truck drivers in the same case were independent contractors who owned their trucks and hired helpers.[2] In 2021 Britain’s top court ruled that a group of Uber drivers had a right to the minimum wage.[3]",
+    "agree": "If a company still sets my hours and tells me exactly how to work, changing the words on my contract shouldn’t cost me paid leave. That shortcut also lets the company undercut rivals who pay for it.",
+    "disagree": "A small business might hire a freelancer because it costs less. The freelancer might prefer setting a fee and taking other clients. Saving money alone says little about whether the deal is fair.",
+    "facts": "Australia warned in 2026 that employers can face penalties for calling employees contractors without reasonable grounds.[1] EU countries had until December 2, 2026 to put new rules for online work platforms into law.[4] Under those rules, evidence of direction and control makes the platform the presumed employer unless it proves otherwise.[5] A US wage rule due in January 2027 gives extra weight to control and the chance of profit or loss.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Sham contracting in the spotlight",
+        "url": "https://www.fairwork.gov.au/newsroom/media-releases/2026-media-releases/march-2026/20260313-sham-contracting-media-release",
+        "from": "Fair Work Ombudsman",
+        "date": "2026-03-13"
+      },
+      {
+        "kind": "law",
+        "title": "Federal Register, Volume 91 Issue 224 (Monday, November 23, 2026)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-23/html/2026-23777.htm",
+        "from": "US Department of Labor",
+        "date": "2026-11-23"
+      },
+      {
+        "kind": "news",
+        "title": "Uber drivers entitled to worker rights, top UK court rules in blow to business model",
+        "url": "https://www.investing.com/news/technology-news/uber-drivers-entitled-to-worker-rights-top-uk-court-rules-in-blow-to-business-model-2423622",
+        "from": "Reuters",
+        "date": "2021-02-19"
+      },
+      {
+        "kind": "news",
+        "title": "Commission calls for EU platform work rules to become a reality across EU countries",
+        "url": "https://employment-social-affairs.ec.europa.eu/news/commission-calls-eu-platform-work-rules-become-reality-across-eu-countries-2026-12-02_en",
+        "from": "European Commission",
+        "date": "2026-12-02"
+      },
+      {
+        "kind": "law",
+        "title": "EU rules on platform work",
+        "url": "https://www.consilium.europa.eu/en/policies/platform-work-eu/",
+        "from": "Council of the European Union",
+        "date": "2026-12-16"
+      },
+      {
+        "kind": "video",
+        "title": "Uber drivers must be treated as workers not self-employed contractors, Supreme Court rules",
+        "url": "https://www.youtube.com/watch?v=X8o9O2yiPSI",
+        "from": "Channel 4 News",
+        "date": "2021-02-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Independent contractor-employee distinction",
+        "url": "https://en.wikipedia.org/wiki/Independent_contractor-employee_distinction",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "working-life-13": {
+    "about": "How much is it worth to catch a change in a patient’s breathing, teach a child to read or help someone dress? One way to judge the pay is to look at other jobs that take as much skill and carry as much responsibility.",
+    "origin": "In 2013 a New Zealand union argued in court that men in equally demanding jobs earned more than staff caring for older residents.[2] A 2017 deal covered 55,000 care and support workers.[3] Those on the minimum wage were promised a raise from NZ$15.75 to at least NZ$19 an hour.[3]",
+    "agree": "We count on people in these jobs to see when someone needs help and know what to do. Better pay could keep an experienced nurse on the ward, a trusted aide in the home and a good teacher in the classroom.",
+    "disagree": "These jobs can pay very differently. With a fixed budget, a raise for everyone could mean fewer people on each shift or larger classes. Put the money where pay is lowest or jobs are hardest to fill.",
+    "facts": "US wage estimates for May 2025 put the average annual wage at $69,770 across occupations.[1] Home health and personal care aides averaged $36,120, elementary school teachers outside special education $72,650 and registered nurses $101,420.[1] In 2025 New Zealand canceled 33 pay equity claims, including those for teachers and health workers.[4] In December 2026 the government appealed a court ruling that the changes discriminated against women.[4]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Occupational Employment and Wages - May 2025",
+        "url": "https://www.bls.gov/news.release/archives/ocwage_05152026.pdf",
+        "from": "US Bureau of Labor Statistics",
+        "date": "2026-05-15"
+      },
+      {
+        "kind": "read",
+        "title": "Fifty years of the Equal Pay Act 1972",
+        "url": "https://www3.parliament.nz/media/9697/fifty-years-of-the-equal-pay-act-1972.pdf",
+        "from": "New Zealand Parliament",
+        "date": "2022-10"
+      },
+      {
+        "kind": "news",
+        "title": "$2 billion pay equity settlement for 55,000 health care workers",
+        "url": "https://www.beehive.govt.nz/release/2-billion-pay-equity-settlement-55000-health-care-workers",
+        "from": "New Zealand Government",
+        "date": "2017-04-19"
+      },
+      {
+        "kind": "news",
+        "title": "Crown appeals pay equity ruling, leaving next New Zealand government to decide",
+        "url": "https://newswire.co.nz/2026/12/crown-law-appeals-pay-equity-ruling-bill-of-rights-new-zealand/",
+        "from": "News Wire",
+        "date": "2026-12-18"
+      },
+      {
+        "kind": "study",
+        "title": "Outside job options for adult social care workers in England",
+        "url": "https://ifs.org.uk/publications/outside-job-options-adult-social-care-workers-england",
+        "from": "Institute for Fiscal Studies",
+        "date": "2026-12-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Care work",
+        "url": "https://en.wikipedia.org/wiki/Care_work",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Greens put $4.5b bill on first part of reversing government’s pay equity changes | RNZ",
+        "url": "https://www.youtube.com/watch?v=jArsQstvZxE",
+        "from": "RNZ",
+        "date": "2026-09-30"
+      }
+    ]
+  },
+  "working-life-14": {
+    "about": "A union lets workers negotiate together over things like pay and safety. A rule protecting people who join can still let a boss fire a member for doing a poor job.",
+    "origin": "In the early 1900s some US employers would only hire people who promised to stay out of a union.[1] These promises were known as “yellow dog” contracts.[1] The Norris-LaGuardia Act of 1932 barred federal courts from enforcing them.[1]",
+    "agree": "Who will be the first to sign up if it might cost them their job? Even people in a vital service need a way to speak up together. You can limit strikes without taking away that voice.",
+    "disagree": "Some jobs put you on the other side of the table. A manager trusted with the company’s plans for wage talks should have to choose between that job and membership in the union across from them.",
+    "facts": "In 1984 Britain banned union membership at its intelligence agency GCHQ, citing national security.[2] By the time it lifted the ban in 1997, 14 workers had lost their jobs for refusing to quit their unions.[2] British law generally bars firing people for joining or staying out.[3] Employers in Great Britain must tell new workers about the right to join from January 2027 and existing staff by April 5, 2027.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "yellow dog contract",
+        "url": "https://www.law.cornell.edu/wex/yellow_dog_contract",
+        "from": "Cornell Legal Information Institute",
+        "date": "2024-11"
+      },
+      {
+        "kind": "news",
+        "title": "Cook agrees pay-out for GCHQ jobs",
+        "url": "https://www.theguardian.com/politics/1999/jan/13/uk.politicalnews2",
+        "from": "The Guardian",
+        "date": "1999-01-13"
+      },
+      {
+        "kind": "law",
+        "title": "Trade union membership: your employment rights",
+        "url": "https://www.gov.uk/join-trade-union/trade-union-membership-your-employment-rights",
+        "from": "UK Government"
+      },
+      {
+        "kind": "law",
+        "title": "Informing workers of their right to join a trade union",
+        "url": "https://www.gov.uk/government/publications/informing-workers-of-their-right-to-join-a-union-guidance/informing-workers-of-their-right-to-join-a-trade-union",
+        "from": "UK Government",
+        "date": "2026-11-16"
+      },
+      {
+        "kind": "wiki",
+        "title": "GCHQ trade union ban",
+        "url": "https://en.wikipedia.org/wiki/GCHQ_trade_union_ban",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "ILO Helpdesk: Questions and answers on business and freedom of association",
+        "url": "https://www.ilo.org/ilo-helpdesk-business-international-labour-standards/ilo-helpdesk-business-and-freedom-association/ilo-helpdesk-questions-and-answers-business-and-freedom-association",
+        "from": "International Labour Organization"
+      },
+      {
+        "kind": "video",
+        "title": "How Labor Unions Shape Society | Margaret Levi | TED",
+        "url": "https://www.youtube.com/watch?v=tz-DaaAKriE",
+        "from": "TED",
+        "date": "2022-06-16"
+      }
+    ]
+  },
+  "working-life-15": {
+    "about": "A bakery could close on Fridays or stay open while the bakers take turns having an extra day off. Either way, they could fit the same hours into longer shifts or work fewer hours for the same pay.",
+    "origin": "In the 1956 US election campaign, Vice President Richard Nixon pictured a future when machines would make a four-day week possible.[4] In March and April 2018, New Zealand’s Perpetual Guardian tried giving staff an extra paid day off each week.[5][6] Workers found ways to automate tasks they used to do by hand.[5]",
+    "agree": "A free weekday lets me take a parent to the doctor and still have a weekend to rest. If that became normal, I could count on that time even when I changed jobs.",
+    "disagree": "A nursing home can’t fit Friday’s care into Thursday. Cutting hours could leave it scrambling to hire, and longer shifts could leave nurses too tired to give good care.",
+    "facts": "A study published in 2025 found that workers at 141 organizations in six countries reported less burnout after six months of shorter weeks at full pay.[1] The 12 comparison companies saw no such pattern.[1] Employers volunteered, so the results may not hold everywhere.[3] In 2026 the OECD warned that packing the same hours into longer days, as Belgium allows, could add to stress.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Work time reduction via a 4-day workweek finds improvements in workers’ well-being",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40691306/",
+        "from": "Nature Human Behaviour",
+        "date": "2025-07-21"
+      },
+      {
+        "kind": "study",
+        "title": "Adapting workplace policies for an ageing workforce and retaining late career workers",
+        "url": "https://www.oecd.org/en/publications/promoting-better-career-mobility-for-longer-working-lives-in-belgium_1fb0ed74-en/full-report/adapting-workplace-policies-for-an-ageing-workforce-and-retaining-late-career-workers_4f82d3cd.html",
+        "from": "OECD",
+        "date": "2026-05-22"
+      },
+      {
+        "kind": "news",
+        "title": "Working a four-day week without taking a pay cut reduces burnout",
+        "url": "https://www.abc.net.au/news/2025-07-22/four-day-work-week-health-burnout/105555392",
+        "from": "ABC News",
+        "date": "2025-07-22"
+      },
+      {
+        "kind": "read",
+        "title": "Press Conference of Vice President Richard M. Nixon, Hotel Casey, Scranton, PA",
+        "url": "https://www.presidency.ucsb.edu/documents/press-conference-vice-president-richard-m-nixon-hotel-casey-scranton-pa",
+        "from": "The American Presidency Project",
+        "date": "1960-09-20"
+      },
+      {
+        "kind": "news",
+        "title": "Four-day work week gets the tick",
+        "url": "https://www.aut.ac.nz/news/stories/four-day-work-week-gets-the-tick",
+        "from": "Auckland University of Technology",
+        "date": "2018-07-19"
+      },
+      {
+        "kind": "wiki",
+        "title": "Four-day workweek",
+        "url": "https://en.wikipedia.org/wiki/Four-day_workweek",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The case for a 4-day work week",
+        "url": "https://www.ted.com/talks/juliet_schor_the_case_for_a_4_day_work_week",
+        "from": "Juliet Schor on TED",
+        "date": "2022-04"
+      }
+    ]
+  },
+  "working-life-16": {
+    "about": "A minimum wage sets a floor on pay. A big rise could mean a much larger paycheck for someone who keeps all their shifts and fewer shifts or no job for someone else.",
+    "origin": "In 1910 a new minimum rate promised nearly double the pay for many women who hammered chains by hand in Britain.[1] They went on strike for ten weeks to get employers to pay it.[1] In 2013 fast food workers in New York City walked out to demand $15 an hour.[2]",
+    "agree": "A small raise won’t close the gap between a paycheck and the rent. If a big rise would lift many families out of hardship, it’s worth taking the risk and helping those who lose work find another job.",
+    "disagree": "People who lose their jobs can’t pay rent with someone else’s raise. I’d raise the rate in steps and check whether young people can still find a first job before going further.",
+    "facts": "A US study of 138 state minimum wage hikes from 1979 to 2016 found little change on average in the number of low-paid jobs over the next five years.[3] Hungary nearly doubled its minimum wage over 2001 and 2002.[4] Researchers estimated one in ten low-paid workers lost a job as a result, though the group’s average earnings rose sharply.[4] In 2026 the UK’s Low Pay Commission found no strong evidence that raises cost jobs but urged caution.[5]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "The women chainmakers of Cradley Heath",
+        "url": "https://warwick.ac.uk/services/library/mrc/collections/digital/tradeboard/chainmakers/",
+        "from": "University of Warwick",
+        "date": "2022-08-16"
+      },
+      {
+        "kind": "news",
+        "title": "Hundreds of New York fast food workers go on strike over pay",
+        "url": "https://www.theguardian.com/world/2013/apr/04/new-york-fast-food-strike",
+        "from": "The Guardian",
+        "date": "2013-04-04"
+      },
+      {
+        "kind": "study",
+        "title": "The Effect of Minimum Wages on Low-Wage Jobs",
+        "url": "https://academic.oup.com/qje/article-abstract/134/3/1405/5484905",
+        "from": "The Quarterly Journal of Economics",
+        "date": "2019-05-02"
+      },
+      {
+        "kind": "study",
+        "title": "Who Pays for the Minimum Wage?",
+        "url": "https://pubs.aeaweb.org/doi/pdfplus/10.1257/aer.20171445",
+        "from": "American Economic Review",
+        "date": "2019-08"
+      },
+      {
+        "kind": "study",
+        "title": "LPC summary of evidence 2026",
+        "url": "https://www.gov.uk/government/publications/minimum-wage-rates-for-2027/lpc-summary-of-evidence-2026",
+        "from": "Low Pay Commission",
+        "date": "2026-10-28"
+      },
+      {
+        "kind": "video",
+        "title": "Arin Dube: The impact of a minimum wage",
+        "url": "https://www.youtube.com/watch?v=99ZTpN5R3mk",
+        "from": "CORE Econ",
+        "date": "2016-06-21"
+      },
+      {
+        "kind": "wiki",
+        "title": "Minimum wage",
+        "url": "https://en.wikipedia.org/wiki/Minimum_wage",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "working-life-17": {
+    "about": "A café might hire a new cook to replace someone who left, or add a cook to start serving dinner. Both count as hires. Only the second creates a job.",
+    "origin": "In 2006 France tried to tackle youth unemployment with a contract for workers under 26 at firms with more than 20 employees.[1] It would have let employers dismiss them without giving a reason for the first two years.[1] Students and unions took to the streets, and France scrapped the contract in April.[1]",
+    "agree": "If adding a worker means a stack of forms and a long dispute if things go wrong, a shop owner might just work longer hours. Someone trying to get a first job never gets the chance.",
+    "disagree": "I’ll add a cook when I have enough customers to serve dinner. Letting me replace a cook more easily won’t fill the tables. Rules that make me think twice about firing someone can keep a job open through a slow month.",
+    "facts": "A 2019 model of the French job market suggested that dismissal costs deterred firms from creating jobs.[2] After Italy made unfair dismissal costlier at small firms in 1990, hiring there fell by about 13% and departures by about 15% relative to larger firms.[3] The estimated effect on total employment was small.[3] A 2016 New Zealand study suggested trial periods boosted hiring in some industries but had no clear effect overall.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Repeal of new employment contract for young people",
+        "url": "https://www.eurofound.europa.eu/en/publications/all/repeal-new-employment-contract-young-people",
+        "from": "Eurofound",
+        "date": "2006-07-10"
+      },
+      {
+        "kind": "read",
+        "title": "The detrimental effect of job protection on employment: Evidence from France",
+        "url": "https://cepr.org/voxeu/columns/detrimental-effect-job-protection-employment-evidence-france",
+        "from": "CEPR",
+        "date": "2019-06-11"
+      },
+      {
+        "kind": "study",
+        "title": "Effects of employment protection on worker and job flows: Evidence from the 1990 Italian reform",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S092753710600090X",
+        "from": "Labour Economics",
+        "date": "2008-02"
+      },
+      {
+        "kind": "study",
+        "title": "The Effect of Trial Periods in Employment on Firm Hiring Behaviour",
+        "url": "https://www.motu.nz/our-research/population-and-labour/individual-and-group-outcomes/the-effect-of-trial-periods-in-employment-on-firm-hiring-behaviour",
+        "from": "Motu",
+        "date": "2016"
+      },
+      {
+        "kind": "data",
+        "title": "CBI/Pertemps Employment Trends Survey 2026",
+        "url": "https://www.cbi.org.uk/articles/cbi-pertemps-employment-trends-survey-2026/",
+        "from": "CBI",
+        "date": "2026-12-14"
+      },
+      {
+        "kind": "video",
+        "title": "Riot police clash with students at Sorbonne over new jobs law",
+        "url": "https://www.youtube.com/watch?v=NB0-9X97uJc",
+        "from": "AP Archive",
+        "date": "2015-07-30"
+      },
+      {
+        "kind": "wiki",
+        "title": "Employment protection legislation",
+        "url": "https://en.wikipedia.org/wiki/Employment_protection_legislation",
+        "from": "Wikipedia"
+      }
+    ]
+  }
+}
