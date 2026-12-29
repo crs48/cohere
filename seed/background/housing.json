@@ -921,5 +921,40 @@
         "from": "Metro, Portland region"
       }
     ]
+  },
+  "housing-19": {
+    "about": "A couple splits the monthly cost of a home. Only one name is on the deed. If they break up and sell, who should get the money left after paying off the loan?",
+    "origin": "In 2026 the UK government asked whether couples in England and Wales who live together outside marriage should get more financial protection when they separate.[1] It proposed fewer rights than on divorce.[1]",
+    "agree": "My rent can help pay down your loan for years. You leave with more of the house paid off while I start from scratch. A share based on what I paid would reflect what we built together.",
+    "disagree": "Rent buys a place to live. The owner put up the down payment, owes the bank and has to replace the roof. Sharing the gain should mean agreeing to share the risks too.",
+    "facts": "In England and Wales, living together alone gives an unmarried partner no automatic share of a home the other owns.[2] A court may look at what the couple agreed and who paid the mortgage or covered major building work.[2] People buying together can record unequal shares from the start.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "A fairer end to relationships: consultation document",
+        "url": "https://www.gov.uk/government/consultations/a-fairer-end-to-relationships/a-fairer-end-to-relationships-consultation-document",
+        "from": "Ministry of Justice",
+        "date": "2026-06-05"
+      },
+      {
+        "kind": "read",
+        "title": "Living together and breaking up",
+        "url": "https://www.advicenow.org.uk/get-help/family-and-children/divorce-and-separation/living-together-and-breaking",
+        "from": "Advicenow"
+      },
+      {
+        "kind": "law",
+        "title": "Joint property ownership: Overview",
+        "url": "https://www.gov.uk/joint-property-ownership/overview",
+        "from": "GOV.UK"
+      },
+      {
+        "kind": "law",
+        "title": "A fairer end to relationships",
+        "url": "https://www.gov.uk/government/consultations/a-fairer-end-to-relationships",
+        "from": "Ministry of Justice",
+        "date": "2026-06-05"
+      }
+    ]
   }
 }

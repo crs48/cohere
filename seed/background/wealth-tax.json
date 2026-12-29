@@ -359,5 +359,41 @@
         "date": "2026-08-27"
       }
     ]
+  },
+  "wealth-tax-15": {
+    "about": "You might earn enough to make every mortgage payment but spend years saving the cash a bank wants up front. A gift can close that gap overnight.",
+    "origin": "In his speech Self-Made Men, Frederick Douglass praised people who overcame unusual obstacles.[2] He also argued that even the most gifted person depends on others.[2] A version was printed in 1893.[3]",
+    "agree": "Someone earning the same salary without family money might still be renting. Claiming all the credit hides the very advantage that got you through the door.",
+    "disagree": "My parents helped with a house. I still earned my living, qualified for the loan and kept up the payments. One gift needn’t define how I built my career or the rest of my life.",
+    "facts": "A 2023 British study estimated that about a quarter of first-time buyers who got financial help could have bought the same home without it.[1] The rest might have fallen short, assuming a 10% down payment and a loan of 4.5 times their income.[1] The study included loans as well as gifts.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Help onto the housing ladder: the role of intergenerational transfers",
+        "url": "https://ifs.org.uk/publications/help-housing-ladder-role-intergenerational-transfers",
+        "from": "Institute for Fiscal Studies",
+        "date": "2023-12-08"
+      },
+      {
+        "kind": "read",
+        "title": "“Self-Made Men”",
+        "url": "https://www.frederick-douglass-heritage.org/self-made-men/",
+        "from": "Frederick Douglass Heritage",
+        "date": "2023-02-23"
+      },
+      {
+        "kind": "read",
+        "title": "Frederick Douglass Speech, “Self-Made Men,” 1893",
+        "url": "https://carlisleindian.dickinson.edu/publications/frederick-douglass-speech-self-made-men-1893",
+        "from": "Dickinson College",
+        "date": "1893-07"
+      },
+      {
+        "kind": "read",
+        "title": "Consumer Guide: Helping Family Members Become Homeowners",
+        "url": "https://www.nar.realtor/the-facts/consumer-guide-helping-family-members-become-homeowners",
+        "from": "National Association of Realtors"
+      }
+    ]
   }
 }
