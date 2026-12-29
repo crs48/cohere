@@ -9,7 +9,7 @@ import { placeOf } from "@/lib/parts"
 import { type Look, useComing } from "@/lib/presence"
 import { usePullDown } from "@/lib/pull-down"
 import { placeAmong } from "@/lib/reveal"
-import { cover, Link } from "@/lib/router"
+import { cover } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
 import { type Asking, asking, lastHandle, type Obstacle, signIn } from "@/lib/signin"
 import { cn } from "@/lib/utils"
@@ -134,7 +134,7 @@ function Entrance({ asked }: { asked: Asking }) {
     <>
       <p className="mt-1.5 text-sm text-pretty text-muted-foreground lg:text-2sm">
         {asked.question
-          ? "Everybody can see who asks a question. Yours goes out as soon as you’re back."
+          ? "We’ll send your question when you get back. It may appear with your name."
           : "You’ll see how you compare with everyone, with the people you follow on Bluesky, and with your followers."}
       </p>
       <Held {...asked} />
@@ -190,11 +190,27 @@ function Entrance({ asked }: { asked: Asking }) {
       )}
       {/* Whoever changes what this says has to change AGREED as well. */}
       <p className="mt-4 text-xs leading-4.5 text-pretty text-muted-foreground">
-        Your answers and questions are public, with your name on them. If you pass, it is only counted. By signing in
-        you agree to that, and that you are 18 or older.{" "}
-        <Link to="/privacy" onClick={close} className="font-medium text-foreground underline underline-offset-2">
-          Privacy
-        </Link>
+        Your answers are public with your name. Passes only count toward totals. Questions can show your name. By
+        signing in, you confirm you’re 18 or older and agree to the{" "}
+        <a
+          href="/terms"
+          target="_blank"
+          rel="noopener"
+          title="Opens in a new tab"
+          className="font-medium text-foreground underline underline-offset-2"
+        >
+          Terms
+        </a>
+        .{" "}
+        <a
+          href="/privacy"
+          target="_blank"
+          rel="noopener"
+          title="Opens in a new tab"
+          className="font-medium text-foreground underline underline-offset-2"
+        >
+          Privacy policy
+        </a>
       </p>
     </>
   )
