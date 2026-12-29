@@ -1,0 +1,592 @@
+{
+  "loneliness-1": {
+    "about": "Imagine waking up scared after a piece of bad news. You’d like to hear a familiar voice, even if the person on the other end can’t do anything about it until morning.",
+    "origin": "In its 2025 World Happiness Report, a team of researchers looked back to 2006 to see how many young adults around the world had someone they could count on.[1]",
+    "agree": "Knowing I have permission to wake someone up is a comfort even on nights I don’t make the call. It means I don’t have to decide how bad things are before I ask for help.",
+    "disagree": "I can have a full life with friends who need their sleep or live too far away to help right then. I’d rather have several people I can turn to for different things than rely on one person at all hours.",
+    "facts": "In 2023, 19% of young adults worldwide said they had nobody they could count on for support, up from 2006.[1] In a US survey published in 2025, Pew found that 46% of adults were very or extremely likely to turn to a friend for emotional support.[2] Neither question specified the middle of the night.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Executive summary",
+        "url": "https://www.worldhappiness.report/ed/2025/executive-summary/",
+        "from": "World Happiness Report",
+        "date": "2025"
+      },
+      {
+        "kind": "data",
+        "title": "Where men and women turn for emotional support and social connection",
+        "url": "https://www.pewresearch.org/social-trends/2025/01/16/where-men-and-women-turn-for-emotional-support-and-social-connection/",
+        "from": "Pew Research Center",
+        "date": "2025-01-16"
+      },
+      {
+        "kind": "wiki",
+        "title": "Social support",
+        "url": "https://en.wikipedia.org/wiki/Social_support",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The Case for Spending More Time with Your Friends | Rhaina Cohen | TED",
+        "url": "https://www.youtube.com/watch?v=d4vMetEtv0k",
+        "from": "TED",
+        "date": "2026-02-28"
+      }
+    ]
+  },
+  "loneliness-2": {
+    "about": "A chatbot can ask how your day went and answer as soon as you type. It can feel good to put things into words even when you know there’s nobody listening on the other end.",
+    "origin": "In 1966, a computer program called ELIZA could imitate a therapist.[3] One way it kept a conversation going was to turn a person’s own words back into a question.[3]",
+    "agree": "Sometimes I just need to get through a long evening. If a chat helps me sort out what I’m feeling, I may find it easier to say it to a friend tomorrow.",
+    "disagree": "A quiet evening might get me to reach out to a real person tomorrow. If a machine always fills the silence, I could settle for the feeling of being heard without ever getting to know anyone.",
+    "facts": "A 2025 study found that people felt less lonely right after talking to an AI companion, day after day for a week.[1] In a 2026 report from the University of British Columbia, 296 students tried texting a peer, chatting with AI or keeping a short diary.[2] After two weeks, only the group texting another student reported less loneliness.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "AI Companions Reduce Loneliness",
+        "url": "https://academic.oup.com/jcr/article-abstract/52/6/1126/8173802?login=false",
+        "from": "Journal of Consumer Research",
+        "date": "2025-06-25"
+      },
+      {
+        "kind": "read",
+        "title": "Texting with a stranger beats a chatbot at easing loneliness",
+        "url": "https://news.ubc.ca/2026/04/texting-with-a-stranger-beats-a-chatbot-at-easing-loneliness/",
+        "from": "University of British Columbia",
+        "date": "2026-04-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "ELIZA",
+        "url": "https://en.wikipedia.org/wiki/ELIZA",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard Thinking: When lonely hearts turn to AI",
+        "url": "https://www.youtube.com/watch?v=bhaI4O4zM_M",
+        "from": "Harvard University",
+        "date": "2026-11-06"
+      }
+    ]
+  },
+  "loneliness-3": {
+    "about": "A new neighbor might turn down an invitation because they’re afraid nobody wants them there. They might also have no way to get home after the last bus. The same empty chair can have very different explanations.",
+    "origin": "In 2025, the World Health Organization named both personal circumstances, like poor health, and public decisions, like what facilities a community has, as reasons people can become lonely.[2]",
+    "agree": "Other people can invite me, but I’m the one who has to risk showing up. If I wait until I’m sure I’ll be welcome, I may turn down the very chances that could make me feel at home.",
+    "disagree": "It’s hard to make friends if you care for someone around the clock or can’t get into the building where the club meets. A few hours of help or a ramp could do more than any amount of courage.",
+    "facts": "A 2026 review of 280 studies found that programs to ease loneliness had small to moderate benefits in the short term.[1] Psychological approaches looked most promising, though efforts to build support and widen social circles helped too.[1] The authors had little confidence in the exact size of the effects.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Are loneliness interventions effective for reducing loneliness? A meta-analytic review of 280 studies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41129341/",
+        "from": "PubMed",
+        "date": "2026-01"
+      },
+      {
+        "kind": "read",
+        "title": "Social connection linked to improved health and reduced risk of early death",
+        "url": "https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death",
+        "from": "World Health Organization",
+        "date": "2025-06-30"
+      },
+      {
+        "kind": "wiki",
+        "title": "Loneliness",
+        "url": "https://en.wikipedia.org/wiki/Loneliness",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "loneliness-4": {
+    "about": "At home you might miss having someone to talk to. At a party you might be talking all evening and still feel that nobody has really noticed you.",
+    "origin": "In Walden, published in 1854, Henry David Thoreau wrote about the pleasure of spending time alone.[2] He also described how a person could feel lonely even with company.[2]",
+    "agree": "When everyone else seems to have someone to laugh with, I feel singled out. On top of feeling lonely, I’m trying to look as though I’m having a wonderful time.",
+    "disagree": "At a party I can still catch someone’s eye or help in the kitchen and get talking. At home I might spend hours wondering where everyone is and why I wasn’t invited.",
+    "facts": "A 2023 study used reports from 3,035 people about how they felt at different moments.[1] Feeling lonely was more closely tied to feeling bad when people were with others than when they were alone.[1] The researchers compared company with solitude, so we don’t know whether a party feels different from an ordinary visit.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Alone in a Crowd: Is Social Contact Associated with Less Psychological Pain of Loneliness in Everyday Life?",
+        "url": "https://link.springer.com/article/10.1007/s10902-023-00661-3",
+        "from": "Journal of Happiness Studies",
+        "date": "2023-05-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Walden",
+        "url": "https://en.wikipedia.org/wiki/Walden",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Social connection",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/social-connection",
+        "from": "World Health Organization"
+      }
+    ]
+  },
+  "loneliness-5": {
+    "about": "It can be easy to meet strangers in a city and hard to run into the same person twice. In a small town you might know everybody and still long for someone who shares your interests.",
+    "origin": "In a 2018 US survey, Pew found that 40% of people in rural areas knew all or most of their neighbors, compared with 24% in cities.[2] Knowing a name can be a start, even if it tells us little about friendship.",
+    "agree": "At the grocery store in my hometown, someone would ask how my mother was doing. In the city I can get through a whole week of errands without anyone noticing I’ve been away.",
+    "disagree": "A city gives me another chance if I don’t fit in with the people on my block. A choir, a language class or a group that plays my favorite game can make a big place feel small.",
+    "facts": "In England’s 2021 to 2022 Community Life Survey, just under 6% of rural residents and just over 6% of urban residents felt lonely often or always.[1] But 24% of rural residents said they never felt lonely, compared with 20% of urban residents.[1] Those broad categories include places of many sizes.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Digest of Rural England: 3 – Health and Wellbeing",
+        "url": "https://assets.publishing.service.gov.uk/media/6a3a9f9eda47783d87723881/3_Health_and_Wellbeing_24_06_2026.pdf",
+        "from": "UK government",
+        "date": "2026-06-24"
+      },
+      {
+        "kind": "data",
+        "title": "How urban, suburban and rural residents interact with their neighbors",
+        "url": "https://www.pewresearch.org/social-trends/2018/05/22/how-urban-suburban-and-rural-residents-interact-with-their-neighbors/",
+        "from": "Pew Research Center",
+        "date": "2018-05-22"
+      },
+      {
+        "kind": "study",
+        "title": "The relation between physical and social neighbourhood characteristics and loneliness. A systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40472474/",
+        "from": "PubMed",
+        "date": "2025-07"
+      }
+    ]
+  },
+  "loneliness-6": {
+    "about": "An empty Saturday might feel like a gift if you chose it and a disappointment if your friends canceled. Learning what you like to do alone can change how either kind of day feels.",
+    "origin": "Henry David Thoreau devoted a chapter of his 1854 book Walden to solitude.[2] He wrote about the pleasure of stepping away from the small distractions of other people’s lives.[2]",
+    "agree": "I’ll spend stretches of my life on my own no matter how many friends I make. If I enjoy those hours, I can choose company for the pleasure of it instead of for fear of an empty room.",
+    "disagree": "I can learn to enjoy a walk by myself almost any time. Building the kind of friendship that lasts through grief or a move takes years of showing up, so I’d give that more of my attention.",
+    "facts": "In a 2023 study, 178 people kept diaries for 21 days.[1] On days when they spent more time alone, they felt less stress and more freedom, but also more loneliness.[1] The downsides were smaller or disappeared when people chose the time alone.[1] The researchers found no ideal number of hours for everyone.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Balance between solitude and socializing: everyday solitude time both benefits and harms well-being",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38052821/",
+        "from": "PubMed",
+        "date": "2023-12-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Walden",
+        "url": "https://en.wikipedia.org/wiki/Walden",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Solitude",
+        "url": "https://en.wikipedia.org/wiki/Solitude",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How to Master the Art of Being Alone | Thuy-vy Nguyen | TEDxSUNYGeneseo",
+        "url": "https://www.youtube.com/watch?v=34ttspXxYlw",
+        "from": "TEDx Talks",
+        "date": "2017-04-21"
+      }
+    ]
+  },
+  "loneliness-7": {
+    "about": "Money from taxes might pay for a hall, a bus to get there and someone to welcome newcomers. A town can count how many people come. Finding out whether they feel less alone takes more work.",
+    "origin": "England’s Know Your Neighbourhood Fund began in 2023 with up to £30 million for volunteering and tackling loneliness in 27 disadvantaged areas.[1] The government extended the fund through March 2026.[2]",
+    "agree": "Friends can give their time for free, but someone still has to pay the rent and the heating bill. A little shared money can keep a room open for people who can’t afford to meet at a restaurant.",
+    "disagree": "I’d want to know whether the people who feel most cut off actually come back. A full hall can look like a success even if the money mostly helps people who already had plenty of company.",
+    "facts": "In England’s 2026 evaluation, 89% of people surveyed at the end said they’d built social connections.[1] Compared with a similar group outside the program, they reported more loneliness when asked directly but scored about the same on an indirect test.[1] The researchers couldn’t compare how lonely the groups had been at the start.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Final overarching evaluation of the Know Your Neighbourhood Fund",
+        "url": "https://www.gov.uk/government/publications/final-overarching-evaluation-of-the-know-your-neighbourhood-fund/final-overarching-evaluation-on-the-know-your-neighbourhood-fund",
+        "from": "UK government",
+        "date": "2026-04-15"
+      },
+      {
+        "kind": "read",
+        "title": "About the Know Your Neighbourhood Fund",
+        "url": "https://www.gov.uk/guidance/about-the-know-your-neighbourhood-fund",
+        "from": "UK government",
+        "date": "2023-10-26"
+      },
+      {
+        "kind": "study",
+        "title": "Are loneliness interventions effective for reducing loneliness? A meta-analytic review of 280 studies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41129341/",
+        "from": "PubMed",
+        "date": "2026-01"
+      }
+    ]
+  },
+  "loneliness-8": {
+    "about": "A dog can greet you at the door, notice a change in your mood and give the day a familiar rhythm. What you miss about human company may depend on how much you want someone to talk back.",
+    "origin": "Frederick II, who ruled Prussia from 1740 to 1786, called one of his Italian greyhounds his best friend.[2] An American poem printed in 1821 also described a dog that way.[2]",
+    "agree": "On a hard day I want a warm body beside me and a reason to get out for a walk. My dog gives me both without asking me to find words for what’s wrong.",
+    "disagree": "I love having a cat beside me when I read. What I miss is handing someone the book when I’m done and hearing what they made of the ending.",
+    "facts": "A 2022 review found no clear overall link between having a pet and feeling less lonely in studies of adults before the pandemic.[1] Most studies after it began did find a link.[1] A 2014 study of 830 older patients found those living alone without a pet were most likely to report loneliness.[3] Those comparisons can’t tell us whether a pet could take a friend’s place.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Pet ownership, loneliness, and social isolation: a systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35816194/",
+        "from": "PubMed",
+        "date": "2022-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Man’s best friend",
+        "url": "https://en.wikipedia.org/wiki/Man%27s_best_friend",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Pet ownership may attenuate loneliness among older adult primary care patients who live alone",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24047314/",
+        "from": "PubMed",
+        "date": "2014"
+      }
+    ]
+  },
+  "loneliness-9": {
+    "about": "Loneliness is the painful gap between the company you want and what you have. A public health approach asks how common that feeling is, who is at risk and what communities can do to prevent it.",
+    "origin": "In June 2025 the World Health Organization’s Commission on Social Connection released a global report on loneliness, social isolation and health.[1]",
+    "agree": "If an entire neighborhood loses its last bus route, lots of people can lose touch at once. A health department that notices who’s getting cut off can make a case for bringing the bus back.",
+    "disagree": "My longing for a particular person after a loss may say very little about the health of my neighborhood. I’d be wary of turning ordinary grief into a problem for officials to measure and manage.",
+    "facts": "In 2025 the World Health Organization estimated that 1 in 6 people worldwide felt lonely.[1] It put the share at about 24% in low-income countries and 11% in high-income countries.[1] Poor health can make people lonely, and loneliness in turn is linked to health problems and earlier death.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Social connection linked to improved health and reduced risk of early death",
+        "url": "https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death",
+        "from": "World Health Organization",
+        "date": "2025-06-30"
+      },
+      {
+        "kind": "wiki",
+        "title": "Loneliness",
+        "url": "https://en.wikipedia.org/wiki/Loneliness",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The body keeps the score: loneliness and your health",
+        "url": "https://www.youtube.com/watch?v=cpPr0tIAqrs",
+        "from": "World Health Organization (WHO)",
+        "date": "2026-08-24"
+      },
+      {
+        "kind": "post",
+        "title": "WHO shares its global estimate of loneliness",
+        "url": "https://bsky.app/profile/who.int/post/3lsspo6xwmc2j",
+        "from": "WHO on Bluesky",
+        "date": "2025-06-30"
+      }
+    ]
+  },
+  "loneliness-10": {
+    "about": "A cafe, a park and a library can all be places to linger with friends. On a cold day, the question is where a group can sit indoors when someone is short of money.",
+    "origin": "Sociologist Ray Oldenburg called the places where people gather outside home and work “third places” in his 1989 book The Great Good Place.[2]",
+    "agree": "Even a cheap cup of coffee can put a daily get-together out of reach. A place where anyone can pull up a chair lets friends with different budgets keep meeting on equal terms.",
+    "disagree": "A town with a busy cafe and a quiet public hall may get more out of paying the cafe to host a weekly coffee morning. Keeping a separate space open every day costs money even when it sits empty.",
+    "facts": "For the winter of 2026 to 2027, Manchester, England, offered free seating, Wi-Fi and newspapers at every library.[1] The city also listed weekly story times for young children and free hot drinks.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Warm Welcome Spaces in Manchester",
+        "url": "https://www.manchester.gov.uk/people-and-communities/help-with-the-cost-of-living-crisis/warm-welcome-spaces-campaign-2026",
+        "from": "Manchester City Council"
+      },
+      {
+        "kind": "wiki",
+        "title": "Third place",
+        "url": "https://en.wikipedia.org/wiki/Third_place",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How Can Urban Design Bring Us Together? Lessons from Singapore’s Third Places | Metropolis - Part 1",
+        "url": "https://www.youtube.com/watch?v=-fTlT4qra48",
+        "from": "CNA Insider",
+        "date": "2025-09-17"
+      }
+    ]
+  },
+  "loneliness-11": {
+    "about": "When the local branch closes, the books may move to a bigger one across town. The neighbors who met at the old branch might never get together again.",
+    "origin": "In 1850 the British Parliament gave some local councils the power to set up free public libraries.[3] By the end of 2024 England had lost an estimated 298 branches since 2010, counting only closures without a replacement or move.[2]",
+    "agree": "The person at the next computer may be the only familiar face you see all day. A bus ride to another branch takes money and planning, and the people there will be strangers.",
+    "disagree": "A building can stay open for years without anyone there learning your name. Moving the staff and the clubs to a busier center with longer hours could give people more chances to find friends.",
+    "facts": "In a 2026 study of 140 adults ages 55 to 75, people who felt lonelier were more likely to visit places such as libraries and community centers.[1] That tells us who uses them. The study didn’t follow people through a closure to see whether they felt lonelier afterward.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Third place visiting among mid-to-older adults: a cross-classified multilevel analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42843144/",
+        "from": "PubMed",
+        "date": "2026-11"
+      },
+      {
+        "kind": "law",
+        "title": "Annual Report to Parliament on public libraries activities from April 2025 to March 2026",
+        "url": "https://www.gov.uk/government/publications/annual-report-to-parliament-on-public-libraries-activities-from-april-2025-to-march-2026/annual-report-to-parliament-on-public-libraries-activities-from-april-2025-to-march-2026",
+        "from": "UK Government",
+        "date": "2026-07-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Public Libraries Act 1850",
+        "url": "https://en.wikipedia.org/wiki/Public_Libraries_Act_1850",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Saying Bye To Beloved Third Places in Seattle",
+        "url": "https://www.youtube.com/watch?v=vUCbcLmrWTM",
+        "from": "Cascade PBS",
+        "date": "2024-09-20"
+      }
+    ]
+  },
+  "loneliness-12": {
+    "about": "A doctor can introduce a patient to someone who helps find an activity they might enjoy, like joining a walking group or volunteering.[1] This is called social prescribing.[1]",
+    "origin": "In March 2026 the World Health Organization described how the UK had made social prescribing part of health policy, with more than 3,300 workers helping people find support.[1]",
+    "agree": "A lonely patient may have no idea where to go or dread arriving alone. A personal introduction from someone they trust can make the difference between meaning to go and walking through the door.",
+    "disagree": "A referral is little help if the club is full, the bus stops too early or the patient wants a close friend. Funding the club and its rides directly could help more people.",
+    "facts": "A 2021 review found that all nine studies it looked at reported some benefit, though they measured different things.[2] A 2025 review combined results from six UK programs and found no clear overall change in loneliness.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "When loneliness is the diagnosis, what can family doctors do?",
+        "url": "https://www.who.int/europe/news/item/26-03-2026-when-loneliness-is-the-diagnosis--what-can-family-doctors-do",
+        "from": "World Health Organization",
+        "date": "2026-03-26"
+      },
+      {
+        "kind": "study",
+        "title": "Understanding loneliness: a systematic review of the impact of social prescribing initiatives on loneliness",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34159848/",
+        "from": "PubMed",
+        "date": "2021-06-23"
+      },
+      {
+        "kind": "study",
+        "title": "What works to reduce loneliness: a rapid systematic review of 101 interventions",
+        "url": "https://link.springer.com/article/10.1057/s41271-025-00561-1",
+        "from": "Journal of Public Health Policy",
+        "date": "2025-03-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Social prescribing",
+        "url": "https://en.wikipedia.org/wiki/Social_prescribing",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How ‘social prescribing’ is helping vulnerable populations during the pandemic",
+        "url": "https://www.youtube.com/watch?v=WE54-5R1sDk",
+        "from": "CBC News: The National",
+        "date": "2021-02-15"
+      }
+    ]
+  },
+  "loneliness-13": {
+    "about": "Think of the path to the grocery store. It can take you past front steps and a shaded bench, or straight from a parking space into the store.",
+    "origin": "In her 1961 book The Death and Life of Great American Cities, Jane Jacobs described how sidewalks let city dwellers get to know one another while keeping their private lives private.[2]",
+    "agree": "A nod can turn into a chat and then an offer to pick up groceries. Sharing a route gives people chances to build trust without having to ask a stranger over for dinner.",
+    "disagree": "A path past every front window can make it hard to come and go in peace. People should be able to get home quickly and choose when they want company.",
+    "facts": "A 2025 review of 112 studies linked walkable streets and easy access to local services with less loneliness.[1] How people rated their neighborhood generally had a stronger link with loneliness than features measured independently.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The relation between physical and social neighbourhood characteristics and loneliness. A systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40472474/",
+        "from": "PubMed",
+        "date": "2025-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "The Death and Life of Great American Cities",
+        "url": "https://en.wikipedia.org/wiki/The_Death_and_Life_of_Great_American_Cities",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "In Search of the Human Scale | Jan Gehl | TEDxKEA",
+        "url": "https://www.youtube.com/watch?v=Cgw9oHDfJ4k",
+        "from": "TEDx Talks",
+        "date": "2015-12-18"
+      }
+    ]
+  },
+  "loneliness-14": {
+    "about": "A regular visitor might play cards or stay for a chat. Living alone tells you who shares a home. It tells you little about who wants company.",
+    "origin": "By 2023 researchers had gathered studies of a common arrangement in which a college student visited an older person every week, often just to talk.[1]",
+    "agree": "Someone who has stopped getting out may find it hardest to ask for a visit. Offering a regular time to everyone who lives alone reaches people who would otherwise slip from view.",
+    "disagree": "Some people living alone have full social lives, and some living with family are desperately lonely. Ask who would like company and let them choose a visit, a call or an outing.",
+    "facts": "A 2023 review covered 13 studies with 470 older adults, mostly in the US.[1] The visiting programs lasted six to twelve weeks.[1] The evidence was too uncertain to say whether people felt less lonely with a volunteer visitor than without one.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Friendly visiting by a volunteer for reducing loneliness or social isolation in older adults",
+        "url": "https://www.campbellcollaboration.org/review/volunteer-visits-loneliness-isolation-wellbeing-older-adults/",
+        "from": "Campbell Collaboration",
+        "date": "2023-12-04"
+      },
+      {
+        "kind": "read",
+        "title": "Loneliness in older people: how to help",
+        "url": "https://www.nhs.uk/mental-health/advice-for-life-situations-and-events/loneliness-in-older-people-how-to-help/",
+        "from": "NHS"
+      },
+      {
+        "kind": "video",
+        "title": "Stuart explains why being a befriender is so important",
+        "url": "https://www.youtube.com/watch?v=RhmuK-LUC74",
+        "from": "Age UK",
+        "date": "2017-11-10"
+      },
+      {
+        "kind": "post",
+        "title": "WHO on finding company at a community salon after a loss",
+        "url": "https://bsky.app/profile/who.int/post/3mundo3ll6c2c",
+        "from": "World Health Organization on Bluesky",
+        "date": "2026-09-03"
+      }
+    ]
+  },
+  "loneliness-15": {
+    "about": "A minister could ask transport officials about lost bus routes, housing officials about gathering places and health officials about home visits. The job could be part of a wider one.",
+    "origin": "In January 2018 British Prime Minister Theresa May accepted a proposal from the Jo Cox Commission on Loneliness to put a minister in charge.[2] Japan appointed a minister for loneliness and isolation in February 2021.[1]",
+    "agree": "A bus route might cost more than it earns and still be worth saving if it keeps people connected. Someone in government needs to count those benefits across departments and answer for the results.",
+    "disagree": "A minister in the capital can’t tell which villages need a bus and which need a meeting room. Give towns the money and judge each one on whether the people it serves feel less alone.",
+    "facts": "In April 2024 Japan brought a law into force that put the prime minister at the head of a group of all cabinet ministers to tackle loneliness and isolation.[1] Results can be hard to judge. A 2026 evaluation in England found more regular volunteering among people in a local program but no clear evidence it reduced loneliness.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Japan’s Efforts to Tackle Loneliness and Isolation",
+        "url": "https://www.cao.go.jp/kodoku_koritsu/pdf/shiryou1.pdf",
+        "from": "Japan’s Cabinet Office",
+        "date": "2025-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Jo Cox Commission on Loneliness",
+        "url": "https://en.wikipedia.org/wiki/Jo_Cox_Commission_on_Loneliness",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Final overarching evaluation of the Know Your Neighbourhood Fund",
+        "url": "https://www.gov.uk/government/publications/final-overarching-evaluation-of-the-know-your-neighbourhood-fund/final-overarching-evaluation-on-the-know-your-neighbourhood-fund",
+        "from": "UK Government",
+        "date": "2026-04-15"
+      },
+      {
+        "kind": "video",
+        "title": "A Message from Minister Seiko Noda, Minister in charge of Measures for Loneliness and Isolation",
+        "url": "https://www.youtube.com/watch?v=SqxAfh8IM6w",
+        "from": "孤独・孤立対策推進室 (内閣府)",
+        "date": "2022-03-24"
+      }
+    ]
+  },
+  "loneliness-16": {
+    "about": "Putting the individual first can mean choosing a career or a partner for yourself. It can also mean expecting everyone to manage without much help from others.",
+    "origin": "Alexis de Tocqueville published Democracy in America in two volumes in 1835 and 1840.[2] He worried that people might draw back into their own circle of family and friends and lose interest in the wider community.[2]",
+    "agree": "If every decision starts with what’s best for me, it’s easy to move away for work or drop a club when life gets busy. The everyday ties that make us feel at home disappear a little at a time.",
+    "disagree": "Freedom to leave a tight circle can be a lifeline for someone who feels out of place in it. People who can choose their own friends may find much closer ones.",
+    "facts": "A 2021 study of 46,054 people around the world found more frequent loneliness in cultures that put more weight on individual choice.[1] The authors noted that many earlier studies found the opposite.[1] Comparing countries can’t tell us whether a change in values made people lonelier over time.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Loneliness around the world: Age, gender, and cultural differences in loneliness",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7768187/",
+        "from": "Personality and Individual Differences",
+        "date": "2021-02-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Alexis de Tocqueville",
+        "url": "https://en.wikipedia.org/wiki/Alexis_de_Tocqueville",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Individualism",
+        "url": "https://en.wikipedia.org/wiki/Individualism",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "loneliness-17": {
+    "about": "Working at home can mean missing the conversation over lunch or getting back an hour to spend with friends. A shared home and a quiet apartment can make for very different workdays.",
+    "origin": "In 1973 Jack Nilles gave the practice a name, telecommuting.[3] The pandemic later gave researchers a way to compare jobs that could move home with jobs that had to stay on site.[2]",
+    "agree": "A video meeting ends when the agenda runs out. Without the walk back to your desk, you miss the moment a colleague asks about the weekend or suggests getting together after work.",
+    "disagree": "A long commute can swallow up the time you would spend with people you love. Working from home lets you meet a neighbor for lunch or make it to a weeknight rehearsal.",
+    "facts": "In a US survey of 87,317 workers in 2024, those working remotely at least three days a week were more likely to report greater loneliness than those who never did.[1] A separate 2026 US study linked the shift to remote work to more time alone and worse mental health, especially for people who lived alone.[2] Time alone and loneliness can differ.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Remote work and loneliness: Evidence from a nationally representative sample of employed U.S. adults",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41093174/",
+        "from": "PubMed",
+        "date": "2026-01-15"
+      },
+      {
+        "kind": "study",
+        "title": "Home alone: Remote work, isolation, and mental health",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42241533/",
+        "from": "PubMed",
+        "date": "2026-06-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Remote work",
+        "url": "https://en.wikipedia.org/wiki/Remote_work",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Working remotely full-time can negatively impact mental health, research finds",
+        "url": "https://www.youtube.com/watch?v=H9jh0J86lME",
+        "from": "CBS News",
+        "date": "2026-06-09"
+      }
+    ]
+  },
+  "loneliness-18": {
+    "about": "A shady square can give people a place to stay. Whether the regulars make room for a newcomer is another matter. How much can the design of the square do on its own?",
+    "origin": "In Life Between Buildings, published in Danish in 1971, architect Jan Gehl drew on observations of public spaces to explain how the shape of a city affects life on its streets.[3]",
+    "agree": "A busy road can cut a person off from friends across the street. A safe crossing or a bench halfway there can make a visit possible, no matter how friendly the neighbors were to begin with.",
+    "disagree": "People can feel invisible even on a bustling street. A standing invitation to supper or a call when you’ve missed a few meetings can make you feel you belong wherever you live.",
+    "facts": "A study from 2018 to 2020 based its main findings on 397 people who used a phone app to record how they felt and where they were.[1] They reported more loneliness when they felt crowded and less when they felt included or had contact with nature.[1] A 2025 review also linked both walkable streets and contact with neighbors to less loneliness.[2] Neither study settles which matters more.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Lonely in a crowd: investigating the association between overcrowding and loneliness using smartphone technologies",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8688521/",
+        "from": "Scientific Reports",
+        "date": "2021-12-20"
+      },
+      {
+        "kind": "study",
+        "title": "The relation between physical and social neighbourhood characteristics and loneliness. A systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40472474/",
+        "from": "PubMed",
+        "date": "2025-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Jan Gehl",
+        "url": "https://en.wikipedia.org/wiki/Jan_Gehl",
+        "from": "Wikipedia"
+      }
+    ]
+  }
+}
