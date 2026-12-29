@@ -97,12 +97,13 @@ const aboutIn = (html: string) => ({
   ),
 })
 
-test("the pages about people and privacy open for everybody, and search engines may find them", async () => {
+test("the people page and both policies open for everybody, and search engines may find them", async () => {
   const { cookie, ready } = person(server.app).account!
   await ready
   for (const [path, name] of [
     ["/people", "People"],
-    ["/privacy", "Privacy"],
+    ["/privacy", "Privacy policy"],
+    ["/terms", "Terms of Service"],
   ] as const) {
     for (const headers of bothWays(cookie)) {
       const response = await app.request(path, { headers })
@@ -344,7 +345,7 @@ test("under another of its names the site sends pages on, and tells a page that 
     site: directory,
     others: ["https://old.cohere.test", "https://www.cohere.test", "http://127.0.0.1:3000"],
   })
-  for (const path of ["/", "/topics?sort=new", `/q/${id}`, "/t/nothing", "/u/did:plc:somebody", "/privacy"]) {
+  for (const path of ["/", "/topics?sort=new", `/q/${id}`, "/t/nothing", "/u/did:plc:somebody", "/privacy", "/terms"]) {
     const sent = await moved.request(`https://old.cohere.test${path}`)
     assert.deepEqual([sent.status, sent.headers.get("location")], [308, ORIGIN + path], path)
     assert.equal(sent.headers.get("cache-control"), "private, max-age=3600", "not for good, and for nobody else")

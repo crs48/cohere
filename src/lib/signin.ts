@@ -17,7 +17,7 @@ import { updateNow } from "./updates.ts"
  * Which words people say yes to when they sign in. The server keeps it with their account, so whoever changes
  * what the page says about answering in public has to change this as well.
  */
-export const AGREED = "1"
+export const AGREED = "2026-12-28"
 
 /** Our server waits up to ten seconds for Bluesky. */
 const PATIENCE_MS = 20_000

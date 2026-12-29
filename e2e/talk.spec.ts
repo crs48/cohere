@@ -1184,20 +1184,19 @@ test("on the page You they take their yes back, and the next post asks for it ag
 test("the page about privacy says what a yes to posting allows, and what is kept", async ({ page }) => {
   await page.goto("/privacy")
   const part = page.getByRole("main")
-  await expect(part).toContainText("Signing in here doesn’t let us post, read your messages or change anything.")
-  await expect(part).toContainText("Writing a post or a reply here takes a yes of its own.")
   await expect(part).toContainText(
-    "That yes lets us write posts in your name when you send one from here, and nothing else. We can’t read your " +
-      "messages, and we can’t change or delete a post.",
+    "Signing in gives us no permission to read your messages, post or change your account.",
+  )
+  await expect(part).toContainText("Writing a post or a reply on Cohere takes a separate yes.")
+  await expect(part).toContainText(
+    "It lets us create posts in your name when you send them from here. We can’t read your messages, and we can’t " +
+      "change or delete a post.",
   )
   await expect(part).toContainText(
-    "We keep it on our server, encrypted, until you take it back, sign out everywhere or delete everything here.",
+    "We keep that permission encrypted on our server until you take it back under You, sign out everywhere or delete " +
+      "everything.",
   )
-  await expect(part).toContainText(
-    "What you post from here is a public post on Bluesky like any other. It stays there, also after you delete " +
-      "everything here, until you delete it on Bluesky.",
-  )
-  await expect(part.getByRole("link", { name: "take it back" })).toHaveAttribute("href", "/you")
+  await expect(part).toContainText("It stays there after you delete your Cohere account.")
 })
 
 test("what comes with a post is one step away", async ({ page, bluesky }) => {
@@ -1858,10 +1857,10 @@ test.describe("where nobody can post from here", () => {
     await expect(page.getByText("Posting on Bluesky")).toHaveCount(0)
     await page.goto("/privacy")
     await expect(page.getByRole("main")).toContainText(
-      "Signing in here doesn’t let us post, read your messages or change anything.",
+      "Signing in gives us no permission to read your messages, post or change your account.",
     )
     await expect(page.getByRole("main")).not.toContainText("Posting from here")
-    await expect(page.getByRole("main")).not.toContainText("a yes of its own")
+    await expect(page.getByRole("main")).not.toContainText("a separate yes")
   })
 
   test.describe("with a keyboard", () => {

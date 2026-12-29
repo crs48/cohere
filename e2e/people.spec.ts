@@ -1031,6 +1031,8 @@ for (const [what, width, size] of [
     await open("/t/women-men?show=answered", /With you:.+you follow.+followers/)
     await expect.poll(() => broken(page)).toEqual([])
     await open("/you", me.name)
+    await expect(main(page).getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms")
+    await open("/terms", "Who owns what I write?")
     await open("/privacy", "What others can see")
     await expect(main(page).getByRole("link", { name: "write to us" })).toHaveAttribute("href", /^mailto:.+@/)
     await open("/u/did:plc:nobody", "This person isn’t here")

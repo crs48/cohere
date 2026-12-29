@@ -463,7 +463,8 @@ export function createApp(options: AppOptions) {
     app.get("/ask", page(pages.named("Ask a question")))
     app.get("/you", page(pages.named("You")))
     app.get("/people", page(pages.named("People")))
-    app.get("/privacy", page(pages.named("Privacy")))
+    app.get("/privacy", page(pages.named("Privacy policy")))
+    app.get("/terms", page(pages.named("Terms of Service")))
     const unlisted = (name: string) => (c: Context) => {
       c.header("X-Robots-Tag", "noindex")
       return page(pages.named(name))(c)
