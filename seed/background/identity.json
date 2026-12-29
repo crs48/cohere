@@ -1,0 +1,272 @@
+{
+  "identity-1": {
+    "about": "Think of a hospital hiring a nurse and a religious community choosing someone to lead prayers. A rule that treats everyone alike has to reckon with jobs where sharing a belief is part of the work.",
+    "origin": "In 1948 the UN adopted the Universal Declaration of Human Rights.[5] Its second article says the rights it sets out belong to everyone regardless of race or religion.[4]",
+    "agree": "A name, a face or a place of worship tells you very little about how someone will do a job or treat a neighbor. Each person deserves to be judged on what they do.",
+    "disagree": "I’d draw a line around freedom of worship. A religious school should be able to choose teachers who share the faith it promises to pass on, even if that costs someone else a job.",
+    "facts": "The US Civil Rights Act of 1964 bars employers it covers from discriminating by race or religion in hiring and pay.[1] An exception lets religious organizations favor people of their faith.[2] That exception does not let them favor a race.[2] Employers generally have to make room for religious practices unless the burden on their business is substantial.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "EEOC History: 1964 - 1969",
+        "url": "https://www.eeoc.gov/history/eeoc-history-1964-1969",
+        "from": "US EEOC"
+      },
+      {
+        "kind": "read",
+        "title": "Pre-Employment Inquiries and Religious Affiliation or Beliefs",
+        "url": "https://www.eeoc.gov/pre-employment-inquiries-and-religious-affiliation-or-beliefs",
+        "from": "US EEOC"
+      },
+      {
+        "kind": "read",
+        "title": "Religious Discrimination",
+        "url": "https://www.eeoc.gov/religious-discrimination",
+        "from": "US EEOC"
+      },
+      {
+        "kind": "law",
+        "title": "Universal Declaration of Human Rights",
+        "url": "https://www.ohchr.org/en/UDHR/Documents/UDHR_Translations/eng.pdf",
+        "from": "UN Human Rights Office",
+        "date": "1948-12-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Universal Declaration of Human Rights",
+        "url": "https://en.wikipedia.org/wiki/Universal_Declaration_of_Human_Rights",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "identity-2": {
+    "about": "Living in the same street can mean passing each other without a word. Working together on a garden or playing on the same team gives people a reason to get to know each other.",
+    "origin": "In his 1954 book The Nature of Prejudice, psychologist Gordon Allport argued that contact could soften prejudice.[3] He stressed meeting as equals and working toward the same goal.[3]",
+    "agree": "It’s harder to believe a rumor about a whole group when it describes your teammate or a neighbor who helps you every week. Small favors can grow into friendships neither person would have gone looking for.",
+    "disagree": "People who spend the day explaining themselves at work may want to relax with friends who already understand them. Pressuring people to mix can turn an ordinary evening into another duty.",
+    "facts": "A 2006 review of 515 studies found that contact between groups generally reduced prejudice.[1] In a 2020 experiment in Iraq, Christian soccer players given Muslim teammates were more likely to join a mixed team the next season.[2] There was little effect on whether they attended a mixed social event.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "A meta-analytic test of intergroup contact theory",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16737372/",
+        "from": "PubMed",
+        "date": "2006-05"
+      },
+      {
+        "kind": "study",
+        "title": "Building social cohesion between Christians and Muslims through soccer in post-ISIS Iraq",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32792403/",
+        "from": "PubMed",
+        "date": "2020-08-14"
+      },
+      {
+        "kind": "wiki",
+        "title": "Contact hypothesis",
+        "url": "https://en.wikipedia.org/wiki/Contact_hypothesis",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The danger of a single story",
+        "url": "https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story",
+        "from": "TED",
+        "date": "2009-07"
+      }
+    ]
+  },
+  "identity-3": {
+    "about": "Neighbors can disagree about religion, family life and what to eat. Can they live together just by following the same laws, or must they also agree on some of the reasons behind those laws?",
+    "origin": "Canada’s 1988 Multiculturalism Act set out to protect different cultural traditions and help people of every background participate on equal terms.[2] That puts respect for differences at the heart of a shared identity.",
+    "agree": "Elections work because people who lose expect to get another turn and trust the winners to leave them free to speak. You need some shared beliefs to settle a quarrel without calling in the police.",
+    "disagree": "I can respect a neighbor’s freedom for religious reasons while a neighbor values it for political ones. Asking either of us to sign up to an official set of beliefs gives whoever writes it too much power.",
+    "facts": "In 2014 England’s education department told schools to promote democracy, the rule of law, individual liberty and respect for different faiths and beliefs.[1] Canada’s law pairs equal protection with respect for diversity.[2] Both give a sense of how short a list can be. Neither can tell us how much people have to agree in private.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Guidance on promoting British values in schools published",
+        "url": "https://www.gov.uk/government/news/guidance-on-promoting-british-values-in-schools-published",
+        "from": "Department for Education",
+        "date": "2014-11-27"
+      },
+      {
+        "kind": "read",
+        "title": "About the Canadian Multiculturalism Act",
+        "url": "https://www.canada.ca/en/canadian-heritage/services/about-multiculturalism-anti-racism/about-act.html",
+        "from": "Canadian Heritage",
+        "date": "2024-06-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Canadian Multiculturalism Act",
+        "url": "https://en.wikipedia.org/wiki/Canadian_Multiculturalism_Act",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Statement by Minister Miller on Canadian Multiculturalism Day",
+        "url": "https://www.canada.ca/en/canadian-heritage/news/2026/06/statement-by-minister-miller-on-canadian-multiculturalism-day.html",
+        "from": "Canadian Heritage",
+        "date": "2026-06-27"
+      },
+      {
+        "kind": "video",
+        "title": "The power of diversity within yourself",
+        "url": "https://www.ted.com/talks/rebeca_hwang_the_power_of_diversity_within_yourself",
+        "from": "TED",
+        "date": "2018-04"
+      }
+    ]
+  },
+  "identity-4": {
+    "about": "You could feel proud when your country welcomes refugees or wins a race. Someone watching the same event might admire the people involved and wonder why sharing a passport earns anyone else credit.",
+    "origin": "In 1774 the English writer Samuel Johnson published The Patriot, taking aim at what he saw as false patriotism.[3] One old test of love for a country is whether it leaves room to point out its faults.",
+    "agree": "I’m proud of the schools and freedoms I inherited. Knowing what it took to build them makes me want to look after them, admit where we fell short and leave something better behind.",
+    "disagree": "I can love my home without taking credit for things I never did. The habit of saying “we” when a country succeeds can make it painful to listen to the people it has let down.",
+    "facts": "In June 2026 Gallup asked US adults how proud they were to be American.[1] Some 33% were extremely proud, 20% very proud, 22% moderately proud, 15% only a little and 9% not at all.[1] In a 2016 study, Israeli adults who scored higher on a measure of constructive patriotism listed more ways to contribute to their country.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "American Pride Falls to 25-Year Record Low",
+        "url": "https://news.gallup.com/poll/711938/american-pride-falls-year-record-low",
+        "from": "Gallup",
+        "date": "2026-06-29"
+      },
+      {
+        "kind": "study",
+        "title": "Love versus loving criticism: Disentangling conventional and constructive patriotism",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27009883/",
+        "from": "PubMed",
+        "date": "2016-03-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "Patriotism",
+        "url": "https://en.wikipedia.org/wiki/Patriotism",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How nationalism and globalism can coexist",
+        "url": "https://www.ted.com/talks/wanis_kabbaj_how_nationalism_and_globalism_can_coexist",
+        "from": "TED",
+        "date": "2018-07"
+      }
+    ]
+  },
+  "identity-5": {
+    "about": "If a firm hires through friends of its staff, people outside that circle may never hear about an opening. A practice can keep a group out even when no one involved set out to exclude them.",
+    "origin": "In their 1967 book Black Power, Stokely Carmichael and Charles Hamilton used the term “institutional racism” for a kind of discrimination that can be harder to see than an individual act.[2]",
+    "agree": "A hiring rule can pass yesterday’s exclusions on to the next generation. If the same groups keep missing out even when their qualifications match, I’d look hard at the rules before blaming the applicants.",
+    "disagree": "A gap between groups can reflect where people live, the work they seek or the decisions of particular bosses. I want to know which practice is unfair before judging a whole society by the gap.",
+    "facts": "A US experiment reported in 2021 sent over 83,000 made-up applications to 108 large employers.[1] Names associated with Black applicants drew responses 2.1 percentage points less often than names associated with white applicants.[1] The gap varied widely by employer.[1] The experiment shows unequal treatment at the first step but cannot tell us who would have gotten the jobs.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Systemic Discrimination Among Large U.S. Employers",
+        "url": "https://www.nber.org/papers/w29053",
+        "from": "National Bureau of Economic Research",
+        "date": "2021-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Institutional racism",
+        "url": "https://en.wikipedia.org/wiki/Institutional_racism",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Hiring Discrimination and the Task Content of Jobs: Evidence from a Large-Scale Résumé Audit",
+        "url": "https://arxiv.org/abs/2604.01933",
+        "from": "arXiv",
+        "date": "2026-04-02"
+      },
+      {
+        "kind": "video",
+        "title": "How to overcome our biases? Walk boldly toward them",
+        "url": "https://www.ted.com/talks/verna_myers_how_to_overcome_our_biases_walk_boldly_toward_them",
+        "from": "TED",
+        "date": "2014-11"
+      }
+    ]
+  },
+  "identity-6": {
+    "about": "A candidate might ask women to vote together for better pay, or ask everyone on a low wage to join the same campaign. The people left out of either appeal may hear a reason to join or a reason to stay away.",
+    "origin": "In 1977 the Combahee River Collective used the term “identity politics” to describe organizing around Black women’s own experiences.[3] Its members saw a way for people whose concerns had been overlooked to act together.[3]",
+    "agree": "When a candidate tells me how to vote because of who I am, I feel less free to disagree with people who look like me. It can drive a wedge between neighbors with much the same hopes.",
+    "disagree": "People may only discover that a problem is widespread when they compare experiences with others in the same position. A group that speaks up together can get a hearing where individuals failed.",
+    "facts": "In a British experiment published in 2025, candidates who appealed to women or ethnic minorities got higher ratings on average from people both inside and outside those groups.[1] In West Bengal, India, a 2001 study of village councils found that women took part in decisions more often when a woman led the council.[2] Neither finding measures lasting political divisions.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "How group appeals shape candidate support",
+        "url": "https://www.cambridge.org/core/journals/european-journal-of-political-research/article/how-group-appeals-shape-candidate-support-the-role-of-group-membership-identity-strength-and-deservingness-perceptions/6A35D7B147A03DB5785E4FB3539473A3",
+        "from": "European Journal of Political Research",
+        "date": "2025-09-30"
+      },
+      {
+        "kind": "study",
+        "title": "Women as Policy Makers: Evidence from a India-Wide Randomized Policy Experiment",
+        "url": "https://www.nber.org/papers/w8615",
+        "from": "National Bureau of Economic Research",
+        "date": "2001-12"
+      },
+      {
+        "kind": "wiki",
+        "title": "Identity politics",
+        "url": "https://en.wikipedia.org/wiki/Identity_politics",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "identity-7": {
+    "about": "A country can express sorrow, accept responsibility, offer compensation or do all of these. A formal apology speaks for the state even when nobody alive made the original decision.",
+    "origin": "In December 2022 Dutch Prime Minister Mark Rutte apologized on behalf of the state to people who had been enslaved and to their descendants.[2] The government also announced a €200 million fund to address the legacy of slavery.[2]",
+    "agree": "A country keeps its land, wealth and legal claims when its leaders change. It should keep its debts too. An apology can put the truth on the public record for families whose story was denied.",
+    "disagree": "Leaders can win praise for an apology while leaving the people most affected with little more than a ceremony. I’d start by opening the archives and agreeing on what can still be repaired.",
+    "facts": "In October 2026 the UK offered talks about the harms of the transatlantic slave trade.[3] Prime Minister Andy Burnham said he was open to a formal apology but ruled out financial reparations.[1] The Caribbean Community’s plan calls for both, alongside steps including help for schools.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Commonwealth Heads of Government Meeting 2026 and dialogue on transatlantic slave trade",
+        "url": "https://commonslibrary.parliament.uk/research-briefings/CBP-12286/",
+        "from": "House of Commons Library",
+        "date": "2026-11-12"
+      },
+      {
+        "kind": "news",
+        "title": "Government apologises for the Netherlands’ role in the history of slavery",
+        "url": "https://www.government.nl/latest/news/2022/12/19/government-apologises-for-the-netherlands-role-in-the-history-of-slavery",
+        "from": "Government of the Netherlands",
+        "date": "2022-12-19"
+      },
+      {
+        "kind": "news",
+        "title": "UK PM Burnham says he is ‘open’ to formal apology for slavery, but rules out reparations",
+        "url": "https://www.reuters.com/world/uk/uk-pm-burnham-says-he-is-open-formal-apology-slavery-rules-out-reparations-2026-10-31/",
+        "from": "Reuters",
+        "date": "2026-10-31"
+      },
+      {
+        "kind": "wiki",
+        "title": "Dutch 2022 apologies for slavery",
+        "url": "https://en.wikipedia.org/wiki/Dutch_2022_apologies_for_slavery",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Dutch King apologizes for the Netherlands’ role in slavery | DW News",
+        "url": "https://www.youtube.com/watch?v=XCrA5cq-5Zw",
+        "from": "DW News",
+        "date": "2023-07-01"
+      },
+      {
+        "kind": "post",
+        "title": "Al Jazeera on calls for reparations during the British king’s Caribbean tour",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3myupkfjzrd2a",
+        "from": "Al Jazeera English on Bluesky",
+        "date": "2026-10-27"
+      }
+    ]
+  }
+}
