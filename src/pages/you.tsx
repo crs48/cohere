@@ -1,5 +1,5 @@
 import { ChevronRight } from "lucide-react"
-import { type ReactNode, useId, useState } from "react"
+import { type ReactNode, useId, useRef, useState } from "react"
 import { Avatar } from "@/components/avatar"
 import { Bookmark } from "@/components/caring"
 import { Column, Header, PageTitle, Title } from "@/components/chrome"
@@ -13,6 +13,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { childrenOf } from "@/lib/arrange"
 import { leave } from "@/lib/leave"
+import { notify } from "@/lib/notice"
 import { formatCount, percent, plural, shareOf } from "@/lib/numbers"
 import { nameOf, pageOf } from "@/lib/people"
 import { Link } from "@/lib/router"
@@ -21,7 +22,7 @@ import { useSignal } from "@/lib/signal"
 import { lastHandle } from "@/lib/signin"
 import { PATTERN, type Summary, summarize } from "@/lib/summary"
 import { useTitle } from "@/lib/title"
-import { engine, store, useMe, useSubject } from "@/sync/client"
+import { engine, posting, store, useMe, usePosting, useSubject } from "@/sync/client"
 import type { Me } from "../../shared/protocol.ts"
 
 /** How you compare with everybody else. */
@@ -88,6 +89,7 @@ export function You() {
         <Section title="Settings">
           <Card>
             <AdvanceSetting />
+            <PostingSetting />
           </Card>
         </Section>
         <Section title="Your account">
@@ -218,6 +220,50 @@ function AdvanceSetting() {
 }
 
 const ACTION = "h-auto min-h-11 max-w-full whitespace-normal lg:min-h-8 lg:text-2sm"
+
+/**
+ * Whether Cohere may write posts for them on Bluesky. They say yes over there, the first time they send one from here,
+ * and this is where they take it back. Where nobody can post from here, there is nothing to say about it.
+ */
+function PostingSetting() {
+  const standing = usePosting()
+  const [busy, setBusy] = useState(false)
+  const row = useRef<HTMLDivElement>(null)
+  if (standing !== "ready" && standing !== "ask") return null
+  const stop = async () => {
+    setBusy(true)
+    try {
+      await posting.stop()
+      // The button goes with it, and whoever uses the keys goes on from where it was.
+      row.current?.focus({ preventScroll: true })
+      notify("Taken back. Cohere can’t post for you any more.")
+    } catch {
+      notify("That didn’t work. Check your connection and try again.")
+    }
+    setBusy(false)
+  }
+  return (
+    <div
+      ref={row}
+      tabIndex={-1}
+      className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-border pt-4 outline-none"
+    >
+      <p className="min-w-0 flex-[1_1_14rem]">
+        <span className="block text-md font-medium lg:text-2sm">Posting on Bluesky</span>
+        <span className="mt-0.5 block text-sm text-pretty text-muted-foreground lg:text-2sm">
+          {standing === "ready"
+            ? "Cohere may write posts for you on Bluesky when you send one from here."
+            : "The first time you write a post here, Bluesky asks whether Cohere may post for you."}
+        </span>
+      </p>
+      {standing === "ready" && (
+        <Button variant="outline" size="lg" className={ACTION} disabled={busy} onClick={stop}>
+          {busy ? "Taking it back…" : "Take it back"}
+        </Button>
+      )}
+    </div>
+  )
+}
 
 function SignOut() {
   const [busy, setBusy] = useState(false)

@@ -1,4 +1,4 @@
-import { type RefObject, useLayoutEffect, useRef } from "react"
+import { type RefObject, useCallback, useLayoutEffect, useRef } from "react"
 import { type Playing, play } from "./motion"
 
 /** Each row says who it is with `data-key`, or it is a question. */
@@ -11,8 +11,12 @@ const topIn = (list: HTMLElement, row: HTMLElement): number =>
 /** Rows on their way, and how far they still have to go, in pixels. */
 const underway = new WeakMap<Element, Playing>()
 
-/** Lets the rows of a short list make room for each other while some of them come and others go. */
-export function useMakingRoom(list: RefObject<HTMLElement | null>): void {
+/**
+ * Lets the rows of a short list make room for each other while some of them come and others go. While it `isHeld`,
+ * nothing moves: somebody is busy in one of the rows, and the page keeps that one where it is instead. Returns what
+ * to call when a row has changed its height by itself, so that nobody takes that for a move later on.
+ */
+export function useMakingRoom(list: RefObject<HTMLElement | null>, isHeld?: () => boolean): () => void {
   const last = useRef<Map<string, number>>(undefined)
   useLayoutEffect(() => {
     const before = last.current
@@ -21,7 +25,7 @@ export function useMakingRoom(list: RefObject<HTMLElement | null>): void {
       return { row, name, top, height: row.offsetHeight, was: before?.get(name) }
     })
     last.current = new Map(rows.map(({ name, top }) => [name, top]))
-    if (!before) return
+    if (!before || isHeld?.()) return
     // First it is clear for each of them how far it has to go, from where you see it now.
     const ways = rows.map(({ row, top, was }) => {
       if (was === undefined) return null
@@ -48,4 +52,9 @@ export function useMakingRoom(list: RefObject<HTMLElement | null>): void {
       })
     })
   })
+  return useCallback(() => {
+    const { current } = list
+    if (!current || !last.current) return
+    last.current = new Map(([...current.children] as HTMLElement[]).map((row) => [nameOf(row), topIn(current, row)]))
+  }, [list])
 }

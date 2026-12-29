@@ -25,7 +25,7 @@ import { Link, usePlace } from "@/lib/router"
 import { shareQuestion } from "@/lib/sharing"
 import { useTitle } from "@/lib/title"
 import { cn } from "@/lib/utils"
-import { store, useConnection, useQuestion, useSubject, useView } from "@/sync/client"
+import { store, useConnection, usePosts, useQuestion, useSubject, useView } from "@/sync/client"
 
 /** One question on a page of its own, for sharing. */
 export function QuestionPage({ id }: { id: string }) {
@@ -124,7 +124,7 @@ export function QuestionPage({ id }: { id: string }) {
 
 /** What people say about it is further down, below what there is to know about it. */
 function ToTalk({ id }: { id: string }) {
-  const { posts } = useView(id)
+  const posts = usePosts(id)
   const text = posts > 0 ? plural(posts, "post") : "Talk about it"
   return (
     <button type="button" className="to-talk" aria-label={text} onClick={() => goTo("talk")}>

@@ -7,6 +7,8 @@ const MOVES = ["wheel", "touchstart", "pointerdown", "keydown"]
 
 let stop: (() => void) | null = null
 export const letGo = (): void => stop?.()
+/** Whether a part of the page is being held in its place right now. Then nobody has gone elsewhere since they came. */
+export const isHolding = (): boolean => stop !== null
 
 /**
  * An address can lead to one part of a page, such as its background. What is above that may still be on its way, and would

@@ -14,8 +14,8 @@ import { back, navigate } from "./router"
 import { sitting } from "./sitting"
 import { talkAbout } from "./talking"
 
-/** What the keys do, as it says in the list of shortcuts. */
-export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string }[] }[] = [
+/** What the keys do, as it says in the list of shortcuts. Some only do it where posts can be written from here. */
+export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string; needs?: "posting" }[] }[] = [
   {
     title: "Answer",
     keys: [
@@ -26,6 +26,7 @@ export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string 
       { keys: [["R"]], does: "Revisit later" },
       { keys: [["I"]], does: "Background" },
       { keys: [["T"]], does: "Talk about it" },
+      { keys: [["⌘", "Enter"]], does: "Send your post", needs: "posting" },
       { keys: [["M"]], does: "Sit with it" },
       { keys: [["⇧", "A"]], does: "Agree and care a lot" },
       { keys: [["⇧", "S"]], does: "Pass and revisit" },

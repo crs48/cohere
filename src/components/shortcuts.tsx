@@ -6,6 +6,7 @@ import { play } from "@/lib/motion"
 import { overlay } from "@/lib/overlay"
 import { type Look, solid, usePresence } from "@/lib/presence"
 import { useSignal } from "@/lib/signal"
+import { usePosting } from "@/sync/client"
 
 const CARD: Look = {
   opacity: solid,
@@ -20,6 +21,7 @@ export function Shortcuts() {
   const shown = useSignal(overlay) === "keys"
   const card = useRef<HTMLDivElement>(null)
   const present = usePresence(shown, card, CARD)
+  const canPost = usePosting() !== "off"
 
   useEffect(() => {
     if (!shown) return
@@ -68,19 +70,21 @@ export function Shortcuts() {
         <section key={title}>
           <h3 className="flex h-8 items-end px-2 pb-1.5 text-xs text-muted-foreground">{title}</h3>
           <dl>
-            {keys.map(({ keys, does }) => (
-              <div key={does} className="flex min-h-7 items-center justify-between gap-3 px-2">
-                <dt>{does}</dt>
-                <dd className="flex items-center gap-1">
-                  {keys.map((each, i) => (
-                    <Fragment key={each.join()}>
-                      {i > 0 && <Between>or</Between>}
-                      <Keys of={each} />
-                    </Fragment>
-                  ))}
-                </dd>
-              </div>
-            ))}
+            {keys
+              .filter(({ needs }) => !needs || canPost)
+              .map(({ keys, does }) => (
+                <div key={does} className="flex min-h-7 items-center justify-between gap-3 px-2">
+                  <dt>{does}</dt>
+                  <dd className="flex items-center gap-1">
+                    {keys.map((each, i) => (
+                      <Fragment key={each.join()}>
+                        {i > 0 && <Between>or</Between>}
+                        <Keys of={each} />
+                      </Fragment>
+                    ))}
+                  </dd>
+                </div>
+              ))}
           </dl>
         </section>
       ))}

@@ -2,13 +2,15 @@ import type { ReactNode } from "react"
 import { Column, Header, PageTitle, Title } from "@/components/chrome"
 import { Link } from "@/lib/router"
 import { useTitle } from "@/lib/title"
-import { store, useSubject } from "@/sync/client"
+import { store, usePosting, useSubject } from "@/sync/client"
 
 /** Who gets to see what. Whoever changes what the site does with what it knows has to change this as well. */
 export function Privacy() {
   useTitle("Privacy")
   useSubject("catalogue")
   const { contact } = store
+  // Where nobody can write posts from here, there is nothing to say about it.
+  const canPost = usePosting() !== "off"
   return (
     <>
       <Header back title={<Title>Privacy</Title>} />
@@ -57,6 +59,33 @@ export function Privacy() {
             </li>
             <li>Signing in here doesn’t let us post, read your messages or change anything.</li>
           </Part>
+          {canPost && (
+            <Part title="Posting from here">
+              <li>
+                Writing a post or a reply here takes a yes of its own. Bluesky asks you for it the first time you send
+                one.
+              </li>
+              <li>
+                That yes lets us write posts in your name when you send one from here, and nothing else. We can’t read
+                your messages, and we can’t change or delete a post.
+              </li>
+              <li>
+                We keep it on our server, encrypted, until you{" "}
+                <Link to="/you" className="font-medium text-foreground underline underline-offset-2">
+                  take it back
+                </Link>
+                , sign out everywhere or delete everything here.
+              </li>
+              <li>
+                What you post from here is a public post on Bluesky like any other. It stays there, also after you
+                delete everything here, until you delete it on Bluesky.
+              </li>
+              <li>
+                For a day we keep a note of which posts you sent from here, so that none goes out twice. What they say
+                is not in it.
+              </li>
+            </Part>
+          )}
           <Part title="What is in your browser">
             <li>
               Two cookies that keep you signed in, and a copy of your answers, of the questions and of their background.

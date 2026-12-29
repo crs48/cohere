@@ -10,6 +10,7 @@ import {
 import { after, type Engine } from "../sync/engine.ts"
 import type { Marks } from "../sync/store.ts"
 import { Signal } from "./signal.ts"
+import type { Place } from "./talking.ts"
 import { updateNow } from "./updates.ts"
 
 /**
@@ -37,6 +38,11 @@ export interface Waiting {
 export interface Asking {
   answer?: Waiting | undefined
   question?: Question | undefined
+  /**
+   * Where they were writing a post. It is not sent once they are back, because a post is theirs to send: the page only
+   * leads them to it again. What they wrote is kept with the tab (see drafts.ts).
+   */
+  say?: Place | undefined
 }
 /** Whether somebody is being asked to sign in right now. */
 export const asking = new Signal<Asking | null>(null)

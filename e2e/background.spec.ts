@@ -315,8 +315,9 @@ test.describe("with a finger", () => {
       await press(sign(question(page, first)))
       await expect(sheet(page)).toContainText(written(backgroundOf(first).about))
       await look(page)
+      // Nobody has said anything about it yet, so it leads to where somebody can: the field on its own page.
+      await expect(sheet(page).getByRole("link", { name: "Talk about it" })).toHaveAttribute("href", `/q/${first}#talk`)
       const on = sheet(page).getByRole("link", { name: /on Bluesky$/ })
-      await expect(on).toHaveAttribute("href", /^https:\/\/bsky\.app\/intent\/compose\?text=/)
       somebody().say("Has anybody thought of this?", first)
       await expect(on).toHaveText("1 post on Bluesky")
       await press(on)

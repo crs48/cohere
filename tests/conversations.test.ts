@@ -75,7 +75,11 @@ const numbers = (from: number, to: number) => Array.from({ length: from - to + 1
 
 test("everybody can read what people say, signed in or not", async () => {
   const [ann, visitor] = [await somebody(), await somebody({ isVisitor: true })]
-  assert.deepEqual(ann.now(), { state: "loading", threads: [], next: null, forMembers: false })
+  const { state, threads, next, forMembers } = ann.now()
+  assert.deepEqual(
+    { state, threads, next, forMembers },
+    { state: "loading", threads: [], next: null, forMembers: false },
+  )
   await post("I was there.")
   await Promise.all([ann.look(), visitor.look()])
   assert.deepEqual([ann.now().state, ann.shown()], ["ready", ["I was there."]])

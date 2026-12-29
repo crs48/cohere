@@ -328,10 +328,13 @@ export class Engine {
     return this.#converse(path, {}, forVisitors)
   }
 
-  /** Says something that is not kept in step here either, such as a report. Throws if it may not have got there. */
-  async send<T>(path: string, method: "POST" | "DELETE", body?: object): Promise<T> {
+  /**
+   * Says something that is not kept in step here either, such as a report. Throws if it may not have got there. What
+   * the server itself has to wait for, such as Bluesky taking a post, can be given more `patienceMs` than the rest.
+   */
+  async send<T>(path: string, method: "POST" | "DELETE", body?: object, patienceMs = TIMEOUT_MS): Promise<T> {
     const what = body && { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }
-    return this.#converse(path, { method, ...what })
+    return this.#converse(path, { method, ...what, signal: after(patienceMs) })
   }
 
   async #converse<T>(path: string, init: RequestInit, forVisitors = false): Promise<T> {

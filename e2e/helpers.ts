@@ -18,6 +18,7 @@ import {
   WHO_HEADER,
 } from "../shared/protocol.ts"
 import { REVIEW_HEADER, type Settled, type Verdict } from "../shared/review.ts"
+import type { PostingAskReply, WriteReply, WriteRequest } from "../shared/talk.ts"
 import { type Somebody, startBluesky } from "../tests/bluesky.ts"
 import { handleOf, newKey, POSTING_KEY, type SignedIn, signIn } from "../tests/helpers.ts"
 
@@ -291,6 +292,74 @@ export async function enter(context: BrowserContext, account = newAccount()): Pr
 
 /** The page of a question, as somebody links to it on Bluesky. */
 export const pageOf = (questionId: string): string => `${address}/q/${questionId}`
+
+/**
+ * A site where nobody can post from here: that is what the server says to every page of this browser from now on,
+ * whatever it would say otherwise. The page asks in more than one moment, and on an iPhone Playwright does not get to
+ * see what has gone through a service worker, so the answer is given where the page asks.
+ */
+export async function postingOff(where: Page | BrowserContext): Promise<void> {
+  await where.addInitScript(() => {
+    const { fetch } = window
+    window.fetch = async (to, init) => {
+      const { pathname } = new URL(to instanceof Request ? to.url : String(to), location.href)
+      if (pathname !== "/api/posting" || (init?.method ?? "GET") !== "GET") return fetch(to, init)
+      return new Response(JSON.stringify({ state: "off" }), { headers: { "content-type": "application/json" } })
+    }
+  })
+}
+
+/**
+ * A site where posting is switched off while somebody writes: the first post that a page sends comes back with that,
+ * and from then on the server says so to whoever asks. Or it is the first time that a page asks for the way to
+ * Bluesky, if that is `when`. Answered where the page asks, like `postingOff`.
+ */
+export async function postingGoesOff(where: Page | BrowserContext, when: "post" | "ask" = "post"): Promise<void> {
+  await where.addInitScript((when) => {
+    const { fetch } = window
+    const say = (what: object) =>
+      new Response(JSON.stringify(what), { headers: { "content-type": "application/json" } })
+    const isIt = (pathname: string) =>
+      when === "ask" ? pathname === "/api/posting/ask" : /^\/api\/talk\/[^/]+\/post$/.test(pathname)
+    let isOff = false
+    window.fetch = async (to, init) => {
+      const { pathname } = new URL(to instanceof Request ? to.url : String(to), location.href)
+      const method = init?.method ?? "GET"
+      if (method === "POST" && isIt(pathname)) {
+        isOff = true
+        return say({ problem: "off" })
+      }
+      return isOff && method === "GET" && pathname === "/api/posting" ? say({ state: "off" }) : fetch(to, init)
+    }
+  }, when)
+}
+
+const asThem = ({ who, cookie }: SignedIn) => ({ [WHO_HEADER]: who, cookie })
+
+/** Somebody has said yes at Bluesky long ago: the site may post for them. Without the screens, like `enter`. */
+export async function allowPosting(account: SignedIn): Promise<void> {
+  await account.ready
+  const body = JSON.stringify({ back: "/" })
+  const asked = await api<PostingAskReply>("posting/ask", { method: "POST", headers: asThem(account), body })
+  if (!("url" in asked)) throw new Error(`Could not ask for the permission to post: ${asked.problem}`)
+  const back = await fetch(fake.decide(asked.url, account.did), {
+    headers: { cookie: account.cookie },
+    redirect: "manual",
+  })
+  expect(new URL(back.headers.get("location") ?? "", address).searchParams.get("posting")).toBe("ready")
+}
+
+/** And they take it back, in another browser than the one that a test looks at. */
+export async function stopPosting(account: SignedIn): Promise<void> {
+  await api("posting/stop", { method: "POST", headers: asThem(account), body: "{}" })
+}
+
+/** Somebody writes a post from here in another browser, through the same door as the page. Returns what came of it. */
+export function write(account: SignedIn, questionId: string, text: string, parent?: string): Promise<WriteReply> {
+  const draft: WriteRequest = { key: randomBytes(18).toString("base64url"), text, ...(parent && { parent }) }
+  const headers = asThem(account)
+  return api<WriteReply>(`talk/${questionId}/post`, { method: "POST", headers, body: JSON.stringify(draft) })
+}
 
 /**
  * Lets this browser have answered something when nobody had to sign in: in the storage that the site had then,

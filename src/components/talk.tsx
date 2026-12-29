@@ -1,27 +1,34 @@
-import { ArrowUpRight, Flag, Heart, MessageCircle } from "lucide-react"
-import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from "react"
+import { ArrowUpRight, Flag, Heart, MessageCircle, Trash2 } from "lucide-react"
+import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Avatar } from "@/components/avatar"
 import { Confirm } from "@/components/confirm"
+import { Out } from "@/components/out"
+import { Reply, SayIt } from "@/components/say"
+import { Steady } from "@/components/steady"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ago, useNow, when } from "@/lib/ago"
+import { threadOf, withAnswered } from "@/lib/answered"
 import { composerFor, postOn, profileOn, siteOf } from "@/lib/bluesky"
+import { drafts } from "@/lib/drafts"
 import { useMakingRoom } from "@/lib/making-room"
+import { isCalm } from "@/lib/motion"
+import { type Answer, nest } from "@/lib/nesting"
 import { notify } from "@/lib/notice"
 import { formatCount, plural } from "@/lib/numbers"
 import { firstNameOf, nameOf, pageOf } from "@/lib/people"
 import { Link } from "@/lib/router"
 import { asking } from "@/lib/signin"
-import { takeWanted } from "@/lib/talking"
+import { takeWanted, takeWantedReply, wantedReply } from "@/lib/talking"
 import { cn } from "@/lib/utils"
-import { conversations, useConversation, useMe, useView } from "@/sync/client"
+import { conversations, useConversation, useMe, usePosting, usePosts } from "@/sync/client"
 import type { Post, Thread } from "../../shared/talk.ts"
 
 /** With very large letters, a button can take more than one line. */
 const WRAPS = "h-auto min-h-11 max-w-full py-1.5 whitespace-normal lg:min-h-8 lg:text-2sm"
 
-/** What people say about a question on Bluesky, on its own page. */
+/** What people say about a question on Bluesky, on its own page, and where they say it. */
 export function Talk({ id }: { id: string }) {
-  const { posts } = useView(id)
+  const posts = usePosts(id)
   return (
     <section id="talk" tabIndex={-1} aria-labelledby={`${id}-talk`} className="scroll-mt-14 outline-none">
       <h2 id={`${id}-talk`} data-moves data-rise className="section-title ruled">
@@ -34,28 +41,118 @@ export function Talk({ id }: { id: string }) {
   )
 }
 
+/** What a post needs to know about answering: which one is being answered right now, and what to do about it. */
+interface Replying {
+  /** Whether somebody can write here at all. Where not, an answer is written on Bluesky. */
+  isHere: boolean
+  /** Where the post is that somebody is answering, if any. Only one at a time. */
+  to: string | null
+  toggle: (uri: string) => void
+  done: (to: string, reply: Post) => void
+  leave: (from: string) => void
+  resized: () => void
+}
+
+const isShown = (threads: Thread[], uri: string): boolean =>
+  threads.some((thread) => thread.uri === uri || thread.replies.some((reply) => reply.uri === uri))
+const isWritingIn = (list: HTMLElement | null): boolean =>
+  document.activeElement instanceof HTMLTextAreaElement && (list?.contains(document.activeElement) ?? false)
+
 function Conversation({ id }: { id: string }) {
-  const { state, threads, next, forMembers } = useConversation(id)
-  const { posts } = useView(id)
+  const { state, threads: listed, next, forMembers, whole } = useConversation(id)
+  const posts = usePosts(id)
   const me = useMe()
+  const isHere = usePosting() !== "off"
   const list = useRef<HTMLOListElement>(null)
-  useMakingRoom(list)
+  const [to, setTo] = useState<string | null>(null)
+  const open = useRef(to)
+  open.current = to
+  // The post that somebody is answering stays on the page whatever becomes of it, and with it the field below it. They
+  // hear that it is gone when they send their answer, and until then not a letter of theirs goes anywhere.
+  const answered = useRef<Thread | null>(null)
+  const threads = withAnswered(listed, isHere ? to : null, answered.current)
+  answered.current = to === null ? null : (threadOf(threads, to) ?? null)
+  // While somebody writes in the list, nothing in it moves by itself: the page keeps their field where it is instead
+  // (see Steady). Making room for the field that they have just asked for is another matter.
+  const held = useRef(to)
+  const resized = useMakingRoom(list, () => {
+    const isSame = held.current === to
+    held.current = to
+    return isSame && isWritingIn(list.current)
+  })
   const [busy, setBusy] = useState(false)
   const more = async () => {
     setBusy(true)
     await conversations.more(id).catch(() => notify("Older ones can’t be loaded right now. Try again in a moment."))
     setBusy(false)
   }
+  const find = (uri: string, what = "") =>
+    list.current?.querySelector<HTMLElement>(`[data-post="${CSS.escape(uri)}"] ${what}`) ?? null
+
+  // The focus goes to an answer that has just been written, once it is on the page.
+  const [written, setWritten] = useState<{ to: string; uri: string } | null>(null)
+  useEffect(() => {
+    if (!written) return
+    setWritten(null)
+    // In a thread that is not shown here, it has no place. Then the post that it answers is the nearest thing.
+    const post = find(written.uri) ?? find(written.to) ?? document.getElementById("talk")
+    post?.focus({ preventScroll: true })
+    post?.scrollIntoView({ block: "nearest", behavior: isCalm() ? "auto" : "smooth" })
+  })
+
+  // Whoever is back from Bluesky in the middle of an answer finds it open again, with what they wrote. The post
+  // that it answers may be further down in its thread than the list shows, so its thread is asked for once.
+  const wanted = wantedReply(id)
+  const [looked, setLooked] = useState<"no" | "looking" | "done">("no")
+  useEffect(() => {
+    if (!wanted || !isHere || state === "loading" || looked === "looking") return
+    if (isShown(threads, wanted)) setTo(wanted)
+    else if (looked === "no") {
+      setLooked("looking")
+      const look = conversations.open(id, wanted).catch(() => false)
+      void look.then(() => setLooked("done"))
+      return
+    }
+    takeWantedReply()
+  }, [id, wanted, isHere, state, threads, looked])
+
+  const leave = (from: string) => {
+    setTo(null)
+    find(from, "button[aria-expanded]")?.focus({ preventScroll: true })
+  }
+  const replying: Replying = {
+    isHere,
+    to: isHere ? to : null,
+    // The button that opened it closes it as well, and then has the focus that was in the field.
+    toggle: (uri) => (to === uri ? leave(uri) : setTo(uri)),
+    done: (from, reply) => {
+      // They may have gone on to answer somebody else while this one was on its way.
+      if (open.current !== from) return
+      setTo(null)
+      setWritten({ to: from, uri: reply.uri })
+    },
+    leave,
+    resized,
+  }
   const isCut = state === "offline" || state === "partly"
   const isQuiet = posts === 0 && threads.length === 0 && !isCut
   return (
     <>
       <Begin id={id} isQuiet={isQuiet} />
-      <ol ref={list} className="threads">
-        {threads.map((thread) => (
-          <Said key={thread.uri} question={id} thread={thread} me={me?.did ?? null} />
-        ))}
-      </ol>
+      <Steady within={list}>
+        <ol ref={list} className="threads">
+          {threads.map((thread) => (
+            <Said
+              key={thread.uri}
+              question={id}
+              thread={thread}
+              isWhole={whole.includes(thread.uri)}
+              me={me?.did ?? null}
+              replying={replying}
+            />
+          ))}
+        </ol>
+      </Steady>
       {state === "loading" && posts > 0 && threads.length === 0 && (
         <div className="unknown mt-6 min-h-20" aria-hidden>
           <i />
@@ -80,17 +177,35 @@ function Conversation({ id }: { id: string }) {
   )
 }
 
-/** Whoever wants to say something does that on Bluesky, and it comes back here. */
+/**
+ * Where somebody joins in: with a field, where posts can be written from here, and with the way to Bluesky where they
+ * cannot. One can take the place of the other while somebody is on it, and then the focus stays.
+ */
 function Begin({ id, isQuiet }: { id: string; isQuiet: boolean }) {
+  const isHere = usePosting() !== "off"
+  const handOver = useRef(false)
+  if (isHere) return <SayIt id={id} isQuiet={isQuiet} handOver={handOver} />
+  return <OnBluesky id={id} isQuiet={isQuiet} handOver={handOver} />
+}
+
+/** Whoever wants to say something does that on Bluesky, and it comes back here. */
+function OnBluesky({ id, isQuiet, handOver }: { id: string; isQuiet: boolean; handOver: RefObject<boolean> }) {
   const way = useRef<HTMLAnchorElement>(null)
-  useEffect(() => {
-    if (takeWanted(id)) way.current?.focus({ preventScroll: true })
-  }, [id])
+  useLayoutEffect(() => {
+    const { current } = way
+    const isWanted = takeWanted(id)
+    if (handOver.current || isWanted) current?.focus({ preventScroll: true })
+    handOver.current = false
+    return () => {
+      handOver.current = document.activeElement === current
+    }
+  }, [id, handOver])
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
       <Out
         ref={way}
-        href={composerFor(id)}
+        // What they began to write here, when that was still possible, goes along.
+        href={composerFor(id, drafts.of(id)?.text)}
         className={cn(buttonVariants({ variant: "outline", size: "lg" }), WRAPS, "talk-begin")}
       >
         <span>Talk about it on Bluesky</span>
@@ -115,59 +230,139 @@ const ForMembers = () => (
   </div>
 )
 
-/** A post, and the first of what others have said about it. */
-function Said({ question, thread, me }: { question: string; thread: Thread; me: string | null }) {
+interface Shown {
+  question: string
+  me: string | null
+  replying: Replying
+}
+
+/** A post, and what others have said about it: the first of that, or all of it once somebody has asked for the rest. */
+function Said({ thread, isWhole, ...shown }: Shown & { thread: Thread; isWhole: boolean }) {
   const { uri, replies, more } = thread
+  const { question } = shown
+  const item = useRef<HTMLLIElement>(null)
+  const [opening, setOpening] = useState(false)
+  // What was there before the rest came, and where the focus was, so that it can go to the first of what is new.
+  const before = useRef<{ known: Set<string>; focus: Element | null }>(null)
+  const openUp = async () => {
+    setOpening(true)
+    before.current = { known: new Set(replies.map((reply) => reply.uri)), focus: document.activeElement }
+    try {
+      if (!(await conversations.open(question, uri))) notify("That post isn’t there any more.")
+    } catch {
+      before.current = null
+      notify("The rest can’t be loaded right now. Try again in a moment.")
+    }
+    setOpening(false)
+  }
+  useEffect(() => {
+    const was = before.current
+    if (opening || !was) return
+    before.current = null
+    const { known, focus } = was
+    // The button is gone. It had the focus, except in Safari, which leaves that where it was when a button is pressed.
+    // Whoever has gone elsewhere in the meantime stays there, and so does whoever is writing.
+    const now = document.activeElement
+    const isElsewhere = now !== focus && !now?.matches("body, main") && !item.current?.contains(now)
+    if (isElsewhere || now?.matches("textarea, input")) return
+    const first = replies.find((reply) => !known.has(reply.uri))
+    const post = item.current?.querySelector<HTMLElement>(`[data-post="${CSS.escape((first ?? thread).uri)}"]`)
+    post?.focus({ preventScroll: true })
+  }, [opening, replies, thread])
+  const answers = nest(uri, replies)
   return (
-    <li data-key={uri} className="thread">
-      <Entry question={question} post={thread} me={me} />
-      {replies.length > 0 && (
-        <ol aria-label="Replies">
-          {replies.map((reply) => (
-            <li key={reply.uri}>
-              <Entry question={question} post={reply} me={me} />
-            </li>
-          ))}
-        </ol>
-      )}
-      {more > 0 && (
-        <Out href={postOn(uri)} className="post-act thread-more">
-          <span>{`${plural(more, "more reply", "more replies")} on Bluesky`}</span>
-          <ArrowUpRight strokeWidth={1.75} aria-hidden />
-        </Out>
-      )}
+    <li ref={item} data-key={uri} className="thread">
+      <Entry post={thread} {...shown} />
+      {answers.length > 0 && <Answers answers={answers} label="Replies" {...shown} />}
+      {more > 0 &&
+        (isWhole ? (
+          <Out href={postOn(uri)} className="post-act thread-more">
+            <span>{`${plural(more, "more reply", "more replies")} on Bluesky`}</span>
+            <ArrowUpRight strokeWidth={1.75} aria-hidden />
+          </Out>
+        ) : (
+          <button
+            type="button"
+            className="post-act thread-more"
+            disabled={opening}
+            aria-busy={opening || undefined}
+            onClick={openUp}
+          >
+            <span>{`Show ${plural(more, "more reply", "more replies")}`}</span>
+          </button>
+        ))}
     </li>
   )
 }
 
-function Entry({ question, post, me }: { question: string; post: Post; me: string | null }) {
-  const { uri, by, here, at, reported } = post
+/** Each answer, and below it what was said to that, a step further in. */
+function Answers({ answers, label, ...shown }: Shown & { answers: Answer[]; label?: string }) {
   return (
-    <article className="post" aria-label={`${nameOf(by)} on Bluesky`}>
-      <Avatar person={by} className="size-8 text-xs lg:size-6 lg:text-[0.625rem]" />
-      <div className="min-w-0">
-        <p className="post-head">
-          {/* Only whoever is signed in can open somebody's page here. */}
-          {here && me ? (
-            <Link to={pageOf(by.did)}>{nameOf(by)}</Link>
-          ) : (
-            <Out href={profileOn(by.did)}>{nameOf(by)}</Out>
-          )}
-          <Time at={at} />
-        </p>
-        {reported ? <p className="post-note">You have reported this post.</p> : <PostBody post={post} />}
-        {!reported && (
-          <p className="post-foot">
-            <Out href={postOn(uri)} className="post-act" aria-label={`Reply to ${nameOf(by)} on Bluesky`}>
-              <MessageCircle strokeWidth={1.75} aria-hidden />
-              <span>Reply</span>
-            </Out>
-            <Likes count={post.likes} />
+    <ol aria-label={label}>
+      {answers.map(({ post, answers }) => (
+        <li key={post.uri}>
+          <Entry post={post} {...shown} />
+          {answers.length > 0 && <Answers answers={answers} {...shown} />}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function Entry({ question, post, me, replying }: Shown & { post: Post }) {
+  const { uri, by, here, at, reported } = post
+  const isAnswered = replying.to === uri
+  return (
+    <>
+      {/* It can take the focus, for when it is new and what led to it has gone. */}
+      <article className="post" aria-label={`${nameOf(by)} on Bluesky`} data-post={uri} tabIndex={-1}>
+        <Avatar person={by} className="size-8 text-xs lg:size-6 lg:text-[0.625rem]" />
+        <div className="min-w-0">
+          <p className="post-head">
+            {/* Only whoever is signed in can open somebody's page here. */}
+            {here && me ? (
+              <Link to={pageOf(by.did)}>{nameOf(by)}</Link>
+            ) : (
+              <Out href={profileOn(by.did)}>{nameOf(by)}</Out>
+            )}
+            <Time at={at} />
           </p>
-        )}
-      </div>
-      {me && me !== by.did && !reported && <Report question={question} post={post} />}
-    </article>
+          {reported ? <p className="post-note">You have reported this post.</p> : <PostBody post={post} />}
+          {!reported && (
+            <p className="post-foot">
+              {replying.isHere ? (
+                <button
+                  type="button"
+                  className="post-act"
+                  aria-label={`Reply to ${nameOf(by)}`}
+                  aria-expanded={isAnswered}
+                  onClick={() => replying.toggle(uri)}
+                >
+                  <MessageCircle strokeWidth={1.75} aria-hidden />
+                  <span>Reply</span>
+                </button>
+              ) : (
+                <Out href={postOn(uri)} className="post-act" aria-label={`Reply to ${nameOf(by)} on Bluesky`}>
+                  <MessageCircle strokeWidth={1.75} aria-hidden />
+                  <span>Reply</span>
+                </Out>
+              )}
+              <Likes count={post.likes} />
+            </p>
+          )}
+        </div>
+        {me === by.did ? <Delete uri={uri} /> : me && !reported && <Report question={question} post={post} />}
+      </article>
+      {isAnswered && (
+        <Reply
+          question={question}
+          to={post}
+          onDone={(reply) => replying.done(uri, reply)}
+          onLeave={() => replying.leave(uri)}
+          onResize={replying.resized}
+        />
+      )}
+    </>
   )
 }
 
@@ -236,9 +431,17 @@ function Time({ at }: { at: number }) {
   )
 }
 
-/** Leads to some other site. What people link to is their business, and that site does not hear where they came from. */
-export const Out = (props: ComponentProps<"a"> & { children: ReactNode }) => (
-  <a target="_blank" rel="nofollow ugc noopener noreferrer" {...props} />
+/** Cohere was not given the right to delete a post, on purpose. So that is done where the post is. */
+const Delete = ({ uri }: { uri: string }) => (
+  <Out
+    href={postOn(uri)}
+    className="post-report"
+    aria-label="Delete on Bluesky"
+    data-tip="Delete on Bluesky"
+    data-tip-above
+  >
+    <Trash2 className="size-4 lg:size-3.5" strokeWidth={1.75} aria-hidden />
+  </Out>
 )
 
 const Report = ({ question, post: { uri, by } }: { question: string; post: Post }) => (
