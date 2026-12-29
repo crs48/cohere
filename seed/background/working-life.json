@@ -934,5 +934,42 @@
         "from": "Wikipedia"
       }
     ]
+  },
+  "working-life-18": {
+    "about": "A job ad can tell you the range for your role. A company directory could go further and put the exact amount next to each person’s name, including yours.",
+    "origin": "In 2013 the software company Buffer published its pay formula and individual salaries for anyone to see.[2] The proposal here would keep the list inside the workplace.",
+    "agree": "I can ask why a colleague earns more for the same work if I can see the difference. Everyone gets a chance to spot unfair pay, even people who feel awkward asking around.",
+    "disagree": "My pay is personal. A coworker might see the number without knowing what responsibilities came with it. A breakdown by job and experience could reveal gaps without putting my name on display.",
+    "facts": "In a 2012 study, researchers told randomly selected University of California employees about a site listing pay.[1] Those paid below the middle of their pay group in the same occupation reported lower job satisfaction as a result.[1] Those above it showed no change.[1] Under EU rules explained in 2026, workers can request average pay by sex for work of equal value.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Inequality at Work: The Effect of Peer Salaries on Job Satisfaction",
+        "url": "https://benny.aeaweb.org/articles?id=10.1257/aer.102.6.2981",
+        "from": "American Economic Review",
+        "date": "2012-10"
+      },
+      {
+        "kind": "read",
+        "title": "Introducing Open Salaries at Buffer: Our Transparent Formula and All Individual Salaries",
+        "url": "https://buffer.com/resources/introducing-open-salaries-at-buffer-including-our-transparent-formula-and-all-individual-salaries/",
+        "from": "Buffer",
+        "date": "2013-12-19"
+      },
+      {
+        "kind": "law",
+        "title": "New EU rules on pay transparency explained",
+        "url": "https://commission.europa.eu/news-and-media/news/new-eu-rules-pay-transparency-explained-2026-06-05_en",
+        "from": "European Commission",
+        "date": "2026-06-05"
+      },
+      {
+        "kind": "study",
+        "title": "Is Pay Transparency Good?",
+        "url": "https://www.aeaweb.org/articles?id=10.1257/jep.38.1.153&page=337",
+        "from": "Journal of Economic Perspectives",
+        "date": "2024"
+      }
+    ]
   }
 }

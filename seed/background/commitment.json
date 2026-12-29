@@ -1,0 +1,552 @@
+{
+  "commitment-1": {
+    "about": "Think of a partner who warms up the car on a cold morning and one who plans a surprise trip for your birthday. Both have thought about what you’d like. One act fits into a routine and the other breaks it.",
+    "origin": "In 2013, the Open University reported what made people in the UK feel appreciated by a partner.[1] A cup of tea in bed kept coming up.[1] For some mothers it meant a few minutes free from looking after the children.[1]",
+    "agree": "Remembering the little things takes attention every day, even when you’re tired. If you know exactly when I could use a hand, I feel seen in the life we actually share.",
+    "disagree": "A surprise can say something that’s hard to put into words. I can still remember the night you took me back to the place we met, and how I felt when I realized where we were going.",
+    "facts": "In the UK survey, people often mentioned small, thoughtful acts and seldom mentioned grand gestures or special occasions.[1] In 2017, Penn State reported that 495 US adults had judged what would make most people feel loved.[2] Simple acts like showing compassion ranked high.[2] Neither survey shows which keeps a couple happy longer.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Enduring Love? Interim Survey Report",
+        "url": "https://university.open.ac.uk/research-projects/enduring-love/sites/www.open.ac.uk.research-projects.enduring-love/files/files/ecms/web-content/Enduring-Love-Interim-Survey-Report.pdf",
+        "from": "The Open University",
+        "date": "2013-02"
+      },
+      {
+        "kind": "news",
+        "title": "Love actually: Americans agree on what makes people ‘feel the love’",
+        "url": "https://www.psu.edu/news/research/story/love-actually-americans-agree-what-makes-people-feel-love",
+        "from": "Penn State",
+        "date": "2017-11-06"
+      },
+      {
+        "kind": "video",
+        "title": "Small Talk Feels Awkward? Try This Instead. John Gottman & Julie Gottman Act out TURNING TOWARD",
+        "url": "https://www.youtube.com/watch?v=yzPXFMdBKbI",
+        "from": "The Gottman Institute",
+        "date": "2025-07-24"
+      }
+    ]
+  },
+  "commitment-2": {
+    "about": "Commitment can mean planning a future, promising to stay when life gets hard or taking on legal duties toward each other. Two people might share the same plans and differ on whether to make them official.",
+    "origin": "In 2022, the House of Commons Library noted that many people wrongly assumed living together gave couples a legal status in England and Wales.[4] In 2026, the UK government asked whether unmarried partners there should have more financial protection on separation.[3]",
+    "agree": "I can make a promise in our kitchen and keep it for life. Sharing the care of a sick parent or moving for a partner’s job tells me a lot about whether I can count on someone.",
+    "disagree": "Making a promise in public means the people closest to us can hold us to it. And if I’m giving up work to raise our children, a partner’s willingness to take on legal duties matters to me.",
+    "facts": "In a 2019 US Pew survey, 63% of married adults said making a formal commitment was a major reason for marrying.[1] Some 84% of married adults and 71% of unmarried adults living with a partner expressed great trust in their partner’s faithfulness.[2] That measures trust, which can differ from what partners actually do.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Why people get married or move in with a partner",
+        "url": "https://www.pewresearch.org/social-trends/2019/11/06/why-people-get-married-or-move-in-with-a-partner/",
+        "from": "Pew Research Center",
+        "date": "2019-11-06"
+      },
+      {
+        "kind": "data",
+        "title": "How married and cohabiting adults see their relationships",
+        "url": "https://www.pewresearch.org/social-trends/2019/11/06/how-married-and-cohabiting-adults-see-their-relationships/",
+        "from": "Pew Research Center",
+        "date": "2019-11-06"
+      },
+      {
+        "kind": "law",
+        "title": "A fairer end to relationships: consultation document",
+        "url": "https://www.gov.uk/government/consultations/a-fairer-end-to-relationships/a-fairer-end-to-relationships-consultation-document",
+        "from": "Ministry of Justice",
+        "date": "2026-06-23"
+      },
+      {
+        "kind": "read",
+        "title": "“Common law marriage” and cohabitation",
+        "url": "https://commonslibrary.parliament.uk/research-briefings/SN03372/",
+        "from": "House of Commons Library",
+        "date": "2022-11-03"
+      }
+    ]
+  },
+  "commitment-3": {
+    "about": "Spouses could put both paychecks into a single account, keep some money each or pay bills together from separate accounts. They can tell each other where every dollar goes under any of those arrangements.",
+    "origin": "In a US survey for Bankrate in December 2024, 38% of adults married, in a civil partnership or living with a partner used only joint accounts.[2] About 62% kept at least some money separate.[2]",
+    "agree": "If I take time off to raise our children, your pay depends partly on my work at home. Calling it all ours gives us both an equal say and an equal right to enjoy it.",
+    "disagree": "Even in a good marriage, I’d like to buy a present or help my sister without clearing it first. Money I can reach on my own also matters if things go badly wrong.",
+    "facts": "In 2023, researchers reported on an experiment with 230 engaged or newly married couples who had separate accounts.[4] Over two years, relationship ratings held steady in the group randomly asked to pool their money and fell in the other groups.[1] A shared account can also give a controlling partner a way to monitor every purchase.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Common Cents: Bank Account Structure and Couples’ Relationship Dynamics",
+        "url": "https://academic.oup.com/jcr/article/50/4/704/7077142",
+        "from": "Journal of Consumer Research",
+        "date": "2023-03-14"
+      },
+      {
+        "kind": "data",
+        "title": "40% of U.S. Adults In Live-In Relationships Have Committed Financial Infidelity",
+        "url": "https://www.bankrate.com/press-releases/40-of-u-s-adults-in-live-in-relationships-have-committed-financial-infidelity/",
+        "from": "Bankrate",
+        "date": "2025-01-27"
+      },
+      {
+        "kind": "read",
+        "title": "What is Financial Abuse?",
+        "url": "https://www.thehotline.org/resources/financialabuse/",
+        "from": "National Domestic Violence Hotline"
+      },
+      {
+        "kind": "read",
+        "title": "One Key to a Happy Marriage? A Joint Bank Account.",
+        "url": "https://insight.kellogg.northwestern.edu/article/key-to-happy-marriage-joint-bank-account",
+        "from": "Kellogg Insight",
+        "date": "2023-05-09"
+      }
+    ]
+  },
+  "commitment-4": {
+    "about": "A perfect match could still argue with you or leave dishes in the sink. The question is whether anyone else in the world could fit you just as well.",
+    "origin": "In Plato’s Symposium, written around 385 to 370 BC, Aristophanes tells a story about people with two faces.[2] Zeus cuts them in half, and each half spends its life longing to find the other.[2]",
+    "agree": "I’ve met people who share my plans, others who get my jokes and others I’m drawn to. Someone who brings all that together and feels exactly the same way about me could be unique.",
+    "disagree": "We never meet most of the people we might love. Much of what makes a partner feel irreplaceable comes from years of shared jokes, hard choices and memories we made together.",
+    "facts": "A study published online in 2024 followed 904 couples for two years.[1] People who believed more strongly in destiny tended to start out more satisfied.[1] For people who believed effort could help a relationship grow, satisfaction fell more slowly.[1] Those results tell us about beliefs but can’t tell us how many people would suit you.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The role of relationship beliefs in predicting levels and changes of relationship satisfaction",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41908691/",
+        "from": "European Journal of Personality",
+        "date": "2024-04-09"
+      },
+      {
+        "kind": "read",
+        "title": "The Split Human in Greek Thought",
+        "url": "https://www.posenlibrary.com/entry/split-human-greek-thought",
+        "from": "Posen Library"
+      },
+      {
+        "kind": "wiki",
+        "title": "Soulmate",
+        "url": "https://en.wikipedia.org/wiki/Soulmate",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Why do we love? A philosophical inquiry - Skye C. Cleary",
+        "url": "https://www.youtube.com/watch?v=yJSiUm6jvI0",
+        "from": "TED-Ed",
+        "date": "2016-02-11"
+      }
+    ]
+  },
+  "commitment-5": {
+    "about": "Picture a relationship that feels safe and pleasant enough, yet you rarely look forward to time together. Being single would give you more say over your days and leave you without that familiar company.",
+    "origin": "In 2022, psychologist Geoff MacDonald discussed why researchers had spent so much more time studying happy couples than happy single people.[3] By following the same people as their relationships changed, researchers could compare both experiences.[2]",
+    "agree": "I’d rather spend an evening with friends I’m excited to see than feel lonely next to someone. We could both be using that time to build lives that suit us better.",
+    "disagree": "Someone I like is there to share dinner, ask how the appointment went and help with the hard days. I might only notice how much that ordinary company meant to me once it was gone.",
+    "facts": "A 2026 study using data from Germany found people generally felt best in good relationships.[1] On average, they felt a little better single than in poor or middling relationships.[1] Loneliness stood out. Even people in poor relationships reported feeling less lonely than when they were single.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Do relationship changes cause changes in emotional well-being? A longitudinal investigation",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0191886926000334",
+        "from": "Personality and Individual Differences",
+        "date": "2026-05"
+      },
+      {
+        "kind": "read",
+        "title": "Are People Actually Happier in Relationships?",
+        "url": "https://www.psychologytoday.com/gb/blog/happy-singlehood/202601/are-people-happier-in-relationships",
+        "from": "Psychology Today",
+        "date": "2026-01-20"
+      },
+      {
+        "kind": "video",
+        "title": "Living a happy single life, with Geoff MacDonald, PhD | Speaking of Psychology",
+        "url": "https://www.youtube.com/watch?v=kP6ez-sa4Y0",
+        "from": "American Psychological Association",
+        "date": "2022-11-16"
+      }
+    ]
+  },
+  "commitment-6": {
+    "about": "A couple can be safe with each other and still be unhappy for years. What does a promise made in happier times ask of them if they’ve both tried to mend things and nothing seems to change?",
+    "origin": "The Church of England’s marriage service in Common Worship dates from 2000.[3] The couple promise to love each other “for better, for worse” until death.[2] English couples can also choose a service from 1662.[3]",
+    "agree": "The hard years are when I most need to know you’ll stay. If neither of us has to wonder whether grief or illness will cost us our marriage, we can put our energy into getting through it.",
+    "disagree": "I can honor the years we’ve shared and still see that living together is wearing us both down. Letting each other go can be a way to keep caring about what happens to us.",
+    "facts": "The Marriage Foundation promotes marriage and civil partnership.[5] In 2017 it reported on UK parents who were unhappy together when their baby was young.[1] A decade later, about two thirds of those who stayed together and a similar share of those who split reported a happy relationship.[1] The study can’t tell us which choice made people happier.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Couples on the brink",
+        "url": "https://marriagefoundation.org.uk/wp-content/uploads/2017/02/MF-paper-Couples-on-the-brink-FINAL-1.pdf",
+        "from": "Marriage Foundation",
+        "date": "2017-02"
+      },
+      {
+        "kind": "read",
+        "title": "The Marriage Service",
+        "url": "https://www.churchofengland.org/liturgy/common-worship/marriage/marriage-service",
+        "from": "The Church of England"
+      },
+      {
+        "kind": "read",
+        "title": "Wedding ceremony words",
+        "url": "https://www.churchofengland.org/life-events/church-weddings/planning-your-ceremony/wedding-ceremony-words",
+        "from": "The Church of England"
+      },
+      {
+        "kind": "video",
+        "title": "The Couples Therapists Who Nearly Got Divorced | Harville Hendrix | TED",
+        "url": "https://www.youtube.com/watch?v=bVh4r2YWK5M",
+        "from": "TED",
+        "date": "2026-11-16"
+      },
+      {
+        "kind": "read",
+        "title": "About us",
+        "url": "https://marriagefoundation.org.uk/about-us/",
+        "from": "Marriage Foundation"
+      }
+    ]
+  },
+  "commitment-7": {
+    "about": "Imagine having a spare room and choosing where to spend the night. You could still go to bed together to talk or have sex, then turn out the lights in different rooms.",
+    "origin": "Separate bedrooms were once a sign of wealth among Europe’s upper classes.[1] In 2025, the American Academy of Sleep Medicine used the term “sleep divorce” even for partners who move to separate beds in the same room.[3]",
+    "agree": "I’d be much kinder over breakfast if I hadn’t been listening to you snore since midnight. We could each set an alarm, open a window or read late without disturbing anyone.",
+    "disagree": "Those last few minutes before sleep are when we talk about the things we’ve kept to ourselves all day. I’d miss that, and I find it easier to fall asleep with someone beside me.",
+    "facts": "A 2020 German sleep lab study compared 12 young couples sleeping together and apart.[2] Together, they moved their limbs more but had longer stretches of uninterrupted REM sleep, a stage of sleep marked by rapid eye movements.[2] People can feel they sleep better together even when recordings suggest otherwise.[1] Neither result tells us which arrangement would make most couples happier.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Sleep divorce: Could sleeping separately from your partner lead to a better night’s rest?",
+        "url": "https://lens.monash.edu/sleep-divorce-could-sleeping-separately-from-your-partner-lead-to-a-better-nights-rest/",
+        "from": "Monash University",
+        "date": "2025-10-16"
+      },
+      {
+        "kind": "study",
+        "title": "Bed-Sharing in Couples Is Associated With Increased and Stabilized REM Sleep and Sleep-Stage Synchronization",
+        "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2020.00583/full",
+        "from": "Frontiers in Psychiatry",
+        "date": "2020-06-25"
+      },
+      {
+        "kind": "news",
+        "title": "New survey data reveals nearly one-third of Americans engage in a ‘sleep divorce’",
+        "url": "https://medicalxpress.com/news/2025-07-survey-reveals-americans-engage-divorce.html",
+        "from": "Medical Xpress",
+        "date": "2025-07-21"
+      },
+      {
+        "kind": "video",
+        "title": "Should couples sleep in different rooms? Why ‘sleep divorce’ may not be a bad idea",
+        "url": "https://www.youtube.com/watch?v=knin0KHm-pA",
+        "from": "ABC7 News Bay Area",
+        "date": "2023-08-04"
+      }
+    ]
+  },
+  "commitment-8": {
+    "about": "Forgiving someone, staying together and trusting them can come apart. You might stay for years and still feel a knot in your stomach every time a message lights up their phone.",
+    "origin": "In a 2026 article on affairs, the American Psychological Association described an approach to rebuilding trust developed by psychologists John and Julie Gottman.[2] It begins with taking responsibility, then moves to old problems in the relationship and finding ways to be close again.[2]",
+    "agree": "When a partner keeps a difficult promise again and again, I learn something new about who they are. I could come to trust them just as much as I did before, with a better idea of why.",
+    "disagree": "I trusted my judgment about this person too. Even if they keep every promise from here on, I know what I missed last time. That leaves a doubt I never used to have.",
+    "facts": "A 2026 study drew on a 2025 survey of 263 people who tried to reconcile after a partner cheated.[1] Most answered in Italian and about three quarters were women.[1] Those who saw remorse, felt close again or got an explanation tended to report bigger gains in trust.[1] The comparison was with how they felt on finding out, so it can’t tell us if trust reached its old level.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "How Can I Trust You Again? Repair Behaviours and Trust Recovery After Romantic Betrayal",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1111/jmft.70186",
+        "from": "Journal of Marital and Family Therapy",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "news",
+        "title": "How psychologists help patients heal from infidelity",
+        "url": "https://www.apa.org/monitor/2026/07-08/psychologists-help-heal-infidelity",
+        "from": "American Psychological Association",
+        "date": "2026-07-01"
+      },
+      {
+        "kind": "study",
+        "title": "Therapy for couples after an affair: a randomized-controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23089084/",
+        "from": "PubMed",
+        "date": "2012-12"
+      },
+      {
+        "kind": "video",
+        "title": "Rethinking infidelity ... a talk for anyone who has ever loved | Esther Perel | TED",
+        "url": "https://www.youtube.com/watch?v=P2AUat93a8Q",
+        "from": "TED",
+        "date": "2015-05-21"
+      }
+    ]
+  },
+  "commitment-9": {
+    "about": "Imagine loving the life you share and still dreading the nights you try to be intimate. Is there a point where a lasting mismatch outweighs everything else you value?",
+    "origin": "In a 2016 report, Pew found that 61% of married US adults rated a satisfying sex life very important to a successful marriage.[2] Shared interests scored 64% on the same question.[2]",
+    "agree": "A person can be a wonderful friend and a poor sexual match. Neither spouse owes the other sex, and neither has to give up a part of life that matters deeply to them.",
+    "disagree": "What feels wrong in bed might be something we can change together. I would hate to lose a good life with someone I love without finding out what each of us wants and what might help.",
+    "facts": "A study published in 2016 followed 207 couples in Ohio and Tennessee for the first four to five years of marriage.[1] On average, satisfaction with sex and marriage both fell.[1] Being happier with sex predicted a smaller drop in satisfaction with the marriage, and the reverse held too.[1] That can’t tell a couple whether to split up.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Longitudinal Associations among Relationship Satisfaction, Sexual Satisfaction, and Frequency of Sex in Early Marriage",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4472635/",
+        "from": "Archives of Sexual Behavior",
+        "date": "2016-01"
+      },
+      {
+        "kind": "data",
+        "title": "Sharing chores a key to good marriage, say majority of married adults",
+        "url": "https://www.pewresearch.org/short-reads/2016/11/30/sharing-chores-a-key-to-good-marriage-say-majority-of-married-adults/",
+        "from": "Pew Research Center",
+        "date": "2016-11-30"
+      },
+      {
+        "kind": "video",
+        "title": "The secret to desire in a long-term relationship | Esther Perel | TED",
+        "url": "https://www.youtube.com/watch?v=sa0RUmGTCYY",
+        "from": "TED",
+        "date": "2013-02-14"
+      }
+    ]
+  },
+  "commitment-10": {
+    "about": "Someone pays a creator directly for a nude photo. Does it matter whether the same image goes to every subscriber or the buyer asks for something made just for them?",
+    "origin": "A 2024 British poll drew a distinction between subscribing to an adult account on OnlyFans and interacting with its creator.[2] In 2026 YouGov asked Britons whether direct contact counted as cheating.[1]",
+    "agree": "Asking a real person for something sexual invites them into a part of our lives we agreed to keep between us. Paying them hardly makes the exchange less personal.",
+    "disagree": "Buying a photo can be a way of enjoying a fantasy. A creator can sell an image without either person wanting a relationship. What matters is the agreement we made about that kind of purchase.",
+    "facts": "In Britain in 2026, 47% called direct contact with sexual content creators cheating.[1] Another 33% objected to it without calling it cheating, and 6% saw no harm.[1] The poll left open what the contact involved and gave no separate verdict on paying for a photo.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Section 4: cheating in relationships",
+        "url": "https://yougov.com/en-gb/articles/55371-section-4-cheating-in-relationships",
+        "from": "YouGov",
+        "date": "2026-08-17"
+      },
+      {
+        "kind": "data",
+        "title": "Women unwilling to date OnlyFans users",
+        "url": "https://yougov.com/en-gb/articles/48949-women-unwilling-to-date-onlyfans-users",
+        "from": "YouGov",
+        "date": "2024-03-18"
+      },
+      {
+        "kind": "study",
+        "title": "Sexual Attitudes and Characteristics of OnlyFans Users",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35900676/",
+        "from": "Archives of Sexual Behavior",
+        "date": "2022-08"
+      }
+    ]
+  },
+  "commitment-11": {
+    "about": "A passing image can arrive uninvited. Deliberately picturing someone else to stay aroused is a different choice. Where should a promise of exclusivity reach?",
+    "origin": "In 2019, researchers reported experiments asking people to picture their partner or someone else in a sexual fantasy, then rate their interest in intimacy with their partner.[2]",
+    "agree": "Even when we’re close, my imagination is mine. A fantasy can help me relax and enjoy the moment with the person I chose, without any wish to act on it elsewhere.",
+    "disagree": "I want to feel desired as myself. If my partner needs to picture someone else to enjoy being with me, I’d worry that we were avoiding a conversation about what’s missing.",
+    "facts": "In a 2026 online study, 546 people described fantasies during sex with a partner and when alone.[1] They were more likely to picture a partner during shared sex.[1] A separate 2026 diary study linked fantasies about others to flirting, but found no such day-to-day link to sexual infidelity.[3] Neither finding settles what a couple owes each other.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Sexual Fantasies Across Solitary and Partnered Contexts: Exploring Eroticism/Nurturance and Fantasy Target",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41933269/",
+        "from": "Archives of Sexual Behavior",
+        "date": "2026-03"
+      },
+      {
+        "kind": "study",
+        "title": "What Fantasies Can Do to Your Relationship: The Effects of Sexual Fantasies on Couple Interactions",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30122104/",
+        "from": "PubMed",
+        "date": "2019-03"
+      },
+      {
+        "kind": "study",
+        "title": "Wandering Minds, Wandering Hearts: The Real-World Expressions of Extradyadic Sexual Fantasies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43149915/",
+        "from": "Archives of Sexual Behavior",
+        "date": "2026-12-07"
+      }
+    ]
+  },
+  "commitment-12": {
+    "about": "Having an account in your own name and hiding its existence are separate choices. You could both know about the account and still agree that only you have access.",
+    "origin": "In a US poll published in 2025, Bankrate counted secret checking and savings accounts among the ways a person might be financially unfaithful.[1] The National Domestic Violence Hotline describes private savings as a possible safeguard against financial control.[2]",
+    "agree": "A safety net that depends on someone else’s continued goodwill is a fragile one. Money only I know about could let me leave, get advice or find a place to stay if things change.",
+    "disagree": "We can each have money of our own and still be honest about it. If we make sacrifices to save together, finding out my spouse had a hidden reserve could change how fair those sacrifices feel.",
+    "facts": "In a December 2024 US poll, 15% of adults married, in civil partnerships or living with a partner said they had hidden a savings account from that partner.[1] For checking accounts the figure was 13%.[1] These figures include past and present secrets and say little about whether hiding money helped.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "40% of U.S. Adults In Live-In Relationships Have Committed Financial Infidelity",
+        "url": "https://www.bankrate.com/press-releases/40-of-u-s-adults-in-live-in-relationships-have-committed-financial-infidelity/",
+        "from": "Bankrate",
+        "date": "2025-01-27"
+      },
+      {
+        "kind": "read",
+        "title": "What is Financial Abuse?",
+        "url": "https://www.thehotline.org/resources/financialabuse/",
+        "from": "National Domestic Violence Hotline"
+      },
+      {
+        "kind": "data",
+        "title": "43% Believe Financial Infidelity is at Least as Bad as Physical Cheating",
+        "url": "https://www.bankrate.com/press-releases/43-believe-financial-infidelity-is-at-least-as-bad-as-physical-cheating/",
+        "from": "Bankrate",
+        "date": "2026-01-29"
+      }
+    ]
+  },
+  "commitment-13": {
+    "about": "Imagine it happened once, it’s over and there’s no ongoing contact. What you would want to hear is a separate question from what a partner who broke a promise ought to tell you.",
+    "origin": "In a 2022 talk, psychologist Michael Slepian suggested thinking about what drives a confession.[2] Telling the truth might bring relief to a person carrying a secret at the cost of hurting their partner.[1]",
+    "agree": "If it really ended there, I’d rather my partner carry the guilt. I don’t want an image I can’t get out of my head every time we’re close or every time they go away.",
+    "disagree": "I want to make my own decision about staying and about my health. If I ever find out some other way, I’ll have to take in both what happened and the years of silence that followed.",
+    "facts": "Slepian asked 300 people whether they would want to know about a partner cheating once.[1] He reports that 77% would want to know, leaving about a quarter who would prefer to stay unaware.[1] He gives no location or sampling details in that account, so the split is a rough guide.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "1 in 3 people cheat. Here’s what to do if you’re the 1.",
+        "url": "https://bigthink.com/series/great-question/confess-to-cheating/b1-web-slepian/",
+        "from": "Big Think"
+      },
+      {
+        "kind": "video",
+        "title": "1 in 3 people cheat. Here’s what to do if you’re the 1 | Michael Slepian",
+        "url": "https://www.youtube.com/watch?v=fxpG3SuVDCY",
+        "from": "Big Think",
+        "date": "2022-11-13"
+      },
+      {
+        "kind": "news",
+        "title": "How psychologists help patients heal from infidelity",
+        "url": "https://www.apa.org/monitor/2026/07-08/psychologists-help-heal-infidelity",
+        "from": "American Psychological Association",
+        "date": "2026-07-01"
+      }
+    ]
+  },
+  "commitment-14": {
+    "about": "The couple agreed to be exclusive. A partner asks whether they might both date other people. So far there’s only been a question, and either person can still say no.",
+    "origin": "In 2015, YouGov asked US adults whether they would consider an open relationship.[2] A study published online in 2020 took a different approach, following people who were already planning to open theirs.[3]",
+    "agree": "I want a partner who wants exclusivity as much as I do. Even if we stayed together on my terms, I’d worry that my partner felt trapped or was waiting for me to change my mind.",
+    "disagree": "I’d rather hear an awkward wish than teach my partner to keep quiet. What matters to me is whether we can talk honestly and whether my partner respects my answer if it’s no.",
+    "facts": "In early 2026, YouGov asked US adult citizens if they would ever consider an open or polyamorous relationship.[1] About 83% said probably or definitely no, 11% probably or definitely yes, and 5% were unsure.[1] The poll grouped different arrangements together and didn’t ask who would leave over the suggestion.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "YouGov Survey: Relationships and Valentine’s Day",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/Relationships_and_Valentine_s_Day_poll_results.pdf",
+        "from": "YouGov",
+        "date": "2026-02"
+      },
+      {
+        "kind": "data",
+        "title": "Poll Results: Open relationships",
+        "url": "https://yougov.com/en-us/articles/11865-poll-results-open-relationships",
+        "from": "YouGov",
+        "date": "2015-03-20"
+      },
+      {
+        "kind": "study",
+        "title": "A Prospective Investigation of the Decision to Open Up a Romantic Relationship",
+        "url": "https://journals.sagepub.com/doi/abs/10.1177/1948550619897157",
+        "from": "Sage Journals",
+        "date": "2020-04-08"
+      }
+    ]
+  },
+  "commitment-15": {
+    "about": "Polyamory means making room for more than one loving relationship with everyone’s knowledge and consent.[2] The people involved might share a home, or build separate relationships and households.",
+    "origin": "In 1990, Morning Glory Zell-Ravenheart used the word “poly-amorous” in a magazine article.[2] In 1992, a proposal for an online discussion group called alt.polyamory put a name to the practice online.[2]",
+    "agree": "I can imagine loving people for very different reasons. A new bond needn’t cancel the first, and if we all want this, we can decide together how to share our time and show up for each other.",
+    "disagree": "I can imagine having feelings for more than one person. What I’d struggle with is promising a shared future to both when choices about where to live, children or caring for someone pull me in opposite directions.",
+    "facts": "In a study published in 2021, 3,438 single US adults answered questions about polyamory.[1] About 17% expressed interest and 11% had tried it.[1] Of those who had tried it, 30% said they would do it again and 29% said they wouldn’t.[1] People could also describe difficulties such as feeling too possessive.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Desire, Familiarity, and Engagement in Polyamory: Results From a National Sample of Single Adults in the United States",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.619640/full",
+        "from": "Frontiers in Psychology",
+        "date": "2021-03-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "Polyamory",
+        "url": "https://en.wikipedia.org/wiki/Polyamory",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Comparing Relationship Quality Across Different Types of Romantic Partners in Polyamorous and Monogamous Relationships",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31069571/",
+        "from": "Archives of Sexual Behavior",
+        "date": "2019-08"
+      }
+    ]
+  },
+  "commitment-16": {
+    "about": "A couple who both like things as they are face a different question from a couple where someone has quietly given up asking for intimacy. Both might give the same answer about how often they have sex.",
+    "origin": "In 2017, a married couple described their affection, dancing lessons and life without sex in The Guardian.[3] Stories about happy couples who seldom have sex prompted researchers to look for them in a large German survey.[2]",
+    "agree": "We can still want to touch, laugh together and come home to each other. If we both feel loved and neither misses sex, why would anyone else’s idea of intimacy decide whether we’re happy?",
+    "disagree": "It can be hard to admit to missing sex when saying so might hurt the person you love. A peaceful routine can hide loneliness, especially if you’ve both stopped talking about the subject.",
+    "facts": "A 2025 study in Germany looked at 2,101 couples made up of a man and a woman.[1] In the largest group, about 86%, both partners were highly satisfied and had sex nearly weekly.[1] Researchers also found 49 highly satisfied couples who rarely had sex.[2] Rarely can include some sex, so that figure doesn’t tell us how many were happy with none.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "How are sexual frequency and relationship satisfaction intertwined? A latent profile analysis of male-female couples.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40111794/",
+        "from": "Journal of Family Psychology",
+        "date": "2025-03-20"
+      },
+      {
+        "kind": "news",
+        "title": "Frequent sex is a factor for high relationship satisfaction",
+        "url": "https://www.uni-jena.de/en/310871/frequent-sex-is-a-factor-for-high-relationship-satisfaction",
+        "from": "University of Jena",
+        "date": "2025-04-16"
+      },
+      {
+        "kind": "read",
+        "title": "‘I don’t think we’ll ever have sex again’: our happy, cuddly, celibate marriage",
+        "url": "https://www.theguardian.com/lifeandstyle/2017/apr/15/celibate-marriage-sex-sexless-relationship",
+        "from": "The Guardian",
+        "date": "2017-04-15"
+      }
+    ]
+  },
+  "commitment-17": {
+    "about": "A balance tells you how much someone owes. A monthly payment tells you what might be left for rent. How much detail do you need before you commit to the same lease?",
+    "origin": "In 2017, a study of 691 young adults living with partners looked at how far couples had already tied their finances together.[2] Some shared bank accounts or had bought homes together.[2]",
+    "agree": "If your debt leaves you short on rent, my budget changes too. I’d like a chance to suggest a cheaper place before we sign, while we can both still walk away.",
+    "disagree": "We can agree on a rent we can afford, check our budgets and plan for setbacks. I can be honest about my monthly limits while keeping the size of an old loan private.",
+    "facts": "In a 2006 US survey of 435 married or cohabiting couples with children, 55% gave matching answers about their credit card debt.[1] All the households earned under $50,000.[1] Couples who agreed reported greater satisfaction even after allowing for debt size.[1] That leaves open whether sharing figures before moving in would have helped.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Debt Concordance and Relationship Quality: A Couple-Level Analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7440213/",
+        "from": "Journal of Family and Economic Issues",
+        "date": "2020-09"
+      },
+      {
+        "kind": "study",
+        "title": "Financial Integration and Relationship Transitions of Young Adult Cohabiters",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30026653/",
+        "from": "Journal of Family and Economic Issues",
+        "date": "2017-03"
+      },
+      {
+        "kind": "data",
+        "title": "43% Believe Financial Infidelity is at Least as Bad as Physical Cheating",
+        "url": "https://www.bankrate.com/press-releases/43-believe-financial-infidelity-is-at-least-as-bad-as-physical-cheating/",
+        "from": "Bankrate",
+        "date": "2026-01-29"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "conflict-9": {
+    "about": "You read your partner’s messages without permission and find evidence of an affair. When you decided to look, you couldn’t yet know what you’d find.",
+    "origin": "In a 2025 study, researchers asked 246 people who suspected a partner of cheating how they handled the uncertainty.[3] Some tried talking about it, some snooped and some avoided finding out.[3]",
+    "agree": "If my partner keeps denying what’s happening, I need a way to find out the truth. The messages let me make an informed choice about staying in a relationship built on a lie.",
+    "disagree": "Whether I had good grounds to look should depend on what I knew when I picked up the phone. Finding what I feared can’t give me permission to read other people’s private messages.",
+    "facts": "In a 2019 US poll by Pew, 70% said secretly checking a partner’s phone was rarely or never acceptable and 29% said it was acceptable at least sometimes.[1] In a US poll by YouGov that year, a third of people who had looked without permission said they found evidence for a suspicion.[2] The report didn’t say how often that suspicion was about cheating.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Dating and Relationships in the Digital Age",
+        "url": "https://www.pewresearch.org/internet/2020/05/08/dating-and-relationships-in-the-digital-age/",
+        "from": "Pew Research Center",
+        "date": "2020-05-08"
+      },
+      {
+        "kind": "data",
+        "title": "Ever snooped through a partner’s phone? You’re not alone",
+        "url": "https://yougov.com/en-us/articles/23920-snooping-partner-phone-poll-survey",
+        "from": "YouGov",
+        "date": "2019-06-21"
+      },
+      {
+        "kind": "study",
+        "title": "Are you Cheating on Me? Identifying Factors Contributing to the Use of Suspicion Confirmation and Avoidance Strategies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39830090/",
+        "from": "PubMed",
+        "date": "2025"
+      }
+    ]
+  }
+}

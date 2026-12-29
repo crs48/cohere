@@ -1,0 +1,32 @@
+{
+  "family-9": {
+    "about": "Imagine that you own a home and your sister struggles to cover rent. Your parents decide she’ll get a bigger share of their savings when they die. You both helped care for them.",
+    "origin": "In the US, splitting an estate evenly among siblings is the usual starting point for a will.[1] In a 2026 interview, sociologist Nazli Kibria pointed out that siblings can disagree about whether past gifts should count toward an inheritance.[2]",
+    "agree": "I may have worked extra shifts and put off things I wanted so I could buy a home. Getting less because I saved would sting. An equal share would tell me I mattered just as much.",
+    "disagree": "I’d be relieved to know my sister could stay in her home. Our parents helped each of us when we needed it while they were alive, and I’d like to see that carry on.",
+    "facts": "In a 2026 US study of 75 middle-class adults, some felt that a fair split should take account of financial need or the care each sibling gave.[1] A 2026 study of actual inheritances in Europe found unequal shares were more common when siblings earned different amounts or provided different amounts of care.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "How Norms of Inheritance Reinforce Sibling Disparity",
+        "url": "https://journals.sagepub.com/doi/full/10.1177/15365042261469495",
+        "from": "Contexts",
+        "date": "2026-09-28"
+      },
+      {
+        "kind": "read",
+        "title": "When It Comes to Inheritance, Equal Doesn’t Always Mean Fair",
+        "url": "https://www.bu.edu/cas/kibria-explains-sibling-dynamics-and-inheritance/",
+        "from": "Boston University",
+        "date": "2026-11-24"
+      },
+      {
+        "kind": "study",
+        "title": "Bequest division: The roles of parental motives and children’s gender composition",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0927537126001119",
+        "from": "Labour Economics",
+        "date": "2026-12"
+      }
+    ]
+  }
+}
