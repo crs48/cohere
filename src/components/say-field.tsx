@@ -1,5 +1,9 @@
+import { ArrowUpRight } from "lucide-react"
 import { type KeyboardEvent, type ReactNode, type RefObject, useEffect, useId, useRef } from "react"
 import { Keys } from "@/components/kbd"
+import { Out } from "@/components/out"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { composerFor } from "@/lib/bluesky"
 import { useGrowing } from "@/lib/growing"
 import { countOf } from "@/lib/letters"
 import { say } from "@/lib/notice"
@@ -22,6 +26,28 @@ export const Sends = () => (
     <Keys of={["⌘", "Enter"]} className="gap-0.5" />
   </span>
 )
+
+export const FINISH_ELSEWHERE = "Direct posting is off. You can review your draft on Bluesky."
+
+/** A new thread uses the same action on the question page and in the list. Only a deliberate click leaves Cohere. */
+export function PostAction({ id, saying, onSend }: { id: string; saying: Saying; onSend: () => void }) {
+  if (saying.off) {
+    return (
+      <Out
+        href={composerFor(id, saying.text)}
+        className={cn(buttonVariants({ variant: "outline", size: "lg" }), ACT, "wrap-anywhere")}
+      >
+        Continue on Bluesky <ArrowUpRight strokeWidth={1.75} aria-hidden />
+      </Out>
+    )
+  }
+  return (
+    <Button size="lg" className={ACT} disabled={!saying.isFit || saying.isBusy} onClick={onSend}>
+      {saying.isBusy ? "Posting…" : "Post"}
+      {!saying.isBusy && <Sends />}
+    </Button>
+  )
+}
 
 /** Puts the cursor where somebody goes on writing: after what is there already. */
 export function goOnIn(field: HTMLTextAreaElement | null): void {
@@ -67,7 +93,7 @@ export function Field({
     if (event.nativeEvent.isComposing) return
     if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
       event.preventDefault()
-      onSend()
+      if (!saying.off) onSend()
     } else if (event.key === "Escape") onEscape?.(event)
     else if (event.key === "ArrowDown" && text === "" && onDown?.()) event.preventDefault()
   }

@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useSyncExternalStore } from "react"
-import { ACT, ACTS, Counter, Field, goOnIn, LINE, Sends } from "@/components/say-field"
+import { ACT, ACTS, Counter, FINISH_ELSEWHERE, Field, goOnIn, LINE, PostAction } from "@/components/say-field"
 import { Button } from "@/components/ui/button"
 import { come, isRemarking, leaveRemark, remarked, remarking, takeFocus } from "@/lib/remark"
 import { useSaying } from "@/lib/saying"
@@ -44,17 +44,14 @@ function Writing({ id, choice }: { id: string; choice: Choice }) {
         }}
       >
         <p id={line} className={cn(LINE, "flex-[1_1_8rem] text-balance")}>
-          It becomes a post of yours on Bluesky.
+          {saying.off ? FINISH_ELSEWHERE : "It becomes a post of yours on Bluesky."}
         </p>
         <div className={ACTS}>
           <Counter saying={saying} className="mr-1" />
           <Button variant="ghost" size="lg" className={cn(ACT, "text-muted-foreground")} onClick={leaveRemark}>
             Cancel
           </Button>
-          <Button size="lg" className={ACT} disabled={!saying.isFit || saying.isBusy} onClick={send}>
-            {saying.isBusy ? "Posting…" : "Post"}
-            {!saying.isBusy && <Sends />}
-          </Button>
+          <PostAction id={id} saying={saying} onSend={send} />
         </div>
       </Field>
     </div>

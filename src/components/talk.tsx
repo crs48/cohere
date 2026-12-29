@@ -1,15 +1,14 @@
 import { ArrowUpRight, Flag, Heart, MessageCircle, Trash2 } from "lucide-react"
-import { type ComponentProps, type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Avatar } from "@/components/avatar"
 import { Confirm } from "@/components/confirm"
 import { Out } from "@/components/out"
 import { Reply, SayIt } from "@/components/say"
 import { Steady } from "@/components/steady"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { ago, useNow, when } from "@/lib/ago"
 import { threadOf, withAnswered } from "@/lib/answered"
-import { composerFor, postOn, profileOn, siteOf } from "@/lib/bluesky"
-import { drafts } from "@/lib/drafts"
+import { postOn, profileOn, siteOf } from "@/lib/bluesky"
 import { land, type Spot, showWhereItLands } from "@/lib/flight"
 import { useMakingRoom } from "@/lib/making-room"
 import { type Answer, nest } from "@/lib/nesting"
@@ -19,9 +18,9 @@ import { firstNameOf, nameOf, pageOf } from "@/lib/people"
 import { followFocus } from "@/lib/post-mark"
 import { Link } from "@/lib/router"
 import { asking } from "@/lib/signin"
-import { takeWanted, takeWantedReply, wantedReply } from "@/lib/talking"
+import { takeWantedReply, wantedReply } from "@/lib/talking"
 import { cn } from "@/lib/utils"
-import { conversations, useConversation, useMe, usePosting, usePosts } from "@/sync/client"
+import { conversations, useConversation, useMe, usePostingOff, usePosts } from "@/sync/client"
 import type { Post, Thread } from "../../shared/talk.ts"
 
 /** With very large letters, a button can take more than one line. */
@@ -63,7 +62,7 @@ function Conversation({ id }: { id: string }) {
   const { state, threads: listed, next, forMembers, whole } = useConversation(id)
   const posts = usePosts(id)
   const me = useMe()
-  const isHere = usePosting() !== "off"
+  const isHere = !usePostingOff()
   const list = useRef<HTMLOListElement>(null)
   const [to, setTo] = useState<string | null>(null)
   const open = useRef(to)
@@ -71,7 +70,7 @@ function Conversation({ id }: { id: string }) {
   // The post that somebody is answering stays on the page whatever becomes of it, and with it the field below it. They
   // hear that it is gone when they send their answer, and until then not a letter of theirs goes anywhere.
   const answered = useRef<Thread | null>(null)
-  const threads = withAnswered(listed, isHere ? to : null, answered.current)
+  const threads = withAnswered(listed, to, answered.current)
   answered.current = to === null ? null : (threadOf(threads, to) ?? null)
   // While somebody writes in the list, nothing in it moves by itself: the page keeps their field where it is instead
   // (see Steady). Making room for the field that they have just asked for is another matter.
@@ -132,7 +131,7 @@ function Conversation({ id }: { id: string }) {
   }
   const replying: Replying = {
     isHere,
-    to: isHere ? to : null,
+    to,
     // The button that opened it closes it as well, and then has the focus that was in the field.
     toggle: (uri) => (to === uri ? leave(uri) : setTo(uri)),
     done: (from, reply, spot) => {
@@ -148,7 +147,7 @@ function Conversation({ id }: { id: string }) {
   const isQuiet = posts === 0 && threads.length === 0 && !isCut
   return (
     <>
-      <Begin id={id} isQuiet={isQuiet} me={me} onDone={({ uri }, from) => setWritten({ to: null, uri, from })} />
+      <SayIt id={id} isQuiet={isQuiet} me={me} onDone={({ uri }, from) => setWritten({ to: null, uri, from })} />
       <Steady within={list}>
         <ol ref={list} className="threads" onFocus={followFocus}>
           {threads.map((thread) => (
@@ -184,49 +183,6 @@ function Conversation({ id }: { id: string }) {
       )}
       {forMembers && !me && <ForMembers />}
     </>
-  )
-}
-
-/**
- * Where somebody joins in: with a field, where posts can be written from here, and with the way to Bluesky where they
- * cannot. One can take the place of the other while somebody is on it, and then the focus stays.
- */
-function Begin({ id, isQuiet, ...writing }: Pick<ComponentProps<typeof SayIt>, "id" | "isQuiet" | "me" | "onDone">) {
-  const isHere = usePosting() !== "off"
-  const handOver = useRef(false)
-  if (isHere) return <SayIt id={id} isQuiet={isQuiet} handOver={handOver} {...writing} />
-  return <OnBluesky id={id} isQuiet={isQuiet} handOver={handOver} />
-}
-
-/** Whoever wants to say something does that on Bluesky, and it comes back here. */
-function OnBluesky({ id, isQuiet, handOver }: { id: string; isQuiet: boolean; handOver: RefObject<boolean> }) {
-  const way = useRef<HTMLAnchorElement>(null)
-  useLayoutEffect(() => {
-    const { current } = way
-    const isWanted = takeWanted(id)
-    if (handOver.current || isWanted) current?.focus({ preventScroll: true })
-    handOver.current = false
-    return () => {
-      handOver.current = document.activeElement === current
-    }
-  }, [id, handOver])
-  return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
-      <Out
-        ref={way}
-        // What they began to write here, when that was still possible, goes along.
-        href={composerFor(id, drafts.of(id)?.text)}
-        className={cn(buttonVariants({ variant: "outline", size: "lg" }), WRAPS, "talk-begin")}
-      >
-        <span>Talk about it on Bluesky</span>
-        <ArrowUpRight className="size-4 text-muted-foreground lg:size-3.5" strokeWidth={1.75} aria-hidden />
-      </Out>
-      <p className="flex-[1_1_14rem] text-sm text-pretty text-muted-foreground lg:text-2sm">
-        {isQuiet
-          ? "Nobody has yet. Your post shows up here, as long as you leave the link in it."
-          : "Your post shows up here, as long as you leave the link in it."}
-      </p>
-    </div>
   )
 }
 
@@ -346,7 +302,7 @@ function Entry({ question, post, to, isAnswer, me, replying }: Shown & { post: P
           {reported ? <p className="post-note">You have reported this post.</p> : <PostBody post={post} />}
           {!reported && (
             <p className="post-foot">
-              {replying.isHere ? (
+              {replying.isHere || isAnswered ? (
                 <button
                   type="button"
                   className="post-act post-reply"

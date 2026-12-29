@@ -5,9 +5,14 @@ const BLUESKY = "https://bsky.app"
  * card with the question out of it. They begin to write below that. What they have written here already is in front
  * of the link, where they go on with it.
  */
+export function textForBluesky(question: string, written: string): string {
+  const link = `${location.origin}/q/${question}`
+  const text = written.trim()
+  return text ? `${text}\n\n${link}` : `${link}\n\n`
+}
+
 export function composerFor(question: string, written = ""): string {
-  const [link, text] = [`${location.origin}/q/${question}`, written.trim()]
-  return `${BLUESKY}/intent/compose?text=${encodeURIComponent(text ? `${text}\n\n${link}` : `${link}\n\n`)}`
+  return `${BLUESKY}/intent/compose?text=${encodeURIComponent(textForBluesky(question, written))}`
 }
 
 export const profileOn = (did: string): string => `${BLUESKY}/profile/${encodeURIComponent(did).replaceAll("%3A", ":")}`
