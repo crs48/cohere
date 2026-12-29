@@ -66,6 +66,7 @@ export const test = base.extend<Options, { bluesky: Bluesky; site: string }>({
           PORT: "0",
           PUBLIC_URL: "",
           BLUESKY_API: bluesky.url,
+          PROPOSAL_DID: "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
           CONTACT: "owner@example.com",
           REVIEW_KEY,
         },

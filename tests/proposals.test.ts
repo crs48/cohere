@@ -1,0 +1,244 @@
+import assert from "node:assert/strict"
+import { after, before, beforeEach, test } from "node:test"
+import { createBluesky } from "../server/bluesky.ts"
+import { createBlocks } from "../server/profiles.ts"
+import { proposalRecord } from "../server/proposal-api.ts"
+import { readTarget } from "../server/proposals.ts"
+import { proposalIn } from "../server/record.ts"
+import type { ProposalPage, ProposalQuery } from "../shared/proposals.ts"
+import { ENOUGH_REPORTS } from "../shared/talk.ts"
+import { startBluesky } from "./bluesky.ts"
+import {
+  addQuestions,
+  handleOf,
+  newDid,
+  ORIGIN,
+  owner,
+  person,
+  type SignedIn,
+  signIn,
+  startServer,
+  type TestServer,
+  until,
+} from "./helpers.ts"
+
+const proposalDid = newDid()
+const reviewKey = "correct horse battery staple"
+const body = "Every town should have a public library."
+let fake: Awaited<ReturnType<typeof startBluesky>>
+let server: TestServer
+before(async () => {
+  fake = await startBluesky()
+  server = await startServer({ bluesky: createBluesky(fake.url, { retryMs: 1 }), proposalDid, reviewKey })
+})
+after(async () => {
+  await server.close()
+  await fake.close()
+})
+beforeEach(async () => {
+  await server.sql`truncate posts, proposals cascade`
+  fake.posts.clear()
+  fake.people.length = 0
+  fake.trouble = null
+})
+
+async function read(query: ProposalQuery = {}, account: SignedIn | null = null) {
+  const headers = person(server.app, account).headers()
+  const result = await server.app.request(`/api/proposals?${new URLSearchParams({ ...query })}`, { headers })
+  assert.equal(result.status, 200)
+  return (await result.json()) as ProposalPage
+}
+
+/** A post can arrive straight from the composer and then once more from the stream. */
+async function hear(uri: string, what: "create" | "update" = "create") {
+  const { did, record, at } = fake.posts.get(uri)!
+  await server.talk.remember({ uri, did, record, what, at })
+  await server.talk.refresh(uri)
+  return uri
+}
+
+function propose(did: string, likes = 0, at?: number) {
+  const record = proposalRecord(body, proposalDid)
+  return fake.post(did, record.text, { record, likes, at })
+}
+
+test("the real mention and hashtag must lead the post, with one usable statement after them", () => {
+  const record = proposalRecord(body, proposalDid)
+  const [mention, tag] = record.facets
+  assert.deepEqual(proposalIn(record), { body, did: proposalDid })
+  assert.deepEqual(
+    proposalIn(proposalRecord("A good day begins with ☕.", proposalDid))?.body,
+    "A good day begins with ☕.",
+  )
+  for (const invalid of [
+    { text: record.text },
+    { ...record, reply: { parent: { uri: "somewhere" } } },
+    { ...record, facets: [mention] },
+    { ...record, facets: [tag] },
+    { ...record, facets: [{ ...mention, index: { byteStart: 1, byteEnd: 4 } }, tag] },
+    {
+      ...record,
+      facets: [mention, { ...tag, features: [{ $type: "app.bsky.richtext.facet#tag", tag: "different" }] }],
+    },
+    { ...record, text: `What about ${record.text}` },
+    proposalRecord("Tiny", proposalDid),
+    proposalRecord("A".repeat(141), proposalDid),
+    proposalRecord("Go to https://example.org", proposalDid),
+  ])
+    assert.equal(proposalIn(invalid), null)
+})
+
+test("multiple deliveries count once and another account cannot stand in for Cohere", async () => {
+  const wrong = proposalRecord(body, newDid())
+  await hear(fake.post(newDid(), wrong.text, { record: wrong }))
+  const uri = await hear(propose(newDid()))
+  await hear(uri)
+  const page = await read()
+  assert.deepEqual(
+    page.proposals.map((p) => [p.uri, p.body, p.cid]),
+    [[uri, body, fake.cid(uri)]],
+  )
+  assert.equal((await server.sql`select from proposals`).count, 1)
+  assert.equal((await server.sql`select from questions`).count, 0)
+})
+
+test("the feed orders by likes, discussion or date and knows which proposals are yours", async () => {
+  const author = signIn(server.sql)
+  await author.ready
+  const at = Date.now() - 60_000
+  const popular = await hear(propose(newDid(), 8, at))
+  const discussed = await hear(propose(author.did, 3, at + 1))
+  const recent = await hear(propose(newDid(), 1, at + 2))
+  const quote = await hear(fake.post(newDid(), "Would this work?", { quotes: discussed }))
+  const nested = await hear(fake.post(newDid(), "It might.", { answers: quote }))
+  const direct = await hear(fake.post(newDid(), "I would like to try.", { answers: discussed }))
+  await server.talk.refresh(discussed)
+  assert.equal((await read()).proposals[0]?.uri, popular)
+  assert.equal((await read({ sort: "recent" })).proposals[0]?.uri, recent)
+  const top = (await read({ sort: "discussed" })).proposals[0]!
+  assert.equal(top.uri, discussed)
+  assert.deepEqual(
+    top.replies.map((r) => r.uri),
+    [quote, nested, direct],
+  )
+  assert.equal((await read({ sort: "yours" })).proposals.length, 0)
+  assert.deepEqual(
+    (await read({ sort: "yours" }, author)).proposals.map((p) => p.uri),
+    [discussed],
+  )
+  const options = { ...server, origin: () => ORIGIN, blocks: createBlocks(createBluesky(fake.url)), proposalDid }
+  for (const [uri, root] of [
+    [direct, discussed],
+    [quote, quote],
+    [nested, quote],
+  ] as const) {
+    assert.deepEqual((await readTarget(options, null, uri))?.root, { uri: root, cid: fake.cid(root) })
+  }
+  assert.equal(await readTarget(options, null, fake.post(newDid(), "Unrelated.")), null)
+  fake.posts.get(discussed)!.hides = [direct]
+  assert.equal(await readTarget(options, null, direct), null)
+  fake.posts.get(quote)!.detached = true
+  await server.talk.refresh(quote)
+  assert.equal((await read({ uri: discussed })).proposals[0]?.replies.length, 0)
+})
+
+test("a tied ranking is stable across pages and the cursor does not reveal an author's identity", async () => {
+  const at = Date.now() - 60_000
+  const did = newDid()
+  const all = Array.from({ length: 17 }, () => propose(did, 2, at))
+  for (const uri of all) await hear(uri)
+  const first = await read()
+  assert.ok(first.next && !first.next.includes(did))
+  const last = await read({ before: first.next })
+  assert.equal(last.next, null)
+  assert.deepEqual([...first.proposals, ...last.proposals].map((p) => p.uri).sort(), all.sort())
+})
+
+test("private profiles, blocks, moderation and a lost connection never expose hidden posts", async () => {
+  const viewer = signIn(server.sql)
+  await viewer.ready
+  const did = newDid()
+  fake.people.push({ did, handle: handleOf(did), labels: [{ src: did, val: "!no-unauthenticated" }] })
+  const uri = await hear(propose(did))
+  const visitor = await read()
+  assert.equal(visitor.forMembers, true)
+  assert.equal(visitor.proposals.length, 0)
+  assert.equal((await read({}, viewer)).proposals.length, 1)
+  const blocked = newDid()
+  fake.people.push({ did: blocked, handle: handleOf(blocked), blocks: [viewer.did] })
+  await hear(propose(blocked))
+  await hear(fake.post(blocked, "Secret reply.", { answers: uri }))
+  const seen = await read({}, viewer)
+  assert.deepEqual(
+    seen.proposals.map((p) => p.uri),
+    [uri],
+  )
+  assert.deepEqual(seen.proposals[0]?.replies, [])
+  fake.trouble = () => 500
+  await server.talk.look([uri], { fresh: true })
+  assert.equal((await read({}, viewer)).incomplete, true)
+  fake.trouble = null
+  assert.equal((await read({}, viewer)).proposals.length, 1)
+})
+
+test("a report counts only once even when the same post is also about a published question", async () => {
+  const [id] = await addQuestions(server.sql, 1, "overlap")
+  const record = proposalRecord(body, proposalDid)
+  const uri = await hear(
+    fake.post(newDid(), record.text, {
+      record: { ...record, embed: { external: { uri: `${ORIGIN}/q/${id}` } } },
+    }),
+  )
+  for (let i = 0; i < ENOUGH_REPORTS; i++) {
+    const account = signIn(server.sql)
+    await account.ready
+    const headers = { ...person(server.app, account).headers(), "content-type": "application/json" }
+    for (const path of ["/api/proposals", `/api/talk/${id}/report`]) {
+      const result = await server.app.request(path, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ action: "report", uri }),
+      })
+      assert.equal(result.status, 200)
+    }
+    assert.equal((await read()).proposals.length, i + 1 === ENOUGH_REPORTS ? 0 : 1)
+  }
+  const boss = owner(server.app, reviewKey)
+  const queue = await boss.queue()
+  assert.deepEqual(
+    queue.reported.map((p) => [p.uri, p.reports, p.held]),
+    [[uri, ENOUGH_REPORTS, true]],
+  )
+  assert.equal((await boss.settlePost(uri, "keep")).done, "kept")
+  assert.equal((await read()).proposals.length, 1)
+  assert.equal((await boss.settlePost(uri, "keep out")).done, "kept out")
+  assert.equal((await read()).proposals.length, 0)
+  await hear(propose(fake.posts.get(uri)!.did))
+  assert.equal((await read()).proposals.length, 0)
+})
+
+test("an edit cannot transfer credit to a new version of the source", async () => {
+  const [id] = await addQuestions(server.sql, 1, "original")
+  const source = await hear(propose(newDid()))
+  await server.sql`update proposals set question_id=${id!} where uri=${source}`
+  assert.equal((await read({ question: id })).proposals.length, 1)
+  const record = proposalRecord("A different idea altogether.", proposalDid)
+  fake.edit(source, record.text, { record })
+  await hear(source, "update")
+  assert.equal((await read({ sort: "integrated" })).proposals.length, 0)
+  assert.equal((await read({ sort: "open" })).proposals[0]?.body, "A different idea altogether.")
+  assert.equal((await server.sql`select from questions where id=${id!}`).count, 1)
+})
+
+test("a Bluesky post reaches the site through the stream and deleting it takes the thread with it", async () => {
+  server.talk.start()
+  await until(() => fake.listeners === 1, "the stream is ready")
+  const uri = propose(newDid())
+  fake.post(newDid(), "Does that include small towns?", { answers: uri })
+  await until(async () => (await read({ uri })).proposals[0]?.replies.length === 1, "the thread arrived")
+  fake.remove(uri)
+  await until(
+    async () => !(await server.sql`select from proposals where uri=${uri} or root=${uri}`).count,
+    "the thread is gone",
+  )
+})

@@ -35,15 +35,30 @@ export function Privacy() {
       </Part>
       <Part title="What comes from Bluesky?">
         <p>
-          Cohere is independent of Bluesky. We use it to check who you are. Signing in gives us no permission to read
-          your messages, post or change your account. We refresh your public profile and who you follow to show
-          comparisons. A block on Bluesky keeps you from seeing each other’s profiles and posts here. A new block can
-          take a few minutes to reach us.
+          Cohere is independent of Bluesky. Signing in lets us check who you are. It gives us no permission to post or
+          read your messages. We refresh your public profile and who you follow to show comparisons. A block on Bluesky
+          keeps you from seeing each other’s profiles and posts here. A new block can take a few minutes to reach us.
         </p>
         <p>
           A public post that links to a question, replies to a linked post or quotes it can appear here even if its
-          author has never joined Cohere. We store the post’s address, author, timing and moderation status. We can
-          reuse the words from Bluesky for up to a minute before checking again.
+          author has never joined Cohere. The same goes for public proposals that tag @cohere.fyi with #proposal, their
+          replies and quotes. We keep post addresses, authors, timing, version IDs, moderation decisions, counts and
+          links to questions. We can reuse the words from Bluesky for up to a minute before checking again.
+        </p>
+      </Part>
+      <Part title="What happens if I connect Bluesky?">
+        <p>
+          Connecting is optional. It lets us publish the proposals and replies you send, check your likes, and add or
+          remove a like when you choose. These actions are public on Bluesky. We never turn your answers into posts.
+        </p>
+        <p>
+          We keep this extra access in server memory for up to an hour. Disconnect in <YouLink /> or sign out to end it
+          on this device. We keep a request number and post key so trying again won’t post twice. We clear those after a
+          day when the next post is sent, or when you delete your account.
+        </p>
+        <p>
+          Posts and likes stay on Bluesky until you remove them there. Removing a source post takes it off the proposal
+          list. The question it inspired and people’s answers can stay.
         </p>
       </Part>
       <Part title="What stays on my device?">

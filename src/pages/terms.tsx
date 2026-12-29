@@ -22,6 +22,11 @@ export function Terms() {
           send spam, rig the results or interfere with the site.
         </p>
       </Part>
+      <Part title="What happens to a proposal?">
+        When you post a proposal on Bluesky, it’s public from the start. We may show it and its discussion here, combine
+        it with other proposals, link to it from a question and reply with a link to that question. Liking a proposal
+        helps people find it. Only answers on Cohere count toward the result.
+      </Part>
       <Part title="Who owns what I write?">
         You keep your rights. You give us permission to store, edit and show your question on Cohere, including in
         shared links, and to count and display answers. A question can stay without your name after you delete your

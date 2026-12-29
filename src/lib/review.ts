@@ -1,3 +1,4 @@
+import type { Integrated, Integration, ReviewProposals } from "../../shared/proposals.ts"
 import { PROTOCOL, PROTOCOL_HEADER } from "../../shared/protocol.ts"
 import {
   MIN_REVIEW_KEY,
@@ -93,7 +94,16 @@ export function forgetKey(problem: string | null = null): void {
   trouble.set(problem)
 }
 
-async function request<T>(key: string, path = "", verdict?: Verdict | PostVerdict): Promise<T> {
+export function openProposals(before?: string): Promise<ReviewProposals> {
+  const query = before ? `?before=${encodeURIComponent(before)}` : ""
+  return request(reviewKey.get() ?? "", `/proposals${query}`)
+}
+
+export function integrate(decision: Integration): Promise<Integrated> {
+  return request(reviewKey.get() ?? "", "/proposals", decision)
+}
+
+async function request<T>(key: string, path = "", verdict?: Verdict | PostVerdict | Integration): Promise<T> {
   const headers = {
     [PROTOCOL_HEADER]: String(PROTOCOL),
     [REVIEW_HEADER]: encodeURIComponent(key),

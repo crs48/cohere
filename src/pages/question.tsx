@@ -7,6 +7,7 @@ import { Everything } from "@/components/background"
 import { Caring } from "@/components/caring"
 import { Column, Header } from "@/components/chrome"
 import { Nowhere } from "@/components/nowhere"
+import { ProposalSources } from "@/components/proposal-list"
 import { SkeletonRows } from "@/components/question-list"
 import { Count, QuestionRow } from "@/components/question-row"
 import { SitButton } from "@/components/sit-sign"
@@ -105,6 +106,7 @@ export function QuestionPage({ id }: { id: string }) {
           </div>
           {!waiting && store.contact && <Report id={id} text={question.body} to={store.contact} />}
         </article>
+        {!waiting && <ProposalSources question={id} />}
         {hasBackground(id) && (
           <section
             id="background"

@@ -51,6 +51,13 @@ interface Says extends Partial<Pick<FakePost, "labels" | "likes" | "hides" | "un
 }
 
 const POST = "app.bsky.feed.post"
+const LIKE = "app.bsky.feed.like"
+const WRITE = [
+  "atproto",
+  "repo:app.bsky.feed.post?action=create",
+  "repo:app.bsky.feed.like?action=create&action=delete",
+  "rpc:app.bsky.feed.getPosts?aud=did:web:api.bsky.app%23bsky_appview",
+].join(" ")
 const random = () => randomBytes(16).toString("base64url")
 const sha256 = (text: string) => createHash("sha256").update(text).digest("base64url")
 const decode = (part: string) => JSON.parse(Buffer.from(part, "base64url").toString())
@@ -76,6 +83,7 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
   type Request = { params: URLSearchParams; key: string }
   const requests = new Map<string, Request>()
   const codes = new Map<string, Request & { did: string }>()
+  const grants = new Map<string, { did: string; key: string }>()
   const proofs = new Set<string>()
   const nonce = random()
   const fake = {
@@ -85,6 +93,10 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
     apps: new Map<string, { keys: (webcrypto.JsonWebKey & { kid?: string })[] }>(),
     /** Everything that somebody has posted, by its address. */
     posts: new Map<string, FakePost>(),
+    likes: new Map<string, string>(),
+    cid(uri: string): string {
+      return `bafy${sha256(JSON.stringify(fake.posts.get(uri)!.record))}`
+    },
     /** What has been said about that so far. Whoever begins to listen can ask for it. */
     heard: [] as { at: number; line: Buffer }[],
     /** Lies to tell about who has answered, and for whom. */
@@ -194,10 +206,18 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
       typ === "dpop+jwt" && alg === "ES256" && !jwk.d && isSigned(head, body, signature, jwk),
       "invalid_dpop_proof",
     )
-    demand(claims.htm === req.method && claims.htu === fake.url + req.url, "invalid_dpop_proof")
+    demand(claims.htm === req.method && claims.htu === fake.url + req.url!.split("?")[0], "invalid_dpop_proof")
     demand(Math.abs(Date.now() / 1000 - claims.iat) < 60 && !proofs.has(claims.jti), "invalid_dpop_proof")
     proofs.add(claims.jti)
     return sha256(JSON.stringify({ crv: jwk.crv, kty: jwk.kty, x: jwk.x, y: jwk.y }))
+  }
+
+  function viewer(req: IncomingMessage): string {
+    const token = req.headers.authorization?.match(/^DPoP (.+)$/)?.[1]
+    const grant = token && grants.get(token)
+    demand(grant && grant.key === keyOf(req), "invalid_token")
+    demand(decode(req.headers.dpop!.toString().split(".")[1]!).ath === sha256(token!), "invalid_dpop_proof")
+    return grants.get(token!)!.did
   }
 
   /** A site that has published a key must sign for itself. */
@@ -223,7 +243,7 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
     return { did, handle, displayName: name, avatar, labels, followsCount: follows.length }
   }
 
-  function viewOf({ uri, did, record, at, labels = [], likes = 0, hides, detached }: FakePost) {
+  function viewOf({ uri, did, record, at, labels = [], likes = 0, hides, detached }: FakePost, who?: string) {
     const embed = record.embed as { $type: string; record?: { uri: string }; [more: string]: unknown } | undefined
     const quoted = embed?.record && fake.posts.get(embed.record.uri)
     const about = quoted
@@ -236,15 +256,26 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
               ...{ author: profile(quoted.did), value: quoted.record },
             }
       : embed?.record && { $type: "app.bsky.embed.record#viewNotFound", uri: embed.record.uri, notFound: true }
+    const replies = [...fake.posts.values()].filter(
+      (post) => (post.record.reply as { parent?: { uri?: string } })?.parent?.uri === uri,
+    )
+    const quotes = [...fake.posts.values()].filter(
+      (post) => (post.record.embed as { record?: { uri?: string } })?.record?.uri === uri,
+    )
+    const hearts = [...fake.likes].filter(([, subject]) => subject === uri)
     return {
-      ...{ uri, author: profile(did), record, labels, likeCount: likes, indexedAt: new Date(at).toISOString() },
+      ...{ uri, cid: fake.cid(uri), author: profile(did), record, labels, indexedAt: new Date(at).toISOString() },
+      likeCount: likes + hearts.length,
+      replyCount: replies.length,
+      quoteCount: quotes.length,
+      ...(who && { viewer: { like: hearts.find(([id]) => id.startsWith(`at://${who}/`))?.[0] } }),
       ...(embed && { embed: { ...embed, $type: `${embed.$type}#view`, ...(about && { record: about }) } }),
       ...(hides && { threadgate: { record: { hiddenReplies: hides } } }),
     }
   }
 
   /** What anybody can ask about anybody. */
-  function lookUp(method: string, params: URLSearchParams): unknown {
+  function lookUp(method: string, params: URLSearchParams, who?: string): unknown {
     const actor = params.get("actor") ?? ""
     const somebody = find(actor)
     switch (method) {
@@ -276,7 +307,7 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
         return {
           posts: params.getAll("uris").flatMap((uri) => {
             const post = fake.posts.get(uri)
-            return post && !post.unseen && isHere(post.did) ? [viewOf(post)] : []
+            return post && !post.unseen && isHere(post.did) ? [viewOf(post, who)] : []
           }),
         }
       case "getRelationships":
@@ -319,10 +350,44 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
           ? `${searchParams.getAll("uris").length} posts`
           : actor
       if (await note([method, about, cursor].filter(Boolean).join(" "))) return
-      return json(200, lookUp(method, searchParams))
+      const who = req.headers.authorization ? viewer(req) : undefined
+      if (who) demand(method === "getPosts" && searchParams.getAll("uris").length <= 25, "invalid_request")
+      return json(200, lookUp(method, searchParams, who))
     }
 
     switch (`${req.method} ${pathname}`) {
+      case "GET /xrpc/com.atproto.repo.getRecord": {
+        const uri = `at://${searchParams.get("repo")}/${searchParams.get("collection")}/${searchParams.get("rkey")}`
+        const post = fake.posts.get(uri)
+        demand(post, "RecordNotFound")
+        return json(200, { uri, cid: fake.cid(uri), value: post!.record })
+      }
+      case "POST /xrpc/com.atproto.repo.createRecord": {
+        const did = viewer(req)
+        const { repo, collection, rkey, record } = JSON.parse(text)
+        demand(repo === did && collection === record.$type, "invalid_request")
+        demand(collection === POST || collection === LIKE, "invalid_request")
+        if (await note(`createRecord ${collection}`)) return
+        const uri = `at://${did}/${collection}/${rkey ?? random()}`
+        demand(!fake.posts.has(uri) && !fake.likes.has(uri), "RecordAlreadyExists")
+        if (collection === LIKE) {
+          demand(fake.posts.has(record.subject.uri), "invalid_request")
+          fake.likes.set(uri, record.subject.uri)
+          return json(200, { uri, cid: `bafy${sha256(text)}` })
+        }
+        const post = { uri, did, record, at: tick() }
+        fake.posts.set(uri, post)
+        tell("create", post)
+        return json(200, { uri, cid: fake.cid(uri) })
+      }
+      case "POST /xrpc/com.atproto.repo.deleteRecord": {
+        const did = viewer(req)
+        const { repo, collection, rkey } = JSON.parse(text)
+        demand(repo === did && collection === LIKE, "invalid_request")
+        if (await note(`deleteRecord ${collection}`)) return
+        fake.likes.delete(`at://${did}/${collection}/${rkey}`)
+        return json(200, {})
+      }
       case "GET /xrpc/com.atproto.identity.resolveHandle": {
         const handle = searchParams.get("handle")!
         const person = fake.people.find((each) => [each.handle, each.formerly].includes(handle))
@@ -340,7 +405,7 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
           revocation_endpoint: `${fake.url}/oauth/revoke`,
           pushed_authorization_request_endpoint: `${fake.url}/oauth/par`,
           require_pushed_authorization_requests: true,
-          scopes_supported: ["atproto"],
+          scopes_supported: WRITE.split(" "),
           response_types_supported: ["code"],
           response_modes_supported: ["query"],
           grant_types_supported: ["authorization_code", "refresh_token"],
@@ -355,7 +420,8 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
         const key = keyOf(req)
         checkSite(params)
         demand(params.get("code_challenge_method") === "S256" && params.get("code_challenge"), "invalid_request")
-        demand(params.get("scope") === "atproto" && params.get("state"), "invalid_request")
+        const writer = new URL(params.get("redirect_uri")!).pathname === "/api/writer/callback"
+        demand(params.get("scope") === (writer ? WRITE : "atproto") && params.get("state"), "invalid_request")
         if (await note(`par hint=${params.get("login_hint")} prompt=${params.get("prompt")}`)) return
         const uri = `urn:ietf:params:oauth:request_uri:req-${random()}`
         requests.set(uri, { params, key })
@@ -388,16 +454,20 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
         demand(sha256(params.get("code_verifier") ?? "") === code!.params.get("code_challenge"), "invalid_grant")
         for (const name of ["client_id", "redirect_uri"])
           demand(params.get(name) === code!.params.get(name), "invalid_grant")
+        const token = `tok-${random()}`
+        const scope = code!.params.get("scope")
+        if (scope === WRITE) grants.set(token, { did: code!.did, key })
         return json(200, {
-          access_token: `tok-${random()}`,
+          access_token: token,
           token_type: "DPoP",
-          scope: "atproto",
+          scope,
           expires_in: 3600,
           sub: fake.subject ?? code!.did,
         })
       }
       case "POST /oauth/revoke":
         keyOf(req)
+        grants.delete(params.get("token") ?? "")
         fake.revoked.push(params.get("token") ?? "")
         return json(200, {})
     }
@@ -419,7 +489,12 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
       const known = error instanceof Refused
       if (!known) console.error("The fake Bluesky:", error)
       if (res.headersSent) return res.end()
-      res.writeHead(known ? 400 : 500, { "Content-Type": "application/json", "DPoP-Nonce": nonce })
+      const challenge = req.headers.authorization && known && error.message === "use_dpop_nonce"
+      res.writeHead(challenge ? 401 : known ? 400 : 500, {
+        "Content-Type": "application/json",
+        "DPoP-Nonce": nonce,
+        ...(challenge && { "WWW-Authenticate": 'DPoP error="use_dpop_nonce"' }),
+      })
       res.end(JSON.stringify(known ? { error: error.message, message: error.why } : { error: "InternalServerError" }))
     })
   })
