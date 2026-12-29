@@ -338,5 +338,35 @@
         "date": "2024-06-10"
       }
     ]
+  },
+  "travel-12": {
+    "about": "A down payment is the part of a home’s price you pay up front. Suppose you’ve saved enough to buy a home together or take a long trip. Whichever you choose, you’ll need time to save up for the other.",
+    "origin": "In 2018, a traveler told Cosmopolitan UK how she’d saved £25,000 toward a home and then taken a six-month break to travel.[2] She worried that mortgage payments would leave her little money to go anywhere.[2]",
+    "agree": "We have the time and energy to go together. Who knows when our jobs and family plans will line up again? I’d happily keep renting for a while to have those stories for the rest of our lives.",
+    "disagree": "I want a place where we can put down roots and stay as long as we like. I’d rather take shorter trips than come home from a wonderful year away and start saving all over again.",
+    "facts": "In 2025, Entrata and Qualtrics surveyed more than 2,000 young US renters.[1] Asked how they’d use the money if someone covered a year’s rent, nearly 39% would save it and over 17% would travel the world.[1] In 2026, UK bank Lloyds reported that 28% of prospective first-time buyers it surveyed had postponed or given up travel to buy a home.[3] The answers leave open what a couple would decide together.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Gen Z on the Lease",
+        "url": "https://go.entrata.com/rs/223-FOQ-437/images/GenZReport.pdf",
+        "from": "Entrata",
+        "date": "2025-01"
+      },
+      {
+        "kind": "read",
+        "title": "“I spent my house deposit going travelling and I’d do it again in a heartbeat”",
+        "url": "https://www.cosmopolitan.com/uk/work/finance/a14441491/spent-house-deposit-travelling/",
+        "from": "Cosmopolitan UK",
+        "date": "2018-01-08"
+      },
+      {
+        "kind": "data",
+        "title": "Are first-time buyers ruling themselves out before they even apply?",
+        "url": "https://www.lloydsbank.com/news-and-insights/2026/are-first-time-buyers-ruling-themselves-out.html",
+        "from": "Lloyds",
+        "date": "2026-08-19"
+      }
+    ]
   }
 }

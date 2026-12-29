@@ -540,5 +540,35 @@
         "date": "2026-05-31"
       }
     ]
+  },
+  "women-men-11": {
+    "about": "A couple wants to share a last name. Would relatives react differently if the husband changed his? People can think either choice deserves the same welcome without expecting an even split.",
+    "origin": "California’s Name Equality Act of 2007 gave either spouse a way to take the other’s last name on the marriage license.[2] Changing what people expect of a groom is a different matter.",
+    "agree": "Her name might be the last of its line, or he might feel closer to her family. A shared name can say just as much about their commitment whichever family it comes from.",
+    "disagree": "Taking the husband’s name ties a family to generations who did the same. I’d leave the choice to the couple, but I like having a familiar custom to start from.",
+    "facts": "In a 2023 Pew survey of US adults married to someone of the opposite sex, 79% of women and 5% of men said they took their spouse’s last name.[1] In Britain in 2025, YouGov found 27% felt positive about a man taking his spouse’s name, 25% negative and 47% neutral.[3] For a woman doing so, 53% felt positive, 5% negative and 41% neutral.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "About 8 in 10 women in opposite-sex marriages say they took their husband’s last name",
+        "url": "https://www.pewresearch.org/short-reads/2023/09/07/about-eight-in-ten-women-in-opposite-sex-marriages-say-they-took-their-husbands-last-name/",
+        "from": "Pew Research Center",
+        "date": "2023-09-07"
+      },
+      {
+        "kind": "law",
+        "title": "The Name Equality Act of 2007",
+        "url": "https://www.cdph.ca.gov/Programs/CHSI/CDPH%20Document%20Library/ADA_The%20Name%20Equality%20Act%20of%202007%20%2801-18%29.pdf",
+        "from": "California Department of Public Health",
+        "date": "2018-01"
+      },
+      {
+        "kind": "data",
+        "title": "How do Britons think couples should choose their married name?",
+        "url": "https://yougov.com/en-gb/articles/52012-how-do-britons-think-couples-should-choose-their-married-name",
+        "from": "YouGov",
+        "date": "2025-04-14"
+      }
+    ]
   }
 }

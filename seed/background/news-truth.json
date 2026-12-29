@@ -547,5 +547,42 @@
         "from": "Wikipedia"
       }
     ]
+  },
+  "news-truth-17": {
+    "about": "Suppose a reporter has verified an affair between a politician and someone outside the office. With no public expense to explain, the editor must decide what voters would learn by hearing about it.",
+    "origin": "In 1987 the Miami Herald reported on the private life of US presidential candidate Gary Hart.[2] He left the race days later, as journalists argued over whether the paper had gone too far.[2]",
+    "agree": "If a candidate asks for votes on the strength of a promise to put family first, voters deserve to know how that promise holds up in private. They can decide how much it matters.",
+    "disagree": "A broken promise to a spouse tells me little about how someone runs a city. Publishing the story exposes a family that never ran for office and takes attention away from decisions that affect everyone.",
+    "facts": "In 2014 YouGov asked Britons about reports of an alleged affair involving the French president.[1] Of those surveyed, 43% said the press was right to publish and 41% said it was wrong.[1] In 2026 Pew asked US adults about reporting on politicians’ personal lives more broadly.[3] The largest group, 33%, said it was sometimes acceptable, while 12% said always and 12% never.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "In France, it’s a private affair",
+        "url": "https://yougov.com/en-gb/articles/8352-france-its-private-affair",
+        "from": "YouGov",
+        "date": "2014-01-17"
+      },
+      {
+        "kind": "read",
+        "title": "“Those Aren’t Rumors”",
+        "url": "https://www.smithsonianmag.com/history/those-arent-rumors-32055044/",
+        "from": "Smithsonian Magazine",
+        "date": "2008-04"
+      },
+      {
+        "kind": "data",
+        "title": "Where Americans view the limits of press freedom",
+        "url": "https://www.pewresearch.org/journalism/2026/09/15/where-americans-view-the-limits-of-press-freedom/",
+        "from": "Pew Research Center",
+        "date": "2026-09-15"
+      },
+      {
+        "kind": "read",
+        "title": "MEDIA LEADERS FORUM: When is sex a story?",
+        "url": "https://www.quillmag.com/2004/04/08/media-leaders-forum-when-is-sex-a-story/",
+        "from": "Quill",
+        "date": "2004-04-08"
+      }
+    ]
   }
 }

@@ -444,5 +444,42 @@
         "date": "2026-05-01"
       }
     ]
+  },
+  "ai-jobs-9": {
+    "about": "Imagine a headset that listens while you help a customer. Software could count greetings or listen to the pace of your speech. Giving you a personal score for warmth would take that a step further.",
+    "origin": "In 2016, MIT described software that could flag interruptions and fast speech during calls.[2] In 2026, Burger King announced a headset tool to track patterns in greetings, saying it wouldn’t score individual workers.[3]",
+    "agree": "When I’m rushing, I don’t always hear how abrupt I sound. I’d welcome private feedback across a week of calls, especially if I could replay an example and hear it for myself.",
+    "disagree": "When a customer is upset, a calm, serious voice can be kinder than a cheerful one. I’d hate to see a low score for the call where I did my best listening.",
+    "facts": "In December 2022, Pew asked US adults whether they favored employers using AI to study how retail workers interact with customers.[1] About 34% favored it, 37% opposed it and 28% were unsure.[1] That broader question leaves open how workers would feel about a rating of their own voice.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "AI in Hiring and Evaluating Workers: What Americans Think",
+        "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/04/PI_2023.04.20_AI-in-Hiring_FINAL.pdf",
+        "from": "Pew Research Center",
+        "date": "2023-04-20"
+      },
+      {
+        "kind": "read",
+        "title": "Watch your tone",
+        "url": "https://news.mit.edu/2016/startup-cogito-voice-analytics-call-centers-ptsd-0120",
+        "from": "MIT News",
+        "date": "2016-01-20"
+      },
+      {
+        "kind": "news",
+        "title": "Burger King cooks up AI chatbot to spot if employees say ‘please’ and ‘thank you’",
+        "url": "https://www.theguardian.com/us-news/2026/feb/26/burger-king-ai-chatbot-employees-please-thank-you",
+        "from": "The Guardian",
+        "date": "2026-02-26"
+      },
+      {
+        "kind": "video",
+        "title": "Burger King’s new AI chatbot to help employees with operations, improve ‘friendliness’",
+        "url": "https://www.youtube.com/watch?v=lsqR0oxtvOw",
+        "from": "NBC News",
+        "date": "2026-02-26"
+      }
+    ]
   }
 }

@@ -689,5 +689,93 @@
         "date": "2021-01"
       }
     ]
+  },
+  "commitment-22": {
+    "about": "Civil marriage is the status a couple gets from the state. In England and Wales, same-sex couples can marry by law even if their own religious community chooses not to hold the ceremony.[2]",
+    "origin": "On April 1, 2001, four couples married at Amsterdam City Hall.[1] The Netherlands was the first country to let same-sex couples marry nationwide.[1]",
+    "agree": "Two women who build a home and raise a child together should have the same way to protect their family as anyone else. A separate label asks them to explain their bond every time they use it.",
+    "disagree": "Marriage has a special purpose in joining a man and a woman as potential parents of the same child. I’d keep that meaning in law and give other couples equal protections through civil partnerships.",
+    "facts": "In Pew’s 2023 survey in India, 53% favored letting same-sex couples marry and 43% opposed it.[3] Thailand opened marriage to same-sex couples in 2025.[4] For Thai citizens, that included the same rights to inherit from a spouse and manage property together as other married couples.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Key facts about same-sex marriage around the world, 25 years after the Netherlands legalized it",
+        "url": "https://www.pewresearch.org/short-reads/2026/03/25/key-facts-about-same-sex-marriage-around-the-world-25-years-after-the-netherlands-legalized-it/",
+        "from": "Pew Research Center",
+        "date": "2026-03-25"
+      },
+      {
+        "kind": "law",
+        "title": "Marriage (Same Sex Couples) Act 2013 - Explanatory Notes",
+        "url": "https://www.legislation.gov.uk/ukpga/2013/30/notes/division/2/1/data.htm",
+        "from": "UK Parliament",
+        "date": "2013"
+      },
+      {
+        "kind": "data",
+        "title": "Spring 2023 Global Attitudes Survey",
+        "url": "https://www.pewresearch.org/wp-content/uploads/2023/06/sr_2023.06.13_LGBTQ.global_topline.pdf",
+        "from": "Pew Research Center",
+        "date": "2023-06-13"
+      },
+      {
+        "kind": "news",
+        "title": "What to know about Thailand’s same-sex marriage law",
+        "url": "https://www.reuters.com/world/asia-pacific/thailands-same-sex-marriage-law-2025-01-23/",
+        "from": "Reuters",
+        "date": "2025-01-23"
+      },
+      {
+        "kind": "video",
+        "title": "Couples wed in a riot of colour as Thailand legalises same-sex marriage | BBC News",
+        "url": "https://www.youtube.com/watch?v=iWJAE3JvmtU",
+        "from": "BBC News",
+        "date": "2025-01-22"
+      }
+    ]
+  },
+  "commitment-23": {
+    "about": "A fair split can mean taking turns or doing different jobs. Imagine a couple who’d like both a better sex life and a fairer share of the work at home. They might disagree about which change would matter more.",
+    "origin": "In 2015, Pew asked Americans to rate several ingredients of a successful marriage.[1] People could give sharing chores and having a satisfying sex life equal weight.[2] They didn’t have to choose between them.[2]",
+    "agree": "If I’m always the one who notices we’re out of milk, buys it and cleans up after dinner, I’ll start to feel taken for granted. Sharing that work tells me we’re a team every day.",
+    "disagree": "We could split every chore evenly and still feel lonely. The playfulness and closeness of great sex can make me feel wanted in a way a perfectly fair routine never could.",
+    "facts": "In Pew’s 2015 survey, 61% of married US adults rated a satisfying sex life very important to a successful marriage and 56% said the same of sharing chores.[1] A study of 1,338 couples in Germany found no link between men’s share of chores and later sexual satisfaction.[3] When men felt their share was fair, both partners reported greater sexual satisfaction a year later.[3] The link doesn’t prove what caused it.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "8 facts about love and marriage in America",
+        "url": "https://www.pewresearch.org/short-reads/2019/02/13/8-facts-about-love-and-marriage/",
+        "from": "Pew Research Center",
+        "date": "2019-02-13"
+      },
+      {
+        "kind": "data",
+        "title": "2014 Religious Landscape Study (RLS-II) Recontact Survey Final Questionnaire",
+        "url": "https://assets.pewresearch.org/wp-content/uploads/sites/11/2016/10/25142553/Questionnaire-for-release.pdf",
+        "from": "Pew Research Center",
+        "date": "2015-03-20"
+      },
+      {
+        "kind": "study",
+        "title": "Skip the dishes? Not so fast! Sex and housework revisited",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26461485/",
+        "from": "PubMed",
+        "date": "2015-10-12"
+      },
+      {
+        "kind": "news",
+        "title": "Sex matters more, not less, to wives’ happiness when they do most of the housework, study finds",
+        "url": "https://www.psypost.org/sex-matters-more-not-less-to-wives-happiness-when-they-do-most-of-the-housework-study-finds/",
+        "from": "PsyPost",
+        "date": "2026-12-25"
+      },
+      {
+        "kind": "read",
+        "title": "How to split the chores with your partner — minus the drama and fighting",
+        "url": "https://www.ted.com/ideas/how-to-split-the-chores-with-your-partner-minus-the-drama-and-fighting/",
+        "from": "TED",
+        "date": "2020-12-01"
+      }
+    ]
   }
 }

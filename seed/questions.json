@@ -126,6 +126,10 @@
           {
             "id": "ai-jobs-8",
             "body": "Life would feel empty if AI did all the work for us."
+          },
+          {
+            "id": "ai-jobs-9",
+            "body": "I’d be comfortable with AI rating how friendly I sound to customers."
           }
         ]
       },
@@ -971,6 +975,14 @@
           {
             "id": "justice-8",
             "body": "Victims should have a say in how the person who hurt them is punished."
+          },
+          {
+            "id": "justice-9",
+            "body": "The death penalty should be an option for people convicted of murder."
+          },
+          {
+            "id": "justice-10",
+            "body": "The death penalty discourages people from committing serious crimes."
           }
         ]
       },
@@ -1387,6 +1399,10 @@
           {
             "id": "business-10",
             "body": "Good friends pay full price at each other’s businesses."
+          },
+          {
+            "id": "business-11",
+            "body": "Checkout screens should make skipping a tip as easy as leaving one."
           }
         ]
       },
@@ -1751,6 +1767,11 @@
           {
             "id": "news-truth-16",
             "body": "“Fighting fake news” is often just an excuse for censorship."
+          },
+          {
+            "id": "news-truth-17",
+            "body": "A politician’s affair is news even if no public money was spent.",
+            "spicy": true
           }
         ]
       },
@@ -2965,6 +2986,10 @@
             "id": "women-men-10",
             "body": "A woman can be a feminist and want a man to dominate her in bed.",
             "spicy": true
+          },
+          {
+            "id": "women-men-11",
+            "body": "A husband taking his wife’s last name should be as ordinary as the reverse."
           }
         ]
       },
@@ -3453,6 +3478,10 @@
           {
             "id": "bridging-divides-15",
             "body": "Inequality divides people more than social media does."
+          },
+          {
+            "id": "bridging-divides-16",
+            "body": "I’d rather date someone who votes differently from me than someone who chooses not to vote."
           }
         ]
       },
@@ -3600,6 +3629,36 @@
             "id": "dating-19",
             "body": "Dating someone in exchange for rent money counts as sex work.",
             "spicy": true
+          },
+          {
+            "id": "dating-20",
+            "body": "Once we’ve set a date, I’m happy to go a few days without texting."
+          },
+          {
+            "id": "dating-21",
+            "body": "I’d rather date a generous spender than a careful saver.",
+            "spicy": true
+          },
+          {
+            "id": "dating-22",
+            "body": "I’d date someone who was already married if everyone involved agreed.",
+            "spicy": true
+          },
+          {
+            "id": "dating-23",
+            "body": "I’d start a serious relationship with someone who lives far away."
+          },
+          {
+            "id": "dating-24",
+            "body": "I’d be open to a serious relationship with someone raising children from a previous relationship."
+          },
+          {
+            "id": "dating-25",
+            "body": "A first kiss is more romantic when someone asks out loud."
+          },
+          {
+            "id": "dating-26",
+            "body": "I’d let a horoscope talk me out of a second date."
           }
         ]
       },
@@ -3701,6 +3760,15 @@
             "id": "commitment-21",
             "body": "I’d find a hidden debt of six months’ rent harder to forgive than a one-night stand.",
             "spicy": true
+          },
+          {
+            "id": "commitment-22",
+            "body": "Same-sex couples should have the legal right to marry."
+          },
+          {
+            "id": "commitment-23",
+            "body": "Sharing chores fairly matters more to a marriage than great sex.",
+            "spicy": true
           }
         ]
       },
@@ -3745,6 +3813,16 @@
           {
             "id": "intimacy-8",
             "body": "I’d be fine with my partner going skinny-dipping with friends without me.",
+            "spicy": true
+          },
+          {
+            "id": "intimacy-9",
+            "body": "I’d rather hear suggestions during sex than afterward.",
+            "spicy": true
+          },
+          {
+            "id": "intimacy-10",
+            "body": "I’d want to talk about how often we like having sex before we sleep together.",
             "spicy": true
           }
         ]
@@ -4579,6 +4657,10 @@
           {
             "id": "travel-11",
             "body": "It’s fine to recline your seat on a daytime flight."
+          },
+          {
+            "id": "travel-12",
+            "body": "I’d rather spend our savings on a year away together than on a down payment."
           }
         ]
       },
@@ -4661,6 +4743,10 @@
           {
             "id": "home-habits-8",
             "body": "Sharing a small bathroom is the truest test of love."
+          },
+          {
+            "id": "home-habits-9",
+            "body": "The person who wants a tidier home should do the extra cleaning."
           }
         ]
       },

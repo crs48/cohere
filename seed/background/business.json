@@ -335,5 +335,42 @@
         "date": "2017-10-20"
       }
     ]
+  },
+  "business-11": {
+    "about": "At the counter, you can tap a suggested tip while the cashier waits. Skipping it might be just as quick, or you might have to hunt for a small button and enter zero yourself.",
+    "origin": "In 2026, Ireland’s consumer watchdog recommended asking first whether a customer wanted to tip.[1] If the screen went straight to suggested amounts, it wanted the option to skip to stand out most.[1]",
+    "agree": "I want the tip to reflect the service. Someone in a hurry who can’t find the way to say no might pay extra just to get the line moving.",
+    "disagree": "I almost always leave a tip. I’d give the biggest buttons to the amounts people use most. A smaller, clearly labeled option to skip is enough for me.",
+    "facts": "In an Irish survey of 1,048 consumers in 2025, 49% preferred a yes or no screen, 28% preferred suggested amounts and the rest had no preference.[1] In the US in 2023, Pew found 40% opposed businesses suggesting tips, 24% favored it and 32% took neither side.[2] Customers could like suggestions and still want an easy way to decline.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Are You Being Served?",
+        "url": "https://assets.ccpc.ie/data/docs/default-source/about-us/rai-publications/2026/research-report-tipping.pdf",
+        "from": "CCPC",
+        "date": "2026-01"
+      },
+      {
+        "kind": "data",
+        "title": "Tipping Culture in America: Public Sees a Changed Landscape",
+        "url": "https://www.pewresearch.org/2023/11/09/tipping-culture-in-america-public-sees-a-changed-landscape/",
+        "from": "Pew Research Center",
+        "date": "2023-11-09"
+      },
+      {
+        "kind": "study",
+        "title": "More tips, fewer customers: Downstream consequences of higher vs. lower levels of default tipping options",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0278431926001532",
+        "from": "ScienceDirect",
+        "date": "2026-08"
+      },
+      {
+        "kind": "video",
+        "title": "WATCH: When and how are you supposed to tip?",
+        "url": "https://www.youtube.com/watch?v=UXpsDAfsuXA",
+        "from": "PBS NewsHour",
+        "date": "2023-06-05"
+      }
+    ]
   }
 }

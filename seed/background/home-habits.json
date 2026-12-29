@@ -231,5 +231,42 @@
         "from": "Wikipedia"
       }
     ]
+  },
+  "home-habits-9": {
+    "about": "Everyone agrees to wash the dishes after dinner. One person wants them dried and put away before bed. To the others, leaving the dishes in the rack overnight works just fine.",
+    "origin": "In 2013, researcher Jess Alberts explained an idea she drew from ants and bees.[2] If a little clutter bothers you, you may keep cleaning up long before anyone else feels the urge to start.[2]",
+    "agree": "I’ll do my share of what we agreed to. If I also want the towels folded a certain way, I can do that part myself. My preference shouldn’t set the rules for everyone.",
+    "disagree": "If I can get out of any chore by saying the mess doesn’t bother me, my housemate has to live with the mess or do all the work. We should meet halfway.",
+    "facts": "In a 2026 study, 2,994 people in the US judged pictures of kitchens and living rooms.[1] The same room looked about as messy to them whether they were told a man or a woman lived there.[1] Yet they expected the woman to do more of the cleaning.[1] What looks like a personal preference may also reflect what others expect of you.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "The mess at home, and who is still expected to clean it, with Léa Pessin",
+        "url": "https://www.eui.eu/news-hub?id=the-mess-at-home-and-who-is-still-expected-to-clean-it-with-lea-pessin&lang=en-GB",
+        "from": "European University Institute",
+        "date": "2026-10-05"
+      },
+      {
+        "kind": "read",
+        "title": "Division of household chores may depend on one’s mess tolerance",
+        "url": "https://news.asu.edu/content/division-household-chores-may-depend-ones-mess-tolerance",
+        "from": "ASU News",
+        "date": "2013-10-31"
+      },
+      {
+        "kind": "study",
+        "title": "Beyond Text: Using AI-Generated Visual Conjoints to Study Gender and Housework Attribution",
+        "url": "https://sociologicalscience.com/article/176329-beyond-text-using-ai-generated-visual-conjoints-to-study-gender-and-housework-attribution",
+        "from": "Sociological Science",
+        "date": "2026-06"
+      },
+      {
+        "kind": "data",
+        "title": "How Americans feel about household chores — and dividing them",
+        "url": "https://yougov.com/en-us/articles/54180-how-americans-feel-about-household-chores-and-dividing-them",
+        "from": "YouGov",
+        "date": "2026-02-26"
+      }
+    ]
   }
 }

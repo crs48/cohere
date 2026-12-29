@@ -273,5 +273,71 @@
         "date": "2025-08-29"
       }
     ]
+  },
+  "intimacy-9": {
+    "about": "You’re both enjoying yourselves. Your partner has an idea that might make it even better. This is about timing a suggestion. Either of you can always pause or stop.[4]",
+    "origin": "In a 2019 study, researchers asked 398 people how they communicated during sex and how happy they were with it.[2] OkCupid’s quiz on talking about sex asks separately how people feel about feedback and what they like to talk about afterward.[3]",
+    "agree": "I can try a small change while we both remember exactly what felt good. Hearing my partner ask for something makes me feel trusted and takes the guesswork out of it.",
+    "disagree": "Even a kind suggestion can make me start judging how I’m doing. I’d rather talk later, when we can laugh a little and tell each other what we’d like to try next time.",
+    "facts": "In a study published online in 2022, Léa Séguin of the Université du Québec à Montréal analyzed 27 interviews with people in committed relationships.[1] Most said communicating during sex helped them feel closer and enjoy it more.[1] Many also said they avoided words for fear of breaking the mood or hurting a partner’s feelings.[1] The study didn’t compare the same advice given at different times.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "“I’ve Learned to Convert My Sensations into Sounds”: Understanding During-Sex Sexual Communication",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36269285/",
+        "from": "PubMed",
+        "date": "2022-10-21"
+      },
+      {
+        "kind": "study",
+        "title": "Show or Tell? Does Verbal and/or Nonverbal Sexual Communication Matter for Sexual Satisfaction?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30040593/",
+        "from": "PubMed",
+        "date": "2019-04-11"
+      },
+      {
+        "kind": "read",
+        "title": "How Do You Talk About Sex?",
+        "url": "https://www.okcupid.com/okquizzy/quiz/1-how-do-you-talk-about-sex",
+        "from": "OkCupid"
+      },
+      {
+        "kind": "read",
+        "title": "Consent 101: Respect, Boundaries, & Building Trust",
+        "url": "https://rainn.org/share-the-facts/consent-101-respect-boundaries-and-building-trust",
+        "from": "RAINN",
+        "date": "2026-05-31"
+      }
+    ]
+  },
+  "intimacy-10": {
+    "about": "You’re getting close to someone new. You could each describe what feels like a good week or month to you. Neither person owes the other sex, whatever the answer.",
+    "origin": "In 2025, the dating app OkCupid surveyed more than 1,200 singles about dating.[2] On talking about sexual compatibility, 52% preferred to let it come up naturally and 21% talked about it after a few dates.[2] The app didn’t report a separate answer for frequency.",
+    "agree": "I’d like to know early if our wishes are miles apart. It’s easier to hear that someone usually wants sex less often than I do before I’ve had a chance to take it personally.",
+    "disagree": "How often I want sex depends on how it feels with that person. I’d hate for a guess I made before we’d even tried to become the standard we both measure ourselves against.",
+    "facts": "In July 2026, YouGov asked 1,233 people in Britain who were in a relationship how happy they were with how often they had sex.[1] Of those asked, 47% were happy, 20% unhappy and 19% neutral.[1] The rest were unsure or chose not to say.[1] A 2018 study of 133 couples who kept diaries for a month found that desire rose and fell, often in step with a partner’s.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "YouGov - Big Survey Relationships",
+        "url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/YouGov_Relationships_big_survey.pdf",
+        "from": "YouGov",
+        "date": "2026-07-10"
+      },
+      {
+        "kind": "data",
+        "title": "Today’s Dating is Intentional, Not Instant",
+        "url": "https://medium.com/okcupid/todays-dating-is-intentional-not-instant-over-1-200-okcupid-singles-reveal-how-they-re-dating-f12c3dad7dc7",
+        "from": "OkCupid",
+        "date": "2025-07-11"
+      },
+      {
+        "kind": "study",
+        "title": "Using spectral and cross-spectral analysis to identify patterns and synchrony in couples’ sexual desire",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0205330",
+        "from": "PLOS One",
+        "date": "2018-10-17"
+      }
+    ]
   }
 }
