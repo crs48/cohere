@@ -1,0 +1,306 @@
+{
+  "social-media-1": {
+    "about": "Think of a friend who knows when you have a big exam and calls to see how it went. You have talked for years, but you have never been in the same room.",
+    "origin": "In a US survey published in 2015, 57% of teens told Pew they had made a friend online.[2] Games and social media were common places to meet.[2]",
+    "agree": "It takes care to remember the things a friend worries about and patience to listen. Someone a continent away can do both better than the person sitting next to you.",
+    "disagree": "You learn a lot about a friend by watching how they treat a stranger or handle a bad day. When you meet only on a screen, each of you can choose what the other sees.",
+    "facts": "In 2026, Gallup asked people ages 15 to 22 in 16 countries about close friends.[1] Among those with a close friend they knew only online, 26% rated that friendship highly.[1] The figure for close friends they saw in person was 41%.[1] Most friendships of either kind got a middle rating.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Youth Wellbeing: What Matters Online and Off",
+        "url": "https://news.gallup.com/poll/716486/youth-wellbeing-matters-online-off.aspx",
+        "from": "Gallup",
+        "date": "2026-11-17"
+      },
+      {
+        "kind": "data",
+        "title": "Teens, Technology and Friendships",
+        "url": "https://www.pewresearch.org/internet/2015/8/06/teens-technology-and-friendships/",
+        "from": "Pew Research Center",
+        "date": "2015-08-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Internet relationship",
+        "url": "https://en.wikipedia.org/wiki/Internet_relationship",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "social-media-2": {
+    "about": "You could still tap a heart to say you liked a post. The difference is whether anyone, even the person who posted it, could see a running total.",
+    "origin": "In 2021, Instagram and Facebook offered a choice.[2] You could hide the counts on posts you saw or keep other people from seeing the counts on yours.[2]",
+    "agree": "A picture of a good day with friends can start to look like a failure when the next picture gets far more hearts. Take away the score and it is easier to enjoy both.",
+    "disagree": "A count tells a new artist which drawings struck a chord, even with people too shy to comment. Readers can use it to spot a popular answer in a long discussion.",
+    "facts": "A 2021 experiment asked 280 US Instagram users to imagine getting more or fewer likes than they wanted.[1] When likes fell short, hiding the count from others made no difference to bad feelings.[1] With more likes than hoped for, people felt less lonely but also more upset, especially when others could see the count.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Hiding Instagram Likes: Effects on negative affect and loneliness",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0191886920307005",
+        "from": "Personality and Individual Differences",
+        "date": "2021-02-15"
+      },
+      {
+        "kind": "read",
+        "title": "Giving People More Control on Instagram and Facebook",
+        "url": "https://about.fb.com/news/2021/05/giving-people-more-control/",
+        "from": "Meta",
+        "date": "2021-05-26"
+      },
+      {
+        "kind": "wiki",
+        "title": "Like button",
+        "url": "https://en.wikipedia.org/wiki/Like_button",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Teens, Social Media and Mental Health",
+        "url": "https://www.pewresearch.org/internet/2025/04/22/teens-social-media-and-mental-health/",
+        "from": "Pew Research Center",
+        "date": "2025-04-22"
+      }
+    ]
+  },
+  "social-media-3": {
+    "about": "A public profile can tell you where a former partner went on vacation or who went along. Looking leaves you with that information even if you never get in touch.",
+    "origin": "In 2012, psychologist Tara Marshall studied a distinction familiar to people who break up on Facebook.[2] You can stay on someone’s list of friends without going looking for news of them.[2]",
+    "agree": "Curiosity can outlast romance. A quick look at a public update might be all it takes to be glad someone is doing well and get on with your day.",
+    "disagree": "A single photo can set off hours of guessing about a new relationship. Even when the other person never finds out, you may keep reopening a wound of your own.",
+    "facts": "In Marshall’s 2012 study, people who stayed Facebook friends with an ex reported less longing, but those who checked up on an ex reported more.[2] In 2026, McMaster University reported that deliberate checks went with worse moods even the next day.[1] For posts people saw by chance, the link usually lasted only that day.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Unfollow your ex: McMaster study reveals how social media stalls breakup recovery",
+        "url": "https://news.mcmaster.ca/unfollow-your-ex-mcmaster-study-reveals-how-social-media-stalls-breakup-recovery/",
+        "from": "McMaster University",
+        "date": "2026-02-13"
+      },
+      {
+        "kind": "study",
+        "title": "Facebook surveillance of former romantic partners: associations with postbreakup recovery and personal growth",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22946958/",
+        "from": "Tara C. Marshall",
+        "date": "2012-09-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Breakup",
+        "url": "https://en.wikipedia.org/wiki/Breakup",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "social-media-4": {
+    "about": "An online conversation can mean writing to a stranger under a nickname or posting to an audience that includes your boss and your family. The risks of speaking freely are different.",
+    "origin": "In 2004, psychologist John Suler described the “online disinhibition effect.”[2] Without a face watching them, people may reveal a secret or lash out in ways they rarely would in person.[2]",
+    "agree": "I can take my time to get the words right. If nobody in my town shares a big part of my life, I can find people elsewhere who understand it right away.",
+    "disagree": "I can hear a friend’s warmth and clear up a misunderstanding before it grows. Online, I edit myself because a careless sentence can travel much farther than I intended.",
+    "facts": "In US discussions Pew held in 2022, frequent posters ranged from open books to people who carefully chose what to show.[1] Among US teens surveyed by Pew in 2024, 63% felt social media gave them a place to be creative and 31% felt pressure to post popular things.[4] A person could feel both.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Life on Social Media Platforms, in Users’ Own Words",
+        "url": "https://www.pewresearch.org/internet/2023/06/07/life-on-social-media-platforms-in-users-own-words/",
+        "from": "Pew Research Center",
+        "date": "2023-06-07"
+      },
+      {
+        "kind": "study",
+        "title": "The online disinhibition effect",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15257832/",
+        "from": "John Suler",
+        "date": "2004-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Online disinhibition effect",
+        "url": "https://en.wikipedia.org/wiki/Online_disinhibition_effect",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Teens, Social Media and Mental Health",
+        "url": "https://www.pewresearch.org/internet/2025/04/22/teens-social-media-and-mental-health/",
+        "from": "Pew Research Center",
+        "date": "2025-04-22"
+      }
+    ]
+  },
+  "social-media-5": {
+    "about": "Taking a break on your own can mean missing the party invitation or the family news. If everybody left at once, friends would have to find other ways to reach each other.",
+    "origin": "In a 2016 talk, computer scientist Cal Newport made the case for quitting social media to give demanding work your full attention.[3]",
+    "agree": "I miss the feeling of finishing a book without reaching for my phone. I would love to get that time back without also having to wonder what my friends are doing without me.",
+    "disagree": "My friends are spread over several countries. A photo from an ordinary Tuesday keeps me in their daily lives in a way an occasional long phone call never could.",
+    "facts": "In US experiments before the 2020 election, people who left Facebook or Instagram for six weeks reported slightly better emotional health than those who left for one.[1] Pew asked US teens in 2024 about the effect of social media on themselves.[2] For 28% it was mostly positive, for 14% mostly negative and for 58% neither.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The Effect of Deactivating Facebook and Instagram on Users’ Emotional State",
+        "url": "https://siepr.stanford.edu/publications/working-paper/effect-deactivating-facebook-and-instagram-users-emotional-state",
+        "from": "Stanford University",
+        "date": "2025-04"
+      },
+      {
+        "kind": "data",
+        "title": "Teens, Social Media and Mental Health",
+        "url": "https://www.pewresearch.org/internet/2025/04/22/teens-social-media-and-mental-health/",
+        "from": "Pew Research Center",
+        "date": "2025-04-22"
+      },
+      {
+        "kind": "video",
+        "title": "Quit social media | Dr. Cal Newport | TEDxTysons",
+        "url": "https://www.youtube.com/watch?v=3E7hkPZ-HTk",
+        "from": "TEDx Talks",
+        "date": "2016-09-19"
+      }
+    ]
+  },
+  "social-media-6": {
+    "about": "Agreeing to pose for a picture at dinner can mean you are happy for friends to have a copy. Sharing it online may also show strangers where you were and who was with you.",
+    "origin": "A family version of this argument got a name in the 2010s.[3] “Sharenting” is when parents share their children’s lives online, sometimes before the children can have a say.[3]",
+    "agree": "You may be proud of the picture while someone else in it is keeping a visit private. Asking takes a moment. Getting every copy back can be impossible.",
+    "disagree": "Friends posing together for a group photo often expect to see it in a shared album. It is reasonable to rely on that understanding unless the picture or the audience changes.",
+    "facts": "In a 2014 US poll by Mott Children’s Hospital, 67% of parents of young children worried about someone sharing photos of their child.[2] In its 2026 guidance, Australia’s eSafety Commissioner advises asking before sharing and taking a picture down if a person in it asks.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Consent for sharing photos and videos",
+        "url": "https://www.esafety.gov.au/young-people/consent-sharing-photos-videos",
+        "from": "eSafety Commissioner",
+        "date": "2026-10-20"
+      },
+      {
+        "kind": "data",
+        "title": "Parents on social media: Likes and dislikes of sharenting",
+        "url": "https://www.mottpoll.org/reports-surveys/parents-social-media-likes-and-dislikes-sharenting",
+        "from": "C.S. Mott Children’s Hospital",
+        "date": "2015-03-16"
+      },
+      {
+        "kind": "wiki",
+        "title": "Sharenting",
+        "url": "https://en.wikipedia.org/wiki/Sharenting",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "social-media-7": {
+    "about": "A video that takes a few minutes to watch can involve days of planning, filming and editing. Pay can come from ads, sponsors or viewers, with no promise that the next video will earn as much.",
+    "origin": "In 2007, YouTube expanded a trial that let some people earn money from their videos.[4] Anyone in the US or Canada could apply to join its partner program.[4]",
+    "agree": "Running a small studio means writing, performing, fixing the sound and finding customers. The fact that one person does all that from a bedroom makes the work harder to see.",
+    "disagree": "There is a difference between earning money and having a job. A channel can bring in money from old videos for months without anyone having to turn up or deliver anything new.",
+    "facts": "In 2026, YouTube said it had paid creators, artists and media companies over $100 billion in four years.[1] That includes large businesses.[1] The marketing firm CreatorIQ looked at campaigns that paid creators directly through its service in 2025.[2] The top 10% of creators got 62% of the money.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "From the CEO: What’s coming to YouTube in 2026",
+        "url": "https://blog.youtube/inside-youtube/the-future-of-youtube-2026/",
+        "from": "YouTube",
+        "date": "2026-01-21"
+      },
+      {
+        "kind": "data",
+        "title": "The State of Creator Compensation",
+        "url": "https://www.creatoriq.com/hubfs/%5BSCC26%5D%20State%20of%20Creator%20Compensation%20Report/CreatorIQ_StateofCreatorCompensation_Report-compressed.pdf",
+        "from": "CreatorIQ",
+        "date": "2026-01-21"
+      },
+      {
+        "kind": "wiki",
+        "title": "YouTuber",
+        "url": "https://en.wikipedia.org/wiki/YouTuber",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Partner Program Expands",
+        "url": "https://blog.youtube/news-and-events/partner-program-expands/?hl=uk",
+        "from": "YouTube",
+        "date": "2007-12-10"
+      }
+    ]
+  },
+  "social-media-8": {
+    "about": "A reminder lets you keep watching with a tap. A cutoff would stop the feed until the next day, even if you had plenty of time left on your hands.",
+    "origin": "In 2023, TikTok announced a daily limit of 60 minutes for accounts belonging to people under 18.[2] Teens could enter a code to keep watching.[2] In February 2026, a federal judge temporarily blocked a Virginia law setting a daily hour of social media use for children under 16.[5]",
+    "agree": "When each clip ends there is already another one waiting. A firm stop protects the hour I meant to spend watching from turning into the whole evening.",
+    "disagree": "An hour on the bus is different from an hour after bedtime. I know which one I can spare, and nothing stops me from switching to a different app.",
+    "facts": "A Canadian study reported in 2024 tested a daily hour of social media for three weeks in people aged 17 to 25 with signs of depression or anxiety.[1] They slept more and reported fewer symptoms than peers with no limit.[1] That leaves open whether everyone would benefit or an app would need to enforce it.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Cutting social media use back to one hour a day boosts mental health and sleep in youth",
+        "url": "https://www.cheoresearch.ca/about-us/media/news/cutting-social-media-use-back-to-one-hour-a-day-boosts-mental-health-and-sleep-in-youth/",
+        "from": "CHEO Research Institute",
+        "date": "2024-06-19"
+      },
+      {
+        "kind": "news",
+        "title": "TikTok rolls out new screen time controls, adds new default settings for teens and expands Family Pairing",
+        "url": "https://techcrunch.com/2023/03/01/tiktok-rolls-out-new-screen-time-controls-adds-new-default-settings-for-teens-and-expands-family-pairing/",
+        "from": "TechCrunch",
+        "date": "2023-03-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Screen time",
+        "url": "https://en.wikipedia.org/wiki/Screen_time",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "Pew reports how teens rate the effects on sleep and productivity",
+        "url": "https://bsky.app/profile/pewresearch.org/post/3lnnnh42jvg25",
+        "from": "Pew Research Center on Bluesky",
+        "date": "2025-04-25"
+      },
+      {
+        "kind": "news",
+        "title": "Judge blocks Virginia law restricting social media for children",
+        "url": "https://www.reuters.com/legal/government/judge-blocks-virginia-law-restricting-social-media-children-2026-02-27/",
+        "from": "Reuters",
+        "date": "2026-02-27"
+      }
+    ]
+  },
+  "social-media-9": {
+    "about": "A network can be a good place to see your friends and a bad place to get news. A verdict on society has to count what happens even to people who never join.",
+    "origin": "The Arab Spring protests of 2010 to 2012 put the political power of social media in the spotlight.[2] In Egypt the government shut down internet access during the 2011 protests to try to curb unrest.[2]",
+    "agree": "One false accusation can reach a whole town before the person accused even hears it. A society that rewards the quickest, angriest reaction makes it hard to trust neighbors.",
+    "disagree": "People who could never buy a newspaper or get on television can show the world what happened on their street. They can find witnesses and organize help while it still matters.",
+    "facts": "Across 37 countries in 2026, Pew found a median of 55% calling social media good for democracy and 35% calling it bad.[1] Asked about internet access and social media together, 77% said people were better informed and 79% said it was easier to mislead them, also country medians.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Across the Globe, People Increasingly Say Social Media Is Harming Democracy",
+        "url": "https://www.pewresearch.org/global/2026/10/01/across-the-globe-people-increasingly-say-social-media-is-harming-democracy/",
+        "from": "Pew Research Center",
+        "date": "2026-10-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Social media’s role in the Arab Spring",
+        "url": "https://en.wikipedia.org/wiki/Social_media%27s_role_in_the_Arab_Spring",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Teens, Social Media and Mental Health",
+        "url": "https://www.pewresearch.org/internet/2025/04/22/teens-social-media-and-mental-health/",
+        "from": "Pew Research Center",
+        "date": "2025-04-22"
+      },
+      {
+        "kind": "study",
+        "title": "The Effect of Deactivating Facebook and Instagram on Users’ Emotional State",
+        "url": "https://siepr.stanford.edu/publications/working-paper/effect-deactivating-facebook-and-instagram-users-emotional-state",
+        "from": "Stanford University",
+        "date": "2025-04"
+      }
+    ]
+  }
+}

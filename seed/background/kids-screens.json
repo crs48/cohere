@@ -1,0 +1,514 @@
+{
+  "kids-screens-1": {
+    "about": "A teacher can ask for phones to stay in bags during class. A school can go further and keep them in lockers or sealed pouches until the last bell, including at lunch.",
+    "origin": "In England, guidance on phones in schools gained legal force in June 2026.[2] Schools were told to follow it from September, keeping phones out of use even during breaks.[2] Lockers are one option.[2]",
+    "agree": "A phone in a bag is still a temptation. If everyone puts theirs away, teachers can spend less time policing desks and kids can talk at lunch without worrying about being filmed.",
+    "disagree": "A child may need to check a medical device or a change of plans at home. Collecting every phone takes time and gives kids no practice in knowing when to put one away.",
+    "facts": "A 2025 comparison of English schools found about 40 minutes less phone use at school under tighter rules, with no clear difference in total daily use or mental health.[1][5] Most of the stricter schools let pupils keep phones switched off in bags.[1] That leaves the effect of locking them up less certain.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Why school phone bans fail to make a dent in teen screen time",
+        "url": "https://studyfinds.com/school-phone-bans-screen-time/",
+        "from": "StudyFinds",
+        "date": "2025-02-06"
+      },
+      {
+        "kind": "law",
+        "title": "Mobile phones in schools",
+        "url": "https://www.gov.uk/government/publications/mobile-phones-in-schools/mobile-phones-in-schools",
+        "from": "Department for Education",
+        "date": "2026-06-29"
+      },
+      {
+        "kind": "wiki",
+        "title": "Mobile phone use in schools",
+        "url": "https://en.wikipedia.org/wiki/Mobile_phone_use_in_schools",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Phones will be banned in schools in England under a new law | BBC Politics Live",
+        "url": "https://www.youtube.com/watch?v=7frfMMSq3nA",
+        "from": "BBC Politics",
+        "date": "2026-04-21"
+      },
+      {
+        "kind": "read",
+        "title": "School bans alone not enough to tackle negative impacts of phone and social media use",
+        "url": "https://www.birmingham.ac.uk/news/2025/school-bans-alone-not-enough-to-tackle-negative-impacts-of-phone-and-social-media-use",
+        "from": "University of Birmingham",
+        "date": "2025-02-05"
+      }
+    ]
+  },
+  "kids-screens-2": {
+    "about": "A child can hear the same story while watching a picture move or while sitting with someone who turns the pages. Learning a new word and learning to read it are different achievements.",
+    "origin": "In 1974, educator Gerald Lesser published a book about how the makers of Sesame Street built lessons into a television show for children.[3]",
+    "agree": "Watch a seed split and send up a shoot and you know what sprouting means. Movement, sound and repetition can make a single word clear even to a child who cannot read yet.",
+    "disagree": "With a book a child can linger, point to a detail and ask a question. An adult reading aloud can tell when a child is lost and try a different explanation.",
+    "facts": "In a 2016 experiment, 39 children ages 4 to 6 understood stories better with moving pictures than with still ones.[2] A 2023 review of 63 studies found that children could learn words from screens, with stronger results in experiments with electronic books than with TV or video.[1] Neither finding settles which stories teach the most.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Screen media exposure and young children’s vocabulary learning and development: A meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37042116/",
+        "from": "Child Development",
+        "date": "2023-04-12"
+      },
+      {
+        "kind": "study",
+        "title": "Benefits of Motion in Animated Storybooks for Children’s Visual Attention and Story Comprehension. An Eye-Tracking Study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27790183/",
+        "from": "Frontiers in Psychology",
+        "date": "2016-10-13"
+      },
+      {
+        "kind": "wiki",
+        "title": "Children and Television: Lessons from Sesame Street",
+        "url": "https://en.wikipedia.org/wiki/Children_and_Television%3A_Lessons_from_Sesame_Street",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Big Bird Celebrates Big Day with ‘Sesame Street’ Anniversary",
+        "url": "https://www.youtube.com/watch?v=0Coxg-Rc7jA",
+        "from": "PBS NewsHour",
+        "date": "2014-11-13"
+      }
+    ]
+  },
+  "kids-screens-3": {
+    "about": "A limit might be a daily timer or a rule the whole family follows, like leaving phones outside the bedroom. Adults may need a screen for work long after a child has finished homework.",
+    "origin": "In 2023, Pew asked US teenagers and their parents about their own phone use.[2] More parents than teens felt they spent too much time on their phones, 47% compared with 38%.[2]",
+    "agree": "A late night spent scrolling costs an adult sleep too. It is also much easier to explain a family rule about putting phones down at dinner when everyone at the table follows it.",
+    "disagree": "An adult taking a night class and a child watching clips have different needs. Adults can judge whether a screen is getting in the way by looking at their sleep, work and relationships.",
+    "facts": "A 2025 trial assigned some of 111 students, whose average age was about 23, to keep smartphone use to two hours a day for three weeks.[1] Sleep and stress improved compared with the other group, but phone use soon climbed back toward its starting level.[1] The trial did not compare adults with children.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Smartphone screen time reduction improves mental health: a randomized controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39985031/",
+        "from": "BMC Medicine",
+        "date": "2025-02-21"
+      },
+      {
+        "kind": "data",
+        "title": "How Teens and Parents Approach Screen Time",
+        "url": "https://www.pewresearch.org/internet/2024/03/11/how-teens-and-parents-approach-screen-time/",
+        "from": "Pew Research Center",
+        "date": "2024-03-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Problematic smartphone use",
+        "url": "https://en.wikipedia.org/wiki/Problematic_smartphone_use",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Building Healthy Digital Habits: Family Screen Time",
+        "url": "https://www.youtube.com/watch?v=PfND-QvJNuY",
+        "from": "American Academy of Pediatrics",
+        "date": "2024-04-01"
+      }
+    ]
+  },
+  "kids-screens-4": {
+    "about": "A phone that calls home and a smartphone that brings games, videos and group chats into a child’s pocket can both solve the problem of a missed bus.",
+    "origin": "A 2025 US survey by Pew found a sharp change in smartphone ownership with age.[1] About three in ten parents of children aged 8 to 10 said their child had a smartphone, rising to six in ten at 11 or 12.[1]",
+    "agree": "Being able to call home can give a child the freedom to walk to a friend’s house. This is a good age to learn how to handle a phone while a parent is still close by.",
+    "disagree": "Being able to look after a house key is different from knowing what to do about a hurtful message or a stranger asking for a photo. A shared phone can cover occasional calls.",
+    "facts": "A 2026 study of 10,588 children found that those who got a smartphone earlier were more likely to get too little sleep at age 12.[2] It could not tell whether the phone caused the difference.[2] It studied smartphones, so it tells us less about a device used just for calls.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "1. How parents describe their kids’ tech use",
+        "url": "https://www.pewresearch.org/internet/2025/10/08/how-parents-describe-their-kids-tech-use/",
+        "from": "Pew Research Center",
+        "date": "2025-10-08"
+      },
+      {
+        "kind": "study",
+        "title": "Smartphone Ownership, Age of Smartphone Acquisition, and Health Outcomes in Early Adolescence",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41324306/",
+        "from": "Pediatrics",
+        "date": "2026-01-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Smartphone",
+        "url": "https://en.wikipedia.org/wiki/Smartphone",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "kids-screens-5": {
+    "about": "An age rule can put the duty on an app to check who opens an account. It can leave a younger person free to watch a public video without signing in.",
+    "origin": "Australia began requiring certain services to take reasonable steps to keep children under 16 from holding accounts in December 2025.[2] The penalties fall on the services, not families.[2]",
+    "agree": "When everyone else in class is on an app, a family that holds out risks leaving a child out of the group. A common starting age gives children a chance to grow up together offline.",
+    "disagree": "Young people who feel alone at school can find friends and support online. A ban cuts them off too and may mean that everybody, adults included, has to prove their age.",
+    "facts": "Australia’s eSafety Commissioner reported that the share of under-16s with accounts fell from 52% to 42% in the first three months.[1] Use with or without an account fell less, from 86% to 82%.[1] In December 2026 the UK announced age checks to bar under-16s from covered services starting in May 2027.[4]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Early insights from eSafety’s comprehensive evaluation project",
+        "url": "https://www.esafety.gov.au/newsroom/media-releases/early-insights-from-esafetys-comprehensive-evaluation-project",
+        "from": "eSafety Commissioner",
+        "date": "2026-07-31"
+      },
+      {
+        "kind": "law",
+        "title": "Social media age restrictions",
+        "url": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions",
+        "from": "eSafety Commissioner"
+      },
+      {
+        "kind": "read",
+        "title": "Is it a good idea to ban children and teenagers from social media?",
+        "url": "https://www.unicef.org/lac/en/crianza/seguridad-proteccion/prohibicion-redes-sociales-ninos-adolescentes-ideas-alternativas",
+        "from": "UNICEF"
+      },
+      {
+        "kind": "law",
+        "title": "Childhood first: Government raises social media age to 16 from May 2027",
+        "url": "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027",
+        "from": "UK Government",
+        "date": "2026-12-07"
+      },
+      {
+        "kind": "video",
+        "title": "Did Australia’s social media ban work? We asked the teens | BBC News",
+        "url": "https://www.youtube.com/watch?v=jS7M03FUMEk",
+        "from": "BBC News",
+        "date": "2026-12-07"
+      }
+    ]
+  },
+  "kids-screens-6": {
+    "about": "There is a difference between putting on a short show so you can finish cooking and reaching for a phone every time a child gets upset.",
+    "origin": "In a 2025 Pew report on US families, a working parent described turning on the TV to get a little breathing room in winter when the children could hardly play outside.[3]",
+    "agree": "A tired parent may need to sit down, make a call or get hot food safely onto plates. A familiar show can buy enough time to come back to a child with patience.",
+    "disagree": "A small break is easy to turn into a habit. Playing nearby with bowls or blocks gives a child a chance to learn to be busy without needing a show to get started.",
+    "facts": "Michigan Medicine reported in 2022 that children aged 3 to 5 who often got a device to calm down tended to have more trouble handling strong feelings.[1] The link was especially clear in boys.[1] The study looked at frequent soothing, so it tells us little about an occasional show for a younger toddler.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Frequently using digital devices to soothe young children may backfire",
+        "url": "https://www.michiganmedicine.org/health-lab/frequently-using-digital-devices-soothe-young-children-may-backfire",
+        "from": "Michigan Medicine",
+        "date": "2022-12-12"
+      },
+      {
+        "kind": "read",
+        "title": "Kids & Screen Time: 5 C’s Questions for Toddlers & Preschoolers",
+        "url": "https://www.healthychildren.org/English/family-life/Media/Pages/kids-and-screen-time-5-cs-questions-for-toddlers-and-preschoolers.aspx",
+        "from": "American Academy of Pediatrics",
+        "date": "2024-04-30"
+      },
+      {
+        "kind": "data",
+        "title": "How Parents Manage Screen Time for Kids",
+        "url": "https://www.pewresearch.org/internet/2025/10/08/how-parents-manage-screen-time-for-kids/",
+        "from": "Pew Research Center",
+        "date": "2025-10-08"
+      },
+      {
+        "kind": "read",
+        "title": "Discussing Screen Time with Parents of Infants and Toddlers: Guidance for Clinicians",
+        "url": "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/discussing-screen-time-with-parents/",
+        "from": "American Academy of Pediatrics",
+        "date": "2026-10-08"
+      }
+    ]
+  },
+  "kids-screens-7": {
+    "about": "A family might make a game after dinner depend on the dishes being done. That turns something a child enjoys into a reward for work the household needs.",
+    "origin": "The familiar chore chart lets children check off jobs around the house.[3] In 2024, the American Academy of Pediatrics suggested praise and possible rewards such as stickers or an allowance for finished chores.[2]",
+    "agree": "It is hard to stop in the middle of a game to take out the trash. A clear order lets kids get the job done on their own schedule and enjoy the game without interruptions.",
+    "disagree": "Everyone needs to help because everyone lives here. Paying for each job with screen time can make a child see ordinary kindness as a bargain and the screen as the best prize in the house.",
+    "facts": "In a 2024 report from the University of California, San Francisco, young teens whose parents used screens as a reward or punishment spent more time on them.[1] The study grouped rewards and punishments together.[1] It does not tell us whether a rule about chores gets more dishes washed.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Great News, Parents: You Do Have Power Over Your Tweens’ Screen Use",
+        "url": "https://wwwdev.ucsf.edu/news/2024/06/427786/parents-have-power-over-tweens-screen-use",
+        "from": "UC San Francisco",
+        "date": "2024-06-05"
+      },
+      {
+        "kind": "read",
+        "title": "Age-Appropriate Chores for Children",
+        "url": "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Chores-and-Responsibility.aspx",
+        "from": "American Academy of Pediatrics",
+        "date": "2024-02-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Chore chart",
+        "url": "https://en.wikipedia.org/wiki/Chore_chart",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Screen Time: The Family Media Plan You NEED! | AAP",
+        "url": "https://www.youtube.com/watch?v=WFfwStEOo-Y",
+        "from": "American Academy of Pediatrics",
+        "date": "2022-11-17"
+      }
+    ]
+  },
+  "kids-screens-8": {
+    "about": "The same connection can bring a library into a child’s room and let a playground quarrel follow them home. The difference can depend on what else the child can reach nearby.",
+    "origin": "School closures during the COVID-19 pandemic affected as many as 1.6 billion children worldwide.[2] In 2020, UNICEF and the International Telecommunication Union looked at who could get online from home.[2]",
+    "agree": "A curious child can learn a language, see a distant museum or find someone who shares a rare interest. That matters most where there is no local teacher, library or club to turn to.",
+    "disagree": "Growing up used to leave more room to make a mistake in private. A joke that falls flat at lunch can live online for years, long after a child has grown out of it.",
+    "facts": "UNICEF reported in 2025 that children who regularly used social media were up to twice as likely to know how to change privacy settings.[1] Across 21 countries it also found a strong link between online bullying and worse mental health.[1] It found no clear evidence that time on screens by itself caused mental harm.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Childhood in a Digital World",
+        "url": "https://www.unicef.org/innocenti/reports/childhood-digital-world",
+        "from": "UNICEF Innocenti",
+        "date": "2025-06"
+      },
+      {
+        "kind": "data",
+        "title": "How many children and young people have internet access at home?",
+        "url": "https://www.unicef.org/reports/how-many-children-and-young-people-have-internet-access-home-2020",
+        "from": "UNICEF and ITU",
+        "date": "2020-12"
+      },
+      {
+        "kind": "wiki",
+        "title": "Digital divide",
+        "url": "https://en.wikipedia.org/wiki/Digital_divide",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Teens, Social Media and Mental Health",
+        "url": "https://www.pewresearch.org/internet/2025/04/22/teens-social-media-and-mental-health/",
+        "from": "Pew Research Center",
+        "date": "2025-04-22"
+      }
+    ]
+  },
+  "kids-screens-9": {
+    "about": "An app can make it easy to come back because you enjoy it. The harder question is where to draw a line when someone wants to stop and the design makes that difficult.",
+    "origin": "In 2026, the American Academy of Pediatrics warned that designing apps to keep children engaged for longer could crowd out sleep and exercise.[2]",
+    "agree": "A company can test thousands of small changes to see which make people stay. Using that advantage to wear down someone’s efforts to leave takes away a choice they meant to make.",
+    "disagree": "A reminder to practice a language or keep up with friends can build a habit someone really wants. A rule against designing for repeated use could take away what makes a good app work.",
+    "facts": "In December 2026, the European Commission fined TikTok €1.91 billion under the Digital Services Act.[1] It found that features including short videos, automatic playback, endless scrolling and feeds tailored to each user worked together to make stopping unusually hard.[1]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Commission fines TikTok €1.91 billion for breaching the Digital Services Act",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act",
+        "from": "European Commission",
+        "date": "2026-12-17"
+      },
+      {
+        "kind": "study",
+        "title": "Digital Ecosystems, Children, and Adolescents: Policy Statement",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41556917/",
+        "from": "American Academy of Pediatrics",
+        "date": "2026-02-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Problematic social media use",
+        "url": "https://en.wikipedia.org/wiki/Problematic_social_media_use",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "EU cracks down on TikTok’s addictive features with record fine | DW News",
+        "url": "https://www.youtube.com/watch?v=dtjXhhtG6Fo",
+        "from": "DW News",
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "kids-screens-10": {
+    "about": "Autoplay starts the next video for you. Infinite scrolling loads more posts as you near the bottom. Turning either off puts back a point where you have to choose to go on.",
+    "origin": "In December 2026 the UK government said it planned rules to switch off autoplay by default for social media users aged 16 and 17.[4] A default is the setting you get before you choose one.",
+    "agree": "It can be easier to decide once that you want a break between episodes than to beat a countdown every time. A switch you can find in seconds puts that decision in your hands.",
+    "disagree": "For a person who finds it hard to tap or swipe, a continuous feed may be the main attraction. A single pause for the whole device could be simpler than settings in every app.",
+    "facts": "A US experiment shared in 2024 compared 76 Netflix users with autoplay on or off.[1] Both groups watched more than before, but the increase was 21 minutes a day smaller with autoplay off.[1] The researchers estimated that switching it off also shortened each viewing session by about 18 minutes.[1] The viewers disagreed about whether the convenience was worth it.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "An Experimental Study Of Netflix Use and the Effects of Autoplay on Watching Behaviors",
+        "url": "https://arxiv.org/html/2412.16040v1",
+        "from": "Brennan Schaffner and colleagues",
+        "date": "2024-12-20"
+      },
+      {
+        "kind": "law",
+        "title": "Commission fines TikTok €1.91 billion for breaching the Digital Services Act",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act",
+        "from": "European Commission",
+        "date": "2026-12-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "Infinite scrolling",
+        "url": "https://en.wikipedia.org/wiki/Infinite_scrolling",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Childhood first: Government raises social media age to 16 from May 2027",
+        "url": "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027",
+        "from": "UK Government",
+        "date": "2026-12-07"
+      }
+    ]
+  },
+  "kids-screens-11": {
+    "about": "A parent working a late shift and one with a safe playground next door have different ways to fill the hour before dinner. Both may hear the same advice about screens.",
+    "origin": "In 2026, the American Academy of Pediatrics advised clinicians to ask parents of young children about screens without passing judgment and to acknowledge the pressures families face.[2]",
+    "agree": "A cheap after-school club, a neighbor who can help or a device that is easy to set up can change a family’s evening. Feeling ashamed is more likely to make a parent hide a problem.",
+    "disagree": "Some families already have good options and still let a screen take over every evening. A friend or teacher willing to say plainly that a child needs more attention can do real good.",
+    "facts": "In 2025, Pew asked US parents of children aged 12 or younger how they managed screen time.[1] Of those parents, 58% said they were doing the best they could and 42% saw room to do better.[1] A third felt at least some judgment from others, while most felt little or none.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "How Parents Manage Screen Time for Kids",
+        "url": "https://www.pewresearch.org/internet/2025/10/08/how-parents-manage-screen-time-for-kids/",
+        "from": "Pew Research Center",
+        "date": "2025-10-08"
+      },
+      {
+        "kind": "read",
+        "title": "Discussing Screen Time with Parents of Infants and Toddlers: Guidance for Clinicians",
+        "url": "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/discussing-screen-time-with-parents/",
+        "from": "American Academy of Pediatrics",
+        "date": "2026-10-08"
+      },
+      {
+        "kind": "data",
+        "title": "2. How parents approach their kids’ screen time",
+        "url": "https://www.pewresearch.org/internet/2025/10/08/how-parents-approach-their-kids-screen-time/",
+        "from": "Pew Research Center",
+        "date": "2025-10-08"
+      },
+      {
+        "kind": "video",
+        "title": "Building Healthy Digital Habits: Family Screen Time",
+        "url": "https://www.youtube.com/watch?v=PfND-QvJNuY",
+        "from": "American Academy of Pediatrics",
+        "date": "2024-04-01"
+      }
+    ]
+  },
+  "kids-screens-12": {
+    "about": "A phone can add up short visits to an app across the day. Reading a map, listening to a lesson and watching clips might all count as time in an app, even when your attention is elsewhere.",
+    "origin": "In 2018 Apple announced Screen Time for iPhones and iPads.[2] Its reports showed the time spent in each app, the number of notifications and how often someone picked up the device.[2]",
+    "agree": "A few minutes at a time can add up to a whole evening without my noticing. Seeing a total lets me decide whether the app gave me anything worth that much time.",
+    "disagree": "A detailed record of which apps I used and for how long could tell somebody sharing my phone a lot about my private life. I should be able to choose to keep no record.",
+    "facts": "A 2021 review compared estimates people gave of their digital media use with records from devices.[1] The two measures were only moderately related, and people rarely got the amount right.[1] An accurate count can tell you how long the app was open. It cannot say whether you regret the time.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "A systematic review and meta-analysis of discrepancies between logged and self-reported digital media use",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34002052/",
+        "from": "Nature Human Behaviour",
+        "date": "2021-05-17"
+      },
+      {
+        "kind": "read",
+        "title": "iOS 12 introduces new features to reduce interruptions and manage Screen Time",
+        "url": "https://www.apple.com/newsroom/2018/06/ios-12-introduces-new-features-to-reduce-interruptions-and-manage-screen-time/",
+        "from": "Apple",
+        "date": "2018-06-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "iOS 12",
+        "url": "https://en.wikipedia.org/wiki/IOS_12",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "kids-screens-13": {
+    "about": "Adults trying to protect children have to tell apart two kinds of worry. One is about an unfamiliar pastime. The other is about harm that would matter whatever a child was doing.",
+    "origin": "In 1954 a US Senate panel held hearings in New York on crime and horror comics.[2] It wanted to know whether reading them might lead young people to break the law.[2]",
+    "agree": "The hours a child spends drawing on a tablet look like the hours another spends watching ads if all you count is time. Fear of the device makes us miss what a child is learning.",
+    "disagree": "A comic book comes to an end. A phone can follow a child into bed, fetch new material all night and let classmates pile on in public. Those differences deserve a fresh look.",
+    "facts": "In 2025, UNICEF found no clear evidence that screen time itself directly harmed children’s mental health.[1] It did find that online bullying consistently went with more anxiety across 21 countries.[1] In 2026, US pediatricians warned about designs that keep children watching long enough to lose sleep or miss exercise.[4]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Childhood in a Digital World",
+        "url": "https://www.unicef.org/innocenti/reports/childhood-digital-world",
+        "from": "UNICEF Innocenti",
+        "date": "2025-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "United States Senate Subcommittee on Juvenile Delinquency",
+        "url": "https://en.wikipedia.org/wiki/United_States_Senate_Subcommittee_on_Juvenile_Delinquency",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Frequently using digital devices to soothe young children may backfire",
+        "url": "https://www.michiganmedicine.org/health-lab/frequently-using-digital-devices-soothe-young-children-may-backfire",
+        "from": "Michigan Medicine",
+        "date": "2022-12-12"
+      },
+      {
+        "kind": "study",
+        "title": "Digital Ecosystems, Children, and Adolescents: Policy Statement",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41556917/",
+        "from": "American Academy of Pediatrics",
+        "date": "2026-02-01"
+      }
+    ]
+  },
+  "kids-screens-14": {
+    "about": "Governments can set an age for opening an account or tell companies to change how an app works. Neither approach requires officials to set a bedtime or count everyone’s minutes.",
+    "origin": "Australia’s 2025 rule for under-16s put responsibility for keeping children from holding accounts on certain services on the companies running them.[5] Children and their parents face no penalty under that rule.[5]",
+    "agree": "I know whether an evening on a screen means catching up with my family or putting off work. Giving officials a say in my habits risks letting them decide what counts as a good use of my time.",
+    "disagree": "A family cannot change the design of a service used by millions. Governments can make companies remove tricks that keep people watching and still leave everyone free to choose a show.",
+    "facts": "In 2026, Pew found 56% of US adults supported banning social media for children under 16, 21% opposed it and 23% were unsure.[1] A different kind of intervention came in December 2026 when the European Commission fined TikTok over features it found encouraged compulsive use.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Majority of Americans support banning social media for kids under 16",
+        "url": "https://www.pewresearch.org/short-reads/2026/07/01/majority-of-americans-support-banning-social-media-for-kids-under-16/",
+        "from": "Pew Research Center",
+        "date": "2026-07-01"
+      },
+      {
+        "kind": "law",
+        "title": "Commission fines TikTok €1.91 billion for breaching the Digital Services Act",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act",
+        "from": "European Commission",
+        "date": "2026-12-17"
+      },
+      {
+        "kind": "study",
+        "title": "Digital Ecosystems, Children, and Adolescents: Policy Statement",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41556917/",
+        "from": "American Academy of Pediatrics",
+        "date": "2026-02-01"
+      },
+      {
+        "kind": "video",
+        "title": "How to talk to your teen about social media bans | UNICEF",
+        "url": "https://www.youtube.com/watch?v=xhP05EQ46dc",
+        "from": "UNICEF",
+        "date": "2026-04-02"
+      },
+      {
+        "kind": "law",
+        "title": "Social media age restrictions",
+        "url": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions",
+        "from": "eSafety Commissioner"
+      }
+    ]
+  }
+}

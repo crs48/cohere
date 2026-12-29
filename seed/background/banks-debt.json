@@ -1,0 +1,346 @@
+{
+  "banks-debt-1": {
+    "about": "A government can keep a bank alive or let it close and make sure its customers still get their money. Even then, someone has to cover any shortfall.",
+    "origin": "In March 2023 US officials promised all depositors at Silicon Valley Bank and Signature Bank their money back.[1] The promise left shareholders out.[1]",
+    "agree": "If a bank can keep the winnings and pass the losses to taxpayers, taking big risks makes sense. Make owners and lenders bear the cost and they will watch more closely.",
+    "disagree": "If one failure starts a rush to pull money out of other banks, even sound ones could close. Paying to stop that panic may cost taxpayers less than a deep recession.",
+    "facts": "A 2023 Federal Reserve review found Silicon Valley Bank had failed its own tests of whether it could meet a rush for cash.[2] That November the US deposit insurer approved a special charge on banks to cover the cost of protecting uninsured deposits at both failed banks.[4]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Joint Statement by the Department of the Treasury, Federal Reserve, and FDIC",
+        "url": "https://home.treasury.gov/news/press-releases/jy1337",
+        "from": "US Treasury",
+        "date": "2023-03-12"
+      },
+      {
+        "kind": "law",
+        "title": "Review of the Federal Reserve’s Supervision and Regulation of Silicon Valley Bank",
+        "url": "https://www.federalreserve.gov/publications/2023-April-SVB-Key-Takeaways.htm",
+        "from": "Federal Reserve",
+        "date": "2023-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Collapse of Silicon Valley Bank",
+        "url": "https://en.wikipedia.org/wiki/Collapse_of_Silicon_Valley_Bank",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Final Rule on Special Assessment Pursuant to Systemic Risk Determination",
+        "url": "https://www.fdic.gov/news/fact-sheets/special-assessment-final-rule-11-07-23.pdf",
+        "from": "FDIC",
+        "date": "2023-11-16"
+      }
+    ]
+  },
+  "banks-debt-2": {
+    "about": "A bank deciding whether to lend to a small shop has customers on both sides of the counter. People who keep savings there need it to be careful with their money.",
+    "origin": "The US Community Reinvestment Act of 1977 encouraged banks to meet the borrowing needs of their whole community, including neighborhoods with lower incomes.[3]",
+    "agree": "A bank should make it easy to get paid, put money aside and borrow for a good idea. If the smallest accounts come with the stiffest fees, it has lost sight of its job.",
+    "disagree": "Expecting banks to serve every customer on the customer’s terms puts other people’s savings at risk. Sometimes turning down a loan is a service to both sides.",
+    "facts": "In the US deposit insurer’s 2023 survey, 4.2% of households lacked a bank account and 95.8% had one.[1] Among those without one, 23.3% said the main reason was having too little to meet minimum balances.[1] Another 15.7% named distrust of banks.[1] In developing economies, 40% of adults saved in a financial account in 2024, according to the World Bank.[4]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "2023 FDIC National Survey of Unbanked and Underbanked Households",
+        "url": "https://www.fdic.gov/household-survey/2023-fdic-national-survey-unbanked-and-underbanked-households-executive-summary",
+        "from": "FDIC",
+        "date": "2024-11"
+      },
+      {
+        "kind": "video",
+        "title": "Can AI uplift entrepreneurs that traditional banks reject?",
+        "url": "https://www.ted.com/talks/mercedes_bidart_can_ai_uplift_entrepreneurs_that_traditional_banks_reject",
+        "from": "Mercedes Bidart",
+        "date": "2025-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Community Reinvestment Act",
+        "url": "https://en.wikipedia.org/wiki/Community_Reinvestment_Act",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Mobile-Phone Technology Powers Saving Surge in Developing Economies",
+        "url": "https://www.worldbank.org/en/news/press-release/2025/07/16/mobile-phone-technology-powers-saving-surge-in-developing-economies",
+        "from": "World Bank",
+        "date": "2025-07-16"
+      }
+    ]
+  },
+  "banks-debt-3": {
+    "about": "A fund can borrow from a bank, pool the money with investors’ cash and lend it to businesses. A loan that goes bad can hurt the bank even if it never met the business.",
+    "origin": "Lending outside ordinary banks helped fuel the US mortgage crisis of 2007 and 2008.[3] People call this part of finance “shadow banking”.[3]",
+    "agree": "If a risky loan draws less attention outside a bank, that is where the riskiest loans will go. Watch the loan wherever it lands and trouble is harder to hide.",
+    "disagree": "A fund whose investors agree to wait years for their money can ride out losses that would sink a bank facing withdrawals tomorrow. Put the closest watch where a run can start.",
+    "facts": "In 2026 the Financial Stability Board reported that private lenders can tailor loans to companies but their borrowers tend to carry more debt than comparable borrowers in public markets.[1] It found about $220 billion in bank credit lines to private loan funds in the data its members could collect.[1] That includes money the funds had yet to borrow.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "FSB warns on private credit vulnerabilities",
+        "url": "https://www.fsb.org/2026/05/fsb-warns-on-private-credit-vulnerabilities/",
+        "from": "Financial Stability Board",
+        "date": "2026-05-06"
+      },
+      {
+        "kind": "news",
+        "title": "Two regional Fed banks to launch pilot survey of private credit market",
+        "url": "https://www.reuters.com/world/two-regional-fed-banks-launch-pilot-survey-private-credit-market-2026-08-05/",
+        "from": "Reuters",
+        "date": "2026-08-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Shadow banking system",
+        "url": "https://en.wikipedia.org/wiki/Shadow_banking_system",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "The Fed adds private credit to its US financial accounts",
+        "url": "https://bsky.app/profile/fedresearch.federalreserve.gov/post/3mxyva36pv227",
+        "from": "FedResearch on Bluesky",
+        "date": "2026-10-16"
+      }
+    ]
+  },
+  "banks-debt-4": {
+    "about": "Cash in a savings account and shares in a retirement account may both be someone’s life savings. There is a difference between getting missing shares back and getting back the price you paid.",
+    "origin": "After US financial markets nearly collapsed in 1970, Congress helped set up a fund to recover missing money and shares for customers of failed brokerage firms.[3]",
+    "agree": "A nurse about to retire cannot wait out a long slump the way a young investor can. A floor under modest retirement savings could keep a lifetime of work from ending in poverty.",
+    "disagree": "A guarantee gives people a reason to chase the biggest gamble. It asks workers with no shares at all to cover losses for people who keep every cent when prices rise.",
+    "facts": "US deposit insurance normally covers up to $250,000 per person at each insured bank for each type of account ownership.[2] If a brokerage in the US investor protection program fails, the program can cover up to $500,000 of missing assets, including up to $250,000 in cash.[1] It pays nothing for a fall in share prices.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "What SIPC Protects",
+        "url": "https://www.sipc.org/for-investors/what-sipc-protects",
+        "from": "SIPC"
+      },
+      {
+        "kind": "read",
+        "title": "Deposit Insurance At A Glance",
+        "url": "https://www.fdic.gov/deposit-insurance/deposit-insurance-glance-brochure-english.pdf",
+        "from": "FDIC"
+      },
+      {
+        "kind": "wiki",
+        "title": "Securities Investor Protection Corporation",
+        "url": "https://en.wikipedia.org/wiki/Securities_Investor_Protection_Corporation",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "banks-debt-5": {
+    "about": "Borrowing for a school building spreads the bill across the years children use it. Paying a teacher can also help children for life, even though the salary goes in the yearly running costs.",
+    "origin": "In his 1997 budget, Britain’s Gordon Brown set out a “golden rule”.[3] Over the ups and downs of the economy, the government would borrow only to invest.[3]",
+    "agree": "If future taxpayers will pay interest on a loan, they should get something in return. That test makes it harder to win an election by offering treats and hiding the bill.",
+    "disagree": "A government may need to borrow to pay pensions during a slump. Helping people through a hard winter is worth doing even if their grandchildren never get anything out of it.",
+    "facts": "Britain’s 2026 rule requires a forecast showing that revenue will cover everyday spending by the third year.[2] In 2026 the Institute for Fiscal Studies pointed out that an investment can leave little behind, while some ordinary spending has lasting benefits.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "From fiscal rules to fiscal traffic lights: rethinking the UK fiscal framework",
+        "url": "https://ifs.org.uk/publications/fiscal-rules-fiscal-traffic-lights-rethinking-uk-fiscal-framework",
+        "from": "Institute for Fiscal Studies",
+        "date": "2026-02-19"
+      },
+      {
+        "kind": "law",
+        "title": "Government Response to the 2026 Fiscal Risks and Sustainability Report",
+        "url": "https://www.gov.uk/government/publications/government-response-to-the-2026-fiscal-risks-and-sustainability-report/government-response-to-the-2026-fiscal-risks-and-sustainability-report",
+        "from": "HM Treasury",
+        "date": "2026-12-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "Golden Rule (fiscal policy)",
+        "url": "https://en.wikipedia.org/wiki/Golden_Rule_(fiscal_policy)",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "banks-debt-6": {
+    "about": "Borrowing less means adding less to the bills a government has to pay later. A town whose bus service gets cut to make the savings feels the cost right away.",
+    "origin": "In 2010 Britain’s new coalition government took up a policy called austerity.[3] It made the case for spending cuts and tax rises as a way to narrow the gap between spending and income.[3]",
+    "agree": "Interest payments take money away from patients and schools year after year. Trim spending while there is still a choice about what to cut.",
+    "disagree": "A bus route that gets people to work helps pay for itself in taxes. Cutting services in a slump can cost jobs and leave the government with less income too.",
+    "facts": "The International Monetary Fund put world public debt at just under 94% of a year’s world output in 2025.[1] Its 2010 study of efforts to shrink budget gaps found a short-term cost.[4] Cuts and tax rises worth 1% of annual output typically reduced output by about 0.5% within two years.[4]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Fiscal Policy under Pressure: High Debt, Rising Risks",
+        "url": "https://www.imf.org/en/publications/fm/issues/2026/04/15/fiscal-monitor-april-2026",
+        "from": "International Monetary Fund",
+        "date": "2026-04-15"
+      },
+      {
+        "kind": "video",
+        "title": "The big myth of government deficits",
+        "url": "https://www.ted.com/talks/stephanie_kelton_the_big_myth_of_government_deficits",
+        "from": "Stephanie Kelton",
+        "date": "2021-08"
+      },
+      {
+        "kind": "wiki",
+        "title": "United Kingdom government austerity programme",
+        "url": "https://en.wikipedia.org/wiki/United_Kingdom_government_austerity_programme",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "World Economic Outlook (WEO) Recovery, Risk, and Rebalancing (October 2010)",
+        "url": "https://www.imf.org/-/media/websites/imf/imported-full-text-pdf/external/pubs/ft/weo/2010/02/pdf/_text.pdf",
+        "from": "International Monetary Fund",
+        "date": "2010-10"
+      }
+    ]
+  },
+  "banks-debt-7": {
+    "about": "A government can sell a green bond. Buyers lend money and collect interest. The government promises to put the money toward projects such as wind farms.",
+    "origin": "In 2007 the European Investment Bank issued a Climate Awareness Bond to fund renewable power and projects that use energy more efficiently.[3]",
+    "agree": "A wind farm costs a lot to build but needs no fuel. Borrowing lets people start saving on fuel sooner and share the cost with the people who will use the power for years.",
+    "disagree": "If the power will earn enough to pay the loan back, a private builder could borrow the money. Taxpayers should have a good reason to take the risk of a costly delay.",
+    "facts": "Britain’s October 2026 green financing report lists £58 million in total for a fund that supported factories that supply offshore wind farms.[1] A 2024 study of US companies and local governments found most green bond money replaced debt or backed work already underway or familiar to the borrower.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "UK Green Financing Allocation and Impact Report – October 2026",
+        "url": "https://www.dmo.gov.uk/media/qw2gxo1z/pr151026_2.pdf",
+        "from": "HM Treasury",
+        "date": "2026-10"
+      },
+      {
+        "kind": "study",
+        "title": "Green Bonds: New Label, Same Projects",
+        "url": "https://www.nber.org/papers/w32960",
+        "from": "National Bureau of Economic Research",
+        "date": "2024-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Green bond",
+        "url": "https://en.wikipedia.org/wiki/Green_bond",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The World’s First Green Bond",
+        "url": "https://www.youtube.com/watch?v=i3gIJrABLSc",
+        "from": "World Bank Treasury",
+        "date": "2018-11-27"
+      }
+    ]
+  },
+  "banks-debt-8": {
+    "about": "A central bank can raise the cost of borrowing to slow price rises. A government can set the goal for prices while leaving the bank to decide how to reach it.",
+    "origin": "In 1997 Britain gave the Bank of England the freedom to run its own policy for keeping price rises in check.[3]",
+    "agree": "A politician facing an election has a reason to keep loans cheap and leave someone else to deal with rising prices. An independent bank can take the longer view.",
+    "disagree": "A rate hike can cost a family its home or a worker a job. The people who make such a choice should have to answer to the voters who live with it.",
+    "facts": "In a 2024 speech the International Monetary Fund’s Tobias Adrian pointed to a link between more independent central banks and lower inflation.[1] In Britain the Treasury still set the inflation target in 2026.[2] The Bank of England said inflation had run well above it for much of the previous five years.[2]",
+    "links": [
+      {
+        "kind": "opinion",
+        "title": "Central Bank Independence: Why It’s Needed and How to Protect It",
+        "url": "https://www.imf.org/en/news/articles/2024/06/17/sp061424-central-bank-independence",
+        "from": "Tobias Adrian",
+        "date": "2024-06-14"
+      },
+      {
+        "kind": "law",
+        "title": "Bank of England monetary policy independence at 30: still fit for purpose?",
+        "url": "https://www.bankofengland.co.uk/-/media/boe/files/paper/2026/boe-monetary-policy-independence-at-30-still-fit-for-purpose.pdf",
+        "from": "Bank of England",
+        "date": "2026-12-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "Central bank independence",
+        "url": "https://en.wikipedia.org/wiki/Central_bank_independence",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Why can’t governments print an unlimited amount of money?",
+        "url": "https://www.ted.com/talks/jonathan_smith_why_can_t_governments_print_an_unlimited_amount_of_money",
+        "from": "Jonathan Smith",
+        "date": "2021-07"
+      }
+    ]
+  },
+  "banks-debt-9": {
+    "about": "You can send bitcoin to a person abroad without either of you having a bank account. Whether it helps with rent or groceries depends on who accepts it and how easily you can turn it into local money.",
+    "origin": "In 2008 an author using the name Satoshi Nakamoto published the idea behind Bitcoin.[3] Computers on the network keep their own copies of the record of payments.[3]",
+    "agree": "If my bank blocks a transfer or stops opening its doors, I want a way to get money to my family that no single bank controls.",
+    "disagree": "The money I send for rent has to be worth enough when it arrives. I would also like someone to call if I send it to the wrong place.",
+    "facts": "A 2022 study of El Salvador used interviews and records from the government’s digital wallet, which let people use both dollars and bitcoin.[1] Use of bitcoin was low and fell over time.[1] In January 2025 lawmakers voted to make it optional for private businesses to accept bitcoin.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Are Cryptocurrencies Currencies? Bitcoin as Legal Tender in El Salvador",
+        "url": "https://www.nber.org/papers/w29968",
+        "from": "National Bureau of Economic Research",
+        "date": "2022-04"
+      },
+      {
+        "kind": "news",
+        "title": "Lawmakers in El Salvador rush new bitcoin reform after IMF deal",
+        "url": "https://www.reuters.com/world/americas/lawmakers-el-salvador-rush-new-bitcoin-reform-after-imf-deal-2025-01-30/",
+        "from": "Reuters",
+        "date": "2025-01-30"
+      },
+      {
+        "kind": "wiki",
+        "title": "Bitcoin",
+        "url": "https://en.wikipedia.org/wiki/Bitcoin",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How the blockchain is changing money and business",
+        "url": "https://www.ted.com/talks/don_tapscott_how_the_blockchain_is_changing_money_and_business",
+        "from": "Don Tapscott",
+        "date": "2016-06"
+      }
+    ]
+  },
+  "banks-debt-10": {
+    "about": "A stock market drop can end with paper losses. A financial crisis can stop a healthy business from borrowing enough to pay staff because lenders are unsure who can pay them back.",
+    "origin": "The US stock market crash of 1929 marked the start of the Great Depression for many observers.[3] Banks and businesses failed across the world.[3]",
+    "agree": "As memories of a crash fade, people start borrowing against rising prices again. When enough people count on selling at a profit, even a small surprise can start a race to sell.",
+    "disagree": "Crashes need a chain of failures. Banks can keep more money in reserve and authorities can supply cash before a panic spreads. We can learn to break that chain.",
+    "facts": "A working paper published by the International Monetary Fund counted 164 banking crises worldwide from 1970 to 2025, including borderline cases.[1] It credits stronger banks and quick government action with helping avert widespread banking crises during the pandemic.[1] In October 2026 the fund judged markets resilient but warned that risks remained high.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Systemic Banking Crises Database: 1970-2025",
+        "url": "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026094-source-pdf.pdf",
+        "from": "International Monetary Fund",
+        "date": "2026-05"
+      },
+      {
+        "kind": "study",
+        "title": "Resilience, Risk, and Transformation",
+        "url": "https://www.imf.org/en/publications/gfsr/issues/2026/10/13/global-financial-stability-report-october-2026/",
+        "from": "International Monetary Fund",
+        "date": "2026-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Great Depression",
+        "url": "https://en.wikipedia.org/wiki/Great_Depression",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How we can predict the next financial crisis",
+        "url": "https://www.ted.com/talks/didier_sornette_how_we_can_predict_the_next_financial_crisis",
+        "from": "Didier Sornette",
+        "date": "2013-06"
+      }
+    ]
+  }
+}
