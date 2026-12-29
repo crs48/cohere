@@ -372,7 +372,11 @@ function toThumb(here: HTMLElement, next: HTMLElement): number {
   const [then, now] = [here, next].map(buttonsAt)
   const { top, bottom } = inSight()
   const box = next.getBoundingClientRect()
-  const wanted = now! - (Math.abs(then! - thumb) < 1 ? thumb : then!)
+  const aim = Math.abs(then! - thumb) < 1 ? thumb : then!
+  // With buttons beside the words, leave room for a three-line row from the start. Otherwise the first
+  // question that wraps pushes the buttons out from under the pointer to keep the last result visible.
+  const room = Math.min(80, (bottom - top) / 2)
+  const wanted = now! - (isWide() ? Math.max(aim, top + room) : aim)
   // What came of the last one stays in view, however high up your thumb is, and the next one does not start above
   // the top of the screen. But where there is not room for everything, as with very large text, its answers come first.
   const distance = Math.max(0, box.bottom - bottom, Math.min(wanted, box.top - top, then! - top))
