@@ -391,6 +391,9 @@ let kept: Waiting | null = null
 // A page under an address that the site had before signs out there when it moves on. Until this has landed and is
 // sent, it stays, or the answer would be nobody's.
 holdsBack(() => kept !== null)
+// Before that, the answer waits where they are asked to sign in, and only this page knows of it. So it stays then as
+// well, also while they look for their handle somewhere else.
+holdsBack(() => asking.get()?.answer !== undefined)
 /** They have to see first where they are, in milliseconds. */
 const ARRIVED = 480
 /** If the question does not show up on this page within this time, it counts all the same. */

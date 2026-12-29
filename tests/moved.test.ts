@@ -3,7 +3,16 @@ import { test } from "node:test"
 import { tidyBody } from "../shared/ask.ts"
 import { HOME_HEADER, PROTOCOL, PROTOCOL_HEADER } from "../shared/protocol.ts"
 import { dropDraft, hasDraft, keepDraft, markSent, unmarkSent } from "../src/lib/asking.ts"
-import { createMove, forVisitors, hearNoMore, leaveFor, signOutHere, stillTheirs, wayOn } from "../src/lib/moved.ts"
+import {
+  createMove,
+  forVisitors,
+  hearNoMore,
+  leaveFor,
+  onceSeen,
+  signOutHere,
+  stillTheirs,
+  wayOn,
+} from "../src/lib/moved.ts"
 
 const OLD = { origin: "https://old.test", pathname: "/q/oceans-1", search: "?sort=new", hash: "#talk" }
 /** What the server answers, with where the site lives now if it says so. */
@@ -36,6 +45,7 @@ test("a page at the address of the site stays, and so does one that is told nons
   for (const said of ["https://old.test", "", "new.test", "/q/oceans-1", "javascript:alert(1)", "mailto:me@new.test"])
     follow(answer(said))
   assert.deepEqual(went, [])
+  assert.equal(follow.hasSetOut(), false)
 })
 
 test("it waits until the server has everything that was said here", () => {
@@ -46,10 +56,12 @@ test("it waits until the server has everything that was said here", () => {
   assert.equal(waiting.length, 1, "it asks itself again, and only once at a time")
   waiting.shift()!()
   assert.deepEqual(went, [], "not yet")
+  assert.equal(follow.hasSetOut(), false, "a page that waits is still theirs, and does what any page does")
   saved = true
   waiting.shift()!()
   assert.deepEqual(went, ["https://new.test/q/oceans-1?sort=new#talk"])
   assert.equal(waiting.length, 0)
+  assert.equal(follow.hasSetOut(), true, "from here on it is nobody's")
 })
 
 test("it can take its time to find out whether it may go, and stays if it could not find out", async () => {
@@ -134,6 +146,20 @@ test("whoever was signed in under the old address is told at the new one what ha
   assert.equal(wayOn("https://new.test/?signin=12", true), "https://new.test/?signin=moved", "and nothing else")
 })
 
+test("what the new address has to say waits until somebody looks at the page", () => {
+  const page = Object.assign(new EventTarget(), { hidden: true })
+  const said: string[] = []
+  onceSeen(() => void said.push("it has moved"), page)
+  assert.equal(said.join(), "", "in a tab behind another one it would be said to nobody")
+  page.dispatchEvent(new Event("visibilitychange"))
+  assert.equal(said.join(), "", "and nobody looks yet")
+  page.hidden = false
+  for (let look = 0; look < 3; look++) page.dispatchEvent(new Event("visibilitychange"))
+  assert.equal(said.join(), "it has moved", "once, however often they look")
+  onceSeen(() => void said.push("at once"), page)
+  assert.equal(said.join(), "it has moved,at once", "a page that somebody is looking at says it right away")
+})
+
 test("the page of a question of one's own that still waits leads to the front page of the new address", () => {
   const asked: string[] = []
   const isWaiting = (id: string) => asked.push(id) > 0 && id === "u_mine"
@@ -214,7 +240,10 @@ type Copy = { workers: string[]; caches: string[] } | "never says"
 function browser(copy: Copy = { workers: [], caches: [] }, duringSignOut: () => void = () => {}) {
   const [done, page] = [[] as string[], new EventTarget()]
   const never = new Promise<never>(() => {})
+  /** Whether somebody is looking at the page, and where the cursor is: nowhere. */
+  const sight = { hidden: false, activeElement: null, addEventListener: page.addEventListener.bind(page) }
   const made = {
+    document: sight,
     addEventListener(...[kind, listener, options]: Parameters<EventTarget["addEventListener"]>) {
       if (kind === "click") done.push("hears no more")
       page.addEventListener(kind, listener, options)
@@ -248,7 +277,7 @@ function browser(copy: Copy = { workers: [], caches: [] }, duringSignOut: () => 
       else Reflect.deleteProperty(globalThis, name)
     }
   }
-  return { done, page, close }
+  return { done, page, sight, close }
 }
 const NEW = "https://new.test/q/oceans-1"
 
@@ -272,20 +301,59 @@ test("a page that is not to sign anybody out leaves without a word to the server
   assert.deepEqual(done, ["hears no more", "asks for its copy", `goes to ${NEW}`])
 })
 
-test("a page that is still there long after it has set out goes once more when it is tapped", async () => {
-  const tap = () => page.dispatchEvent(new Event("pointerup", { cancelable: true }))
+/** How often the page of a made-up browser has set out by now. */
+const wentOf = (done: string[]): number => done.filter((each) => each === `goes to ${NEW}`).length
+/** Long enough for a page to count as one that did not get away, where that takes 30 milliseconds. */
+const stranded = (): Promise<void> => new Promise((later) => setTimeout(later, 60))
+
+test("a page that is still there long after it has set out goes once more when somebody wants something", async () => {
   // Somebody taps while the page is on its way out, and it does not set out before it is done here.
-  const { done, page, close } = browser(undefined, () => tap())
+  const { done, page: window, close } = browser(undefined, () => does("pointerup"))
+  const does = (kind: string) => window.dispatchEvent(new Event(kind, { cancelable: true }))
   try {
     await leaveFor(NEW, { signOut: true, strandedMs: 30 })
     assert.deepEqual(done.slice(-2), ["asks for its copy", `goes to ${NEW}`])
     // The way was cut off, as with the browser's button that stops a page from loading.
-    await new Promise((later) => setTimeout(later, 60))
-    tap()
-    assert.deepEqual(done.slice(-2), [`goes to ${NEW}`, `goes to ${NEW}`])
-    // Looking around does not send it anywhere.
-    for (const kind of ["touchmove", "scroll", "pointercancel"]) page.dispatchEvent(new Event(kind))
-    assert.equal(done.filter((each) => each === `goes to ${NEW}`).length, 2)
+    await stranded()
+    does("pointerup")
+    assert.equal(wentOf(done), 2)
+    // A mouse makes a click of the same press in the same instant. That is not a second wish.
+    does("click")
+    assert.equal(wentOf(done), 2)
+    // Whoever goes by keys, or lets a screen reader press for them, makes no tap at all.
+    for (const [kind, times] of [
+      ["keydown", 3],
+      ["click", 4],
+    ] as const) {
+      await stranded()
+      does(kind)
+      assert.equal(wentOf(done), times, kind)
+    }
+    // Looking around does not send it anywhere, nor does a key that comes up again.
+    await stranded()
+    for (const kind of ["touchmove", "scroll", "pointercancel", "keyup", "touchstart"]) does(kind)
+    assert.equal(wentOf(done), 4)
+  } finally {
+    close()
+  }
+})
+
+test("it sets out once more when somebody comes back to a tab that it never got away from", async () => {
+  const { done, page, sight, close } = browser()
+  const looks = (away: boolean): void => {
+    sight.hidden = away
+    page.dispatchEvent(new Event("visibilitychange"))
+  }
+  try {
+    await leaveFor(NEW, { signOut: false, strandedMs: 30 })
+    // A look right after it has set out changes nothing: its way may take a while.
+    for (const away of [true, false]) looks(away)
+    assert.equal(wentOf(done), 1)
+    await stranded()
+    looks(true)
+    assert.equal(wentOf(done), 1, "nobody is there to be taken along")
+    looks(false)
+    assert.equal(wentOf(done), 2)
   } finally {
     close()
   }
@@ -296,7 +364,7 @@ test("a tap on a page that has only just set out does not send it again: its way
   try {
     await leaveFor(NEW, { signOut: false })
     page.dispatchEvent(new Event("pointerup", { cancelable: true }))
-    assert.equal(done.filter((each) => each === `goes to ${NEW}`).length, 1)
+    assert.equal(wentOf(done), 1)
   } finally {
     close()
   }

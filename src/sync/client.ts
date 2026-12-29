@@ -137,6 +137,9 @@ store.watch("me", () => {
 
 /** On another tab, somebody may have signed in or out. Then this page makes room for one that is theirs. */
 function isCurrent(): boolean {
+  // A page that has set out has signed out by itself. Loading it again would take it off its way, and whoever was
+  // signed in would arrive without a word about what has happened.
+  if (follow.hasSetOut()) return false
   if (whoIn(document.cookie) === theirs()) return true
   location.reload()
   return false

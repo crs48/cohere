@@ -9,6 +9,7 @@ import { inPlace, landLater } from "./lib/answering.ts"
 import { markSent, moveDraft } from "./lib/asking.ts"
 import { follow } from "./lib/follow.ts"
 import { listenToKeys } from "./lib/keys.ts"
+import { onceSeen } from "./lib/moved.ts"
 import { notify } from "./lib/notice.ts"
 import { listenToRest } from "./lib/peek.ts"
 import { navigate } from "./lib/router.tsx"
@@ -70,8 +71,11 @@ function welcomeBack(): void {
     // Somebody may have signed in on another tab in the meantime.
     if (!store.who) notify("You’re not signed in.")
   } else if (problem === "moved") {
-    // Whoever has been here before is signed in already, and has nothing to do.
-    if (!store.who) notify(MOVED, { label: "Sign in", run: () => asking.set({}) })
+    // Whoever has been here before is signed in already, and has nothing to do. A page that moved on while nobody
+    // looked at it opens behind another tab, and what is said there is gone after a moment. So it waits for them.
+    onceSeen(() => {
+      if (!store.who) notify(MOVED, { label: "Sign in", run: () => asking.set({}) })
+    })
   } else if (problem) notify(PROBLEMS[problem], { label: "Try again", run: () => asking.set({}) })
   // If they are not signed in after all, what they had tapped is gone.
   if (!back) return

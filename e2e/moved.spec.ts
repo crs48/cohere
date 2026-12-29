@@ -129,6 +129,13 @@ const lookAway = (page: Page, { old }: Moving): Promise<void> =>
     document.dispatchEvent(new Event("visibilitychange"))
   }, old)
 
+/** They look at the page again. */
+const lookBack = (page: Page): Promise<void> =>
+  page.evaluate(() => {
+    Reflect.deleteProperty(document, "hidden")
+    document.dispatchEvent(new Event("visibilitychange"))
+  })
+
 /** The page goes to the site's own address by itself. */
 async function movedOn(page: Page, moving: Moving, to: string): Promise<void> {
   await expect(async () => {
@@ -269,6 +276,30 @@ test.describe("whoever signs in under the old address", () => {
     await signIn(page, handle)
     return id
   }
+
+  test("an answer that waits for them to sign in keeps the page there, also while they look elsewhere", async ({
+    page,
+    moving,
+    ann,
+  }) => {
+    await open(page, LIST)
+    const id = (await idsOf(rows(page)))[5]!
+    await page.waitForFunction(() => performance.now() >= 10_000)
+    const hears = page.waitForResponse((answer) => HOME_HEADER.toLowerCase() in answer.headers())
+    await Promise.all([hears, moving.move()])
+    await choose(question(page, id), "Agree")
+    await expect(sheet(page)).toBeVisible()
+
+    // They look for their handle somewhere else. What they tapped is in this page's memory and nowhere else, so the
+    // page stays. One that may go looks once a second whether it still may.
+    await lookAway(page, moving)
+    await page.waitForTimeout(2_500)
+    expect(new URL(page.url()).origin).toBe(moving.old)
+    await lookBack(page)
+
+    await signIn(page, ann.handle)
+    await expect.poll(() => answersOf(moving, ann), { timeout: 20_000 }).toEqual([[id, 1]])
+  })
 
   /** The page at the site's own address says what has happened, and what to do about it. */
   async function expectTold(page: Page): Promise<void> {

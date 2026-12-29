@@ -14,6 +14,13 @@ export interface MoveOptions {
   later?: (again: () => void) => void
 }
 
+export interface Move {
+  /** Every answer of the server is shown to this. */
+  (answer: Pick<Response, "headers">): void
+  /** Whether the page has set out for the other address. From then on it is nobody's, and has nothing left to do. */
+  hasSetOut: () => boolean
+}
+
 /**
  * The site can move to another address. The old one still answers, and says with every answer where the site lives
  * now. A page that is open there, or that comes from the copy this browser kept of the app, goes along as soon as it
@@ -21,15 +28,17 @@ export interface MoveOptions {
  *
  * Returns what every answer of the server is shown to.
  */
-export function createMove({ here, mayGo, go, later = (again) => void setTimeout(again, 1_000) }: MoveOptions) {
+export function createMove({ here, mayGo, go, later = (again) => void setTimeout(again, 1_000) }: MoveOptions): Move {
   let leaving = false
-  return (answer: Pick<Response, "headers">): void => {
+  let hasSetOut = false
+  const hear = (answer: Pick<Response, "headers">): void => {
     const home = originOf(answer.headers.get(HOME_HEADER))
     if (leaving || !home || home === here().origin) return
     leaving = true
     const decide = (may: boolean): void => {
       if (may) {
         const { pathname, search, hash } = here()
+        hasSetOut = true
         go(home + pathname + search + hash)
       } else later(leave)
     }
@@ -40,6 +49,7 @@ export function createMove({ here, mayGo, go, later = (again) => void setTimeout
     }
     leave()
   }
+  return Object.assign(hear, { hasSetOut: () => hasSetOut })
 }
 
 /** The address of a site, and nothing else that could be written there. Old phones have no `URL.canParse`. */
@@ -88,6 +98,12 @@ const INPUT = [
   "submit",
 ]
 
+/**
+ * What somebody does when they want something of the page: a tap ends, a mouse clicks, a key goes down. Whoever goes
+ * by keys, or lets a screen reader press for them, makes a click or a key of it and no tap.
+ */
+const WISHES = ["pointerup", "click", "keydown"]
+
 /** A page, as far as it takes one to stop hearing: it listens, and it may know where the cursor is. */
 interface Hearing extends Pick<EventTarget, "addEventListener"> {
   document?: { activeElement: unknown }
@@ -96,22 +112,44 @@ interface Hearing extends Pick<EventTarget, "addEventListener"> {
 /**
  * From now on the page hears nothing that is tapped or typed. The server has everything, and in a moment nobody is
  * signed in here: one more answer would look as if it counted, and be lost. Looking around says nothing, so a finger
- * still scrolls the page. `tapped` hears of every tap and click that came to nothing.
+ * still scrolls the page. `wished` hears of every tap, click and key that came to nothing.
  */
-export function hearNoMore(page: Hearing = globalThis, tapped?: () => void): void {
+export function hearNoMore(page: Hearing = globalThis, wished?: () => void): void {
   const unheard = (event: Event): void => {
     event.stopImmediatePropagation()
     // A finger that comes down may be about to scroll, and the browser's own keys, like the one that closes the tab,
     // stay as they are. A tap comes to nothing all the same: no browser makes a click of one whose end is prevented.
     const isBrowsers = event.type === "touchstart" || event.type.startsWith("key")
     if (!isBrowsers && event.cancelable) event.preventDefault()
-    if (event.type === "pointerup") tapped?.()
+    if (WISHES.includes(event.type)) wished?.()
   }
   // On the way in, so that nothing further down on the page hears it first.
   for (const kind of INPUT) page.addEventListener(kind, unheard, { capture: true })
   // Whoever has the cursor in a text field would go on writing into it, and a phone would leave its keys up for that.
   const field = page.document?.activeElement as Partial<HTMLElement> | null | undefined
   field?.blur?.()
+}
+
+/** A page, as far as it takes one to know whether somebody is looking at it. */
+interface Looked extends Pick<EventTarget, "addEventListener" | "removeEventListener"> {
+  hidden: boolean
+}
+
+/**
+ * Does something as soon as somebody is looking at the page, which is at once if they are. A page that moved on
+ * while nobody looked opens in a tab behind another one, and what it has to say would be gone before they come back.
+ */
+export function onceSeen(run: () => void, page: Looked = document): void {
+  if (!page.hidden) {
+    run()
+    return
+  }
+  const look = (): void => {
+    if (page.hidden) return
+    page.removeEventListener("visibilitychange", look)
+    run()
+  }
+  page.addEventListener("visibilitychange", look)
 }
 
 /**
@@ -163,8 +201,11 @@ export async function leaveFor(
   }
   // A page that hears nothing must not stay. So from here on it goes, whatever else happens. If it is still there
   // long after it has set out, something has cut its way off, like the browser's button that stops a page from
-  // loading. Then a tap sends it on its way once more.
-  hearNoMore(globalThis, () => performance.now() - setOut > strandedMs && go())
+  // loading. Then it sets out once more when somebody wants something of it, or comes back to look at it.
+  const again = (): void => void (performance.now() - setOut > strandedMs && go())
+  hearNoMore(globalThis, again)
+  const { document: page }: { document?: Looked } = globalThis
+  page?.addEventListener("visibilitychange", () => page.hidden || again())
   if (signOut) await signOutHere()
   // If the copy cannot be let go of, or not soon, it stays for now. The page that it opens hears the same and gets
   // here again.
