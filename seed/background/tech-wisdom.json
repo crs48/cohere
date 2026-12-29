@@ -1,0 +1,217 @@
+{
+  "tech-wisdom-1": {
+    "about": "Imagine a camera that could recognize every face at a march without ever making a mistake. Deciding whether anyone should have that power would still be a separate question.",
+    "origin": "In 2020 a court found that South Wales Police had used live facial recognition unlawfully.[1] The rules gave police too much freedom to decide where to use it and whose faces to look for.[1]",
+    "agree": "Even a perfect invention can leave people worse off. If a camera makes people afraid to join a peaceful march, making it more accurate may only make the problem worse.",
+    "disagree": "A camera that could follow a protester could also help someone find a missing relative. I’d build it and set strict limits on who may use it and why.",
+    "facts": "The UK government said a trial of cameras in Croydon from October 2025 to March 2026 led to 173 arrests.[2] In November 2026 it proposed independent oversight and tests for bias.[2] The official who oversees surveillance cameras welcomed plans for legislation but warned of risks to privacy and freedom of assembly.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "R (Bridges) v Chief Constable of South Wales Police",
+        "url": "https://www.judiciary.uk/wp-content/uploads/2020/08/R-Bridges-v-CC-South-Wales-ors-Judgment.pdf",
+        "from": "Court of Appeal of England and Wales",
+        "date": "2020-08-11"
+      },
+      {
+        "kind": "news",
+        "title": "Stronger laws for police using facial recognition technology",
+        "url": "https://www.gov.uk/government/news/stronger-laws-for-police-using-facial-recognition-technology",
+        "from": "UK Government",
+        "date": "2026-11-04"
+      },
+      {
+        "kind": "read",
+        "title": "Commissioner’s statement on facial recognition consultation response",
+        "url": "https://www.gov.uk/government/news/commissioners-statement-on-facial-recognition-consultation-response",
+        "from": "UK Government",
+        "date": "2026-11-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "Facial recognition system",
+        "url": "https://en.wikipedia.org/wiki/Facial_recognition_system",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Home secretary defends police use of facial recognition technology - BBC News",
+        "url": "https://www.youtube.com/watch?v=JCr9h0LOrAo",
+        "from": "BBC Politics",
+        "date": "2026-01-27"
+      }
+    ]
+  },
+  "tech-wisdom-2": {
+    "about": "A phone app that rewards time spent watching videos may work exactly as designed. Finding out what happens to people’s sleep takes a different sort of test.",
+    "origin": "The European Union’s 2022 Digital Services Act requires very large online platforms to assess risks before releasing features likely to have a major effect on those risks.[1] These include risks to children and public health.[1]",
+    "agree": "Once a whole school uses an app, leaving it can mean losing touch with friends. A small trial could reveal problems while the maker can still change the design without disrupting everyone’s life.",
+    "disagree": "A few volunteers trying an app can’t tell us how a whole school will use it for years. I’d let people try it, watch for trouble and make sure harmful changes can be undone quickly.",
+    "facts": "In April 2024 the European Commission questioned whether TikTok had assessed the risks of offering points for watching videos on TikTok Lite in France and Spain.[2] In August 2024 it made TikTok’s promise to withdraw those rewards across the EU legally binding.[3] In a separate decision in December 2026, it fined TikTok €1.91 billion over addictive design.[4][7] TikTok said it would challenge the fine in court.[4]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Regulation (EU) 2022/2065 (Digital Services Act)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2022/2065",
+        "from": "European Union",
+        "date": "2022-10-19"
+      },
+      {
+        "kind": "news",
+        "title": "Commission opens proceedings against TikTok under the DSA regarding the launch of TikTok Lite in France and Spain…",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_24_2227/IP_24_2227_EN.pdf",
+        "from": "European Commission",
+        "date": "2024-04-22"
+      },
+      {
+        "kind": "news",
+        "title": "TikTok commits to permanently withdraw TikTok Lite Rewards programme from the EU to comply with the Digital Services Act",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/tiktok-commits-permanently-withdraw-tiktok-lite-rewards-programme-eu-comply-digital-services-act",
+        "from": "European Commission",
+        "date": "2024-08-05"
+      },
+      {
+        "kind": "news",
+        "title": "TikTok fined record $2 billion by EU over harmful addictive designs",
+        "url": "https://www.reuters.com/world/tiktok-fined-191-billion-by-eu-over-harmful-addictive-designs-2026-12-17/",
+        "from": "Reuters",
+        "date": "2026-12-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "Digital Services Act",
+        "url": "https://en.wikipedia.org/wiki/Digital_Services_Act",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "EU threatens to suspend TikTok Lite app’s ‘addictive’ rewards • FRANCE 24 English",
+        "url": "https://www.youtube.com/watch?v=mdTPMrmgyuI",
+        "from": "FRANCE 24 English",
+        "date": "2024-04-23"
+      },
+      {
+        "kind": "news",
+        "title": "Commission fines TikTok €1.91 billion for breaching the Digital Services Act",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act",
+        "from": "European Commission",
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "tech-wisdom-3": {
+    "about": "A road can put a hospital within reach and make it dangerous for children to walk to school. Counting the gains and losses means deciding how much each matters and to whom.",
+    "origin": "In 1907 the US produced 45,000 cars.[3] By 1935 it was making close to four million a year.[3] The family car is one way to think about what happens when an invention changes whole towns.",
+    "agree": "A car can get someone to a hospital in time. If the road is dangerous, we can build safer crossings and better brakes. We get to keep the gains while people work on the costs.",
+    "disagree": "Once shops and jobs move out of walking distance, a car can become a bill a family has no choice about paying. A tool that makes life easier at first can take away other ways to live.",
+    "facts": "A 2020 study in rural India found that new roads helped workers move out of farming, with little change in income after four years.[1] Worldwide the rate of road deaths fell 21% from 2011 to 2025, according to the World Health Organization.[2] Crashes still killed 1.16 million people in 2025.[2] There’s no common unit for adding all the gains and losses.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Rural Roads and Local Economic Development",
+        "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20180268",
+        "from": "American Economic Review",
+        "date": "2020-03"
+      },
+      {
+        "kind": "news",
+        "title": "Road deaths fall by 21% globally but stronger action is needed to save lives",
+        "url": "https://www.who.int/news/item/20-07-2026-road-deaths-fall-by-21--globally-but-stronger-action-is-needed-to-save-lives",
+        "from": "World Health Organization",
+        "date": "2026-07-20"
+      },
+      {
+        "kind": "wiki",
+        "title": "Societal effects of cars",
+        "url": "https://en.wikipedia.org/wiki/Societal_effects_of_cars",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "The European Commission reports fewer EU road deaths in 2025",
+        "url": "https://bsky.app/profile/ec.europa.eu/post/3n4k2slowxc2x",
+        "from": "European Commission on Bluesky",
+        "date": "2026-12-13"
+      }
+    ]
+  },
+  "tech-wisdom-4": {
+    "about": "A ban on using an invention can leave people free to build it and keep it in reserve. A ban on developing it draws the line much earlier, before anyone knows exactly how it will be used.",
+    "origin": "In 1997 countries agreed on a treaty banning mines designed to harm people.[1][2] The countries that join agree to give up developing the weapons as well as using them.[1]",
+    "agree": "Once a weapon exists, every future leader has a chance to use it and rivals have a reason to copy it. I’d rather give up that option than trust everyone who will ever hold it.",
+    "disagree": "A government that ignores a ban could gain a dangerous advantage over those that obey. Even a country that would never use a weapon may need to understand it well enough to protect people.",
+    "facts": "The 2026 Landmine Monitor recorded casualties from mines and other explosive remnants of war in 54 countries and areas in 2025.[3] Of those whose status was known, 84% were civilians.[3] That count covers more than the weapons banned by the treaty.[3] Poland withdrew in February 2026, citing the threat from Russia.[2][4]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Convention Text",
+        "url": "https://www.apminebanconvention.org/en/convention-text",
+        "from": "Anti-Personnel Mine Ban Convention",
+        "date": "1997-09-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "Ottawa Treaty",
+        "url": "https://en.wikipedia.org/wiki/Ottawa_Treaty",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Landmine Monitor 2026",
+        "url": "https://the-monitor.org/online-reader/landmine-monitor-2026",
+        "from": "Landmine and Cluster Munition Monitor",
+        "date": "2026-11-24"
+      },
+      {
+        "kind": "news",
+        "title": "Poland withdraws from treaty banning antipersonnel mines and will use them to defend against Russia",
+        "url": "https://apnews.com/article/1d2d9a1daccf2a55265dd0b2db5ebdb5",
+        "from": "Associated Press",
+        "date": "2026-02-20"
+      },
+      {
+        "kind": "video",
+        "title": "As Poland exits landmines convention, it looks to its eastern borders",
+        "url": "https://www.youtube.com/watch?v=ojf4U9YEEWY",
+        "from": "AP Archive",
+        "date": "2026-02-25"
+      }
+    ]
+  },
+  "tech-wisdom-5": {
+    "about": "A company can buy a new tool in an afternoon. A worker might need months to learn it, or years to qualify for a different job. Slowing the switch could buy time.",
+    "origin": "Between 1811 and 1816 the Luddite movement spread through parts of England.[2] Textile workers objected to how machines were being used and worried about pay, working conditions and the quality of the goods.[2]",
+    "agree": "If a whole trade changes at once, even a willing learner may have nowhere to train and no way to pay rent while studying. A slower change could let experienced workers teach the next group.",
+    "disagree": "Someone waiting for a better hearing aid or a cheaper way to heat a home pays for every delay. I’d spend the money saved by new tools on paid time to learn how to use them.",
+    "facts": "In an October 2026 Pew survey, 72% of US adults thought artificial intelligence was advancing too fast, 15% about right and 2% too slowly.[1] Another 11% were unsure.[1] A December 2026 OECD report covering 14 countries found little evidence of widespread job losses from AI, but more reason for concern about workers starting their careers.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "72% of Americans say AI is moving too fast, up from early 2026",
+        "url": "https://www.pewresearch.org/chart/72-of-americans-say-ai-is-moving-too-fast-up-from-early-2026/",
+        "from": "Pew Research Center",
+        "date": "2026-12-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Luddites",
+        "url": "https://en.wikipedia.org/wiki/Luddites",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers",
+        "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html",
+        "from": "OECD",
+        "date": "2026-12-01"
+      },
+      {
+        "kind": "study",
+        "title": "Generative AI and jobs: A 2025 update",
+        "url": "https://www.ilo.org/publications/generative-ai-and-jobs-2025-update",
+        "from": "International Labour Organization",
+        "date": "2025-05-20"
+      }
+    ]
+  }
+}

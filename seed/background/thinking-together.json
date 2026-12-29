@@ -1,0 +1,252 @@
+{
+  "thinking-together-1": {
+    "about": "A bus that runs on electricity can appeal to someone worried about the climate and someone tired of breathing exhaust. They might vote for the same bus for different reasons.",
+    "origin": "In 2015 researchers asked whether the extra benefits of tackling climate change could move even people who doubted it to act.[1]",
+    "agree": "Until we agree there’s a leak, I’ll keep spending Saturdays mopping the floor while you spend the repair money on something else. Naming the problem lets us plan together.",
+    "disagree": "We can start with something we both want and work backward. A small success together can build enough trust to talk about the harder parts later.",
+    "facts": "A study of 6,196 people across 24 countries linked support for climate action to hopes for a kinder community or a stronger economy.[1] The link held even after accounting for how important people thought climate change was.[1] In 2026 the World Health Organization described six measures that could both protect health and cut emissions.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Co-benefits of addressing climate change can motivate action around the world",
+        "url": "https://www.nature.com/articles/nclimate2814",
+        "from": "Nature Climate Change",
+        "date": "2015-09-28"
+      },
+      {
+        "kind": "news",
+        "title": "Six climate and health actions could save 1.6 million lives and deliver trillions in benefits each year",
+        "url": "https://www.who.int/news/item/04-11-2026-six-climate-and-health-actions-could-save-1.6-million-lives-and-deliver-trillions-in-benefits-each-year",
+        "from": "World Health Organization",
+        "date": "2026-11-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Climate change mitigation",
+        "url": "https://en.wikipedia.org/wiki/Climate_change_mitigation",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "thinking-together-2": {
+    "about": "Imagine everyone in a city could suggest a rule, read a handful of other people’s ideas and say which they liked. Who would decide which ideas came up for you to read?",
+    "origin": "In 2015 Taiwan used an online discussion called vTaiwan to help settle how to regulate Uber.[1] People voted on one another’s comments, and software mapped groups of people who voted alike.[1]",
+    "agree": "Most of us can’t spend an evening at city hall. A good way to listen online could bring in a nurse on a night shift and a parent stuck at home, and let them find each other.",
+    "disagree": "I’d rather have a few neighbors draw me out and ask follow-up questions. A map made from a million clicks can lose the very thing each of us wanted someone to hear.",
+    "facts": "In 2019 Audrey Tang and Sheau-Tyng Peng reported 10.6 million different visitors to Taiwan’s government website Join since its start in 2015.[1] Visits don’t tell us who felt heard. In 2023 researchers revisited the separate vTaiwan debate about Uber.[2] The software split people into two camps, but their comments suggested more shades of opinion.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "A Strong Democracy Is a Digital Democracy",
+        "url": "https://pdis.nat.gov.tw/en/blog/%E5%A0%85%E5%BC%B7%E6%B0%91%E4%B8%BB-%E6%95%B8%E4%BD%8D%E6%B0%91%E5%9C%8B/",
+        "from": "Audrey Tang and Sheau-Tyng Peng",
+        "date": "2019-10-18"
+      },
+      {
+        "kind": "study",
+        "title": "Sorting a public? Using quali-quantitative methods to interrogate the role of algorithms in digital democracy platforms",
+        "url": "https://datafiedlife.co/wp-content/uploads/2023/07/Moats-Tseng-2023-Sorting-a-Public.pdf",
+        "from": "Information, Communication & Society",
+        "date": "2023-07-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "VTaiwan",
+        "url": "https://en.wikipedia.org/wiki/VTaiwan",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How digital innovation can fight pandemics and strengthen democracy",
+        "url": "https://www.ted.com/talks/audrey_tang_how_digital_innovation_can_fight_pandemics_and_strengthen_democracy",
+        "from": "TED",
+        "date": "2020-06"
+      }
+    ]
+  },
+  "thinking-together-3": {
+    "about": "A forecaster can admit she has no idea where a storm will land, or name three likely places and explain why the path is hard to predict. Both answers admit a limit.",
+    "origin": "In ancient Greece, Plato described a kind of wisdom he saw in Socrates. Unlike someone who was just as much in the dark, Socrates knew where his knowledge ran out.[2]",
+    "agree": "If I bluff, the person who knows the answer may keep quiet. If I say I’m stuck, that person has an opening to teach me, and the rest of us can stop guessing.",
+    "disagree": "Sometimes people count on me to make a call with what I have. It takes courage to give my best judgment and take responsibility if it turns out to be wrong.",
+    "facts": "Across five experiments published in 2020, including one on the BBC News website, researchers tested how 5,780 people reacted to uncertainty.[1] Trust in the numbers and their source fell only a little, mostly when people heard uncertainty expressed in words.[1] Giving a range still tells people more than a bare admission of ignorance.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The effects of communicating uncertainty on public trust in facts and numbers",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32205438/",
+        "from": "PNAS",
+        "date": "2020-03-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "I know that I know nothing",
+        "url": "https://en.wikipedia.org/wiki/I_know_that_I_know_nothing",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "What Is Intellectual Humility?",
+        "url": "https://greatergood.berkeley.edu/topic/humility/definition",
+        "from": "Greater Good Science Center"
+      },
+      {
+        "kind": "video",
+        "title": "The Thrill of Not Knowing All the Answers | Harini Bhat | TED",
+        "url": "https://www.youtube.com/watch?v=Pry6l7h48ro",
+        "from": "TED",
+        "date": "2025-12-05"
+      }
+    ]
+  },
+  "thinking-together-4": {
+    "about": "Two groups might both want a safe walk to school but disagree bitterly about who should give up parking spaces. Starting with the shared goal could change the conversation that follows.",
+    "origin": "In the 1950s psychologist Muzafer Sherif studied how rival groups of boys at summer camp got along when they had to work together on problems like getting water.[2]",
+    "agree": "Once you know I want your kids to get home safely too, you can ask what worries me about the plan without wondering if I care about your family.",
+    "disagree": "The easy points can eat up the whole meeting. If the real fight is about whose street gets the extra traffic, let’s start there while everyone has time to work it out.",
+    "facts": "In a 2024 US study with 32,059 participants, reminding political rivals of identities they shared was among the best ways to soften hostility.[1] To reduce support for undemocratic conduct, one of the most effective steps was correcting mistaken beliefs about the other side’s views.[1] Feeling warmer toward someone and agreeing on rules can be different tasks.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Megastudy testing 25 treatments to reduce antidemocratic attitudes and partisan animosity",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39418366/",
+        "from": "Science",
+        "date": "2024-10-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "Superordinate goals",
+        "url": "https://en.wikipedia.org/wiki/Superordinate_goals",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "Talking across the political aisle isn’t a cure-all - but it does help reduce hostility",
+        "url": "https://theconversation.com/talking-across-the-political-aisle-isnt-a-cure-all-but-it-does-help-reduce-hostility-197169",
+        "from": "The Conversation",
+        "date": "2023-01-05"
+      },
+      {
+        "kind": "video",
+        "title": "How to disagree productively and find common ground | Julia Dhar",
+        "url": "https://www.youtube.com/watch?v=phgjouv0BUA",
+        "from": "TED",
+        "date": "2018-12-10"
+      }
+    ]
+  },
+  "thinking-together-5": {
+    "about": "A poll can ask for a snap judgment. It can also ask again after people have read both sides, questioned people who know the subject and had a chance to talk in small groups.",
+    "origin": "In 1988 political scientist James Fishkin described a way to poll people before and after they had time to think together.[3] In 2019 the America in One Room project tried it with 523 registered US voters.[1]",
+    "agree": "If I can make sense of two conflicting bids for repairs to my house, I can weigh bids for a school roof. Give me the numbers and a chance to ask the same questions.",
+    "disagree": "A polished speaker can make a weak case sound solid. I can learn a lot over a weekend and still miss the one bad assumption a roofer would spot before lunch.",
+    "facts": "US voters met in Texas in 2019 to discuss proposals after reading arguments on both sides.[1][2] Among Republicans there, support for making immigrants in the US without permission leave before applying to return fell from 79% to 40%.[2] Among Democrats, support for automatic enrollment in a more generous version of Medicare, a public health plan fell from 70% to 56%.[2] Changing a view alone can’t tell us whether it got better.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "America in One Room",
+        "url": "https://www.norc.org/research/projects/america-in-one-room.html",
+        "from": "NORC at the University of Chicago"
+      },
+      {
+        "kind": "news",
+        "title": "Could deliberative democracy depolarize America?",
+        "url": "https://news.stanford.edu/stories/2021/02/deliberative-democracy-depolarize-america",
+        "from": "Stanford Report",
+        "date": "2021-02-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Deliberative opinion poll",
+        "url": "https://en.wikipedia.org/wiki/Deliberative_opinion_poll",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "America in One Room with James Fishkin",
+        "url": "https://www.youtube.com/watch?v=q1RGwkoY-Ww",
+        "from": "Stanford Alumni",
+        "date": "2024-04-26"
+      },
+      {
+        "kind": "news",
+        "title": "Home affairs select committee to hold “citizen-assembly style” events on immigration",
+        "url": "https://committees.parliament.uk/committee/83/home-affairs-committee/news/211396/home-affairs-select-committee-to-hold-citizenassembly-style-events-on-immigration/",
+        "from": "UK Parliament",
+        "date": "2026-01-19"
+      }
+    ]
+  },
+  "thinking-together-6": {
+    "about": "A town can ask engineers how likely a flood wall is to fail, let them recommend a height or give them the final vote. Each step gives them a different kind of power.",
+    "origin": "In 1919 engineer William Smyth used the word technocracy in articles calling for a bigger role for science in politics.[2] A North American movement took up the idea in the 1930s.[2]",
+    "agree": "The person who has studied a hundred floods knows what even a careful resident can miss. Giving that judgment extra weight could save a whole neighborhood from a terrible mistake.",
+    "disagree": "An engineer can tell us how to protect the houses. People who live there should decide whether the extra protection is worth losing access to their river.",
+    "facts": "In an October 2024 US survey, 51% wanted scientists to take an active part in policy debates about science.[1] Another 48% wanted them to establish the facts and leave the debate to others.[1] In January 2026 Pew reported that 77% had at least a fair amount of confidence in scientists to act for the public good.[3] Trust and a wish to hand over power are different questions.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Public Trust in Scientists and Views on Their Role in Policymaking",
+        "url": "https://www.pewresearch.org/science/2024/11/14/public-trust-in-scientists-and-views-on-their-role-in-policymaking/",
+        "from": "Pew Research Center",
+        "date": "2024-11-14"
+      },
+      {
+        "kind": "wiki",
+        "title": "Technocracy",
+        "url": "https://en.wikipedia.org/wiki/Technocracy",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Americans’ confidence in scientists",
+        "url": "https://www.pewresearch.org/science/2026/01/15/americans-confidence-in-scientists/",
+        "from": "Pew Research Center",
+        "date": "2026-01-15"
+      },
+      {
+        "kind": "video",
+        "title": "Why we should trust scientists",
+        "url": "https://www.ted.com/talks/naomi_oreskes_why_we_should_trust_scientists",
+        "from": "TED",
+        "date": "2014-05"
+      }
+    ]
+  },
+  "thinking-together-7": {
+    "about": "People might agree about when a factory closed but disagree about what drove it out of town. How much common ground we see depends on which kind of fact we ask about.",
+    "origin": "In 1835 a New York newspaper ran a series claiming astronomers had found life on the moon.[2][3] It was a hoax.[2] The paper gave credit for the supposed discovery to the real astronomer John Herschel.[3]",
+    "agree": "I remember the paper that came to our house. I have no idea what the family down the street read or what they said about it. It’s easy to mistake a quiet room for agreement.",
+    "disagree": "I can argue with someone all day about the news and still trust the same clock, train schedule and box score. We spend more time talking about the handful of things we dispute.",
+    "facts": "In March 2025 about 80% of US adults told Pew that Republican and Democratic voters couldn’t agree on basic facts.[1] Another 18% thought they could.[1] In a similar question in 2016 about supporters of Donald Trump and Hillary Clinton, 81% saw disagreement.[1] These surveys measure how divided people feel, without testing which facts they actually share.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Most Americans say Republican and Democratic voters cannot agree on basic facts",
+        "url": "https://www.pewresearch.org/short-reads/2025/07/30/most-americans-say-republican-and-democratic-voters-cannot-agree-on-basic-facts/",
+        "from": "Pew Research Center",
+        "date": "2025-07-30"
+      },
+      {
+        "kind": "read",
+        "title": "Primary Sources and April Fool’s Day: The Great Moon Hoax of 1835",
+        "url": "https://blogs.loc.gov/teachers/2015/03/primary-sources-and-april-fools-day-the-great-moon-hoax-of-1825/",
+        "from": "Library of Congress",
+        "date": "2015-03-31"
+      },
+      {
+        "kind": "wiki",
+        "title": "Great Moon Hoax",
+        "url": "https://en.wikipedia.org/wiki/Great_Moon_Hoax",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Diversity and Division in Advanced Economies",
+        "url": "https://www.pewresearch.org/global/2021/10/13/diversity-and-division-in-advanced-economies/",
+        "from": "Pew Research Center",
+        "date": "2021-10-13"
+      }
+    ]
+  }
+}
