@@ -1,0 +1,245 @@
+{
+  "space-1": {
+    "about": "Artificial light can brighten the night sky enough to hide faint stars.[1] Even on a clear night it matters how much light shines up from the buildings and roads around you.",
+    "origin": "In 1958, Flagstaff, Arizona, passed a rule about outdoor lighting.[2] In 2001 the group that became DarkSky International recognized the city for protecting its view of the night sky.[2]",
+    "agree": "The sight of a river of stars can make a person feel connected to every earlier generation that looked up. That experience should be within reach even for a child growing up in a city.",
+    "disagree": "A long trip in the dark can be expensive and difficult. A local observatory or a good planetarium could open the sky to more people, including those who need well-lit paths.",
+    "facts": "A 2016 atlas used satellite data and measurements on the ground to estimate how bright the night sky was.[1] It put more than a third of the world’s population under skies too bright to see the Milky Way, including about 60% of Europeans.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The new world atlas of artificial night sky brightness",
+        "url": "https://arxiv.org/abs/1609.01041",
+        "from": "arXiv",
+        "date": "2016-09-05"
+      },
+      {
+        "kind": "read",
+        "title": "Flagstaff, Arizona",
+        "url": "https://darksky.org/places/flagstaff-arizona-dark-sky-community/",
+        "from": "DarkSky International"
+      },
+      {
+        "kind": "news",
+        "title": "Stars disappear before our eyes in light pollution, citizen scientists report",
+        "url": "https://www.nsf.gov/news/stars-disappear-our-eyes-light-pollution-citizen-scientists",
+        "from": "US National Science Foundation",
+        "date": "2023-02-21"
+      },
+      {
+        "kind": "video",
+        "title": "How We Can Preserve Dark Skies",
+        "url": "https://www.youtube.com/watch?v=lHZBQpV7cvo",
+        "from": "NOIRLabAstro",
+        "date": "2023-06-26"
+      }
+    ]
+  },
+  "space-2": {
+    "about": "A city would have to work for children, older residents and people who had never chosen to leave Earth. That asks much more of a settlement than a short visit by trained astronauts.",
+    "origin": "Mars has been proposed as a place to settle for good.[3] In 2025, four volunteers in Houston moved into a printed habitat for NASA’s second long rehearsal of a stay on the planet.[1]",
+    "agree": "A city gives explorers the chance to build on each other’s work across generations. Learning to keep a town alive with scarce water and energy could also help communities here.",
+    "disagree": "Anyone born there would depend on machines for the very air they breathe. I would want a way for every resident to leave before asking families to build a life there.",
+    "facts": "NASA’s volunteers emerged in October 2026 after 378 days without windows or live calls home.[1] That tested life in isolation on Earth. NASA also lists radiation, different gravity and distance from help among the hazards of a trip to Mars.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "CHAPEA Mission 2 Crew Reflects After 378 Days on Simulated Mars",
+        "url": "https://www.nasa.gov/missions/analog-field-testing/chapea/chapea-mission-2-crew-reflects-after-378-days-on-simulated-mars/",
+        "from": "NASA",
+        "date": "2026-11-09"
+      },
+      {
+        "kind": "read",
+        "title": "5 Hazards of Human Spaceflight",
+        "url": "https://www.nasa.gov/hrp/hazards/",
+        "from": "NASA"
+      },
+      {
+        "kind": "wiki",
+        "title": "Colonization of Mars",
+        "url": "https://en.wikipedia.org/wiki/Colonization_of_Mars",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "space-3": {
+    "about": "A satellite watching a forest fire and a crew sent to explore another world both count as spending on space.[2][1] The choice of mission matters as much as the size of the budget.",
+    "origin": "Even before the Apollo flights, members of the US Congress questioned what the missions would cost.[3] A 2023 Pew survey put the choice to Americans by asking which jobs NASA should put first.[1]",
+    "agree": "An engineer’s time and a government’s money can only be spent once. I would sooner give a town clean drinking water than send a crew to take pictures of a distant horizon.",
+    "disagree": "Some problems on Earth are easier to see from above. And sending explorers beyond it can teach us things we would never think to ask if we paid only for immediate results.",
+    "facts": "In Pew’s 2023 US poll, 60% said tracking dangerous asteroids should be a top NASA priority, 30% a lower priority and 9% less important or best left undone.[1] Sending people to Mars drew 11% for top priority, while 43% gave it little importance or opposed it.[1] In 2026, Landsat satellites tracked the spread of wildfires in Oregon.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Americans’ Views of Space: U.S. Role, NASA Priorities and Impact of Private Companies",
+        "url": "https://www.pewresearch.org/science/2023/07/20/americans-views-of-space-u-s-role-nasa-priorities-and-impact-of-private-companies/",
+        "from": "Pew Research Center",
+        "date": "2023-07-20"
+      },
+      {
+        "kind": "news",
+        "title": "Latest in Landsat October 2026 - Vol. 5 | Issue 10",
+        "url": "https://www.usgs.gov/latest-landsat-newsletter/latest-landsat-october-2026",
+        "from": "US Geological Survey",
+        "date": "2026-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Criticism of space exploration",
+        "url": "https://en.wikipedia.org/wiki/Criticism_of_space_exploration",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "space-4": {
+    "about": "Listening for a signal and deliberately sending one are different choices. A message sent far beyond Earth would speak for people who had no say in its wording.",
+    "origin": "In 1974 the Arecibo telescope in Puerto Rico sent a radio message about humans and Earth toward a cluster of stars.[1] The occasion was a demonstration of what the telescope could do.[1]",
+    "agree": "If everyone listens and nobody speaks, even a galaxy full of neighbors might sound empty. Working out how to introduce ourselves could teach us something about what we share.",
+    "disagree": "We know too little about who might hear us to weigh the risks. Sending a message that cannot be called back should take wider agreement than a single team can give.",
+    "facts": "The target of the Arecibo message was about 25,000 light-years away.[1] Even a reply sent straight back at light speed would take about 50,000 years from the original broadcast to reach us.[1] NASA also sent greetings in 55 languages aboard the Voyager spacecraft.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Arecibo message",
+        "url": "https://en.wikipedia.org/wiki/Arecibo_message",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Golden Record Overview",
+        "url": "https://science.nasa.gov/mission/voyager/voyager-golden-record-overview/",
+        "from": "NASA"
+      },
+      {
+        "kind": "wiki",
+        "title": "Active SETI",
+        "url": "https://en.wikipedia.org/wiki/Active_SETI",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "space-5": {
+    "about": "A robotic rover still has people behind it, deciding where to look next. Sending the scientists along would let them make those decisions on the spot, but they would need a safe way home.",
+    "origin": "In 1972, geologist Harrison Schmitt walked on the Moon as part of Apollo 17.[1] More than half a century later, a robot was sending back close views of unfamiliar rocks on Mars.[2]",
+    "agree": "A robot can spend years in places where a small accident could kill a crew. If it gets stuck or wears out, we can build what we learned into the next one.",
+    "disagree": "A scientist can spot an odd rock out of the corner of an eye and change plans on the spot. Some questions, such as how people cope far from Earth, need a crew to answer them.",
+    "facts": "In August 2026, NASA’s Perseverance rover photographed pale boulders on a Martian hillside beyond Jezero crater.[2] NASA designed the Artemis II mission so astronauts would be both scientists and research subjects.[3] During their 2026 trip around the Moon, the crew helped study how the human body copes with deep space.[4]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Apollo 17",
+        "url": "https://en.wikipedia.org/wiki/Apollo_17",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "A Journey to the Depths of Ancient Mars?",
+        "url": "https://science.nasa.gov/blog/a-journey-to-the-depths-of-ancient-mars/",
+        "from": "NASA",
+        "date": "2026-10-05"
+      },
+      {
+        "kind": "read",
+        "title": "Artemis II Crew Both Subjects and Scientists in NASA Deep Space Research",
+        "url": "https://www.nasa.gov/general/artemis-ii-crew-both-subjects-and-scientists-in-nasa-deep-space-research/",
+        "from": "NASA",
+        "date": "2025-09-11"
+      },
+      {
+        "kind": "news",
+        "title": "NASA Welcomes Record-Setting Artemis II Moonfarers Back to Earth",
+        "url": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
+        "from": "NASA",
+        "date": "2026-04-10"
+      }
+    ]
+  },
+  "space-6": {
+    "about": "Owning a landing craft is different from owning the ground beneath it. A landowner might be able to sell a crater or tell another explorer to stay out.",
+    "origin": "The Outer Space Treaty came into force in 1967.[1] It bars nations from claiming the Moon as their territory, even by occupying it.[1] Private sellers have still offered certificates for pieces of lunar land.[2]",
+    "agree": "The people who get there first could fence off the best places to land and leave everyone else with scraps. A shared Moon keeps future explorers in the picture.",
+    "disagree": "Someone building a home needs confidence that another crew cannot take over the site. Secure rights to a small plot could make it worth paying for a permanent base.",
+    "facts": "The treaty promises countries free access to all areas of the Moon.[1] The Artemis Accords distinguish taking resources from claiming territory.[3] Under those accords, collecting something from the surface does not by itself amount to a national claim on the land.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Outer Space Treaty",
+        "url": "https://2009-2017.state.gov/t/avc/trty/187157.htm",
+        "from": "US Department of State",
+        "date": "1967-01-27"
+      },
+      {
+        "kind": "wiki",
+        "title": "Extraterrestrial real estate",
+        "url": "https://en.wikipedia.org/wiki/Extraterrestrial_real_estate",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "The Artemis Accords",
+        "url": "https://www.nasa.gov/wp-content/uploads/2022/11/Artemis-Accords-signed-13Oct2020.pdf",
+        "from": "NASA",
+        "date": "2020-10-13"
+      }
+    ]
+  },
+  "space-7": {
+    "about": "A mine in space could supply water for spacecraft or bring metal back to Earth. The second business has to compete with mines and recycling plants already on the ground.",
+    "origin": "Research on mining asteroids picked up in the 1970s after the Moon landings.[3] In 2018 a team tried to work out when getting platinum from space might leave a smaller environmental footprint.[2]",
+    "agree": "Leaving metal in the ground could spare rivers and forests here. A rich deposit on an asteroid might be worth the trouble if a spacecraft could bring back enough material.",
+    "disagree": "Rockets and mining equipment still have to be built somewhere. We could put that effort into recovering metals from discarded goods and getting more use out of what we already have.",
+    "facts": "In 2023, NASA brought back 121.6 grams of material from the asteroid Bennu for research.[1] In the 2018 estimate, the environmental case for platinum depended on how much a spacecraft returned.[2] The comparison left out building the rocket and spacecraft.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "NASA Announces OSIRIS-REx Bulk Sample Mass",
+        "url": "https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/",
+        "from": "NASA",
+        "date": "2024-02-15"
+      },
+      {
+        "kind": "study",
+        "title": "Exploring Potential Environmental Benefits of Asteroid Mining",
+        "url": "https://arxiv.org/abs/1810.04749",
+        "from": "arXiv",
+        "date": "2018-10-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Asteroid mining",
+        "url": "https://en.wikipedia.org/wiki/Asteroid_mining",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "space-8": {
+    "about": "The thought that Earth is a tiny speck can put a bad day in perspective. It can also make a person feel very far from solid ground.",
+    "origin": "In 1987, writer Frank White named the overview effect.[2] It describes a change in how some astronauts think about life after seeing Earth from space.[2]",
+    "agree": "When I picture the space between stars, the thing I am worrying about shrinks to a manageable size. I can give it some attention without letting it fill my whole world.",
+    "disagree": "Trying to picture distances that vast makes me dizzy. I feel steadier when I turn to something small enough to hold or a person close enough to hear me.",
+    "facts": "In experiments reported in 2021, people who were led to feel awe reported less everyday stress than people prompted to feel emotions such as amusement or pride.[1] The researchers also studied the view from a tower.[1] That leaves room for a different reaction to imagining deep space.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Awe, daily stress, and elevated life satisfaction",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33764120/",
+        "from": "PubMed",
+        "date": "2021-04"
+      },
+      {
+        "kind": "read",
+        "title": "The Overview Effect: Astronaut Perspectives from 25 Years in Low Earth Orbit",
+        "url": "https://www.nasa.gov/centers-and-facilities/johnson/the-overview-effect-astronaut-perspectives-from-25-years-in-low-earth-orbit/",
+        "from": "NASA",
+        "date": "2025-11-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "Overview effect",
+        "url": "https://en.wikipedia.org/wiki/Overview_effect",
+        "from": "Wikipedia"
+      }
+    ]
+  }
+}

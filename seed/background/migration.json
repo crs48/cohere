@@ -1,0 +1,777 @@
+{
+  "migration-1": {
+    "about": "Starting again can mean leaving behind the people who would help if things went wrong. How much courage it takes might depend on what’s waiting at the other end.",
+    "origin": "Between 1892 and 1954 about 12 million immigrants passed through Ellis Island in New York Harbor.[2]",
+    "agree": "It takes nerve to give up a place where you know how everything works. Even with a job waiting, you may have to make friends all over again and learn how to ask for help.",
+    "disagree": "With relatives ready to take you in and much better prospects abroad, moving might be the easier choice. Staying to raise a family somewhere with few opportunities can take just as much courage.",
+    "facts": "In 2025 KFF and The New York Times asked immigrants in the US whether, with hindsight, they’d still choose to move there.[1] Some 70% said yes, 9% said no and 21% were unsure.[1] The survey can tell us about people who stayed, but it leaves out those who went home.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "KFF/New York Times 2025 Survey of Immigrants: Worries and Experiences Amid Increased Immigration Enforcement",
+        "url": "https://www.kff.org/racial-equity-and-health-policy/kff-new-york-times-2025-survey-of-immigrants-worries-and-experiences-amid-increased-immigration-enforcement/",
+        "from": "KFF",
+        "date": "2025-11-18"
+      },
+      {
+        "kind": "wiki",
+        "title": "Ellis Island",
+        "url": "https://en.wikipedia.org/wiki/Ellis_Island",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "International Migrant Stock 2024: Key facts and figures",
+        "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_intlmigstock_2024_key_facts_and_figures_advance-unedited.pdf",
+        "from": "United Nations",
+        "date": "2025-01"
+      },
+      {
+        "kind": "video",
+        "title": "Arrival of immigrants, Ellis Island",
+        "url": "https://www.youtube.com/watch?v=pzHeOH7h52c",
+        "from": "Library of Congress",
+        "date": "2010-06-03"
+      }
+    ]
+  },
+  "migration-2": {
+    "about": "A baby born to parents visiting from abroad might grow up in the country of birth or leave a few days later. Should the baby’s membership in that country be settled either way?",
+    "origin": "In 1868 the US added the Fourteenth Amendment to its Constitution.[1] It grants citizenship to people born in the country and subject to its authority.[1] Courts have had to decide what that last condition means.[1]",
+    "agree": "Children shouldn’t inherit their parents’ immigration problems. A birth certificate can settle a child’s status from the start and let classmates grow up with the same rights.",
+    "disagree": "A child born during a short visit might have no other connection to the country. I’d grant citizenship to children of settled residents and guarantee a path for others who grow up there.",
+    "facts": "In June 2026 the US Supreme Court rejected a presidential order limiting citizenship at birth.[1][2] Federal judges blocked a new order in September and November.[2][6] In the UK, citizenship for children born there since 1983 generally depends on whether a parent was British or settled there at the birth.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Trump v. Barbara",
+        "url": "https://www.supremecourt.gov/opinions/25pdf/25-365_4hdj.pdf",
+        "from": "US Supreme Court",
+        "date": "2026-06-30"
+      },
+      {
+        "kind": "news",
+        "title": "US judge blocks Trump’s newest order limiting birthright citizenship",
+        "url": "https://www.reuters.com/world/us-judge-blocks-trumps-newest-order-limiting-birthright-citizenship-2026-09-02/",
+        "from": "Reuters",
+        "date": "2026-09-02"
+      },
+      {
+        "kind": "read",
+        "title": "Apply for citizenship if you were born in the UK: Who can apply",
+        "url": "https://www.gov.uk/apply-citizenship-born-uk/eligibility",
+        "from": "UK Government"
+      },
+      {
+        "kind": "wiki",
+        "title": "Jus soli",
+        "url": "https://en.wikipedia.org/wiki/Jus_soli",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Defeat for Trump as US Supreme Court rejects end to birthright citizenship | BBC News",
+        "url": "https://www.youtube.com/watch?v=B1UwZMGaPpM",
+        "from": "BBC News",
+        "date": "2026-06-30"
+      },
+      {
+        "kind": "post",
+        "title": "Reuters reports a second court order blocking the new US citizenship rule",
+        "url": "https://bsky.app/profile/legal.reuters.com/post/3n3co2m3ez22l",
+        "from": "Reuters Legal on Bluesky",
+        "date": "2026-11-27"
+      }
+    ]
+  },
+  "migration-3": {
+    "about": "Imagine a hospital needs a nurse and a nurse already working there wants a parent to join her. One application could fill a vacancy. The other might help keep a nurse on staff.",
+    "origin": "In 1967 Canada introduced a system that gave applicants points for qualities such as education and language skills.[2] It offers a way to compare applicants who don’t already have relatives in the country.",
+    "agree": "A place should be open to the best qualified person, even if nobody in their family has ever had the chance to move abroad. The public gains when a clinic can finally hire a doctor.",
+    "disagree": "A relative who looks after children or an aging parent can make it possible for someone else to work. A list of qualifications can miss that contribution, as well as what families mean to one another.",
+    "facts": "Canada’s plan published in November 2026 set a target of 380,000 new permanent residents for 2027.[1] It allocated 244,700 places to economic immigration and 81,000 to the family category.[1] Of the family places, 66,000 were for spouses, partners and children.[1] Relatives can have valuable skills too.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Supplementary Information for the 2027-2029 Immigration Levels Plan",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/immigration-system/levels/supplementary-immigration-levels-2027-2029.html",
+        "from": "Government of Canada",
+        "date": "2026-11-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Points-based immigration system",
+        "url": "https://en.wikipedia.org/wiki/Points-based_immigration_system",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Canada Looks to Drive Economic Growth with Revised Express Entry System | Rogers tv",
+        "url": "https://www.youtube.com/watch?v=sIu7jtveyJs",
+        "from": "Rogers tv",
+        "date": "2026-10-16"
+      }
+    ]
+  },
+  "migration-4": {
+    "about": "Learning enough to chat with a neighbor is different from having to pass a test to stay. In a country with several languages, the one used at work may differ from the one used nearby.",
+    "origin": "In 1906 a US law generally required people applying to become citizens to be able to speak English.[3] The law made some exceptions.[3]",
+    "agree": "I’d want to explain a problem to a doctor and talk to my child’s teacher without always asking someone else to speak for me. Neighbors can get to know each other more easily too.",
+    "disagree": "Someone working long hours and caring for children may have little time for lessons. Being a good neighbor can mean helping in all sorts of ways while still relying on an interpreter.",
+    "facts": "In a 2023 report, 70% of immigrants who had lived in an EU country for at least ten years said they spoke its language at an advanced level or better.[1] Among recent arrivals the figure was 40%.[1] In January 2026 the UK raised the English standard for most work visas.[2]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Indicators of Immigrant Integration 2023",
+        "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/06/indicators-of-immigrant-integration-2023_70d202c4/1d5020a6-en.pdf",
+        "from": "OECD and European Commission",
+        "date": "2023-06-15"
+      },
+      {
+        "kind": "news",
+        "title": "Higher standard of English now required to settle in the UK",
+        "url": "https://www.gov.uk/government/news/higher-standard-of-english-now-required-to-settle-in-the-uk",
+        "from": "UK Government",
+        "date": "2026-03-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Naturalization Act of 1906",
+        "url": "https://en.wikipedia.org/wiki/Naturalization_Act_of_1906",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Skilled Worker visa: Knowledge of English",
+        "url": "https://www.gov.uk/skilled-worker-visa/knowledge-of-english",
+        "from": "UK Government"
+      },
+      {
+        "kind": "video",
+        "title": "Germany’s skilled labor shortage - Helping migrants find work | DW Documentary",
+        "url": "https://www.youtube.com/watch?v=ScG9EKWd8Dc",
+        "from": "DW Documentary",
+        "date": "2025-09-16"
+      }
+    ]
+  },
+  "migration-5": {
+    "about": "A country can give people somewhere safe to live while a war lasts without deciding at the border who can stay permanently. It still has to find places in schools and somewhere for families to sleep.",
+    "origin": "In 2022 EU governments invoked a law from 2001 to offer temporary protection to people fleeing Russia’s invasion of Ukraine.[4]",
+    "agree": "Someone who needs a safe place tonight can’t wait for governments to agree on a budget. I’d offer shelter first and work out how to share the cost with other countries afterward.",
+    "disagree": "The same money might keep more people safe if it paid for homes and schools in countries nearer the fighting. I’d look at how far the money goes before making a promise.",
+    "facts": "The OECD estimated that helping refugees from Ukraine cost its European members €26.6 billion in 2022.[2] In July 2026 EU countries agreed to extend temporary protection until March 2028.[3] At the end of October 2026 some 4.38 million people from outside the EU who had fled Ukraine held that status in the EU.[1]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Temporary protection for 4.38 million in October 2026",
+        "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261222-3",
+        "from": "Eurostat",
+        "date": "2026-12-22"
+      },
+      {
+        "kind": "study",
+        "title": "Responding to the Ukrainian refugee crisis: International Migration Outlook 2022",
+        "url": "https://www.oecd.org/en/publications/international-migration-outlook-2022_30fe16d2-en/full-report/component-8.html",
+        "from": "OECD",
+        "date": "2022-10-10"
+      },
+      {
+        "kind": "news",
+        "title": "EU countries agree to extend temporary protection for those fleeing Ukraine until March 2028",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/07/15/eu-countries-agree-to-extend-temporary-protection-for-those-fleeing-ukraine-until-march-2028/",
+        "from": "Council of the European Union",
+        "date": "2026-07-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "Temporary Protection Directive",
+        "url": "https://en.wikipedia.org/wiki/Temporary_Protection_Directive",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "The Commission proposes extending protection for people fleeing Ukraine",
+        "url": "https://bsky.app/profile/ec.europa.eu/post/3mp6i74si2k2b",
+        "from": "European Commission on Bluesky",
+        "date": "2026-06-26"
+      }
+    ]
+  },
+  "migration-6": {
+    "about": "How someone arrived and whether it’s safe to send them back are separate questions. A rule could require departure after officials hear a claim for protection or leave no room to hear it.",
+    "origin": "The 1951 Refugee Convention bars countries from punishing qualifying refugees just for entering without permission.[1] They must come directly from danger, report promptly to the authorities and show good cause for their entry.[1]",
+    "agree": "People who wait to get permission may have spent years apart from family. It’s hard to defend making them wait if crossing the border without permission leaves someone else better off.",
+    "disagree": "Someone escaping persecution may have no safe way to wait or ask for permission. I’d hear the person’s case before deciding that a border crossing should mean a return to danger.",
+    "facts": "In 2024 the UN refugee agency said protection from penalties can also cover people seeking asylum.[2] That doesn’t settle whether they qualify to stay. Under the EU’s 2026 asylum rules, officials issue orders to leave along with refusals or soon afterward, and both decisions can be appealed.[3][5]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "The 1951 Convention and 1967 Protocol relating to the Status of Refugees",
+        "url": "https://www.unhcr.org/docs/default/2025-02/1951-refugee-convention-1967-protocol.pdf",
+        "from": "UNHCR"
+      },
+      {
+        "kind": "news",
+        "title": "UNHCR issues latest guidance against penalization of asylum-seekers for irregular entry",
+        "url": "https://www.unhcr.org/news/briefing-notes/unhcr-issues-latest-guidance-against-penalization-asylum-seekers-irregular",
+        "from": "UNHCR",
+        "date": "2024-09-27"
+      },
+      {
+        "kind": "read",
+        "title": "Asylum in the EU",
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/asylum-eu_en",
+        "from": "European Commission"
+      },
+      {
+        "kind": "wiki",
+        "title": "Deportation",
+        "url": "https://en.wikipedia.org/wiki/Deportation",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Questions and answers on the Pact on Migration and Asylum",
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/pact-migration-and-asylum/questions-and-answers-pact-migration-and-asylum_en",
+        "from": "European Commission",
+        "date": "2026-06-12"
+      }
+    ]
+  },
+  "migration-7": {
+    "about": "A right to leave home isn’t much use without somewhere to go. But letting people live where they choose could still leave a separate decision about voting and citizenship.",
+    "origin": "The Universal Declaration of Human Rights of 1948 recognizes a right to leave any country and to return to your own.[1] It stops short of a right to settle anywhere you like.[1]",
+    "agree": "Being born on one side of a line shouldn’t decide where you can work or whom you can live with. People who move should have to follow local laws just like everyone else.",
+    "disagree": "Even an ideal community needs some say over how quickly it grows. People who live there have to make room for new homes and agree on how to share scarce land and water.",
+    "facts": "The EU offers one example of shared rights across borders. Its citizens can move to another member country to live and work, although after three months they may need to register there.[2] At the start of 2025 about 14.1 million people in the EU were citizens of another member country.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Universal Declaration of Human Rights",
+        "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+        "from": "United Nations",
+        "date": "1948-12-10"
+      },
+      {
+        "kind": "read",
+        "title": "Residence rights when living abroad in the EU - Your Europe",
+        "url": "https://europa.eu/youreurope/citizens/residence/residence-rights/index_en.htm",
+        "from": "European Union",
+        "date": "2026-11-03"
+      },
+      {
+        "kind": "data",
+        "title": "EU population diversity by citizenship and country of birth",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/1275.pdf",
+        "from": "Eurostat",
+        "date": "2026-02-02"
+      },
+      {
+        "kind": "wiki",
+        "title": "European Union citizenship",
+        "url": "https://en.wikipedia.org/wiki/European_Union_citizenship",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "How do you benefit from the freedom of movement in the EU?",
+        "url": "https://www.youtube.com/watch?v=EjQJcjlQ4rU",
+        "from": "European Parliament",
+        "date": "2025-08-06"
+      }
+    ]
+  },
+  "migration-8": {
+    "about": "Staying in the same place can mean watching it change around you. What would make it feel like home if your friends moved away and the streets looked different?",
+    "origin": "Researchers call the bond people feel with a particular spot “place attachment”.[3] In 2018 a US survey asked adults who had stayed near home what kept them there.[2]",
+    "agree": "I’d love to be the person who knows what used to stand on the corner and remembers the new teacher as a schoolchild. I can explore the world and still come back to the people who know me best.",
+    "disagree": "Somewhere new would give me a chance to meet people who don’t already have an idea of who I am. I’d like to find out which parts of home I’d choose for myself.",
+    "facts": "In a 2025 YouGov poll in Britain, 33% said they had always lived in the area where they grew up, ignoring short spells away.[1] In rounded figures, 12% had returned, 52% lived elsewhere and 4% weren’t sure.[1] In the US survey, 35% of those who had stayed gave being near family as a main reason.[2] Staying doesn’t necessarily mean being happy there.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Ignoring short periods away like university, which of the following best applies to you?",
+        "url": "https://yougov.com/en-gb/daily-results/20250117-bda7c-3",
+        "from": "YouGov",
+        "date": "2025-01-17"
+      },
+      {
+        "kind": "data",
+        "title": "Americans fairly satisfied with their local communities",
+        "url": "https://www.pewresearch.org/social-trends/2018/05/22/americans-satisfaction-with-and-attachment-to-their-communities/",
+        "from": "Pew Research Center",
+        "date": "2018-05-22"
+      },
+      {
+        "kind": "wiki",
+        "title": "Place attachment",
+        "url": "https://en.wikipedia.org/wiki/Place_attachment",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Taiye Selasi: Don’t ask where I’m from, ask where I’m a local | TED",
+        "url": "https://www.youtube.com/watch?v=LYCKzpXEW6E",
+        "from": "TED",
+        "date": "2015-10-20"
+      }
+    ]
+  },
+  "migration-9": {
+    "about": "What if the authorities you would normally turn to for help were the very people threatening you? The case for asylum starts with the danger at home and whether anyone there can protect you.",
+    "origin": "The Refugee Convention of 1951 set out grounds for protection that include religion and political opinion.[1] A 1967 agreement removed the original time limit on which events could qualify.[4]",
+    "agree": "Nobody should have to hide a faith, deny who they are or give up speaking freely to stay alive. When a country can’t protect its own people, somewhere else must be ready to help.",
+    "disagree": "I’d decide by how much danger a person faces. Someone in equal peril from a war or a criminal gang deserves just as much help even if nobody has singled them out for their beliefs.",
+    "facts": "The convention generally bars returning refugees to a threat to life or freedom because of race, religion, nationality, membership of a particular social group or political opinion.[2] In 2025 EU countries granted protection to about 361,000 asylum seekers.[3] Around 51% of those received refugee status and the rest received other forms of protection.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Refugee definition",
+        "url": "https://emergency.unhcr.org/protection/legal-framework/refugee-definition",
+        "from": "UNHCR",
+        "date": "2025-12-01"
+      },
+      {
+        "kind": "law",
+        "title": "The 1951 Convention and 1967 Protocol relating to the Status of Refugees",
+        "url": "https://www.unhcr.org/docs/default/2025-02/1951-refugee-convention-1967-protocol.pdf",
+        "from": "UNHCR"
+      },
+      {
+        "kind": "data",
+        "title": "Asylum decisions - annual statistics",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/127621.pdf",
+        "from": "Eurostat",
+        "date": "2026-04-17"
+      },
+      {
+        "kind": "wiki",
+        "title": "Convention Relating to the Status of Refugees",
+        "url": "https://en.wikipedia.org/wiki/Convention_Relating_to_the_Status_of_Refugees",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "What does it mean to be a refugee? - Benedetta Berti and Evelien Borgman",
+        "url": "https://www.youtube.com/watch?v=25bwiSikRsI",
+        "from": "TED-Ed",
+        "date": "2016-06-16"
+      }
+    ]
+  },
+  "migration-10": {
+    "about": "A short deadline can give someone a date to plan around. But what happens if a witness abroad can’t be reached in time, or if the decision has to be made without an interpreter?",
+    "origin": "In June 2026 the EU began applying new asylum rules.[1] For some claims considered at the border, the usual limit is 12 weeks including any appeal.[1]",
+    "agree": "While I wait, I can’t plan where my children will go to school or where we’ll live. Give officials the time and staff to hear me properly and a firm deadline for an answer.",
+    "disagree": "Fairness has to come first. Someone who has escaped persecution may need months to trust an interviewer enough to tell the whole story. A fast mistake can be a life-changing one.",
+    "facts": "In the UK, officials processed 72% of asylum claims made in the first three months of 2026 within six months.[3] A first decision can change. In 2025 people won protection in 20.9% of final EU decisions on appeal or review, more than 35,000 people in all.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Questions and answers on the Pact on Migration and Asylum",
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/pact-migration-and-asylum/questions-and-answers-pact-migration-and-asylum_en",
+        "from": "European Commission",
+        "date": "2026-06-12"
+      },
+      {
+        "kind": "data",
+        "title": "Asylum decisions - annual statistics",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/127621.pdf",
+        "from": "Eurostat",
+        "date": "2026-04-17"
+      },
+      {
+        "kind": "data",
+        "title": "How many people are in the UK asylum system?",
+        "url": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026/how-many-people-are-in-the-uk-asylum-system",
+        "from": "UK Home Office",
+        "date": "2026-11-26"
+      },
+      {
+        "kind": "wiki",
+        "title": "Right of asylum",
+        "url": "https://en.wikipedia.org/wiki/Right_of_asylum",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "post",
+        "title": "The UN refugee chief calls for stronger asylum systems",
+        "url": "https://bsky.app/profile/unhcr.org/post/3n4aolydjdw2d",
+        "from": "UNHCR on Bluesky",
+        "date": "2026-12-09"
+      }
+    ]
+  },
+  "migration-11": {
+    "about": "Help could mean paying for extra school places in a town close to a border. It could also mean offering people a permanent home elsewhere so the first town doesn’t have to do everything.",
+    "origin": "In December 2018 the UN General Assembly backed the Global Compact on Refugees.[2] One of its main aims was to ease pressure on the countries providing shelter.[2]",
+    "agree": "A border is a matter of geography. It shouldn’t leave a few countries paying most of the cost of helping people in danger. Sharing that cost can keep schools and clinics open for everyone.",
+    "disagree": "A big country can take in many people and hardly feel it. A small island can struggle with a few arrivals. I’d give extra help wherever services are most stretched, regardless of the total.",
+    "facts": "At midyear in 2026, 65% of refugees and others needing international protection lived in countries next to their own.[1] Low- and middle-income countries hosted 71% of the worldwide total.[1] In Uganda a World Bank project announced in 2020 aimed to add 30,000 secondary school places in areas hosting refugees.[3]",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Mid-Year Trends 2026",
+        "url": "https://www.unhcr.org/sites/default/files/docs/default/2026-11/mid-year-trends-report-2026.pdf",
+        "from": "UNHCR",
+        "date": "2026-11-17"
+      },
+      {
+        "kind": "read",
+        "title": "The Global Compact on Refugees",
+        "url": "https://www.unhcr.org/refugeecompact",
+        "from": "UNHCR",
+        "date": "2018-12-17"
+      },
+      {
+        "kind": "news",
+        "title": "World Bank Provides $150 Million to Enable More Ugandan Children to Access and Complete Secondary Education",
+        "url": "https://www.worldbank.org/en/news/press-release/2020/07/23/world-bank-provides-150-million-to-enable-more-ugandan-children-to-access-and-complete-secondary-education",
+        "from": "World Bank",
+        "date": "2020-07-23"
+      },
+      {
+        "kind": "video",
+        "title": "I spent my first World Refugee Day as High Commissioner, in Ethiopia",
+        "url": "https://www.youtube.com/watch?v=DB_l9kAzRz4",
+        "from": "UNHCR, the UN Refugee Agency",
+        "date": "2026-06-20"
+      },
+      {
+        "kind": "post",
+        "title": "The UN refugee chief calls for stronger asylum systems",
+        "url": "https://bsky.app/profile/unhcr.org/post/3n4aolydjdw2d",
+        "from": "UNHCR on Bluesky",
+        "date": "2026-12-09"
+      }
+    ]
+  },
+  "migration-12": {
+    "about": "A class teaches you the words for a job interview. A work placement might give you a local reference and a reason to practice those words every day.",
+    "origin": "In a study published in 2020, researchers tested a program in Sweden that combined language lessons, supervised work and help looking for jobs.[1] A large employer in Gothenburg helped design it.[1]",
+    "agree": "People can spend years out of work because nobody will give them a first chance. A little help early on could let someone earn a living and start paying taxes much sooner.",
+    "disagree": "My neighbors who are out of work need help too. I’d ask employers who want to hire from abroad to pay for lessons and make public job programs available on the same terms to everyone.",
+    "facts": "In the Swedish trial, about 30% of refugees offered the program were employed in a typical month in the year after it ended, compared with 15% in the comparison group.[1] A 2023 study of an adult English program in Massachusetts used a lottery for places.[2] It estimated that participation raised annual earnings by $2,400.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Labor market integration of low-educated refugees",
+        "url": "https://www.ifau.se/en/Research/Publications/Working-papers/2020/labor-market-integration-of-low-educated-refugees/",
+        "from": "IFAU",
+        "date": "2020"
+      },
+      {
+        "kind": "study",
+        "title": "Immigrant Integration in the United States: The Role of Adult English Language Training",
+        "url": "https://www.aeaweb.org/articles?id=10.1257%2Fpol.20210336",
+        "from": "American Economic Journal",
+        "date": "2023-08"
+      },
+      {
+        "kind": "read",
+        "title": "Learning the language",
+        "url": "https://www.aeaweb.org/research/language-training-immigration-us",
+        "from": "American Economic Association",
+        "date": "2023-09-05"
+      },
+      {
+        "kind": "video",
+        "title": "Germany’s skilled labor shortage - Helping migrants find work | DW Documentary",
+        "url": "https://www.youtube.com/watch?v=ScG9EKWd8Dc",
+        "from": "DW Documentary",
+        "date": "2025-09-16"
+      }
+    ]
+  },
+  "migration-13": {
+    "about": "A person can agree to pay for an unauthorized border crossing and still be at the mercy of the people arranging it. A law against profiting from the trip could treat passengers and organizers differently.",
+    "origin": "In 2000 the UN General Assembly adopted an agreement on migrant smuggling.[3] It calls on countries to make it a crime to arrange illegal entry for money or another material benefit.[1]",
+    "agree": "The person collecting the money can walk away while a family takes all the risks. Taking the profits away and prosecuting organizers could spare other families the same danger.",
+    "disagree": "If there’s no safe way to get across, breaking up one group could leave desperate people dealing with a more dangerous one. I’d put the money into safe routes and rescue services first.",
+    "facts": "The UN agreement says people aren’t liable to prosecution under it simply for being smuggled.[1] In December 2026 the EU created a way to target organized crime outside the EU, including migrant smuggling.[2] The measures include freezing funds and barring individuals from traveling to the EU.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "United Nations Convention against Transnational Organized Crime",
+        "url": "https://treaties-prod.un.org/doc/source/docs/A_RES_55_25-E.pdf",
+        "from": "United Nations",
+        "date": "2000-11-15"
+      },
+      {
+        "kind": "news",
+        "title": "Council establishes new sanctions regime to combat human trafficking, migrant smuggling, drug trafficking…",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/council-establishes-new-sanctions-regime-to-combat-human-trafficking-migrant-smuggling-drug-trafficking-and-other-actions-originating-outside-the-eu-that-pose-a-security-threat-to-the-eu/pdf/",
+        "from": "Council of the European Union",
+        "date": "2026-12-14"
+      },
+      {
+        "kind": "wiki",
+        "title": "Protocol Against the Smuggling of Migrants by Land, Sea and Air",
+        "url": "https://en.wikipedia.org/wiki/Protocol_Against_the_Smuggling_of_Migrants_by_Land%2C_Sea_and_Air",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "What is Migrant Smuggling?",
+        "url": "https://www.youtube.com/watch?v=W8vlgRa8EQw",
+        "from": "UNODC",
+        "date": "2022-04-19"
+      },
+      {
+        "kind": "video",
+        "title": "BBC investigates violent cross-Channel migrant smuggling gangs | BBC News",
+        "url": "https://www.youtube.com/watch?v=TDEpDTHxvQQ",
+        "from": "BBC News",
+        "date": "2025-08-05"
+      }
+    ]
+  },
+  "migration-14": {
+    "about": "An apartment block or a school takes years to build. A town can need extra rooms long before the next population count changes how much money it gets.",
+    "origin": "In 2022 the UK started Homes for Ukraine, a program that let households offer accommodation to people fleeing the war.[2] The government also set aside money for local councils for each person they took in.[1]",
+    "agree": "The whole country sets the rules on who can come. One town shouldn’t have to choose between turning families away and asking children already there to learn in packed classrooms.",
+    "disagree": "A town that has lost people can still have a long waiting list for homes and a school in disrepair. I’d divide the money according to shortages, however they came about.",
+    "facts": "In November 2026 the UK government listed a payment of £5,900 to councils per guest under Homes for Ukraine.[1] It announced a lower rate of £3,300 for arrivals from January 2027.[1] A different approach in Uganda directed part of a 2020 school expansion project to districts hosting refugees.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Funding for councils: Homes for Ukraine",
+        "url": "https://www.gov.uk/guidance/funding-for-councils-homes-for-ukraine",
+        "from": "UK Government",
+        "date": "2026-11-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Homes for Ukraine",
+        "url": "https://en.wikipedia.org/wiki/Homes_for_Ukraine",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "news",
+        "title": "World Bank Provides $150 Million to Enable More Ugandan Children to Access and Complete Secondary Education",
+        "url": "https://www.worldbank.org/en/news/press-release/2020/07/23/world-bank-provides-150-million-to-enable-more-ugandan-children-to-access-and-complete-secondary-education",
+        "from": "World Bank",
+        "date": "2020-07-23"
+      },
+      {
+        "kind": "read",
+        "title": "The Global Compact on Refugees",
+        "url": "https://www.unhcr.org/refugeecompact",
+        "from": "UNHCR",
+        "date": "2018-12-17"
+      }
+    ]
+  },
+  "migration-15": {
+    "about": "One way to take in more refugees is to offer permanent homes to people who already found shelter abroad but can’t safely stay there or go home.[2] That’s called resettlement.[2]",
+    "origin": "Between 1947 and 1951 the International Refugee Organization resettled more than a million people who had been scattered across Europe after World War II.[3]",
+    "agree": "If we have room to give another family a safe future, we should offer it. A place here can also relieve pressure on a country that kept its border open when people fled.",
+    "disagree": "I want us to keep our promises to families already here. If we can’t find them housing or get their children into school, I’d help more families abroad until we can do better at home.",
+    "facts": "In June 2026 the UN refugee agency estimated that 2.4 million refugees would need resettlement in 2027.[1] About 37,000 people moved to another country with its help through resettlement in 2025, down from over 116,000 in 2024.[1] Those figures cover only moves the agency helped arrange.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "UNHCR calls to expand refugee resettlement lifeline as part of global solutions drive",
+        "url": "https://www.unhcr.org/news/briefing-notes/unhcr-calls-expand-refugee-resettlement-lifeline-part-global-solutions-drive",
+        "from": "UNHCR",
+        "date": "2026-06-16"
+      },
+      {
+        "kind": "read",
+        "title": "Resettlement",
+        "url": "https://www.unhcr.org/what-we-do/building-better-futures/long-term-solutions/resettlement",
+        "from": "UNHCR"
+      },
+      {
+        "kind": "wiki",
+        "title": "Third-country resettlement",
+        "url": "https://en.wikipedia.org/wiki/Third-country_resettlement",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Mid-Year Trends 2026",
+        "url": "https://www.unhcr.org/sites/default/files/docs/default/2026-11/mid-year-trends-report-2026.pdf",
+        "from": "UNHCR",
+        "date": "2026-11-17"
+      },
+      {
+        "kind": "video",
+        "title": "I spent my first World Refugee Day as High Commissioner, in Ethiopia",
+        "url": "https://www.youtube.com/watch?v=DB_l9kAzRz4",
+        "from": "UNHCR, the UN Refugee Agency",
+        "date": "2026-06-20"
+      }
+    ]
+  },
+  "migration-16": {
+    "about": "Think about the number arriving each year, how many others leave and where newcomers settle. A country’s population might barely change while one town has to build a new school.",
+    "origin": "In 1924 the US passed a law limiting immigration by national origin.[3] In 1965 Gallup began asking Americans whether to increase immigration, decrease it or leave it about the same.[1]",
+    "agree": "If we can’t build homes or train teachers quickly enough, people who arrive and people already here both lose out. Slowing arrivals would give the busiest towns time to catch up.",
+    "disagree": "A place where young people have moved away may have empty homes and businesses desperate to hire. Cutting the number for the whole country could make it harder to keep those towns alive.",
+    "facts": "In June 2026 Gallup found that 35% of US adults wanted immigration kept at the same level, 31% wanted more, 29% wanted less and 5% had no opinion.[1][4] In the same poll, 73% called immigration a good thing for the country and 21% a bad thing.[1] Someone can welcome immigration and still want a different pace.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Americans’ Support for Immigration Down, Still Strong",
+        "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong",
+        "from": "Gallup",
+        "date": "2026-07-09"
+      },
+      {
+        "kind": "data",
+        "title": "Key findings about U.S. immigrants",
+        "url": "https://www.pewresearch.org/short-reads/2025/08/21/key-findings-about-us-immigrants/",
+        "from": "Pew Research Center",
+        "date": "2025-08-21"
+      },
+      {
+        "kind": "wiki",
+        "title": "Immigration Act of 1924",
+        "url": "https://en.wikipedia.org/wiki/Immigration_Act_of_1924",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Immigration",
+        "url": "https://news.gallup.com/poll/1660/immigration.aspx",
+        "from": "Gallup",
+        "date": "2026-06"
+      }
+    ]
+  },
+  "migration-17": {
+    "about": "A business might gain new customers and a worker might face more competition for a job. Even if the country gets richer overall, the gains and costs can fall on different people.",
+    "origin": "In 2021 the OECD compared what immigrants paid into public budgets with what governments spent on them in 22 European countries, Australia, Canada and the US.[1]",
+    "agree": "A newcomer might start a business, fill an empty job or look after an older person so their family can work. It’s easy to count the cost of a school place and miss years of benefits like those.",
+    "disagree": "A job filled for lower pay is a saving for the employer but can mean a smaller paycheck for someone else. Higher rents and crowded services can swallow up the gains for people on low incomes.",
+    "facts": "From 2006 to 2018 immigrants as a group in each country studied paid more in taxes and contributions than governments spent on their health, education and social protection.[1] Counting all public spending left a positive balance in about a third of countries.[1] In most, the overall balance was within 1% of the size of the economy in either direction.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The fiscal impact of immigration in OECD countries since the mid‑2000s",
+        "url": "https://www.oecd.org/en/publications/international-migration-outlook-2021_29f23e9d-en/full-report/component-8.html",
+        "from": "OECD",
+        "date": "2021-10-28"
+      },
+      {
+        "kind": "read",
+        "title": "The Fiscal Impact of Immigration in the UK",
+        "url": "https://migrationobservatory.ox.ac.uk/resources/briefings/the-fiscal-impact-of-immigration-in-the-UK/",
+        "from": "Migration Observatory",
+        "date": "2026-06-23"
+      },
+      {
+        "kind": "study",
+        "title": "World Development Report 2023: Migrants, Refugees, and Societies",
+        "url": "https://www.worldbank.org/en/publication/wdr2023",
+        "from": "World Bank",
+        "date": "2023-04-25"
+      },
+      {
+        "kind": "wiki",
+        "title": "Economic effects of immigration",
+        "url": "https://en.wikipedia.org/wiki/Economic_effects_of_immigration",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Do immigrants drain the public finances?",
+        "url": "https://www.youtube.com/watch?v=rSKVYQ4kxC4",
+        "from": "The Economist",
+        "date": "2025-04-22"
+      }
+    ]
+  },
+  "migration-18": {
+    "about": "Imagine losing a home to rising seas. A move inland might be possible on a continent and impossible on a small island. What protection should come with crossing a border?",
+    "origin": "In 1985 a UN researcher, Essam El-Hinnawi, used the term “environmental refugees” for people forced to leave home by damage to their surroundings.[5]",
+    "agree": "If my home becomes uninhabitable and there’s nowhere safe in my country, I need the same chance to start over as anyone else forced to flee. The cause matters less than the danger of returning.",
+    "disagree": "A separate agreement could let families move together and plan years ahead. Making them wait until they qualify as refugees could leave them stranded well past the best time to move.",
+    "facts": "Most people displaced by climate disasters stay in their own country.[1] Even across borders, a disaster alone generally doesn’t qualify someone for protection under the 1951 Refugee Convention.[2] In 2023 Australia and Tuvalu signed a treaty creating a different route.[3] Australia announced a ballot in 2025 for up to 280 people from Tuvalu a year to live, work and study there.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Law and policy for protection and climate action",
+        "url": "https://www.unhcr.org/what-we-do/build-better-futures/climate-change-and-displacement/law-and-policy-protection",
+        "from": "UNHCR"
+      },
+      {
+        "kind": "read",
+        "title": "Climate change and displacement",
+        "url": "https://www.unhcr.org/climate-change-and-displacement",
+        "from": "UNHCR"
+      },
+      {
+        "kind": "law",
+        "title": "Australia-Tuvalu Falepili Union treaty",
+        "url": "https://www.dfat.gov.au/geo/tuvalu/australia-tuvalu-falepili-union-treaty",
+        "from": "Australian Government",
+        "date": "2023-11-09"
+      },
+      {
+        "kind": "news",
+        "title": "Supporting stronger relationships in the Pacific through the opening of the Falepili Mobility Pathway ballot",
+        "url": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/supporting-stronger-relationships-pacific-through-opening-falepili-mobility-pathway-ballot",
+        "from": "Australian Minister for Foreign Affairs",
+        "date": "2025-06-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Environmental migrant",
+        "url": "https://en.wikipedia.org/wiki/Environmental_migrant",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Climate change and displacement - How people are being forced to flee their homes | DW Documentary",
+        "url": "https://www.youtube.com/watch?v=hE2cpcefDI4",
+        "from": "DW Documentary",
+        "date": "2026-08-22"
+      }
+    ]
+  },
+  "migration-19": {
+    "about": "A country could offer interviews abroad so people can apply before a journey. It could also insist that someone who reaches its border go elsewhere for a decision. Those policies leave very different choices.",
+    "origin": "In 2022 the UK and Rwanda agreed on a plan to send some people who reached Britain to Rwanda to have their claims heard there.[3] The UK repealed a law backing the plan in 2025.[4]",
+    "agree": "Someone who can get a decision close to home needn’t risk a dangerous trip to be heard. People without the money to travel would have a better chance of reaching safety too.",
+    "disagree": "A person fleeing the police may need to leave that night. A rule that everyone must apply elsewhere could shut out those in the greatest danger or leave them waiting in an unsafe place.",
+    "facts": "In 2023 the UK Supreme Court found grounds to fear that Rwanda might send people on to countries where they faced harm.[2] From June 2026 EU countries could decline to hear some claims if a safe country outside the EU could offer protection.[1] An agreement with that country can qualify even if the applicant has no prior connection to it.[1][5]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Council gives final greenlight to measures to make the EU’s asylum system more efficient and robust",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/02/23/council-gives-final-greenlight-to-measures-to-make-the-eu-s-asylum-system-more-efficient-and-robust/",
+        "from": "Council of the European Union",
+        "date": "2026-02-23"
+      },
+      {
+        "kind": "law",
+        "title": "R (on the application of AAA (Syria) and others) v Secretary of State for the Home Department",
+        "url": "https://supremecourt.uk/uploads/uksc_2023_0093_press_summary_435372d8db.pdf",
+        "from": "UK Supreme Court",
+        "date": "2023-11-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "Rwanda asylum plan",
+        "url": "https://en.wikipedia.org/wiki/Rwanda_asylum_plan",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "law",
+        "title": "Border Security, Asylum and Immigration Act 2025",
+        "url": "https://www.legislation.gov.uk/ukpga/2025/31/section/40",
+        "from": "UK Parliament",
+        "date": "2025-12-02"
+      },
+      {
+        "kind": "read",
+        "title": "Recent developments",
+        "url": "https://www.euaa.europa.eu/implementation-safe-country-concepts/recent-developments/",
+        "from": "European Union Agency for Asylum"
+      }
+    ]
+  }
+}

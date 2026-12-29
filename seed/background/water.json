@@ -265,7 +265,7 @@
     "origin": "England and Wales sold their public water authorities to private owners in 1989.[1] Spills and payouts have made people angry there. By 2023, the companies had paid out over 78 billion pounds in dividends and owed over 64 billion.[2]",
     "agree": "Customers pay to have their sewage treated. A company that lets it run into rivers has not done its job, so its owners should wait. If the money goes to repairs first, owners have a strong reason to get them done.",
     "disagree": "New sewers and treatment works cost billions, and investors put up that money only if they get something back. With no payouts for years, they would put it elsewhere, and the cleanup would be slower or bills would rise.",
-    "facts": "England counted 291,492 spills from storm overflows in 2025, 35 percent fewer than in 2024, much of it thanks to dry weather.[3] In 2025, the regulator fined Thames Water 122.7 million pounds, of which 18.2 million was for breaking dividend rules.[5] In December 2026, the British government promised to end private ownership of companies that keep failing.[6] Water bosses warned in 2024 that blocking dividends would hurt investment.[4]",
+    "facts": "England counted 291,492 spills from storm overflows in 2025, 35 percent fewer than in 2024, much of it thanks to dry weather.[3] In 2025, the regulator fined Thames Water 122.7 million pounds, of which 18.2 million was for breaking dividend rules.[5] In December 2026, the British government promised to end private ownership of companies that keep failing.[6] In 2024 the trade group Water UK said investors would leave without a return.[4]",
     "links": [
       {
         "kind": "wiki",
@@ -288,11 +288,11 @@
         "date": "2026-03-26"
       },
       {
-        "kind": "news",
-        "title": "UK Water Bosses Say Plans to Block Dividends Over Sewage Spills Will Hit Investment",
-        "url": "https://www.bloomberg.com/news/articles/2024-02-21/uk-water-bosses-say-government-spill-plans-will-kill-investment",
-        "from": "Bloomberg",
-        "date": "2024-02-21"
+        "kind": "opinion",
+        "title": "UK Water Industry: Myths vs. Facts",
+        "url": "https://water.org.uk/news-views-publications/views/myths-facts",
+        "from": "Water UK",
+        "date": "2024-10-31"
       },
       {
         "kind": "news",
