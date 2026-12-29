@@ -397,8 +397,10 @@ test("an answer lands below the post that it answers, and an answer to that a st
     await look(page)
     await press(sendAnswer(page))
     await expect(post(page, text)).toBeFocused()
+    // It is all there to see once it has come to its place, and nothing at the edges of the screen is over it.
+    await still(page)
+    await expect(post(page, text)).toBeInViewport({ ratio: 1 })
   }
-  await still(page)
   const [second, third, fourth] = steps.map((text) => post(page, text)) as [Locator, Locator, Locator]
   expect(await Promise.all([second, third, fourth].map(depthOf))).toEqual([2, 3, 3])
   const places = await Promise.all([post(page, "Who has an answer"), first, second, third, fourth].map(leftOf))
@@ -1519,6 +1521,80 @@ test.describe("with a keyboard", () => {
     await page.keyboard.press("t")
     await expect(field(page)).toBeFocused()
     await expect(field(page)).toHaveValue(`${letters.slice(0, -1)}\nx`)
+  })
+
+  test("J and K go from post to post, R answers the one you are on, and Escape goes back a step at a time", async ({
+    page,
+    context,
+    bluesky,
+  }) => {
+    const id = "free-speech-9"
+    await allowPosting(await enter(context))
+    const ann = somebody({ name: "Ann" })
+    const older = ann.say("The first of all.", id, { at: Date.now() - 60_000 })
+    ann.reply("A step further in.", older)
+    somebody({ name: "Bob" }).say("The newest of all.", id)
+    await page.goto(`/q/${id}`)
+    await expect(post(page, "A step further in.")).toBeVisible()
+    const isOn = (text: string) => expect(post(page, text)).toBeFocused()
+
+    // Out of the field with nothing in it, into what others have said.
+    await page.keyboard.press("t")
+    await expect(field(page)).toBeFocused()
+    await page.keyboard.press("ArrowDown")
+    await isOn("The newest of all.")
+    await page.keyboard.press("j")
+    await isOn("The first of all.")
+    await page.keyboard.press("j")
+    await isOn("A step further in.")
+    await page.keyboard.press("k")
+    await isOn("The first of all.")
+    // Before the first one is the field.
+    await page.keyboard.press("k")
+    await page.keyboard.press("k")
+    await expect(field(page)).toBeFocused()
+    await page.keyboard.press("ArrowDown")
+
+    // Elsewhere, R is for coming back to a question. Here it answers, and says so on the button.
+    await page.keyboard.press("j")
+    await expect(toAnswer(page, "The first of all.").locator("kbd")).toBeVisible()
+    await expect(toAnswer(page, "The newest of all.").locator("kbd")).toBeHidden()
+    await page.keyboard.press("r")
+    await expect(answerField(page, "Ann")).toBeFocused()
+    await page.keyboard.type("Jr!")
+    // With something in the field, Escape leads to the post that it answers, and R back into the same field.
+    await page.keyboard.press("Escape")
+    await isOn("The first of all.")
+    await page.keyboard.press("r")
+    await expect(answerField(page, "Ann")).toBeFocused()
+    await expect(answerField(page, "Ann")).toHaveValue("Jr!")
+    await page.keyboard.press("Control+Enter")
+    await isOn("Jr!")
+    expect(bluesky.written.filter(({ record }) => record.text === "Jr!")).toHaveLength(1)
+    await page.keyboard.press("k")
+    await isOn("A step further in.")
+
+    // The first Escape goes back to the question, and only the next one leaves it.
+    await page.keyboard.press("Escape")
+    await expect(page.getByRole("heading", { level: 1 })).toBeFocused()
+    await expect(page).toHaveURL(`/q/${id}`)
+    await page.keyboard.press("Escape")
+    await expect(page).not.toHaveURL(`/q/${id}`)
+  })
+
+  test("O opens the post you are on, and Enter answers it", async ({ page, context }) => {
+    const id = "free-speech-8"
+    const uri = somebody({ name: "Ann" }).say("Look at this over there.", id)
+    await context.route("https://bsky.app/**", (route) => route.fulfill({ body: "Bluesky" }))
+    await page.goto(`/q/${id}`)
+    await expect(post(page, "Look at this over there.")).toBeVisible()
+    await page.keyboard.press("t")
+    await page.keyboard.press("ArrowDown")
+    const [opened] = await Promise.all([context.waitForEvent("page"), page.keyboard.press("o")])
+    await expect(opened).toHaveURL(postOn(uri))
+    await opened.close()
+    await page.keyboard.press("Enter")
+    await expect(answerField(page, "Ann")).toBeFocused()
   })
 
   test("the list of keys names the way to the field, and the keys that send a post", async ({ page }) => {

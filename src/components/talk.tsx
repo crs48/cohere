@@ -1,5 +1,5 @@
 import { ArrowUpRight, Flag, Heart, MessageCircle, Trash2 } from "lucide-react"
-import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { type ComponentProps, type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Avatar } from "@/components/avatar"
 import { Confirm } from "@/components/confirm"
 import { Out } from "@/components/out"
@@ -10,12 +10,14 @@ import { ago, useNow, when } from "@/lib/ago"
 import { threadOf, withAnswered } from "@/lib/answered"
 import { composerFor, postOn, profileOn, siteOf } from "@/lib/bluesky"
 import { drafts } from "@/lib/drafts"
+import { land, type Spot } from "@/lib/flight"
 import { useMakingRoom } from "@/lib/making-room"
 import { isCalm } from "@/lib/motion"
 import { type Answer, nest } from "@/lib/nesting"
 import { notify } from "@/lib/notice"
 import { formatCount, plural } from "@/lib/numbers"
 import { firstNameOf, nameOf, pageOf } from "@/lib/people"
+import { followFocus } from "@/lib/post-mark"
 import { Link } from "@/lib/router"
 import { asking } from "@/lib/signin"
 import { takeWanted, takeWantedReply, wantedReply } from "@/lib/talking"
@@ -48,7 +50,7 @@ interface Replying {
   /** Where the post is that somebody is answering, if any. Only one at a time. */
   to: string | null
   toggle: (uri: string) => void
-  done: (to: string, reply: Post) => void
+  done: (to: string, reply: Post, from: Spot | null) => void
   leave: (from: string) => void
   resized: () => void
 }
@@ -75,10 +77,13 @@ function Conversation({ id }: { id: string }) {
   // While somebody writes in the list, nothing in it moves by itself: the page keeps their field where it is instead
   // (see Steady). Making room for the field that they have just asked for is another matter.
   const held = useRef(to)
-  const resized = useMakingRoom(list, () => {
-    const isSame = held.current === to
-    held.current = to
-    return isSame && isWritingIn(list.current)
+  const resized = useMakingRoom(list, {
+    within: ".thread, .thread ol, .thread li",
+    isHeld: () => {
+      const isSame = held.current === to
+      held.current = to
+      return isSame && isWritingIn(list.current)
+    },
   })
   const [busy, setBusy] = useState(false)
   const more = async () => {
@@ -89,15 +94,22 @@ function Conversation({ id }: { id: string }) {
   const find = (uri: string, what = "") =>
     list.current?.querySelector<HTMLElement>(`[data-post="${CSS.escape(uri)}"] ${what}`) ?? null
 
-  // The focus goes to an answer that has just been written, once it is on the page.
-  const [written, setWritten] = useState<{ to: string; uri: string } | null>(null)
-  useEffect(() => {
+  // What has just been written goes to its place, once it has one. The focus goes along with an answer, because the
+  // field that it was in has gone, and stays in the other field for whatever comes next.
+  const [written, setWritten] = useState<{ to: string | null; uri: string; from: Spot | null } | null>(null)
+  useLayoutEffect(() => {
     if (!written) return
     setWritten(null)
-    // In a thread that is not shown here, it has no place. Then the post that it answers is the nearest thing.
-    const post = find(written.uri) ?? find(written.to) ?? document.getElementById("talk")
-    post?.focus({ preventScroll: true })
-    post?.scrollIntoView({ block: "nearest", behavior: isCalm() ? "auto" : "smooth" })
+    const { to, uri, from } = written
+    const place = find(uri)
+    if (to !== null) {
+      // In a thread that is not shown here, it has no place. Then the post that it answers is the nearest thing.
+      const post = place ?? find(to) ?? document.getElementById("talk")
+      post?.focus({ preventScroll: true })
+      // This has to be before it sets off, or the page goes to where it is then and not to where it lands.
+      post?.scrollIntoView({ block: "nearest", behavior: isCalm() ? "auto" : "smooth" })
+    }
+    if (place && from) land(place, from)
   })
 
   // Whoever is back from Bluesky in the middle of an answer finds it open again, with what they wrote. The post
@@ -125,11 +137,11 @@ function Conversation({ id }: { id: string }) {
     to: isHere ? to : null,
     // The button that opened it closes it as well, and then has the focus that was in the field.
     toggle: (uri) => (to === uri ? leave(uri) : setTo(uri)),
-    done: (from, reply) => {
+    done: (from, reply, spot) => {
       // They may have gone on to answer somebody else while this one was on its way.
       if (open.current !== from) return
       setTo(null)
-      setWritten({ to: from, uri: reply.uri })
+      setWritten({ to: from, uri: reply.uri, from: spot })
     },
     leave,
     resized,
@@ -138,9 +150,9 @@ function Conversation({ id }: { id: string }) {
   const isQuiet = posts === 0 && threads.length === 0 && !isCut
   return (
     <>
-      <Begin id={id} isQuiet={isQuiet} />
+      <Begin id={id} isQuiet={isQuiet} me={me} onDone={({ uri }, from) => setWritten({ to: null, uri, from })} />
       <Steady within={list}>
-        <ol ref={list} className="threads">
+        <ol ref={list} className="threads" onFocus={followFocus}>
           {threads.map((thread) => (
             <Said
               key={thread.uri}
@@ -181,10 +193,10 @@ function Conversation({ id }: { id: string }) {
  * Where somebody joins in: with a field, where posts can be written from here, and with the way to Bluesky where they
  * cannot. One can take the place of the other while somebody is on it, and then the focus stays.
  */
-function Begin({ id, isQuiet }: { id: string; isQuiet: boolean }) {
+function Begin({ id, isQuiet, ...writing }: Pick<ComponentProps<typeof SayIt>, "id" | "isQuiet" | "me" | "onDone">) {
   const isHere = usePosting() !== "off"
   const handOver = useRef(false)
-  if (isHere) return <SayIt id={id} isQuiet={isQuiet} handOver={handOver} />
+  if (isHere) return <SayIt id={id} isQuiet={isQuiet} handOver={handOver} {...writing} />
   return <OnBluesky id={id} isQuiet={isQuiet} handOver={handOver} />
 }
 
@@ -271,12 +283,12 @@ function Said({ thread, isWhole, ...shown }: Shown & { thread: Thread; isWhole: 
   }, [opening, replies, thread])
   const answers = nest(uri, replies)
   return (
-    <li ref={item} data-key={uri} className="thread">
+    <li ref={item} data-key={uri} data-led={answers.length + more > 0 || undefined} className="thread">
       <Entry post={thread} {...shown} />
-      {answers.length > 0 && <Answers answers={answers} label="Replies" {...shown} />}
+      {answers.length > 0 && <Answers to={uri} answers={answers} label="Replies" {...shown} />}
       {more > 0 &&
         (isWhole ? (
-          <Out href={postOn(uri)} className="post-act thread-more">
+          <Out href={postOn(uri)} className="post-act thread-more" data-key={`${uri} more`}>
             <span>{`${plural(more, "more reply", "more replies")} on Bluesky`}</span>
             <ArrowUpRight strokeWidth={1.75} aria-hidden />
           </Out>
@@ -284,6 +296,7 @@ function Said({ thread, isWhole, ...shown }: Shown & { thread: Thread; isWhole: 
           <button
             type="button"
             className="post-act thread-more"
+            data-key={`${uri} more`}
             disabled={opening}
             aria-busy={opening || undefined}
             onClick={openUp}
@@ -296,27 +309,31 @@ function Said({ thread, isWhole, ...shown }: Shown & { thread: Thread; isWhole: 
 }
 
 /** Each answer, and below it what was said to that, a step further in. */
-function Answers({ answers, label, ...shown }: Shown & { answers: Answer[]; label?: string }) {
+function Answers({ to, answers, label, ...shown }: Shown & { to: string; answers: Answer[]; label?: string }) {
   return (
-    <ol aria-label={label}>
-      {answers.map(({ post, answers }) => (
-        <li key={post.uri}>
-          <Entry post={post} {...shown} />
-          {answers.length > 0 && <Answers answers={answers} {...shown} />}
+    <ol aria-label={label} data-key={`${to} answers`}>
+      {answers.map(({ post, to, answers }) => (
+        <li key={post.uri} data-key={post.uri} data-led={answers.length > 0 || undefined}>
+          <Entry post={post} isAnswer to={to} {...shown} />
+          {answers.length > 0 && <Answers to={post.uri} answers={answers} {...shown} />}
         </li>
       ))}
     </ol>
   )
 }
 
-function Entry({ question, post, me, replying }: Shown & { post: Post }) {
+function Entry({ question, post, to, isAnswer, me, replying }: Shown & { post: Post; to?: Post; isAnswer?: boolean }) {
   const { uri, by, here, at, reported } = post
   const isAnswered = replying.to === uri
   return (
     <>
       {/* It can take the focus, for when it is new and what led to it has gone. */}
       <article className="post" aria-label={`${nameOf(by)} on Bluesky`} data-post={uri} tabIndex={-1}>
-        <Avatar person={by} className="size-8 text-xs lg:size-6 lg:text-[0.625rem]" />
+        <i className="post-mark" aria-hidden />
+        <Avatar
+          person={by}
+          className={cn("post-face size-6 text-[0.625rem]", !isAnswer && "max-lg:size-8 max-lg:text-xs")}
+        />
         <div className="min-w-0">
           <p className="post-head">
             {/* Only whoever is signed in can open somebody's page here. */}
@@ -325,6 +342,7 @@ function Entry({ question, post, me, replying }: Shown & { post: Post }) {
             ) : (
               <Out href={profileOn(by.did)}>{nameOf(by)}</Out>
             )}
+            {to && <span className="post-to">{`to ${firstNameOf(to.by)}`}</span>}
             <Time at={at} />
           </p>
           {reported ? <p className="post-note">You have reported this post.</p> : <PostBody post={post} />}
@@ -333,16 +351,23 @@ function Entry({ question, post, me, replying }: Shown & { post: Post }) {
               {replying.isHere ? (
                 <button
                   type="button"
-                  className="post-act"
+                  className="post-act post-reply"
                   aria-label={`Reply to ${nameOf(by)}`}
                   aria-expanded={isAnswered}
                   onClick={() => replying.toggle(uri)}
                 >
                   <MessageCircle strokeWidth={1.75} aria-hidden />
                   <span>Reply</span>
+                  <kbd className="key" data-key="r" aria-hidden>
+                    R
+                  </kbd>
                 </button>
               ) : (
-                <Out href={postOn(uri)} className="post-act" aria-label={`Reply to ${nameOf(by)} on Bluesky`}>
+                <Out
+                  href={postOn(uri)}
+                  className="post-act post-reply"
+                  aria-label={`Reply to ${nameOf(by)} on Bluesky`}
+                >
                   <MessageCircle strokeWidth={1.75} aria-hidden />
                   <span>Reply</span>
                 </Out>
@@ -357,7 +382,7 @@ function Entry({ question, post, me, replying }: Shown & { post: Post }) {
         <Reply
           question={question}
           to={post}
-          onDone={(reply) => replying.done(uri, reply)}
+          onDone={(reply, from) => replying.done(uri, reply, from)}
           onLeave={() => replying.leave(uri)}
           onResize={replying.resized}
         />

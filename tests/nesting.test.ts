@@ -74,3 +74,20 @@ test("every answer is there once, however oddly they answer each other", () => {
   const nested = nest(TOP, [a, b, own, twice, twice])
   assert.equal(drawn(nested), "own twice a(b)")
 })
+
+test("on the last level, an answer to one of its neighbours says whom it answers", () => {
+  const replies = [reply("a"), reply("a1", "a"), reply("a11", "a1"), reply("a111", "a11"), reply("a12", "a1")]
+  const [a] = nest(TOP, replies)
+  const last = a!.answers[0]!.answers
+  assert.deepEqual(
+    last.map(({ post, to }) => [post.words.join(""), to?.words.join("")]),
+    [
+      ["a11", undefined],
+      ["a111", "a11"],
+      ["a12", undefined],
+    ],
+  )
+  // Everywhere else its place says so.
+  assert.equal(a!.to, undefined)
+  assert.equal(a!.answers[0]!.to, undefined)
+})

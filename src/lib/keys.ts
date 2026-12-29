@@ -3,6 +3,7 @@ import type { Choice } from "../../shared/protocol.ts"
 import { answer, goTo, goToEnd, idOf, isOpen, lastAnswered, onHand, questions, undo, wayOn } from "./answering"
 import { askPath } from "./asking"
 import { care, revisit } from "./caring"
+import { pressInTalk } from "./conversing"
 import { cursor, used } from "./cursor"
 import { overlay } from "./overlay"
 import { goTo as goFurther } from "./part"
@@ -26,7 +27,6 @@ export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string;
       { keys: [["R"]], does: "Revisit later" },
       { keys: [["I"]], does: "Background" },
       { keys: [["T"]], does: "Talk about it" },
-      { keys: [["⌘", "Enter"]], does: "Send your post", needs: "posting" },
       { keys: [["M"]], does: "Sit with it" },
       { keys: [["⇧", "A"]], does: "Agree and care a lot" },
       { keys: [["⇧", "S"]], does: "Pass and revisit" },
@@ -41,6 +41,15 @@ export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string;
       { keys: [["K"], ["↑"]], does: "Previous" },
       { keys: [["Enter"], ["O"]], does: "Open" },
       { keys: [["Esc"]], does: "Go back" },
+    ],
+  },
+  {
+    title: "In a conversation",
+    keys: [
+      { keys: [["J"], ["K"]], does: "Next or previous post" },
+      { keys: [["R"], ["Enter"]], does: "Reply" },
+      { keys: [["⌘", "Enter"]], does: "Send your post", needs: "posting" },
+      { keys: [["O"]], does: "Open on Bluesky" },
     ],
   },
   {
@@ -119,7 +128,10 @@ function leaveField(event: KeyboardEvent): boolean {
   const field = event.target as HTMLElement
   if (!field.matches("main .composer :is(textarea, select)")) return false
   field.blur()
-  return (field instanceof HTMLTextAreaElement && field.value !== "") || press("escape", event)
+  if (!(field instanceof HTMLTextAreaElement) || field.value === "") return press("escape", event)
+  // From there the keys go on through what others have said.
+  field.closest<HTMLElement>("#talk")?.focus({ preventScroll: true })
+  return true
 }
 
 /** From the moment you have asked for the command menu, what you type is meant for it, and not for the page. */
@@ -133,11 +145,15 @@ function typeAhead(key: string): boolean {
 }
 
 /** Returns whether the key did something. */
-function press(key: string, { repeat, target, shiftKey }: KeyboardEvent): boolean {
+function press(key: string, event: KeyboardEvent): boolean {
+  const { repeat, target, shiftKey } = event
   const after = performance.now() - going < SEQUENCE_MS
   going = Number.NEGATIVE_INFINITY
   if (after && PLACES[key]) return go(PLACES[key])
 
+  // In the middle of a conversation, some keys are about the post you are on.
+  const inTalk = pressInTalk(key, event)
+  if (inTalk !== null) return inTalk
   if (key in STEPS) return step(STEPS[key]!, repeat)
   // A key that is held down must not go on and answer everything there is, or take it all back.
   if (repeat) return key in CHOICES || key === "backspace"

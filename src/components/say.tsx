@@ -1,8 +1,12 @@
 import { ArrowUpRight } from "lucide-react"
-import { type KeyboardEvent, type RefObject, useEffect, useId, useLayoutEffect, useRef } from "react"
+import { type KeyboardEvent, type ReactNode, type RefObject, useEffect, useId, useLayoutEffect, useRef } from "react"
+import { Avatar } from "@/components/avatar"
+import { Keys } from "@/components/kbd"
 import { Out } from "@/components/out"
 import { Button } from "@/components/ui/button"
 import { composerFor } from "@/lib/bluesky"
+import { goToPosts } from "@/lib/conversing"
+import { type Spot, spotIn } from "@/lib/flight"
 import { useGrowing } from "@/lib/growing"
 import { countOf } from "@/lib/letters"
 import { isCalm } from "@/lib/motion"
@@ -12,11 +16,25 @@ import { firstNameOf } from "@/lib/people"
 import { type Saying, useSaying } from "@/lib/saying"
 import { takeWanted } from "@/lib/talking"
 import { cn } from "@/lib/utils"
+import type { Person } from "../../shared/protocol.ts"
 import type { Post } from "../../shared/talk.ts"
 
-/** As high as the other buttons of the page, and with very large letters it can take more than one line. */
-const ACT = "h-auto min-h-11 max-w-full px-4 py-1.5 text-md whitespace-normal lg:min-h-8 lg:px-3 lg:text-2sm"
-const LINE = "min-w-0 flex-[1_1_12rem] text-sm text-pretty text-muted-foreground lg:text-2sm"
+/**
+ * As high as the other buttons of the page, and with very large letters it can take more than one line. As long as
+ * there is nothing to send, it does not ask for anything.
+ */
+const ACT =
+  "h-auto min-h-11 max-w-full px-4 py-1.5 text-md whitespace-normal lg:min-h-7 lg:rounded-md lg:px-2.5 lg:py-0.5 lg:text-2sm disabled:bg-lens disabled:text-muted-foreground disabled:opacity-100"
+/** What becomes of what they write. It is right where they write it. */
+const LINE = "min-w-0 flex-[1_1_12rem] text-xs text-muted-foreground"
+const ACTS = "ml-auto flex max-w-full flex-wrap items-center justify-end gap-1 lg:gap-2"
+
+/** On the button that sends it, for whoever has a keyboard in front of them. */
+const Sends = () => (
+  <span aria-hidden className="say-keys max-lg:hidden pointer-coarse:hidden">
+    <Keys of={["⌘", "Enter"]} className="gap-0.5" />
+  </span>
+)
 
 /** Puts the cursor where somebody goes on writing: after what is there already. */
 function goOnIn(field: HTMLTextAreaElement | null): void {
@@ -29,7 +47,20 @@ function goOnIn(field: HTMLTextAreaElement | null): void {
  * Where somebody writes a post about a question. It becomes a post of theirs on Bluesky, and is on this page at once.
  * `handOver` says whether the focus was on what stood here before, and is told whether it is on this when it goes.
  */
-export function SayIt({ id, isQuiet, handOver }: { id: string; isQuiet: boolean; handOver: RefObject<boolean> }) {
+export function SayIt({
+  id,
+  isQuiet,
+  me,
+  handOver,
+  onDone,
+}: {
+  id: string
+  isQuiet: boolean
+  me: Person | null
+  handOver: RefObject<boolean>
+  /** The post is there. What it says stood in the field until then, at this place on the screen. */
+  onDone: (post: Post, from: Spot | null) => void
+}) {
   const saying = useSaying({ question: id, parent: null })
   const field = useRef<HTMLTextAreaElement>(null)
   const line = useId()
@@ -42,13 +73,15 @@ export function SayIt({ id, isQuiet, handOver }: { id: string; isQuiet: boolean;
       handOver.current = document.activeElement === current
     }
   }, [id, handOver])
-  const send = () => {
+  const send = async () => {
     // Safari leaves the focus where it was when a button is pressed, and it belongs here for what comes next.
     field.current?.focus({ preventScroll: true })
-    void saying.send()
+    const post = await saying.send()
+    if (post) onDone(post, field.current && spotIn(field.current))
   }
   return (
-    <div>
+    <div className="saying">
+      {me && <Avatar person={me} className="size-6 text-[0.625rem] max-lg:hidden" />}
       <Field
         field={field}
         saying={saying}
@@ -57,26 +90,30 @@ export function SayIt({ id, isQuiet, handOver }: { id: string; isQuiet: boolean;
         describedBy={line}
         className="talk-begin"
         onSend={send}
-      />
-      <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+        onDown={goToPosts}
+      >
         <p id={line} className={LINE}>
           {isQuiet
             ? "Nobody has yet. It becomes a post of yours on Bluesky, with this question attached."
             : "It becomes a post of yours on Bluesky, with this question attached."}
         </p>
-        <div className="ml-auto flex flex-none items-center gap-3">
-          <Counter saying={saying} />
+        <div className={ACTS}>
+          <Counter saying={saying} className="mr-1" />
+          <Out
+            href={composerFor(id, saying.text)}
+            className="post-act say-away"
+            data-tip="Write it on Bluesky instead"
+            data-tip-above
+          >
+            <span className="sr-only">Write it on Bluesky instead</span>
+            <ArrowUpRight strokeWidth={1.75} aria-hidden />
+          </Out>
           <Button size="lg" className={ACT} disabled={!saying.isFit || saying.isBusy} onClick={send}>
             {saying.isBusy ? "Posting…" : "Post"}
+            {!saying.isBusy && <Sends />}
           </Button>
         </div>
-      </div>
-      <p className="mt-2.5 text-sm text-muted-foreground lg:mt-1.5 lg:text-xs">
-        <Out href={composerFor(id, saying.text)} className="post-act say-out">
-          <span>Write it on Bluesky instead</span>
-          <ArrowUpRight strokeWidth={1.75} aria-hidden />
-        </Out>
-      </p>
+      </Field>
     </div>
   )
 }
@@ -94,7 +131,7 @@ export function Reply({
 }: {
   question: string
   to: Post
-  onDone: (reply: Post) => void
+  onDone: (reply: Post, from: Spot | null) => void
   onLeave: () => void
   /** It has become higher or lower with what is written in it. */
   onResize: () => void
@@ -122,16 +159,17 @@ export function Reply({
   const send = async () => {
     field.current?.focus({ preventScroll: true })
     const reply = await saying.send()
-    if (reply) onDone(reply)
+    if (reply) onDone(reply, field.current && spotIn(field.current))
   }
   const leave = (event: KeyboardEvent) => {
     // The page would take this key for the way back to the list.
     event.preventDefault()
     if (saying.text.trim() === "") onLeave()
-    else field.current?.blur()
+    // The keys go on from the post that they are answering.
+    else box.current?.parentElement?.querySelector<HTMLElement>(":scope > .post")?.focus({ preventScroll: true })
   }
   return (
-    <div ref={box} id="replying" className="replying animate-in fade-in slide-in-from-top-1 duration-150">
+    <div ref={box} id="replying" data-key={`${to.uri} field`} className="replying">
       <Field
         field={field}
         saying={saying}
@@ -140,21 +178,21 @@ export function Reply({
         describedBy={line}
         onSend={send}
         onEscape={leave}
-      />
-      <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+      >
         <p id={line} className={LINE}>
           It becomes a reply of yours on Bluesky.
         </p>
-        <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-x-2 gap-y-2">
+        <div className={ACTS}>
           <Counter saying={saying} className="mr-1" />
-          <Button variant="outline" size="lg" className={ACT} onClick={onLeave}>
+          <Button variant="ghost" size="lg" className={cn(ACT, "text-muted-foreground")} onClick={onLeave}>
             Cancel
           </Button>
           <Button size="lg" className={ACT} disabled={!saying.isFit || saying.isBusy} onClick={send}>
             {saying.isBusy ? "Posting…" : "Reply"}
+            {!saying.isBusy && <Sends />}
           </Button>
         </div>
-      </div>
+      </Field>
     </div>
   )
 }
@@ -169,6 +207,8 @@ function Field({
   className,
   onSend,
   onEscape,
+  onDown,
+  children,
 }: {
   field: RefObject<HTMLTextAreaElement | null>
   saying: Saying
@@ -178,6 +218,10 @@ function Field({
   className?: string
   onSend: () => void
   onEscape?: (event: KeyboardEvent) => void
+  /** The arrow that leads out of a field with nothing in it. Returns whether there was somewhere to go. */
+  onDown?: () => boolean
+  /** What becomes of it, and what sends it. */
+  children: ReactNode
 }) {
   const id = useId()
   const { text, room, isBusy, problem } = saying
@@ -189,9 +233,10 @@ function Field({
       event.preventDefault()
       onSend()
     } else if (event.key === "Escape") onEscape?.(event)
+    else if (event.key === "ArrowDown" && text === "" && onDown?.()) event.preventDefault()
   }
   return (
-    <>
+    <div className="min-w-0 flex-1">
       <div className="composer say-box">
         <textarea
           ref={field}
@@ -209,6 +254,7 @@ function Field({
           aria-describedby={`${describedBy} ${id}-count ${id}-problem`}
           aria-invalid={room < 0 || undefined}
         />
+        <div className="say-foot">{children}</div>
       </div>
       <p id={`${id}-problem`} role="alert" className="composer-problem">
         {problem}
@@ -217,7 +263,7 @@ function Field({
       <span id={`${id}-count`} hidden>
         {wordsOf(room)}
       </span>
-    </>
+    </div>
   )
 }
 

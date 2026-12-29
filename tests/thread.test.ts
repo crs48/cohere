@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import { after, before, beforeEach, describe, test } from "node:test"
+import { setTimeout } from "node:timers/promises"
 import { createBluesky } from "../server/bluesky.ts"
 import { MOST_ANSWERS, type TalkResponse, type Thread, type ThreadResponse, type WriteReply } from "../shared/talk.ts"
 import { type Somebody, startBluesky } from "./bluesky.ts"
@@ -193,6 +194,9 @@ describe("a whole thread", () => {
     // has it from the reply to that, and the thread does not bring it again.
     const app = server.another({ posting: server.posting() })
     assert.equal((await allowPosting(app, fake, cat)).news, "ready")
+    // So many posts at once are a little ahead of the clock here, because no two of them have the same time.
+    const latest = Math.max(...fake.heard.map(({ at }) => at))
+    while (Date.now() <= latest) await setTimeout(5)
     const sent = await app.request(`/api/talk/${id}/post`, {
       method: "POST",
       headers: { ...headersOf(cat), "content-type": "application/json" },

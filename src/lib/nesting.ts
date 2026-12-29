@@ -7,6 +7,8 @@ export const DEEPEST = 3
 export interface Answer {
   post: Post
   answers: Answer[]
+  /** The post that it answers, where its place does not say so: on the last level, which has the ones below it as well. */
+  to?: Post
 }
 
 /**
@@ -15,7 +17,7 @@ export interface Answer {
  * right below the post that the thread begins with.
  */
 export function nest(top: string, replies: Post[], deepest = DEEPEST): Answer[] {
-  const shown = new Set(replies.map(({ uri }) => uri))
+  const shown = new Map(replies.map((reply) => [reply.uri, reply]))
   const below = new Map<string, Post[]>()
   for (const reply of replies) {
     const { parent = top, uri } = reply
@@ -23,14 +25,17 @@ export function nest(top: string, replies: Post[], deepest = DEEPEST): Answer[] 
     below.set(above, [...(below.get(above) ?? []), reply])
   }
   const placed = new Set<string>()
-  const put = (post: Post, depth: number): Answer[] => {
+  const put = (post: Post, depth: number, to?: Post): Answer[] => {
     // The same post twice, or two that answer each other, would never end.
     if (placed.has(post.uri)) return []
     placed.add(post.uri)
-    const answers = place(post.uri, Math.min(depth + 1, deepest))
-    return depth < deepest ? [{ post, answers }] : [{ post, answers: [] }, ...answers]
+    const isLast = depth >= deepest
+    const answers = place(post.uri, isLast ? depth : depth + 1, isLast ? post : undefined)
+    const mine = { post, ...(to && { to }) }
+    return isLast ? [{ ...mine, answers: [] }, ...answers] : [{ ...mine, answers }]
   }
-  const place = (above: string, depth: number): Answer[] => (below.get(above) ?? []).flatMap((post) => put(post, depth))
+  const place = (above: string, depth: number, to?: Post): Answer[] =>
+    (below.get(above) ?? []).flatMap((post) => put(post, depth, to))
   const nested = place(top, 1)
   // Whatever only answers itself, in a circle, is still there to be read.
   for (const post of replies) nested.push(...put(post, 1))
