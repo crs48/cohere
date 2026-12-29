@@ -108,6 +108,12 @@ export function createSessions(
     find,
     check,
 
+    /** Binds an extra permission to the browser that asked for it. Always check the session separately. */
+    binding(c: Context): string | null {
+      const token = getCookie(c, nameFor(c))
+      return token ? kept(token, otherName(c)) : null
+    },
+
     /** They have proved who they are. From now on this browser is theirs, whoever had it before. */
     async start(c: Context, me: Pick<Me, "did" | "id">): Promise<void> {
       await drop(c)

@@ -35,7 +35,7 @@ const entry = (): Entry => (history.state as Entry | null) ?? {}
 const depth = (): number => entry().depth ?? 0
 
 /** The pages that can be reached from everywhere. All others belong to the one you have come from. */
-const HOMES = new Set(["/", "/topics", "/people", "/you"])
+const HOMES = new Set(["/", "/topics", "/proposals", "/people", "/you"])
 const isTopic = (path: string): boolean => path.startsWith("/t/")
 /** Whoever comes here from elsewhere has not been on any of them. */
 const homeOf = (path: string): string => (path.startsWith("/u/") ? "/people" : "/")

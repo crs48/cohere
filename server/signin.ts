@@ -192,20 +192,44 @@ export function createSignIn(options: SignInOptions) {
   }
 }
 
-async function createClient(sql: Sql, origin: string, standIn: string | null): Promise<NodeOAuthClient> {
+/** One connection pool per service. Even a trusted handle can lead to a server we have never seen. */
+export function oauthFetch(standIn: string | null) {
+  return createSafeFetch({
+    ssrfProtection: !standIn,
+    allowImplicitRedirect: true,
+    allowCustomPort: true,
+    timeout: 5_000,
+    responseMaxSize: 512 * 1024,
+  })
+}
+
+interface Writing {
+  metadata: string
+  callback: string
+  scope: string
+  safeFetch: ReturnType<typeof oauthFetch>
+}
+
+/** The optional writing client has its own identity, callback and state, separate from sign-in. */
+export async function createClient(
+  sql: Sql,
+  origin: string,
+  standIn: string | null,
+  writing?: Writing,
+): Promise<NodeOAuthClient> {
   const key = origin.startsWith("https:") ? await readKey(sql) : null
-  const redirect_uris: [string] = [origin + WAY_BACK]
+  const redirect_uris: [string] = [origin + (writing?.callback ?? WAY_BACK)]
+  const scope = writing?.scope ?? "atproto"
   const options = {
     // Bluesky lets a site that signs for itself start far more sign-ins, and people who come back need not
     // say yes again. In development it cannot look at such a document, and everything goes into the address.
     clientMetadata: key
       ? {
-          client_id: origin + ABOUT_US,
-          client_name: "Cohere",
+          client_id: origin + (writing?.metadata ?? ABOUT_US),
+          client_name: writing ? "Cohere proposals" : "Cohere",
           client_uri: origin,
           redirect_uris,
-          // Who somebody is, and nothing else.
-          scope: "atproto",
+          scope,
           response_types: ["code"],
           grant_types: ["authorization_code"],
           application_type: "web",
@@ -213,34 +237,31 @@ async function createClient(sql: Sql, origin: string, standIn: string | null): P
           token_endpoint_auth_method: "private_key_jwt",
           token_endpoint_auth_signing_alg: "ES256",
         }
-      : buildAtprotoLoopbackClientMetadata({ scope: "atproto", redirect_uris }),
+      : buildAtprotoLoopbackClientMetadata({ scope, redirect_uris }),
     keyset: key ? [key] : undefined,
     requestLock: requestLocalLock,
-    // Handles lead to servers of strangers. Those get neither all the time in the world nor all our memory.
-    safeFetch: createSafeFetch({
-      ssrfProtection: !standIn,
-      allowImplicitRedirect: true,
-      allowCustomPort: true,
-      timeout: 5_000,
-      responseMaxSize: 512 * 1024,
-    }),
-    stateStore: {
-      async set(state: string, data: NodeSavedState) {
-        await sql`delete from signins where created_at < now() - interval '1 hour'`
-        await sql`insert into signins (state, data) values (${state}, ${sql.json(data as never)})`
-      },
-      // Reading takes it away in the same step, so that no answer works twice, whichever server gets it.
-      async get(state: string) {
-        const [row] = await sql<{ data: NodeSavedState }[]>`
-          delete from signins where state = ${state} and created_at > now() - interval '1 hour' returning data`
-        return row?.data
-      },
-      async del() {},
-    },
+    safeFetch: writing?.safeFetch ?? oauthFetch(standIn),
+    stateStore: writing ? inMemory<NodeSavedState>(true) : pendingSignIns(sql),
     sessionStore: inMemory<NodeSavedSession>(),
     ...(standIn && { allowHttp: true, plcDirectoryUrl: standIn, handleResolver: standIn }),
   }
   return new NodeOAuthClient(options as NodeOAuthClientOptions)
+}
+
+function pendingSignIns(sql: Sql) {
+  return {
+    async set(state: string, data: NodeSavedState) {
+      await sql`delete from signins where created_at < now() - interval '1 hour'`
+      await sql`insert into signins (state, data) values (${state}, ${sql.json(data as never)})`
+    },
+    // Reading takes it away in the same step, so that no answer works twice, whichever server gets it.
+    async get(state: string) {
+      const [row] = await sql<{ data: NodeSavedState }[]>`
+        delete from signins where state = ${state} and created_at > now() - interval '1 hour' returning data`
+      return row?.data
+    },
+    async del() {},
+  }
 }
 
 /** A whole address at this name of the site, or its front page if a browser could take this for any other place. */
@@ -262,10 +283,14 @@ export async function readKey(sql: Sql): Promise<JoseKey> {
   return JoseKey.fromJWK((await read())!)
 }
 
-function inMemory<T>() {
+function inMemory<T>(singleUse = false) {
   const map = new Map<string, T>()
   return {
-    get: async (key: string) => map.get(key),
+    async get(key: string) {
+      const value = map.get(key)
+      if (singleUse) map.delete(key)
+      return value
+    },
     set: async (key: string, value: T) => void map.set(key, value),
     del: async (key: string) => void map.delete(key),
   }

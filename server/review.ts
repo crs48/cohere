@@ -7,6 +7,8 @@ import type { Person, Question } from "../shared/protocol.ts"
 import { type PostSettled, type Queue, REVIEW_HEADER, type Settled, type Verdict } from "../shared/review.ts"
 import { postAddress, readReported, settlePost } from "./conversation.ts"
 import type { Sql, Transaction } from "./db.ts"
+import { reviewProposals } from "./integrate.ts"
+import type { Blocks } from "./profiles.ts"
 import { type AskedRecord, mergedInto } from "./push.ts"
 import { rateLimit } from "./ratelimit.ts"
 import { hostsOf } from "./record.ts"
@@ -26,6 +28,9 @@ const verdict = z.discriminatedUnion("action", [
 const postVerdict = z.object({ uri: postAddress, action: z.enum(["keep", "remove", "keep out"]) })
 
 export interface ReviewOptions {
+  proposalDid?: string
+  announce?: boolean
+  blocks: Blocks
   sql: Sql
   /** Whoever has it decides what everybody gets to see. Null if nobody has. */
   key: string | null
@@ -37,7 +42,8 @@ export interface ReviewOptions {
 }
 
 /** What the owners' page asks for. See shared/review.ts. */
-export function createReview({ sql, key, caller, talk, origin, others }: ReviewOptions): Hono {
+export function createReview(options: ReviewOptions): Hono {
+  const { sql, key, caller, talk, origin, others } = options
   const api = new Hono()
   const tries = rateLimit({ burst: 10, perSecond: 10 / 3600 })
 
@@ -58,6 +64,8 @@ export function createReview({ sql, key, caller, talk, origin, others }: ReviewO
     const [queue, reported] = await Promise.all([readQueue(sql), readReported(reading, POSTS_AT_ONCE)])
     return c.json({ ...queue, reported } satisfies Queue)
   })
+
+  if (options.proposalDid) api.route("/proposals", reviewProposals(options))
 
   // This one first, because the other would take "posts" for the name of a question.
   api.post("/posts", bodyLimit({ maxSize: 4 * 1024 }), async (c) => {

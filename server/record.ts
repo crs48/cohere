@@ -1,4 +1,5 @@
-import { onlyVisible } from "../shared/ask.ts"
+import { checkBody, onlyVisible, tidyBody } from "../shared/ask.ts"
+import { PROPOSAL_HANDLE, PROPOSAL_TAG } from "../shared/proposals.ts"
 import type { Words } from "../shared/talk.ts"
 
 /** What Bluesky calls a post. */
@@ -33,6 +34,34 @@ export interface Reference {
 interface Facet {
   index?: { byteStart?: unknown; byteEnd?: unknown }
   features?: { $type?: unknown; uri?: unknown; did?: unknown; tag?: unknown }[]
+}
+
+/**
+ * An ordinary mention, or somebody typing the handle without actually tagging the account, is not a submission.
+ * Both marks have to be where Bluesky says they are. The first two words are ASCII, so their offsets are bytes.
+ */
+export function proposalIn({ text, facets, reply }: PostRecord): { body: string; did: string } | null {
+  if (reply || typeof text !== "string" || text.length > 3_000 || !Array.isArray(facets)) return null
+  const handle = `@${PROPOSAL_HANDLE}`
+  const tag = `#${PROPOSAL_TAG}`
+  if (text.slice(0, handle.length).toLowerCase() !== handle) return null
+  const gap = text.slice(handle.length).match(/^[ \t\r\n]+/)?.[0]
+  if (!gap || JSON.stringify(facets).length > MOST_PLACES) return null
+  const from = handle.length + gap.length
+  const to = from + tag.length
+  if (text.slice(from, to).toLowerCase() !== tag || !/\s/.test(text[to] ?? "")) return null
+  const feature = (start: number, end: number) => {
+    const found = (facets as (Facet | null)[]).find(
+      (facet) => facet?.index?.byteStart === start && facet.index.byteEnd === end,
+    )
+    return Array.isArray(found?.features) ? found.features[0] : undefined
+  }
+  const mention = feature(0, handle.length)
+  const marked = feature(from, to)
+  if (mention?.$type !== "app.bsky.richtext.facet#mention" || typeof mention.did !== "string") return null
+  if (marked?.$type !== "app.bsky.richtext.facet#tag" || typeof marked.tag !== "string") return null
+  const body = tidyBody(text.slice(to))
+  return marked.tag.toLowerCase() === PROPOSAL_TAG && !checkBody(body) ? { body, did: mention.did } : null
 }
 
 /** Longer than any that leads to something to read. */

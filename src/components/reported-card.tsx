@@ -62,6 +62,7 @@ export function ReportedCard({ reported: { uri, questionId, post, reports, held 
             <p className="post-note">Bluesky doesn’t answer right now, so what it says is missing here.</p>
           )}
           <p className="mt-2 text-2sm text-pretty text-muted-foreground lg:text-xs">
+            {questionId === "proposals" && "On a proposal. "}
             {question && (
               <>
                 On{" "}
@@ -126,6 +127,9 @@ function outcome({ done, already }: PostSettled, questionId: string): [string, N
   if (done === "removed") return [already ? "That one has been removed already." : "Removed."]
   if (done === "kept out")
     return [already ? "They have been kept out already." : "Nothing by them shows up here any more."]
-  const see = { label: "See it", run: () => void navigate(`/q/${questionId}#talk`) }
+  const see = {
+    label: "See it",
+    run: () => void navigate(questionId === "proposals" ? "/proposals" : `/q/${questionId}#talk`),
+  }
   return [already ? "That one has been kept already." : "It stays.", see]
 }

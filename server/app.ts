@@ -25,6 +25,7 @@ import { createPages, type Reader } from "./pages.ts"
 import { createPictures, type PictureOptions } from "./pictures.ts"
 import { ABOUT_POSTING, dropKept, POSTING_WAY_BACK, type Posting } from "./posting.ts"
 import { createBlocks, isDid, readProfile } from "./profiles.ts"
+import { createProposalApi } from "./proposal-api.ts"
 import { addQuestions, parsePush, recordVotes } from "./push.ts"
 import { network, oneByOne, rateLimit } from "./ratelimit.ts"
 import { reasonOf } from "./reason.ts"
@@ -36,18 +37,22 @@ import { ABOUT_US, createSignIn, WAY_BACK } from "./signin.ts"
 import { pull } from "./sync.ts"
 import type { Talk } from "./talk.ts"
 import { createWriter } from "./write.ts"
+import { createWriter as createProposalWriter, WRITER_CALLBACK, WRITER_METADATA } from "./writer.ts"
 
 export interface AppOptions {
   sql: Sql
   live: Live
   bluesky: Bluesky
   refresher: Refresher
-  talk: Pick<Talk, "look" | "settle" | "wrote" | "sent">
+  talk: Pick<Talk, "look" | "settle" | "wrote" | "sent"> & Partial<Pick<Talk, "remember" | "refresh">>
   /**
    * Writes posts on Bluesky for people who have allowed that. It is made of a key that is not in the database
    * (POSTING_KEY), and without it nobody can write from here: everything else is as it would be anyway.
    */
   posting?: Posting | null
+  /** The account that accepts proposals. Without one the site never asks for the access that Proposals needs. */
+  proposalDid?: string
+  announce?: boolean
   /**
    * Where people find the site: "https://example.com". Bluesky sends them back there, so it comes from the
    * settings. Whoever sends a request can write any address into it.
@@ -137,6 +142,7 @@ export function createApp(options: AppOptions) {
   const sessions = createSessions(sql, isSecure, otherName)
   const allowNew = (c: Context) => newPeople.take(caller(c))
   const signIn = createSignIn({ sql, bluesky, refresher, sessions, origin, here, isSecure, allowNew })
+  const proposalWriter = createProposalWriter({ sql, bluesky, sessions, here })
   const blocks = createBlocks(bluesky)
   const readPeople = createPeople(sql)
   const backgrounds = createBackgrounds(sql)
@@ -201,6 +207,10 @@ export function createApp(options: AppOptions) {
   // ---------------------------------------------------------------- api
 
   // Bluesky asks for the one, and sends browsers to the other. Neither knows of the header that the rest needs.
+  if (options.proposalDid) {
+    app.get(WRITER_METADATA, (c) => proposalWriter.describe(c))
+    app.get(WRITER_CALLBACK, (c) => (work.take(caller(c)) ? proposalWriter.finish(c) : slowDown(c)))
+  }
   app.get(ABOUT_US, (c) => signIn.describe(c))
   app.get(WAY_BACK, (c) => (work.take(caller(c)) ? signIn.finish(c) : slowDown(c)))
   // The same for writing posts, which to Bluesky is a site of its own. Where nobody can write, there is neither.
@@ -267,6 +277,7 @@ export function createApp(options: AppOptions) {
     signIns.take(caller(c)) ? signIn.start(c) : slowDown(c),
   )
   api.post("/signout", async (c) => {
+    proposalWriter.disconnect(c)
     // Without a session here nobody can write, or take their yes back. So it does not stay behind.
     await giveBack(await sessions.end(c))
     return c.json({ ok: true })
@@ -284,6 +295,7 @@ export function createApp(options: AppOptions) {
     forMe(async (c, me) => {
       // This leaves a line in the database, the same as somebody new.
       if (!allowNew(c)) return slowDown(c)
+      proposalWriter.disconnect(c)
       // First what they allowed goes back to Bluesky, and only then do they go. So if this stops halfway, they are
       // still here and can do it again. Where the key for that is missing, nothing can be given back, and what is
       // kept of them goes all the same.
@@ -417,7 +429,11 @@ export function createApp(options: AppOptions) {
   })
   const forTalk = { sql, talk, blocks, origin, others, check, forMe, slowDown }
   api.route("/talk", createConversations({ ...forTalk, writer: (c) => (postingHere(c) ? writer : null) }))
-  api.route("/review", createReview({ sql, key: reviewKey, caller, talk, origin, others }))
+  const { proposalDid, announce } = options
+  const reading = { sql, talk, blocks, origin, others, proposalDid }
+  const proposals = { ...reading, writer: proposalWriter, check, forMe, slowDown, caller, signIns }
+  api.route("/", createProposalApi(proposals))
+  api.route("/review", createReview({ ...reading, key: reviewKey, caller, announce }))
 
   api.all("*", (c) => c.json({ error: "not found" }, 404))
   app.route("/api", api)
@@ -460,6 +476,7 @@ export function createApp(options: AppOptions) {
     }
     app.get("/", page(pages.home))
     app.get("/topics", page(pages.named("Topics")))
+    app.get("/proposals", page(pages.named("Proposals")))
     app.get("/ask", page(pages.named("Ask a question")))
     app.get("/you", page(pages.named("You")))
     app.get("/people", page(pages.named("People")))

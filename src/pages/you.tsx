@@ -12,6 +12,7 @@ import { SignedOut } from "@/components/signed-out"
 import { ToReview } from "@/components/to-review"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
+import { WriterSetting } from "@/components/writer"
 import { childrenOf } from "@/lib/arrange"
 import { leave } from "@/lib/leave"
 import { notify } from "@/lib/notice"
@@ -94,6 +95,7 @@ export function You() {
           <Card>
             <AdvanceSetting />
             <PostingSetting />
+            <WriterSetting />
           </Card>
         </Section>
         <Section title="Your account">

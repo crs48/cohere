@@ -7,6 +7,7 @@ import {
   Inbox,
   Keyboard,
   LayoutGrid,
+  Lightbulb,
   ListChecks,
   LogIn,
   LogOut,
@@ -204,6 +205,14 @@ function PLACES(): Group {
     commands: [
       { id: "questions", name: "Questions", also: "home all", icon: drawn(ListChecks), keys: ["G", "Q"], run: go("/") },
       { id: "topics", name: "Topics", icon: drawn(LayoutGrid), keys: ["G", "T"], run: go("/topics") },
+      {
+        id: "proposals",
+        name: "Proposals",
+        also: "Bluesky suggestions",
+        icon: drawn(Lightbulb),
+        keys: ["G", "B"],
+        run: go("/proposals"),
+      },
       {
         id: "people",
         name: "People",

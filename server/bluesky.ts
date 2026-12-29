@@ -10,6 +10,8 @@ import {
   languageOf,
   linksIn,
   type PostRecord,
+  proposalIn,
+  quotedBy,
   type Reference,
   threadOf,
   wordsOf,
@@ -60,6 +62,9 @@ export interface Account extends Omit<Person, "handle"> {
 /** What Bluesky says about a post. */
 export interface Posted extends Pick<Post, "uri" | "at" | "words" | "likes"> {
   by: Account
+  proposal: ReturnType<typeof proposalIn>
+  quote: string | null
+  replies: number
   /** Every address that it leads to. */
   links: string[]
   lang: string | null
@@ -95,6 +100,8 @@ interface Profile {
 interface PostView {
   uri: string
   cid?: string
+  replyCount?: number
+  quoteCount?: number
   author: Profile
   record: PostRecord
   embed?: Embedded & { media?: Embedded }
@@ -311,7 +318,18 @@ export function ownPost(by: Author, uri: string, cid: string, record: PostRecord
 /** Who has written a post from here: what is known about them here, which is what Bluesky said last. */
 export type Author = Person & Pick<Account, "private">
 
-function toPost({ uri, cid, author, record, embed, likeCount = 0, indexedAt, threadgate }: PostView): Posted {
+function toPost({
+  uri,
+  cid,
+  author,
+  record,
+  embed,
+  likeCount = 0,
+  replyCount = 0,
+  quoteCount = 0,
+  indexedAt,
+  threadgate,
+}: PostView): Posted {
   const media = embed?.media ?? embed
   const card = media?.external
   // With pictures it is one level deeper. A list or a feed can be in the same place, and those have no author.
@@ -321,6 +339,9 @@ function toPost({ uri, cid, author, record, embed, likeCount = 0, indexedAt, thr
   return {
     uri,
     by: toAccount(author),
+    proposal: proposalIn(record),
+    quote: quotedBy(record),
+    replies: replyCount + quoteCount,
     at: writtenAt(record, Date.parse(indexedAt)),
     words: wordsOf(record),
     links: linksIn(record),

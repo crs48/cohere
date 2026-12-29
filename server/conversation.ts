@@ -162,7 +162,7 @@ function asked(sql: Sql, question: string, me: Me | null) {
     columns: sql`
       p.uri, p.author,
       ${me !== null}::boolean and exists (select from users u where u.did = p.author and u.gone_at is null) as here,
-      exists (select from reports r where r.uri = p.uri and r.user_id = ${me?.id ?? null}::bigint) as reported`,
+      ${reportedBy(sql, me)} as reported`,
     isThere: sql`p.question_id = ${question} and p.status = 'live' and p.away_since is null`,
   }
 }
@@ -290,7 +290,12 @@ async function show(
   return { threads, incomplete, forMembers }
 }
 
-function asPost({ here, reported, root }: Partial<PostRow>, post: Posted, question: string, host: Hosts): Post {
+export function asPost(
+  { here, reported, root }: Partial<PostRow>,
+  post: Posted,
+  question: string | null,
+  host: Hosts,
+): Post {
   const { uri, by, at, parent, words, lang, link, media, quotes, likes } = post
   const { did, handle, name, avatar } = by
   return {
@@ -300,10 +305,10 @@ function asPost({ here, reported, root }: Partial<PostRow>, post: Posted, questi
     at,
     // Only an answer has one here. The first post of a thread may well answer something on Bluesky that is not here.
     ...(root && parent && { parent }),
-    words: wordsOn(question, words, host),
+    words: question ? wordsOn(question, words, host) : words,
     ...(lang && { lang }),
     // Whoever is on that page already does not need the card that leads there.
-    ...(link && questionAt(link.url, host) !== question && { link }),
+    ...(link && (!question || questionAt(link.url, host) !== question) && { link }),
     ...(media && { media }),
     ...(quotes && { quotes }),
     likes,
@@ -311,21 +316,30 @@ function asPost({ here, reported, root }: Partial<PostRow>, post: Posted, questi
   }
 }
 
-/** One post can be about several questions. Whichever of them it is reported about, it is the same post. */
-async function report(sql: Sql, me: Me, question: string, uri: string): Promise<void> {
+/** The same post can appear both under a statement and in a proposal thread. */
+export const reportedBy = (sql: Sql, me: Me | null) => sql`
+  exists (select from reports r where r.uri = p.uri and r.user_id = ${me?.id ?? null}::bigint
+          union all select from proposal_reports r where r.uri = p.uri and r.user_id = ${me?.id ?? null}::bigint)`
+
+/** Each person counts once, wherever they found the post. A null question means they saw it under Proposals. */
+export async function report(sql: Sql, me: Me, question: string | null, uri: string): Promise<void> {
   await sql.begin(async (tx) => {
     const posts = await tx<{ question: string; status: string; author: string }[]>`
       select question_id as question, status, author from posts where uri = ${uri} order by question_id for update`
-    const post = posts.find((each) => each.question === question)
+    const [proposal] = await tx<{ status: string; author: string }[]>`
+      select status, author from proposals where uri = ${uri} for update`
+    const post = question === null ? proposal : posts.find((each) => each.question === question)
     if (!post || post.status === "hidden" || post.author === me.did) return
     // Whoever is deleting everything in another tab either waits for this, or there is nobody here any more.
-    await tx`
-      insert into reports (question_id, uri, user_id)
-      select ${question}, ${uri}, id from users where id = ${me.id}::bigint for key share on conflict do nothing`
-    await tx`
-      update posts set status = 'held'
-      where uri = ${uri} and status = 'live' and not kept
-        and (select count(distinct user_id) from reports where uri = ${uri}) >= ${ENOUGH_REPORTS}`
+    const user = tx`from users where id = ${me.id}::bigint for key share on conflict do nothing`
+    if (question === null) await tx`insert into proposal_reports (uri, user_id) select ${uri}, id ${user}`
+    else await tx`insert into reports (question_id, uri, user_id) select ${question}, ${uri}, id ${user}`
+    const held = tx`where uri = ${uri} and status = 'live' and not kept and (
+        select count(*) from (select user_id from reports where uri = ${uri}
+          union select user_id from proposal_reports where uri = ${uri}) people
+      ) >= ${ENOUGH_REPORTS}`
+    if (posts.length) await tx`update posts set status = 'held' ${held}`
+    if (proposal) await tx`update proposals set status = 'held' ${held}`
   })
 }
 
@@ -338,10 +352,17 @@ async function report(sql: Sql, me: Me, question: string, uri: string): Promise<
 export async function readReported({ sql, talk, host }: Omit<Reading, "blocks">, atOnce: number): Promise<Reported[]> {
   // One that is about several questions is there once, since the verdict goes for all of them.
   const rows = await sql<Omit<Reported, "post">[]>`
+    with all_posts as (
+      select uri, question_id, status, kept, away_since, heard_at from posts
+      union all select uri, 'proposals', status, kept, away_since, heard_at from proposals
+    ), all_reports as (
+      select uri, question_id, user_id from reports
+      union all select uri, 'proposals', user_id from proposal_reports
+    )
     select p.uri, bool_or(p.status = 'held') as held, count(distinct r.user_id)::int as reports,
            (array_agg(p.question_id order by p.status = 'held' desc, r.question_id = p.question_id desc nulls last,
              p.question_id))[1] as "questionId"
-    from posts p left join reports r using (uri)
+    from all_posts p left join all_reports r using (uri)
     where p.status <> 'hidden' and not p.kept and p.away_since is null
       and (p.status = 'held' or r.user_id is not null)
     group by p.uri order by held desc, reports desc, min(p.heard_at), p.uri limit ${atOnce}`
@@ -357,7 +378,8 @@ export async function readReported({ sql, talk, host }: Omit<Reading, "blocks">,
 /** Do what an owner has decided. It goes for the post, whichever question it is about. Safe to repeat. */
 export async function settlePost(sql: Sql, { uri, action }: PostVerdict): Promise<PostSettled> {
   return sql.begin(async (tx) => {
-    const [post] = await tx<{ author: string }[]>`select author from posts where uri = ${uri} limit 1`
+    const [post] = await tx<{ author: string }[]>`
+      select author from posts where uri = ${uri} union all select author from proposals where uri = ${uri} limit 1`
     if (!post) return { done: "gone", already: true }
     const isOut = action === "keep out"
     // This one first. So whatever of theirs comes in right now is either there by now, or does not get in any more.
@@ -365,14 +387,22 @@ export async function settlePost(sql: Sql, { uri, action }: PostVerdict): Promis
     const which = tx`(uri = ${uri} or ${isOut} and author = ${post.author})`
     const posts = await tx<{ status: string; kept: boolean }[]>`
       select status, kept from posts where ${which} order by question_id, uri for update`
-    if (posts.length === 0 && !out) return { done: "gone", already: true }
+    const proposals = await tx<{ status: string; kept: boolean }[]>`
+      select status, kept from proposals where ${which} order by uri for update`
+    const all = [...posts, ...proposals]
+    if (all.length === 0 && !out) return { done: "gone", already: true }
     if (action === "keep") {
-      const already = posts.every(({ status, kept }) => status === "live" && kept)
-      if (!already) await tx`update posts set status = 'live', kept = true where ${which}`
+      const already = all.every(({ status, kept }) => status === "live" && kept)
+      if (!already) {
+        if (posts.length) await tx`update posts set status = 'live', kept = true where ${which}`
+        if (proposals.length) await tx`update proposals set status = 'live', kept = true where ${which}`
+      }
       return { done: "kept", already }
     }
-    await tx`update posts set status = 'hidden', kept = false where ${which} and status <> 'hidden'`
+    if (posts.length) await tx`update posts set status = 'hidden', kept = false where ${which} and status <> 'hidden'`
+    if (proposals.length)
+      await tx`update proposals set status = 'hidden', kept = false where ${which} and status <> 'hidden'`
     if (out) return { done: "kept out", already: out.count === 0 }
-    return { done: "removed", already: posts.every(({ status }) => status === "hidden") }
+    return { done: "removed", already: all.every(({ status }) => status === "hidden") }
   })
 }

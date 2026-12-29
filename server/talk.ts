@@ -1,8 +1,9 @@
 import { setTimeout as sleep } from "node:timers/promises"
 import { type Bluesky, POSTS_AT_ONCE, type Posted } from "./bluesky.ts"
 import type { Sql, Transaction } from "./db.ts"
+import { settleProposals, takeProposal } from "./proposal-index.ts"
 import { reasonOf } from "./reason.ts"
-import { answeredBy, hostsOf, isPost, linksIn, POST, questionsIn, quotedBy, writtenAt } from "./record.ts"
+import { answeredBy, hostsOf, isPost, linksIn, POST, proposalIn, questionsIn, quotedBy, writtenAt } from "./record.ts"
 import { type Heard, listen } from "./stream.ts"
 
 /** For each author. It is enough for a lively evening, and not for filling the site. */
@@ -35,6 +36,7 @@ export interface TalkOptions {
   origin: () => string
   /** Other names that lead to the site, such as the one it had before. A link there is as good as one here. */
   others?: readonly string[]
+  proposalDid?: string
   noteMs?: number
   retryMs?: number
   ownWordMs?: number
@@ -59,7 +61,8 @@ export type Talk = ReturnType<typeof createTalk>
  * server, and has half a minute to show up at Bluesky like the others (see `wrote`).
  */
 export function createTalk(options: TalkOptions) {
-  const { sql, bluesky, origin, others, noteMs = NOTE_MS, retryMs = 1_000, ownWordMs = OWN_WORD_MS } = options
+  const { sql, bluesky, origin, others, proposalDid } = options
+  const { noteMs = NOTE_MS, retryMs = 1_000, ownWordMs = OWN_WORD_MS } = options
   const stop = new AbortController()
   const host = () => hostsOf(origin(), others)
   /** The addresses of all posts that we have a note of. Out of a hundred that come in, hardly one is about them. */
@@ -153,6 +156,7 @@ export function createTalk(options: TalkOptions) {
         look_at = now() + case when there then interval '1 day'
           else least(interval '1 day', greatest(interval '1 second', now() - coalesce(away_since, now()))) end
       from mine where posts.question_id = mine.question_id and posts.uri = mine.uri`
+    if (proposalDid) await settleProposals(sql, certain, { posts, torn, unknown }, proposalDid)
     if (!there.includes(false) && !alone.includes(true)) return
     wake()
     await sql.begin((tx) => remove(tx, tx`uri = any(${certain}::text[]) and away_since < now() - interval '30 days'`))
@@ -174,6 +178,14 @@ export function createTalk(options: TalkOptions) {
         select question_id, uri from posts where look_at <= now()
         order by look_at limit ${POSTS_AT_ONCE} for update skip locked)
       returning uri`
+    if (proposalDid) {
+      const due = await sql<{ uri: string }[]>`
+        update proposals set look_at = now() + interval '1 minute'
+        where uri in (select uri from proposals where look_at <= now()
+          order by look_at limit ${POSTS_AT_ONCE} for update skip locked)
+        returning uri`
+      for (const row of due) claimed.push(row)
+    }
     const uris = [...new Set(claimed.map(({ uri }) => uri))]
     if (uris.length > 0) {
       const seen = await look(uris, { fresh: true })
@@ -191,12 +203,17 @@ export function createTalk(options: TalkOptions) {
       }
       if (seen.unknown.size > 0) {
         await sql`update posts set look_at = now() where uri = any(${[...seen.unknown]}::text[]) and look_at > now()`
+        if (proposalDid) await sql`update proposals set look_at = now() where uri = any(${[...seen.unknown]}::text[])`
         return retryMs * 10
       }
     }
     const [next] = await sql<{ ms: number | null }[]>`
       select (extract(epoch from min(look_at)) - extract(epoch from now()))::float8 * 1000 as ms from posts`
-    return next!.ms ?? MOST_REST_MS
+    const delay = next!.ms ?? MOST_REST_MS
+    if (!proposalDid) return delay
+    const [check] = await sql<{ ms: number | null }[]>`
+      select (extract(epoch from min(look_at)) - extract(epoch from now()))::float8 * 1000 as ms from proposals`
+    return Math.min(delay, check!.ms ?? MOST_REST_MS)
   }
 
   let isAwake = false
@@ -237,7 +254,8 @@ export function createTalk(options: TalkOptions) {
     if (!known.has(uri)) {
       if (what === "delete" || !record || !isPost(uri)) return
       const isAnswer = [answeredBy(record), quotedBy(record)].some((other) => other !== null && known.has(other))
-      if (!isAnswer && questionsIn(linksIn(record), host()).length === 0) return
+      const isProposal = proposalDid && proposalIn(record)?.did === proposalDid
+      if (!isProposal && !isAnswer && questionsIn(linksIn(record), host()).length === 0) return
       known.add(uri)
     }
     if (what === "delete") known.delete(uri)
@@ -268,7 +286,10 @@ export function createTalk(options: TalkOptions) {
     // News of a post that was written from here says nothing new. Whatever else is heard of it does.
     if (what !== "create" || !wordFor(uri)) remembered.delete(uri)
     if (what === "delete" || !record) {
-      await sql.begin((tx) => remove(tx, tx`uri = ${uri}`))
+      await sql.begin(async (tx) => {
+        await remove(tx, tx`uri = ${uri}`)
+        if (proposalDid) await tx`delete from proposals where uri = ${uri}`
+      })
       return
     }
     const questions = questionsIn(linksIn(record), host())
@@ -279,9 +300,15 @@ export function createTalk(options: TalkOptions) {
       await tx`lock table kept_out in share mode`
       const before = await tx<{ status: string }[]>`
         select status from posts where uri = ${uri} order by question_id for update`
+      if (proposalDid) {
+        const [prior] = await tx<{ status: string }[]>`select status from proposals where uri = ${uri} for update`
+        if (prior) before.push(prior)
+      }
       // Whatever nobody gets to see stays out of sight, whichever question it is about now.
       const status = ["hidden", "held"].find((each) => before.some((row) => row.status === each)) ?? "live"
       if (what === "update") await takeBack(tx, uri, questions, quoted)
+      if (proposalDid)
+        await takeProposal(tx, { uri, did, what, record, at }, proposalDid, status, isWelcome(tx, did, times[1]))
       // An answer belongs to the thread that it is in, even if it has a link as well.
       await tx`
         insert into posts (question_id, uri, author, root, status, posted_at, heard_at)
@@ -333,6 +360,7 @@ export function createTalk(options: TalkOptions) {
   const isWelcome = (tx: Transaction, did: string, at: Date) => tx`
     not exists (select from kept_out where did = ${did})
     and (select count(*) from posts where author = ${did} and heard_at > ${at}::timestamptz - interval '1 day')
+      + ${proposalDid ? tx`(select count(*) from proposals where author = ${did} and heard_at > ${at}::timestamptz - interval '1 day')` : tx`0`}
       < ${MOST_A_DAY}`
 
   async function listenToAll(): Promise<void> {
@@ -340,6 +368,9 @@ export function createTalk(options: TalkOptions) {
       // In this order. Whatever another server writes down in between comes in here once more.
       const [last] = await sql<{ until: Date }[]>`select until from heard`
       for (const { uri } of await sql<{ uri: string }[]>`select distinct uri from posts`) known.add(uri)
+      if (proposalDid) {
+        for (const { uri } of await sql<{ uri: string }[]>`select uri from proposals`) known.add(uri)
+      }
       return { until: last?.until.getTime() ?? null }
     })
     if (!before || stop.signal.aborted) return
@@ -380,6 +411,14 @@ export function createTalk(options: TalkOptions) {
      * other, however well remembered: whoever has to be sure of those asks Bluesky.
      */
     sent: async (uri: string): Promise<Posted | null> => (await wordFor(uri)?.post.catch(() => null)) ?? null,
+    /** A post from this browser can get here before its turn in the stream. It only counts once. */
+    async remember(post: Heard): Promise<void> {
+      hear(post)
+      await writing
+    },
+    async refresh(uri: string): Promise<void> {
+      await settle([uri], await look([uri], { fresh: true }))
+    },
     /** Does all of this from now on, and on its own. */
     start(): void {
       work ??= Promise.all([listenToAll(), lookAfterAll()])

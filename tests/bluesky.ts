@@ -77,6 +77,7 @@ export interface FakeGrant {
 
 const POST = "app.bsky.feed.post"
 const GATE = "app.bsky.feed.threadgate"
+const LIKE = "app.bsky.feed.like"
 const random = () => randomBytes(16).toString("base64url")
 const sha256 = (text: string) => createHash("sha256").update(text).digest("base64url")
 const decode = (part: string) => JSON.parse(Buffer.from(part, "base64url").toString())
@@ -128,17 +129,18 @@ const LANGUAGE = new RegExp(
 )
 
 /** Whether these permissions are enough to do that. They are spelled as Bluesky spells them. */
-function allows(scope: string, need: { create: string } | { upload: string }): boolean {
+function allows(scope: string, need: { create: string } | { delete: string } | { upload: string }): boolean {
   const tokens = scope.split(" ")
   if (tokens.includes("transition:generic")) return true
   if ("upload" in need) {
     const kinds = [need.upload, `${need.upload.split("/")[0]}/*`, "*/*"]
     return tokens.some((token) => kinds.some((kind) => token === `blob:${kind}`))
   }
+  const [action, kind] = "create" in need ? ["create", need.create] : ["delete", need.delete]
   return tokens.some((token) => {
     const [name, actions] = token.split("?") as [string, string?]
-    if (name !== `repo:${need.create}` && name !== "repo:*") return false
-    return actions === undefined || new URLSearchParams(actions).getAll("action").includes("create")
+    if (name !== `repo:${kind}` && name !== "repo:*") return false
+    return actions === undefined || new URLSearchParams(actions).getAll("action").includes(action)
   })
 }
 
@@ -163,6 +165,8 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
     apps: new Map<string, FakeApp>(),
     /** Everything that somebody has posted, by its address. */
     posts: new Map<string, FakePost>(),
+    /** What people like, by the address of each like. */
+    likes: new Map<string, string>(),
     /** Those of them that a site has written for somebody, in order. */
     written: [] as FakePost[],
     /** The files that sites have uploaded for somebody, by their name. */
@@ -440,7 +444,7 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
     return { did, handle, displayName: name, avatar, labels, followsCount: follows.length }
   }
 
-  function viewOf({ uri, did, record, at, labels = [], likes = 0, hides, allow, detached }: FakePost) {
+  function viewOf({ uri, did, record, at, labels = [], likes = 0, hides, allow, detached }: FakePost, who?: string) {
     type Embed = { $type: string; record?: { uri: string }; external?: { thumb?: { ref?: { $link?: string } } } }
     const embed = record.embed as (Embed & { [more: string]: unknown }) | undefined
     const quoted = embed?.record && fake.posts.get(embed.record.uri)
@@ -460,8 +464,15 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
     // Who may answer, and which answers are hidden, is a record of its own next to the first post of a thread.
     const rules = { ...(allow && { allow }), ...(hides && { hiddenReplies: hides }) }
     const gate = { $type: GATE, post: uri, createdAt: record.createdAt, ...rules }
+    const all = [...fake.posts.values()].map((post) => post.record)
+    const hearts = [...fake.likes].filter(([, subject]) => subject === uri)
+    const mine = who && hearts.find(([like]) => like.startsWith(`at://${who}/`))?.[0]
     return {
-      ...{ uri, cid: nameOf(JSON.stringify(record)), author: profile(did), record, labels, likeCount: likes },
+      ...{ uri, cid: nameOf(JSON.stringify(record)), author: profile(did), record, labels },
+      likeCount: likes + hearts.length,
+      replyCount: all.filter(({ reply }) => (reply as { parent?: { uri?: string } })?.parent?.uri === uri).length,
+      quoteCount: all.filter(({ embed }) => (embed as { record?: { uri?: string } })?.record?.uri === uri).length,
+      ...(who && { viewer: { like: mine } }),
       indexedAt: new Date(at).toISOString(),
       ...(embed && {
         embed: {
@@ -479,7 +490,7 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
   }
 
   /** What anybody can ask about anybody. */
-  function lookUp(method: string, params: URLSearchParams): unknown {
+  function lookUp(method: string, params: URLSearchParams, who?: string): unknown {
     const actor = params.get("actor") ?? ""
     const somebody = find(actor)
     switch (method) {
@@ -511,7 +522,7 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
         return {
           posts: params.getAll("uris").flatMap((uri) => {
             const post = fake.posts.get(uri)
-            return post && !post.unseen && isHere(post.did) ? [viewOf(post)] : []
+            return post && !post.unseen && isHere(post.did) ? [viewOf(post, who)] : []
           }),
         }
       case "getRelationships":
@@ -557,7 +568,10 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
           ? `${searchParams.getAll("uris").length} posts`
           : actor
       if (await note([method, about, cursor].filter(Boolean).join(" "))) return
-      return json(200, lookUp(method, searchParams))
+      // Somebody's own server passes this on, and Bluesky adds what they themselves like.
+      const who = req.headers.authorization ? grantOf(req).did : undefined
+      if (who) demand(method === "getPosts" && searchParams.getAll("uris").length <= 25, "InvalidRequest")
+      return json(200, lookUp(method, searchParams, who))
     }
 
     switch (`${req.method} ${pathname}`) {
@@ -699,7 +713,13 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
         const { repo, collection, rkey, record } = JSON.parse(text)
         need(grant, { create: collection }, `repo:${collection}?action=create`)
         demand(repo === grant.did, "AuthenticationRequired", "Authentication Required", 401)
-        if (await note("createRecord")) return
+        if (await note(collection === LIKE ? "createRecord like" : "createRecord")) return
+        if (collection === LIKE) {
+          demand(record?.$type === LIKE && fake.posts.has(record.subject?.uri), "InvalidRequest")
+          const like = `at://${repo}/${collection}/${rkey ?? random()}`
+          fake.likes.set(like, record.subject.uri)
+          return json(200, { uri: like, cid: nameOf(text) })
+        }
         const wrong = wrongWith(record, grant.did)
         if (wrong) throw new Refused(...wrong)
         demand(rkey === undefined || /^[2-7a-j][2-7a-z]{12}$/.test(rkey), "InvalidRequest", "Invalid record key")
@@ -727,6 +747,15 @@ export async function startBluesky(people: Somebody[] = [], port = 0) {
           commit: { cid: nameOf(uri), rev: "3l" },
           validationStatus: "valid",
         })
+      }
+      case "POST /xrpc/com.atproto.repo.deleteRecord": {
+        const grant = grantOf(req)
+        const { repo, collection, rkey } = JSON.parse(text)
+        need(grant, { delete: collection }, `repo:${collection}?action=delete`)
+        demand(repo === grant.did, "AuthenticationRequired", "Authentication Required", 401)
+        if (await note("deleteRecord")) return
+        fake.likes.delete(`at://${repo}/${collection}/${rkey}`)
+        return json(200, {})
       }
       case "GET /xrpc/com.atproto.repo.getRecord": {
         if (await note("getRecord")) return

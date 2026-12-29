@@ -20,6 +20,7 @@ import { Ask } from "@/pages/ask"
 import { People } from "@/pages/people"
 import { Privacy } from "@/pages/privacy"
 import { Profile } from "@/pages/profile"
+import { Proposals } from "@/pages/proposals"
 import { QuestionPage } from "@/pages/question"
 import { Questions } from "@/pages/questions"
 import { Review } from "@/pages/review"
@@ -130,6 +131,7 @@ function Page({ path }: { path: string }) {
   if (path === "/topics") return <Topics />
   if (path === "/you") return <You />
   if (path === "/ask") return <Ask />
+  if (path === "/proposals") return <Proposals />
   if (path === "/people") return <People />
   if (path === "/privacy") return <Privacy />
   if (path === "/terms") return <Terms />

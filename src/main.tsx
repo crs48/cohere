@@ -13,6 +13,7 @@ import { follow } from "./lib/follow.ts"
 import { listenToKeys } from "./lib/keys.ts"
 import { notify } from "./lib/notice.ts"
 import { close as closePeek, listenToRest, peek } from "./lib/peek.ts"
+import { finishConnecting } from "./lib/proposals.ts"
 import { navigate } from "./lib/router.tsx"
 import { asking, comeBack, readProblem, signInProblem } from "./lib/signin.ts"
 import { getUp, listenToTime, sitting } from "./lib/sitting.ts"
@@ -42,6 +43,7 @@ const NEWS: Record<PostingNews, string> = {
 
 await engine.load(sentAlong())
 welcomeBack()
+finishConnecting()
 
 // Another tab can hide a question while its words or answer are open above this page.
 store.watch("catalogue", () => {

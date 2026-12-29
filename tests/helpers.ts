@@ -121,7 +121,7 @@ async function serve(
   }
   const postings: Posting[] = []
   const refresher = createRefresher(sql, bluesky, { pauseMs: 0, tidy: async () => postings[0]?.sweep() })
-  const talk = createTalk({ sql, bluesky, origin, noteMs: 20, retryMs: 10 })
+  const talk = createTalk({ sql, bluesky, origin, proposalDid: options.proposalDid, noteMs: 20, retryMs: 10 })
   const base = { sql, live, bluesky, refresher, talk, origin, reviewQuestions: false, ...options }
   const another = (more: Partial<AppOptions> = {}) => {
     const app = createApp({ ...base, ...more })

@@ -4,6 +4,7 @@ import {
   CircleUserRound,
   Keyboard,
   LayoutGrid,
+  Lightbulb,
   ListChecks,
   type LucideIcon,
   Plus,
@@ -150,6 +151,7 @@ const topicOf = (path: string): string | null => (path.startsWith("/t/") ? path.
 const PAGES: { to: string; name: string; icon: LucideIcon; size: string }[] = [
   { to: "/", name: "Questions", icon: ListChecks, size: "size-5.5" },
   { to: "/topics", name: "Topics", icon: LayoutGrid, size: "size-5" },
+  { to: "/proposals", name: "Proposals", icon: Lightbulb, size: "size-5" },
   { to: "/people", name: "People", icon: UsersRound, size: "size-5" },
   { to: "/you", name: "You", icon: CircleUserRound, size: "size-4.75" },
 ]
@@ -161,7 +163,7 @@ export function TabBar() {
     <nav
       id="tabs"
       aria-label="Main"
-      className="tab-bar fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="tab-bar fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       {PAGES.map(({ to, name, icon, size }) => (
         <Tab key={to} to={to} icon={icon} size={size} current={to === home && isPart(path)}>
@@ -201,8 +203,8 @@ function Tab({
         if (current && scrollY <= listStart())
           setTimeout(() => scrollTo({ top: 0, behavior: isCalm() ? "instant" : "smooth" }))
       }}
-      // As large as somebody wants them to be, as long as the four of them fit beside each other.
-      className="tab flex h-13 flex-col items-center rounded-lg justify-center gap-1 text-[min(0.6875rem,5vw)] font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring-soft focus-visible:ring-inset low:h-9 low:flex-row low:gap-2 low:text-xs"
+      // As large as somebody wants them to be, as long as the five of them fit beside each other.
+      className="tab flex h-13 flex-col items-center rounded-lg justify-center gap-1 text-[min(0.6875rem,3.15vw)] font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring-soft focus-visible:ring-inset low:h-9 low:flex-row low:gap-2 low:text-xs"
     >
       <span ref={icon} className="flex h-5 items-center">
         <PageIcon to={to} icon={Icon} current={current} className={size} />
