@@ -50,6 +50,7 @@ export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string 
       { keys: [["C"]], does: "Ask a question" },
       { keys: [["G", "Q"]], does: "Questions" },
       { keys: [["G", "T"]], does: "Topics" },
+      { keys: [["G", "B"]], does: "Proposals" },
       { keys: [["G", "P"]], does: "People" },
       { keys: [["G", "Y"]], does: "You" },
       { keys: [["?"]], does: "Keyboard shortcuts" },
@@ -58,7 +59,7 @@ export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string 
 ]
 
 /** Where G takes you, with the key that comes after it. */
-const PLACES: Record<string, string> = { q: "/", t: "/topics", p: "/people", y: "/you" }
+const PLACES: Record<string, string> = { q: "/", t: "/topics", b: "/proposals", p: "/people", y: "/you" }
 const SEQUENCE_MS = 1200
 let going = Number.NEGATIVE_INFINITY
 

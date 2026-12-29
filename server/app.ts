@@ -23,6 +23,7 @@ import type { Live } from "./live.ts"
 import { createPages, type Reader } from "./pages.ts"
 import { createPictures, type PictureOptions } from "./pictures.ts"
 import { createBlocks, isDid, readProfile } from "./profiles.ts"
+import { createProposalApi } from "./proposal-api.ts"
 import { addQuestions, parsePush, recordVotes } from "./push.ts"
 import { network, oneByOne, rateLimit } from "./ratelimit.ts"
 import { part, type Refresher } from "./refresh.ts"
@@ -31,13 +32,17 @@ import { createSessions, signedOut } from "./sessions.ts"
 import { ABOUT_US, createSignIn, WAY_BACK } from "./signin.ts"
 import { pull } from "./sync.ts"
 import type { Talk } from "./talk.ts"
+import { createWriter, WRITER_CALLBACK, WRITER_METADATA } from "./writer.ts"
 
 export interface AppOptions {
   sql: Sql
   live: Live
   bluesky: Bluesky
   refresher: Refresher
-  talk: Pick<Talk, "look" | "settle">
+  talk: Pick<Talk, "look" | "settle"> & Partial<Pick<Talk, "remember" | "refresh">>
+  /** The account that accepts proposals. Without one the site never asks for writing access. */
+  proposalDid?: string
+  announce?: boolean
   /**
    * Where people find the site: "https://example.com". Bluesky sends them back there, so it comes from the
    * settings. Whoever sends a request can write any address into it.
@@ -124,6 +129,7 @@ export function createApp(options: AppOptions) {
   const sessions = createSessions(sql, isSecure, otherName)
   const allowNew = (c: Context) => newPeople.take(caller(c))
   const signIn = createSignIn({ sql, bluesky, refresher, sessions, origin, here, isSecure, allowNew })
+  const writer = createWriter({ sql, bluesky, sessions, here })
   const blocks = createBlocks(bluesky)
   const readPeople = createPeople(sql)
   const backgrounds = createBackgrounds(sql)
@@ -174,6 +180,10 @@ export function createApp(options: AppOptions) {
   // ---------------------------------------------------------------- api
 
   // Bluesky asks for the one, and sends browsers to the other. Neither knows of the header that the rest needs.
+  if (options.proposalDid) {
+    app.get(WRITER_METADATA, (c) => writer.describe(c))
+    app.get(WRITER_CALLBACK, (c) => (work.take(caller(c)) ? writer.finish(c) : slowDown(c)))
+  }
   app.get(ABOUT_US, (c) => signIn.describe(c))
   app.get(WAY_BACK, (c) => (work.take(caller(c)) ? signIn.finish(c) : slowDown(c)))
 
@@ -231,6 +241,7 @@ export function createApp(options: AppOptions) {
     signIns.take(caller(c)) ? signIn.start(c) : slowDown(c),
   )
   api.post("/signout", async (c) => {
+    writer.disconnect(c)
     await sessions.end(c)
     return c.json({ ok: true })
   })
@@ -247,6 +258,7 @@ export function createApp(options: AppOptions) {
     forMe(async (c, me) => {
       // This leaves a line in the database, the same as somebody new.
       if (!allowNew(c)) return slowDown(c)
+      writer.disconnect(c)
       await forget(sql, [me.id])
       await sessions.end(c)
       return c.json({ ok: true })
@@ -342,7 +354,10 @@ export function createApp(options: AppOptions) {
     return next()
   })
   api.route("/talk", createConversations({ sql, talk, blocks, origin, others, check, forMe, slowDown }))
-  api.route("/review", createReview({ sql, key: reviewKey, caller, talk, origin, others }))
+  const { proposalDid, announce } = options
+  const reading = { sql, talk, blocks, origin, others, proposalDid }
+  api.route("/", createProposalApi({ ...reading, writer, check, forMe, slowDown, caller, signIns }))
+  api.route("/review", createReview({ ...reading, key: reviewKey, caller, announce }))
 
   api.all("*", (c) => c.json({ error: "not found" }, 404))
   app.route("/api", api)
@@ -386,6 +401,7 @@ export function createApp(options: AppOptions) {
     }
     app.get("/", page(pages.home))
     app.get("/topics", page(pages.named("Topics")))
+    app.get("/proposals", page(pages.named("Proposals")))
     app.get("/ask", page(pages.named("Ask a question")))
     app.get("/you", page(pages.named("You")))
     app.get("/people", page(pages.named("People")))

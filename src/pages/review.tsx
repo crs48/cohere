@@ -4,6 +4,7 @@ import { Column, Header, PAGE_TITLE, PageTitle, Title } from "@/components/chrom
 import { SkeletonRows } from "@/components/question-list"
 import { ReportedCard } from "@/components/reported-card"
 import { ReviewCard } from "@/components/review-card"
+import { ReviewProposals } from "@/components/review-proposals"
 import { Button } from "@/components/ui/button"
 import { useMakingRoom } from "@/lib/making-room"
 import { plural } from "@/lib/numbers"
@@ -188,6 +189,7 @@ function Queue() {
           {known && <Intro className="px-5 pt-1 pb-0.5">{aboutQuestions(known.total)}</Intro>}
         </section>
       )}
+      {known && <ReviewProposals />}
       <ol ref={list}>
         {cards.slice(0, shown).map((question) => (
           <ReviewCard key={question.id} question={question} onDone={() => remove((id) => id === question.id)} />

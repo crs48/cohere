@@ -4,7 +4,17 @@ import type { Person } from "../shared/protocol.ts"
 import type { Post } from "../shared/talk.ts"
 import { takeTurns } from "./ratelimit.ts"
 import { reasonOf } from "./reason.ts"
-import { isPage, languageOf, linksIn, type PostRecord, wordsOf, writtenAt } from "./record.ts"
+import {
+  answeredBy,
+  isPage,
+  languageOf,
+  linksIn,
+  type PostRecord,
+  proposalIn,
+  quotedBy,
+  wordsOf,
+  writtenAt,
+} from "./record.ts"
 
 /** Here anybody may ask about anybody, without a key. */
 const PUBLIC = "https://public.api.bsky.app"
@@ -50,6 +60,11 @@ export interface Account extends Omit<Person, "handle"> {
 /** What Bluesky says about a post. */
 export interface Posted extends Pick<Post, "uri" | "at" | "words" | "likes"> {
   by: Account
+  cid?: string
+  proposal: ReturnType<typeof proposalIn>
+  parent: string | null
+  quote: string | null
+  replies: number
   /** Every address that it leads to. */
   links: string[]
   lang: string | null
@@ -77,6 +92,9 @@ interface Profile {
 }
 interface PostView {
   uri: string
+  cid?: string
+  replyCount?: number
+  quoteCount?: number
   author: Profile
   record: PostRecord
   embed?: Embedded & { media?: Embedded }
@@ -270,7 +288,18 @@ function orGiveUp<T>(work: Promise<T>, signal?: AbortSignal): Promise<T> {
 const isForEverybody = ({ author, labels = [] }: PostView): boolean =>
   ![...labels, ...(author.labels ?? [])].some(({ src, neg }) => src === MODERATORS && !neg)
 
-function toPost({ uri, author, record, embed, likeCount = 0, indexedAt, threadgate }: PostView): Posted {
+function toPost({
+  uri,
+  cid,
+  author,
+  record,
+  embed,
+  likeCount = 0,
+  replyCount = 0,
+  quoteCount = 0,
+  indexedAt,
+  threadgate,
+}: PostView): Posted {
   const media = embed?.media ?? embed
   const card = media?.external
   // With pictures it is one level deeper. A list or a feed can be in the same place, and those have no author.
@@ -280,6 +309,11 @@ function toPost({ uri, author, record, embed, likeCount = 0, indexedAt, threadga
   return {
     uri,
     by: toAccount(author),
+    cid,
+    proposal: proposalIn(record),
+    parent: answeredBy(record),
+    quote: quotedBy(record),
+    replies: replyCount + quoteCount,
     at: writtenAt(record, Date.parse(indexedAt)),
     words: wordsOf(record),
     links: linksIn(record),

@@ -13,8 +13,8 @@ export function Privacy() {
           with. Turning off spicy questions only hides them in this browser. Your answers to them stay public.
         </p>
         <p>
-          A published question can show who asked it. If you limit your Bluesky profile to signed-in viewers, we leave
-          your name off the question. People can copy or share what they see.
+          If you send a question privately for review, we can show who asked it when we publish it. We leave your name
+          off if you limit your Bluesky profile to signed-in viewers. People can copy or share what they see.
         </p>
         <p>
           The results next to a question show counts. A pass adds to the total without showing your name. Once at least
@@ -35,15 +35,30 @@ export function Privacy() {
       </Part>
       <Part title="What comes from Bluesky?">
         <p>
-          Cohere is independent of Bluesky. We use it to check who you are. Signing in gives us no permission to read
-          your messages, post or change your account. We refresh your public profile and who you follow to show
-          comparisons. A block on Bluesky keeps you from seeing each other’s profiles and posts here. A new block can
-          take a few minutes to reach us.
+          Cohere is independent of Bluesky. Signing in lets us check who you are. It gives us no permission to post or
+          read your messages. We refresh your public profile and who you follow to show comparisons. A block on Bluesky
+          keeps you from seeing each other’s profiles and posts here. A new block can take a few minutes to reach us.
         </p>
         <p>
           A public post that links to a question, replies to a linked post or quotes it can appear here even if its
-          author has never joined Cohere. We store the post’s address, author, timing and moderation status. We can
-          reuse the words from Bluesky for up to a minute before checking again.
+          author has never joined Cohere. The same goes for public proposals that tag @cohere.fyi with #proposal, their
+          replies and quotes. We keep post addresses, authors, timing, version IDs, moderation decisions, counts and
+          links to questions. We can reuse the words from Bluesky for up to a minute before checking again.
+        </p>
+      </Part>
+      <Part title="What happens if I connect Bluesky?">
+        <p>
+          Connecting is optional. It lets us publish the proposals and replies you send, check your likes, and add or
+          remove a like when you choose. These actions are public on Bluesky. We never turn your answers into posts.
+        </p>
+        <p>
+          We keep this extra access in server memory for up to an hour. To end it on this device, sign out or choose
+          “Disconnect Bluesky” under You. We keep a request number and post key so trying again won’t post twice. We
+          clear those after a day when the next post is sent, or when you delete your account.
+        </p>
+        <p>
+          Posts and likes stay on Bluesky until you remove them there. Removing a source post takes it off the proposal
+          list. The question it inspired and people’s answers can stay.
         </p>
       </Part>
       <Part title="What stays on my device?">
@@ -74,12 +89,13 @@ export function Privacy() {
           <YouLink /> and choose <strong>Delete everything</strong>. Signing out alone keeps your account.
         </p>
         <p>
-          Your questions stay without your name. We keep a coded record of the deletion so old browsers can clear their
-          copies. Backups can hold earlier copies for up to three months. We can’t erase copies other people made.
+          Questions you sent privately stay without your name. We keep a coded record of the deletion so old browsers
+          can clear their copies. Backups can hold earlier copies for up to three months. We can’t erase copies other
+          people made.
         </p>
         <p>
-          Deleting your Cohere account leaves your Bluesky posts in place. Delete a post on Bluesky to remove it from
-          the conversation here too.
+          Deleting your Cohere account leaves your Bluesky posts in place. People who can see a proposal can still see
+          your name on it, including when we credit it on a question. Delete the post on Bluesky to remove it here too.
         </p>
       </Part>
       <Part title="What if I leave Bluesky?">

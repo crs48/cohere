@@ -95,7 +95,7 @@ async function serve(sql: Sql, options: Partial<AppOptions>, end: () => Promise<
   const live = await startLive(sql, { gatherMs: 20 })
   const { bluesky = createBluesky(NOWHERE, { retryMs: 1 }), origin = () => ORIGIN } = options
   const refresher = createRefresher(sql, bluesky, { pauseMs: 0 })
-  const talk = createTalk({ sql, bluesky, origin, noteMs: 20, retryMs: 10 })
+  const talk = createTalk({ sql, bluesky, origin, proposalDid: options.proposalDid, noteMs: 20, retryMs: 10 })
   const base = { sql, live, bluesky, refresher, talk, origin, reviewQuestions: false, ...options }
   const another = (more: Partial<AppOptions> = {}) => {
     const app = createApp({ ...base, ...more })

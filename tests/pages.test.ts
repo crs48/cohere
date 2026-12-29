@@ -97,11 +97,12 @@ const aboutIn = (html: string) => ({
   ),
 })
 
-test("the people page and both policies open for everybody, and search engines may find them", async () => {
+test("the people and proposals pages and both policies open for everybody, and search engines may find them", async () => {
   const { cookie, ready } = person(server.app).account!
   await ready
   for (const [path, name] of [
     ["/people", "People"],
+    ["/proposals", "Proposals"],
     ["/privacy", "Privacy policy"],
     ["/terms", "Terms of Service"],
   ] as const) {
