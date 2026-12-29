@@ -3,7 +3,7 @@ import { test } from "node:test"
 import { tidyBody } from "../shared/ask.ts"
 import { HOME_HEADER, PROTOCOL, PROTOCOL_HEADER } from "../shared/protocol.ts"
 import { dropDraft, hasDraft, keepDraft, markSent, unmarkSent } from "../src/lib/asking.ts"
-import { createMove, signOutHere, wayOn } from "../src/lib/moved.ts"
+import { createMove, forVisitors, hearNoMore, leaveFor, signOutHere, stillTheirs, wayOn } from "../src/lib/moved.ts"
 
 const OLD = { origin: "https://old.test", pathname: "/q/oceans-1", search: "?sort=new", hash: "#talk" }
 /** What the server answers, with where the site lives now if it says so. */
@@ -132,4 +132,172 @@ test("whoever was signed in under the old address is told at the new one what ha
   assert.equal(wayOn(address, false), address, "a visitor has nothing to hear")
   assert.equal(wayOn(address, true), "https://new.test/q/oceans-1?sort=new&signin=moved#talk")
   assert.equal(wayOn("https://new.test/?signin=12", true), "https://new.test/?signin=moved", "and nothing else")
+})
+
+test("the page of a question of one's own that still waits leads to the front page of the new address", () => {
+  const asked: string[] = []
+  const isWaiting = (id: string) => asked.push(id) > 0 && id === "u_mine"
+  assert.equal(forVisitors("https://new.test/q/u_mine?sort=new#talk", isWaiting), "https://new.test/")
+  // Everybody can see these there, signed in or not, so they stay the page that they were.
+  const others = [
+    "https://new.test/q/oceans-1?sort=new#talk",
+    "https://new.test/q/u_mine/more",
+    "https://new.test/t/u_mine",
+    "https://new.test/ask?text=/q/u_mine",
+    "https://new.test/",
+  ]
+  for (const address of others) assert.equal(forVisitors(address, isWaiting), address)
+  assert.deepEqual(asked, ["u_mine", "oceans-1"], "only the page of a question is asked about, and by its name")
+})
+
+test("a page that is leaving hears no more of what somebody taps or types", () => {
+  const page = new EventTarget()
+  hearNoMore(page)
+  const heard: string[] = []
+  const done = (kind: string): boolean => {
+    page.addEventListener(kind, () => void heard.push(kind))
+    const event = new Event(kind, { cancelable: true })
+    page.dispatchEvent(event)
+    return event.defaultPrevented
+  }
+  // A tap must not do by itself what the page no longer does: follow a link, send a form, or put a letter in a field.
+  for (const kind of ["pointerdown", "pointerup", "mousedown", "mouseup", "touchend", "click", "submit", "beforeinput"])
+    assert.equal(done(kind), true, kind)
+  // The keys that belong to the browser, like the one that closes the tab, are not the page's to take. Nor is a
+  // finger that comes down, which may be about to scroll: no click comes of it once its going has been prevented.
+  for (const kind of ["keydown", "keyup", "touchstart"]) assert.equal(done(kind), false, kind)
+  assert.deepEqual(heard, [], "the rest of the page heard none of it")
+  // Looking around is not saying anything.
+  for (const kind of ["touchmove", "wheel", "scroll"]) assert.equal(done(kind), false, kind)
+  assert.deepEqual(heard, ["touchmove", "wheel", "scroll"])
+
+  // A finger that has scrolled the page goes as it likes: browsers complain about whoever tries to prevent that.
+  const tried: string[] = []
+  page.dispatchEvent(Object.assign(new Event("touchend"), { preventDefault: () => void tried.push("to prevent it") }))
+  assert.deepEqual(tried, [])
+})
+
+test("it hears a tap before anything further down on the page does", () => {
+  const listens = new Map<string, boolean | AddEventListenerOptions | undefined>()
+  hearNoMore({ addEventListener: (kind, _, options) => void listens.set(kind, options) })
+  const kinds = "keydown keyup beforeinput pointerdown pointerup mousedown mouseup touchstart touchend click submit"
+  assert.deepEqual([...listens.keys()].sort(), kinds.split(" ").sort())
+  // Whatever listens further down hears it later than the window does on the way in.
+  for (const kind of kinds.split(" ")) assert.deepEqual(listens.get(kind), { capture: true }, kind)
+})
+
+test("whoever was writing has the cursor taken out of the field, and a phone puts its keys away", () => {
+  const letGo: string[] = []
+  const field = { blur: () => void letGo.push("the field") }
+  hearNoMore({ addEventListener: () => {}, document: { activeElement: field } })
+  assert.deepEqual(letGo, ["the field"])
+  // Nothing has it, or something that cannot let go of it.
+  for (const activeElement of [null, {}]) hearNoMore({ addEventListener: () => {}, document: { activeElement } })
+})
+
+test("a page signs out only the one it belongs to, and only while this browser is still theirs", () => {
+  const [ann, bob] = ["did:plc:ann#1", "did:plc:bob#2"]
+  assert.equal(stillTheirs(ann, ann), true)
+  assert.equal(stillTheirs(ann, null), false, "they have signed out on another tab")
+  assert.equal(stillTheirs(ann, bob), false, "somebody else has signed in on another tab")
+  assert.equal(stillTheirs(null, ann), false, "it is nobody's page, and somebody has signed in on another tab")
+  assert.equal(stillTheirs(null, null), false, "nobody is signed in")
+})
+
+/** What a made-up browser keeps of the app: nothing, some of it, or it never says. */
+type Copy = { workers: string[]; caches: string[] } | "never says"
+
+/**
+ * A browser that is made up, for a page that leaves. `done` is what happens in it, in order, and `page` hears what
+ * somebody does there. What was there before in its place is put back by `close`.
+ */
+function browser(copy: Copy = { workers: [], caches: [] }, duringSignOut: () => void = () => {}) {
+  const [done, page] = [[] as string[], new EventTarget()]
+  const never = new Promise<never>(() => {})
+  const made = {
+    addEventListener(...[kind, listener, options]: Parameters<EventTarget["addEventListener"]>) {
+      if (kind === "click") done.push("hears no more")
+      page.addEventListener(kind, listener, options)
+    },
+    fetch: async (path: string) => {
+      done.push(`says ${path}`)
+      duringSignOut()
+      return new Response("{}")
+    },
+    navigator: {
+      serviceWorker: {
+        getRegistrations() {
+          done.push("asks for its copy")
+          if (copy === "never says") return never
+          return copy.workers.map((name) => ({ unregister: async () => done.push(`lets go of ${name}`) }))
+        },
+      },
+    },
+    caches: {
+      keys: async () => (copy === "never says" ? never : copy.caches),
+      delete: async (name: string) => done.push(`lets go of ${name}`),
+    },
+    location: { replace: (address: string) => void done.push(`goes to ${address}`) },
+  }
+  const real = Object.keys(made).map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const)
+  for (const [name, value] of Object.entries(made))
+    Object.defineProperty(globalThis, name, { configurable: true, value })
+  const close = (): void => {
+    for (const [name, was] of real) {
+      if (was) Object.defineProperty(globalThis, name, was)
+      else Reflect.deleteProperty(globalThis, name)
+    }
+  }
+  return { done, page, close }
+}
+const NEW = "https://new.test/q/oceans-1"
+
+test("a page that leaves stops hearing first, and goes even if the browser holds on to its copy", async () => {
+  const { done, close } = browser("never says")
+  await leaveFor(NEW, { signOut: true, patienceMs: 20 }).finally(close)
+  // Deaf first: once the server has signed them out, a tap that the page still took would count for nothing.
+  assert.deepEqual(done, ["hears no more", "says /api/signout", "asks for its copy", `goes to ${NEW}`])
+})
+
+test("before it goes it lets go of the copy of the app, which would open the old address again", async () => {
+  const { done, close } = browser({ workers: ["the worker"], caches: ["cohere-1", "cohere-2"] })
+  await leaveFor(NEW, { signOut: true }).finally(close)
+  const kept = ["asks for its copy", "lets go of the worker", "lets go of cohere-1", "lets go of cohere-2"]
+  assert.deepEqual(done, ["hears no more", "says /api/signout", ...kept, `goes to ${NEW}`])
+})
+
+test("a page that is not to sign anybody out leaves without a word to the server", async () => {
+  const { done, close } = browser()
+  await leaveFor(NEW, { signOut: false }).finally(close)
+  assert.deepEqual(done, ["hears no more", "asks for its copy", `goes to ${NEW}`])
+})
+
+test("a page that is still there long after it has set out goes once more when it is tapped", async () => {
+  const tap = () => page.dispatchEvent(new Event("pointerup", { cancelable: true }))
+  // Somebody taps while the page is on its way out, and it does not set out before it is done here.
+  const { done, page, close } = browser(undefined, () => tap())
+  try {
+    await leaveFor(NEW, { signOut: true, strandedMs: 30 })
+    assert.deepEqual(done.slice(-2), ["asks for its copy", `goes to ${NEW}`])
+    // The way was cut off, as with the browser's button that stops a page from loading.
+    await new Promise((later) => setTimeout(later, 60))
+    tap()
+    assert.deepEqual(done.slice(-2), [`goes to ${NEW}`, `goes to ${NEW}`])
+    // Looking around does not send it anywhere.
+    for (const kind of ["touchmove", "scroll", "pointercancel"]) page.dispatchEvent(new Event(kind))
+    assert.equal(done.filter((each) => each === `goes to ${NEW}`).length, 2)
+  } finally {
+    close()
+  }
+})
+
+test("a tap on a page that has only just set out does not send it again: its way may take a while", async () => {
+  const { done, page, close } = browser()
+  try {
+    await leaveFor(NEW, { signOut: false })
+    page.dispatchEvent(new Event("pointerup", { cancelable: true }))
+    assert.equal(done.filter((each) => each === `goes to ${NEW}`).length, 1)
+  } finally {
+    close()
+  }
 })

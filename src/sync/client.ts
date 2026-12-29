@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { askPath, explain, hasDraft, unmarkSent, welcome } from "@/lib/asking"
-import { createMove, leaveFor, wayOn } from "@/lib/moved"
+import { createMove, forVisitors, leaveFor, stillTheirs, wayOn } from "@/lib/moved"
 import { notify } from "@/lib/notice"
 import { navigate } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
@@ -33,6 +33,14 @@ const writing = (): boolean =>
     document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("textarea, input:not([type]), input[type=text]"),
   ).some((field) => field.value.trim() !== "")
 
+/** What other parts of the page say they still have in mind. */
+const held: (() => boolean)[] = []
+/**
+ * Another part of the page says when it holds something that the server has yet to get, like an answer that was
+ * tapped before signing in and lands in a moment (see lib/answering.ts). The page does not move on while it does.
+ */
+export const holdsBack = (something: () => boolean): void => void held.push(something)
+
 /**
  * Whether this is a moment to leave, as far as this page can tell by itself: the new address can be reached, that
  * disturbs nobody, which is right after the page has opened or when nobody is looking at it, and the page has
@@ -45,7 +53,8 @@ const calm = (): boolean =>
   (document.hidden || performance.now() < 10_000) &&
   store.pending === 0 &&
   !store.rejected &&
-  !writing()
+  !writing() &&
+  !held.some((something) => something())
 
 /** Until when nobody needs to look again. What was found does not go away by itself, and looking opens databases. */
 let keptUntil = 0
@@ -65,10 +74,17 @@ async function mayGo(): Promise<boolean> {
   return !kept && calm()
 }
 
+/** Whom this page belongs to. That is nobody, too, once the server has said that they are signed out. */
+const theirs = (): string | null => (store.connection.signedOut ? null : store.who)
+
 const follow = createMove({
   here: () => location,
   mayGo,
-  go: (address) => void leaveFor(wayOn(address, store.who !== null && !store.connection.signedOut)),
+  go(address) {
+    const who = theirs()
+    const way = forVisitors(address, (id) => store.isWaiting(id))
+    void leaveFor(wayOn(way, who !== null), { signOut: stillTheirs(who, whoIn(document.cookie)) })
+  },
 })
 
 export const engine = new Engine({
@@ -121,8 +137,7 @@ store.watch("me", () => {
 
 /** On another tab, somebody may have signed in or out. Then this page makes room for one that is theirs. */
 function isCurrent(): boolean {
-  const known = store.connection.signedOut ? null : store.who
-  if (whoIn(document.cookie) === known) return true
+  if (whoIn(document.cookie) === theirs()) return true
   location.reload()
   return false
 }

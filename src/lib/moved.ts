@@ -64,6 +64,64 @@ export function wayOn(address: string, signedIn: boolean): string {
 }
 
 /**
+ * A question of one's own that waits for review is there for nobody else, and at the new address they are nobody
+ * until they have signed in. So from its page the way leads to the front page, and not to one that says it is gone.
+ */
+export function forVisitors(address: string, isWaiting: (id: string) => boolean): string {
+  const url = new URL(address)
+  const [, id] = /^\/q\/([^/]+)$/.exec(url.pathname) ?? []
+  return id !== undefined && isWaiting(id) ? `${url.origin}/` : address
+}
+
+/** What somebody does on a page with a finger, a mouse or a key. */
+const INPUT = [
+  "keydown",
+  "keyup",
+  "beforeinput",
+  "pointerdown",
+  "pointerup",
+  "mousedown",
+  "mouseup",
+  "touchstart",
+  "touchend",
+  "click",
+  "submit",
+]
+
+/** A page, as far as it takes one to stop hearing: it listens, and it may know where the cursor is. */
+interface Hearing extends Pick<EventTarget, "addEventListener"> {
+  document?: { activeElement: unknown }
+}
+
+/**
+ * From now on the page hears nothing that is tapped or typed. The server has everything, and in a moment nobody is
+ * signed in here: one more answer would look as if it counted, and be lost. Looking around says nothing, so a finger
+ * still scrolls the page. `tapped` hears of every tap and click that came to nothing.
+ */
+export function hearNoMore(page: Hearing = globalThis, tapped?: () => void): void {
+  const unheard = (event: Event): void => {
+    event.stopImmediatePropagation()
+    // A finger that comes down may be about to scroll, and the browser's own keys, like the one that closes the tab,
+    // stay as they are. A tap comes to nothing all the same: no browser makes a click of one whose end is prevented.
+    const isBrowsers = event.type === "touchstart" || event.type.startsWith("key")
+    if (!isBrowsers && event.cancelable) event.preventDefault()
+    if (event.type === "pointerup") tapped?.()
+  }
+  // On the way in, so that nothing further down on the page hears it first.
+  for (const kind of INPUT) page.addEventListener(kind, unheard, { capture: true })
+  // Whoever has the cursor in a text field would go on writing into it, and a phone would leave its keys up for that.
+  const field = page.document?.activeElement as Partial<HTMLElement> | null | undefined
+  field?.blur?.()
+}
+
+/**
+ * Whether this browser is still signed in as the one that the page belongs to. Only then is it for the page to sign
+ * them out. A page that belongs to nobody has nobody to sign out, and whoever has signed in on another tab since may
+ * be waiting there for what they tapped to land. That tab signs them out when it goes.
+ */
+export const stillTheirs = (page: string | null, browser: string | null): boolean => page !== null && page === browser
+
+/**
  * Whoever is signed in under the old address is signed out there: nothing is left to do there, and the next one at
  * this browser who follows an old link should not be them. If the server does not hear it, the page that the old
  * address opens next time says it again when it leaves.
@@ -76,15 +134,40 @@ export async function signOutHere(send: typeof fetch = fetch, patienceMs = 3_000
   clearTimeout(over)
 }
 
-/** Lets go of the copy of the app in this browser, which would open the old address again, and goes. */
-export async function leaveFor(address: string): Promise<void> {
-  await signOutHere()
-  try {
-    const registrations = (await navigator.serviceWorker?.getRegistrations()) ?? []
-    await Promise.all(registrations.map((registration) => registration.unregister()))
-    for (const name of await caches.keys()) await caches.delete(name)
-  } catch {
-    // Then the copy stays for now. The page that it opens hears the same and gets here again.
+/** Lets go of the copy of the app in this browser, which would open the old address again. */
+async function forgetCopy(): Promise<void> {
+  const registrations = (await navigator.serviceWorker?.getRegistrations()) ?? []
+  await Promise.all(registrations.map((registration) => registration.unregister()))
+  for (const name of await caches.keys()) await caches.delete(name)
+}
+
+interface Leaving {
+  /** Whether it is for this page to sign out whoever is signed in here (see stillTheirs). */
+  signOut: boolean
+  /** How long the browser has to let go of its copy of the app, in milliseconds. */
+  patienceMs?: number
+  /** A page that is still there this long after it has set out did not get away, in milliseconds. */
+  strandedMs?: number
+}
+
+/** Signs out under the old address if that is for this page to do, lets go of the copy of the app, and goes. */
+export async function leaveFor(
+  address: string,
+  { signOut, patienceMs = 2_000, strandedMs = 5_000 }: Leaving,
+): Promise<void> {
+  // When it set out, by the clock of the page. Until then that is far away.
+  let setOut = Number.POSITIVE_INFINITY
+  const go = (): void => {
+    setOut = performance.now()
+    location.replace(address)
   }
-  location.replace(address)
+  // A page that hears nothing must not stay. So from here on it goes, whatever else happens. If it is still there
+  // long after it has set out, something has cut its way off, like the browser's button that stops a page from
+  // loading. Then a tap sends it on its way once more.
+  hearNoMore(globalThis, () => performance.now() - setOut > strandedMs && go())
+  if (signOut) await signOutHere()
+  // If the copy cannot be let go of, or not soon, it stays for now. The page that it opens hears the same and gets
+  // here again.
+  await Promise.race([forgetCopy().catch(() => {}), new Promise((done) => setTimeout(done, patienceMs))])
+  go()
 }

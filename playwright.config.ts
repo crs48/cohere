@@ -15,6 +15,7 @@ export default defineConfig({
         "background.spec.ts",
         "care.spec.ts",
         "feel.spec.ts",
+        "moved.spec.ts",
         "people.spec.ts",
         "review.spec.ts",
         "signin.spec.ts",

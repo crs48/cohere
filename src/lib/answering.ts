@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react"
-import { engine, store } from "@/sync/client"
+import { engine, holdsBack, store } from "@/sync/client"
 import type { Choice } from "../../shared/protocol.ts"
 import type { Marks } from "../sync/store.ts"
 import { cursor, isWide, lastInput } from "./cursor"
@@ -388,6 +388,9 @@ function buttonsAt(place: HTMLElement): number {
 
 /** What somebody has tapped before they went to sign in. They are put back on that question, and see it land. */
 let kept: Waiting | null = null
+// A page under an address that the site had before signs out there when it moves on. Until this has landed and is
+// sent, it stays, or the answer would be nobody's.
+holdsBack(() => kept !== null)
 /** They have to see first where they are, in milliseconds. */
 const ARRIVED = 480
 /** If the question does not show up on this page within this time, it counts all the same. */
