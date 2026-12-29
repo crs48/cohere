@@ -78,7 +78,14 @@ test("only a deliberate post sends the preview, and likes and replies are public
   await press(unlike)
   await expect(like).toHaveAttribute("aria-pressed", "false")
   expect([...bluesky.likes.values()]).not.toContain(mine()[0]!.uri)
-  await press(posts(page).getByRole("button", { name: "Reply", exact: true }))
+  const respond = posts(page).getByRole("button", { name: "Reply", exact: true })
+  await press(respond)
+  if (testInfo.project.name === "desktop") {
+    await page.getByLabel(/^Reply to /).press("Escape")
+    await expect(respond).toBeFocused()
+    await expect(page).toHaveURL(/\/proposals\?uri=/)
+    await press(respond)
+  }
   const reply = "What about public libraries specifically?"
   await page.getByLabel(/^Reply to /).fill(reply)
   await press(posts(page).getByRole("button", { name: "Reply on Bluesky" }))

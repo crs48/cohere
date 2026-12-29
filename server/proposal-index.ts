@@ -32,13 +32,17 @@ export async function takeProposal(
     )[0]
   if (!top && !parent) return
   const thread = parent && parent.uri === answer ? parent.thread : null
-  await tx`
+  const [added] = await tx`
     insert into proposals (uri, author, root, thread, parent, status, posted_at, heard_at)
     select ${uri}, ${post.did}, ${parent ? parent.root : null}, ${thread}, ${parent ? parent.uri : null}, ${status},
            ${new Date(writtenAt(record, at))}, ${new Date(at)}
-    where ${welcome} on conflict do nothing`
-  // A reply can change the ranking of its proposal even while nobody is reading that thread.
-  if (parent) await tx`update proposals set look_at = now() where uri = ${parent.root}`
+    where ${welcome} on conflict do nothing returning uri`
+  // Only a new reply changes the ranking. A repeated delivery already holds the reply lock, so waiting
+  // for the root could deadlock with a refresh of the whole thread.
+  if (parent && added) {
+    await tx`update proposals set look_at = now()
+      where uri = (select uri from proposals where uri = ${parent.root} for update skip locked)`
+  }
 }
 
 /**
@@ -67,15 +71,19 @@ export async function settleProposals(sql: Sql, uris: string[], { posts }: Seen,
                 when p.thread is null then p.parent = e.quote
                 else p.parent = e.parent end) as visible
       from each e join proposals p using (uri) order by p.uri for update of p
+    ), updated as (
+      update proposals p set
+        question_id = case when s.cid = '' or p.cid = s.cid then p.question_id end,
+        cid = coalesce(nullif(s.cid, ''), p.cid), likes = s.likes, replies = s.replies,
+        away_since = case when not visible then coalesce(p.away_since, now()) end,
+        look_at = now() + case
+          when visible and p.root is null then interval '5 minutes'
+          when visible then interval '1 day'
+          else least(interval '1 day', greatest(interval '1 second', now() - coalesce(p.away_since, now()))) end
+      from seen s where p.uri = s.uri
+      returning p.uri, p.question_id, p.cid
     )
-    update proposals p set
-      question_id = case when s.cid = '' or p.cid = s.cid then p.question_id end,
-      cid = coalesce(nullif(s.cid, ''), p.cid), likes = s.likes, replies = s.replies,
-      away_since = case when not visible then coalesce(p.away_since, now()) end,
-      look_at = now() + case
-        when visible and p.root is null then interval '5 minutes'
-        when visible then interval '1 day'
-        else least(interval '1 day', greatest(interval '1 second', now() - coalesce(p.away_since, now()))) end
-    from seen s where p.uri = s.uri`
+    delete from proposal_notices n using updated u
+    where n.uri = u.uri and (u.question_id is distinct from n.question_id or u.cid is distinct from n.cid)`
   await sql`delete from proposals where uri = any(${uris}::text[]) and away_since < now() - interval '30 days'`
 }

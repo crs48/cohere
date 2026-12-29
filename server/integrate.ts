@@ -88,7 +88,11 @@ export function integrate(sql: Sql, verdict: Integration): Promise<Integrated> {
             ? tx`id = ${verdict.into}`
             : tx`body = ${verdict.body} and topic_id = ${verdict.topicId} and spicy = ${verdict.spicy}`
         }`
-      return same ? { id: done } : { problem: "changed" }
+      if (!same) return { problem: "changed" }
+      const queued = await tx`select uri from proposal_notices
+        where question_id = ${done} and uri = any(${uris}::text[])`
+      if (queued.length !== (verdict.announce ? sources.length : 0)) return { problem: "changed" }
+      return { id: done }
     }
 
     const id = verdict.action === "attach" ? verdict.into : ASKED + randomUUID().replaceAll("-", "")

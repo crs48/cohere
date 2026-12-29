@@ -56,7 +56,7 @@ export function ProposalThread({ initial, writer, expanded, source }: ThreadProp
         </div>
       )}
       {open && replies.length > 0 && (
-        <ol aria-label="Replies">
+        <ol aria-label="Replies" className="max-sm:ml-3">
           {replies.map((reply) => (
             <li key={reply.uri}>
               <Entry
@@ -94,7 +94,12 @@ interface EntryProps {
 function Entry({ post, writer, onReport, onPosted, children }: EntryProps) {
   const { at, by, uri } = post
   const { me, state } = writer
-  const [replying, reply] = useState(false)
+  const [replying, reply] = useState<"write" | "connect" | null>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const close = () => {
+    reply(null)
+    trigger.current?.focus({ preventScroll: true })
+  }
   const now = useNow()
   const postUrl = postOn(uri)
   const connected = !!(state && state !== "failed" && state.connected && me)
@@ -122,8 +127,14 @@ function Entry({ post, writer, onReport, onPosted, children }: EntryProps) {
         )}
         <div className="post-foot gap-y-4 py-1.5 lg:py-0.5">
           <Like post={post} writer={writer} connected={connected} />
-          {canConnect ? (
-            <button type="button" className="post-act" aria-expanded={replying} onClick={() => reply(!replying)}>
+          {canConnect || replying ? (
+            <button
+              ref={trigger}
+              type="button"
+              className="post-act"
+              aria-expanded={!!replying}
+              onClick={() => reply(replying ? null : connected ? "write" : "connect")}
+            >
               <MessageCircle strokeWidth={1.75} aria-hidden /> Reply
             </button>
           ) : (
@@ -137,20 +148,20 @@ function Entry({ post, writer, onReport, onPosted, children }: EntryProps) {
           </Out>
         </div>
         {replying &&
-          (connected ? (
+          (replying === "write" && me ? (
             <Reply
               post={post}
               writer={writer}
-              onClose={() => reply(false)}
+              onClose={close}
               onPosted={(uri) => {
-                reply(false)
+                close()
                 onPosted(uri)
               }}
             />
           ) : (
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <ConnectButton writer={writer} />
-              <Out className="text-sm underline" href={postUrl}>
+              <Out className="min-w-0 text-sm wrap-anywhere underline" href={postUrl}>
                 Reply on Bluesky
               </Out>
             </div>
@@ -224,6 +235,8 @@ function Like({ post, writer, connected }: Pick<EntryProps, "post" | "writer"> &
   )
 }
 
+const ACTION = "h-auto min-h-10 max-w-full py-1 wrap-anywhere whitespace-normal lg:min-h-8"
+
 const characters = typeof Intl.Segmenter === "function" ? new Intl.Segmenter() : null
 
 function Reply({
@@ -244,8 +257,22 @@ function Reply({
   const length = characters ? [...characters.segment(body)].length : [...body].length
   const tooLong = length > 300 || new TextEncoder().encode(body).length > 3_000
 
+  const { state } = writer
+  const connected = state && state !== "failed" && state.connected
+  // A grant can expire while somebody is writing. Keep the editor open until they have a copy.
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text)
+      notify("Reply copied. You can paste it after reconnecting.")
+    } catch {
+      field.current?.focus()
+      field.current?.select()
+      notify("Your reply is selected. Copy it before reconnecting.")
+    }
+  }
+
   const send = async () => {
-    if (busy || tooLong || !body) return
+    if (!connected || busy || tooLong || !body) return
     setBusy(true)
     const result = await act({ action: "reply", uri: post.uri, cid: post.cid, key: keyFor(body), body })
     setBusy(false)
@@ -261,6 +288,11 @@ function Reply({
         <textarea
           rows={2}
           ref={field}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || event.nativeEvent.isComposing || busy || body) return
+            event.preventDefault()
+            onClose()
+          }}
           aria-label={`Reply to ${nameOf(post.by)}`}
           value={text}
           placeholder="Suggest a change or share a thought…"
@@ -271,15 +303,35 @@ function Reply({
           }}
         />
         <div className="flex flex-wrap items-center justify-end gap-2 p-2">
-          <span className="mr-auto text-2sm text-muted-foreground tabular-nums">{`${length}/300`}</span>
-          <Button type="button" variant="ghost" disabled={busy} onClick={onClose}>
+          <span className="mr-auto text-2sm wrap-anywhere text-muted-foreground tabular-nums">{`${length}/300`}</span>
+          <Button type="button" className={ACTION} variant="ghost" disabled={busy} onClick={onClose}>
             Cancel
           </Button>
-          <Button type="button" disabled={!body || tooLong || busy} onClick={send}>
-            {busy ? "Posting…" : "Reply on Bluesky"}
-          </Button>
+          {connected ? (
+            <Button type="button" className={ACTION} disabled={!body || tooLong || busy} onClick={send}>
+              {busy ? "Posting…" : "Reply on Bluesky"}
+            </Button>
+          ) : (
+            body && (
+              <Button type="button" className={ACTION} onClick={copy}>
+                Copy reply
+              </Button>
+            )
+          )}
         </div>
       </div>
+      {state && !connected && (
+        <div className="mt-3 space-y-2 text-2sm wrap-anywhere text-muted-foreground">
+          {body && <p>Copy your reply before leaving this page to reconnect.</p>}
+          {state === "failed" ? (
+            <Button type="button" className={ACTION} variant="outline" onClick={writer.refresh}>
+              Try again
+            </Button>
+          ) : (
+            state.enabled && <ConnectButton writer={writer} />
+          )}
+        </div>
+      )}
       {(error || tooLong) && (
         <p role="alert" className="composer-problem">
           {error || "Shorten your reply."}

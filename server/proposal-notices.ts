@@ -78,23 +78,29 @@ export async function deliverNotice(
   origin: string,
   publish: ReturnType<typeof announcer>,
 ): Promise<boolean> {
-  const [notice] = await sql<Notice[]>`
+  const eligible = sql`
+    from proposal_notices n join proposals p on p.uri = n.uri and p.cid = n.cid and p.question_id = n.question_id
+    join questions q on q.id = n.question_id and q.status = 'live'
+    where p.status = 'live' and p.away_since is null and p.author <> ${did}
+      and not exists (select from kept_out where did = p.author)`
+  const [claim] = await sql<(Source & { rkey: string })[]>`
     with pending as (
-      select n.uri, q.id, q.spicy, q.body
-      from proposal_notices n join proposals p on p.uri = n.uri and p.cid = n.cid and p.question_id = n.question_id
-      join questions q on q.id = n.question_id and q.status = 'live'
-      where n.due <= now() and n.attempts < 6 and n.created_at > now() - interval '1 day'
-        and p.status = 'live' and p.away_since is null and p.author <> ${did}
-        and not exists (select from kept_out where did = p.author)
+      select n.uri ${eligible}
+      and n.due <= now() and n.attempts < 6 and n.created_at > now() - interval '1 day'
       order by n.due limit 1 for update of n skip locked
     )
     update proposal_notices n set attempts = attempts + 1, due = now() + interval '1 minute' * (2 ^ attempts)
     from pending where pending.uri = n.uri
-    returning n.uri, n.cid, n.rkey, n.created_at as at, pending.id, pending.spicy, pending.body`
+    returning n.uri, n.cid, n.rkey`
+  if (!claim) return false
+  const { posts } = await talk.look([claim.uri], { fresh: true, tries: 1 })
+  const post = posts.get(claim.uri)
+  if (!post || post.cid !== claim.cid || post.proposal?.did !== did) return false
+  // The question or its sources may have changed while we were waiting for Bluesky.
+  const [notice] = await sql<Notice[]>`
+    select n.uri, n.cid, n.rkey, n.created_at as at, q.id, q.spicy, q.body ${eligible}
+    and n.rkey = ${claim.rkey} and n.due is not null`
   if (!notice) return false
-  const { posts } = await talk.look([notice.uri], { fresh: true, tries: 1 })
-  const post = posts.get(notice.uri)
-  if (!post || post.cid !== notice.cid || post.proposal?.did !== did) return false
   if (!(await publish(notice, origin))) return false
   await sql`update proposal_notices set due = null where uri = ${notice.uri} and rkey = ${notice.rkey}`
   return true

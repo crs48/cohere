@@ -102,6 +102,15 @@ test("multiple deliveries count once and another account cannot stand in for Coh
   assert.equal((await server.sql`select from questions`).count, 0)
 })
 
+test("a repeated reply leaves the next refresh of its proposal alone", async () => {
+  const uri = await hear(propose(newDid()))
+  const reply = await hear(fake.post(newDid(), "What about on weekends?", { answers: uri }))
+  await server.talk.refresh(uri)
+  await hear(reply)
+  const [top] = await server.sql`select look_at > now() as later from proposals where uri = ${uri}`
+  assert.equal(top?.later, true)
+})
+
 test("the feed orders by likes, discussion or date and knows which proposals are yours", async () => {
   const author = signIn(server.sql)
   await author.ready

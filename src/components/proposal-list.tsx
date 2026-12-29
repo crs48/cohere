@@ -79,23 +79,22 @@ export function ProposalList({ query, writer }: { query: ProposalQuery; writer: 
 /** A published question can owe its wording to several people, each with a discussion of their own. */
 export function ProposalSources({ question }: { question: string }) {
   const { signedOut } = useConnection()
-  return <Sources key={signedOut ? "visitor" : "session"} question={question} />
+  return <Sources key={`${question}/${signedOut ? "visitor" : "session"}`} question={question} />
 }
 
 function Sources({ question }: { question: string }) {
   const feed = useFeed({ question })
   const [open, show] = useState(false)
   const posts = feed.page?.proposals.filter(({ reported }) => !reported)
-  if (!posts?.length) return null
-  const names = [...new Set(posts.map(({ by }) => nameOf(by)))]
+  if (!posts?.length && !feed.page?.next) return null
+  const names = [...new Set(posts?.map(({ by }) => nameOf(by)))]
   const namesShown = names.slice(0, 3).join(", ")
   return (
     <section className="mb-6" data-moves data-rise>
       <h2 className="section-title ruled">Proposed on Bluesky</h2>
       <div className="px-5 lg:max-w-2xl">
         <p className="text-sm wrap-anywhere text-muted-foreground lg:text-2sm">
-          {namesShown}
-          {(names.length > 3 || feed.page?.next) && " and others"}
+          {namesShown && (names.length > 3 || feed.page?.next ? `${namesShown} and others` : namesShown)}
         </p>
         <Button variant="outline" className="mt-3" aria-expanded={open} onClick={() => show(!open)}>
           {open ? "Hide proposals" : "Show proposals"}

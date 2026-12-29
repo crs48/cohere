@@ -13,8 +13,8 @@ export function Privacy() {
           with. Turning off spicy questions only hides them in this browser. Your answers to them stay public.
         </p>
         <p>
-          A published question can show who asked it. If you limit your Bluesky profile to signed-in viewers, we leave
-          your name off the question. People can copy or share what they see.
+          If you send a question privately for review, we can show who asked it when we publish it. We leave your name
+          off if you limit your Bluesky profile to signed-in viewers. People can copy or share what they see.
         </p>
         <p>
           The results next to a question show counts. A pass adds to the total without showing your name. Once at least
@@ -52,9 +52,9 @@ export function Privacy() {
           remove a like when you choose. These actions are public on Bluesky. We never turn your answers into posts.
         </p>
         <p>
-          We keep this extra access in server memory for up to an hour. Disconnect in <YouLink /> or sign out to end it
-          on this device. We keep a request number and post key so trying again won’t post twice. We clear those after a
-          day when the next post is sent, or when you delete your account.
+          We keep this extra access in server memory for up to an hour. To end it on this device, sign out or choose
+          “Disconnect Bluesky” under You. We keep a request number and post key so trying again won’t post twice. We
+          clear those after a day when the next post is sent, or when you delete your account.
         </p>
         <p>
           Posts and likes stay on Bluesky until you remove them there. Removing a source post takes it off the proposal
@@ -89,12 +89,13 @@ export function Privacy() {
           <YouLink /> and choose <strong>Delete everything</strong>. Signing out alone keeps your account.
         </p>
         <p>
-          Your questions stay without your name. We keep a coded record of the deletion so old browsers can clear their
-          copies. Backups can hold earlier copies for up to three months. We can’t erase copies other people made.
+          Questions you sent privately stay without your name. We keep a coded record of the deletion so old browsers
+          can clear their copies. Backups can hold earlier copies for up to three months. We can’t erase copies other
+          people made.
         </p>
         <p>
-          Deleting your Cohere account leaves your Bluesky posts in place. Delete a post on Bluesky to remove it from
-          the conversation here too.
+          Deleting your Cohere account leaves your Bluesky posts in place. People who can see a proposal can still see
+          your name on it, including when we credit it on a question. Delete the post on Bluesky to remove it here too.
         </p>
       </Part>
       <Part title="What if I leave Bluesky?">

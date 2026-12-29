@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { after, before, test } from "node:test"
 import type { Posted } from "../server/bluesky.ts"
 import { integrate } from "../server/integrate.ts"
+import { settleProposals } from "../server/proposal-index.ts"
 import { announcement, announcer, deliverNotice } from "../server/proposal-notices.ts"
 import type { Integration } from "../shared/proposals.ts"
 import { addQuestions, newDid, ORIGIN, owner, startServer, type TestServer } from "./helpers.ts"
@@ -123,4 +124,63 @@ test("a reply can only come from the configured account and retries use the same
   assert.equal(await publish(post, ORIGIN), false)
   assert.equal(await publish(post, ORIGIN), true)
   assert.deepEqual(calls, [post.rkey, post.rkey])
+})
+
+test("an edit retires the old reply and the reviewer chooses again for the new version", async () => {
+  const { sql } = server
+  const [into] = await addQuestions(sql, 1, "revision")
+  const { uri, cid } = await source()
+  const attach = (cid: string, announce: boolean) =>
+    integrate(sql, { action: "attach", into: into!, sources: [{ uri, cid }], announce })
+  const edit = async (version: string) => {
+    const post = { uri, cid: version, by: { did: uri.split("/")[2] }, proposal: { did } } as Posted
+    await settleProposals(sql, [uri], { posts: new Map([[uri, post]]), torn: new Set(), unknown: new Set() }, did)
+    assert.equal((await sql`select from proposal_notices where uri = ${uri}`).length, 0)
+  }
+  assert.deepEqual(await attach(cid, true), { id: into })
+  const [prev] = await sql`select rkey from proposal_notices where uri = ${uri}`
+  assert.ok(prev)
+  await edit("changed")
+  assert.deepEqual(await attach("changed", true), { id: into })
+  const [next] = await sql`select rkey, cid from proposal_notices where uri = ${uri}`
+  assert.equal(next?.cid, "changed")
+  assert.notEqual(next?.rkey, prev.rkey)
+  await edit(cid)
+  assert.deepEqual(await attach(cid, false), { id: into })
+  assert.deepEqual(await attach(cid, true), { problem: "changed" })
+  assert.equal((await sql`select from proposal_notices where uri = ${uri}`).length, 0)
+})
+
+test("a reply checks visibility and spicy wording again after looking up the post", async () => {
+  const { sql } = server
+  const [into] = await addQuestions(sql, 1, "sensitive")
+  const post = await source()
+  assert.deepEqual(await integrate(sql, { action: "attach", into: into!, sources: [post], announce: true }), {
+    id: into,
+  })
+  const send = (change: () => Promise<unknown>) =>
+    deliverNotice(
+      sql,
+      {
+        look: async () => {
+          await change()
+          return {
+            posts: new Map([[post.uri, { ...post, proposal: { did } } as Posted]]),
+            unknown: new Set(),
+            torn: new Set(),
+          }
+        },
+      },
+      did,
+      ORIGIN,
+      async (notice, origin) => {
+        assert.ok(notice.spicy)
+        assert.ok(!announcement(notice, origin).text.includes(notice.body))
+        return true
+      },
+    )
+  assert.equal(await send(() => sql`update proposals set status = 'hidden' where uri = ${post.uri}`), false)
+  await sql`update proposals set status = 'live' where uri = ${post.uri}`
+  await sql`update proposal_notices set due = now() where uri = ${post.uri}`
+  assert.equal(await send(() => sql`update questions set spicy = true where id = ${into!}`), true)
 })

@@ -6,6 +6,8 @@ import { connect, useWriter, type Writer } from "@/lib/proposals"
 import { asking } from "@/lib/signin"
 import { engine } from "@/sync/client"
 
+const ACTION = "h-auto min-h-11 max-w-full py-1.5 wrap-anywhere whitespace-normal lg:min-h-8 lg:py-1"
+
 const COPY =
   "This lets Cohere post proposals and replies, like posts and remove likes on your behalf. Your actions are public on Bluesky. Nothing is posted when you connect."
 
@@ -25,8 +27,21 @@ export function Connect({ trigger }: { trigger: ReactElement }) {
 }
 
 export function ConnectButton({ writer: { me } }: { writer: Writer }) {
-  if (!me) return <Button onClick={() => asking.set({})}>Sign in to connect</Button>
-  return <Connect trigger={<Button>Connect Bluesky</Button>} />
+  if (!me)
+    return (
+      <Button type="button" className={ACTION} onClick={() => asking.set({})}>
+        Sign in to connect
+      </Button>
+    )
+  return (
+    <Connect
+      trigger={
+        <Button type="button" className={ACTION}>
+          Connect Bluesky
+        </Button>
+      }
+    />
+  )
 }
 
 export function WriterSetting() {
@@ -58,11 +73,11 @@ export function WriterSetting() {
             : COPY}
       </p>
       {state === "failed" ? (
-        <Button variant="outline" onClick={refresh}>
+        <Button className={ACTION} variant="outline" onClick={refresh}>
           Try again
         </Button>
       ) : connected ? (
-        <Button variant="outline" onClick={disconnect} disabled={busy}>
+        <Button className={ACTION} variant="outline" onClick={disconnect} disabled={busy}>
           {busy ? "Disconnecting…" : "Disconnect Bluesky"}
         </Button>
       ) : (
