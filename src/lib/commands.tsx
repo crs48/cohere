@@ -87,7 +87,7 @@ export function findCommands({ typed, place, onHand, people }: Situation): Group
 
   const fit = fitting(typed)
   const topics = { name: "Topics", commands: [...store.topics.values()].map(goToTopic()) }
-  const around = { name: "People", commands: arrangePeople(people, "everyone", "alike").map(goToPerson) }
+  const around = { name: "People", commands: arrangePeople(people).map(goToPerson) }
   // Your question comes last among equals: whoever looks for something else must not answer it by accident.
   const groups = [...others, topics, around, ...own]
     .map(({ name, commands }) => {

@@ -57,6 +57,9 @@ function meet(name: string, about: Partial<Somebody> = {}): Friend {
 }
 const meetAll = <const T extends string[]>(...names: T) => names.map((name) => meet(name)) as { [K in keyof T]: Friend }
 
+/** Tests share a server, so keep everybody from earlier tests out of this person's list. */
+const onTheirOwn = () => meet("Mia Maple", { blocks: people.map(({ did }) => did) })
+
 /** Lets somebody follow others on Bluesky. The server only hears of it when they come here. */
 function follow(who: SignedIn, ...whom: SignedIn[]): void {
   const somebody = people.find(({ did }) => did === who.did)!
@@ -225,11 +228,11 @@ const says = (...parts: string[]): RegExp => new RegExp(parts.join("[^]*"))
 const expectPeople = (page: Page, lines: RegExp[]): Promise<void> =>
   expect(neighbors(page)).toHaveText(lines, { useInnerText: true })
 
-const group = (page: Page, name: "All" | "Following" | "Followers"): Locator =>
+const group = (page: Page, name: "Everyone" | "Network" | "Following" | "Followers"): Locator =>
   page.getByRole("navigation", { name: "Who" }).getByRole("link", { name, exact: true })
 
-/** In which order they come: a menu on a phone, and two tabs where there is more room. */
-type Order = "Most alike" | "Most different"
+/** In which order they come: a menu on a phone, and tabs where there is more room. */
+type Order = "Most alike" | "Most different" | "Most answers" | "Newest"
 const orderMenu = (page: Page): Locator => page.locator("label", { hasText: "Order" }).getByRole("combobox")
 const orderTabs = (page: Page): Locator => page.getByRole("navigation", { name: "Order" })
 async function putInOrder(page: Page, order: Order): Promise<void> {
@@ -245,6 +248,51 @@ async function expectOrder(page: Page, order: Order): Promise<void> {
 const whose = (page: Page): Locator => main(page).locator('h1[data-shared^="u/"]')
 /** How much you agree, in large figures at the top of somebody's page. */
 const matching = (page: Page): Locator => main(page).locator(".share .value").first()
+
+test("even with no connections you can compare yourself with everyone and see who just joined", async ({
+  page,
+  context,
+}) => {
+  const me = onTheirOwn()
+  const ann = meet("Ann Alder")
+  await ann.ready
+  const cleo = meet("Cleo Cedar")
+  await cleo.ready
+  const ben = meet("Ben Birch")
+  const fay = meet("Fay Fir", { blocks: [me.did] })
+  await arrive(me, ann, ben, cleo, fay)
+  const ids = idsIn("kids-screens").slice(0, 14)
+  const ten = ids.slice(0, 10)
+  await Promise.all([
+    say(me, all(ten, 1)),
+    say(ann, all(ten, 1)),
+    say(cleo, all(ids, -1)),
+    // Passes stay private even when counting answers.
+    say(ben, { ...all(ids, 0), ...all(ids.slice(0, 11), -1), ...all(ten.slice(0, 6), 1) }),
+    say(fay, all(ids, 1)),
+  ])
+  await enter(context, me)
+  await page.goto("/people")
+  await expect(group(page, "Everyone")).toHaveAttribute("aria-current", "true")
+  await expectPeople(page, [says(ann.name, "86%"), says(ben.name, "57%"), says(cleo.name, "14%")])
+  await putInOrder(page, "Most answers")
+  await expect(page).toHaveURL("/people?order=answers")
+  await expectPeople(page, [says(cleo.name, "14 answers"), says(ben.name, "11 answers"), says(ann.name, "10 answers")])
+  await putInOrder(page, "Newest")
+  await expect(page).toHaveURL("/people?order=newest")
+  await page.reload()
+  await expectPeople(page, [says(ben.name), says(cleo.name), says(ann.name)])
+  await expectOrder(page, "Newest")
+  await press(group(page, "Network"))
+  await expect(page).toHaveURL("/people?who=network&order=newest")
+  await expect(neighbors(page)).toHaveCount(0)
+  await press(group(page, "Everyone"))
+  await expectPeople(page, [says(ben.name), says(cleo.name), says(ann.name)])
+  await still(page)
+  await press(neighbors(page).filter({ hasText: cleo.name }))
+  await expect(page).toHaveURL(`/u/${cleo.did}`)
+  await expect(matching(page)).toHaveText("14%")
+})
 
 test("the People page says who around you is here, and how much you agree with each of them", async ({
   page,
@@ -275,7 +323,7 @@ test("the People page says who around you is here, and how much you agree with e
   // One short of ten with everybody. So there is no percentage, but the reason why.
   await say(me, all(ten.slice(0, 9), 1))
   await enter(context, me)
-  await page.goto("/people")
+  await page.goto("/people?who=network")
   const reason = page.getByText(
     "Once you both have taken a side on the same 10 questions, you’ll see how much you agree.",
   )
@@ -304,7 +352,7 @@ test("the People page says who around you is here, and how much you agree with e
   await expectOrder(page, "Most alike")
 
   await putInOrder(page, "Most different")
-  await expect(page).toHaveURL("/people?order=different")
+  await expect(page).toHaveURL("/people?who=network&order=different")
   await expectPeople(page, [lines.cleo, lines.ann, lines.ben, lines.dan, lines.eve])
   await group(page, "Followers").click()
   await expect(page).toHaveURL("/people?who=followers&order=different")
@@ -327,9 +375,26 @@ test("the People page says who around you is here, and how much you agree with e
   await expect(main(page)).toContainText("Of 12 questions where both of you took a side")
   await page.goBack()
   await expectPeople(page, [lines.ben, lines.ann, lines.dan])
-  await group(page, "All").click()
-  await expect(page).toHaveURL("/people")
+  await group(page, "Network").click()
+  await expect(page).toHaveURL("/people?who=network")
   await expect(tab(page, "People")).toHaveAttribute("aria-current", "page")
+})
+
+test("showing more people keeps everyone already on the page and adds the rest once", async ({ page, context }) => {
+  const me = meet("Mia Maple")
+  const crowd = Array.from({ length: 61 }, () => newAccount())
+  follow(me, ...crowd)
+  await Promise.all(crowd.map(({ ready }) => ready))
+  await arrive(me)
+  await enter(context, me)
+  await page.goto("/people?who=network")
+  const more = main(page).getByRole("button", { name: "Show more" })
+  await expect(more).toBeVisible()
+  await press(more)
+  await expect(neighbors(page)).toHaveCount(crowd.length)
+  const links = await neighbors(page).evaluateAll((rows) => rows.map((row) => row.getAttribute("href")))
+  expect(links.sort()).toEqual(crowd.map(({ did }) => `/u/${did}`).sort())
+  await expect(more).toHaveCount(0)
 })
 
 test("back from somebody's page, you are where you were among the people", async ({ page, context, isMobile }) => {
@@ -339,7 +404,7 @@ test("back from somebody's page, you are where you were among the people", async
   follow(me, ...crowd)
   await arrive(me)
   await enter(context, me)
-  await page.goto("/people")
+  await page.goto("/people?who=network")
   await expect(neighbors(page)).toHaveCount(crowd.length)
   const place = () => page.evaluate(() => scrollY)
 
@@ -356,7 +421,7 @@ test("back from somebody's page, you are where you were among the people", async
     expect(await place()).toBe(0)
     await look(page)
     await press(page.getByRole("button", { name: "Back" }))
-    await expect(page).toHaveURL("/people")
+    await expect(page).toHaveURL("/people?who=network")
     await expect(neighbors(page)).toHaveCount(crowd.length)
     await expect.poll(place).toBe(before)
     return
@@ -377,7 +442,7 @@ test("back from somebody's page, you are where you were among the people", async
     await expect(whose(page)).toBeVisible()
     expect(await place()).toBe(0)
     await goBack()
-    await expect(page).toHaveURL("/people")
+    await expect(page).toHaveURL("/people?who=network")
     await expect(somebody).toBeFocused()
     await expect.poll(place).toBe(before)
   }
@@ -391,8 +456,7 @@ test("whoever is the first one here can invite others, and finds them here once 
   context,
   site,
 }) => {
-  const [me, ann] = meetAll("Mia Maple", "Ann Alder")
-  follow(ann, me)
+  const me = onTheirOwn()
   await enter(context, me)
   // A phone hands an address to another app, and a computer keeps it until you paste it somewhere.
   await page.addInitScript(() => {
@@ -404,11 +468,12 @@ test("whoever is the first one here can invite others, and finds them here once 
   })
   await page.goto("/people")
   const nobody = main(page).getByRole("status")
-  // The server has yet to hear from Bluesky whom you follow, and until then nobody can tell.
   await expect(nobody).toContainText("You’re the first one here", { timeout: 15_000 })
   await press(nobody.getByRole("button", { name: "Invite somebody" }))
   await expect(page.locator("html")).toHaveAttribute("data-passed-on", `${site}/`)
 
+  const ann = meet("Ann Alder")
+  follow(ann, me)
   await arrive(ann)
   await page.reload()
   await expectPeople(page, [says("Ann Alder", "Follows you", "Too early to say")])
@@ -764,6 +829,13 @@ test.describe("with a keyboard", () => {
     await page.keyboard.press("g")
     await page.keyboard.press("p")
     await expect(page).toHaveURL("/people")
+    await expect(group(page, "Everyone")).toHaveAttribute("aria-current", "true")
+    // These three just arrived. Even Sam, who was missing from the menu, is here.
+    await putInOrder(page, "Newest")
+    for (const { did, name } of [ann, ben, sam]) {
+      await expect(neighbors(page).filter({ hasText: name }).first()).toHaveAttribute("href", `/u/${did}`)
+    }
+    await press(group(page, "Network"))
     await expect(neighbors(page)).toHaveCount(2)
   })
 })
@@ -812,7 +884,7 @@ test("without a connection you still see the people you have seen, and the other
   // (10 + 2) / (10 + 4)
   const lines = [says("Ann Alder", "10 questions", "86%"), says("Ben Birch", "Too early to say")]
   await enter(context, me)
-  await page.goto("/people")
+  await page.goto("/people?who=network")
   await expectPeople(page, lines)
   await installed(page)
   const visitPage = async ({ did, name }: Friend) => {
@@ -842,7 +914,7 @@ test("without a connection you still see the people you have seen, and the other
   const other = await context.newPage()
   await other.goto(`/q/${ids[0]}`)
   await expect(other.getByRole("region", { name: "People around you" })).toContainText("1 of 2 with you")
-  await other.goto("/people")
+  await other.goto("/people?who=network")
   await expect(main(other)).toContainText("Can’t reach Cohere")
   await expect(main(other)).toContainText("They will show up as soon as you’re back online.")
 
@@ -856,9 +928,9 @@ test("without a connection you still see the people you have seen, and the other
 test("what could not be fetched is there a little later, although the connection was never gone", async ({
   page,
   context,
-  bluesky,
 }) => {
-  const [me, ann] = meetAll("Mia Maple", "Ann Alder")
+  const me = onTheirOwn()
+  const ann = meet("Ann Alder")
   follow(me, ann)
   await arrive(me, ann)
   await enter(context, me)
@@ -867,7 +939,7 @@ test("what could not be fetched is there a little later, although the connection
     const { fetch } = window
     let isLost = false
     window.fetch = (path, init) => {
-      if (isLost || path !== "/api/people") return fetch(path, init)
+      if (isLost || String(path).split("?")[0] !== "/api/people") return fetch(path, init)
       isLost = true
       return Promise.reject(new TypeError("Load failed"))
     }
@@ -879,20 +951,13 @@ test("what could not be fetched is there a little later, although the connection
   await expect(main(page)).toContainText("This is taking a while")
   await expect(neighbors(page)).toHaveCount(1, { timeout: 15_000 })
   await expectPeople(page, [says("Ann Alder", "You follow them")])
-
-  // As long as Bluesky does not say whether one of you has blocked the other, we do not show you to each other.
-  bluesky.trouble = () => 503
-  await still(page)
-  await press(neighbors(page))
-  await expect(main(page)).toContainText("This is taking a while")
-  bluesky.trouble = null
-  await expect(whose(page)).toHaveText(ann.name, { timeout: 15_000 })
 })
 
 test("whoever has a connection is not told that they have none", async ({ page, context, bluesky }) => {
   const [me, ann] = meetAll("Mia Maple", "Ann Alder")
   await arrive(me, ann)
   await enter(context, me)
+  // As long as Bluesky does not say whether one of you has blocked the other, we do not show you to each other.
   bluesky.trouble = () => 503
   await page.goto(`/u/${ann.did}`)
   await expect(main(page).getByRole("heading", { level: 1 })).toHaveText("This is taking a while")
@@ -1036,7 +1101,7 @@ for (const [what, width, size] of [
     await open("/privacy", "What others can see")
     await expect(main(page).getByRole("link", { name: "write to us" })).toHaveAttribute("href", /^mailto:.+@/)
     await open("/u/did:plc:nobody", "This person isn’t here")
-    await open("/people", "Too early to say")
+    await open("/people?who=network", "Too early to say")
     expect(await isWhole(neighbors(page).getByText(ann.name, { exact: true }))).toBe(true)
 
     // And it can all be used.
@@ -1110,6 +1175,7 @@ test("in a page that the browser translates, names and numbers still change", as
 
   // Among all the others, she is where she belongs by now. Nobody has to wait for that.
   await press(tab(page, "People"))
+  await press(group(page, "Network"))
   const [hers, his] = [
     says("Ann Alder", "You follow them", "11 questions", "80%"),
     says("Ben Birch", "You follow each other", "10 questions", "14%"),

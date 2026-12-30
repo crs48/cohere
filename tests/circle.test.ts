@@ -2,9 +2,10 @@ import assert from "node:assert/strict"
 import { after, afterEach, before, beforeEach, describe, mock, test } from "node:test"
 import { createBluesky } from "../server/bluesky.ts"
 import { pullShared } from "../server/sync.ts"
-import { ENOUGH } from "../shared/people.ts"
+import { ENOUGH, type PeopleResponse } from "../shared/people.ts"
 import type { Choice } from "../shared/protocol.ts"
 import { Circle } from "../src/sync/circle.ts"
+import { createDirectory } from "../src/sync/directory.ts"
 import { People } from "../src/sync/people.ts"
 import { startBluesky } from "./bluesky.ts"
 import { closeAll, offline, online, browser as openBrowser, type Tab } from "./browser.ts"
@@ -368,6 +369,29 @@ describe("the people around you", () => {
     ann.connect(online)
     await people.refresh()
     assert.deepEqual([inCommon(), ann.store.pending], [[[ENOUGH, ENOUGH]], 1])
+  })
+
+  test("a retry still gets the next page, even when a whole page is missing or the order has changed", async () => {
+    const ann = await browser()
+    await follow(ann.account, await somebody())
+    await follow(ann.account, await somebody())
+    const all = await ann.engine.read<PeopleResponse>("/api/people")
+    const first = all.people.slice(0, 1)
+    const { list, load } = createDirectory(ann.engine, "network", "answers")
+    // A short first page, a page hidden by blocks, and somebody appearing a second time.
+    let lost = true
+    ann.connect(async (path, _init, go) => {
+      if (!path.startsWith("/api/people?")) return go()
+      if (path.endsWith("offset=1")) return Response.json({ ...all, people: [], next: 2 })
+      if (path.endsWith("offset=2")) return lost ? Response.json({}, { status: 429 }) : Response.json(all)
+      return Response.json({ ...all, people: first, next: 1 })
+    })
+    await load()
+    await load(true)
+    assert.deepEqual(list.get(), { state: "offline", people: first, next: 1, adding: false })
+    lost = false
+    await load()
+    assert.deepEqual(list.get(), { state: "ready", people: all.people, next: null, adding: false })
   })
 
   test("can each be looked at, without asking about the same one again and again", async () => {

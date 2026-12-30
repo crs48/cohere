@@ -1,4 +1,4 @@
-import { type ReactNode, useMemo, useRef } from "react"
+import { type ReactNode, useRef } from "react"
 import { Avatar } from "@/components/avatar"
 import { Column, Header, PageTitle, Title } from "@/components/chrome"
 import { Filter } from "@/components/filter"
@@ -6,29 +6,31 @@ import { Meter } from "@/components/progress"
 import { SignedOut } from "@/components/signed-out"
 import { Tabs } from "@/components/tabs"
 import { Button } from "@/components/ui/button"
+import { match } from "@/lib/match"
 import { percent, plural } from "@/lib/numbers"
-import {
-  arrangePeople,
-  GROUPS,
-  type Group,
-  type Matched,
-  nameOf,
-  ORDERS,
-  type Order,
-  pageOf,
-  relationOf,
-} from "@/lib/people"
+import { nameOf, pageOf, relationOf } from "@/lib/people"
 import { Link, navigate, usePlace } from "@/lib/router"
 import { useRows } from "@/lib/rows"
 import { shareSite } from "@/lib/sharing"
 import { useTitle } from "@/lib/title"
-import { useCircleSize, useConnection, useMe, usePeople } from "@/sync/client"
-import { ENOUGH } from "../../shared/people.ts"
+import { cn } from "@/lib/utils"
+import { useConnection, useDirectory, useMe } from "@/sync/client"
+import { ENOUGH, GROUPS, type Group, type Neighbor, ORDERS, type Order } from "../../shared/people.ts"
 
-const GROUP_NAMES: Record<Group, string> = { everyone: "All", following: "Following", followers: "Followers" }
-const ORDER_NAMES: Record<Order, string> = { alike: "Most alike", different: "Most different" }
+const GROUP_NAMES: Record<Group, string> = {
+  everyone: "Everyone",
+  network: "Network",
+  following: "Following",
+  followers: "Followers",
+}
+const ORDER_NAMES: Record<Order, string> = {
+  alike: "Most alike",
+  different: "Most different",
+  answers: "Most answers",
+  newest: "Newest",
+}
 
-/** Who of the people around you is here, and how much you agree with each of them. */
+/** Who else is here, and how much you agree with each of them. */
 export function People() {
   useTitle("People")
   const me = useMe()
@@ -37,11 +39,10 @@ export function People() {
       <Header title={<Title>People</Title>} />
       <Column>
         {me ? (
-          <Around />
+          <Directory />
         ) : (
           <SignedOut title="See who you agree with">
-            Sign in, and you’ll see who of the people you follow and of your followers is here, and how much you agree
-            with each of them.
+            Sign in to see everyone on Cohere, find people you know on Bluesky and compare your answers.
           </SignedOut>
         )}
       </Column>
@@ -49,13 +50,11 @@ export function People() {
   )
 }
 
-function Around() {
+function Directory() {
   const { key, query } = usePlace()
-  const { state, people } = usePeople()
-  const { ready } = useCircleSize()
   const group = GROUPS.find((each) => each === query.get("who")) ?? "everyone"
   const order = ORDERS.find((each) => each === query.get("order")) ?? "alike"
-  const arranged = useMemo(() => arrangePeople(people, group, order), [people, group, order])
+  const { state, ready, people, next, adding, more } = useDirectory(group, order)
   const list = useRef<HTMLOListElement>(null)
   const { current, handlers } = useRows(list, key)
   const address = (change: { who?: Group; order?: Order }) => {
@@ -66,57 +65,56 @@ function Around() {
     const added = params.toString()
     return added ? `/people?${added}` : "/people"
   }
-  const isLooking = state === "loading" || !ready
+  const isLooking = state === "loading" || (group !== "everyone" && !ready)
 
   return (
     <>
-      <div data-rise className="px-5 pt-1 pb-1 lg:hidden">
+      <div data-rise className="flex flex-wrap items-center justify-between gap-2 px-5 py-1 lg:hidden">
         <PageTitle>People</PageTitle>
+        <div className="choices">
+          <Filter
+            label="Order"
+            value={order}
+            names={ORDER_NAMES}
+            isChanged={order !== "alike"}
+            onChange={(order) => navigate(address({ order }), { replace: true })}
+          />
+        </div>
       </div>
+      <div data-rise className="choices flex flex-wrap items-center justify-between gap-2 px-3 py-2 lg:pt-6">
+        <Tabs
+          label="Who"
+          current={group}
+          choices={GROUPS.map((each) => ({ value: each, name: GROUP_NAMES[each], to: address({ who: each }) }))}
+          className="flex-wrap gap-y-2"
+        />
+        <Tabs
+          label="Order"
+          current={order}
+          choices={ORDERS.map((each) => ({ value: each, name: ORDER_NAMES[each], to: address({ order: each }) }))}
+          className="flex-wrap gap-y-2 max-lg:hidden"
+        />
+      </div>
+      {people.length > 0 && people.every(({ both }) => both < ENOUGH) && (
+        <Note>{`Once you both have taken a side on the same ${ENOUGH} questions, you’ll see how much you agree.`}</Note>
+      )}
+      <ol ref={list} {...handlers} aria-label="People" className="relative">
+        {people.map((person) => (
+          <PersonRow key={person.did} person={person} order={order} current={current === pageOf(person.did)} />
+        ))}
+      </ol>
       {people.length === 0 ? (
-        <Nobody isLooking={isLooking} isLate={state === "offline"} />
+        <Nobody group={group} isLooking={isLooking} isLate={state === "offline"} />
       ) : (
-        <>
-          <div
-            data-rise
-            className="choices flex flex-wrap items-center justify-between gap-1 px-3 py-2 lg:gap-x-4 lg:pt-6"
-          >
-            <Tabs
-              label="Who"
-              current={group}
-              choices={GROUPS.map((each) => ({ value: each, name: GROUP_NAMES[each], to: address({ who: each }) }))}
-              // With large letters they take two lines, so far apart that a finger finds the right one.
-              className="flex-wrap gap-y-2"
-            />
-            <Tabs
-              label="Order"
-              current={order}
-              choices={ORDERS.map((each) => ({ value: each, name: ORDER_NAMES[each], to: address({ order: each }) }))}
-              className="max-lg:hidden"
-            />
-            <Filter
-              label="Order"
-              value={order}
-              names={ORDER_NAMES}
-              isChanged={order !== "alike"}
-              onChange={(order) => navigate(address({ order }), { replace: true })}
-            />
-          </div>
-          {arranged.length > 0 && arranged.every(({ match }) => match === null) && (
-            <Note>{`Once you both have taken a side on the same ${ENOUGH} questions, you’ll see how much you agree.`}</Note>
-          )}
-          <ol ref={list} {...handlers} aria-label="People" className="relative pb-6">
-            {arranged.map((person) => (
-              <PersonRow key={person.did} person={person} current={current === pageOf(person.did)} />
-            ))}
-          </ol>
-          {arranged.length === 0 && (
-            <Note>
-              {group === "following" ? "Nobody you follow is here yet." : "None of your followers is here yet."}
-            </Note>
-          )}
+        <div className="pb-6">
           {isLooking && <Note>Still looking up who you follow on Bluesky…</Note>}
-        </>
+          {state === "offline" && <Note>Couldn’t update the list. We’ll try again.</Note>}
+          {next !== null && (
+            <Button variant="outline" className="mx-auto mt-4 flex" disabled={adding} onClick={more}>
+              {adding ? "Loading…" : "Show more"}
+            </Button>
+          )}
+        </div>
       )}
     </>
   )
@@ -126,8 +124,9 @@ function Around() {
 const ROW =
   "relative isolate mx-2 flex min-h-16 flex-wrap content-center items-center gap-x-3 gap-y-1 rounded-xl px-3 py-2 outline-none active:bg-lens lg:min-h-11 lg:flex-nowrap lg:rounded-lg lg:py-1.5 scroll-my-20 lg:scroll-mt-16 lg:scroll-mb-8"
 
-function PersonRow({ person, current }: { person: Matched; current: boolean }) {
-  const { did, handle, match, both } = person
+function PersonRow({ person, order, current }: { person: Neighbor; order: Order; current: boolean }) {
+  const { did, handle, both, same, answers } = person
+  const score = match(both, same)
   const relation = relationOf(person)
   const to = pageOf(did)
   return (
@@ -139,21 +138,35 @@ function PersonRow({ person, current }: { person: Matched; current: boolean }) {
           <span data-shared={`u/${did}`} className="block max-w-max truncate text-md leading-5 font-medium lg:text-2sm">
             {nameOf(person)}
           </span>
-          <span className="block min-w-0 truncate text-2sm leading-4.5 text-muted-foreground lg:hidden">
-            {relation}
+          <span className="block truncate text-2sm leading-4.5 text-muted-foreground xl:hidden">
+            {relation || `@${handle}`}
           </span>
-          <span className="hidden min-w-0 truncate text-2sm text-muted-foreground lg:block">{`@${handle}`}</span>
+          <span className="hidden truncate text-2sm text-muted-foreground xl:block">{`@${handle}`}</span>
+          <span className="ml-auto hidden w-38 shrink-0 text-2sm text-muted-foreground xl:block">{relation}</span>
+          <span
+            className={cn(
+              "block shrink-0 text-2sm leading-4.5 text-muted-foreground tabular-nums lg:w-24 lg:max-xl:ml-auto",
+              order === "answers" && "font-semibold text-foreground",
+            )}
+          >
+            {plural(answers, "answer")}
+          </span>
         </span>
-        <span className="hidden w-38 shrink-0 text-2sm text-muted-foreground lg:block">{relation}</span>
-        <span className="ml-auto flex shrink-0 flex-col items-end text-2sm leading-4.5 text-muted-foreground tabular-nums lg:w-64 lg:flex-row lg:items-center lg:gap-3">
-          <span className="order-2 lg:order-none lg:mr-auto">
-            {match === null ? "Too early to say" : plural(both, "question")}
+        <span className="ml-auto flex shrink-0 flex-col items-end text-2sm leading-4.5 text-muted-foreground tabular-nums lg:w-80 lg:flex-row lg:items-center lg:gap-3">
+          <span className="order-2 text-right lg:order-none lg:mr-auto">
+            {score === null ? (
+              "Too early to say"
+            ) : (
+              <>
+                {plural(both, "question")} <span className="max-sm:block">in common</span>
+              </>
+            )}
           </span>
-          {match !== null && (
+          {score !== null && (
             <>
-              <Meter part={match / 100} className="w-16 max-lg:hidden" />
+              <Meter part={score / 100} className="w-16 max-lg:hidden" />
               <span className="text-md leading-5 font-semibold text-foreground lg:w-9 lg:text-right lg:text-2sm">
-                {percent(match)}
+                {percent(score)}
               </span>
             </>
           )}
@@ -169,11 +182,14 @@ const Note = ({ children }: { children: string }) => (
   </p>
 )
 
-function Nobody({ isLooking, isLate }: { isLooking: boolean; isLate: boolean }) {
+function Nobody({ group, isLooking, isLate }: { group: Group; isLooking: boolean; isLate: boolean }) {
   const { online } = useConnection()
   if (isLate && online) return <Empty title="This is taking a while">They will show up here by themselves.</Empty>
   if (isLate) return <Empty title="Can’t reach Cohere">They will show up as soon as you’re back online.</Empty>
-  if (isLooking) return <Empty title="Looking around…">We’re finding out who you follow on Bluesky.</Empty>
+  if (isLooking) return <Empty title="Looking around…">We’re finding out who’s here.</Empty>
+  if (group === "following") return <Note>Nobody you follow is here yet.</Note>
+  if (group === "followers") return <Note>None of your followers is here yet.</Note>
+  if (group === "network") return <Note>Nobody you follow on Bluesky or who follows you is here yet.</Note>
   return (
     <Empty
       title="You’re the first one here"
@@ -183,8 +199,7 @@ function Nobody({ isLooking, isLate }: { isLooking: boolean; isLate: boolean }) 
         </Button>
       }
     >
-      Nobody you follow on Bluesky and none of your followers has answered anything yet. Once they do, you’ll see how
-      much you agree.
+      Invite someone to answer the same questions and see how much you agree.
     </Empty>
   )
 }
