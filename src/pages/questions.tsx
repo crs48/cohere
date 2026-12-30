@@ -76,13 +76,15 @@ export function Questions({ topicId }: { topicId: string | null }) {
           )}
           <TopicPicker topicId={topicId} address={address} />
           {topic && (
-            <div className="px-list pt-1 lg:pt-3">
+            <div className="@container px-list pt-1 lg:pt-3">
               <Link
                 to={askPath({ topic: topic.id })}
-                className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring-soft lg:min-h-8 lg:text-2sm"
+                className="flex min-h-[44px] w-fit items-center gap-2 rounded-md text-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring-soft @max-[18rem]:underline lg:min-h-8 lg:text-2sm"
               >
-                <SquarePen className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
-                <span>Propose a statement in {topic.name}</span>
+                <SquarePen className="size-4 shrink-0 @max-[18rem]:hidden" strokeWidth={1.75} aria-hidden />
+                <span>
+                  Propose a statement<span className="@max-[18rem]:sr-only"> in {topic.name}</span>
+                </span>
               </Link>
             </div>
           )}

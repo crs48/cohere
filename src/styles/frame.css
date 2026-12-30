@@ -55,7 +55,7 @@
     container: questions / inline-size;
   }
 }
-@container questions (width < 28rem) {
+@container questions (width < 31rem) {
   [data-same="propose"] > svg,
   header:has([data-same="signin"], [data-same="back"]) .action-detail {
     display: none;
@@ -66,12 +66,12 @@
     padding-inline: 0.625rem;
   }
 }
-@container questions (width < 22rem) {
+@container questions (width < 23rem) {
   header:has([data-same="back"]) .wordmark {
     display: none;
   }
 }
-@container questions (width < 21rem) {
+@container questions (width < 21.75rem) {
   .action-detail,
   header:has([data-same="signin"]) .wordmark {
     display: none;

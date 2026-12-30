@@ -451,6 +451,16 @@ test("topics lead to subtopics, breadcrumbs lead back", async ({ page }) => {
   await expect(page).toHaveURL("/")
 })
 
+test("the proposal link stays beside search on narrow phones", async ({ page }) => {
+  await page.setViewportSize({ width: 384, height: 800 })
+  await page.goto("/t/housing")
+  const propose = page.getByRole("link", { name: "Propose a statement", exact: true })
+  const search = page.getByRole("button", { name: "Search", exact: true })
+  await expect(propose).toBeInViewport()
+  await page.evaluate(() => document.fonts.ready)
+  expect(Math.abs((await middle(propose)) - (await middle(search)))).toBeLessThan(2)
+})
+
 test("a proposal from a subtopic goes straight to Cohere for review", async ({ page, bluesky }, testInfo) => {
   await page.goto("/t/housing?sort=new&show=all")
   const global = page.getByRole("link", { name: "Propose a statement", exact: true })
