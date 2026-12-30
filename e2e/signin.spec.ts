@@ -112,6 +112,35 @@ const relent = (page: Page) =>
     dispatchEvent(new Event("online"))
   })
 
+test("before leaving Cohere a visitor can see why they need Bluesky and how to join", async ({ page }) => {
+  await page.goto("/")
+  await press(entrance(page))
+  const dialog = sheet(page, "Sign in to Cohere")
+  await expect(dialog).toHaveAccessibleDescription(
+    "Cohere uses a free Bluesky account. You’ll go to Bluesky to sign in or create one, then return to Cohere.",
+  )
+  await expect(dialog.getByRole("heading", { name: "Why Bluesky?" })).toBeVisible()
+  await expect(dialog.getByRole("listitem")).toHaveText([
+    /username.*open network/,
+    /people you follow/,
+    /help reduce spam/,
+  ])
+  await expect(dialog).toContainText("Your answers are public on Cohere. We never post them on Bluesky.")
+  await expect(dialog).toContainText("Your answers are public with your name. Passes only count toward totals.")
+  await expect(dialog).toContainText("Questions can show your name. By signing in, you confirm you’re 18 or older")
+  for (const [name, href] of [
+    ["Terms", "/terms"],
+    ["Privacy policy", "/privacy"],
+  ] as const) {
+    const link = dialog.getByRole("link", { name })
+    await expect(link).toHaveAttribute("href", href)
+    await expect(link).toHaveAttribute("target", "_blank")
+  }
+  await expect(dialog.getByRole("button", { name: "Continue with Bluesky" })).toBeVisible()
+  await expect(dialog.getByRole("button", { name: "Sign up on Bluesky" })).toBeVisible()
+  await expect(page).toHaveURL("/")
+})
+
 test("whoever signs in is back where they were, and what they tapped before that counts", async ({ page, bluesky }) => {
   const [ann, bob] = [newcomer(), newcomer()]
   bluesky.people.push(ann, bob)
@@ -140,6 +169,7 @@ test("whoever signs in is back where they were, and what they tapped before that
   await expect(agree).toHaveAttribute("aria-pressed", "false")
   await press(entrance(page))
   await expect(sheet(page, "Sign in to Cohere")).toContainText(`Continue as @${ann.handle}`)
+  await expect(sheet(page)).not.toContainText("Why Bluesky?")
   await look(page)
   await press(sheet(page).getByRole("button", { name: "Use another account" }))
   await authorize(page, bob.handle)
@@ -178,7 +208,7 @@ test("whoever thinks better of it is back as well, on an old phone too, and has 
   await words.fill("Should we ask this at all?")
   await press(page.getByRole("button", { name: "Send it in" }))
   await look(page)
-  await press(sheet(page).getByRole("button", { name: "Create an account" }))
+  await press(sheet(page).getByRole("button", { name: "Sign up on Bluesky" }))
   await deny(page).click()
   expect(bluesky.log).toContain("par hint=null prompt=create")
   await expect(page).toHaveURL(form)
@@ -431,7 +461,7 @@ test("the first tap of a visitor says what it takes, and whoever closes that has
   const open = async () => {
     await press(disagree)
     await expect(sheet(page, "Sign in to answer")).toBeVisible()
-    await expect(sheet(page)).toContainText("You’ll see how you compare with everyone")
+    await expect(sheet(page)).toContainText("Your answers are public on Cohere. We never post them on Bluesky.")
     await expect(sheet(page)).toContainText(words)
     await expect(sheet(page)).toContainText("You disagree")
     await look(page)
@@ -570,7 +600,8 @@ test("a question that somebody writes before they sign in goes out as soon as th
   await press(page.getByRole("button", { name: "Send it in" }))
   await expect(sheet(page, "Sign in to ask")).toContainText("We’ll send your question when you get back.")
   await expect(sheet(page)).toContainText(text)
-  await leave(page, ann.handle)
+  await look(page)
+  await press(sheet(page).getByRole("button", { name: "Sign up on Bluesky" }))
   await authorize(page, ann.handle)
   await expect(page).toHaveURL(/\/q\/u_\w+$/)
   await expect(page.getByRole("heading", { name: text })).toBeVisible()
@@ -797,7 +828,7 @@ for (const [what, width, height, size] of [
     }
     const handle = "somebody-with-a-very-long-name.example.social"
     for (const [known, names] of [
-      ["", ["Continue with Bluesky", "Create an account"]],
+      ["", ["Continue with Bluesky", "Sign up on Bluesky"]],
       [handle, [`Continue as @${handle}`, "Use another account"]],
     ] as const) {
       await page.addInitScript((known) => localStorage.setItem("cohere:handle", known), known)
