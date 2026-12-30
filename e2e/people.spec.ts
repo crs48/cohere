@@ -228,7 +228,7 @@ const says = (...parts: string[]): RegExp => new RegExp(parts.join("[^]*"))
 const expectPeople = (page: Page, lines: RegExp[]): Promise<void> =>
   expect(neighbors(page)).toHaveText(lines, { useInnerText: true })
 
-const group = (page: Page, name: "Everyone" | "Network" | "Following" | "Followers"): Locator =>
+const group = (page: Page, name: "Everyone" | "Network" | "Mutuals" | "Following" | "Followers"): Locator =>
   page.getByRole("navigation", { name: "Who" }).getByRole("link", { name, exact: true })
 
 /** In which order they come: a menu on a phone, and tabs where there is more room. */
@@ -286,6 +286,8 @@ test("even with no connections you can compare yourself with everyone and see wh
   await press(group(page, "Network"))
   await expect(page).toHaveURL("/people?who=network&order=newest")
   await expect(neighbors(page)).toHaveCount(0)
+  await press(group(page, "Mutuals"))
+  await expect(main(page)).toContainText("None of your Bluesky mutuals are here yet.")
   await press(group(page, "Everyone"))
   await expectPeople(page, [says(ben.name), says(cleo.name), says(ann.name)])
   await still(page)
@@ -354,6 +356,10 @@ test("the People page says who around you is here, and how much you agree with e
   await putInOrder(page, "Most different")
   await expect(page).toHaveURL("/people?who=network&order=different")
   await expectPeople(page, [lines.cleo, lines.ann, lines.ben, lines.dan, lines.eve])
+  await press(group(page, "Mutuals"))
+  await expect(page).toHaveURL("/people?who=mutuals&order=different")
+  await expect(group(page, "Mutuals")).toHaveAttribute("aria-current", "true")
+  await expectPeople(page, [lines.ann])
   await group(page, "Followers").click()
   await expect(page).toHaveURL("/people?who=followers&order=different")
   await expectPeople(page, [lines.cleo, lines.ann, lines.eve])

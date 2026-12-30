@@ -36,7 +36,7 @@ export interface CircleResponse {
 /** With fewer questions in common, how much two people agree would say more about their answers than about them. */
 export const ENOUGH = 10
 
-export const GROUPS = ["everyone", "network", "following", "followers"] as const
+export const GROUPS = ["everyone", "network", "mutuals", "following", "followers"] as const
 export type Group = (typeof GROUPS)[number]
 export const ORDERS = ["alike", "different", "answers", "newest"] as const
 export type Order = (typeof ORDERS)[number]

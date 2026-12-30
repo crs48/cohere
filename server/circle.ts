@@ -115,6 +115,7 @@ export function createPeople(sql: Sql, now?: () => number) {
     const group = {
       everyone: sql`true`,
       network: sql`c.id is not null`,
+      mutuals: sql`c.following and c.follower`,
       following: sql`c.following`,
       followers: sql`c.follower`,
     }

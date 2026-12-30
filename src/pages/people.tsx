@@ -20,6 +20,7 @@ import { ENOUGH, GROUPS, type Group, type Neighbor, ORDERS, type Order } from ".
 const GROUP_NAMES: Record<Group, string> = {
   everyone: "Everyone",
   network: "Network",
+  mutuals: "Mutuals",
   following: "Following",
   followers: "Followers",
 }
@@ -86,7 +87,7 @@ function Directory() {
           label="Who"
           current={group}
           choices={GROUPS.map((each) => ({ value: each, name: GROUP_NAMES[each], to: address({ who: each }) }))}
-          className="flex-wrap gap-y-2"
+          className="flex-wrap gap-y-2 max-sm:[&>.tab]:px-1 lg:max-xl:[&>.tab]:px-2"
         />
         <Tabs
           label="Order"
@@ -187,6 +188,7 @@ function Nobody({ group, isLooking, isLate }: { group: Group; isLooking: boolean
   if (isLate && online) return <Empty title="This is taking a while">They will show up here by themselves.</Empty>
   if (isLate) return <Empty title="Can’t reach Cohere">They will show up as soon as you’re back online.</Empty>
   if (isLooking) return <Empty title="Looking around…">We’re finding out who’s here.</Empty>
+  if (group === "mutuals") return <Note>None of your Bluesky mutuals are here yet.</Note>
   if (group === "following") return <Note>Nobody you follow is here yet.</Note>
   if (group === "followers") return <Note>None of your followers is here yet.</Note>
   if (group === "network") return <Note>Nobody you follow on Bluesky or who follows you is here yet.</Note>

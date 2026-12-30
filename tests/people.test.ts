@@ -362,6 +362,27 @@ describe("everyone on Cohere", () => {
     assert.deepEqual(await list("alike", "followers"), [fan.did])
   })
 
+  test("every order of Mutuals shows only people who follow you back", async () => {
+    const me = await somebody()
+    const [ann, ben, cleo] = [await somebody(me.did), await somebody(me.did), await somebody(me.did)]
+    const friend = await somebody()
+    await me.follow(friend.did)
+    assert.deepEqual((await me.directory("alike", "mutuals")).people, [])
+    await me.follow(ann.did, ben.did, cleo.did)
+    await somebody(me.did)
+    const shared = ids.slice(0, ENOUGH)
+    await me.say(sayAll(shared, 1))
+    await ann.say(sayAll(ids.slice(0, ENOUGH + 1), 1))
+    await ben.say(sayAll(ids.slice(0, ENOUGH + 2), -1))
+    await cleo.say({ ...sayAll(shared, 1), [shared[0]!]: -1 })
+
+    const list = async (order: string) => (await me.directory(order, "mutuals")).people.map(({ did }) => did)
+    assert.deepEqual(await list("alike"), [ann.did, cleo.did, ben.did])
+    assert.deepEqual(await list("different"), [ben.did, cleo.did, ann.did])
+    assert.deepEqual(await list("answers"), [ben.did, ann.did, cleo.did])
+    assert.deepEqual(await list("newest"), [cleo.did, ben.did, ann.did])
+  })
+
   test("even with no follows you see others, except those who are gone, anonymous or blocked either way", async () => {
     const [me, visible, gone] = [await somebody(), await somebody(), await somebody()]
     const [ann, bob] = [await somebody(), await somebody()]
