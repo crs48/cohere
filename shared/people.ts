@@ -1,13 +1,13 @@
 import type { Person } from "./protocol.ts"
 
 /**
- * What the server says about the people around you on Bluesky, to nobody but you.
+ * What the server says about the people here, to signed-in readers only.
  *
  *   GET /api/circle        what the people you follow and your followers say, as sums for each question
- *   GET /api/people        which of them are here, and how much you agree with each
+ *   GET /api/people        your network for quick search, or one page of the directory with who, order and offset
  *   GET /api/people/:did   one person, and what they said
  *
- * You have to know whom to ask about: nothing lists people by what they answered. And nothing says when
+ * Nothing lists people by what they answered. And nothing says when
  * somebody answered, or that they passed, which is also how they can take an answer back.
  */
 
@@ -36,12 +36,19 @@ export interface CircleResponse {
 /** With fewer questions in common, how much two people agree would say more about their answers than about them. */
 export const ENOUGH = 10
 
-/** Somebody around you. */
+export const GROUPS = ["everyone", "network", "following", "followers"] as const
+export type Group = (typeof GROUPS)[number]
+export const ORDERS = ["alike", "different", "answers", "newest"] as const
+export type Order = (typeof ORDERS)[number]
+
+/** Somebody else on Cohere, whether or not you know them. */
 export interface Neighbor extends Person {
   /** You follow them. */
   following: boolean
   /** They follow you. */
   follower: boolean
+  /** The questions on their profile, including those you have not answered. */
+  answers: number
   /**
    * How many questions both of you have agreed or disagreed with, and how often you said the same. Both are 0 as
    * long as there are not ENOUGH of them. They can be a few minutes old.
@@ -52,8 +59,9 @@ export interface Neighbor extends Person {
 
 export interface PeopleResponse {
   ready: boolean
-  /** Those with the most questions in common come first. */
   people: Neighbor[]
+  /** Where to continue, even if a block has left a page short or empty. */
+  next: number | null
 }
 
 /** Anybody who is here. */

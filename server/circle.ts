@@ -1,10 +1,20 @@
-import { type CircleResponse, type CircleRow, ENOUGH, type Neighbor, type PeopleResponse } from "../shared/people.ts"
+import {
+  type CircleResponse,
+  type CircleRow,
+  ENOUGH,
+  type Group,
+  type Neighbor,
+  type Order,
+  type PeopleResponse,
+} from "../shared/people.ts"
 import type { Me } from "../shared/protocol.ts"
 import type { Sql, Transaction } from "./db.ts"
 import { rateLimit } from "./ratelimit.ts"
 import { position } from "./sync.ts"
 
 const MOST_PEOPLE = 1_000
+/** Two requests to Bluesky can check a whole page for blocks. */
+const PAGE_SIZE = 60
 
 type Somebody = Pick<Me, "did" | "id">
 
@@ -67,56 +77,81 @@ export async function readCircle(sql: Sql, me: Somebody, request: { epoch: strin
 /** Enough for everybody who looks at the people around them within an hour or two. */
 const MOST_READERS = 500
 
-interface Common {
-  id: string
-  both: number
-  same: number
+interface Page {
+  who: Group
+  order: Order
+  offset: number
 }
 
 /**
- * Who is around somebody, and how much the two have in common. Passing says nothing, so it does not count.
- *
- * Whoever changes one answer and then looks again could learn from the difference who agrees with it, and after
- * that go on to the next question. So the numbers are not worked out anew every time. What that gives away is
- * about as much as the profiles that somebody can open in the same time.
+ * Somebody could change one answer and look again to find out who agrees with it, then go on to the next question.
+ * Limit how often their side of the comparison changes, across pages, orders and groups. Keeping just their side
+ * lets the list grow without keeping a copy of every pair, and lets other people take back an answer at any time.
  */
 export function createPeople(sql: Sql, now?: () => number) {
   const looks = rateLimit({ burst: 20, perSecond: 4 / 3600 }, now)
-  const known = new Map<string, Common[]>()
+  const known = new Map<string, string>()
 
-  async function compare(me: Somebody): Promise<Common[]> {
+  async function comparisons(me: Somebody, offset: number): Promise<string> {
     const before = known.get(me.id)
+    if (offset > 0 && before) return before
     if (!looks.take(me.id) && before) return before
-    const rows = await sql<Common[]>`
-      with ${circleOf(sql, me)}
-      select v.user_id::text as id, count(*)::int as "both", count(*) filter (where v.choice = mine.choice)::int as same
-      from circle c
-      join votes v on v.user_id = c.id and v.choice <> 0
-      join votes mine on mine.user_id = ${me.id}::bigint and mine.question_id = v.question_id and mine.choice <> 0
-      join questions q on q.id = v.question_id and q.status = 'live'
-      group by v.user_id having count(*) >= ${ENOUGH}
-      order by count(*) desc limit ${MOST_PEOPLE}`
-    const common = [...rows]
+    const [row] = await sql<{ choices: string }[]>`
+      select coalesce(json_object_agg(question_id, choice), '{}')::text as choices
+      from votes where user_id = ${me.id}::bigint and choice <> 0`
+    const choices = row!.choices
     known.delete(me.id)
-    known.set(me.id, common)
-    // The first one is the one that has not been worked out for the longest time.
+    known.set(me.id, choices)
     if (known.size > MOST_READERS) known.delete(known.keys().next().value!)
-    return common
+    return choices
   }
 
-  return async (me: Somebody): Promise<PeopleResponse> => {
-    const common = await compare(me)
-    const [[row], people] = await Promise.all([
+  return async (me: Somebody, page?: Page): Promise<PeopleResponse> => {
+    // The command menu asks for the network in one go. Only the directory looks beyond it.
+    const { who = "network", order, offset = 0 } = page ?? {}
+    const limit = page ? PAGE_SIZE : MOST_PEOPLE
+    const mine = await comparisons(me, offset)
+    const group = {
+      everyone: sql`true`,
+      network: sql`c.id is not null`,
+      following: sql`c.following`,
+      followers: sql`c.follower`,
+    }
+    // The same rounded percentage as in src/lib/match.ts. Insufficient overlap must not break a tie either.
+    const score = sql`round(100.0 * (same + 2) / ("both" + 4))`
+    const sort = {
+      alike: sql`${score} desc nulls last, "both" desc nulls last`,
+      different: sql`${score} asc nulls last, "both" desc nulls last`,
+      answers: sql`answers desc`,
+      newest: sql`created_at desc`,
+    }
+    const by = order ? sort[order] : sql`"both" desc nulls last`
+    const [[row], rows] = await Promise.all([
       sql<{ ready: boolean }[]>`select follows_at is not null as ready from users where id = ${me.id}::bigint`,
       sql<Neighbor[]>`
-        with ${circleOf(sql, me)}, common as (
-          select * from jsonb_to_recordset(${JSON.stringify(common)}::text::jsonb) as each (id bigint, "both" int, same int)
+        with ${circleOf(sql, me)}, people as (
+          select u.id, u.did, coalesce(u.handle, u.did) as handle, u.name, u.avatar, u.created_at,
+                 coalesce(c.following, false) as following, coalesce(c.follower, false) as follower
+          from users u left join circle c using (id)
+          where u.did is not null and u.gone_at is null and u.id <> ${me.id}::bigint and ${group[who]}
+        ), mine as (
+          select key as question_id, value::smallint as choice from json_each_text(${mine}::text::json)
+        ), totals as materialized (
+          select v.user_id as id, count(*)::int as answers,
+                 case when count(m.choice) >= ${ENOUGH} then count(m.choice)::int end as "both",
+                 case when count(m.choice) >= ${ENOUGH} then count(*) filter (where m.choice = v.choice)::int end as same
+          from votes v join people p on p.id = v.user_id
+          join questions q on q.id = v.question_id and q.status = 'live'
+          left join mine m on m.question_id = v.question_id
+          where v.choice <> 0 group by v.user_id
         )
-        select u.did, coalesce(u.handle, u.did) as handle, u.name, u.avatar, c.following, c.follower,
+        select did, handle, name, avatar, following, follower, coalesce(answers, 0) as answers,
                coalesce("both", 0) as "both", coalesce(same, 0) as same
-        from circle c join users u using (id) left join common using (id)
-        order by coalesce("both", 0) desc, handle, did limit ${MOST_PEOPLE}`,
+        from people left join totals using (id)
+        order by ${by}, lower(coalesce(nullif(trim(name), ''), handle)), handle, did
+        limit ${limit + 1} offset ${offset}`,
     ])
-    return { ready: row?.ready ?? false, people }
+    const next = page && rows.length > limit ? offset + limit : null
+    return { ready: row?.ready ?? false, people: rows.slice(0, limit), next }
   }
 }

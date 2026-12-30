@@ -78,6 +78,8 @@ async function somebody(...follows: string[]) {
     circle: (since = 0, epoch: string | null = null) =>
       read<CircleResponse>(`circle?since=${since}${epoch ? `&epoch=${encodeURIComponent(epoch)}` : ""}`),
     people: () => read<PeopleResponse>("people"),
+    directory: (order = "alike", who = "everyone", offset = 0) =>
+      read<PeopleResponse>(`people?who=${who}&order=${order}&offset=${offset}`),
     profile: (did: string) => read<Profile>(`people/${encodeURIComponent(did)}`),
   }
 }
@@ -197,10 +199,11 @@ describe("the people around you", () => {
     const look = async () => ({
       circle: (await ann.circle()).rows.map((row) => row[0]).sort(),
       both: (await ann.people()).people[0]!.both,
+      answers: (await ann.directory()).people[0]!.answers,
       profile: (await ann.profile(friend.did)).answers.map((row) => row[0]).sort(),
       own: (await friend.profile(friend.did)).answers.length,
     })
-    const only = { circle: some, both: ENOUGH, profile: some, own: ENOUGH }
+    const only = { circle: some, both: ENOUGH, answers: ENOUGH, profile: some, own: ENOUGH }
     assert.deepEqual(await look(), only)
 
     const { cursor, epoch } = await ann.circle()
@@ -208,7 +211,13 @@ describe("the people around you", () => {
     await settle(question.id, { action: "publish", body: question.body, topicId: "topic-a" })
     await ann.say({ [question.id]: -1 })
     const all = [...some, question.id].sort()
-    assert.deepEqual(await look(), { circle: all, both: ENOUGH + 1, profile: all, own: ENOUGH + 1 })
+    assert.deepEqual(await look(), {
+      circle: all,
+      both: ENOUGH + 1,
+      answers: ENOUGH + 1,
+      profile: all,
+      own: ENOUGH + 1,
+    })
     const news = await ann.circle(cursor, epoch)
     assert.deepEqual(rowFor(news, question.id), [1, 0, 0, 0], "the answer is older, but nobody could see it")
 
@@ -313,6 +322,72 @@ describe("the people around you", () => {
   })
 })
 
+describe("everyone on Cohere", () => {
+  test("you can compare with a stranger and sort by agreement, answers or who joined last", async () => {
+    const me = await somebody()
+    const [friend, stranger, fan] = [await somebody(), await somebody(), await somebody(me.did)]
+    await server.sql`update users set created_at = now() - interval '1 day' where did = ${stranger.did}`
+    await me.follow(friend.did)
+    const shared = ids.slice(0, ENOUGH)
+    await me.say(sayAll(shared, 1))
+    await stranger.say(sayAll(shared, 1))
+    await friend.say(sayAll(ids.slice(0, ENOUGH + 3), -1))
+    // She has more answers than the stranger, but one too few in common.
+    await fan.say({ ...sayAll(ids.slice(0, ENOUGH + 3), 1), [shared[0]!]: 0 })
+    await fan.say({ [ids[ENOUGH + 2]!]: null })
+
+    const { people } = await me.directory()
+    assert.deepEqual(
+      people.map(({ did, answers, both, same }) => [did, answers, both, same]),
+      [
+        [stranger.did, ENOUGH, ENOUGH, ENOUGH],
+        [friend.did, ENOUGH + 3, ENOUGH, 0],
+        [fan.did, ENOUGH + 1, 0, 0],
+      ],
+    )
+    assert.deepEqual(
+      people.map(({ following, follower }) => [following, follower]),
+      [
+        [false, false],
+        [true, false],
+        [false, true],
+      ],
+    )
+    const list = async (order: string, who?: string) => (await me.directory(order, who)).people.map(({ did }) => did)
+    assert.deepEqual(await list("different"), [friend.did, stranger.did, fan.did])
+    assert.deepEqual(await list("answers"), [friend.did, fan.did, stranger.did])
+    assert.deepEqual(await list("newest"), [fan.did, friend.did, stranger.did])
+    assert.deepEqual(await list("newest", "network"), [fan.did, friend.did])
+    assert.deepEqual(await list("answers", "following"), [friend.did])
+    assert.deepEqual(await list("alike", "followers"), [fan.did])
+  })
+
+  test("even with no follows you see others, except those who are gone, anonymous or blocked either way", async () => {
+    const [me, visible, gone] = [await somebody(), await somebody(), await somebody()]
+    const [ann, bob] = [await somebody(), await somebody()]
+    await setGone(gone.did)
+    await server.sql`insert into users (key_hash) values (encode(sha256(${newKey()}::bytea), 'hex'))`
+    me.there.blocks = [ann.did]
+    bob.there.blocks = [me.did]
+    fake.trouble = () => 503
+    assert.equal((await me.get("people?who=everyone&order=alike")).status, 503)
+    fake.trouble = null
+    assert.deepEqual((await me.directory("newest")).people, [
+      {
+        did: visible.did,
+        handle: handleOf(visible.did),
+        name: null,
+        avatar: null,
+        following: false,
+        follower: false,
+        answers: 0,
+        both: 0,
+        same: 0,
+      },
+    ])
+  })
+})
+
 test("sums and common answers are what a count by hand says", async () => {
   // Always the same made-up numbers, so that a failure can be repeated.
   let seed = 11
@@ -392,6 +467,11 @@ test("nobody finds out who agrees with a sentence by answering it, and looking a
   for (let i = 0; i < 20; i++) await spy.people()
   await spy.say({ [asked]: null })
   assert.deepEqual((await numbers()).sort(), ["0 11 11", "1 11 10"], "they are from before")
+  assert.deepEqual(
+    (await spy.directory("different")).people.map(({ both }) => both),
+    [11, 11],
+    "also in the directory",
+  )
 
   let now = 0
   const readPeople = createPeople(server.sql, () => now)
@@ -524,7 +604,7 @@ describe("a profile", () => {
   })
 })
 
-test("a list of a thousand people is long enough", async () => {
+test("the directory goes on past the thousand people kept for search", async () => {
   const ann = await somebody()
   await server.sql`
     with fans as (
@@ -533,6 +613,17 @@ test("a list of a thousand people is long enough", async () => {
     insert into follows select id, ${ann.did} from fans`
   assert.equal((await ann.circle()).followers, 1005)
   assert.equal((await ann.people()).people.length, 1000)
+  ann.there.blocks = ["did:plc:fan1"]
+  const names: string[] = []
+  let offset: number | null = 0
+  while (offset !== null) {
+    const page = await ann.directory("answers", "everyone", offset)
+    names.push(...page.people.map(({ did }) => did))
+    assert.ok(page.next === null || (page.next > offset && page.next <= 1005))
+    offset = page.next
+  }
+  assert.equal(names.length, 1004)
+  assert.deepEqual(new Set(names), new Set(Array.from({ length: 1004 }, (_, i) => `did:plc:fan${i + 2}`)))
 })
 
 test("whoever asks for the people around them many times at once does not keep everybody else waiting", async () => {
@@ -550,7 +641,7 @@ test("whoever asks for the people around them many times at once does not keep e
 test("all of this is only for people who are signed in, and nothing keeps a copy", async () => {
   const [ann, bob] = [await somebody(), await somebody()]
   const nobody = person(server.app, null)
-  for (const path of ["circle?since=0", "people", `people/${bob.did}`]) {
+  for (const path of ["circle?since=0", "people", "people?who=everyone", `people/${bob.did}`]) {
     const refused = await server.app.request(`/api/${path}`, { headers: nobody.headers() })
     assert.deepEqual([refused.status, await refused.json()], [401, { error: "signed out" }], path)
     const mixed = { ...person(server.app, ann).headers(), "x-cohere-who": bob.who }
