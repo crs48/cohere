@@ -1,7 +1,8 @@
 import { Dialog } from "@base-ui/react/dialog"
-import { SquarePen, X } from "lucide-react"
+import { AtSign, ShieldCheck, SquarePen, UsersRound, X } from "lucide-react"
 import { type FormEvent, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 import { Status } from "@/components/glyph"
+import { Mark } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import { alongWith } from "@/lib/answering"
 import { isWide, lastInput } from "@/lib/cursor"
@@ -66,7 +67,8 @@ function Sheet({ asked }: { asked: Asking | null }) {
         finalFocus={() => !before.current?.isConnected}
         className="floating sheet"
       >
-        <Dialog.Title className="pr-10 text-lg leading-6 font-semibold lg:text-base">
+        <Dialog.Title className="flex items-center gap-2 pr-10 text-lg leading-6 font-semibold lg:text-base">
+          <Mark className="size-6 shrink-0 lg:size-5" />
           {`Sign in to ${answer ? "answer" : question ? "ask" : say ? (say.parent ? "reply" : "post") : "Cohere"}`}
         </Dialog.Title>
         <Dialog.Close
@@ -101,9 +103,32 @@ const OBSTACLES: Record<Obstacle, string> = {
   limit: "That’s a lot of tries in a row. Wait a few minutes, then try again.",
 }
 
+const REASONS = [
+  [AtSign, "One username on an open network of apps."],
+  [UsersRound, "Find people you follow and compare views."],
+  [ShieldCheck, "Bluesky’s checks help reduce spam."],
+] as const
+
+function WhyBluesky() {
+  return (
+    <div className="mt-3.5 text-sm lg:text-2sm">
+      <h3 className="font-semibold">Why Bluesky?</h3>
+      <ul className="mt-1.5 grid gap-1.5 text-(--stronger)">
+        {REASONS.map(([Icon, reason]) => (
+          <li key={reason} className="flex gap-2 text-pretty">
+            <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" strokeWidth={1.75} aria-hidden />
+            {reason}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function Entrance({ asked }: { asked: Asking }) {
   const known = useSignal(lastHandle)
   const [typing, setTyping] = useState(false)
+  const first = !known && !typing
   const [busy, setBusy] = useState<"main" | "other" | "create" | null>(null)
   const [problem, setProblem] = useState<Obstacle | null>(null)
   const id = useId()
@@ -132,14 +157,25 @@ function Entrance({ asked }: { asked: Asking }) {
 
   return (
     <>
-      <p className="mt-1.5 text-sm text-pretty text-muted-foreground lg:text-2sm">
+      <Dialog.Description className="mt-2 text-sm text-pretty text-(--stronger) lg:text-2sm">
+        {first ? (
+          <>
+            Cohere uses a <strong className="font-semibold text-foreground">free Bluesky account</strong>. You’ll go to
+            Bluesky to sign in or create one, then return to Cohere.
+          </>
+        ) : (
+          "You’ll go to Bluesky to sign in, then return to Cohere."
+        )}
+      </Dialog.Description>
+      {first && <WhyBluesky />}
+      <Held {...asked} />
+      <p className="mt-3 text-sm text-pretty lg:text-2sm">
         {asked.question
           ? "We’ll send your question when you get back. It may appear with your name."
           : asked.say
-            ? "It becomes a post of yours on Bluesky. What you wrote is still here when you’re back."
-            : "You’ll see how you compare with everyone, with the people you follow on Bluesky, and with your followers."}
+            ? "Your draft will be here when you get back. You choose whether to post it publicly on Bluesky."
+            : "Your answers are public on Cohere. We never post them on Bluesky."}
       </p>
-      <Held {...asked} />
       {typing ? (
         <form onSubmit={submit} noValidate className="mt-4">
           <label htmlFor={id} className="mb-1.5 block text-sm font-medium lg:text-2sm">
@@ -183,7 +219,7 @@ function Entrance({ asked }: { asked: Asking }) {
               </Other>
             ) : (
               <Other busy={busy === "create"} onClick={() => leave("create", { create: true })}>
-                Create an account
+                Sign up on Bluesky
               </Other>
             )}
             <Other onClick={() => setTyping(true)}>Type your handle</Other>
@@ -191,7 +227,7 @@ function Entrance({ asked }: { asked: Asking }) {
         </>
       )}
       {/* Whoever changes what this says has to change AGREED as well. */}
-      <p className="mt-4 text-xs leading-4.5 text-pretty text-muted-foreground">
+      <p className="mt-2 text-xs leading-4.5 text-pretty text-muted-foreground">
         Your answers are public with your name. Passes only count toward totals. Questions can show your name. By
         signing in, you confirm you’re 18 or older and agree to the{" "}
         <a
@@ -224,7 +260,7 @@ function Held({ answer, question }: Asking) {
   const { body } = question ?? answered ?? {}
   if (!body) return null
   return (
-    <div className="mt-4 flex gap-2.5 rounded-xl bg-lens px-3.5 py-3 [--icon:1.125rem] lg:[--icon:1rem]">
+    <div className="mt-3 flex gap-2.5 rounded-xl bg-lens px-3.5 py-2.5 [--icon:1.125rem] lg:[--icon:1rem]">
       {answer ? (
         <Status choice={answer.choice} />
       ) : (
@@ -249,10 +285,10 @@ function Main({ busy, children, ...props }: { busy: boolean; children: string } 
     <Button
       size="lg"
       disabled={busy}
-      className="mt-4 h-12 w-full min-w-0 rounded-xl px-4 text-base lg:h-9 lg:rounded-lg lg:text-2sm"
+      className="mt-4 h-auto min-h-12 w-full min-w-0 rounded-xl px-4 py-1.5 text-base whitespace-normal lg:min-h-9 lg:rounded-lg lg:text-2sm"
       {...props}
     >
-      <span className="truncate">{busy ? "One moment…" : children}</span>
+      <span className="wrap-anywhere">{busy ? "One moment…" : children}</span>
     </Button>
   )
 }
@@ -267,7 +303,7 @@ function Other({ busy = false, children, onClick }: { busy?: boolean; children: 
       variant="ghost"
       disabled={busy}
       onClick={onClick}
-      className="h-11 px-3 text-sm text-muted-foreground lg:h-8 lg:px-2.5 lg:text-2sm"
+      className="h-auto min-h-11 max-w-full px-3 py-1.5 text-sm whitespace-normal text-muted-foreground lg:min-h-8 lg:px-2.5 lg:text-2sm"
     >
       {busy ? "One moment…" : children}
     </Button>
