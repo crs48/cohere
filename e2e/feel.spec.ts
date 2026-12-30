@@ -44,6 +44,25 @@ test("near the top the answer stays where you can read it and save it for later"
   }
 })
 
+test("in All a run of past answers cannot pull the result off the top", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 520 })
+  await page.goto("/t/culture?show=all")
+  for (const i of [1, 2]) {
+    await choose(rows(page).nth(i), "Pass")
+    await still(page)
+  }
+  const first = rows(page).first()
+  await reach(first)
+  await nearTop(first, 0)
+  const before = await place(page)
+  await press(button(first, "Agree"))
+  await still(page)
+
+  expect(await place(page)).toBe(before)
+  await expect(first.getByRole("button", { name: "Revisit later" })).toBeInViewport({ ratio: 1 })
+  await expect(rows(page).nth(3)).toHaveAttribute("data-current")
+})
+
 test("in a short window a swipe or a key leaves room for both the result and the next question", async ({
   page,
   isMobile,

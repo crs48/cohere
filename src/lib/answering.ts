@@ -341,10 +341,12 @@ function toEnd(here: HTMLElement, last: Element): number {
 /** Near the top, let the highlight move on its own so the question, result and bookmark stay together in view. */
 function afterAnswer(here: HTMLElement, next: DOMRect, wanted: number): number {
   const { top, bottom } = inSight()
-  const room = here.getBoundingClientRect().top - top
-  const advance = room < (bottom - top) / 5 ? 0 : wanted
-  // If both questions cannot fit, as with very large text, the next buttons still have to be in reach.
-  return Math.max(next.bottom - bottom, Math.min(advance, room))
+  const card = here.getBoundingClientRect()
+  const room = card.top - top
+  const high = room < (bottom - top) / 5
+  // In All, the next open question may be several screens away. Keyboard focus still needs to be visible.
+  const keep = high && lastInput() !== "keys" ? card : next
+  return Math.max(keep.bottom - bottom, Math.min(high ? 0 : wanted, room))
 }
 
 /** The way on can come to your thumb as well. The page gets as long as that takes. */
