@@ -11,6 +11,39 @@ const center = async (target: Locator): Promise<[x: number, y: number]> => {
 }
 const place = (page: Page): Promise<number> => page.evaluate(() => scrollY)
 
+/** Put any question just below the toolbar, even partway through a list. */
+async function nearTop(row: Locator, gap: number): Promise<void> {
+  await row.evaluate((row, gap) => {
+    const bar = document.getElementById("toolbar")!
+    const top = Number.parseFloat(getComputedStyle(bar).top) + bar.offsetHeight
+    scrollBy(0, row.getBoundingClientRect().top - top - gap)
+  }, gap)
+  await still(row.page())
+}
+
+test("near the top the answer stays where you can read it and save it for later", async ({ page }) => {
+  await page.goto("/t/growth?show=all")
+  for (const [i, name] of (["Agree", "Pass", "Disagree"] as const).entries()) {
+    const row = rows(page).nth(i)
+    await nearTop(row, i * 32)
+    const before = (await row.boundingBox())!.y
+    await press(button(row, name))
+    await still(page)
+
+    // A row behind the sticky toolbar still counts as being in the viewport.
+    const bar = (await page.locator("#toolbar").boundingBox())!
+    const after = (await row.boundingBox())!.y
+    expect(after).toBeGreaterThanOrEqual(bar.y + bar.height - 1)
+    expect(Math.abs(after - before)).toBeLessThan(2)
+    await expect(button(row, name)).toContainText("%")
+    await expect(rows(page).nth(i + 1)).toHaveAttribute("data-current")
+    await expect(button(current(page), "Pass")).toBeInViewport({ ratio: 1 })
+    const revisit = row.getByRole("button", { name: "Revisit later" })
+    await press(revisit)
+    await expect(revisit).toHaveAttribute("aria-pressed", "true")
+  }
+})
+
 test.describe("with a finger", () => {
   test.skip(({ isMobile }) => !isMobile, "it takes a phone")
 
