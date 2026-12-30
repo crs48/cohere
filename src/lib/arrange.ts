@@ -327,9 +327,10 @@ export function similar(questions: Iterable<Question>, text: string, limit = 3):
 }
 
 /** A reviewer can look for a different wording without losing the exact match that prevents publication. */
-export function reviewMatches(questions: Iterable<Question>, body: string, search: string) {
+export function reviewMatches(questions: Iterable<Question>, body: string, search: string, reviewing?: string) {
   if (!body && !search) return { matches: [], duplicate: false }
-  const all = [...questions]
+  // A second reviewer may still have the card open after the first has published it.
+  const all = [...questions].filter((q) => q.id !== reviewing)
   const same = simplify(body)
   const duplicate = all.find((q) => simplified(q) === same)
   const words = wishesIn(search)

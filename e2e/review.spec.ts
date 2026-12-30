@@ -184,8 +184,11 @@ test("two owners at once do not get in each other's way", async ({ page, browser
 
   await card(page, first).getByRole("button", { name: "Publish" }).click()
   await expect(card(page, first)).toHaveCount(0)
+  // It becomes a possible match for the other question, never for itself.
+  await card(other, second).getByLabel("Question").fill(first.toUpperCase())
+  await expect(card(other, second).getByRole("listitem").filter({ hasText: first })).toBeVisible()
+  await expect(card(other, first).getByRole("listitem").filter({ hasText: first })).toHaveCount(0)
   // On the other screen nothing moves. Whoever decides about it as well hears that it is done.
-  await expect(other.getByRole("form").filter({ hasText: "Same as this" })).not.toHaveCount(0)
   await expect(card(other, first)).toBeVisible()
   await card(other, first).getByRole("button", { name: "Decline" }).click()
   await confirm(other, "Decline it")
@@ -193,7 +196,6 @@ test("two owners at once do not get in each other's way", async ({ page, browser
   await expect(card(other, first)).toHaveCount(0)
 
   // The same words as one that is live by now can only be joined with it.
-  await card(other, second).getByLabel("Question").fill(first.toUpperCase())
   await card(other, second).getByRole("button", { name: "Publish" }).click()
   await expect(card(other, second).getByRole("alert")).toContainText("There is one with exactly these words already.")
   await card(other, second).getByRole("listitem").filter({ hasText: first }).getByRole("button").click()

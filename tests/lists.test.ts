@@ -339,6 +339,7 @@ describe("lists", () => {
       ["q3"],
     )
     assert.deepEqual(reviewMatches(all, "Words of my own.", "nothinghere"), { matches: [], duplicate: false })
+    assert.deepEqual(reviewMatches(all, same.body, "", same.id), { matches: [], duplicate: false })
   })
   test("the rarer a word, the more it says about what is similar", () => {
     const everyday = Array.from({ length: 30 }, (_, i) =>

@@ -38,8 +38,8 @@ export function ReviewCard({ question, onDone }: { question: Question; onDone: (
   const typed = useDeferredValue(body)
   // biome-ignore lint/correctness/useExhaustiveDependencies: the questions live in the store
   const { matches, duplicate } = useMemo(
-    () => reviewMatches(store.questions.values(), typed, search),
-    [typed, search, catalogue],
+    () => reviewMatches(store.questions.values(), typed, search, question.id),
+    [typed, search, catalogue, question.id],
   )
 
   const send = async (verdict: Verdict) => {
