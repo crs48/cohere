@@ -58,7 +58,11 @@ export function Questions({ topicId }: { topicId: string | null }) {
   if (isMissing) return <Nowhere title="This topic isn’t here" />
   return (
     <>
-      <Header title={<Where topicId={topic?.id ?? null} address={address} />} stays={term !== ""}>
+      <Header
+        title={<Where topicId={topic?.id ?? null} address={address} />}
+        stays={term !== ""}
+        searching={search.open}
+      >
         {store.hasSpicy && <SpicyToggle list={address({})} covered={search.open} />}
         <SearchField search={search} />
       </Header>

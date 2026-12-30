@@ -40,6 +40,7 @@ export function Header({
   title,
   back: hasBack = false,
   stays = false,
+  searching = false,
   children,
 }: {
   title?: ReactNode
@@ -47,6 +48,8 @@ export function Header({
   back?: boolean
   /** On a wide screen it is always there. On a phone it goes with the page, unless it says what the page is about. */
   stays?: boolean
+  /** The search field covers the rest of the bar, so Tab must skip it. */
+  searching?: boolean
   children?: ReactNode
 }) {
   const me = useMe()
@@ -54,7 +57,8 @@ export function Header({
     <header
       data-moves
       className={cn(
-        "relative z-20 flex items-center gap-1 bg-background px-list max-lg:min-h-14 max-lg:flex-wrap lg:sticky lg:top-2 lg:h-12 lg:border-b lg:pr-[calc(0.75rem+var(--aside))]",
+        "relative z-20 flex items-center gap-1 bg-background px-list max-lg:min-h-14 lg:sticky lg:top-2 lg:h-12 lg:border-b lg:pr-[calc(0.75rem+var(--aside))]",
+        searching ? "max-lg:overflow-hidden" : "max-lg:flex-wrap",
         stays && "sticky top-0",
       )}
     >
@@ -69,15 +73,28 @@ export function Header({
           <ChevronLeft data-rise="fade" data-same="back" className="size-5.5" strokeWidth={1.75} />
         </Button>
       )}
-      <Link to="/" aria-label="Cohere" data-shared="logo" className="mr-auto shrink-0 rounded-md py-1.5 lg:hidden">
+      <Link
+        to="/"
+        aria-label="Cohere"
+        inert={searching}
+        data-shared="logo"
+        className="mr-auto shrink-0 rounded-md py-1.5 lg:hidden"
+      >
         <Logo />
       </Link>
-      <div data-rise="fade" data-apart className="mr-auto hidden min-w-0 items-center gap-1 text-2sm lg:flex">
+      <div
+        inert={searching}
+        data-rise="fade"
+        data-apart
+        className="mr-auto hidden min-w-0 items-center gap-1 text-2sm lg:flex"
+      >
         {title}
       </div>
       {children}
-      {!me && <SignInButton />}
-      <AskButton />
+      <div className="contents" inert={searching}>
+        {!me && <SignInButton />}
+        <AskButton />
+      </div>
     </header>
   )
 }

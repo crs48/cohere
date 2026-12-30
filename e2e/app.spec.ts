@@ -453,6 +453,8 @@ test("topics lead to subtopics, breadcrumbs lead back", async ({ page }) => {
 
 test("a proposal from a subtopic goes straight to Cohere for review", async ({ page, bluesky }, testInfo) => {
   await page.goto("/t/housing?sort=new&show=all")
+  const global = page.getByRole("link", { name: "Propose a statement", exact: true })
+  await expect(global).toHaveAttribute("href", "/ask?topic=housing")
   const propose = page.getByRole("link", { name: "Propose a statement in Housing" })
   await expect(propose).toBeInViewport()
   await press(propose)
@@ -492,7 +494,11 @@ test("search, and ask what is not there yet", async ({ page, browser }, testInfo
   await page.getByRole("button", { name: "Search" }).click()
   const field = page.getByRole("searchbox")
   await expect(field).toBeFocused()
+  // A keyboard can’t reach the link behind the search field.
+  await page.locator("header").getByRole("link", { name: "Propose a statement", includeHidden: true }).focus()
+  await expect(field).toBeFocused()
   await field.fill("climate energy")
+  await expect(page.getByRole("link", { name: "Propose a statement in AI safety" })).toHaveCount(0)
   await expect(rows(page).first()).toContainText("Energy")
   await expect(page.getByRole("status").filter({ hasText: /^\d+ questions found$/ })).toBeAttached()
   const mine = `Trains should always have a quiet ${testInfo.project.name} car`
