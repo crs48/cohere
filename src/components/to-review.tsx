@@ -12,7 +12,7 @@ export function ToReview() {
   useEffect(() => void refresh(), [])
 
   if (!key) return null
-  const { total = 0, reported = [] } = waiting ?? {}
+  const { total = 0, reported = [], openProposals } = waiting ?? {}
   const what = reported.length === 0 ? "Questions" : total === 0 ? "Posts" : "Questions and posts"
   return (
     <Link
@@ -20,8 +20,18 @@ export function ToReview() {
       data-rise
       className="mx-5 mt-4 mb-1 flex min-h-11 items-center gap-2 rounded-xl px-4 text-md font-medium shadow-(--raised-edge) outline-none hover:bg-raised-hover focus-visible:ring-2 focus-visible:ring-ring-soft lg:mt-0 lg:mb-6 lg:text-2sm"
     >
-      <span className="min-w-0 flex-1 truncate">{`${what} to review`}</span>
-      {waiting && <span className="text-muted-foreground tabular-nums">{formatCount(total + reported.length)}</span>}
+      <span className="grid min-w-0 flex-1 grid-cols-[1fr_auto] gap-x-2 py-2">
+        <span>{`${what} to review`}</span>
+        {waiting && (
+          <span className="text-right text-muted-foreground tabular-nums">{formatCount(total + reported.length)}</span>
+        )}
+        {openProposals !== undefined && (
+          <>
+            <span>Public proposals</span>
+            <span className="text-right text-muted-foreground tabular-nums">{formatCount(openProposals)}</span>
+          </>
+        )}
+      </span>
       <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
     </Link>
   )

@@ -10,9 +10,8 @@ import { reviewMatches } from "@/lib/arrange"
 import { explain } from "@/lib/asking"
 import { postOn } from "@/lib/bluesky"
 import { notify } from "@/lib/notice"
-import { plural } from "@/lib/numbers"
-import { useWriter } from "@/lib/proposals"
-import { integrate, openProposals, settlePost } from "@/lib/review"
+import { formatCount, plural } from "@/lib/numbers"
+import { integrate, openProposals, refresh, settlePost } from "@/lib/review"
 import { navigate } from "@/lib/router"
 import { engine, store } from "@/sync/client"
 import { checkBody, tidyBody } from "../../shared/ask.ts"
@@ -27,21 +26,25 @@ const problems = {
   disabled: "Proposals or Bluesky replies have been turned off. Refresh the list.",
 }
 
-export function ReviewProposals() {
-  const { state } = useWriter()
+export function ReviewProposals({ total }: { total: number }) {
   const [open, setOpen] = useState(false)
-  if (!state || state === "failed" || !state.enabled) return null
   return (
     <section className="mx-5 mb-4 border-y">
-      <button
-        type="button"
-        aria-expanded={open}
-        className="flex w-full items-center justify-between gap-2 py-3 text-sm font-medium"
-        onClick={() => setOpen(!open)}
-      >
-        Public proposals
-        <ChevronDown aria-hidden className={open ? "size-4 rotate-180" : "size-4"} />
-      </button>
+      <h2>
+        <button
+          type="button"
+          aria-expanded={open}
+          className="flex w-full items-center justify-between gap-2 py-3 text-sm font-medium"
+          onClick={() => {
+            if (open) void refresh()
+            setOpen(!open)
+          }}
+        >
+          Public proposals
+          <span className="ml-auto text-muted-foreground tabular-nums">{!open && formatCount(total)}</span>
+          <ChevronDown aria-hidden className={open ? "size-4 rotate-180" : "size-4"} />
+        </button>
+      </h2>
       {open && <Selection />}
     </section>
   )
@@ -164,7 +167,7 @@ function Selection() {
         </Button>
       </div>
       {partial && <p>Some posts couldn’t be loaded. Try refreshing.</p>}
-      {!busy && !posts.length && !error && !next && <p className="py-2">No open proposals.</p>}
+      {!busy && !posts.length && !error && !next && !partial && <p className="py-2">No open proposals.</p>}
       <ol className="max-h-[40dvh] overflow-y-auto overscroll-contain">
         {posts.map((post) => {
           const chosen = selected.some((p) => p.uri === post.uri)

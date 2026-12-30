@@ -21,6 +21,8 @@ export interface Queue {
   /** How many there are, in case they do not all fit in one reply. */
   total: number
   reported: Reported[]
+  /** The public queue is separate and is absent where proposals are disabled. */
+  openProposals?: number
 }
 
 /** A post on Bluesky that somebody has reported here, whichever question it is about, and no owner has looked at yet. */

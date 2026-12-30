@@ -9,7 +9,7 @@ import { postAddress, readReported, settlePost } from "./conversation.ts"
 import type { Sql, Transaction } from "./db.ts"
 import { reviewProposals } from "./integrate.ts"
 import type { Blocks } from "./profiles.ts"
-import { readTarget } from "./proposals.ts"
+import { countOpenProposals, readTarget } from "./proposals.ts"
 import { type AskedRecord, mergedInto } from "./push.ts"
 import { rateLimit } from "./ratelimit.ts"
 import { hostsOf } from "./record.ts"
@@ -65,8 +65,12 @@ export function createReview(options: ReviewOptions): Hono {
 
   api.get("/", async (c) => {
     const reading = { sql, talk, host: hostsOf(origin(), others) }
-    const [queue, reported] = await Promise.all([readQueue(sql), readReported(reading, POSTS_AT_ONCE)])
-    return c.json({ ...queue, reported } satisfies Queue)
+    const [queue, reported, openProposals] = await Promise.all([
+      readQueue(sql),
+      readReported(reading, POSTS_AT_ONCE),
+      options.proposalDid ? countOpenProposals(sql) : null,
+    ])
+    return c.json({ ...queue, reported, ...(openProposals !== null && { openProposals }) } satisfies Queue)
   })
 
   if (options.proposalDid) api.route("/proposals", reviewProposals(options))

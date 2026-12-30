@@ -61,9 +61,11 @@ export async function refresh(key = reviewKey.get()): Promise<void> {
 export async function settle(id: string, verdict: Verdict): Promise<Settled> {
   const settled = await request<Settled>(reviewKey.get() ?? "", `/${id}`, verdict)
   if ("problem" in settled) return settled
-  const { waiting = [], total = 0, reported = [] } = queue.get() ?? {}
-  const left = waiting.filter((question) => question.id !== id)
-  queue.set({ waiting: left, total: total - (waiting.length - left.length), reported })
+  const known = queue.get()
+  if (known) {
+    const waiting = known.waiting.filter((question) => question.id !== id)
+    queue.set({ ...known, waiting, total: known.total - (known.waiting.length - waiting.length) })
+  }
   // Any reply that is still on its way may be from before this. The next one is not.
   void refresh()
   return settled
@@ -81,9 +83,9 @@ export const goesFor =
 export async function settlePost(verdict: PostVerdict | DeclineProposal): Promise<PostSettled> {
   const settled = await request<PostSettled>(reviewKey.get() ?? "", "/posts", verdict)
   if (verdict.action === "decline" && settled.done === "gone") return settled
-  const { waiting = [], total = 0, reported = [] } = queue.get() ?? {}
+  const known = queue.get()
   const isDone = goesFor(verdict.uri, verdict.action)
-  queue.set({ waiting, total, reported: reported.filter((other) => !isDone(other.uri)) })
+  if (known) queue.set({ ...known, reported: known.reported.filter((other) => !isDone(other.uri)) })
   void refresh()
   return settled
 }
@@ -101,8 +103,10 @@ export function openProposals(before?: string): Promise<ReviewProposals> {
   return request(reviewKey.get() ?? "", `/proposals${query}`)
 }
 
-export function integrate(decision: Integration): Promise<Integrated> {
-  return request(reviewKey.get() ?? "", "/proposals", decision)
+export async function integrate(decision: Integration): Promise<Integrated> {
+  const result = await request<Integrated>(reviewKey.get() ?? "", "/proposals", decision)
+  void refresh()
+  return result
 }
 
 async function request<T>(

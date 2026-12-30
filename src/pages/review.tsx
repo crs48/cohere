@@ -59,8 +59,8 @@ function KeyForm() {
     <form onSubmit={submit} data-rise className="px-5 pt-1 pb-6" noValidate>
       <PageTitle>Review</PageTitle>
       <p className="mt-1 mb-5 text-sm text-pretty text-muted-foreground">
-        This is where the people who run Cohere read new questions before everybody else gets to see them, and look at
-        posts that somebody has reported.
+        Review questions sent directly to Cohere, public proposals where available, and posts that somebody has
+        reported.
       </p>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
         Key
@@ -91,8 +91,8 @@ const Intro = ({ children, className }: { children: string; className?: string }
 function aboutQuestions(total: number): string {
   if (total > 0)
     return `${plural(total, "question")} waiting${total > 1 ? ", the oldest first" : ""}. You can change the words. Then whoever asked is told, and can answer it again.`
-  if (store.review) return "Nothing is waiting. New questions and reported posts show up here by themselves."
-  return "Nothing is waiting. New questions go live at once, because the server is set up that way. Reported posts show up here by themselves."
+  if (store.review) return "No questions waiting. New submissions show up here by themselves."
+  return "New questions go live at once, because the server is set up that way."
 }
 
 /** The form and the list take each other's place. Whoever uses the keyboard goes on from the top. */
@@ -168,7 +168,6 @@ function Queue() {
             </button>
           </p>
         )}
-        {known && reported.length === 0 && <Intro>{aboutQuestions(known.total)}</Intro>}
       </div>
       {!known && !problem && <SkeletonRows />}
       {/* Everybody may still be able to see these, so they come first. */}
@@ -185,11 +184,15 @@ function Queue() {
               <ReportedCard key={card.uri} reported={card} onDone={removeReported} />
             ))}
           </ol>
-          <h2 className="section-title mt-2">New questions</h2>
-          {known && <Intro className="px-5 pt-1 pb-0.5">{aboutQuestions(known.total)}</Intro>}
         </section>
       )}
-      {known && <ReviewProposals />}
+      {known?.openProposals !== undefined && <ReviewProposals total={known.openProposals} />}
+      {known && (
+        <>
+          <h2 className="section-title">Direct submissions</h2>
+          <Intro className="px-5 pt-1 pb-4">{aboutQuestions(known.total)}</Intro>
+        </>
+      )}
       <ol ref={list}>
         {cards.slice(0, shown).map((question) => (
           <ReviewCard key={question.id} question={question} onDone={() => remove((id) => id === question.id)} />

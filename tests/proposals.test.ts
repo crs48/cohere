@@ -190,6 +190,27 @@ test("private profiles, blocks, moderation and a lost connection never expose hi
   assert.equal((await read({}, viewer)).proposals.length, 1)
 })
 
+test("both reviewers see the same open threads even when visitors cannot see the author", async () => {
+  const did = newDid()
+  fake.people.push({ did, handle: handleOf(did), labels: [{ src: did, val: "!no-unauthenticated" }] })
+  const uri = await hear(propose(did))
+  await hear(fake.post(newDid(), "A good idea.", { answers: uri }))
+  assert.equal((await read()).proposals.length, 0)
+  const reviewers = [owner(server.app, reviewKey), owner(server.another(), reviewKey)]
+  for (const reviewer of reviewers) {
+    const queue = await reviewer.queue()
+    assert.deepEqual([queue.total, queue.openProposals], [0, 1])
+    const { proposals } = (await (await reviewer.request("proposals")).json()) as ProposalPage
+    assert.deepEqual(
+      proposals.map((p) => p.uri),
+      [uri],
+    )
+  }
+  const disabled = owner(server.another({ proposalDid: undefined }), reviewKey)
+  assert.equal((await disabled.queue()).openProposals, undefined)
+  assert.equal((await disabled.request("proposals")).status, 404)
+})
+
 test("a report counts only once even when the same post is also about a published question", async () => {
   const [id] = await addQuestions(server.sql, 1, "overlap")
   const record = proposalRecord(body, proposalDid)
@@ -278,6 +299,7 @@ test("linking and declining the same proposal cannot both succeed", async () => 
     assert.equal((await read({ sort: "integrated" })).proposals[0]?.question, into)
   }
   assert.equal((await read({ sort: "open" })).proposals.length, 0)
+  for (const reviewer of [one, two]) assert.equal((await reviewer.queue()).openProposals, 0)
 })
 
 test("a Bluesky post reaches the site through the stream and deleting it takes the thread with it", async () => {
