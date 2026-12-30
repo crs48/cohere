@@ -12,8 +12,13 @@ export function Privacy() {
     >
       <Part title="What others can see">
         <p>
-          People who sign in can see your Bluesky name, handle and picture, and the questions you agree or disagree
-          with. Turning off spicy questions only hides them in this browser. Your answers to them stay public.
+          Anyone who signs in can find you under People, even if neither of you follows the other on Bluesky. They can
+          see your Bluesky name, handle and picture, how many questions you’ve taken a side on and how much you agree.
+          They can also see who joined most recently.
+        </p>
+        <p>
+          Your profile shows which questions you agree or disagree with. Turning off spicy questions only hides them in
+          this browser. Your answers to them stay public.
         </p>
         <p>
           If you send a question privately for review, we can show who asked it when we publish it. We leave your name
