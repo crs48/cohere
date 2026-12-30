@@ -44,6 +44,29 @@ test("near the top the answer stays where you can read it and save it for later"
   }
 })
 
+test("in a short window a swipe or a key leaves room for both the result and the next question", async ({
+  page,
+  isMobile,
+}) => {
+  await page.setViewportSize({ width: 390, height: 460 })
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/t/cooperation")
+  const row = rows(page).nth(4)
+  await reach(row)
+  await nearTop(row, 0)
+  const before = await place(page)
+  if (isMobile) await pull(row, -140)
+  else await page.keyboard.press("d")
+  await still(page)
+
+  await expect(button(row, "Disagree")).toHaveAttribute("aria-pressed", "true")
+  expect(await place(page)).toBe(before)
+  const next = rows(page).nth(5)
+  await expect(next).toHaveAttribute("data-current")
+  await expect(next).toBeInViewport({ ratio: 1 })
+  if (!isMobile) await expect(next.getByRole("link").first()).toBeFocused()
+})
+
 test.describe("with a finger", () => {
   test.skip(({ isMobile }) => !isMobile, "it takes a phone")
 
