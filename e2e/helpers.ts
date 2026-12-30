@@ -26,7 +26,7 @@ const DATABASE = process.env.TEST_DATABASE_URL ?? "postgres://cohere:cohere@127.
 /** What the owners type in to approve questions. Made up for each run. */
 export const REVIEW_KEY = randomBytes(24).toString("base64")
 
-type Bluesky = Awaited<ReturnType<typeof startBluesky>>
+export type Bluesky = Awaited<ReturnType<typeof startBluesky>>
 type Says = Parameters<Bluesky["post"]>[2]
 
 interface Options {

@@ -239,6 +239,47 @@ test("an edit cannot transfer credit to a new version of the source", async () =
   assert.equal((await server.sql`select from questions where id=${id!}`).count, 1)
 })
 
+test("declining requires the review key and the exact proposal the reviewer saw", async () => {
+  const uri = await hear(propose(newDid()))
+  const decline = { action: "decline", uri, cid: fake.cid(uri) }
+  const reviewer = owner(server.app, reviewKey)
+  const stranger = owner(server.app, "")
+  assert.equal((await stranger.request("proposals")).status, 403)
+  assert.equal((await stranger.request("posts", decline)).status, 403)
+  assert.equal((await reviewer.request("posts", { action: "decline", uri })).status, 400)
+
+  const record = proposalRecord("Every town should have a free public library.", proposalDid)
+  fake.edit(uri, record.text, { record })
+  await hear(uri, "update")
+  assert.deepEqual(await (await reviewer.request("posts", decline)).json(), { done: "gone", already: true })
+  assert.equal((await read({ sort: "open" })).proposals[0]?.cid, fake.cid(uri))
+  const current = { ...decline, cid: fake.cid(uri) }
+  assert.deepEqual(await (await reviewer.request("posts", current)).json(), { done: "removed", already: false })
+  assert.deepEqual(await (await reviewer.request("posts", current)).json(), { done: "gone", already: true })
+  assert.equal((await read()).proposals.length, 0)
+})
+
+test("linking and declining the same proposal cannot both succeed", async () => {
+  const [into] = await addQuestions(server.sql, 1, "competing")
+  const [one, two] = [owner(server.app, reviewKey), owner(server.app, reviewKey)]
+  const uri = await hear(propose(newDid()))
+  const source = { uri, cid: fake.cid(uri) }
+  const attach = { action: "attach", into, sources: [source], announce: false }
+  const decline = { action: "decline", ...source }
+  const [link, hide] = await Promise.all([one.request("proposals", attach), two.request("posts", decline)])
+  const linked = await link.json()
+  const hidden = await hide.json()
+  if (hidden.done === "removed") {
+    assert.deepEqual(linked, { problem: "changed" })
+    assert.equal((await read()).proposals.length, 0)
+  } else {
+    assert.deepEqual(hidden, { done: "gone", already: true })
+    assert.deepEqual(linked, { id: into })
+    assert.equal((await read({ sort: "integrated" })).proposals[0]?.question, into)
+  }
+  assert.equal((await read({ sort: "open" })).proposals.length, 0)
+})
+
 test("a Bluesky post reaches the site through the stream and deleting it takes the thread with it", async () => {
   server.talk.start()
   await until(() => fake.listeners === 1, "the stream is ready")

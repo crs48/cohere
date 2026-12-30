@@ -9,6 +9,7 @@ import { postAddress, readReported, settlePost } from "./conversation.ts"
 import type { Sql, Transaction } from "./db.ts"
 import { reviewProposals } from "./integrate.ts"
 import type { Blocks } from "./profiles.ts"
+import { readTarget } from "./proposals.ts"
 import { type AskedRecord, mergedInto } from "./push.ts"
 import { rateLimit } from "./ratelimit.ts"
 import { hostsOf } from "./record.ts"
@@ -25,7 +26,10 @@ const verdict = z.discriminatedUnion("action", [
   z.object({ action: z.literal("merge"), into: id }),
   z.object({ action: z.literal("decline") }),
 ])
-const postVerdict = z.object({ uri: postAddress, action: z.enum(["keep", "remove", "keep out"]) })
+const postVerdict = z.discriminatedUnion("action", [
+  z.object({ uri: postAddress, action: z.enum(["keep", "remove", "keep out"]) }),
+  z.object({ uri: postAddress, action: z.literal("decline"), cid: z.string().min(1).max(256) }),
+])
 
 export interface ReviewOptions {
   proposalDid?: string
@@ -72,6 +76,12 @@ export function createReview(options: ReviewOptions): Hono {
     if (!c.req.header("content-type")?.startsWith("application/json")) return c.json({ error: "invalid" }, 415)
     const what = postVerdict.safeParse(await c.req.json().catch(() => null))
     if (!what.success) return c.json({ error: "invalid" }, 400)
+    if (what.data.action === "decline") {
+      const { uri, cid } = what.data
+      const current = await readTarget({ ...options, review: true }, null, uri)
+      if (current?.root.uri !== uri || current.cid !== cid)
+        return c.json({ done: "gone", already: true } satisfies PostSettled)
+    }
     return c.json((await settlePost(sql, what.data)) satisfies PostSettled)
   })
 

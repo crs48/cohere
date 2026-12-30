@@ -1,6 +1,7 @@
 import type { Integrated, Integration, ReviewProposals } from "../../shared/proposals.ts"
 import { PROTOCOL, PROTOCOL_HEADER } from "../../shared/protocol.ts"
 import {
+  type DeclineProposal,
   MIN_REVIEW_KEY,
   type PostSettled,
   type PostVerdict,
@@ -68,7 +69,7 @@ export async function settle(id: string, verdict: Verdict): Promise<Settled> {
   return settled
 }
 
-type Action = PostVerdict["action"]
+type Action = PostVerdict["action"] | DeclineProposal["action"]
 const authorOf = (uri: string): string | undefined => uri.split("/")[2]
 
 /** Whoever is kept out goes with everything they have written. Otherwise, it is about this one post. */
@@ -77,10 +78,11 @@ export const goesFor =
   (other: string): boolean =>
     other === uri || (action === "keep out" && authorOf(other) === authorOf(uri))
 
-export async function settlePost(uri: string, action: Action): Promise<PostSettled> {
-  const settled = await request<PostSettled>(reviewKey.get() ?? "", "/posts", { uri, action })
+export async function settlePost(verdict: PostVerdict | DeclineProposal): Promise<PostSettled> {
+  const settled = await request<PostSettled>(reviewKey.get() ?? "", "/posts", verdict)
+  if (verdict.action === "decline" && settled.done === "gone") return settled
   const { waiting = [], total = 0, reported = [] } = queue.get() ?? {}
-  const isDone = goesFor(uri, action)
+  const isDone = goesFor(verdict.uri, verdict.action)
   queue.set({ waiting, total, reported: reported.filter((other) => !isDone(other.uri)) })
   void refresh()
   return settled
@@ -103,7 +105,11 @@ export function integrate(decision: Integration): Promise<Integrated> {
   return request(reviewKey.get() ?? "", "/proposals", decision)
 }
 
-async function request<T>(key: string, path = "", verdict?: Verdict | PostVerdict | Integration): Promise<T> {
+async function request<T>(
+  key: string,
+  path = "",
+  verdict?: Verdict | PostVerdict | DeclineProposal | Integration,
+): Promise<T> {
   const headers = {
     [PROTOCOL_HEADER]: String(PROTOCOL),
     [REVIEW_HEADER]: encodeURIComponent(key),

@@ -44,6 +44,13 @@ export interface PostVerdict {
   action: "keep" | "remove" | "keep out"
 }
 
+/** A reviewer may decline only the open proposal they saw, even if its address still works. */
+export interface DeclineProposal {
+  uri: string
+  cid: string
+  action: "decline"
+}
+
 export interface PostSettled {
   done: "kept" | "removed" | "kept out" | "gone"
   already: boolean

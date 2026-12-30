@@ -19,7 +19,7 @@ import { checkBody, tidyBody } from "../../shared/ask.ts"
 import { type Integration, MOST_SOURCES, type Proposal } from "../../shared/proposals.ts"
 
 const problems = {
-  changed: "A post changed or another reviewer used it. Refresh the list before continuing.",
+  changed: "A post changed or is no longer open. Refresh the list before continuing.",
   duplicate: "That statement already exists. Link the proposals to it below.",
   topic: "Pick a topic.",
   body: "Check the statement before publishing.",
@@ -93,6 +93,21 @@ function Selection() {
   const remove = (used: Set<string>) => {
     setPosts((posts) => posts.filter((p) => !used.has(p.uri)))
     setSelected((selected) => selected.filter((p) => !used.has(p.uri)))
+  }
+
+  const decline = async ({ uri, cid }: Proposal) => {
+    setBusy(true)
+    setError("")
+    try {
+      const result = await settlePost({ action: "decline", uri, cid })
+      if (result.done !== "removed") return setError(problems.changed)
+      remove(new Set([uri]))
+      notify("Proposal hidden on Cohere.")
+    } catch (error) {
+      setError((error as Error).message)
+    } finally {
+      setBusy(false)
+    }
   }
 
   const send = async (
@@ -175,20 +190,15 @@ function Selection() {
                 <Confirm
                   trigger={
                     <button type="button" disabled={busy} className="ml-auto min-h-7 underline">
-                      Hide
+                      Decline and hide
                     </button>
                   }
-                  title="Hide this proposal?"
-                  action="Hide it"
+                  title="Decline and hide this proposal?"
+                  action="Decline and hide"
                   isDestructive
-                  onConfirm={() =>
-                    void settlePost(post.uri, "remove").then(
-                      () => remove(new Set([post.uri])),
-                      () => setError("Couldn’t hide this post. Try again."),
-                    )
-                  }
+                  onConfirm={() => void decline(post)}
                 >
-                  Its replies will disappear from Cohere too. The original stays on Bluesky.
+                  {`“${post.body}” and its replies will disappear from Cohere. They stay on Bluesky.`}
                 </Confirm>
               </div>
             </li>
