@@ -1,3 +1,4 @@
+import { SquarePen } from "lucide-react"
 import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react"
 import { Header } from "@/components/chrome"
 import { ListEnd } from "@/components/list-end"
@@ -70,6 +71,17 @@ export function Questions({ topicId }: { topicId: string | null }) {
             </p>
           )}
           <TopicPicker topicId={topicId} address={address} />
+          {topic && (
+            <div className="px-list pt-1 lg:pt-3">
+              <Link
+                to={askPath({ topic: topic.id })}
+                className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring-soft lg:min-h-8 lg:text-2sm"
+              >
+                <SquarePen className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
+                <span>Propose a statement in {topic.name}</span>
+              </Link>
+            </div>
+          )}
           {from && (
             <p className="px-list pb-2.5 text-sm text-muted-foreground lg:pt-4 lg:pb-1">
               {from === "visitors" ? "Asked by visitors" : "Questions we began with"}

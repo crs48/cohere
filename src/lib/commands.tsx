@@ -44,7 +44,7 @@ import { arrangePeople, type Matched, nameOf, pageOf, relationOf } from "./peopl
 import { openUp } from "./pull-out"
 import { placeAmong, SIDES } from "./reveal"
 import { reviewKey } from "./review"
-import { navigate, type Place } from "./router"
+import { navigate, type Place, topicOf } from "./router"
 import { autoAdvance } from "./settings"
 import { shareQuestion } from "./sharing"
 import { asking } from "./signin"
@@ -82,7 +82,7 @@ interface Situation {
 /** Everything there is to do, or whatever fits what somebody has typed. The first one is what Enter does. */
 export function findCommands({ typed, place, onHand, people }: Situation): Group[] {
   const own = onHand ? [forQuestion(onHand, place)] : []
-  const others = [PLACES(), ...forList(place), SETTINGS()]
+  const others = [PLACES(place), ...forList(place), SETTINGS()]
   if (!typed) return [...own, ...others, { name: "Topics", commands: childrenOf(store.topics, null).map(goToTopic()) }]
 
   const fit = fitting(typed)
@@ -198,7 +198,7 @@ function forQuestion(id: string, place: Place): Group {
   }
 }
 
-function PLACES(): Group {
+function PLACES({ path }: Place): Group {
   const last = lastAnswered()
   return {
     name: "Go to",
@@ -247,7 +247,14 @@ function PLACES(): Group {
       ...(lastGiven()
         ? [{ id: "undo", name: "Undo your last answer", icon: drawn(RotateCcw), keys: ["⌫"], run: undo }]
         : []),
-      { ...ask(""), name: "Ask a question", also: "new write create", keys: ["C"] },
+      {
+        id: "ask",
+        name: "Propose a statement",
+        also: "ask a question new write create",
+        icon: drawn(SquarePen),
+        keys: ["C"],
+        run: go(askPath({ topic: topicOf(path) })),
+      },
     ],
   }
 }
@@ -330,8 +337,8 @@ const SETTINGS = (): Group => ({
 })
 
 const ask = (text: string): Command => ({
-  id: "ask",
-  name: text ? `Ask “${text}”` : "Ask a question",
+  id: "ask-text",
+  name: `Ask “${text}”`,
   icon: drawn(SquarePen),
   run: go(askPath({ text })),
 })

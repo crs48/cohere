@@ -451,6 +451,20 @@ test("topics lead to subtopics, breadcrumbs lead back", async ({ page }) => {
   await expect(page).toHaveURL("/")
 })
 
+test("a proposal from a subtopic goes straight to Cohere for review", async ({ page, bluesky }, testInfo) => {
+  await page.goto("/t/housing?sort=new&show=all")
+  const propose = page.getByRole("link", { name: "Propose a statement in Housing" })
+  await expect(propose).toBeInViewport()
+  await press(propose)
+  await expect(page).toHaveURL("/ask?topic=housing")
+  await expect(page.getByRole("combobox", { name: "Topic", exact: true })).toHaveValue("housing")
+  const text = `Every ${testInfo.project.name} apartment block should have a shared garden.`
+  await page.getByLabel("Your question").fill(text)
+  await press(page.getByRole("button", { name: "Send it in" }))
+  await expect(page.getByText("In review")).toBeVisible()
+  expect([...bluesky.posts.values()].some((post) => post.record.text.includes(text))).toBe(false)
+})
+
 test("going back takes you to where you were", async ({ page }) => {
   await page.goto("/")
   await rows(page).first().waitFor()
@@ -673,7 +687,11 @@ test("a page that is too old for the server gets the new version, but does not k
 })
 
 test("a broad topic puts its subtopics first and still needs a choice", async ({ page }) => {
-  await page.goto("/ask?topic=economy")
+  await page.goto("/t/economy")
+  const propose = page.getByRole("link", { name: "Propose a statement in Money and work" })
+  await expect(propose).toBeInViewport()
+  await press(propose)
+  await expect(page).toHaveURL("/ask?topic=economy")
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Propose a statement")
   await expect(page.getByText("Topics in Money and work come first.")).toBeVisible()
   const topic = page.getByRole("combobox", { name: "Topic", exact: true })
@@ -724,7 +742,7 @@ test("several that are turned down come back one by one", async ({ page, context
   await expect(rows(page).first()).toBeVisible()
   await context.setOffline(true)
   for (const text of texts) {
-    await page.getByRole("link", { name: "Ask a question" }).filter({ visible: true }).click()
+    await page.getByRole("link", { name: "Propose a statement", exact: true }).click()
     await page.getByLabel("Your question").fill(text)
     await page.getByLabel("Topic", { exact: true }).selectOption("culture")
     await page.getByRole("button", { name: "Send it in" }).click()
@@ -1096,6 +1114,22 @@ test("a link to a question shows it in a picture, and the app in the browser let
 
 test.describe("with a keyboard", () => {
   test.skip(({ isMobile }) => isMobile, "phones have none")
+
+  test("C and the command menu propose a statement in the same topic", async ({ page }) => {
+    await page.goto("/t/voting")
+    await rows(page).first().waitFor()
+    await page.keyboard.press("c")
+    await expect(page).toHaveURL("/ask?topic=voting")
+    await expect(page.getByLabel("Your question")).toBeFocused()
+    await page.keyboard.press("Escape")
+    await expect(page).toHaveURL("/t/voting")
+    await page.keyboard.press("ControlOrMeta+k")
+    await page.getByRole("combobox").fill("propose")
+    await expect(page.getByRole("option", { selected: true })).toContainText("Propose a statement")
+    await page.keyboard.press("Enter")
+    await expect(page).toHaveURL("/ask?topic=voting")
+    await expect(page.getByLabel("Your question")).toBeFocused()
+  })
 
   test("letters answer, J and K move", async ({ page }) => {
     await page.goto("/t/privacy")

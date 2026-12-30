@@ -12,7 +12,7 @@ import { toggle } from "./peek"
 import { openUp } from "./pull-out"
 import { remark } from "./remark"
 import { giveWay } from "./reveal"
-import { back, navigate } from "./router"
+import { back, navigate, topicOf } from "./router"
 import { sitting } from "./sitting"
 import { talkAbout } from "./talking"
 
@@ -59,7 +59,7 @@ export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string;
     keys: [
       { keys: [["⌘", "K"]], does: "Find anything" },
       { keys: [["/"]], does: "Search questions" },
-      { keys: [["C"]], does: "Ask a question" },
+      { keys: [["C"]], does: "Propose a statement" },
       { keys: [["G", "Q"]], does: "Questions" },
       { keys: [["G", "T"]], does: "Topics" },
       { keys: [["G", "B"]], does: "Proposals" },
@@ -217,10 +217,8 @@ function press(key: string, event: KeyboardEvent): boolean {
       if (search.open) search.open()
       else overlay.set("menu")
       return true
-    case "c": {
-      const { pathname } = location
-      return go(askPath({ topic: pathname.startsWith("/t/") ? pathname.slice(3) : null }))
-    }
+    case "c":
+      return go(askPath({ topic: topicOf(location.pathname) }))
     case "?":
       overlay.set(overlay.get() === "keys" ? null : "keys")
       return true

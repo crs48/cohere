@@ -49,10 +49,32 @@
   }
 }
 
-/* With large text and a pepper beside Search, let the two waves stand for the name on their own. */
+/* Leave room for the actions when they share a line with the name. */
 @media (width < 64rem) {
-  header:has(> [data-same="spicy"]) {
+  header {
     container: questions / inline-size;
+  }
+}
+@container questions (width < 28rem) {
+  [data-same="propose"] > svg,
+  header:has([data-same="signin"], [data-same="back"]) .action-detail {
+    display: none;
+  }
+  [data-same="propose"],
+  [data-same="signin"] {
+    margin-left: 0;
+    padding-inline: 0.625rem;
+  }
+}
+@container questions (width < 22rem) {
+  header:has([data-same="back"]) .wordmark {
+    display: none;
+  }
+}
+@container questions (width < 21rem) {
+  .action-detail,
+  header:has([data-same="signin"]) .wordmark {
+    display: none;
   }
 }
 @container questions (width < 18rem) {
@@ -68,8 +90,8 @@
     width: min(2.75rem, 18cqi);
     margin-left: -5cqi;
   }
-  [data-same="signin"] {
-    margin-left: 0;
+  [data-same="signin"],
+  [data-same="propose"] {
     padding-inline: 3cqi;
     font-size: min(0.875rem, 7cqi);
   }

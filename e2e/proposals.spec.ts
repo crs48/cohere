@@ -8,6 +8,26 @@ test.use({ visitor: true })
 const main = (page: Page) => page.getByRole("navigation", { name: "Main" })
 const posts = (page: Page) => page.getByRole("list", { name: "Proposals" })
 
+test("visitors can start a statement from the navigation before signing in", async ({ page }) => {
+  await page.goto("/")
+  const propose = page.getByRole("link", { name: "Propose a statement", exact: true })
+  await expect(propose).toBeInViewport()
+  await expect(propose).toContainText("Propose", { useInnerText: true })
+  await press(propose)
+  await expect(page).toHaveURL("/ask")
+  await expect(page.getByLabel("Your question")).toBeVisible()
+  await expect(page.getByRole("combobox", { name: "Topic", exact: true })).toHaveValue("")
+})
+
+test("when public proposals are off the proposals page still leads to the form", async ({ page }) => {
+  await page.route("**/api/writer", (route) => route.fulfill({ json: { enabled: false, connected: false } }))
+  await page.goto("/proposals")
+  await expect(page.getByText(/Public proposals aren’t connected/)).toBeVisible()
+  await press(page.locator("main > div").getByRole("link", { name: "Propose a statement" }))
+  await expect(page).toHaveURL("/ask")
+  await expect(page.getByLabel("Your question")).toBeVisible()
+})
+
 test("reading proposals and choosing a feed do not require a Bluesky account", async ({ page }) => {
   await page.goto("/")
   await press(main(page).getByRole("link", { name: "Proposals" }))

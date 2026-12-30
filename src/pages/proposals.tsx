@@ -5,6 +5,7 @@ import { SignedOut } from "@/components/signed-out"
 import { Tabs } from "@/components/tabs"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ConnectButton } from "@/components/writer"
+import { askPath } from "@/lib/asking"
 import { useWriter } from "@/lib/proposals"
 import { Link, usePlace } from "@/lib/router"
 import { useTitle } from "@/lib/title"
@@ -43,8 +44,8 @@ export function Proposals() {
             <p className="mt-3 mb-5 text-sm text-pretty text-muted-foreground">
               Public proposals aren’t connected to Bluesky yet. You can still send a statement directly to Cohere.
             </p>
-            <Link to="/ask" className={buttonVariants({ size: "main" })}>
-              Ask a question
+            <Link to={askPath()} className={buttonVariants({ size: "main" })}>
+              Propose a statement
             </Link>
           </div>
         </Column>
