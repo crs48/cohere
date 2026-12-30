@@ -9,7 +9,7 @@ import { getCookie } from "hono/cookie"
 import { HTTPException } from "hono/http-exception"
 import { secureHeaders } from "hono/secure-headers"
 import type { Background, BackgroundsResponse } from "../shared/background.ts"
-import type { CircleResponse, PeopleResponse, Profile } from "../shared/people.ts"
+import { type CircleResponse, GROUPS, ORDERS, type PeopleResponse, type Profile } from "../shared/people.ts"
 import { HOME_HEADER, type Me, PROTOCOL, PROTOCOL_HEADER, type SyncResponse, WHO_COOKIE } from "../shared/protocol.ts"
 import type { PostingAskReply, PostingState } from "../shared/talk.ts"
 import { createBackgrounds } from "./backgrounds.ts"
@@ -356,8 +356,27 @@ export function createApp(options: AppOptions) {
     forMe(async (c, me) => {
       work.charge(caller(c), EVERYTHING - 1)
       await refresher.refreshIfOld(me)
-      const people = await inTurn(me.id, () => readPeople(me))
-      return people ? c.json(people satisfies PeopleResponse) : slowDown(c, 2)
+      const who = GROUPS.find((group) => group === c.req.query("who"))
+      const order = ORDERS.find((sort) => sort === c.req.query("order")) ?? "alike"
+      const offset = toCursor(c.req.query("offset"))
+      const page = who && { who, order, offset }
+      const reply = await inTurn(me.id, async () => {
+        const result = await readPeople(me, page)
+        if (!page) return c.json(result)
+
+        // A missing follow cannot tell us whether two strangers have blocked each other.
+        const { blocked, unknown } = await blocks.among(
+          me.did,
+          result.people.map(({ did }) => did),
+        )
+        if (unknown.size) return c.json({ error: "unavailable" }, 503)
+        if (blocked.size) await part(sql, me.did, [...blocked])
+        const people = result.people.filter(({ did }) => !blocked.has(did))
+        // Parting removes them from the network, so the next page now starts a little earlier.
+        const next = result.next === null || who === "everyone" ? result.next : result.next - blocked.size
+        return c.json({ ...result, people, next } satisfies PeopleResponse)
+      })
+      return reply ?? slowDown(c, 2)
     }),
   )
   api.get(

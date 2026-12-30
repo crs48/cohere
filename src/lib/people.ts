@@ -20,26 +20,14 @@ export function relationOf({ following, follower }: Pick<Neighbor, "following" |
   return following ? "You follow them" : follower ? "Follows you" : ""
 }
 
-export const GROUPS = ["everyone", "following", "followers"] as const
-export type Group = (typeof GROUPS)[number]
-export const ORDERS = ["alike", "different"] as const
-export type Order = (typeof ORDERS)[number]
-
 export interface Matched extends Neighbor {
   /** Null as long as you have too little in common to say. */
   match: number | null
 }
 
-/** Those you can be compared with come first. For all the others, whoever is closest to that does. */
-export function arrangePeople(people: Neighbor[], group: Group, order: Order): Matched[] {
-  const way = order === "alike" ? -1 : 1
+/** The command menu lists your closest matches first. */
+export function arrangePeople(people: Neighbor[]): Matched[] {
   return people
-    .filter(({ following, follower }) => group === "everyone" || (group === "following" ? following : follower))
     .map((person) => ({ ...person, match: match(person.both, person.same) }))
-    .sort((a, b) => {
-      if (a.match === null || b.match === null)
-        return Number(a.match === null) - Number(b.match === null) || b.both - a.both || compareNames(a, b)
-      return way * (a.match - b.match) || b.both - a.both || compareNames(a, b)
-    })
+    .sort((a, b) => (b.match ?? -1) - (a.match ?? -1) || b.both - a.both || nameOf(a).localeCompare(nameOf(b)))
 }
-const compareNames = (a: Person, b: Person): number => nameOf(a).localeCompare(nameOf(b))

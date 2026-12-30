@@ -8,12 +8,14 @@ import { spicy } from "@/lib/settings"
 import { useSignal } from "@/lib/signal"
 import { lastHandle } from "@/lib/signin"
 import { loadAgain, undisturbed, updateNow } from "@/lib/updates"
+import type { Group, Order } from "../../shared/people.ts"
 import type { Me, Question } from "../../shared/protocol.ts"
 import { edition } from "../lib/texts.ts"
 import { Backgrounds, type Known } from "./backgrounds.ts"
 import { createBefore } from "./before.ts"
 import { type Around, CircleKeeper, type CircleSize } from "./circle.ts"
 import { type Conversation, Conversations } from "./conversations.ts"
+import { createDirectory } from "./directory.ts"
 import { Engine } from "./engine.ts"
 import { keptHere } from "./kept.ts"
 import { Local } from "./local.ts"
@@ -205,6 +207,22 @@ export function usePeople(freshMs = 0): Neighbors {
   }, [online, size])
   useRetry(around, () => void people.refresh(freshMs))
   return around
+}
+
+/** Keep each order separate so that a slow reply never replaces a different list. */
+const directories = new Map<string, ReturnType<typeof createDirectory>>()
+
+export function useDirectory(group: Group, order: Order) {
+  const key = `${group}/${order}`
+  if (!directories.has(key)) directories.set(key, createDirectory(engine, group, order))
+  const { list, load } = directories.get(key)!
+  const { online } = useConnection()
+  const size = useCircleSize()
+  const latest = useSignal(list)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new connection or a change in who is here can mean new rows
+  useEffect(() => void load(), [load, online, size])
+  useRetry(latest, () => void load())
+  return { ...latest, ready: size.ready, more: () => void load(true) }
 }
 
 /** Somebody's name, and what they have answered. */
