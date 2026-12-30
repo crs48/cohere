@@ -58,11 +58,13 @@ function Selection() {
   const [canAnnounce, setCanAnnounce] = useState(false)
   const [announce, setAnnounce] = useState(false)
   const [selected, setSelected] = useState<Proposal[]>([])
-  const [text, setText] = useState("")
+  const [draft, setDraft] = useState<string | null>(null)
   const [topicId, setTopic] = useState("")
   const [spicy, setSpicy] = useState(false)
   const [error, setError] = useState("")
   const [search, setSearch] = useState("")
+  // Until the reviewer writes something, the wording follows the first post that is still selected.
+  const text = draft ?? selected[0]?.body ?? ""
   const body = tidyBody(text)
   const invalid = checkBody(body)
   const { matches, duplicate } = reviewMatches(store.questions.values(), body, search)
@@ -124,7 +126,7 @@ function Selection() {
       const result = await integrate({ ...what, sources, announce: canAnnounce && announce })
       if ("problem" in result) return setError(problems[result.problem])
       remove(new Set(sources.map((s) => s.uri)))
-      setText("")
+      setDraft(null)
       setTopic("")
       setSearch("")
       setAnnounce(false)
@@ -146,7 +148,7 @@ function Selection() {
       setSelected(selected.filter((p) => p.uri !== post.uri))
     } else {
       if (!selected.length) {
-        setText(post.body)
+        setDraft(null)
         setSearch("")
         setTopic("")
         setAnnounce(false)
@@ -229,7 +231,7 @@ function Selection() {
           <Composer
             label="Final statement"
             text={text}
-            onText={setText}
+            onText={setDraft}
             topicId={leafTopic(topicId)}
             onTopic={setTopic}
             onEnter={(event) => event.preventDefault()}
