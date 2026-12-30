@@ -402,6 +402,7 @@ test("back from somebody's page, you are where you were among the people", async
   // They have no names, so nothing about them changes while you look.
   const crowd = Array.from({ length: 30 }, () => newAccount())
   follow(me, ...crowd)
+  await Promise.all(crowd.map(({ ready }) => ready))
   await arrive(me)
   await enter(context, me)
   await page.goto("/people?who=network")
