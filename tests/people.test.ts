@@ -461,10 +461,15 @@ test("nobody finds out who agrees with a sentence by answering it, and looking a
   // At first there is nothing but that one answer.
   await spy.say({ [asked]: 1 })
   assert.deepEqual((await numbers()).sort(), ["0 0 0", "1 0 0"])
-  // With enough of them, one more shows in the numbers, but not again and again.
+  // Trying every order leaves room to compare again after actually answering some questions.
+  for (let i = 0; i < 20; i++) await spy.directory(i % 2 ? "newest" : "answers")
   await spy.say(sayAll(others, 1))
   assert.deepEqual((await numbers()).sort(), ["0 11 11", "1 11 10"])
-  for (let i = 0; i < 20; i++) await spy.people()
+  // Changing the comparison over and over uses up that allowance.
+  for (const id of ids.slice(ENOUGH + 1, ENOUGH + 19)) {
+    await spy.say({ [id]: 1 })
+    await spy.people()
+  }
   await spy.say({ [asked]: null })
   assert.deepEqual((await numbers()).sort(), ["0 11 11", "1 11 10"], "they are from before")
   assert.deepEqual(
@@ -476,7 +481,10 @@ test("nobody finds out who agrees with a sentence by answering it, and looking a
   let now = 0
   const readPeople = createPeople(server.sql, () => now)
   const both = async () => (await readPeople(spy)).people.map((each) => each.both)
-  for (let i = 0; i < 20; i++) assert.deepEqual(await both(), [10, 10])
+  for (let i = 0; i < 20; i++) {
+    await spy.say({ [ids.at(-1)!]: i % 2 ? 1 : -1 })
+    assert.deepEqual(await both(), [10, 10])
+  }
   await spy.say({ [asked]: 1 })
   assert.deepEqual(await both(), [10, 10])
   now += 16 * 60_000

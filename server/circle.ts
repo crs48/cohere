@@ -95,11 +95,12 @@ export function createPeople(sql: Sql, now?: () => number) {
   async function comparisons(me: Somebody, offset: number): Promise<string> {
     const before = known.get(me.id)
     if (offset > 0 && before) return before
-    if (!looks.take(me.id) && before) return before
     const [row] = await sql<{ choices: string }[]>`
-      select coalesce(json_object_agg(question_id, choice), '{}')::text as choices
+      select coalesce(json_object_agg(question_id, choice order by question_id), '{}')::text as choices
       from votes where user_id = ${me.id}::bigint and choice <> 0`
     const choices = row!.choices
+    // Changing the order of the list costs nothing as long as the answers are the same.
+    if (before === choices || (!looks.take(me.id) && before)) return before
     known.delete(me.id)
     known.set(me.id, choices)
     if (known.size > MOST_READERS) known.delete(known.keys().next().value!)
