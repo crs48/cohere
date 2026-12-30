@@ -1,6 +1,7 @@
 import { type KeyboardEvent, type ReactNode, useId } from "react"
 import { TopicSelect } from "@/components/topic-select"
 import { bodyLength, MAX_BODY, tidyBody } from "../../shared/ask.ts"
+import type { Topic } from "../../shared/protocol.ts"
 
 /** Nobody has to think about how long a question may be until it is about to get too long. */
 const FEW = 40
@@ -11,6 +12,7 @@ export function Composer({
   text,
   onText,
   topicId,
+  area = null,
   onTopic,
   onEnter,
   problem,
@@ -24,6 +26,7 @@ export function Composer({
   text: string
   onText: (text: string) => void
   topicId: string
+  area?: Topic | null
   onTopic: (id: string) => void
   /** A question is one line, so this key never makes a second one. */
   onEnter: (event: KeyboardEvent) => void
@@ -58,6 +61,7 @@ export function Composer({
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-2.5 pt-1 pb-2.5">
           <div className="min-w-0 flex-[1_1_8rem]">
             <TopicSelect
+              area={area}
               aria-label="Topic"
               value={topicId}
               onChange={(event) => onTopic(event.target.value)}

@@ -496,7 +496,7 @@ export function createApp(options: AppOptions) {
     app.get("/", page(pages.home))
     app.get("/topics", page(pages.named("Topics")))
     app.get("/proposals", page(pages.named("Proposals")))
-    app.get("/ask", page(pages.named("Ask a question")))
+    app.get("/ask", page(pages.named("Propose a statement")))
     app.get("/you", page(pages.named("You")))
     app.get("/people", page(pages.named("People")))
     app.get("/privacy", page(pages.named("Privacy policy")))

@@ -672,6 +672,24 @@ test("a page that is too old for the server gets the new version, but does not k
   expect(pages).toBe(2)
 })
 
+test("a broad topic puts its subtopics first and still needs a choice", async ({ page }) => {
+  await page.goto("/ask?topic=economy")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Propose a statement")
+  await expect(page.getByText("Topics in Money and work come first.")).toBeVisible()
+  const topic = page.getByRole("combobox", { name: "Topic", exact: true })
+  await expect(topic).toHaveValue("")
+  await expect(topic.locator("optgroup").first()).toHaveAttribute("label", "Money and work")
+  await page.getByLabel("Your question").fill("Every apartment should have a balcony.")
+  await press(page.getByRole("button", { name: "Send it in" }))
+  await expect(topic).toHaveAttribute("aria-invalid", "true")
+  await expect(topic).toHaveAccessibleDescription("Pick a topic for it.")
+  await topic.selectOption("housing")
+  await page.reload()
+  await expect(topic).toHaveValue("housing")
+  await topic.selectOption("culture")
+  await expect(topic).toHaveValue("culture")
+})
+
 test("a question somebody asked before is pointed out", async ({ page }) => {
   await page.goto("/ask")
   await page.getByLabel("Your question").fill("strict ai rules hold a country back")

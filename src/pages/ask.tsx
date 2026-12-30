@@ -33,7 +33,7 @@ export function Ask() {
   const publicPost = query.get("proposal") === "1"
   const writer = useWriter()
   const canPost = writer.state && writer.state !== "failed" && writer.state.enabled
-  const title = publicPost ? "Propose a statement" : "Ask a question"
+  const title = "Propose a statement"
   useTitle(title)
   const [draft] = useState(() => savedDraft(key))
   const [text, setText] = useState(draft?.text ?? query.get("text") ?? "")
@@ -41,6 +41,8 @@ export function Ask() {
   useEffect(() => keepDraft({ place: key, text, topicId: wanted }), [key, text, wanted])
   // Looked up each time, because the topics can arrive after this page, and one can go while you write.
   const topicId = leafTopic(wanted)
+  const topic = store.topics.get(query.get("topic") ?? wanted)
+  const area = topic?.parentId === null ? topic : null
   const [tried, setTried] = useState(false)
   const [newId] = useState(newQuestionId)
   const id = useId()
@@ -91,6 +93,11 @@ export function Ask() {
               ) : (
                 "Write something people can agree or disagree with. Keep it short, fair and about one thing."
               )}
+              {!publicPost && area && (
+                <span className="block">
+                  Topics in <strong className="font-medium text-foreground">{area.name}</strong> come first.
+                </span>
+              )}
             </p>
             {publicPost ? (
               <Propose text={text} onText={setText} problem={explained} writer={writer} />
@@ -100,6 +107,7 @@ export function Ask() {
                 text={text}
                 onText={setText}
                 topicId={topicId}
+                area={area}
                 onTopic={setWanted}
                 onEnter={submit}
                 placeholder="Cities should have days without cars."

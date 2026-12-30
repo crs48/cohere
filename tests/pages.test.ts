@@ -59,6 +59,7 @@ test("while the app starts, the page says already where you are", async () => {
   assert.deepEqual(await waiting("/t/topic-a"), ["topic", "Topic A"])
   assert.deepEqual(await waiting(`/q/${id}`), ["question", "Is this wait-001 a question?"])
   assert.deepEqual(await waiting("/topics"), ["page", "Topics"])
+  assert.deepEqual(await waiting("/ask?topic=area"), ["page", "Propose a statement"])
   assert.deepEqual(await waiting("/shell"), ["list", "Questions"])
 })
 
