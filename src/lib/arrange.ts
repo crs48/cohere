@@ -325,3 +325,17 @@ export function similar(questions: Iterable<Question>, text: string, limit = 3):
     .slice(0, limit)
     .map(({ question }) => question)
 }
+
+/** A reviewer can look for a different wording without losing the exact match that prevents publication. */
+export function reviewMatches(questions: Iterable<Question>, body: string, search: string) {
+  if (!body && !search) return { matches: [], duplicate: false }
+  const all = [...questions]
+  const same = simplify(body)
+  const duplicate = all.find((q) => simplified(q) === same)
+  const words = wishesIn(search)
+  const found = words.length
+    ? all.filter((q) => words.every((word) => closest(word, wordsIn(q)) > 0)).slice(0, 6)
+    : similar(all, body)
+  const matches = duplicate ? [duplicate, ...found.filter((q) => q !== duplicate)] : found
+  return { matches, duplicate: !!duplicate }
+}

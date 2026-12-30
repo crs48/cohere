@@ -6,7 +6,7 @@ import { Out } from "@/components/out"
 import { leafTopic } from "@/components/topic-select"
 import { Button } from "@/components/ui/button"
 import { ago } from "@/lib/ago"
-import { similar, simplify } from "@/lib/arrange"
+import { reviewMatches } from "@/lib/arrange"
 import { explain } from "@/lib/asking"
 import { postOn } from "@/lib/bluesky"
 import { notify } from "@/lib/notice"
@@ -62,8 +62,7 @@ function Selection() {
   const [search, setSearch] = useState("")
   const body = tidyBody(text)
   const invalid = checkBody(body)
-  const close = selected.length ? similar(store.questions.values(), search.trim() || body) : []
-  const duplicate = close.some((q) => simplify(q.body) === simplify(body))
+  const { matches, duplicate } = reviewMatches(store.questions.values(), body, search)
   const count = plural(selected.length, "proposal")
 
   const load = async (before?: string) => {
@@ -258,8 +257,8 @@ function Selection() {
               placeholder="Find a statement"
             />
           </label>
-          {search && !close.length && <p className="mt-2">No matches.</p>}
-          {close.map((q) => (
+          {search.trim() && !matches.length && <p className="mt-2">No matches.</p>}
+          {matches.map((q) => (
             <div key={q.id} className="flex items-center justify-between gap-3 border-b py-2 last:border-none">
               <p className="min-w-0 wrap-anywhere">{q.body}</p>
               <Confirm

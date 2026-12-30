@@ -106,6 +106,28 @@ test("a question like one that is there already is joined with it", async ({ pag
   await expect.poll(() => tally(there)).toEqual([before[0]! + 1, before[1], before[2]])
 })
 
+test("a reviewer can find a duplicate without overwriting the question or publishing with Enter", async ({
+  page,
+}, info) => {
+  const text = `A ${info.project.name} computer should let its owner fix it.`
+  const existing = `Every ${info.project.name} laptop should be repairable with a screwdriver.`
+  const id = await somebody().ask(existing, "home-habits")
+  await somebody().suggest(text, "home-habits")
+  await open(page)
+  const form = card(page, text)
+  const target = form.getByRole("listitem").filter({ hasText: existing })
+  await expect(form).toBeVisible()
+  await expect(target).toHaveCount(0)
+  const search = form.getByRole("searchbox", { name: "Find a duplicate" })
+  await search.fill("screwdriver")
+  await search.press("Enter")
+  await expect(form.getByLabel("Question")).toHaveValue(text)
+  await target.getByRole("button", { name: "Same as this" }).click()
+  await confirm(page, "Join them")
+  await message(page, "Joined.").getByRole("button", { name: "See it" }).click()
+  await expect(page).toHaveURL(`/q/${id}`)
+})
+
 test("a question that is declined comes back to its writer", async ({ page, browser }, testInfo) => {
   const text = `${testInfo.project.name} is the best of them all, buy one today`
   await ask(page, text, "banks-debt")
