@@ -276,12 +276,12 @@ test.describe("with a finger", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("rent")
   })
 
-  test("you can send your question off while similar ones are shown below it", async ({ page }) => {
+  test("the Bluesky connection stays in view while similar statements are shown below", async ({ page }) => {
     await page.goto("/ask?topic=ai-safety")
     await page.getByLabel("Your statement").fill("Every powerful AI should have an off switch, always")
     await expect(page.getByRole("heading", { name: "Already here" })).toBeVisible()
     await still(page)
-    await expect(page.getByRole("button", { name: "Send for review" })).toBeInViewport({ ratio: 1 })
+    await expect(page.getByRole("button", { name: "Connect Bluesky" })).toBeInViewport({ ratio: 1 })
   })
 })
 

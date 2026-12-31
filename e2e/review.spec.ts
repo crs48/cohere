@@ -1,16 +1,25 @@
 import { expect, type Locator, type Page } from "@playwright/test"
-import { button, enter, idsOf, look, question, REVIEW_KEY, review, rows, somebody, tally, test } from "./helpers.ts"
+import {
+  button,
+  enter,
+  idsOf,
+  look,
+  pending,
+  question,
+  REVIEW_KEY,
+  review,
+  rows,
+  somebody,
+  tally,
+  test,
+} from "./helpers.ts"
 
-// What people ask waits for an owner. Each test keeps to a topic of its own here as well.
-
-/** Goes through the form, and stays on the page of the new question. */
-async function ask(page: Page, text: string, topic: string): Promise<string> {
-  await page.goto(`/ask?topic=${topic}`)
-  await expect(page.getByText("We review every proposal.")).toBeVisible()
-  await page.getByLabel("Your statement").fill(text)
-  await page.getByRole("button", { name: "Send for review" }).click()
+/** Open a statement its author had already sent for review. */
+async function waiting(page: Page, text: string, topic: string): Promise<string> {
+  const id = await pending(page, text, topic)
+  await page.goto(`/q/${id}`)
   await expect(page.getByText("In review")).toBeVisible()
-  return page.url().split("/q/")[1]!
+  return id
 }
 
 /** The owners' page, on a device that has never seen the key. */
@@ -37,7 +46,7 @@ test("a question waits until an owner has read it, and may get better words", as
   const { name } = testInfo.project
   const text = `a phone (${name}) has to last for ten years!!`
   const better = `A ${name} phone should last ten years.`
-  const id = await ask(page, text, "home-habits")
+  const id = await waiting(page, text, "home-habits")
   await expect(page.getByText("Only you can see this question for now.")).toBeVisible()
   await expect(page.getByRole("button", { name: "Share this question" })).toHaveCount(0)
   const mine = page.getByRole("article")
@@ -81,7 +90,7 @@ test("a question like one that is there already is joined with it", async ({ pag
   const there = "ai-governance-2"
   const text = `${testInfo.project.name}: strict AI rules will hold back a country`
   const before = await tally(there)
-  await ask(page, text, "ai-governance")
+  await waiting(page, text, "ai-governance")
   await button(page.getByRole("article"), "Agree").click()
 
   const owner = await browser.newPage()
@@ -108,7 +117,7 @@ test("a question like one that is there already is joined with it", async ({ pag
 
 test("a question that is declined comes back to its writer", async ({ page, browser }, testInfo) => {
   const text = `${testInfo.project.name} is the best of them all, buy one today`
-  await ask(page, text, "banks-debt")
+  await waiting(page, text, "banks-debt")
   const owner = await browser.newPage()
   await open(owner)
   await card(owner, text).getByRole("button", { name: "Decline" }).click()

@@ -22,6 +22,7 @@ import {
   look,
   middle,
   newAccount,
+  pending,
   press,
   question,
   reach,
@@ -96,11 +97,10 @@ async function say(who: SignedIn, opinions: Opinions): Promise<void> {
   await as<SyncResponse>(who, "push", { ...NOTHING, votes } satisfies PushRequest)
 }
 
-/** Lets somebody ask a question. It is approved at once. */
+/** Publish one of the author's earlier submissions. */
 async function ask(who: SignedIn, body: string, topicId: string): Promise<string> {
-  const id = `u_${crypto.randomUUID().replaceAll("-", "")}`
-  const questions = [{ id, topicId, body, createdAt: Date.now() }]
-  await as<SyncResponse>(who, "push", { ...NOTHING, questions } satisfies PushRequest)
+  await who.ready
+  const id = await pending(who, body, topicId)
   await review(id, { action: "publish", body, topicId })
   return id
 }
@@ -1212,10 +1212,9 @@ test("in a page that the browser translates, names and numbers still change", as
   ])
 
   // Nobody else sees a question of yours yet, but you can say what you think.
-  await page.goto("/ask?topic=dating")
   const which = `${testInfo.project.name} ${testInfo.repeatEachIndex}`
-  await page.getByLabel("Your statement").fill(`Would you go to dance number ${which} on your own?`)
-  await page.getByRole("button", { name: "Send for review" }).click()
+  const id = await pending(page, `Would you go to dance number ${which} on your own?`, "dating")
+  await page.goto(`/q/${id}`)
   await expect(main(page)).toContainText("You can answer it already.")
   await look(page)
   await press(button(article, "Agree"))

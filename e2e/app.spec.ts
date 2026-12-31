@@ -1,4 +1,5 @@
 import { expect, type Locator, type Route } from "@playwright/test"
+import { proposalText } from "../shared/proposals.ts"
 import {
   button,
   choose,
@@ -14,10 +15,10 @@ import {
   pull,
   question,
   reach,
-  review,
   row,
   rows,
   saved,
+  saveSubmissions,
   show,
   somebody,
   still,
@@ -462,7 +463,7 @@ test("the proposal link stays beside search on narrow phones", async ({ page }) 
   expect(Math.abs((await middle(propose)) - (await middle(search)))).toBeLessThan(2)
 })
 
-test("a proposal from a subtopic goes straight to Cohere for review", async ({ page, bluesky }, testInfo) => {
+test("a proposal from a subtopic previews the public post with its topic link", async ({ page, bluesky }, testInfo) => {
   await page.goto("/t/housing?sort=new&show=all")
   const global = page.getByRole("link", { name: "Propose a statement", exact: true })
   await expect(global).toHaveAttribute("href", "/ask?topic=housing")
@@ -473,8 +474,8 @@ test("a proposal from a subtopic goes straight to Cohere for review", async ({ p
   await expect(page.getByRole("combobox", { name: "Topic", exact: true })).toHaveValue("housing")
   const text = `Every ${testInfo.project.name} apartment block should have a shared garden.`
   await page.getByLabel("Your statement").fill(text)
-  await press(page.getByRole("button", { name: "Send for review" }))
-  await expect(page.getByText("In review")).toBeVisible()
+  await expect(page.getByText(proposalText(text, "housing"), { exact: true })).toBeVisible()
+  await expect(page.getByRole("button", { name: "Connect Bluesky" })).toBeVisible()
   expect([...bluesky.posts.values()].some((post) => post.record.text.includes(text))).toBe(false)
 })
 
@@ -499,7 +500,7 @@ test("going back takes you to where you were", async ({ page }) => {
   await expect.poll(async () => Math.abs((await middle(again)) - y)).toBeLessThan(1)
 })
 
-test("a search can become a proposal for a new statement", async ({ page, browser }, testInfo) => {
+test("a search can become a proposal for a new statement", async ({ page }, testInfo) => {
   // It looks everywhere, wherever you start.
   await page.goto("/t/ai-safety")
   await page.getByRole("button", { name: "Search" }).click()
@@ -518,19 +519,10 @@ test("a search can become a proposal for a new statement", async ({ page, browse
   await page.getByRole("link", { name: "Propose a new statement" }).click()
 
   await expect(page.getByLabel("Your statement")).toHaveValue(mine)
-  await page.getByRole("button", { name: "Send for review" }).click()
   await expect(page.getByText("Pick a topic for it.")).toBeVisible()
   await page.getByLabel("Topic", { exact: true }).selectOption({ label: "Getting around" })
-  await page.getByRole("button", { name: "Send for review" }).click()
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(mine)
-  await expect(page.getByText("In review")).toBeVisible()
-  await review(page.url().split("/q/")[1]!, { action: "publish", body: mine, topicId: "getting-around" })
-
-  const other = await browser.newPage()
-  await other.goto(page.url())
-  await expect(other.getByRole("heading", { level: 1 })).toHaveText(mine)
-  await expect(other).toHaveTitle(`${mine} · Cohere`)
-  await other.close()
+  await expect(page.getByText(proposalText(mine, "getting-around"), { exact: true })).toBeVisible()
+  await expect(page.getByRole("link", { name: "Open draft in Bluesky" })).toBeVisible()
 })
 
 test("a search is over when you go somewhere else, and there again when you come back", async ({ page, isMobile }) => {
@@ -715,7 +707,7 @@ test("a broad topic puts its subtopics first and still needs a choice", async ({
   await expect(topic).toHaveValue("")
   await expect(topic.locator("optgroup").first()).toHaveAttribute("label", "Money and work")
   await page.getByLabel("Your statement").fill("Every apartment should have a balcony.")
-  await press(page.getByRole("button", { name: "Send for review" }))
+  await expect(page.getByRole("link", { name: "Open draft in Bluesky" })).toHaveCount(0)
   await expect(topic).toHaveAttribute("aria-invalid", "true")
   await expect(topic).toHaveAccessibleDescription("Pick a topic for it.")
   await topic.selectOption("housing")
@@ -736,40 +728,24 @@ test("the form points out a statement that is already here", async ({ page }) =>
   await expect.poll(async () => (await tally("ai-governance-2"))[0]).toBeGreaterThan(0)
 })
 
-test("a question that is turned down comes back to its writer", async ({ page, context }, testInfo) => {
+test("an unsent private statement comes back as an unpublished draft", async ({ page, bluesky }, testInfo) => {
   const text = `Every ${testInfo.project.name} should come with a spare battery`
-  await page.goto("/ask?topic=culture")
-  await page.getByLabel("Your statement").fill(text)
-  await context.setOffline(true)
-  await page.getByRole("button", { name: "Send for review" }).click()
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(text)
-  await somebody().ask(text.toUpperCase(), "culture")
-  await context.setOffline(false)
+  const [id] = await saveSubmissions(page, [text])
+  await page.goto(`/q/${id}`)
   await expect(page.getByLabel("Your statement")).toHaveValue(text)
   await expect(page.getByLabel("Topic", { exact: true })).toHaveValue("culture")
-  await expect(page.getByRole("status").filter({ hasText: "This statement is already here." })).toBeVisible()
+  await expect(page.getByRole("status").filter({ hasText: "Your draft hasn’t been posted." })).toBeVisible()
+  expect([...bluesky.posts.values()].some((post) => post.record.text.includes(text))).toBe(false)
 })
 
-test("several that are turned down come back one by one", async ({ page, context }, testInfo) => {
+test("several unsent private statements come back one by one", async ({ page }, testInfo) => {
   const { name } = testInfo.project
   const texts = ["tram", "ferry"].map(
     (what) => `The ${name} ${what} should be free for everybody, at any time, all year`,
   )
-  await page.goto("/")
-  await expect(rows(page).first()).toBeVisible()
-  await context.setOffline(true)
-  for (const text of texts) {
-    await page.getByRole("link", { name: "Propose a statement", exact: true }).click()
-    await page.getByLabel("Your statement").fill(text)
-    await page.getByLabel("Topic", { exact: true }).selectOption("culture")
-    await page.getByRole("button", { name: "Send for review" }).click()
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(text)
-  }
-  await page.getByRole("link", { name: "Questions", exact: true }).filter({ visible: true }).click()
-  for (const text of texts) await somebody().ask(text.toUpperCase(), "culture")
-  await context.setOffline(false)
-
-  const message = page.getByRole("status").filter({ hasText: "This statement is already here." })
+  await saveSubmissions(page, texts)
+  await page.reload()
+  const message = page.getByRole("status").filter({ hasText: "Your draft hasn’t been posted." })
   await expect(message).toContainText(texts[0]!)
   const { x, width } = (await message.locator("div").filter({ hasText: texts[0]! }).boundingBox())!
   expect(x).toBeGreaterThanOrEqual(0)
@@ -849,17 +825,11 @@ test("only the part of the site that you are in is marked", async ({ page }) => 
   await expect(marked).toHaveCount(0)
 })
 
-test("new questions are announced, not pushed in under your finger", async ({ page, browser, isMobile }, testInfo) => {
+test("new questions are announced, not pushed in under your finger", async ({ page, isMobile }, testInfo) => {
   await page.goto("/t/housing")
   const before = await idsOf(rows(page))
-  const other = await browser.newPage()
-  await enter(other.context())
-  await other.goto("/ask?topic=housing")
   const text = `Every ${testInfo.project.name} street needs a bench or two`
-  await other.getByLabel("Your statement").fill(text)
-  await other.getByRole("button", { name: "Send for review" }).click()
-  await expect(other.getByText("In review")).toBeVisible()
-  await review(other.url().split("/q/")[1]!, { action: "publish", body: text, topicId: "housing" })
+  const id = await somebody().ask(text, "housing")
   // Where there is no room for a button beside the others, it is a dot on "New".
   const announcement = isMobile
     ? page.getByRole("navigation", { name: "Sort" }).getByRole("link", { name: /^New ?, \d+ new questions?$/ })
@@ -868,7 +838,9 @@ test("new questions are announced, not pushed in under your finger", async ({ pa
   expect(await idsOf(rows(page))).toEqual(before)
   await announcement.click()
   await expect(rows(page).first()).toContainText(text)
-  await other.close()
+  await page.goto(`/q/${id}`)
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(text)
+  await expect(page).toHaveTitle(`${text} · Cohere`)
 })
 
 test("how you compare, and deleting it all", async ({ page, context }) => {
