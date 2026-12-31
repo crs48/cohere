@@ -73,11 +73,12 @@ let passage: Passage | null = null
 let depth = 0
 /** Whoever goes back knows already what is there, and wants to go on with it. */
 let pace: Feel = "glide"
-/** How far down the last page was, in pixels. If the next one is shorter, the browser has moved it up by now. */
+/** How much of the last page’s scroll to keep when the same list takes a new shape. */
 export const lastDepth = (): number => depth
 
 leaving.tell = (from, to, shown) => {
-  depth = scrollY
+  // Leaving a search for the full list starts at the top. Back has its own saved position.
+  depth = from.query.has("q") && !to.query.has("q") ? 0 : scrollY
   for (const ghost of document.querySelectorAll(".ghost")) ghost.remove()
   if (shown) passage = null
   else if (from.path === to.path) {

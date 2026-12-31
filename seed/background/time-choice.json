@@ -1,0 +1,284 @@
+{
+  "time-choice-1": {
+    "about": "Imagine all of history laid out like a map. Your next birthday could be as real as your last one, even though you can’t get there from here in a hurry.",
+    "origin": "In 1905 Albert Einstein worked out how times measured by people moving past one another fit together.[2] If they can disagree on which distant events are happening at this instant, which instant is the real present?",
+    "agree": "No town has a better claim than any other to be here. If the same goes for moments, it makes sense to give tomorrow as much right to exist as yesterday.",
+    "disagree": "The past has left tracks everywhere. Tomorrow has left none. A world that keeps its history and adds to it as things happen makes better sense of that difference.",
+    "facts": "In special relativity, flashes at opposite ends of a train can be simultaneous for someone on the platform and happen at different times for a passenger.[2] That makes a single present for the whole universe hard to define.[3] Philosophers still disagree over what exists beyond the present.[3]",
+    "links": [
+      {
+        "kind": "video",
+        "title": "Does time exist? - Andrew Zimmerman Jones",
+        "url": "https://www.youtube.com/watch?v=R3tbVHlsKhs",
+        "from": "TED-Ed",
+        "date": "2018-10-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "Relativity of simultaneity",
+        "url": "https://en.wikipedia.org/wiki/Relativity_of_simultaneity",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Time",
+        "url": "https://plato.stanford.edu/entries/time/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+        "kind": "wiki",
+        "title": "Eternalism (philosophy of time)",
+        "url": "https://en.wikipedia.org/wiki/Eternalism_(philosophy_of_time)",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "time-choice-2": {
+    "about": "A clock measures the gap between one beat and the next. Does anything outside the listener turn the approaching beat into a present one and then a memory?",
+    "origin": "In 1890 psychologist William James helped spread the idea that what feels like the present covers a short stretch of time.[3] Think how much of a melody you can hear at once.",
+    "agree": "My memories keep growing on one side and my expectations reach out on the other. That could give me the feeling of moving through a series of moments that simply sit in order.",
+    "disagree": "Even to form a memory I have to go from seeing something to remembering it. It’s hard to explain away the passage of time with a process that needs it.",
+    "facts": "In a 2007 experiment people judged their own frightening fall to have lasted 36% longer than falls they watched.[1] They were no better at picking out fast changes on a display during the fall.[1] A stretch of time can feel longer without the person taking in more moments.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Does time really slow down during a frightening event?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18074019/",
+        "from": "PLOS ONE",
+        "date": "2007-12-12"
+      },
+      {
+        "kind": "video",
+        "title": "Does time exist? - Andrew Zimmerman Jones",
+        "url": "https://www.youtube.com/watch?v=R3tbVHlsKhs",
+        "from": "TED-Ed",
+        "date": "2018-10-23"
+      },
+      {
+        "kind": "read",
+        "title": "Temporal Consciousness",
+        "url": "https://plato.stanford.edu/entries/consciousness-temporal/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      }
+    ]
+  },
+  "time-choice-3": {
+    "about": "Imagine a beach with shells and no creatures left to name them. The shells would still be there. Would there also be a number they have in common with an equally large group of stars?",
+    "origin": "Philosophers call one answer mathematical Platonism after the ancient Greek thinker Plato.[3] In 1973 philosopher Paul Benacerraf put pressure on the idea by asking how we could know about objects outside space and time.[2]",
+    "agree": "We can choose a name for the next number we discover, but we can’t choose whether it has any factors besides itself and one. That part seems to be waiting for us.",
+    "disagree": "Shells can match up with stars one for one. Numbers are a clever way minds keep track of such matches. I don’t have to add anything else to that empty beach.",
+    "facts": "One argument from mathematician Gottlob Frege starts with the fact that true sentences in math appear to refer to things like numbers.[2] A difficulty is explaining how our calculations reliably track those things if we can never interact with them.[2] Both sides can use the same proofs.",
+    "links": [
+      {
+        "kind": "video",
+        "title": "Is math discovered or invented? - Jeff Dekofsky",
+        "url": "https://www.youtube.com/watch?v=X_xR5Kes4Rs",
+        "from": "TED-Ed",
+        "date": "2014-10-27"
+      },
+      {
+        "kind": "read",
+        "title": "Platonism in the Philosophy of Mathematics",
+        "url": "https://plato.stanford.edu/entries/platonism-mathematics/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+        "kind": "wiki",
+        "title": "Mathematical Platonism",
+        "url": "https://en.wikipedia.org/wiki/Mathematical_Platonism",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "time-choice-4": {
+    "about": "Rewind everything, including your memories and the exact state of your brain. You get no hint you’ve lived this morning before. Could you turn left this time where you once turned right?",
+    "origin": "In 1814 Pierre-Simon Laplace imagined an intelligence that could work out the whole future from the precise state of the universe.[1]",
+    "agree": "At a close call I sometimes have equally good reasons on both sides. The reasons give me options. It still feels up to me to settle which one to take.",
+    "disagree": "Keep my reasons, mood and every last hesitation the same and I’d expect the same turn. If a flicker of chance changed it, that wouldn’t give me more say.",
+    "facts": "In a 2019 experiment a familiar buildup of brain activity came before arbitrary choices but was missing when people chose which nonprofit should get money.[3] That makes it risky to draw conclusions about big decisions from idle ones.[3] Neither test repeated a choice under exactly the same conditions.",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Laplace’s demon",
+        "url": "https://en.wikipedia.org/wiki/Laplace's_demon",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Causal Determinism",
+        "url": "https://plato.stanford.edu/entries/determinism-causal/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+        "kind": "study",
+        "title": "Neural precursors of decisions that matter-an ERP study of deliberate and arbitrary choice",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31642807/",
+        "from": "eLife",
+        "date": "2019-10-23"
+      },
+      {
+        "kind": "video",
+        "title": "Determinism vs Free Will: Crash Course Philosophy #24",
+        "url": "https://www.youtube.com/watch?v=vCGtkDzELAI",
+        "from": "CrashCourse",
+        "date": "2016-08-15"
+      }
+    ]
+  },
+  "time-choice-5": {
+    "about": "Getting on a bus because you want to go home feels different from being forced aboard. Suppose everything that led you to want to go home had causes stretching back before your birth.",
+    "origin": "In 1969 philosopher Harry Frankfurt challenged the idea that holding someone responsible always requires that they could have done something else.[1]",
+    "agree": "I want my decisions to grow out of what I know and care about. That’s exactly what makes them mine. Being able to act on those reasons is the freedom I need.",
+    "disagree": "If everything that led me here was settled before I was born, even the reasons I call my own were settled for me. I want some part in deciding how the story goes.",
+    "facts": "A 2011 review found that people often thought a fixed chain of causes would rule out responsibility when asked in general terms.[3] Given a particular case of someone doing wrong, people were more likely to hold the person responsible anyway.[3] Responsibility is one part of what people mean by freedom.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Compatibilism",
+        "url": "https://plato.stanford.edu/entries/compatibilism/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+        "kind": "video",
+        "title": "Determinism vs Free Will: Crash Course Philosophy #24",
+        "url": "https://www.youtube.com/watch?v=vCGtkDzELAI",
+        "from": "CrashCourse",
+        "date": "2016-08-15"
+      },
+      {
+        "kind": "study",
+        "title": "Experimental philosophy and the problem of free will",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21415346/",
+        "from": "Science",
+        "date": "2011-03-18"
+      },
+      {
+        "kind": "read",
+        "title": "Arguments for Incompatibilism",
+        "url": "https://plato.stanford.edu/entries/incompatibilism-arguments/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      }
+    ]
+  },
+  "time-choice-6": {
+    "about": "You’d like to spend the afternoon practicing guitar. You also wish you wanted to practice as much as you want to play a game. Which wish is easier to do something about?",
+    "origin": "In 1971 philosopher Harry Frankfurt drew a distinction between wanting something and wanting a particular desire to be the one you act on.[2]",
+    "agree": "I can put the game away in a drawer and pick up the guitar right this minute. I can’t make myself look forward to practicing scales just by deciding to.",
+    "disagree": "I can learn to love a piece by listening to it every morning. Changing my tastes takes time, but it’s sometimes easier than finding a quiet room where I’m free to play.",
+    "facts": "In a study published in print in 2012, 205 adults carried beepers for a week and reported on their wishes.[1] Personal traits mattered more early on, for things like how strong the urge was.[1] The situation mattered more for resisting or acting on it.[1] That leaves room for choice at several points.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Everyday temptations: an experience sampling study of desire, conflict, and self-control",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22149456/",
+        "from": "Wilhelm Hofmann and others",
+        "date": "2011-12-12"
+      },
+      {
+        "kind": "wiki",
+        "title": "Higher-order volition",
+        "url": "https://en.wikipedia.org/wiki/Higher-order_volition",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Compatibilism",
+        "url": "https://plato.stanford.edu/entries/compatibilism/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      }
+    ]
+  },
+  "time-choice-7": {
+    "about": "Suppose you learned that the whole world, right down to your kitchen table, runs on a vast computer. Your friends are as conscious as you are. The ordinary rules still work.",
+    "origin": "In 2003 philosopher Nick Bostrom asked what would follow if future civilizations ran huge numbers of simulations of their ancestors.[2]",
+    "agree": "I’d want to know who built this place and whether it could be switched off. I’d give up some of my old plans to look for a way to reach whoever’s outside.",
+    "disagree": "My friends could still be lonely and a good meal would still be worth cooking. Learning what the table is made of wouldn’t change who I want to sit around it.",
+    "facts": "Bostrom’s argument leaves several ways out. Civilizations might die out before they get the technology, or have little interest in using it this way.[2] In his 2022 book Reality+, philosopher David Chalmers argues that even a simulated world could be real and worth living in.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Reality+",
+        "url": "https://consc.net/reality/",
+        "from": "David Chalmers",
+        "date": "2022-01-25"
+      },
+      {
+        "kind": "study",
+        "title": "Are You Living in a Computer Simulation?",
+        "url": "https://simulation-argument.com/simulation.pdf",
+        "from": "Nick Bostrom",
+        "date": "2003"
+      },
+      {
+        "kind": "video",
+        "title": "David Chalmers - Are We Living in a Simulation?",
+        "url": "https://www.youtube.com/watch?v=UCUeA2eZkto",
+        "from": "Closer To Truth",
+        "date": "2021-04-08"
+      },
+      {
+        "kind": "wiki",
+        "title": "Simulation hypothesis",
+        "url": "https://en.wikipedia.org/wiki/Simulation_hypothesis",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "time-choice-8": {
+    "about": "Imagine an envelope containing an exact account of the rest of your life. Opening it won’t let you prevent a single disappointment or bring a happy day any closer.",
+    "origin": "In Greek myth Cassandra could foretell events but couldn’t get people to believe her.[3] Psychologists drew on her story in a 2017 study of things people would prefer to leave unknown.[2]",
+    "agree": "I’d like to see how the loose ends fit together. Knowing that a hard stretch would end could be a comfort even if I had to live through every day of it.",
+    "disagree": "I’d start counting down to the last time I saw each friend. I’d lose the pleasure of a surprise and live through every loss twice.",
+    "facts": "In 2017 researchers reported on surveys of adults in Germany and Spain.[1] Across the questions about bad events, 85% to 90% preferred to stay in the dark.[1] Only on the sex of an unborn child did more people want to know than wanted to be surprised.[1] The surveys asked about individual events, well short of a whole life.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "No Spoilers! Most People Don’t Want to Know Their Future",
+        "url": "https://www.apa.org/news/press/releases/2017/02/know-future",
+        "from": "American Psychological Association",
+        "date": "2017-02-22"
+      },
+      {
+        "kind": "study",
+        "title": "Cassandra’s regret: The psychology of not wanting to know",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28221086/",
+        "from": "Psychological Review",
+        "date": "2017-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Cassandra",
+        "url": "https://en.wikipedia.org/wiki/Cassandra",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "time-choice-9": {
+    "about": "Suppose we could explain every star from an earlier cloud of gas and work back to the very beginning. Would there still be a question about why there’s a universe with those rules at all?",
+    "origin": "In his Monadology of 1714, philosopher Gottfried Wilhelm Leibniz argued that every fact has a reason for being so, even if we can’t find it.[2]",
+    "agree": "It would be strange to look for an explanation for every last grain of sand and give up as soon as we got to the whole beach. Our ignorance is a poor reason to stop asking.",
+    "disagree": "Whatever I offer as the reason is another thing I have to explain. If I’m going to let something exist without a reason, it might as well be the universe.",
+    "facts": "One proposed answer is that something exists by necessity, meaning it couldn’t possibly have been absent.[3] That depends on whether a completely empty world is even possible.[3] An empty patch of space would still leave us with space to explain.",
+    "links": [
+      {
+        "kind": "video",
+        "title": "Why does the universe exist? | Jim Holt | TED",
+        "url": "https://www.youtube.com/watch?v=zORUUqJd81M",
+        "from": "TED",
+        "date": "2014-09-02"
+      },
+      {
+        "kind": "read",
+        "title": "Principle of Sufficient Reason",
+        "url": "https://plato.stanford.edu/entries/sufficient-reason/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+        "kind": "read",
+        "title": "Nothingness",
+        "url": "https://plato.stanford.edu/entries/nothingness/",
+        "from": "Stanford Encyclopedia of Philosophy"
+      }
+    ]
+  }
+}

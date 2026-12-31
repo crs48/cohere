@@ -1,0 +1,337 @@
+{
+  "school-tests-1": {
+    "about": "A month set aside for test practice is a month a class might otherwise spend researching a question and showing what it learned.",
+    "origin": "Under the US Every Student Succeeds Act of 2015, states measure reading, math and science.[2] States choose how to assess students.[2]",
+    "agree": "A student missing the basics can struggle with every later project. Protected time gives the teacher a chance to close that gap.",
+    "disagree": "A good project puts reading and math to use. Replacing it with practice questions might cost children the reason to learn those skills.",
+    "facts": "A 2011 US review explained that a test samples only part of a subject.[1] Oakland high schools have used projects combining research and oral defense.[3] Neither source establishes how a particular class should spend that month.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "3 Tests as Performance Measures",
+        "url": "https://www.nationalacademies.org/read/12521/chapter/5",
+        "from": "National Research Council",
+        "date": "2011"
+      },
+      {
+        "kind": "law",
+        "title": "What is the Every Student Succeeds Act?",
+        "url": "https://www.ed.gov/laws-and-policy/laws-preschool-grade-12-education/esea/what-is-the-every-student-succeeds-act",
+        "from": "US Department of Education"
+      },
+      {
+        "kind": "study",
+        "title": "Using Performance Assessments to Support Student Learning in Oakland Unified School District",
+        "url": "https://learningpolicyinstitute.org/sites/default/files/product-files/CPAC_Performance_Assessments_Student_Learning_CS_OUSD_REPORT.pdf",
+        "from": "Learning Policy Institute",
+        "date": "2020-10"
+      },
+      {
+        "kind": "video",
+        "title": "The Power of Performance Assessments: Oakland Unified’s Graduate Capstone Project",
+        "url": "https://www.youtube.com/watch?v=V5ts4gZSux8",
+        "from": "Learning Policy Institute",
+        "date": "2017-10-26"
+      }
+    ]
+  },
+  "school-tests-2": {
+    "about": "A common set of questions lets schools compare groups on the same task. A teacher can also look at the work behind a low score.",
+    "origin": "The US built a common yardstick through the National Assessment of Educational Progress, alongside separate state tests.[1]",
+    "agree": "Without a shared test, a school might call a pupil successful while expecting less of them than the school across town.",
+    "disagree": "A child who struggles with the test language might know the subject well. Work collected over time can show what one sitting misses.",
+    "facts": "US state tests differ in content. The national assessment uses the same tests across participating states.[1] A federal teaching guide also describes using classroom work and multiple sources of information to decide what to teach.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Student Groups and Trend Reports - NAEP and State Assessments",
+        "url": "https://nces.ed.gov/nationsreportcard/state/state_differences.aspx",
+        "from": "National Center for Education Statistics"
+      },
+      {
+        "kind": "law",
+        "title": "What is the Every Student Succeeds Act?",
+        "url": "https://www.ed.gov/laws-and-policy/laws-preschool-grade-12-education/esea/what-is-the-every-student-succeeds-act",
+        "from": "US Department of Education"
+      },
+      {
+        "kind": "read",
+        "title": "Using Student Achievement Data to Support Instructional Decision Making",
+        "url": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/dddm_pg_092909.pdf",
+        "from": "Institute of Education Sciences",
+        "date": "2009"
+      },
+      {
+        "kind": "video",
+        "title": "NAEP 101",
+        "url": "https://www.youtube.com/watch?v=J6Zml8b_EKI",
+        "from": "National Assessment Governing Board",
+        "date": "2015-05-08"
+      }
+    ]
+  },
+  "school-tests-3": {
+    "about": "Students can practice the kind of task on an exam without seeing the actual questions. The issue is how much of a lesson to spend on that format.",
+    "origin": "A teacher writing for Edutopia in 2026 described giving ungraded practice in the format students would face on test day.[1]",
+    "agree": "An unfamiliar answer sheet should not sink a child who knows the material. Practice makes that advantage less dependent on tutoring.",
+    "disagree": "When every lesson looks like the exam, children may get good at recognizing a prompt and miss the idea behind it.",
+    "facts": "A US research review in 2011 described how gains on a familiar test can overstate gains across a subject.[2] The approach described in Edutopia aims to remove confusion about instructions.[1] These are different uses of practice.",
+    "links": [
+      {
+        "kind": "opinion",
+        "title": "The Philosophy Behind Allowing Retakes",
+        "url": "https://www.edutopia.org/article/retakes-standards-based-grading",
+        "from": "Edutopia",
+        "date": "2026-04-29"
+      },
+      {
+        "kind": "study",
+        "title": "3 Tests as Performance Measures",
+        "url": "https://www.nationalacademies.org/read/12521/chapter/5",
+        "from": "National Research Council",
+        "date": "2011"
+      },
+      {
+        "kind": "read",
+        "title": "Using Student Achievement Data to Support Instructional Decision Making",
+        "url": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/dddm_pg_092909.pdf",
+        "from": "Institute of Education Sciences",
+        "date": "2009"
+      }
+    ]
+  },
+  "school-tests-4": {
+    "about": "A school could reward progress from a class’s starting point instead of paying more to teachers whose students already score well.",
+    "origin": "A Nashville experiment offered middle school math teachers bonuses for gains in their students’ scores during the 2007 to 2009 school years.[1]",
+    "agree": "Big improvements deserve recognition, especially when a teacher helps a class catch up from a difficult starting point.",
+    "disagree": "The class a teacher gets and the help pupils receive outside school affect scores too. A raise should reflect more than that number.",
+    "facts": "The Nashville experiment found no overall gain from bonuses alone.[1] A benefit for fifth graders did not carry into sixth grade.[1] A 2020 review found a small average gain across 26 US studies of performance pay, with results varying by program.[4] A bonus for one year also differs from a permanent raise.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Teacher performance pay alone does not raise student test scores",
+        "url": "https://news.vanderbilt.edu/2010/09/21/teacher-performance-pay/",
+        "from": "Vanderbilt University",
+        "date": "2010-09-21"
+      },
+      {
+        "kind": "study",
+        "title": "Summary",
+        "url": "https://www.nationalacademies.org/read/12521/chapter/2",
+        "from": "National Research Council",
+        "date": "2011"
+      },
+      {
+        "kind": "law",
+        "title": "What is the Every Student Succeeds Act?",
+        "url": "https://www.ed.gov/laws-and-policy/laws-preschool-grade-12-education/esea/what-is-the-every-student-succeeds-act",
+        "from": "US Department of Education"
+      },
+      {
+        "kind": "study",
+        "title": "Teacher Merit Pay: A Meta-Analysis",
+        "url": "https://journals.sagepub.com/doi/10.3102/0002831220905580",
+        "from": "American Educational Research Journal",
+        "date": "2020-02-22"
+      }
+    ]
+  },
+  "school-tests-5": {
+    "about": "An exemption lets a family decline a scheduled test while their child continues to attend the school. Widespread exemptions can change whose results appear.",
+    "origin": "California law lets parents request an exemption in writing each year for some or all tests in its state assessment program.[1]",
+    "agree": "A parent may know the toll the test takes on a child. A school can use work from class to judge that child’s progress.",
+    "disagree": "If families with the most resources opt out, the results may give a distorted picture of the school everyone shares.",
+    "facts": "US law calls for states to test at least 95% of students in English and math.[3] In 2026 California explained how it adjusts school results when participation falls short.[3] A family can still request an exemption in writing.[1] The choice can affect how the whole school scores.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Statewide Testing",
+        "url": "https://csb-cde.ca.gov/resources/testing/index.aspx",
+        "from": "California School for the Blind"
+      },
+      {
+        "kind": "law",
+        "title": "What is the Every Student Succeeds Act?",
+        "url": "https://www.ed.gov/laws-and-policy/laws-preschool-grade-12-education/esea/what-is-the-every-student-succeeds-act",
+        "from": "US Department of Education"
+      },
+      {
+        "kind": "law",
+        "title": "ELA, Math, and Science Indicators Participation Rate Calculation for the Dashboard",
+        "url": "https://www.cde.ca.gov/TA/ac/cm/documents/elamathsciparticip26.pdf",
+        "from": "California Department of Education",
+        "date": "2026-08"
+      },
+      {
+        "kind": "video",
+        "title": "NAEP 101",
+        "url": "https://www.youtube.com/watch?v=J6Zml8b_EKI",
+        "from": "National Assessment Governing Board",
+        "date": "2015-05-08"
+      }
+    ]
+  },
+  "school-tests-6": {
+    "about": "A student might present a long project, show drafts and answer questions from a panel. A shared scoring guide can set expectations across projects.",
+    "origin": "Oakland Unified schools in California have used a graduation project that includes an oral defense, documented by the Learning Policy Institute in 2020.[1]",
+    "agree": "Showing a working design and answering unexpected questions can reveal understanding a written test never reaches.",
+    "disagree": "A polished presentation can hide how much help came from home. A supervised exam gives each student the same time and tools.",
+    "facts": "The Oakland study describes schools preparing students in different ways, including smaller practice projects.[1] Students and teachers reported benefits.[1] Their accounts cannot establish that replacing exams would improve results everywhere.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Using Performance Assessments to Support Student Learning in Oakland Unified School District",
+        "url": "https://learningpolicyinstitute.org/sites/default/files/product-files/CPAC_Performance_Assessments_Student_Learning_CS_OUSD_REPORT.pdf",
+        "from": "Learning Policy Institute",
+        "date": "2020-10"
+      },
+      {
+        "kind": "video",
+        "title": "The Power of Performance Assessments: Oakland Unified’s Graduate Capstone Project",
+        "url": "https://www.youtube.com/watch?v=V5ts4gZSux8",
+        "from": "Learning Policy Institute",
+        "date": "2017-10-26"
+      },
+      {
+        "kind": "study",
+        "title": "3 Tests as Performance Measures",
+        "url": "https://www.nationalacademies.org/read/12521/chapter/5",
+        "from": "National Research Council",
+        "date": "2011"
+      },
+      {
+        "kind": "opinion",
+        "title": "Celebrating Math With Demonstrations of Learning",
+        "url": "https://www.edutopia.org/article/bring-math-learning-life-videos/",
+        "from": "Edutopia",
+        "date": "2025-02-13"
+      }
+    ]
+  },
+  "school-tests-7": {
+    "about": "A retake policy can require fresh work between attempts. A school can also change the questions while testing the same skill.",
+    "origin": "A 2026 account of grading by skill describes a classroom where students review the material and show growth before trying again.[1]",
+    "agree": "The goal is to learn it. A child who finally understands fractions deserves the same credit as one who understood them last week.",
+    "disagree": "Unlimited attempts take teaching time and can favor students who have more chances to stay after school.",
+    "facts": "The Edutopia example includes targeted assignments or a conversation with the student before a retake.[1] A US teaching guide recommends using results to adjust instruction.[2] Neither sets an ideal number of attempts.",
+    "links": [
+      {
+        "kind": "opinion",
+        "title": "The Philosophy Behind Allowing Retakes",
+        "url": "https://www.edutopia.org/article/retakes-standards-based-grading",
+        "from": "Edutopia",
+        "date": "2026-04-29"
+      },
+      {
+        "kind": "read",
+        "title": "Using Student Achievement Data to Support Instructional Decision Making",
+        "url": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/dddm_pg_092909.pdf",
+        "from": "Institute of Education Sciences",
+        "date": "2009"
+      },
+      {
+        "kind": "study",
+        "title": "3 Tests as Performance Measures",
+        "url": "https://www.nationalacademies.org/read/12521/chapter/5",
+        "from": "National Research Council",
+        "date": "2011"
+      }
+    ]
+  },
+  "school-tests-8": {
+    "about": "A student may be able to explain each step to a teacher yet leave little on paper. The marking rule depends on which skill the task is measuring.",
+    "origin": "An American teacher described accepting short presentations or recorded videos as demonstrations of math learning in 2025.[1]",
+    "agree": "Listening lets a teacher ask why a step works. Clear reasoning deserves credit even when handwriting gets in the way.",
+    "disagree": "Writing out a solution makes it possible for someone else to check it later. That is a skill worth grading in its own right.",
+    "facts": "The teacher uses a scoring guide that covers both the math and how clearly students explain it.[1] New South Wales teaching guidance also asks students to put mathematical thinking into words.[3] Neither example settles whether an oral answer should replace written work.",
+    "links": [
+      {
+        "kind": "opinion",
+        "title": "Celebrating Math With Demonstrations of Learning",
+        "url": "https://www.edutopia.org/article/bring-math-learning-life-videos/",
+        "from": "Edutopia",
+        "date": "2025-02-13"
+      },
+      {
+        "kind": "read",
+        "title": "Procedural Fluency",
+        "url": "https://www.nctm.org/uploadedFiles/Standards_and_Positions/Position_Statements/PROCEDURAL_FLUENCY.pdf",
+        "from": "National Council of Teachers of Math",
+        "date": "2023-01"
+      },
+      {
+        "kind": "read",
+        "title": "Mathematics K–6: Effective teaching approaches",
+        "url": "https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/professional-learning-mathematics-k-12/mathematics-k-6-professional-learning-catalogue/mathematics-k-6-effective-teaching-approaches",
+        "from": "NSW Department of Education"
+      }
+    ]
+  },
+  "school-tests-9": {
+    "about": "Retrieving a familiar fact quickly and working through a problem you have never seen draw on different parts of mathematical skill.",
+    "origin": "In 2023 the US National Council of Teachers of Mathematics set out what it means to be fluent with procedures.[1]",
+    "agree": "Quick recall leaves more attention for the next step. In a shop or a workshop the time it takes to find an answer matters.",
+    "disagree": "A slow solver might spot a better method or notice a hidden assumption. A clock can reward the first idea that comes to mind.",
+    "facts": "The council includes efficiency, accuracy and flexibility in fluency.[1] Its example of addition shows how changing the numbers can make a calculation easier.[1] Time alone does not reveal which strategy a child used.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Procedural Fluency",
+        "url": "https://www.nctm.org/uploadedFiles/Standards_and_Positions/Position_Statements/PROCEDURAL_FLUENCY.pdf",
+        "from": "National Council of Teachers of Math",
+        "date": "2023-01"
+      },
+      {
+        "kind": "opinion",
+        "title": "Celebrating Math With Demonstrations of Learning",
+        "url": "https://www.edutopia.org/article/bring-math-learning-life-videos/",
+        "from": "Edutopia",
+        "date": "2025-02-13"
+      },
+      {
+        "kind": "study",
+        "title": "3 Tests as Performance Measures",
+        "url": "https://www.nationalacademies.org/read/12521/chapter/5",
+        "from": "National Research Council",
+        "date": "2011"
+      }
+    ]
+  },
+  "school-tests-10": {
+    "about": "A teacher can follow an unexpected question or bring the class back to the material likely to be tested. Students learn to make that choice too.",
+    "origin": "A 2011 US research review described how successive choices about content narrow the material that appears on a large exam.[1]",
+    "agree": "I got good at spotting which questions earned points. After a while I stopped following the ones that didn’t.",
+    "disagree": "A deadline gave me a reason to stay with a subject long enough to get interested. I could still follow other questions later.",
+    "facts": "Tests sample only some of the material schools hope students will learn.[1] Oakland’s graduation projects also ask students to conduct research and defend it aloud.[2] The form of assessment can leave different amounts of room for a student’s own questions.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "3 Tests as Performance Measures",
+        "url": "https://www.nationalacademies.org/read/12521/chapter/5",
+        "from": "National Research Council",
+        "date": "2011"
+      },
+      {
+        "kind": "study",
+        "title": "Using Performance Assessments to Support Student Learning in Oakland Unified School District",
+        "url": "https://learningpolicyinstitute.org/sites/default/files/product-files/CPAC_Performance_Assessments_Student_Learning_CS_OUSD_REPORT.pdf",
+        "from": "Learning Policy Institute",
+        "date": "2020-10"
+      },
+      {
+        "kind": "opinion",
+        "title": "The Philosophy Behind Allowing Retakes",
+        "url": "https://www.edutopia.org/article/retakes-standards-based-grading",
+        "from": "Edutopia",
+        "date": "2026-04-29"
+      },
+      {
+        "kind": "video",
+        "title": "The Power of Performance Assessments: Oakland Unified’s Graduate Capstone Project",
+        "url": "https://www.youtube.com/watch?v=V5ts4gZSux8",
+        "from": "Learning Policy Institute",
+        "date": "2017-10-26"
+      }
+    ]
+  }
+}

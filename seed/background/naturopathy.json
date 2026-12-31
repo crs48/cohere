@@ -1,0 +1,275 @@
+{
+  "naturopathy-1": {
+    "about": "A visit while you feel fine might mean talking through your meals, exercise and stress. Naturopaths may also suggest herbs or supplements.[2]",
+    "origin": "Naturopathy grew in part from European health practices popular in the 1800s.[2] A group of naturopathic colleges lists teaching people how to stay well as a principle of the profession.[3]",
+    "agree": "I’d have more attention to spare for changing my habits while I felt good. I’d welcome a long conversation about what might get in the way.",
+    "disagree": "I’d ask my regular doctor which checks are worth doing. Going looking for something to fix when I feel well could leave me worried and paying for things I don’t need.",
+    "facts": "A Canadian trial published in 2013 tested extra naturopathic care for postal workers at higher risk of heart disease.[1] After a year their estimated risk was lower than in the comparison group.[1] The trial measured a prediction, so it can’t tell us how many heart attacks the visits prevented.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Naturopathic medicine for the prevention of cardiovascular disease: a randomized clinical trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23630244/",
+        "from": "CMAJ",
+        "date": "2013-04-29"
+      },
+      {
+        "kind": "read",
+        "title": "Naturopathy",
+        "url": "https://www.nccih.nih.gov/health/naturopathy",
+        "from": "NCCIH",
+        "date": "2025-04"
+      },
+      {
+        "kind": "read",
+        "title": "The Six Principles of Naturopathic Medicine",
+        "url": "https://www.aanmc.org/6-principles/",
+        "from": "AANMC"
+      },
+      {
+        "kind": "wiki",
+        "title": "Naturopathy",
+        "url": "https://en.wikipedia.org/wiki/Naturopathy",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "naturopathy-2": {
+    "about": "A family doctor takes responsibility for all sorts of new problems, from an unexplained pain to a child’s fever. The job includes spotting what needs urgent care.",
+    "origin": "California began licensing naturopathic doctors in 2005.[2] A 2019 state guide includes serving as a primary care doctor among the roles open to them.[2]",
+    "agree": "I’d let practitioners who can show they meet the demands of the job take it on. A patient who enjoys talking with them about daily life might seek help sooner.",
+    "disagree": "A family doctor has to spot rare dangers among everyday complaints. I’d want everyone doing that job to complete the same supervised medical training in caring for whole families.",
+    "facts": "A 2025 US federal guide distinguishes licensed naturopathic doctors, who attend a four-year naturopathic college and pass exams, from traditional naturopaths with varying training.[1] A Canadian trial of preventive care kept patients in both groups under the care of family physicians.[3] It didn’t test replacing them.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Naturopathy",
+        "url": "https://www.nccih.nih.gov/health/naturopathy",
+        "from": "NCCIH",
+        "date": "2025-04"
+      },
+      {
+        "kind": "read",
+        "title": "A Consumer’s Guide to Naturopathic Medicine",
+        "url": "https://naturopathic.ca.gov/formspubs/brochure_guide.pdf",
+        "from": "Naturopathic Medicine Committee",
+        "date": "2019-07"
+      },
+      {
+        "kind": "study",
+        "title": "Naturopathic medicine for the prevention of cardiovascular disease: a randomized clinical trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23630244/",
+        "from": "CMAJ",
+        "date": "2013-04-29"
+      },
+      {
+        "kind": "wiki",
+        "title": "Naturopathy",
+        "url": "https://en.wikipedia.org/wiki/Naturopathy",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "naturopathy-3": {
+    "about": "Writing a prescription involves choosing a drug, checking whether it fits with other medicines and knowing when to change course. Training could cover a short list of drugs or the full range a doctor uses.",
+    "origin": "California’s 2019 guide described a route for qualified naturopathic doctors to prescribe certain drugs under a physician’s supervision.[2] Oregon’s board allows a broad list of medicines with specific exceptions.[1]",
+    "agree": "The hard part may be recognizing that the patient needs a different diagnosis altogether. A course on how a drug works can’t replace years of seeing sick people under supervision.",
+    "disagree": "Someone who will prescribe a limited range of medicines could learn and demonstrate those skills directly. I’d set training and supervision requirements to match the drugs and conditions involved.",
+    "facts": "California lets licensed naturopathic doctors prescribe hormones without a physician’s supervision.[3] A US federal guide describes four years of naturopathic school and national board exams.[4] That tells us what training is required, but it can’t tell us how often a prescriber misses a dangerous combination of drugs.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Prescribing Authority, Licensure Requirements and Formulary Compendium",
+        "url": "https://www.oregon.gov/obnm/pages/pdmp-and-dea.aspx",
+        "from": "Oregon Board of Naturopathic Medicine"
+      },
+      {
+        "kind": "read",
+        "title": "A Consumer’s Guide to Naturopathic Medicine",
+        "url": "https://naturopathic.ca.gov/formspubs/brochure_guide.pdf",
+        "from": "Naturopathic Medicine Committee",
+        "date": "2019-07"
+      },
+      {
+        "kind": "law",
+        "title": "Independent Prescribing of Hormones by Licensed Naturopathic Doctors (NDs)",
+        "url": "https://www.naturopathic.ca.gov/licensees/notice_hormone.shtml",
+        "from": "CA Board of Naturopathic Medicine"
+      },
+      {
+        "kind": "read",
+        "title": "Naturopathy",
+        "url": "https://www.nccih.nih.gov/health/naturopathy",
+        "from": "NCCIH",
+        "date": "2025-04"
+      }
+    ]
+  },
+  "naturopathy-4": {
+    "about": "Imagine getting a list of supplements at the end of a visit and finding them for sale at the front desk. It matters whether the office makes money on each bottle.",
+    "origin": "Ontario’s regulator for naturopaths approved a rule on conflicts of interest in 2012 and amended it in 2019.[1] It addresses recommendations that could bring the practitioner or a relative a financial benefit.[1]",
+    "agree": "I might feel awkward walking out empty-handed. Even if the advice is good, I’d always wonder whether I would have heard the same thing if the office earned nothing.",
+    "disagree": "If I can see the price, the evidence and what the office earns, I can still make my own choice. It’s handy to take home the exact product we discussed.",
+    "facts": "The American Medical Association advises doctors to disclose their financial interest and explain where patients can buy equivalent goods.[2] It also recommends limiting sales to immediate needs and points out that selling at cost can reduce the conflict.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Conflict of Interest",
+        "url": "https://www.collegeofnaturopaths.on.ca/wp-content/uploads/2020/11/Standard-Conflict-of-Interest.pdf",
+        "from": "College of Naturopaths of Ontario",
+        "date": "2019-03-06"
+      },
+      {
+        "kind": "read",
+        "title": "Sale of Health-Related Products",
+        "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/sale-health-related-products",
+        "from": "American Medical Association"
+      },
+      {
+        "kind": "read",
+        "title": "Dietary Supplements: What You Need to Know",
+        "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/",
+        "from": "NIH Office of Dietary Supplements",
+        "date": "2023-01-04"
+      },
+      {
+        "kind": "video",
+        "title": "Dietary Supplements Video – Brigham and Women’s Hospital",
+        "url": "https://www.youtube.com/watch?v=tWZnNsl6n0s",
+        "from": "Brigham And Women’s Hospital",
+        "date": "2017-06-01"
+      }
+    ]
+  },
+  "naturopathy-5": {
+    "about": "A kitchen visit could start with a puzzle like how to put supper together from a bag of rice, a can of beans and whatever’s left before payday.",
+    "origin": "Advice on eating is part of naturopathic practice.[2] A similar idea has been tried by registered dietitians, who took nutrition visits into people’s homes in a program that ran in 2019.[1]",
+    "agree": "A visitor would see the foods my family actually gets through and the expensive purchases sitting untouched. I’d pay for a few ideas we could use tonight.",
+    "disagree": "I know what’s in the cupboard. I could bring a shopping list to a dietitian and spend the money I saved on a few ingredients to try out the advice.",
+    "facts": "A 2021 study of home visits by dietitians covered 1,007 people.[1] Vegetable intake went up a little, but intake of fruit and whole grains fell.[1] The study didn’t compare home and office visits or test the advice of naturopaths.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Beyond the clinical walls: registered dietitian nutritionists providing medical nutrition therapy in the home setting",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601946/",
+        "from": "Nutrition Research and Practice",
+        "date": "2021-07-01"
+      },
+      {
+        "kind": "read",
+        "title": "Naturopathy",
+        "url": "https://www.nccih.nih.gov/health/naturopathy",
+        "from": "NCCIH",
+        "date": "2025-04"
+      },
+      {
+        "kind": "read",
+        "title": "Dietary Supplements: What You Need to Know",
+        "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/",
+        "from": "NIH Office of Dietary Supplements",
+        "date": "2023-01-04"
+      }
+    ]
+  },
+  "naturopathy-6": {
+    "about": "Trouble sleeping might explain both a headache and a short temper. It’s also possible to have a headache for one reason and feel irritable for another.",
+    "origin": "Naturopathic colleges teach practitioners to look for underlying causes.[3] A medical saying known as Hickam’s dictum reminds doctors that several illnesses can turn up in the same person.[2]",
+    "agree": "Once someone has a neat story, every new symptom can start to look like confirmation. I’d want to know what would make them reconsider.",
+    "disagree": "A shared cause is worth looking for. Treating each complaint on its own could leave me with a handful of remedies and the original problem still there.",
+    "facts": "In 2024 researchers reviewed 83 published cases chosen to illustrate multiple diagnoses.[1] Many involved conditions linked to each other, a known illness or a chance finding.[1] Only three had unrelated diseases both contributing to the immediate problem.[1] Selected cases can’t tell us how common that is.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Hickam’s Dictum: An Analysis of Multiple Diagnoses",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39467949/",
+        "from": "Journal of General Internal Medicine",
+        "date": "2024-10-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Hickam’s dictum",
+        "url": "https://en.wikipedia.org/wiki/Hickam's_dictum",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "The Six Principles of Naturopathic Medicine",
+        "url": "https://www.aanmc.org/6-principles/",
+        "from": "AANMC"
+      }
+    ]
+  },
+  "naturopathy-7": {
+    "about": "With a fixed budget you could buy time to talk through sleep, food and exercise, or take home a supply of vitamins or herbs. A specific shortage of a nutrient would change the choice.",
+    "origin": "In 2003 researchers in Ontario compared visits to naturopaths and family doctors.[1] The naturopaths spent more time with patients and were also more likely to suggest products to take.[1]",
+    "agree": "I could come away with a plan I understood and use it for years. Talking it over might even help me decide which bottles to stop buying.",
+    "disagree": "If I already know what’s missing from my diet and how to replace it, I’d sooner pay for what I need. A long conversation has no special value to me by itself.",
+    "facts": "The small Ontario study found that visits averaged 54 minutes with naturopaths and 16.5 with family doctors.[1] Patients rated the attention to their needs similarly.[1] In 2022 a US panel found too little evidence to judge whether multivitamins help prevent heart disease or cancer in most adults.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Visiting family physicians and naturopathic practitioners. Comparing patient-practitioner interactions",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/14649987/",
+        "from": "Canadian Family Physician",
+        "date": "2003-11"
+      },
+      {
+        "kind": "read",
+        "title": "Vitamin, Mineral, and Multivitamin Supplementation to Prevent Cardiovascular Disease and Cancer: Preventive Medication",
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/vitamin-supplementation-to-prevent-cvd-and-cancer-preventive-medication",
+        "from": "US Preventive Services Task Force",
+        "date": "2022-06-21"
+      },
+      {
+        "kind": "read",
+        "title": "Dietary Supplements: What You Need to Know",
+        "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/",
+        "from": "NIH Office of Dietary Supplements",
+        "date": "2023-01-04"
+      },
+      {
+        "kind": "video",
+        "title": "Should I Take Supplements to Reduce Cancer Risk?",
+        "url": "https://www.youtube.com/watch?v=LM3jGoa-YAY",
+        "from": "Dana-Farber Cancer Institute",
+        "date": "2025-03-05"
+      }
+    ]
+  },
+  "naturopathy-8": {
+    "about": "A referral can mean asking a doctor to check a worrying symptom, arrange a test or take over treatment. What counts as being quick enough depends on what’s wrong.",
+    "origin": "Ontario’s regulator for naturopaths issued guidance on referrals in 2016.[1] A group of naturopathic colleges also puts sending people for help beyond a practitioner’s skills among its basic principles.[3]",
+    "agree": "I’m trusting someone to notice when their own tools aren’t enough. Being willing to hand over a paying patient tells me a lot about whose interests come first.",
+    "disagree": "A quick referral can leave me starting from scratch with someone else. I care more about whether the practitioner explains the concern and makes sure the next person has the information.",
+    "facts": "In Ontario, reasons a naturopath must refer include a condition outside the profession’s scope and a patient asking for a referral.[1] In interviews at clinics in Australia published in 2014, practitioners described trust and knowing each other’s expertise as factors in who got referred.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Referrals and Consultations",
+        "url": "https://www.collegeofnaturopaths.on.ca/wp-content/uploads/2020/11/Guideline-Referrals-and-Consultations.pdf",
+        "from": "College of Naturopaths of Ontario",
+        "date": "2016-04-27"
+      },
+      {
+        "kind": "study",
+        "title": "Investigation into factors influencing roles, relationships, and referrals in integrative medicine",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24437357/",
+        "from": "Bimbi Gray and Paul Orrock",
+        "date": "2014-01-17"
+      },
+      {
+        "kind": "read",
+        "title": "The Six Principles of Naturopathic Medicine",
+        "url": "https://www.aanmc.org/6-principles/",
+        "from": "AANMC"
+      },
+      {
+        "kind": "read",
+        "title": "Naturopathy",
+        "url": "https://www.nccih.nih.gov/health/naturopathy",
+        "from": "NCCIH",
+        "date": "2025-04"
+      }
+    ]
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "chinese-medicine-1": {
+    "about": "A primary care team is where you turn first with a health problem. Someone trained in Chinese medicine could join the discussion about your care even when you were there for an ordinary checkup.",
+    "origin": "Hong Kong has subsidized visits to district clinics for Chinese medicine since 2020.[2] In 2026 its Hospital Authority described the clinics as part of a network for primary care.[2]",
+    "agree": "If I’m already taking herbs, I’d like my doctor and the practitioner to talk to each other. I don’t want to carry messages between them and hope I got the names right.",
+    "disagree": "Having a seat on the team gives someone a say in a wide range of decisions. I’d prefer a referral when there’s good evidence for a specific treatment.",
+    "facts": "A 2019 US research summary found some evidence that acupuncture and tai chi can help with pain.[1] Results for Chinese herbal products were mixed, and some products contained drugs or heavy metals that weren’t on the label.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Traditional Chinese Medicine: What You Need To Know",
+        "url": "https://www.nccih.nih.gov/health/traditional-chinese-medicine-what-you-need-to-know/",
+        "from": "NCCIH",
+        "date": "2019-04"
+      },
+      {
+        "kind": "news",
+        "title": "Hospital Authority standardises Chinese Medicine Clinics naming by district to better serve public",
+        "url": "https://www.info.gov.hk/gia/general/202606/26/P2026062500515p.htm",
+        "from": "Hong Kong Hospital Authority",
+        "date": "2026-06-26"
+      },
+      {
+        "kind": "wiki",
+        "title": "Traditional Chinese medicine",
+        "url": "https://en.wikipedia.org/wiki/Traditional_Chinese_medicine",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Mayo Clinic Minute: Integrative medicine and pain",
+        "url": "https://www.youtube.com/watch?v=Jkj25C-swp4",
+        "from": "Mayo Clinic",
+        "date": "2017-10-13"
+      }
+    ]
+  },
+  "chinese-medicine-2": {
+    "about": "Acupuncture involves putting very fine needles through the skin.[1] Someone could ask whether it eases their pain and leave open how any relief comes about.",
+    "origin": "In a traditional Chinese account of the body, qi moves along channels called meridians.[2] Acupuncture has been practiced in some form for at least 2,500 years.[1]",
+    "agree": "If good trials tell me I have a fair chance of relief, that’s enough for me to consider it. I can be curious about the needles and skeptical about the explanation.",
+    "disagree": "I want to know how a practitioner decides where to put the needles. If the reason makes no sense to me I’d find it hard to relax or judge the advice I get.",
+    "facts": "Researchers haven’t found evidence for channels carrying qi.[2] In a 2018 review, acupuncture relieved back or neck pain more than a simulated treatment.[1] The difference was bigger against no treatment.[1] Effects on nerves and the experience of treatment may both play a part.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Acupuncture: Effectiveness and Safety",
+        "url": "https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety",
+        "from": "NCCIH",
+        "date": "2022-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Traditional Chinese medicine",
+        "url": "https://en.wikipedia.org/wiki/Traditional_Chinese_medicine",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Acupuncture",
+        "url": "https://en.wikipedia.org/wiki/Acupuncture",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Mayo Clinic Minute: Acupuncture and Athletic Performance",
+        "url": "https://www.youtube.com/watch?v=dz2AqkupfPc",
+        "from": "Mayo Clinic",
+        "date": "2016-08-17"
+      }
+    ]
+  },
+  "chinese-medicine-3": {
+    "about": "As well as counting beats, a practitioner might feel for qualities in your pulse and take them as clues to what’s out of balance.[1][4] That reading could influence which foods they suggest.",
+    "origin": "One school of pulse reading from the Shanghai region appears in Chinese texts from the 1400s.[2] China also has a long tradition of choosing foods for their supposed effects on illness.[3]",
+    "agree": "If the suggestion is as simple as trying a different breakfast, I’m curious enough to give it a go. I could see how it sits with me and decide for myself.",
+    "disagree": "Even a reading that sounds very precise gives me little reason to drop a favorite food. I’d want evidence that people with a pulse like mine fare better on the suggested diet.",
+    "facts": "A 2009 review of East Asian medicine found that agreement between people reading pulses ranged from low to very good.[1] Even perfect agreement wouldn’t show that a pulse reading can pick a better diet.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "A review of the reliability of traditional East Asian medicine diagnoses",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19388857/",
+        "from": "Kylie O’Brien and Stephen Birch",
+        "date": "2009-04"
+      },
+      {
+        "kind": "read",
+        "title": "Contemporary Chinese pulse diagnosis: a modern interpretation of an ancient and traditional method",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24139459/",
+        "from": "Karen Bilton and colleagues",
+        "date": "2013-04-24"
+      },
+      {
+        "kind": "wiki",
+        "title": "Chinese food therapy",
+        "url": "https://en.wikipedia.org/wiki/Chinese_food_therapy",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Traditional Chinese medicine",
+        "url": "https://en.wikipedia.org/wiki/Traditional_Chinese_medicine",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "chinese-medicine-4": {
+    "about": "Think of activity and rest. Each can make the other possible, and how much of either suits you might change over the course of a day.",
+    "origin": "Yin and yang come from ancient Chinese philosophy.[1] The words once described the shady and sunny sides of a hill.[1] By about 200 CE a Chinese medical text linked the idea to treatment with drugs.[2]",
+    "agree": "When I feel worn out I tend to ask what else I could do. Thinking in pairs reminds me to ask what I could do less of as well.",
+    "disagree": "Almost anything can sound like too much of one thing or too little of another. I’d rather name what hurts and look for a cause I can check.",
+    "facts": "Chinese medicine classes feelings of cold and heat as signs of yin and yang respectively.[2] Science hasn’t established this model of the body as a way to diagnose illness.[2] Evidence for individual practices such as tai chi is a separate matter.[3]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Yin and yang",
+        "url": "https://en.wikipedia.org/wiki/Yin_and_yang",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "wiki",
+        "title": "Traditional Chinese medicine",
+        "url": "https://en.wikipedia.org/wiki/Traditional_Chinese_medicine",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Traditional Chinese Medicine: What You Need To Know",
+        "url": "https://www.nccih.nih.gov/health/traditional-chinese-medicine-what-you-need-to-know/",
+        "from": "NCCIH",
+        "date": "2019-04"
+      }
+    ]
+  },
+  "chinese-medicine-5": {
+    "about": "A medical record could keep a word like qi and explain what it means in Chinese medicine, or replace it with the nearest familiar term. A reader might take the replacement quite literally.",
+    "origin": "In 2021 researchers described the choices facing translators as different organizations issued standards for Chinese medical terms.[3] The World Health Organization published its own guide in 2022.[1]",
+    "agree": "If a word covers several experiences at once, forcing it into a single box can erase the connection the patient was trying to describe. I’d keep the original word alongside an explanation.",
+    "disagree": "A shared vocabulary lets the next doctor see exactly what was observed. Trying to translate an idea can bring out where people disagree about what it means.",
+    "facts": "The World Health Organization allows a traditional diagnosis to be recorded alongside another diagnosis in its international system for classifying illness.[2] It says that giving a term a code carries no judgment about whether the treatment works.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "WHO international standard terminologies on traditional Chinese medicine",
+        "url": "https://www.who.int/publications/i/item/9789240042322",
+        "from": "World Health Organization",
+        "date": "2022-03-03"
+      },
+      {
+        "kind": "read",
+        "title": "Traditional medicine",
+        "url": "https://www.who.int/standards/classifications/frequently-asked-questions/traditional-medicine",
+        "from": "World Health Organization"
+      },
+      {
+        "kind": "study",
+        "title": "Key factors influencing the TCM nomenclature in international standards",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33636350/",
+        "from": "Pharmacological Research",
+        "date": "2021-02-23"
+      },
+      {
+        "kind": "wiki",
+        "title": "Traditional Chinese medicine",
+        "url": "https://en.wikipedia.org/wiki/Traditional_Chinese_medicine",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "chinese-medicine-6": {
+    "about": "A hospital could have someone trained in acupuncture available for patients who want an extra option for pain. The choice might come up after surgery or on a trip to the emergency room.",
+    "origin": "In a trial published in 2017, emergency departments at four Melbourne hospitals offered acupuncture, pain medicine or both to people with back pain, migraine or a sprained ankle.[1]",
+    "agree": "After an operation I’d welcome a way to get through the first day with less pain medicine. In a hospital the people looking after me could see how I was doing and step in if needed.",
+    "disagree": "On a busy ward I’d put the money toward staff who can check on everyone’s pain more often. A patient in distress needs reliable relief quickly.",
+    "facts": "In Melbourne, only 15.6% of patients met the trial’s goal for pain relief after an hour, with no clear difference between groups.[1] After surgery the picture looked better. A 2016 review found less pain and less use of opioid drugs a day after surgery with acupuncture or related techniques.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Acupuncture for analgesia in the emergency department: a multicentre, randomised, equivalence and non-inferiority trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28918732/",
+        "from": "Medical Journal of Australia",
+        "date": "2017-06-19"
+      },
+      {
+        "kind": "read",
+        "title": "Acupuncture: Effectiveness and Safety",
+        "url": "https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety",
+        "from": "NCCIH",
+        "date": "2022-10"
+      },
+      {
+        "kind": "video",
+        "title": "Mayo Clinic Minute: Integrative medicine and pain",
+        "url": "https://www.youtube.com/watch?v=Jkj25C-swp4",
+        "from": "Mayo Clinic",
+        "date": "2017-10-13"
+      },
+      {
+        "kind": "wiki",
+        "title": "Acupuncture",
+        "url": "https://en.wikipedia.org/wiki/Acupuncture",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "chinese-medicine-7": {
+    "about": "In a community acupuncture clinic several people can sit in the same room while each gets their own treatment.[1] Sharing the space could change how easy it feels to speak up.",
+    "origin": "In 2013 researchers collected comments from patients at community clinics in Portland, Oregon.[1] Patients singled out the low price, the locations and the group setting as things that made it possible to go.[1]",
+    "agree": "If I’m going back several times the savings add up. Seeing someone else resting quietly with needles in place might settle my nerves the first time.",
+    "disagree": "I might want to mention a new symptom halfway through. I’d hate to find myself keeping quiet because someone from my neighborhood was in the next chair.",
+    "facts": "In interviews published in 2018, a minority of patients mentioned worries about privacy or sharing with people of another sex.[2] Many found it easier once treatment started.[2] Some groups gave each other support.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Patient perspectives on care received at community acupuncture clinics: a qualitative thematic analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24168022/",
+        "from": "Kimberly Tippens and colleagues",
+        "date": "2013-10-29"
+      },
+      {
+        "kind": "study",
+        "title": "“It’s Better in a Group Anyway”: Patient Experiences of Group and Individual Acupuncture",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29446994/",
+        "from": "Elizabeth Chuang and colleagues",
+        "date": "2018-02-15"
+      },
+      {
+        "kind": "read",
+        "title": "Acupuncture: Effectiveness and Safety",
+        "url": "https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety",
+        "from": "NCCIH",
+        "date": "2022-10"
+      }
+    ]
+  },
+  "chinese-medicine-8": {
+    "about": "Tai chi uses slow, linked movements and controlled breathing.[1] Insurance could pay for a course aimed at preventing falls much as it pays for treatment after a fall.",
+    "origin": "Tai chi began as a martial art in China.[1] In 2024 Riverside University Health System shared a video of tai chi as part of its program to prevent falls.[3]",
+    "agree": "If avoiding a single fall spares someone a broken hip, paying for a class looks like a bargain. People on tight budgets should have that chance too.",
+    "disagree": "I’d cover a choice of proven balance programs. Paying for a particular kind of class could leave out someone who needs a different exercise or has no instructor nearby.",
+    "facts": "A 2019 review found that about 20% fewer older adults fell in tai chi groups than in comparison groups.[1] Other exercise helped too.[1] A cost study published in 2019 favored a specific tai chi program over stretching or mixed exercise for older people at high risk.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Tai Chi: What You Need To Know",
+        "url": "https://www.nccih.nih.gov/health/tai-chi-what-you-need-to-know",
+        "from": "NCCIH",
+        "date": "2023-12"
+      },
+      {
+        "kind": "study",
+        "title": "Cost-Effectiveness of a Therapeutic Tai Ji Quan Fall Prevention Intervention for Older Adults at High Risk of Falling",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30629121/",
+        "from": "Fuzhong Li and colleagues",
+        "date": "2019-08-16"
+      },
+      {
+        "kind": "video",
+        "title": "RUHS Fall Prevention Program - Tai Chi for Fall Prevention",
+        "url": "https://www.youtube.com/watch?v=30oRj7ZimDw",
+        "from": "Riverside University Health System",
+        "date": "2024-08-05"
+      }
+    ]
+  },
+  "chinese-medicine-9": {
+    "about": "Imagine asking for help with the same backache at different clinics. One practitioner proposes a few needles near your waist, another suggests more needles in quite different places.",
+    "origin": "In a 2001 study, seven acupuncturists examined the same patient with lasting low back pain.[1] Most agreed closely on the diagnosis, yet their plans ranged from 5 to 14 points.[1]",
+    "agree": "If the location is supposed to matter, I’d expect people with similar training to agree on it. Otherwise how can I tell whether I’m getting the right treatment?",
+    "disagree": "Different ways of doing a job can work equally well. I’d judge the choice by how much I can move afterward and how long any relief lasts.",
+    "facts": "A 2009 trial assigned 638 adults with lasting low back pain to different kinds of care.[2] After eight weeks people could do more with individually chosen points, a fixed set of points or simulated acupuncture than with usual care.[2] Those three groups improved by much the same amount.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Acupuncture for chronic low back pain: diagnosis and treatment patterns among acupuncturists evaluating the same patient",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11372797/",
+        "from": "Southern Medical Journal",
+        "date": "2001-05"
+      },
+      {
+        "kind": "study",
+        "title": "A randomized trial comparing acupuncture, simulated acupuncture, and usual care for chronic low back pain",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19433697/",
+        "from": "Archives of Internal Medicine",
+        "date": "2009-05-11"
+      },
+      {
+        "kind": "read",
+        "title": "Acupuncture: Effectiveness and Safety",
+        "url": "https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety",
+        "from": "NCCIH",
+        "date": "2022-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Acupuncture",
+        "url": "https://en.wikipedia.org/wiki/Acupuncture",
+        "from": "Wikipedia"
+      }
+    ]
+  }
+}

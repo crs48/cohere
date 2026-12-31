@@ -1,0 +1,328 @@
+{
+  "homeopathy-1": {
+    "about": "The Society of Homeopaths describes a first visit that ranges from your medical history to what sets off stress and what you enjoy.[2] You might value the chance to tell that story in its own right.",
+    "origin": "In 2010 researchers at the University of Southampton reported a trial that tried to separate what people got out of a homeopathic visit from what they got out of the remedy.[1]",
+    "agree": "Having someone ask careful questions could help me see connections I’d missed. I’d value coming away with a better account of what’s been happening to me.",
+    "disagree": "If I pay someone to listen, I want them to help me decide what’s worth following up. I’d spend that time with a clinician who could arrange tests or treatment if needed.",
+    "facts": "In the Southampton arthritis trial, patients kept up their usual care.[1] Neither main measure showed a clear difference between groups.[4] Some other measures improved with the consultation, with no clear benefit from the remedy.[4] A 2025 NHS guide found no good evidence that homeopathy treats any condition.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Homeopathy consultations can benefit arthritis patients, say scientists",
+        "url": "https://www.southampton.ac.uk/news/2010/11/homeopathy-consultations-can-benefit-arthritis.page",
+        "from": "University of Southampton",
+        "date": "2010-11-15"
+      },
+      {
+        "kind": "read",
+        "title": "What to expect when you visit a homeopath",
+        "url": "https://www.homeopathy-soh.org/about-homeopathy/what-to-expect-when-you-visit-a-homeopath/",
+        "from": "Society of Homeopaths"
+      },
+      {
+        "kind": "read",
+        "title": "Homeopathy",
+        "url": "https://111.wales.nhs.uk/homeopathy/",
+        "from": "NHS 111 Wales",
+        "date": "2025-05-14"
+      },
+      {
+        "kind": "study",
+        "title": "Homeopathy has clinical benefits … attributable to the consultation process but not the homeopathic remedy…",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21076131/",
+        "from": "Rheumatology",
+        "date": "2010-11-13"
+      },
+      {
+        "kind": "study",
+        "title": "Working with patients’ treatment expectations - what we can learn from homeopathy",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38860049/",
+        "from": "Frontiers in Psychology",
+        "date": "2024-05-27"
+      }
+    ]
+  },
+  "homeopathy-2": {
+    "about": "Imagine a plant that makes a healthy person’s eyes water. A homeopath might consider a preparation of it for someone whose eyes water with hay fever. The match is between symptoms.[2]",
+    "origin": "German doctor Samuel Hahnemann reported fever and shivering after taking cinchona bark, used against malaria.[1] He put forward his idea of treating like with like in 1796.[1]",
+    "agree": "I’m drawn to a rule that starts with the exact way a person feels. A close match between two sets of symptoms would make me curious enough to put the idea to a test.",
+    "disagree": "Smoke makes my eyes water, too. A list of things that set off a symptom gives me no reason to think any of them will help when something else sets it off.",
+    "facts": "In a 2025 guide the NHS in Wales found no evidence for the rule that what causes a symptom can also relieve it.[2] Careful studies haven’t established homeopathic remedies as effective treatments for any illness.[2]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Homeopathy",
+        "url": "https://en.wikipedia.org/wiki/Homeopathy",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Homeopathy",
+        "url": "https://111.wales.nhs.uk/homeopathy/",
+        "from": "NHS 111 Wales",
+        "date": "2025-05-14"
+      },
+      {
+        "kind": "read",
+        "title": "What is homeopathy",
+        "url": "https://www.homeopathy-soh.org/about-homeopathy/what-is-homeopathy/",
+        "from": "Society of Homeopaths"
+      },
+      {
+        "kind": "video",
+        "title": "Does Homeopathy Work?",
+        "url": "https://www.youtube.com/watch?v=Lq29f14X1t0",
+        "from": "Reactions",
+        "date": "2016-05-10"
+      }
+    ]
+  },
+  "homeopathy-3": {
+    "about": "In homeopathy, making a stronger preparation can mean mixing a little of the previous one into fresh liquid and shaking it, then repeating the process.[1]",
+    "origin": "Samuel Hahnemann, who developed homeopathy in Germany in the 1790s, used a scale marked C.[1][2] Each step on that scale dilutes the mixture a hundredfold.[2]",
+    "agree": "Each round leaves less of the ingredient to act on the body. I’d need very good evidence of a new effect before believing the strength was going up.",
+    "disagree": "The claim is about what happens when you shake the mixture as well as thin it out. I’d like to see what happens in a fair test of the whole process.",
+    "facts": "Many homeopathic products are so dilute that none of the original molecules remain.[3] A 2025 NHS guide found no evidence that shaking and diluting a substance this way gives it healing power.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Homeopathy",
+        "url": "https://111.wales.nhs.uk/homeopathy/",
+        "from": "NHS 111 Wales",
+        "date": "2025-05-14"
+      },
+      {
+        "kind": "wiki",
+        "title": "Homeopathy",
+        "url": "https://en.wikipedia.org/wiki/Homeopathy",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Homeopathy",
+        "url": "https://www.nccih.nih.gov/health/homeopathy",
+        "from": "NCCIH",
+        "date": "2021-04"
+      },
+      {
+        "kind": "video",
+        "title": "Does Homeopathy Work?",
+        "url": "https://www.youtube.com/watch?v=Lq29f14X1t0",
+        "from": "Reactions",
+        "date": "2016-05-10"
+      }
+    ]
+  },
+  "homeopathy-4": {
+    "about": "A code like 6X on a homeopathic label tells you how the maker diluted an ingredient.[1] Someone comparing bottles might want the amount per dose or a clear note that it’s too small to measure.",
+    "origin": "In 2017 the US Food and Drug Administration requested a recall of teething tablets after finding much more of certain substances from belladonna in some tablets than the labels indicated.[2]",
+    "agree": "If something can cause harm at a high enough dose, I want to know how much I’m swallowing. A description of the recipe gives me little to compare with a safety warning.",
+    "disagree": "For an amount too tiny to measure, a row of zeros would suggest a precision no lab could check. I’d prefer the dilution, a warning and the limit of what the test could detect.",
+    "facts": "US regulators have found measurable active ingredients in some products labeled as highly diluted.[1] They also warn that errors in making a product can leave it at the wrong strength.[1] The FDA has approved no homeopathic product.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Homeopathic Products",
+        "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/homeopathic-products",
+        "from": "FDA"
+      },
+      {
+        "kind": "law",
+        "title": "Standard Homeopathic Company, Inc. Carson, CA Recall Letter Issued 04/07/17",
+        "url": "https://www.fda.gov/media/104395/download",
+        "from": "FDA",
+        "date": "2017-04-07"
+      },
+      {
+        "kind": "wiki",
+        "title": "Homeopathic dilutions",
+        "url": "https://en.wikipedia.org/wiki/Homeopathic_dilutions",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Does Homeopathy Work?",
+        "url": "https://www.youtube.com/watch?v=Lq29f14X1t0",
+        "from": "Reactions",
+        "date": "2016-05-10"
+      }
+    ]
+  },
+  "homeopathy-5": {
+    "about": "Shopping for cough relief, you might find nearly identical boxes side by side. A separate shelf or clear signs on a shared shelf could tell you which products are homeopathic.[1]",
+    "origin": "Alberta’s pharmacy regulator brought in new standards in February 2025.[2] The rules give pharmacies a choice between physical separation and signs that let customers tell the products apart.[2]",
+    "agree": "Sharing a shelf looks like an endorsement. I wouldn’t want a tired parent to discover only after getting home that the bottle they picked has no good evidence behind it.",
+    "disagree": "I’d like to compare all the options for a cough in one place. A clear sign beside each product could tell me more about the difference than moving it across the store.",
+    "facts": "In Alberta a general warning above a mixed shelf falls short of the rule.[1] Each homeopathic product there needs its own clear label or sign.[1] In the US the FDA warns that putting the products together can make homeopathic ones hard to identify.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Homeopathic products must be labelled and displayed properly",
+        "url": "https://abpharmacy.ca/regulated-members/practice-resources/need-to-know/homeopathic-products-must-be-labelled-and-displayed-properly/",
+        "from": "Alberta College of Pharmacy"
+      },
+      {
+        "kind": "read",
+        "title": "Standards for the Operation of Licensed Pharmacies: What’s changing?",
+        "url": "https://abpharmacy.ca/news/standards-for-the-operation-of-licensed-pharmacies-whats-changing/",
+        "from": "Alberta College of Pharmacy"
+      },
+      {
+        "kind": "read",
+        "title": "Homeopathic Products",
+        "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/homeopathic-products",
+        "from": "FDA"
+      },
+      {
+        "kind": "read",
+        "title": "Homeopathy",
+        "url": "https://111.wales.nhs.uk/homeopathy/",
+        "from": "NHS 111 Wales",
+        "date": "2025-05-14"
+      }
+    ]
+  },
+  "homeopathy-6": {
+    "about": "A placebo looks just like the remedy. If chance decides which bottle goes to each patient and neither the patient nor the homeopath knows, both groups can have the same kind of visit.[1]",
+    "origin": "In a trial published in 2004, people with chronic fatigue syndrome saw a homeopath monthly for six months.[1] Researchers assigned them a homeopathic preparation or an identical-looking placebo.[1]",
+    "agree": "This gives the homeopath time to choose a remedy and gives everyone the same reason to hope. A difference between groups would tell me something about what was in the bottle.",
+    "disagree": "That’s a good test of the bottle. If I’m deciding whether to pay for a visit, I’d also want a comparison with people who spent the same time getting another kind of care.",
+    "facts": "In the fatigue trial, one of the five main measures favored the remedy.[1] The others showed no clear difference, and the researchers called the evidence weak.[1] Looking across conditions, the NHS in Wales found no good evidence of benefit in 2025.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "A randomised, controlled, triple-blind trial of the efficacy of homeopathic treatment for chronic fatigue syndrome",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15016577/",
+        "from": "Journal of Psychosomatic Research",
+        "date": "2004-02"
+      },
+      {
+        "kind": "read",
+        "title": "Homeopathy",
+        "url": "https://111.wales.nhs.uk/homeopathy/",
+        "from": "NHS 111 Wales",
+        "date": "2025-05-14"
+      },
+      {
+        "kind": "read",
+        "title": "What to expect when you visit a homeopath",
+        "url": "https://www.homeopathy-soh.org/about-homeopathy/what-to-expect-when-you-visit-a-homeopath/",
+        "from": "Society of Homeopaths"
+      },
+      {
+        "kind": "wiki",
+        "title": "Homeopathy",
+        "url": "https://en.wikipedia.org/wiki/Homeopathy",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "homeopathy-7": {
+    "about": "Here memory means a lasting physical change in water that could have an effect even after everything once dissolved in it is gone. It’s one proposed explanation for very dilute homeopathic remedies.[3]",
+    "origin": "In 1988 Jacques Benveniste and colleagues published a paper in Nature reporting that white blood cells reacted to an extremely diluted solution.[2][1] It gave the idea of water memory a public test.",
+    "agree": "I can imagine a liquid ending up in a different state after being mixed and shaken. I’d be interested in whether a lab could tell what had been in it without seeing the labels.",
+    "disagree": "If the water keeps a record, why would it keep just the trace the maker wants? It’s been in contact with many other things on the way to the bottle.",
+    "facts": "In 1993 a London team tried to repeat the experiment and found no evidence of the reported pattern.[1] A lasting memory of this kind conflicts with what scientists know about pure water, as a review explained in 2007.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Human basophil degranulation is not triggered by very dilute antiserum against human IgE",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8255290/",
+        "from": "Nature",
+        "date": "1993-12-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Water memory",
+        "url": "https://en.wikipedia.org/wiki/Water_memory",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Can water possibly have a memory? A sceptical view",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17678811/",
+        "from": "José Teixeira",
+        "date": "2007-07"
+      },
+      {
+        "kind": "video",
+        "title": "Homeopathy, quackery and fraud | James Randi | TED",
+        "url": "https://www.youtube.com/watch?v=c0Z7KeNCi7g",
+        "from": "TED",
+        "date": "2010-04-20"
+      }
+    ]
+  },
+  "homeopathy-8": {
+    "about": "A publicly funded trial could set out in advance what would count as success, compare a specific remedy with a placebo and publish the results either way. It would compete with other uses of research money.",
+    "origin": "In 2010 a UK parliamentary committee concluded that the results already available gave too little reason to run further trials of homeopathy.[1]",
+    "agree": "The people buying these products are spending real money. A large independent test designed with people on both sides might settle a specific claim that smaller studies have left alive.",
+    "disagree": "There are patients waiting for a fair test of promising new treatments. I’d spend the next research grant where the result stands a better chance of changing care.",
+    "facts": "A 2022 study found that nearly 38% of registered homeopathy trials it examined had gone unpublished.[2] Unregistered trials reported larger benefits.[2] Australia’s 2024 review found little or no advantage over placebo for most main outcomes with evidence, with weak hints of benefit on a few measures.[4]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Evidence Check 2: Homeopathy",
+        "url": "https://committees.parliament.uk/work/4566/evidence-check-2-homeopathy/",
+        "from": "UK Parliament",
+        "date": "2010-02-22"
+      },
+      {
+        "kind": "study",
+        "title": "Assessing the magnitude of reporting bias in trials of homeopathy: a cross-sectional study and meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35292534/",
+        "from": "BMJ Evidence-Based Medicine",
+        "date": "2022-03-15"
+      },
+      {
+        "kind": "study",
+        "title": "The current state of the quality of homeopathic clinical research",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39551363/",
+        "from": "Complementary Therapies in Medicine",
+        "date": "2024-11-16"
+      },
+      {
+        "kind": "read",
+        "title": "Natural Therapies Review 2024 Report",
+        "url": "https://www.health.gov.au/sites/default/files/2025-03/natural-therapies-review-2024-report-and-recommendations.pdf",
+        "from": "Australian Department of Health",
+        "date": "2025-03"
+      }
+    ]
+  },
+  "homeopathy-9": {
+    "about": "Suppose a patient asks a doctor for a homeopathic remedy. The doctor explains the lack of reliable evidence and offers to continue ordinary care. Would agreeing to supply it still send a mixed message?",
+    "origin": "In 2010 a committee of the UK Parliament questioned whether prescribing homeopathy as a placebo could fit with a patient’s right to make an informed choice.[2]",
+    "agree": "An adult who knows what the evidence says should have room to choose. I’d prefer a doctor who stays involved, checks the product and keeps track of any change in my health.",
+    "disagree": "A doctor’s offer can carry more weight than all the cautions that came before it. Even after a frank discussion I could take a prescription as a sign the doctor thought it would work.",
+    "facts": "The American Medical Association says consent involves discussing risks and expected benefits, including the option of going without treatment.[1] A 2012 review found reports of harm both from some homeopathic products and from using them in place of effective care.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Informed Consent",
+        "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/informed-consent",
+        "from": "American Medical Association"
+      },
+      {
+        "kind": "law",
+        "title": "Evidence Check 2: Homeopathy",
+        "url": "https://committees.parliament.uk/work/4566/evidence-check-2-homeopathy/",
+        "from": "UK Parliament",
+        "date": "2010-02-22"
+      },
+      {
+        "kind": "read",
+        "title": "Homeopathy",
+        "url": "https://www.nccih.nih.gov/health/homeopathy",
+        "from": "NCCIH",
+        "date": "2021-04"
+      },
+      {
+        "kind": "read",
+        "title": "What is homeopathy",
+        "url": "https://www.homeopathy-soh.org/about-homeopathy/what-is-homeopathy/",
+        "from": "Society of Homeopaths"
+      }
+    ]
+  }
+}

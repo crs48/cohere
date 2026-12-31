@@ -1,0 +1,397 @@
+{
+  "water-treatment-1": {
+    "about": "A town can adjust the fluoride already in its water. Permission would leave it free to say no.",
+    "origin": "US community fluoridation began in 1945.[1] Utah banned adding fluoride to public water in 2025.[3]",
+    "agree": "A town with few dentists should be able to reach everyone through a service it already runs.",
+    "disagree": "Once a town adds it, anyone who objects has to find another supply. That is a lot of power to give a town.",
+    "facts": "A 2024 Cochrane review found a possible small benefit for baby teeth in newer studies, with uncertainty about its size.[2] A US appeals court set aside a ruling in 2026 without deciding the risk at the recommended level.[4] That August the US EPA published its plan for assessing the risks.[6]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "About Community Water Fluoridation",
+        "url": "https://www.cdc.gov/fluoridation/about/index.html",
+        "from": "CDC",
+        "date": "2024-05-15"
+      },
+      {
+        "kind": "news",
+        "title": "Water fluoridation less effective now than in past",
+        "url": "https://www.cochrane.org/about-us/news/water-fluoridation-less-effective-now-past",
+        "from": "Cochrane",
+        "date": "2024-10-01"
+      },
+      {
+        "kind": "news",
+        "title": "Utah becomes first state to ban community water fluoridation",
+        "url": "https://adanews.ada.org/ada-news/2025/march/utah-becomes-first-state-to-ban-community-water-fluoridation",
+        "from": "American Dental Association",
+        "date": "2025-03"
+      },
+      {
+        "kind": "read",
+        "title": "Ninth Circuit Vacates Order Requiring EPA to Regulate Fluoridation of Drinking Water under TSCA",
+        "url": "https://www.bdlaw.com/publications/ninth-circuit-vacates-order-requiring-epa-to-regulate-fluoridation-of-drinking-water-under-tsca/",
+        "from": "Beveridge & Diamond",
+        "date": "2026-06-01"
+      },
+      {
+        "kind": "video",
+        "title": "What happened when Calgary removed fluoride from its water supply",
+        "url": "https://www.youtube.com/watch?v=-ibXDDDqpHA",
+        "from": "PBS NewsHour",
+        "date": "2025-04-18"
+      },
+      {
+        "kind": "news",
+        "title": "EPA Hits Key Milestone in Expedited Review of Fluoride under the Safe Drinking Water Act",
+        "url": "https://www.epa.gov/newsreleases/epa-hits-key-milestone-expedited-review-fluoride-under-safe-drinking-water-act",
+        "from": "US EPA",
+        "date": "2026-08-02"
+      }
+    ]
+  },
+  "water-treatment-2": {
+    "about": "At the ballot box, both the natural fluoride level and access to other ways of protecting teeth matter.",
+    "origin": "US voters have often decided the question locally, though state laws can also settle it.[3][4]",
+    "agree": "A small benefit spread across a town can spare a lot of pain, especially for families who miss dental visits.",
+    "disagree": "With fluoride toothpaste widely available, I’d want to see how much extra benefit my town could expect before voting yes.",
+    "facts": "The US recommendation cited by the CDC in 2024 was 0.7 milligrams per liter.[2] In newer UK and Australian studies, the estimated benefit averaged about a quarter of a baby tooth per child.[1] The range included no benefit.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Water fluoridation less effective now than in past",
+        "url": "https://www.cochrane.org/about-us/news/water-fluoridation-less-effective-now-past",
+        "from": "Cochrane",
+        "date": "2024-10-01"
+      },
+      {
+        "kind": "read",
+        "title": "About Community Water Fluoridation",
+        "url": "https://www.cdc.gov/fluoridation/about/index.html",
+        "from": "CDC",
+        "date": "2024-05-15"
+      },
+      {
+        "kind": "read",
+        "title": "Community Water Fluoridation Frequently Asked Questions",
+        "url": "https://www.cdc.gov/fluoridation/faq/index.html",
+        "from": "CDC",
+        "date": "2024-05-15"
+      },
+      {
+        "kind": "news",
+        "title": "Utah becomes first state to ban community water fluoridation",
+        "url": "https://adanews.ada.org/ada-news/2025/march/utah-becomes-first-state-to-ban-community-water-fluoridation",
+        "from": "American Dental Association",
+        "date": "2025-03"
+      },
+      {
+        "kind": "video",
+        "title": "What the Research Actually Says About Fluoride in Drinking Water",
+        "url": "https://www.youtube.com/watch?v=5zyvNYaUFq8",
+        "from": "Reactions",
+        "date": "2025-02-12"
+      }
+    ]
+  },
+  "water-treatment-3": {
+    "about": "A public vote gives residents the decision. A consultation lets them speak while leaving the decision to an official.",
+    "origin": "After inviting public comment in 2024, England’s health secretary decided in 2025 to extend fluoridation in the northeast.[2]",
+    "agree": "People who will drink the water every day should get a direct say in changing it.",
+    "disagree": "A campaign can turn a technical decision into a popularity contest. A board can hear evidence and answer questions in depth.",
+    "facts": "In 2024 the CDC described both local votes and state requirements in the US.[1] In 2025 Utah barred local governments from authorizing the addition of fluoride.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Community Water Fluoridation Frequently Asked Questions",
+        "url": "https://www.cdc.gov/fluoridation/faq/index.html",
+        "from": "CDC",
+        "date": "2024-05-15"
+      },
+      {
+        "kind": "law",
+        "title": "Community water fluoridation expansion in the north east of England",
+        "url": "https://www.gov.uk/government/consultations/community-water-fluoridation-expansion-in-the-north-east-of-england",
+        "from": "UK Department of Health and Social Care",
+        "date": "2025-03-07"
+      },
+      {
+        "kind": "news",
+        "title": "Utah becomes first state to ban community water fluoridation",
+        "url": "https://adanews.ada.org/ada-news/2025/march/utah-becomes-first-state-to-ban-community-water-fluoridation",
+        "from": "American Dental Association",
+        "date": "2025-03"
+      },
+      {
+        "kind": "news",
+        "title": "Water fluoridation less effective now than in past",
+        "url": "https://www.cochrane.org/about-us/news/water-fluoridation-less-effective-now-past",
+        "from": "Cochrane",
+        "date": "2024-10-01"
+      },
+      {
+        "kind": "video",
+        "title": "What happened when Calgary removed fluoride from its water supply",
+        "url": "https://www.youtube.com/watch?v=-ibXDDDqpHA",
+        "from": "PBS NewsHour",
+        "date": "2025-04-18"
+      }
+    ]
+  },
+  "water-treatment-4": {
+    "about": "A town with a limited budget might fund school dental visits or reach households through their water supply.",
+    "origin": "US school sealant programs grew around a way to protect the grooves in back teeth. Teams bring care to schools serving children at higher risk.[1]",
+    "agree": "A visiting team can see which children need help and reach those whose families struggle to arrange a visit.",
+    "disagree": "Water reaches families before children start school and keeps reaching people who miss a visit.",
+    "facts": "The CDC reported in 2024 that school sealant programs can pay for themselves within two years.[1] Cochrane found uncertainty about the size of the extra benefit from starting fluoridation.[2] These findings do not compare the two budgets directly.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "School Sealant Programs",
+        "url": "https://www.cdc.gov/oral-health/php/school-dental-sealant-programs/index.html",
+        "from": "CDC",
+        "date": "2024-05-15"
+      },
+      {
+        "kind": "news",
+        "title": "Water fluoridation less effective now than in past",
+        "url": "https://www.cochrane.org/about-us/news/water-fluoridation-less-effective-now-past",
+        "from": "Cochrane",
+        "date": "2024-10-01"
+      },
+      {
+        "kind": "read",
+        "title": "About Community Water Fluoridation",
+        "url": "https://www.cdc.gov/fluoridation/about/index.html",
+        "from": "CDC",
+        "date": "2024-05-15"
+      },
+      {
+        "kind": "video",
+        "title": "What happened when Calgary removed fluoride from its water supply",
+        "url": "https://www.youtube.com/watch?v=-ibXDDDqpHA",
+        "from": "PBS NewsHour",
+        "date": "2025-04-18"
+      }
+    ]
+  },
+  "water-treatment-5": {
+    "about": "A refill point could draw water before fluoride is added. Even that water might contain fluoride from the ground.[1]",
+    "origin": "The US practice of adjusting fluoride levels dates to 1945.[3] Home filters have made it possible to change what reaches an individual glass.[2]",
+    "agree": "A town that makes a choice for everyone owes people a practical way to opt out without buying equipment.",
+    "disagree": "A free station still favors people who can carry water home. Running a separate supply diverts money from other needs.",
+    "facts": "The CDC noted in 2024 that fluoride occurs naturally in almost all water.[1] Its guidance on home filters says some remove fluoride and others target different substances.[2] A label promising filtered water alone tells little.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Community Water Fluoridation Frequently Asked Questions",
+        "url": "https://www.cdc.gov/fluoridation/faq/index.html",
+        "from": "CDC",
+        "date": "2024-05-15"
+      },
+      {
+        "kind": "read",
+        "title": "About Choosing Home Water Filters",
+        "url": "https://www.cdc.gov/drinking-water/prevention/about-choosing-home-water-filters.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "read",
+        "title": "About Community Water Fluoridation",
+        "url": "https://www.cdc.gov/fluoridation/about/index.html",
+        "from": "CDC",
+        "date": "2024-05-15"
+      },
+      {
+        "kind": "video",
+        "title": "What the Research Actually Says About Fluoride in Drinking Water",
+        "url": "https://www.youtube.com/watch?v=5zyvNYaUFq8",
+        "from": "Reactions",
+        "date": "2025-02-12"
+      }
+    ]
+  },
+  "water-treatment-6": {
+    "about": "A disinfectant tackles germs in the water. Fluoride is adjusted for its effect on teeth. Both can reach everyone on the network.[1][2]",
+    "origin": "US utilities began using water to help prevent tooth decay in 1945.[2] That widened the argument over what a public supply is for.",
+    "agree": "Delivering clean water is a clear task. Decisions about other health benefits should stay with the person drinking it.",
+    "disagree": "A public service can do more than one job. A benefit that reaches people without extra effort can be worth pursuing.",
+    "facts": "The CDC describes disinfection and fluoride adjustment as separate steps.[1] A 2024 review found smaller dental benefits in newer studies than in older ones.[3] In 2026 a US court left the question of risk at the recommended dose open.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "How Water Treatment Works",
+        "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "read",
+        "title": "About Community Water Fluoridation",
+        "url": "https://www.cdc.gov/fluoridation/about/index.html",
+        "from": "CDC",
+        "date": "2024-05-15"
+      },
+      {
+        "kind": "news",
+        "title": "Water fluoridation less effective now than in past",
+        "url": "https://www.cochrane.org/about-us/news/water-fluoridation-less-effective-now-past",
+        "from": "Cochrane",
+        "date": "2024-10-01"
+      },
+      {
+        "kind": "read",
+        "title": "Ninth Circuit Vacates Order Requiring EPA to Regulate Fluoridation of Drinking Water under TSCA",
+        "url": "https://www.bdlaw.com/publications/ninth-circuit-vacates-order-requiring-epa-to-regulate-fluoridation-of-drinking-water-under-tsca/",
+        "from": "Beveridge & Diamond",
+        "date": "2026-06-01"
+      },
+      {
+        "kind": "video",
+        "title": "What the Research Actually Says About Fluoride in Drinking Water",
+        "url": "https://www.youtube.com/watch?v=5zyvNYaUFq8",
+        "from": "Reactions",
+        "date": "2025-02-12"
+      }
+    ]
+  },
+  "water-treatment-7": {
+    "about": "Water can pick up germs on its way to a home. A small amount of disinfectant can remain active after water leaves the plant.[2]",
+    "origin": "US utilities first used chlorine to kill germs in tap water in 1908.[1] Rules later addressed the chemicals formed during treatment.[3]",
+    "agree": "A town needs a way to protect people along miles of pipes, including homes far from the plant.",
+    "disagree": "Permission should depend on whether a different treatment can protect the same homes with fewer unwanted chemicals.",
+    "facts": "The CDC describes chlorine levels up to 4 milligrams per liter as safe in drinking water.[1] Chlorine can react with material in the water to make other chemicals. US rules limit exposure to several of them.[1][3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "About Water Disinfection with Chlorine and Chloramine",
+        "url": "https://www.cdc.gov/drinking-water/about/about-water-disinfection-with-chlorine-and-chloramine.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "read",
+        "title": "How Water Treatment Works",
+        "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "law",
+        "title": "Stage 1 and Stage 2 Disinfectants and Disinfection Byproducts Rules",
+        "url": "https://www.epa.gov/dwreginfo/stage-1-and-stage-2-disinfectants-and-disinfection-byproducts-rules",
+        "from": "US EPA"
+      },
+      {
+        "kind": "video",
+        "title": "Take a tour of the James E. Anderson Water Treatment Plant",
+        "url": "https://www.youtube.com/watch?v=ru1GvSb0oxE",
+        "from": "CityPortStLucie",
+        "date": "2020-12-20"
+      }
+    ]
+  },
+  "water-treatment-8": {
+    "about": "A town can set safety goals and a budget while leaving the choice of equipment and disinfectant to specialists.",
+    "origin": "US utilities began using chloramine in 1929, after chlorine was already in use.[2] The two can behave differently in pipes.[2]",
+    "agree": "Engineers understand how the source, pipes and treatment fit together. They carry responsibility if the system fails.",
+    "disagree": "Cost, taste and public trust matter too. Residents need someone they can hold accountable for those choices.",
+    "facts": "The CDC explains that ultraviolet light and ozone can disinfect at the plant but do not keep killing germs in pipes.[1] US rules also cover byproducts of disinfection.[3] That leaves more than one constraint on the choice.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "How Water Treatment Works",
+        "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "read",
+        "title": "About Water Disinfection with Chlorine and Chloramine",
+        "url": "https://www.cdc.gov/drinking-water/about/about-water-disinfection-with-chlorine-and-chloramine.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "law",
+        "title": "Stage 1 and Stage 2 Disinfectants and Disinfection Byproducts Rules",
+        "url": "https://www.epa.gov/dwreginfo/stage-1-and-stage-2-disinfectants-and-disinfection-byproducts-rules",
+        "from": "US EPA"
+      },
+      {
+        "kind": "video",
+        "title": "Take a tour of the James E. Anderson Water Treatment Plant",
+        "url": "https://www.youtube.com/watch?v=ru1GvSb0oxE",
+        "from": "CityPortStLucie",
+        "date": "2020-12-20"
+      }
+    ]
+  },
+  "water-treatment-9": {
+    "about": "The choice assumes both supplies meet the same safety standard. Taste can still decide whether someone drinks from the tap.",
+    "origin": "Chlorine has been used in US drinking water since 1908.[1] Some utilities switch between disinfectants during the year.[1]",
+    "agree": "Better tasting tap water is worth a little more if it means the whole household will actually drink it.",
+    "disagree": "I’d leave taste to each household. A higher bill would fall on neighbors who barely notice the difference.",
+    "facts": "The CDC says chlorine can change taste and smell and that higher levels can make this more noticeable.[1] Some home filters improve taste without removing harmful germs.[2] Taste alone cannot settle safety.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "About Water Disinfection with Chlorine and Chloramine",
+        "url": "https://www.cdc.gov/drinking-water/about/about-water-disinfection-with-chlorine-and-chloramine.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "read",
+        "title": "About Choosing Home Water Filters",
+        "url": "https://www.cdc.gov/drinking-water/prevention/about-choosing-home-water-filters.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "read",
+        "title": "How Water Treatment Works",
+        "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      }
+    ]
+  },
+  "water-treatment-10": {
+    "about": "A list of ingredients added on purpose would answer a different question from a lab report on what remains at the tap.",
+    "origin": "The US EPA revised its drinking water reporting rule in 2024 to make reports easier to understand and obtain.[2]",
+    "agree": "A short explanation beside each ingredient would help people judge a change and ask informed questions.",
+    "disagree": "A long list of substances used along the way can give the impression that every one ends up in a glass.",
+    "facts": "US community systems must send a report on water sources and regulated contaminants found by July 1 each year.[1] The EPA’s 2024 rule calls for systems serving over 10,000 customers to send reports twice a year.[2] Treatment can include adding chemicals to gather particles together, followed by settling and filtration.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "CCR Information for Consumers",
+        "url": "https://www.epa.gov/ccr/ccr-information-consumers",
+        "from": "US EPA",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "law",
+        "title": "Consumer Confidence Report Rule Revisions",
+        "url": "https://www.epa.gov/ccr/consumer-confidence-report-rule-revisions",
+        "from": "US EPA"
+      },
+      {
+        "kind": "read",
+        "title": "How Water Treatment Works",
+        "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "video",
+        "title": "Take a tour of the James E. Anderson Water Treatment Plant",
+        "url": "https://www.youtube.com/watch?v=ru1GvSb0oxE",
+        "from": "CityPortStLucie",
+        "date": "2020-12-20"
+      }
+    ]
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "water-limits-1": {
+    "about": "A notice could report what a lab found while making clear that the reading was below the limit. It need not advise people to stop drinking the water.",
+    "origin": "US rules distinguish alerts for immediate threats from the routine reports sent to households each year.[1][2]",
+    "agree": "Small traces over several seasons could reveal a pattern. People downstream of farms deserve to see it early.",
+    "disagree": "Frequent alerts about tiny amounts may get people to tune out the warning that needs an immediate response.",
+    "facts": "The US EPA gives suppliers 24 hours to warn of a possible immediate health impact.[1] Community reports also list regulated contaminants found.[2] Finding a trace and exceeding a limit are separate events.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Public Notification Rule",
+        "url": "https://www.epa.gov/dwreginfo/public-notification-rule",
+        "from": "US EPA"
+      },
+      {
+        "kind": "read",
+        "title": "CCR Information for Consumers",
+        "url": "https://www.epa.gov/ccr/ccr-information-consumers",
+        "from": "US EPA",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "law",
+        "title": "National Primary Drinking Water Regulations",
+        "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "from": "US EPA"
+      },
+      {
+        "kind": "video",
+        "title": "Some free home water tests can just be sales pitches in disguise",
+        "url": "https://www.youtube.com/watch?v=7sMbRQUleHs",
+        "from": "CBC News Quebec",
+        "date": "2024-08-07"
+      }
+    ]
+  },
+  "water-limits-2": {
+    "about": "A single ceiling could count many related chemicals together. A separate limit for each one could reflect differences in how harmful they are.",
+    "origin": "The European Union introduced both a measure of total PFAS and a sum for a specified group under its drinking water directive.[1]",
+    "agree": "A cap on the whole family gives less room to replace a restricted chemical with a close cousin that has barely been studied.",
+    "disagree": "Adding up equal weights treats different substances alike. A small dose of one may deserve more attention than a larger dose of another.",
+    "facts": "The EU set a limit of 0.5 micrograms per liter for total PFAS and 0.1 for the narrower sum from January 2026.[1] In May 2026 the US EPA proposed dropping some rules, including a measure for certain mixtures.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Implementation of the Drinking Water Directive",
+        "url": "https://green-forum.ec.europa.eu/implementation-drinking-water-directive_en",
+        "from": "European Commission"
+      },
+      {
+        "kind": "law",
+        "title": "Proposed PFAS Rescission Rule",
+        "url": "https://www.epa.gov/sdwa/proposed-pfas-rescission-rule",
+        "from": "US EPA",
+        "date": "2026"
+      },
+      {
+        "kind": "law",
+        "title": "Draft Contaminant Candidate List 6 - CCL 6",
+        "url": "https://www.epa.gov/ccl/draft-contaminant-candidate-list-6-ccl-6",
+        "from": "US EPA",
+        "date": "2026-09"
+      }
+    ]
+  },
+  "water-limits-3": {
+    "about": "Testing can show where plastic particles turn up. Deciding what amount should trigger action takes a separate judgment about health.",
+    "origin": "A California law filed in 2018 called for a common testing method and public reporting of results.[1]",
+    "agree": "Keeping records early gives us a starting point for judging future changes. We can learn where to look first.",
+    "disagree": "A number without a clear meaning for health may frighten people and take lab time away from known hazards.",
+    "facts": "The World Health Organization called for better evidence in 2019.[2] California published procedures for identifying particles in 2022.[1] The US EPA put microplastics on a draft list for possible regulation in 2026.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Microplastics",
+        "url": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/microplastics.html",
+        "from": "California State Water Resources Board"
+      },
+      {
+        "kind": "news",
+        "title": "WHO calls for more research into microplastics and a crackdown on plastic pollution",
+        "url": "https://www.who.int/news/item/22-08-2019-who-calls-for-more-research-into-microplastics-and-a-crackdown-on-plastic-pollution",
+        "from": "World Health Organization",
+        "date": "2019-08-22"
+      },
+      {
+        "kind": "law",
+        "title": "Draft Contaminant Candidate List 6 - CCL 6",
+        "url": "https://www.epa.gov/ccl/draft-contaminant-candidate-list-6-ccl-6",
+        "from": "US EPA",
+        "date": "2026-09"
+      }
+    ]
+  },
+  "water-limits-4": {
+    "about": "Labs can look for specific medicines or scan a sample for many chemicals at once. A detection alone tells little about the dose someone would drink.",
+    "origin": "Britain’s Drinking Water Inspectorate traces research on medicines in water to the 1960s.[1]",
+    "agree": "I’d pay for regular local results instead of guessing whether findings from a distant river apply to my tap.",
+    "disagree": "I’d put scarce money toward problems we already know how to fix. A new test is less useful without a plan for the result.",
+    "facts": "In September 2026 the US EPA announced a study to screen drinking water for medicines and other pollutants.[2] A 2012 World Health Organization report placed the issue alongside risks from germs and other chemicals.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Pharmaceuticals and drinking water",
+        "url": "https://www.dwi.gov.uk/pharmaceuticals-and-drinking-water/",
+        "from": "Drinking Water Inspectorate"
+      },
+      {
+        "kind": "read",
+        "title": "Study to Better Understand Emerging Contaminants in Drinking Water",
+        "url": "https://www.epa.gov/ground-water-and-drinking-water/study-better-understand-emerging-contaminants-drinking-water",
+        "from": "US EPA",
+        "date": "2026-09-10"
+      },
+      {
+        "kind": "read",
+        "title": "Pharmaceuticals in drinking-water",
+        "url": "https://www.who.int/publications/i/item/9789241502085",
+        "from": "World Health Organization",
+        "date": "2012-05-31"
+      }
+    ]
+  },
+  "water-limits-5": {
+    "about": "A lab can find chemicals that no one poured into the water. Some form when a disinfectant meets material already in it.[1]",
+    "origin": "US rules for disinfection byproducts developed in stages. The later rule tightened how suppliers check for certain groups of chemicals.[2]",
+    "agree": "Knowing what forms along the way would let residents ask why readings differ from one end of town to the other.",
+    "disagree": "A report on every reaction could bury the few results that call for action. I’d start with the chemicals known to matter.",
+    "facts": "US limits include 0.080 milligrams per liter for total trihalomethanes and 0.060 for a group of haloacetic acids.[3] Treatment must also control germs that can cause illness.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "About Water Disinfection with Chlorine and Chloramine",
+        "url": "https://www.cdc.gov/drinking-water/about/about-water-disinfection-with-chlorine-and-chloramine.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "law",
+        "title": "Stage 1 and Stage 2 Disinfectants and Disinfection Byproducts Rules",
+        "url": "https://www.epa.gov/dwreginfo/stage-1-and-stage-2-disinfectants-and-disinfection-byproducts-rules",
+        "from": "US EPA"
+      },
+      {
+        "kind": "law",
+        "title": "National Primary Drinking Water Regulations",
+        "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "from": "US EPA"
+      },
+      {
+        "kind": "video",
+        "title": "Take a tour of the James E. Anderson Water Treatment Plant",
+        "url": "https://www.youtube.com/watch?v=ru1GvSb0oxE",
+        "from": "CityPortStLucie",
+        "date": "2020-12-20"
+      }
+    ]
+  },
+  "water-limits-6": {
+    "about": "A rule tied to what a lab can detect gets stricter as instruments improve. A fixed limit can stay the same when testing changes.",
+    "origin": "US drinking water law separates a health goal from the level a supplier must meet, taking treatment technology and cost into account.[1]",
+    "agree": "If a supplier can still measure pesticide in my water, it should keep looking for ways to keep it out.",
+    "disagree": "A better instrument could make yesterday’s water fail without any change in the water itself. I’d tie the rule to risk.",
+    "facts": "For the herbicide atrazine the US EPA lists a drinking water limit of 0.003 milligrams per liter.[2] It identifies runoff from fields as a source.[2] Farm conservation practices can also reduce pesticide runoff.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "How EPA Regulates Drinking Water Contaminants",
+        "url": "https://www.epa.gov/sdwa/how-epa-regulates-drinking-water-contaminants",
+        "from": "US EPA",
+        "date": "2026-03-02"
+      },
+      {
+        "kind": "law",
+        "title": "National Primary Drinking Water Regulations",
+        "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "from": "US EPA"
+      },
+      {
+        "kind": "read",
+        "title": "Nonpoint Source: Agriculture",
+        "url": "https://www.epa.gov/nps/nonpoint-source-agriculture",
+        "from": "US EPA"
+      }
+    ]
+  },
+  "water-limits-7": {
+    "about": "Extra time could allow a small utility to arrange financing or build a plant. Families would keep drinking from the same system during the wait.",
+    "origin": "US law already provides several ways for systems facing difficult upgrades to seek relief from a rule or its timetable.[1][2]",
+    "agree": "A tiny customer base can’t finance a treatment plant overnight. A firm later deadline may get the work done at a fairer cost.",
+    "disagree": "Residents of a small town deserve the same protection on the same day. Help with the bill would be fairer than a delay.",
+    "facts": "The US EPA says new primary drinking water standards usually take effect after three years.[1] If a system needs building work or new equipment, the EPA or the state can allow up to two more years.[1] That extension depends on the work needed, so large systems can qualify too.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "How EPA Regulates Drinking Water Contaminants",
+        "url": "https://www.epa.gov/sdwa/how-epa-regulates-drinking-water-contaminants",
+        "from": "US EPA",
+        "date": "2026-03-02"
+      },
+      {
+        "kind": "read",
+        "title": "Small Drinking Water System Variances",
+        "url": "https://www.epa.gov/sdwa/small-drinking-water-system-variances",
+        "from": "US EPA"
+      },
+      {
+        "kind": "law",
+        "title": "Public Notification Rule",
+        "url": "https://www.epa.gov/dwreginfo/public-notification-rule",
+        "from": "US EPA"
+      }
+    ]
+  },
+  "water-limits-8": {
+    "about": "A water bill can pay for changes on farms upstream as well as equipment at the plant. The two investments protect different stretches of the same waterway.",
+    "origin": "US source water programs include restoring riverbanks and working with farmers to keep pollution out of streams.[1]",
+    "agree": "Money spent upstream can protect wildlife and swimmers too. Waiting for a failed test could make the eventual fix more expensive.",
+    "disagree": "Customers already pay for treatment. The people whose fields are losing fertilizer should cover the cost of keeping it on the farm.",
+    "facts": "The US EPA lists nutrients, bacteria and pesticides among pollutants that conservation measures can keep out of runoff.[2] Protecting a source can reduce treatment costs or delay the need for more equipment.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Basic Information about Source Water Protection",
+        "url": "https://www.epa.gov/sourcewaterprotection/basic-information-about-source-water-protection",
+        "from": "US EPA",
+        "date": "2026-01-13"
+      },
+      {
+        "kind": "read",
+        "title": "Nonpoint Source: Agriculture",
+        "url": "https://www.epa.gov/nps/nonpoint-source-agriculture",
+        "from": "US EPA"
+      },
+      {
+        "kind": "law",
+        "title": "National Primary Drinking Water Regulations",
+        "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "from": "US EPA"
+      }
+    ]
+  }
+}

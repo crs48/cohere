@@ -1,0 +1,291 @@
+{
+  "water-access-1": {
+    "about": "A water report for a whole town may say little about the last stretch of pipe. A kitchen sample would come from the tap a renter will use.",
+    "origin": "New Jersey’s Private Well Testing Act took effect through regulations in 2002.[1] Landlords covered by it have to give tenants well test results.[1]",
+    "agree": "A renter should find out about a problem before signing a lease. The owner can arrange testing between tenants.",
+    "disagree": "A single sample can give false comfort. I’d rather require an owner to investigate a concern promptly and pay for repairs.",
+    "facts": "New Jersey requires covered landlords to test well water every five years.[1] US EPA guidance identifies a lead service line as a major source of lead when present.[2] A well test and a kitchen test can answer different questions.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Private Well Testing Act (PWTA)",
+        "url": "https://dep.nj.gov/privatewells/pwta",
+        "from": "New Jersey DEP"
+      },
+      {
+        "kind": "read",
+        "title": "LCRI Questions and Answers",
+        "url": "https://www.epa.gov/ground-water-and-drinking-water/lcri-questions-and-answers",
+        "from": "US EPA"
+      },
+      {
+        "kind": "read",
+        "title": "Guidelines for Testing Well Water",
+        "url": "https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html",
+        "from": "CDC",
+        "date": "2024-07-01"
+      },
+      {
+        "kind": "video",
+        "title": "Step 4: Collect Samples",
+        "url": "https://www.youtube.com/watch?v=Ib6gZhrBw6Y",
+        "from": "NHDES",
+        "date": "2023-10-17"
+      }
+    ]
+  },
+  "water-access-2": {
+    "about": "Two fountains in the same hall can have different fittings. A result posted at the fountain could say when it was sampled and what happened next.",
+    "origin": "US EPA guidance for schools describes sampling at individual outlets to help locate a source of lead.[1]",
+    "agree": "A family should be able to check the fountain a child uses without searching through a building report.",
+    "disagree": "A stale reading on the wall can be misleading after repairs. A single updated record with quick notices may work better.",
+    "facts": "New York collected school drinking water results for its 2023 to 2025 compliance period.[2] The EPA recommends samples from drinking and cooking outlets and describes a follow-up test to tell a fixture from the pipes behind it.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "3Ts for Reducing Lead in Drinking Water in Schools and Child Care Facilities",
+        "url": "https://www.epa.gov/sites/default/files/2018-09/documents/final_revised_3ts_manual_508.pdf",
+        "from": "US EPA",
+        "date": "2018"
+      },
+      {
+        "kind": "data",
+        "title": "Lead Testing in School Drinking Water Sampling and Results: Compliance Period 2023-2025",
+        "url": "https://health.data.ny.gov/Health/Lead-Testing-in-School-Drinking-Water-Sampling-and/rygk-rhum",
+        "from": "New York State Department of Health",
+        "date": "2023"
+      },
+      {
+        "kind": "read",
+        "title": "LCRI Questions and Answers",
+        "url": "https://www.epa.gov/ground-water-and-drinking-water/lcri-questions-and-answers",
+        "from": "US EPA"
+      },
+      {
+        "kind": "video",
+        "title": "Step 3: Prepare for Sampling",
+        "url": "https://www.youtube.com/watch?v=px8jdGcX7TI",
+        "from": "NHDES",
+        "date": "2023-10-17"
+      },
+      {
+        "kind": "video",
+        "title": "Step 4: Collect Samples",
+        "url": "https://www.youtube.com/watch?v=Ib6gZhrBw6Y",
+        "from": "NHDES",
+        "date": "2023-10-17"
+      }
+    ]
+  },
+  "water-access-3": {
+    "about": "A service line joins a building to the water main.[3] Paying for work on the homeowner’s side can decide whether the whole line gets replaced.",
+    "origin": "US lead rules require water systems to inventory the lines serving homes, including ones whose material is unknown.[1]",
+    "agree": "If one owner cannot pay, everyone who lives there keeps waiting. Public funding lets a crew finish the entire street.",
+    "disagree": "An owner gains an improvement to private property. I’d reserve public funds for households that could not afford their share.",
+    "facts": "The US EPA’s lead rule calls for replacing most covered lead lines under a system’s control within ten years.[1] In 2024 the EPA explained that a public loan fund can cover a whole line even on private property.[3] In 2026 the city of Columbus described replacing lines on both sides of the property boundary at no extra charge to owners.[4]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "LCRI Questions and Answers",
+        "url": "https://www.epa.gov/ground-water-and-drinking-water/lcri-questions-and-answers",
+        "from": "US EPA"
+      },
+      {
+        "kind": "read",
+        "title": "Water Affordability Needs Assessment",
+        "url": "https://www.epa.gov/waterfinancecenter/water-affordability-needs-assessment",
+        "from": "US EPA"
+      },
+      {
+        "kind": "law",
+        "title": "Implementing Lead Service Line Replacement Projects Funded by the Drinking Water State Revolving Fund",
+        "url": "https://www.epa.gov/system/files/documents/2024-05/implementing-lslr-projects-funded-by-the-dwsrf.pdf",
+        "from": "US EPA",
+        "date": "2024-05-01"
+      },
+      {
+        "kind": "video",
+        "title": "Press Conference: Lead Safe Columbus",
+        "url": "https://www.youtube.com/watch?v=_Q3IYvxSJpA",
+        "from": "City of Columbus",
+        "date": "2026-04-29"
+      }
+    ]
+  },
+  "water-access-4": {
+    "about": "A household well has no utility sending a report. The owner has to decide which tests to order and how often to repeat them.[1]",
+    "origin": "In the US, federal public water rules leave privately owned wells outside the system of routine government oversight.[1]",
+    "agree": "Neighbors can share an underground water source. Free checks could reveal a local problem before each household discovers it alone.",
+    "disagree": "Public money could go further by paying for tests after a flood or where families cannot afford them.",
+    "facts": "In 2024 the CDC recommended yearly testing for bacteria, nitrates, dissolved solids and acidity, with other tests chosen for local risks.[1] New Jersey requires periodic testing for certain rentals.[2] Advice and legal duties differ.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Guidelines for Testing Well Water",
+        "url": "https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html",
+        "from": "CDC",
+        "date": "2024-07-01"
+      },
+      {
+        "kind": "read",
+        "title": "Private Well Testing Act (PWTA)",
+        "url": "https://dep.nj.gov/privatewells/pwta",
+        "from": "New Jersey DEP"
+      },
+      {
+        "kind": "read",
+        "title": "CCR Information for Consumers",
+        "url": "https://www.epa.gov/ccr/ccr-information-consumers",
+        "from": "US EPA",
+        "date": "2026-11-10"
+      }
+    ]
+  },
+  "water-access-5": {
+    "about": "Investigating a complaint could start with checking recent work on the pipes. A change in flavor alone does not tell a resident what caused it.",
+    "origin": "New York City invites residents to report changes in drinking water through its city service line or online.[1]",
+    "agree": "Someone who drinks the same water daily might notice a change before the next scheduled sample.",
+    "disagree": "A change confined to one glass could come from a filter at home. I’d start with household checks before calling in a crew.",
+    "facts": "New York City notes that chlorine odors may stand out more in warm weather.[1] The CDC says utilities sometimes switch disinfectants during the year.[2] A familiar explanation for some changes cannot identify the cause at a particular tap.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Drinking Water FAQs",
+        "url": "https://www.nyc.gov/site/dep/water/drinking-water-frequently-asked-questions.page",
+        "from": "New York City DEP"
+      },
+      {
+        "kind": "read",
+        "title": "About Water Disinfection with Chlorine and Chloramine",
+        "url": "https://www.cdc.gov/drinking-water/about/about-water-disinfection-with-chlorine-and-chloramine.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "read",
+        "title": "About Choosing Home Water Filters",
+        "url": "https://www.cdc.gov/drinking-water/prevention/about-choosing-home-water-filters.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      }
+    ]
+  },
+  "water-access-6": {
+    "about": "A utility can set up pickup points or bring water to each address. Carrying enough for a family becomes a bigger task as an outage stretches on.",
+    "origin": "In 2022 Michigan offered bottled water delivery in Benton Harbor for residents unable to get to distribution sites.[1]",
+    "agree": "People already pay to receive water at home. Having to find a car or carry heavy bottles shifts the cost of the failure onto them.",
+    "disagree": "Trucks sent to every door could slow help for people who need it most. I’d combine pickup sites with delivery on request.",
+    "facts": "US guidance distinguishes a boil notice from a warning against drinking or using the water.[2] The latter warnings can require bottled water for more tasks.[2] Michigan’s plan included pickup and home delivery.[1]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Bottled water distribution plan updated for holidays and to reflect demand",
+        "url": "https://www.michigan.gov/mdhhs/inside-mdhhs/newsroom/2022/12/20/bh-water",
+        "from": "Michigan DHHS",
+        "date": "2022-12-20"
+      },
+      {
+        "kind": "read",
+        "title": "Drinking Water Advisories: An Overview",
+        "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html/",
+        "from": "CDC",
+        "date": "2026-12-16"
+      },
+      {
+        "kind": "read",
+        "title": "Water Decontamination Frequently Asked Questions for Customers",
+        "url": "https://www.epa.gov/waterutilityresponse/water-decontamination-frequently-asked-questions-customers",
+        "from": "US EPA"
+      }
+    ]
+  },
+  "water-access-7": {
+    "about": "A utility could charge nothing for a basic amount and bill for use above it. A fixed amount per household goes further for someone who lives alone.",
+    "origin": "South Africa’s free basic municipal services program includes a water allowance for low-income households.[1] The amount can vary by municipality.[1]",
+    "agree": "A small guaranteed supply keeps the essentials within reach without asking neighbors to prove they are struggling.",
+    "disagree": "A discount tied to need and family size would give more help to large households on tight budgets.",
+    "facts": "South African government guidance describes a basic allowance of at least 6,000 liters per household per month under its program.[1] US utilities also use discounts and special rates to help customers pay.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "How do I access free basic municipal services?",
+        "url": "https://www.gov.za/nso/faq/government-services/how-do-i-access-free-basic-municipal-services",
+        "from": "South African Government"
+      },
+      {
+        "kind": "read",
+        "title": "Water Affordability Needs Assessment",
+        "url": "https://www.epa.gov/waterfinancecenter/water-affordability-needs-assessment",
+        "from": "US EPA"
+      },
+      {
+        "kind": "read",
+        "title": "Water Affordability Resources for Consumers",
+        "url": "https://www.epa.gov/waterfinancecenter/water-affordability-resources-consumers",
+        "from": "US EPA"
+      }
+    ]
+  },
+  "water-access-8": {
+    "about": "A missed bill can lead to a payment plan, an outstanding debt or a shutoff. The decision affects everyone in the home, whoever owes the money.",
+    "origin": "California’s Water Shutoff Protection Act sets conditions that community water systems must meet before ending residential service for nonpayment.[1]",
+    "agree": "Without a last resort for collecting bills, neighbors who do pay might have to cover the gap and keep the system running.",
+    "disagree": "A debt can be collected in other ways. Losing water makes it harder for a family to cook, wash or stay in the home.",
+    "facts": "California’s 2024 guide says a payment must be at least 60 days late and customers must get at least seven business days’ notice before a shutoff.[1] In 2024 the US EPA estimated that 12.1 million to 19.2 million households lacked affordable water services.[2]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Water Shutoff Protection Act FAQs SB 3 (Dodd, 2023)",
+        "url": "https://www.waterboards.ca.gov/water_issues/programs/conservation_portal/assistance/docs/water-shutoff-protection-acts-faq-sb-3-dodd-2023.pdf",
+        "from": "California State Water Resources Board"
+      },
+      {
+        "kind": "read",
+        "title": "Water Affordability Needs Assessment",
+        "url": "https://www.epa.gov/waterfinancecenter/water-affordability-needs-assessment",
+        "from": "US EPA"
+      },
+      {
+        "kind": "read",
+        "title": "Water Affordability Resources for Consumers",
+        "url": "https://www.epa.gov/waterfinancecenter/water-affordability-resources-consumers",
+        "from": "US EPA"
+      }
+    ]
+  },
+  "water-access-9": {
+    "about": "A brand can name a bottling plant without telling a buyer which well, spring or town supplied the water.",
+    "origin": "Canadian labeling rules already distinguish spring and mineral waters from other kinds of bottled water when it comes to naming the source.[1]",
+    "agree": "I’d like to know if I’m paying for water from a public supply or a spring where local families also draw water.",
+    "disagree": "A plant that blends several sources might have to change labels often. A batch number and a public lookup could be more accurate.",
+    "facts": "Health Canada says spring and mineral water labels must give the geographic location of the underground source.[1] In the US, bottled spring water can come from a borehole feeding the same spring under specific conditions.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Frequently Asked Questions about Bottled Water - Canada.ca",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/information-product/frequently-asked-questions-about-bottled-water.html",
+        "from": "Health Canada"
+      },
+      {
+        "kind": "read",
+        "title": "Bottled Water Everywhere: Keeping it Safe",
+        "url": "https://www.fda.gov/consumers/consumer-updates/bottled-water-everywhere-keeping-it-safe",
+        "from": "FDA"
+      },
+      {
+        "kind": "read",
+        "title": "CCR Information for Consumers",
+        "url": "https://www.epa.gov/ccr/ccr-information-consumers",
+        "from": "US EPA",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "video",
+        "title": "Here’s what’s in your bottled water (Marketplace)",
+        "url": "https://www.youtube.com/watch?v=I75qa0kTeY4",
+        "from": "CBC News",
+        "date": "2018-04-06"
+      }
+    ]
+  }
+}

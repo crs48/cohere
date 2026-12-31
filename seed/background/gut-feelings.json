@@ -1,0 +1,307 @@
+{
+  "gut-feelings-1": {
+    "about": "Both apartments are in your price range. You’re already picturing your books in one of them when a friend asks what makes it the better fit.",
+    "origin": "A 1991 experiment used strawberry jam to test what happens to a preference when you have to give reasons for it.[1]",
+    "agree": "I recognize the pull toward a particular choice right away. It can take days to find words for something as subtle as the light in a room.",
+    "disagree": "It’s often the work of explaining a choice that makes up my mind. Until I hear my reasons, each place has something going for it.",
+    "facts": "Students asked to analyze why they liked a jam agreed less with expert ratings than students who skipped that step.[1] Agreement with experts is only one yardstick. Someone might know perfectly well which jam they want on toast and disagree with the judges.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Thinking too much: introspection can reduce the quality of preferences and decisions",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2016668/",
+        "from": "T D Wilson",
+        "date": "1991-02"
+      },
+      {
+        "kind": "study",
+        "title": "This outcome feels right! subjective evaluations of coin flip outcomes reflect previously stated preferences",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34214085/",
+        "from": "Mariela E Jaffé",
+        "date": "2021-07-02"
+      },
+      {
+        "kind": "video",
+        "title": "Explorations of the Mind: Intuition with Daniel Kahneman",
+        "url": "https://www.youtube.com/watch?v=dddFfRaBPqg",
+        "from": "University of California Television",
+        "date": "2008-01-31"
+      }
+    ]
+  },
+  "gut-feelings-2": {
+    "about": "You’ve just accepted an invitation and you feel a familiar tightness in your chest. The question is how much room to leave for a change of mind.",
+    "origin": "In 2014 psychologist Alison Wood Brooks tested whether people could give the jitters before a performance a different meaning.[1]",
+    "agree": "I can agree out of politeness before I’ve thought about what it will cost me. That moment of unease is reason enough to ask for a pause.",
+    "disagree": "The things I’m keenest to try often make me nervous. If someone is counting on me, I’d want a clearer reason to reopen the decision.",
+    "facts": "In experiments that included singing and public speaking, people who treated their nerves as excitement performed better than those who tried to calm down.[1] That tells us something about nerves before a performance. It can’t explain a particular feeling in the chest.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Get excited: reappraising pre-performance anxiety as excitement",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24364682/",
+        "from": "Alison Wood Brooks",
+        "date": "2014-06"
+      },
+      {
+        "kind": "study",
+        "title": "Knowing your own heart: distinguishing interoceptive accuracy from interoceptive awareness",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25451381/",
+        "from": "Sarah N Garfinkel",
+        "date": "2015-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Somatic marker hypothesis",
+        "url": "https://en.wikipedia.org/wiki/Somatic_marker_hypothesis",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "gut-feelings-3": {
+    "about": "There’s the pleasure of being let off the hook at the last minute. Then there’s the separate question of how the evening would have gone if you’d shown up.",
+    "origin": "In 2014 researchers asked bus and train passengers to talk to a stranger, keep to themselves or ride as usual to study the appeal of solitude.[2]",
+    "agree": "As soon as I cancel, I’m free of the rush to get ready. I can be almost giddy with relief and still feel sorry later that I missed my friends.",
+    "disagree": "I know the difference between dreading the trip and dreading the visit. When it’s just the trip, I’m usually looking for a ride, not a way out.",
+    "facts": "In a 2024 experiment with 50 people, the relief of avoiding an unpleasant sensation acted like a reward and helped predict later choices.[1] The test compared relief with winning money.[1] It didn’t test whether people regretted canceling plans.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "What a relief! The pleasure of threat avoidance",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37971851/",
+        "from": "Lu Leng",
+        "date": "2024-04"
+      },
+      {
+        "kind": "study",
+        "title": "Mistakenly seeking solitude",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25019381/",
+        "from": "Nicholas Epley",
+        "date": "2014-10"
+      },
+      {
+        "kind": "study",
+        "title": "The role of context in persistent avoidance and the predictive value of relief",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33517221/",
+        "from": "S Papalini",
+        "date": "2021-03"
+      }
+    ]
+  },
+  "gut-feelings-4": {
+    "about": "Imagine someone offering you a ticket you can’t decide whether to take. The moment you decline, you picture the spare seat going to somebody else.",
+    "origin": "A 2021 study tested a familiar trick for hard choices.[1] Flip a coin and see whether the answer pleases you.[1]",
+    "agree": "A possible loss is too vague until I hear myself turn the offer down. The little pang that follows tells me what I was hoping for.",
+    "disagree": "Once I’ve said no, I feel the awkwardness of changing my answer. I learn more by imagining each choice in private first.",
+    "facts": "Across 3 studies, reactions to a coin toss tended to match preferences people had already expressed.[1] Tossing a coin didn’t reliably bring their final choices any closer to those preferences.[1] A spoken refusal has social consequences a coin toss lacks.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "This outcome feels right! subjective evaluations of coin flip outcomes reflect previously stated preferences",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34214085/",
+        "from": "Mariela E Jaffé",
+        "date": "2021-07-02"
+      },
+      {
+        "kind": "study",
+        "title": "Deciding advantageously after flipping a coin",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35077952/",
+        "from": "Mariela E Jaffé",
+        "date": "2022-03"
+      },
+      {
+        "kind": "study",
+        "title": "Thinking too much: introspection can reduce the quality of preferences and decisions",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2016668/",
+        "from": "T D Wilson",
+        "date": "1991-02"
+      }
+    ]
+  },
+  "gut-feelings-5": {
+    "about": "On the high diving board you might long to feel the drop and dread it at the same time. Can you tell those feelings apart up there?",
+    "origin": "In 2018 researchers used a fear of spiders to study what happens when people have a reason to approach something they’d usually avoid.[1]",
+    "agree": "I ask myself whether I’d be disappointed if the pool closed. If the answer is yes, I can feel the wish underneath the shaking.",
+    "disagree": "When I’m scared the need to get away fills my whole attention. I have to get back to solid ground to know if I’d like another try.",
+    "facts": "Even people very afraid of spiders became less likely to avoid a frightening option when it carried a social reward or an imaginary cash prize.[1] The test measured what they chose.[1] Being able to name a wish in the middle of fear is a different skill.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Social and monetary incentives counteract fear-driven avoidance: Evidence from approach-avoidance decisions",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29747141/",
+        "from": "Andre Pittig",
+        "date": "2018-09"
+      },
+      {
+        "kind": "wiki",
+        "title": "Approach-avoidance conflict",
+        "url": "https://en.wikipedia.org/wiki/Approach-avoidance_conflict",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Get excited: reappraising pre-performance anxiety as excitement",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24364682/",
+        "from": "Alison Wood Brooks",
+        "date": "2014-06"
+      }
+    ]
+  },
+  "gut-feelings-6": {
+    "about": "There’s a difference between giving a new neighbor a wide berth and deciding they’re a bad person. How much do you need to know to do the former?",
+    "origin": "A 2006 experiment asked how quickly people form opinions about a stranger’s character from a glimpse of a face.[2]",
+    "agree": "I don’t owe a stranger my company. Keeping a little space lets me see how they treat other people before I get closer.",
+    "disagree": "A stranger may just remind me of someone I know. If I always pull away, I’ll never get the evidence that could change my mind.",
+    "facts": "Seeing a face for a tenth of a second was enough for judgments much like those people made with unlimited time.[2] A 2022 review found that judgments of trustworthiness from faces were only modestly accurate.[1] A quick impression can stick and still be wrong.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Accuracy in Facial Trustworthiness Impressions: Kernel of Truth or Modern Physiognomy? A Meta-Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34609231/",
+        "from": "Y Z Foo",
+        "date": "2022-11"
+      },
+      {
+        "kind": "study",
+        "title": "First impressions: making up your mind after a 100-ms exposure to a face",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16866745/",
+        "from": "Janine Willis",
+        "date": "2006-07"
+      },
+      {
+        "kind": "video",
+        "title": "Should you trust your first impression? - Peter Mende-Siedlecki",
+        "url": "https://www.youtube.com/watch?v=eK0NzsGRceg",
+        "from": "TED-Ed",
+        "date": "2013-08-15"
+      },
+      {
+        "kind": "post",
+        "title": "Jon Freeman on impressions of trustworthiness that people may never endorse",
+        "url": "https://bsky.app/profile/freemanjb.bsky.social/post/3l562cee2ji2f",
+        "from": "Jon Freeman on Bluesky",
+        "date": "2024-09-27"
+      }
+    ]
+  },
+  "gut-feelings-7": {
+    "about": "An exciting job offer often comes with a charming person making the pitch. Which do you read better on instinct, the person or the prospects?",
+    "origin": "In 2009 psychologists Daniel Kahneman and Gary Klein set out to explain why some expert hunches work so well and others fail.[1]",
+    "agree": "I see how people respond to a small setback every day. Big chances come along too rarely for me to have that kind of practice.",
+    "disagree": "I know when the work itself makes me want to get started. A friendly manner can hide a great deal about how someone will act under pressure.",
+    "facts": "Kahneman and Klein stressed the need for patterns that repeat and chances to learn them.[1] Feeling sure was a poor guide to accuracy.[1] A separate review found only a weak link between looking trustworthy and acting that way.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Conditions for intuitive expertise: a failure to disagree",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19739881/",
+        "from": "Daniel Kahneman",
+        "date": "2009-09"
+      },
+      {
+        "kind": "study",
+        "title": "Accuracy in Facial Trustworthiness Impressions: Kernel of Truth or Modern Physiognomy? A Meta-Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34609231/",
+        "from": "Y Z Foo",
+        "date": "2022-11"
+      },
+      {
+        "kind": "video",
+        "title": "Explorations of the Mind: Intuition with Daniel Kahneman",
+        "url": "https://www.youtube.com/watch?v=dddFfRaBPqg",
+        "from": "University of California Television",
+        "date": "2008-01-31"
+      }
+    ]
+  },
+  "gut-feelings-8": {
+    "about": "You walk out of a job interview eager to accept. By breakfast you’ve had time away from the room and the people who made the offer.",
+    "origin": "In 2024 a Duke University team tested the advice to sleep on a decision with a pretend garage sale.[2]",
+    "agree": "In the morning the thrill of being asked has worn off. If I’m still keen when I picture the commute, that’s useful news.",
+    "disagree": "I can wake up with the same blind spot I went to bed with. I’d give more weight to a fresh piece of information than a familiar feeling.",
+    "facts": "People judging boxes of equal value right away favored those with the best items on top.[2] Those judging the next day showed no such preference.[2] The experiment tested a delay, leaving open what it means when a particular feeling returns.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "First impressions or good endings? Preferences depend on when you ask",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39250230/",
+        "from": "Alyssa H Sinclair",
+        "date": "2024-10"
+      },
+      {
+        "kind": "news",
+        "title": "Yet Another Reason Why You Should Sleep on it Before Making an Important Decision",
+        "url": "https://today.duke.edu/2024/09/science-of-first-impressions",
+        "from": "Duke Today",
+        "date": "2024-09-22"
+      },
+      {
+        "kind": "study",
+        "title": "Conditions for intuitive expertise: a failure to disagree",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19739881/",
+        "from": "Daniel Kahneman",
+        "date": "2009-09"
+      }
+    ]
+  },
+  "gut-feelings-9": {
+    "about": "Your heart is racing as a friend walks in. You can be quite sure of the pounding and still wonder whether you’re excited, embarrassed or just winded.",
+    "origin": "A 2015 paper separated the ability to detect a heartbeat from people’s beliefs about how well they sense what goes on inside them.[1]",
+    "agree": "The flutter deserves my attention even if my first explanation is unfair to my friend. I can wait for more clues before I act.",
+    "disagree": "Once I expect bad news, I can mistake an ordinary heartbeat for racing. Even my description of the sensation comes colored by the story.",
+    "facts": "How well people thought they could sense their bodies gave only a partial guide to how well they detected their heartbeats.[1] In separate experiments, people could learn to read nervous arousal as excitement.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Knowing your own heart: distinguishing interoceptive accuracy from interoceptive awareness",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25451381/",
+        "from": "Sarah N Garfinkel",
+        "date": "2015-01"
+      },
+      {
+        "kind": "study",
+        "title": "Get excited: reappraising pre-performance anxiety as excitement",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24364682/",
+        "from": "Alison Wood Brooks",
+        "date": "2014-06"
+      },
+      {
+        "kind": "video",
+        "title": "Interoception: the sixth sense we use to read hidden signals from our body",
+        "url": "https://www.youtube.com/watch?v=9i5nSa8GPgE",
+        "from": "The Conversation",
+        "date": "2024-01-11"
+      }
+    ]
+  },
+  "gut-feelings-10": {
+    "about": "A sensitive listener might pick up on embarrassment that everyone else misses. Judging character means guessing how that person will act on other days too.",
+    "origin": "In 2019 researchers revisited an old question in psychology.[1] How much does the skill of the judge matter if some people are easier to read than others?[1]",
+    "agree": "I notice the small pause before someone gives credit to a rival. A string of such moments tells me more about their generosity than a polished speech.",
+    "disagree": "I can pick up on embarrassment and still get its cause wrong. A quiet person might be deeply kind without giving me many clues.",
+    "facts": "Across 4 groups, skilled judges stood out most when the people they were judging gave clear clues to their personalities.[1] That leaves room for real differences in skill.[1] It doesn’t establish that feeling other people’s emotions strongly gives you that skill.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Reassessing the good judge of personality",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29939039/",
+        "from": "Katherine H Rogers",
+        "date": "2019-07"
+      },
+      {
+        "kind": "study",
+        "title": "Accuracy in Facial Trustworthiness Impressions: Kernel of Truth or Modern Physiognomy? A Meta-Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34609231/",
+        "from": "Y Z Foo",
+        "date": "2022-11"
+      },
+      {
+        "kind": "video",
+        "title": "Should you trust your first impression? - Peter Mende-Siedlecki",
+        "url": "https://www.youtube.com/watch?v=eK0NzsGRceg",
+        "from": "TED-Ed",
+        "date": "2013-08-15"
+      }
+    ]
+  }
+}

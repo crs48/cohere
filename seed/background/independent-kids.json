@@ -1,0 +1,280 @@
+{
+  "independent-kids-1": {
+    "about": "Picture a child who knows the way, keeps an eye on driveways and comes straight home. A path through a park and a short walk across busy roads can put very different demands on that child.",
+    "origin": "In 2017 a team at the University of Iowa reported a test that let children walk across a stream of moving cars without risking a real collision.[1]",
+    "agree": "I can walk the route with a child until they know every turn and let them try a quiet stretch first. Having a real destination gives them a reason to pay close attention.",
+    "disagree": "A child can be careful and still misjudge how fast a car is coming. On the day a driver turns without looking, knowing the route by heart won’t be enough.",
+    "facts": "In the Iowa simulation, cars hit eight-year-olds on 6% of crossings and ten-year-olds on 5%.[1] The test involved a single lane of traffic moving at 25 mph.[1] The American Academy of Pediatrics says children usually aren’t ready to walk to school without an adult until about age 10.[2] The test rates aren’t estimates for a walk to school.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Why children struggle to cross busy streets safely",
+        "url": "https://now.uiowa.edu/news/2017/04/why-children-struggle-cross-busy-streets-safely",
+        "from": "University of Iowa",
+        "date": "2017-04-20"
+      },
+      {
+        "kind": "read",
+        "title": "Walking and Biking to School: How to Keep Kids Safe",
+        "url": "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/safety-on-the-way-to-school.aspx",
+        "from": "American Academy of Pediatrics",
+        "date": "2026-08-28"
+      },
+      {
+        "kind": "study",
+        "title": "Children’s Independent Mobility: an international comparison and recommendations for action",
+        "url": "https://www.nuffieldfoundation.org/wp-content/uploads/2015/08/7350_PSI_Report_CIM_final.pdf",
+        "from": "Policy Studies Institute",
+        "date": "2015-07"
+      }
+    ]
+  },
+  "independent-kids-2": {
+    "about": "Think of a daylight trip with no transfers. A child can name the stops in order. The harder bit is knowing what to do on the day the bus takes a detour.",
+    "origin": "A 2015 study across 16 countries asked whether children could take local buses alone.[2] In 2021 British Columbia made public transit free for children age 12 and under.[3]",
+    "agree": "A child might already know how to find the right bus, ask the driver for help and handle a missed stop. Why make them wait for a lift every time they visit a friend?",
+    "disagree": "A familiar trip can turn unfamiliar in a hurry. At that age I’d want someone along who could sort out a canceled bus or help if another passenger made the child uneasy.",
+    "facts": "In Canada, BC Transit lets children ages 6 to 12 ride free on their own.[1] Children 5 and under must ride with someone at least 12.[1] The agency leaves readiness to families and suggests practicing together.[1] Permission to ride says little about how well a particular child could manage a disruption.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Parents and Guardians: Get Your Kids BusReady",
+        "url": "https://busready.bctransit.com/parents-and-guardians/",
+        "from": "BC Transit"
+      },
+      {
+        "kind": "study",
+        "title": "Children’s Independent Mobility: an international comparison and recommendations for action",
+        "url": "https://www.nuffieldfoundation.org/wp-content/uploads/2015/08/7350_PSI_Report_CIM_final.pdf",
+        "from": "Policy Studies Institute",
+        "date": "2015-07"
+      },
+      {
+        "kind": "news",
+        "title": "Children 12 and under will soon ride free on B.C. public transit",
+        "url": "https://news.gov.bc.ca/releases/2021PREM0051-001564",
+        "from": "Government of British Columbia",
+        "date": "2021-08-09"
+      }
+    ]
+  },
+  "independent-kids-3": {
+    "about": "Suppose a child can play in the square or visit a friend as long as they come home by supper. Should being reachable at every moment be a condition of giving them that freedom?",
+    "origin": "Utah changed its definition of neglect in 2018.[1] The law makes room for children to travel and play on their own if their needs are met and they’re mature enough to avoid unreasonable danger.[1]",
+    "agree": "Parents know which doors their child can knock on and which corners to avoid. Making a family buy and maintain a device to use the local park puts a price on ordinary freedom.",
+    "disagree": "If a game moves to another street or a child gets turned around, the people responsible for them need a way to find out. A simple phone can do that without much fuss.",
+    "facts": "In a 2012 Australian study, owning a mobile phone was linked to permission to go places independently only among boys at urban primary schools.[2] The researchers compared several groups of children in towns and rural areas.[2] The study couldn’t tell whether having a phone led parents to give more freedom.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Child Neglect Amendments",
+        "url": "https://le.utah.gov/~2018/bills/sbillenr/SB0065.pdf",
+        "from": "Utah State Legislature",
+        "date": "2018"
+      },
+      {
+        "kind": "study",
+        "title": "Young and free? A study of independent mobility among urban and rural dwelling Australian children",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22497720/",
+        "from": "Alison Carver and others",
+        "date": "2012-04-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Free-range parenting",
+        "url": "https://en.wikipedia.org/wiki/Free-range_parenting",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "data",
+        "title": "Promoting children’s independence: What parents say vs do",
+        "url": "https://www.mottpoll.org/reports/promoting-childrens-independence-what-parents-say-vs-do",
+        "from": "Mott Poll on Children’s Health",
+        "date": "2023-10-16"
+      }
+    ]
+  },
+  "independent-kids-4": {
+    "about": "Suppose you and a child agree that they can explore beyond the usual few blocks while you can see the location of their watch. Does that change where you’d let them go?",
+    "origin": "In 2024 researchers reviewed a new way for parents to keep an eye on children and teenagers, using digital devices to follow their movements.[1]",
+    "agree": "A map would save me from calling every time a child was a few minutes late. I could let them take a longer path home and leave them in peace along the way.",
+    "disagree": "A dot tells me where the watch is, with no clue how the child is doing. If I wouldn’t trust them out there without the map, seeing the dot wouldn’t change my mind.",
+    "facts": "A 2021 study found that younger children were more accepting of digital tracking than older participants.[2] People of all ages cared about the trustworthiness of whoever was watching.[2] The 2024 review found little evidence on the long-term effects and called for studies following families over time.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Digital Location Tracking of Children and Adolescents: A Theoretical Framework and Review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39465477/",
+        "from": "Isabella Davis and others",
+        "date": "2024-10-28"
+      },
+      {
+        "kind": "study",
+        "title": "The Roles of Privacy and Trust in Children’s Evaluations and Explanations of Digital Tracking",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34117781/",
+        "from": "Child Development",
+        "date": "2021-06-12"
+      },
+      {
+        "kind": "data",
+        "title": "Promoting children’s independence: What parents say vs do",
+        "url": "https://www.mottpoll.org/reports/promoting-childrens-independence-what-parents-say-vs-do",
+        "from": "Mott Poll on Children’s Health",
+        "date": "2023-10-16"
+      }
+    ]
+  },
+  "independent-kids-5": {
+    "about": "A child wants to walk down the block for bread. You could rehearse the trip, put your number on a card and agree on a time to be back. Would you wait until they had a smartphone?",
+    "origin": "In 2023 a US children’s hospital poll asked parents how much independence they gave children, right down to letting them find something in a different aisle at the store.[1]",
+    "agree": "Getting there and back with the right change is a small adventure. I’d like a child to learn they can ask the clerk a question and solve a problem without calling home.",
+    "disagree": "The first trip already has plenty of moving parts. A way to call me or look up the way home would let a child who’s nervous about getting stuck give it a try sooner.",
+    "facts": "In the 2023 Mott poll, half of US parents of children ages 9 to 11 said their child found items in a store while the parent was in another aisle.[1] A third let them walk or bike to a friend’s house without an adult.[1] Neither task tells us when a child needs a smartphone.",
+    "links": [
+      {
+        "kind": "data",
+        "title": "Promoting children’s independence: What parents say vs do",
+        "url": "https://www.mottpoll.org/reports/promoting-childrens-independence-what-parents-say-vs-do",
+        "from": "Mott Poll on Children’s Health",
+        "date": "2023-10-16"
+      },
+      {
+        "kind": "read",
+        "title": "Parents and Guardians: Get Your Kids BusReady",
+        "url": "https://busready.bctransit.com/parents-and-guardians/",
+        "from": "BC Transit"
+      },
+      {
+        "kind": "study",
+        "title": "Young and free? A study of independent mobility among urban and rural dwelling Australian children",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22497720/",
+        "from": "Alison Carver and others",
+        "date": "2012-04-11"
+      }
+    ]
+  },
+  "independent-kids-6": {
+    "about": "Imagine a den behind a hedge. An adult close by could hear a shout but couldn’t see the game or step in the moment someone tried something tricky.",
+    "origin": "In 2024 the Canadian Paediatric Society included exploring out of adult sight in its advice on the kinds of risks children can learn from in play.[1]",
+    "agree": "A secret base feels different when it really is secret. Children can invent rules, try being brave and work out a quarrel without turning to see what a grown-up thinks.",
+    "disagree": "An adult can give children space while keeping them in view. The child who’s quietly being pushed out of the game may be the one least likely to shout for help.",
+    "facts": "A 2015 review linked outdoor play involving some risk to benefits including more physical activity.[2] The authors called for stronger studies.[2] They looked at a range of activities, so the results can’t tell us whether being out of sight is the part children need.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "As safe as necessary : Risky play for children",
+        "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/risky-play",
+        "from": "Canadian Paediatric Society",
+        "date": "2024-06"
+      },
+      {
+        "kind": "study",
+        "title": "What is the Relationship between Risky Outdoor Play and Health in Children? A Systematic Review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26062038/",
+        "from": "Mariana Brussoni and others",
+        "date": "2015-06-08"
+      },
+      {
+        "kind": "video",
+        "title": "Why kids need to take more risks",
+        "url": "https://www.youtube.com/watch?v=kRAl4Xgs_NU",
+        "from": "TED-Ed",
+        "date": "2026-04-16"
+      }
+    ]
+  },
+  "independent-kids-7": {
+    "about": "A class leaves a museum and a child stays behind in the gift shop. Everyone is reunited quickly. Should the next class going to a library down the street have to follow new rules too?",
+    "origin": "In 2018 England’s Department for Education asked schools to record even close calls on visits and check whether their plans had worked.[1]",
+    "agree": "A missed head count could happen on the shortest outing. One scare is enough to show the gap, and a common rule means a substitute teacher knows what to do anywhere.",
+    "disagree": "If the problem was a museum with several exits, fix the plan for places like that. Extra rules on every short walk can put teachers off taking children out at all.",
+    "facts": "England’s guidance separates everyday outings from trips needing extra planning.[1] In Victoria, Australia, guidance updated in 2023 sets different staffing rules for local trips and day trips.[2] It generally calls for at least two staff members, with exceptions.[2] A school can set a common minimum and still vary the details.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Health and safety on educational visits",
+        "url": "https://www.gov.uk/government/publications/health-and-safety-on-educational-visits/health-and-safety-on-educational-visits",
+        "from": "Department for Education",
+        "date": "2018-11-26"
+      },
+      {
+        "kind": "law",
+        "title": "Excursions: Supervision",
+        "url": "https://www2.education.vic.gov.au/pal/excursions/guidance/supervision",
+        "from": "Victoria Department of Education",
+        "date": "2023-09-27"
+      },
+      {
+        "kind": "read",
+        "title": "Getting the balance right",
+        "url": "https://www.hse.gov.uk/education/sensible-leadership/getting-balance-right.htm",
+        "from": "Health and Safety Executive"
+      }
+    ]
+  },
+  "independent-kids-8": {
+    "about": "For a few hours after school, children could draw with chalk and play ball right outside home. Drivers would have to take another route, and neighbors would need a way to get to their doors.",
+    "origin": "The group Playing Out traces its start to neighbors making space for play on a street in Bristol, England, in 2009.[4]",
+    "agree": "A weekly game gets rained out or missed. A place that’s open every afternoon lets children drift out when they’re free, find friends and get moving without an adult organizing a trip.",
+    "disagree": "Closing a road daily could send traffic past children on the next street. Some neighbors depend on rides to their doors, and finding people to manage access every afternoon is a big ask.",
+    "facts": "In Ghent, Belgium, children on play streets averaged 36 minutes of moderate or vigorous activity in the afternoon during closures, up from 27.[1] On comparison streets the average fell from 27 to 24 minutes.[1] The study took place during the 2013 summer break.[1] Bristol allows closures up to once a week for three hours.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Organizing “Play Streets” during school vacations can increase physical activity and decrease sedentary time in children",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25888734/",
+        "from": "Sara D’Haese and others",
+        "date": "2015-02-13"
+      },
+      {
+        "kind": "read",
+        "title": "Playing out on your street",
+        "url": "https://www.bristol.gov.uk/residents/streets-travel/highways/roadworks-road-closures-and-temporary-traffic-regulation-orders-ttros/playing-out-on-your-street",
+        "from": "Bristol City Council"
+      },
+      {
+        "kind": "video",
+        "title": "Kids v cars: taking back play space on British streets",
+        "url": "https://www.youtube.com/watch?v=yL0Tpo4EDCs",
+        "from": "The Guardian",
+        "date": "2023-07-11"
+      },
+      {
+        "kind": "read",
+        "title": "About",
+        "url": "https://playingout.net/about",
+        "from": "Playing Out"
+      }
+    ]
+  },
+  "independent-kids-9": {
+    "about": "Start at a child’s front door and draw a map of where they’re allowed to walk or bike alone. A busy crossing might cut off a library that’s a block away.",
+    "origin": "A 2015 report compared the freedom children had in 16 countries to do things like cross main roads or ride a bus without an adult.[1]",
+    "agree": "If a careful child can reach school, shops and friends alone, the crossings probably work for lots of other people too. It’s a test families can check on their own block.",
+    "disagree": "A child in a compact neighborhood might have everything close by. Measuring distance alone could reward a long empty stretch of sidewalk over a short route to a great park.",
+    "facts": "Finland led the 2015 comparison, followed by Germany.[1] Another study that year found that children were less likely to be allowed to reach a park alone the farther away the nearest park was.[2] Parents’ views of what other families allowed also mattered for trips to parks and shops.[2] Street design is only part of what a map of permissions measures.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Children’s Independent Mobility: an international comparison and recommendations for action",
+        "url": "https://www.nuffieldfoundation.org/wp-content/uploads/2015/08/7350_PSI_Report_CIM_final.pdf",
+        "from": "Policy Studies Institute",
+        "date": "2015-07"
+      },
+      {
+        "kind": "study",
+        "title": "The Effect of the Social and Physical Environment on Children’s Independent Mobility to Neighborhood Destinations",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25599389/",
+        "from": "Hayley Christian and others",
+        "date": "2015-06-16"
+      },
+      {
+        "kind": "video",
+        "title": "Kids v cars: taking back play space on British streets",
+        "url": "https://www.youtube.com/watch?v=yL0Tpo4EDCs",
+        "from": "The Guardian",
+        "date": "2023-07-11"
+      }
+    ]
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "school-governance-1": {
+    "about": "Will a toy car roll farther from a steeper ramp? A teacher can leave the answer open while helping a child decide what to change, what to keep the same and how to measure distance.",
+    "origin": "In 2004 researchers asked 112 third and fourth graders to learn how to design a fair test.[1] Some were shown the method and others had to discover it.[1]",
+    "agree": "If I have to plan a test before I know the answer, I have to think about what would change my mind. Otherwise it’s tempting to tweak the ramp until I get the expected result.",
+    "disagree": "A worked example shows a beginner why the wheels and the floor matter as well as the ramp. Knowing what to expect can help a child spot a mistake and try to explain it.",
+    "facts": "In the 2004 experiment more children learned the method from direct teaching.[1] A 2021 review of 53 studies found that trying a problem before a lesson usually helped, though the pattern went the other way for younger grades.[2] Both findings concern how to teach a skill. A teacher could show the method while keeping the result a surprise.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The equivalence of learning paths in early science instruction: effect of direct instruction and discovery learning",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15447636/",
+        "from": "Psychological Science",
+        "date": "2004-10"
+      },
+      {
+        "kind": "study",
+        "title": "When Problem Solving Followed by Instruction Works: Evidence for Productive Failure",
+        "url": "https://journals.sagepub.com/doi/full/10.3102/00346543211019105",
+        "from": "Review of Educational Research",
+        "date": "2021-06-18"
+      },
+      {
+        "kind": "study",
+        "title": "The role of guidance in children’s discovery learning",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26305270/",
+        "from": "WIREs Cognitive Science",
+        "date": "2012-09-13"
+      }
+    ]
+  },
+  "school-governance-2": {
+    "about": "Why does the stream behind the school keep drying up? A child could spend months measuring rain, asking neighbors about the past and learning to draw maps, all in pursuit of one answer.",
+    "origin": "In 2019 teacher Brooke Markle described giving students time each week to pursue questions they chose, research them and show what they learned.[1] The idea goes by the name Genius Hour.[1]",
+    "agree": "If a stream is what gets a child out of bed, it can also be the reason they learn to use a graph. A whole term gives time for a wrong turn and a better question.",
+    "disagree": "A child who loves maps might spend the whole term making another one. Shorter projects leave room for a teacher to introduce a subject the child doesn’t yet know to ask about.",
+    "facts": "A school trial reported in 2016 devoted between 20% and 50% of class time to projects in many participating schools.[2] Evaluators saw possible gains in teamwork and speaking but no clear improvement in literacy or interest in school.[2] Dropouts made the results less certain.[2] The program aimed to teach children to work both alone and in groups.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Inquiry-Based Projects Feed Student Curiosity",
+        "url": "https://www.edutopia.org/article/inquiry-based-projects-feed-student-curiosity",
+        "from": "Edutopia",
+        "date": "2019-07-15"
+      },
+      {
+        "kind": "study",
+        "title": "Project-Based Learning – trial",
+        "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/project-based-learning/",
+        "from": "Education Endowment Foundation",
+        "date": "2016-02"
+      },
+      {
+        "kind": "video",
+        "title": "The decline of play | Peter Gray | TEDxNavesink",
+        "url": "https://www.youtube.com/watch?v=Bg-GEzM7iTk",
+        "from": "TEDx Talks",
+        "date": "2014-06-13"
+      }
+    ]
+  },
+  "school-governance-3": {
+    "about": "A school might invite a few students to question the finalists. The next step is to count their votes alongside those of the adults making the appointment.",
+    "origin": "Sudbury Valley School opened in Massachusetts in 1968.[2] At its school meeting, students and staff have a vote on whom to hire.[1]",
+    "agree": "Students sit through the explanations, the jokes and the long silences after a question. Give their judgment some real weight and candidates will have to take their questions seriously.",
+    "disagree": "The candidate who makes a trial lesson fun might be the one least prepared to help a struggling reader all year. I’d listen to students and leave the final choice to trained adults.",
+    "facts": "At Sudbury Valley, students and staff can nominate candidates and vote by secret ballot.[2] A 2012 review of student participation found some evidence of better relationships between students and adults, but little research on effects on teachers.[3] It didn’t establish that a vote leads to better hires.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "The School Meeting",
+        "url": "https://sudburyvalley.org/the-model/school-meeting/",
+        "from": "Sudbury Valley School"
+      },
+      {
+        "kind": "wiki",
+        "title": "Sudbury Valley School",
+        "url": "https://en.wikipedia.org/wiki/Sudbury_Valley_School",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Effects of student participation in decision making at school. A systematic review and synthesis of empirical research",
+        "url": "https://www.sciencedirect.com/science/article/pii/S1747938X11000479",
+        "from": "Educational Research Review",
+        "date": "2012"
+      },
+      {
+        "kind": "news",
+        "title": "Get students involved in job interview process, principal says",
+        "url": "https://www.theeducatoronline.com/k12/news/get-students-involved-in-job-interview-process-principal-says/197005",
+        "from": "The Educator",
+        "date": "2015-02-17"
+      }
+    ]
+  },
+  "school-governance-4": {
+    "about": "Two children disagree about who broke a rule on taking turns. Imagine classmates hearing both accounts, deciding what happened and choosing a way to put things right.",
+    "origin": "At Sudbury Valley School in Massachusetts, which began in 1968,[2] a committee made up mostly of students hears complaints about possible rule breaking each day.[1]",
+    "agree": "Classmates know the difference between an accident and the latest round of a game someone keeps losing on purpose. Taking a turn on the jury teaches everyone how to listen.",
+    "disagree": "A popular child might find a roomful of allies while a newcomer has none. I’d want someone outside the friendships of the class responsible for a fair hearing.",
+    "facts": "Sudbury Valley says it draws students from different ages by lot and includes a staff member.[1] Responses can include a warning or a temporary limit on using a space.[1] A 2012 review found little evidence about how giving students a voice in school decisions affects relationships among classmates.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "The Judicial Committee",
+        "url": "https://sudburyvalley.org/the-model/judicial-committee/",
+        "from": "Sudbury Valley School"
+      },
+      {
+        "kind": "wiki",
+        "title": "Sudbury Valley School",
+        "url": "https://en.wikipedia.org/wiki/Sudbury_Valley_School",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Effects of student participation in decision making at school. A systematic review and synthesis of empirical research",
+        "url": "https://www.sciencedirect.com/science/article/pii/S1747938X11000479",
+        "from": "Educational Research Review",
+        "date": "2012"
+      },
+      {
+        "kind": "video",
+        "title": "100 Years of Democratic Education at Summerhill School",
+        "url": "https://www.youtube.com/watch?v=XkT0pJc62yg",
+        "from": "Progressive Education",
+        "date": "2022-06-28"
+      }
+    ]
+  },
+  "school-governance-5": {
+    "about": "The teacher could introduce a story to everyone, then give one group practice sounding out words while another writes a new ending. Children could move between groups as they learn.",
+    "origin": "Maria Montessori opened a classroom in 1907 that brought young children of several ages together.[4] The American Montessori Society describes a lower elementary group spanning ages 6 to 9.[1]",
+    "agree": "A beginning reader can watch an older child puzzle through a tricky word. The older child has to work out how to explain a skill that has become almost automatic.",
+    "disagree": "A teacher helping a child sound out a first sentence can’t also discuss the ending of a novel. I’d worry about the older children spending too much time as unpaid helpers.",
+    "facts": "A 2023 review of 32 studies found that Montessori students generally did better on academic measures than students in more traditional classrooms.[2] The studies compared whole approaches to schooling.[2] They leave open how much of the difference came from grouping ages together.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Multi-Age Groupings in Montessori Classrooms",
+        "url": "https://amshq.org/blog/administration/2019-06-06-multi-age-groupings-in-montessori-classrooms/",
+        "from": "American Montessori Society",
+        "date": "2019-06-06"
+      },
+      {
+        "kind": "study",
+        "title": "Montessori education’s impact on academic and nonacademic outcomes: A systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37554998/",
+        "from": "Campbell Systematic Reviews",
+        "date": "2023-08-07"
+      },
+      {
+        "kind": "video",
+        "title": "Montessori: The Elementary Years",
+        "url": "https://www.youtube.com/watch?v=IbKMR7fLqI0",
+        "from": "American Montessori Society",
+        "date": "2015-06-30"
+      },
+      {
+        "kind": "wiki",
+        "title": "Maria Montessori",
+        "url": "https://en.wikipedia.org/wiki/Maria_Montessori",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "school-governance-6": {
+    "about": "A family could get a folder with a first draft, a revision and a note on what the child still finds hard. There would be no letter or number summing up the term.",
+    "origin": "In 2015 Edutopia described a Chicago school where students kept collections of their work and took the lead in meetings with parents.[1]",
+    "agree": "I can see the exact sentence where my child learned how to explain an idea. That gives us something to celebrate and something specific to work on together.",
+    "disagree": "I can admire the best pages in a folder and still miss that my child is falling behind. A grade against a clear standard would tell me when to ask for help.",
+    "facts": "A 2021 review by the Education Endowment Foundation drew on 155 studies of feedback.[2] It found benefits from several ways of giving it, including written and spoken comments, though some studies found harm.[2] Feedback to a learner and a report sent home serve different purposes, so that evidence alone can’t settle which report to choose.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Having Students Lead Parent Conferences",
+        "url": "https://www.edutopia.org/practice/student-led-conferences-empowerment-and-ownership",
+        "from": "Edutopia",
+        "date": "2015-08-24"
+      },
+      {
+        "kind": "read",
+        "title": "Feedback",
+        "url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedback",
+        "from": "Education Endowment Foundation",
+        "date": "2021-06"
+      },
+      {
+        "kind": "video",
+        "title": "Student-Led Conferences: Empowerment and Ownership",
+        "url": "https://www.youtube.com/watch?v=L_WBSInDc2E",
+        "from": "Edutopia",
+        "date": "2015-08-26"
+      }
+    ]
+  },
+  "school-governance-7": {
+    "about": "A family could teach fractions by cooking and history through local buildings, or leave some subjects out altogether. Who should get to decide what every child covers?",
+    "origin": "England’s Education Act 1996 puts a duty on parents to provide a suitable education, at school or otherwise.[2] The UK government says families teaching at home needn’t follow the national curriculum.[1]",
+    "agree": "A parent can spend a month on reading if that’s what a child needs and move quickly through things they know. Requiring the class plan at home would cost some of that freedom.",
+    "disagree": "A child may want to return to school or train for a job the family knows little about. A common core of subjects keeps doors open while leaving families plenty of ways to teach.",
+    "facts": "In England a child taught at home must still get a full-time education, and the council can ask how the family provides it.[1] In 2026 the government set out plans under a new law for registers of children outside school and extra checks before some children can be withdrawn.[3] Those checks concern who can leave school.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Educating your child at home",
+        "url": "https://www.gov.uk/home-education",
+        "from": "UK Government"
+      },
+      {
+        "kind": "law",
+        "title": "Education Act 1996",
+        "url": "https://www.legislation.gov.uk/ukpga/1996/56/section/7",
+        "from": "UK Parliament",
+        "date": "1996"
+      },
+      {
+        "kind": "read",
+        "title": "The Children’s Wellbeing and Schools Act: what parents need to know",
+        "url": "https://educationhub.blog.gov.uk/2026/05/the-childrens-wellbeing-bill-what-parents-need-to-know/",
+        "from": "Department for Education",
+        "date": "2026-05-12"
+      },
+      {
+        "kind": "law",
+        "title": "Convention on the Rights of the Child text",
+        "url": "https://www.unicef.org/child-rights-convention/convention-text",
+        "from": "United Nations",
+        "date": "1989-11-20"
+      }
+    ]
+  },
+  "school-governance-8": {
+    "about": "Suppose a child is learning well at home but wants to go to the local school to make friends and join a band. Should the child have the last word if the parents refuse?",
+    "origin": "The UN Convention on the Rights of the Child, adopted in 1989, recognizes a right to education and calls for children’s views to carry weight according to their age and maturity.[1]",
+    "agree": "A child has to live with the choice every day. For someone who wants classmates, a science lab or another adult to turn to, a place at school should be theirs to ask for.",
+    "disagree": "Parents may know why the last school went badly or how hard a new routine would be. They should take the wish seriously and still be able to decide what works for this child.",
+    "facts": "In England, Blackpool Council asks schools to seek and record a child’s wishes before taking them off the roll for home education.[2] In 2026 England’s education department described extra checks for some withdrawals under a new law.[4] Asking for a child’s views and giving them the final decision are different powers.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Convention on the Rights of the Child text",
+        "url": "https://www.unicef.org/child-rights-convention/convention-text",
+        "from": "United Nations",
+        "date": "1989-11-20"
+      },
+      {
+        "kind": "law",
+        "title": "Elective home education policy",
+        "url": "https://www.blackpool.gov.uk/residents/education-and-schools/home-education/elective-home-education-policy",
+        "from": "Blackpool Council"
+      },
+      {
+        "kind": "law",
+        "title": "Educating your child at home",
+        "url": "https://www.gov.uk/home-education",
+        "from": "UK Government"
+      },
+      {
+        "kind": "read",
+        "title": "The Children’s Wellbeing and Schools Act: what parents need to know",
+        "url": "https://educationhub.blog.gov.uk/2026/05/the-childrens-wellbeing-bill-what-parents-need-to-know/",
+        "from": "Department for Education",
+        "date": "2026-05-12"
+      }
+    ]
+  },
+  "school-governance-9": {
+    "about": "Imagine spending part of each week earning a wage and learning a trade with a trained adult, while still studying for a school qualification. Fitting both in means giving up some classroom time.",
+    "origin": "In 2026 the Australian state of Victoria described how its Head Start program works.[1] A student in year 11 might spend two days a week in paid work.[1]",
+    "agree": "A teenager who’s tired of fractions on a page might see the point the first time they cut a board to fit. They can try a trade before committing to it after graduation.",
+    "disagree": "Missing the same lessons every week can make it hard to catch up. A teenager might spend the time doing routine jobs and lose the chance to study something they’ll need later.",
+    "facts": "Victoria’s 2025 guidance sets a minimum of 13 hours a week of work and training, including at least 7 hours of paid work, with some averaging allowed.[2] Its Head Start program includes a trial with the employer before signing up.[1] New South Wales also lets students work toward a trade qualification alongside their school certificate.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Head Start apprenticeships and traineeships",
+        "url": "https://www.vic.gov.au/head-start-apprenticeships-and-traineeships/",
+        "from": "Victoria State Government",
+        "date": "2026-05-06"
+      },
+      {
+        "kind": "law",
+        "title": "School-Based Apprenticeships and Traineeships: Identifying a suitable employer, training course and hours",
+        "url": "https://www2.education.vic.gov.au/pal/school-based-apprenticeships-and-traineeships/guidance/identifying-suitable-employer-training",
+        "from": "Victoria Department of Education",
+        "date": "2025-03-31"
+      },
+      {
+        "kind": "law",
+        "title": "School based apprenticeships and traineeships",
+        "url": "https://education.nsw.gov.au/skills-nsw/sbat",
+        "from": "NSW Department of Education"
+      }
+    ]
+  }
+}

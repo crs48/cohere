@@ -1,0 +1,260 @@
+{
+  "school-autonomy-1": {
+    "about": "A class is halfway through building a town in the sand when the bell rings. Would you give up some lesson time or several shorter breaks so the children could see a game through?",
+    "origin": "California’s 2023 law requires public elementary schools that offer recess to set aside at least 30 minutes on regular school days.[2] They can split the time into several breaks.[2]",
+    "agree": "Children have to find each other, agree on a game and work out who gets to do what. A long stretch gives them time to get past the first disagreement and make something together.",
+    "disagree": "A child left out of a game can have a long wait for the bell. Shorter breaks spread through the day give everyone more fresh starts and break up long stretches of sitting.",
+    "facts": "In 2026 the American Academy of Pediatrics recommended at least 20 minutes of recess a day.[1] Oklahoma’s requirement of 40 minutes took effect that July.[5] A 2023 review found some gains in behavior and mixed results on schoolwork.[3] It left open how much time children need in a single stretch.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Why School Recess Is Important for Kids of All Ages: AAP Policy Explained",
+        "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/why-school-recess-matters-for-kids-of-all-ages-AAP-policy-explained.aspx",
+        "from": "American Academy of Pediatrics",
+        "date": "2026-05-11"
+      },
+      {
+        "kind": "law",
+        "title": "Senate Bill 291 – Pupil Rights: Recess",
+        "url": "https://www.cde.ca.gov/fg/it/sb291letter.asp",
+        "from": "California Department of Education",
+        "date": "2025-08-01"
+      },
+      {
+        "kind": "study",
+        "title": "Educational outcomes of recess in elementary school children: A mixed-methods systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37992031/",
+        "from": "PLOS ONE",
+        "date": "2023-11-22"
+      },
+      {
+        "kind": "video",
+        "title": "The decline of play | Peter Gray | TEDxNavesink",
+        "url": "https://www.youtube.com/watch?v=Bg-GEzM7iTk",
+        "from": "TEDx Talks",
+        "date": "2014-06-13"
+      },
+      {
+        "kind": "news",
+        "title": "School recess is back in play",
+        "url": "https://www.axios.com/2026/08/04/school-recess-laws-states",
+        "from": "Axios",
+        "date": "2026-08-03"
+      }
+    ]
+  },
+  "school-autonomy-2": {
+    "about": "A child keeps interrupting while others are reading. Think about leaving them inside at break as a consequence, even when it would be safe for them to join the games outside.",
+    "origin": "California’s 2023 recess law drew a line between keeping children in to prevent immediate harm and taking away playtime for other reasons.[1]",
+    "agree": "The child took time from the rest of the class. Giving up some of their own time to finish the work or put things right is a consequence they can understand.",
+    "disagree": "Getting outside might be the very thing that helps this child sit through the next lesson. I’d have them make up for the interruption without losing their chance to move.",
+    "facts": "Under California’s rules for covered schools, staff can restrict recess only for an immediate threat to a child’s physical safety and must try to keep the exclusion short.[1] In 2026 the American Academy of Pediatrics advised against withholding recess as discipline.[2] A review of recess found some benefits for behavior.[3]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Senate Bill 291 – Pupil Rights: Recess",
+        "url": "https://www.cde.ca.gov/fg/it/sb291letter.asp",
+        "from": "California Department of Education",
+        "date": "2025-08-01"
+      },
+      {
+        "kind": "read",
+        "title": "Why School Recess Is Important for Kids of All Ages: AAP Policy Explained",
+        "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/why-school-recess-matters-for-kids-of-all-ages-AAP-policy-explained.aspx",
+        "from": "American Academy of Pediatrics",
+        "date": "2026-05-11"
+      },
+      {
+        "kind": "study",
+        "title": "Educational outcomes of recess in elementary school children: A mixed-methods systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37992031/",
+        "from": "PLOS ONE",
+        "date": "2023-11-22"
+      }
+    ]
+  },
+  "school-autonomy-3": {
+    "about": "A child could turn over a desk card and slip out, so the teacher would know where they were. That’s different from waiting for the teacher to decide if they can go.",
+    "origin": "In a 2003 survey of elementary teachers in Iowa, 80% of those who replied reported set times for bathroom breaks.[3] The UK charity ERIC campaigns for access when children need it, including in lessons.[2]",
+    "agree": "The child knows how urgent it is. Having to say so in front of friends can be embarrassing enough to make a child sit in discomfort through the lesson.",
+    "disagree": "The teacher may need to know who’s already out or whether someone needs help. A quiet signal and a nod can keep track of everyone without making a child explain.",
+    "facts": "In a study published in 2010, researchers asked 19 children ages 9 to 16 about school bathroom rules.[1] The children particularly disliked making a private need public in class.[1] They also found breaks short and worried about privacy then.[1] The study describes their experience without comparing ways to manage exits.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Children’s experiences of attitudes and rules for going to the toilet in school",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20576083/",
+        "from": "Barbro Lundblad and others",
+        "date": "2010-06"
+      },
+      {
+        "kind": "read",
+        "title": "School toilet charter",
+        "url": "https://eric.org.uk/school-toilet-charter/",
+        "from": "ERIC"
+      },
+      {
+        "kind": "study",
+        "title": "Do public schools teach voiding dysfunction? Results of an elementary school teacher survey",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12913750/",
+        "from": "Journal of Urology",
+        "date": "2003-09"
+      }
+    ]
+  },
+  "school-autonomy-4": {
+    "about": "A student can follow a story better while walking along the back wall. Should they be able to start moving when they need to, even while everyone else is sitting?",
+    "origin": "A 2016 review gathered evidence from elementary classrooms trying desks children could stand at.[2] In 2026 the US Centers for Disease Control and Prevention described ways to build movement into lessons.[3]",
+    "agree": "The teacher can check whether I understood the story by asking about it. If I can answer, why spend time and energy making me keep my feet still?",
+    "disagree": "The child pacing may catch every word while the child nearby watches them go back and forth. A class needs a plan that lets the other children listen too.",
+    "facts": "A 2025 review found that when children could choose to stand at special desks, they usually did so for short spells.[1] An earlier review found mixed results even on how much time children spent sitting.[2] Standing in one spot is also a different test from walking around during a lesson.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Reducing classroom sedentary behaviour: a scoping review of interventions and student involvement",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41092220/",
+        "from": "Health Promotion International",
+        "date": "2025-09-03"
+      },
+      {
+        "kind": "study",
+        "title": "The effects of standing desks within the school classroom: A systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27419034/",
+        "from": "Preventive Medicine Reports",
+        "date": "2016-06"
+      },
+      {
+        "kind": "read",
+        "title": "Classroom Physical Activity",
+        "url": "https://www.cdc.gov/physical-activity-education/physical-activity-plan/classroom-physical-activity.html",
+        "from": "CDC",
+        "date": "2026-10-09"
+      }
+    ]
+  },
+  "school-autonomy-5": {
+    "about": "One child had breakfast before a long bus ride. Another ate just before the bell. Should both have to wait for the same break to eat an apple?",
+    "origin": "In a study published in print in 2007, researchers watched how well children kept at their work on mornings with and without a snack.[1]",
+    "agree": "Hunger can take up more of my attention than the lesson. Letting me eat a few bites quietly would get me back to work sooner than waiting for the break.",
+    "disagree": "A shared break gives everyone time to eat and wash up. If food comes out all day, it’s harder to keep crumbs and foods that can hurt a classmate away from shared desks.",
+    "facts": "In the study, nine-year-olds who had eaten very little for breakfast spent less time on their work late in the morning.[1] A morning snack made up the difference.[1] US pediatricians advise leaving space between snacks and meals.[2] The study didn’t compare a shared snack break with letting each child choose when to eat.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The role of breakfast and a mid-morning snack on the ability of children to concentrate at school",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17078979/",
+        "from": "Physiology & Behavior",
+        "date": "2006-10-31"
+      },
+      {
+        "kind": "read",
+        "title": "How to Handle Mealtime Struggles and Build Healthy Eating Habits in Children",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx",
+        "from": "American Academy of Pediatrics",
+        "date": "2026-11-04"
+      },
+      {
+        "kind": "law",
+        "title": "School food standards: leading a whole-school approach to food",
+        "url": "https://www.gov.uk/government/publications/school-food-standards-guide-for-school-leaders/school-food-standards-leading-a-whole-school-approach-to-food",
+        "from": "Department for Education",
+        "date": "2026-12-14"
+      }
+    ]
+  },
+  "school-autonomy-6": {
+    "about": "A child pushes away the last few bites of pasta and lights up at the sight of strawberries. Being done with one taste and being unable to eat another bite might feel quite different.",
+    "origin": "In 2011 researchers compared children and adults to see how much eating their fill of yogurt changed the appeal of other foods with similar tastes.[1]",
+    "agree": "After a bowl of soup I might be quite sure I’ve had enough soup and still enjoy a peach. I want a child to be able to describe that feeling without having to prove it.",
+    "disagree": "A child who knows what’s coming next may be saving space. I’d accept the decision to stop eating but ask whether they’re full or simply ready for their favorite part.",
+    "facts": "In the yogurt study the drop in liking among children was mostly for the yogurt they had eaten.[1] For adults it spread to other foods with similar qualities.[1] That gives a reason a different taste could still appeal. It can’t tell us what any one child meant by full.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Comparison of sensory specific satiety and sensory specific desires to eat in children and adults",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21477632/",
+        "from": "Appetite",
+        "date": "2011-04-06"
+      },
+      {
+        "kind": "read",
+        "title": "Feeding & Nutrition Tips: Your 3-Year-Old",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/nutrition/Pages/Feeding-and-Nutrition-Your-Three-Year-Old.aspx",
+        "from": "American Academy of Pediatrics",
+        "date": "2016-12-29"
+      },
+      {
+        "kind": "study",
+        "title": "Does eating in the absence of hunger extend to healthy snacks in children?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32548966/",
+        "from": "Pediatric Obesity",
+        "date": "2020-06-16"
+      }
+    ]
+  },
+  "school-autonomy-7": {
+    "about": "A grandparent opens their arms at the front door. The child says no and offers a wave. Does the family get to ask the child to account for the refusal?",
+    "origin": "Before Thanksgiving in 2017, the Girl Scouts of the USA urged families to let girls decide whether to hug relatives, even at holiday gatherings.[2]",
+    "agree": "A child should know that a no counts even with people they love. If the reason has to be good enough for an adult, the adult still gets the last word.",
+    "disagree": "I’d respect the refusal and still expect a few words later. Finding out whether the child is shy, sore or worried about something can help a caring adult respond well.",
+    "facts": "The Girl Scouts suggest ways to show thanks or affection such as a smile or a high five.[1] Australia’s Raising Children Network advises telling children they can choose who hugs or kisses them.[3] A family can teach a warm greeting while leaving the form of touch up to the child.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Reminder: Your Daughter Doesn’t Owe Anyone a Hug. Not Even at The Holidays.",
+        "url": "https://www.girlscouts.org/en/raising-girls/happy-and-healthy/happy/what-is-consent.html",
+        "from": "Girl Scouts of the USA"
+      },
+      {
+        "kind": "news",
+        "title": "Girl Scouts: Don’t Make Your Kids Hug Their Relatives At Thanksgiving Dinner",
+        "url": "https://www.cbsnews.com/newyork/news/girl-scouts-hugging/",
+        "from": "CBS New York",
+        "date": "2017-11-22"
+      },
+      {
+        "kind": "read",
+        "title": "How to teach kids and teenagers about consent",
+        "url": "https://raisingchildren.net.au/toddlers/development/sexual-development/sexual-consent-how-to-talk-with-children-teens",
+        "from": "Raising Children Network"
+      },
+      {
+        "kind": "video",
+        "title": "How Do I Talk With My Kid About Healthy Relationships? | Planned Parenthood Video",
+        "url": "https://www.youtube.com/watch?v=7MGvGhacwjo",
+        "from": "Planned Parenthood",
+        "date": "2018-11-14"
+      }
+    ]
+  },
+  "school-autonomy-8": {
+    "about": "The teacher starts a minute of slow breathing before a test. One child would rather sit quietly with eyes open. Should that child need to give a reason to do something different?",
+    "origin": "In 2021 Stanford researchers tried a short video inviting children to breathe in as if smelling a flower and out as if blowing out a candle.[1]",
+    "agree": "Paying attention to my breathing can make me more uneasy. Having to say that in front of the class defeats the point of giving us a quiet minute.",
+    "disagree": "A teacher can adjust an exercise that feels strange once they know what’s wrong. A quick private explanation could help a child find a way to take part that suits them.",
+    "facts": "In a 2021 experiment with 342 children in the San Francisco Bay Area, heart rate fell during the breathing video and stayed steady during a comparison video.[1] A larger UK study in 2022 found mixed reactions to a longer school mindfulness program and no overall benefit to students’ mental health.[2] Neither tested requiring an explanation.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "How to calm a stressed kid? A one-minute video can help, according to Stanford researchers",
+        "url": "https://ed.stanford.edu/news/how-calm-stressed-kid-one-minute-video-can-help-according-stanford-researchers",
+        "from": "Stanford University",
+        "date": "2021-11-29"
+      },
+      {
+        "kind": "news",
+        "title": "How effective is school-based mindfulness training?",
+        "url": "https://www.ox.ac.uk/news/2022-07-13-how-effective-school-based-mindfulness-training",
+        "from": "University of Oxford",
+        "date": "2022-07-13"
+      },
+      {
+        "kind": "study",
+        "title": "How we teach mindfulness matters: Adolescent development and the importance of informal mindfulness",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38876551/",
+        "from": "Journal of School Psychology",
+        "date": "2024-05-15"
+      }
+    ]
+  }
+}

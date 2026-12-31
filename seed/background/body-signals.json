@@ -1,0 +1,306 @@
+{
+  "body-signals-1": {
+    "about": "You notice that you want water. The glass is just down the hall, but there’s a paragraph to finish. By the end of it, something else needs doing.",
+    "origin": "A 2017 study followed women in service jobs to see whether interruptions at work might get in the way of drinking enough.[1]",
+    "agree": "I can keep the next few words in my head if I stay put. Getting up for a drink feels like losing my place.",
+    "disagree": "A dry mouth keeps breaking my train of thought. I bring water to the desk so I can take a sip mid-sentence.",
+    "facts": "The 29 women drank less on days when they had more interruptions.[1] The link was stronger when they often had to do tasks outside their role.[1] That leaves open whether they put off a drink on purpose or forgot about it.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Thirst at Work Implies More Than Just Inadequate Facilities for Breaks",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28676982/",
+        "from": "Maria U Kottwitz",
+        "date": "2017-09"
+      },
+      {
+        "kind": "study",
+        "title": "Healthcare workers hydration status and performance: a scoping review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42713185/",
+        "from": "Omar B Da’ar",
+        "date": "2026-08-25"
+      },
+      {
+        "kind": "video",
+        "title": "Interoception: the sixth sense we use to read hidden signals from our body",
+        "url": "https://www.youtube.com/watch?v=9i5nSa8GPgE",
+        "from": "The Conversation",
+        "date": "2024-01-11"
+      }
+    ]
+  },
+  "body-signals-2": {
+    "about": "There’s the time it takes to recover from a busy week and the time it takes to realize you need the rest. They might be quite different.",
+    "origin": "In 2005 researchers followed 87 emergency workers to see how the way they spent a weekend carried over into the week ahead.[3]",
+    "agree": "Even on a free morning I’m still rushing through a list in my head. By evening I finally feel the weight of my legs.",
+    "disagree": "I know by the last shift how worn out I am. What changes on a day off is that I can do something about it.",
+    "facts": "A 2026 study tracked 153 employees over 421 weekends.[1] Some gradually stopped thinking about work and others barely switched off.[1] The groups felt similarly tired on Monday morning.[1] The study didn’t pin down when each person first noticed it.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Trajectories of psychological detachment over the weekend: Investigating antecedents and outcomes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41343394/",
+        "from": "Verena C Haun",
+        "date": "2026-02"
+      },
+      {
+        "kind": "study",
+        "title": "A Meta-Analysis on Antecedents and Outcomes of Detachment from Work",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28133454/",
+        "from": "Johannes Wendsche",
+        "date": "2016"
+      },
+      {
+        "kind": "study",
+        "title": "Recovery, health, and job performance: effects of weekend experiences",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16060723/",
+        "from": "Charlotte Fritz",
+        "date": "2005-07"
+      }
+    ]
+  },
+  "body-signals-3": {
+    "about": "Check what your jaw is doing while you read. Holding it stiff, pressing your teeth together and grinding them are different habits.[1]",
+    "origin": "In a study published in 2025, dental students used a phone to report what their jaws were doing at different moments of the day.[1]",
+    "agree": "I can be quite content reading a book and suddenly feel my teeth pressed hard together. It takes a deliberate check to catch it.",
+    "disagree": "When I tighten my jaw I feel a change in my whole face. It’s an early clue that I’m annoyed or trying hard to concentrate.",
+    "facts": "Clenching varied among groups with different scores on a test for anxiety and depression.[1] Grinding didn’t show the same clear difference.[1] A score on a questionnaire can’t tell you how relaxed someone felt at the instant they clenched.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Awake bruxism behaviors frequency in a group of healthy young adults with different psychological scores",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38850025/",
+        "from": "Ovidiu Ionut Saracutu",
+        "date": "2025-09"
+      },
+      {
+        "kind": "study",
+        "title": "Sleep Bruxism Self-Report and Awake Bruxism: An Ecological Momentary Assessment",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40589372/",
+        "from": "Aurora Manfredini",
+        "date": "2025-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Bruxism",
+        "url": "https://en.wikipedia.org/wiki/Bruxism",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "body-signals-4": {
+    "about": "There’s a moment when you first sense you’ve had enough. You might keep eating after that, say because dessert has just arrived.",
+    "origin": "A 1994 dinner experiment put women at a table alone, with friends or with strangers to see how company changed a meal.[1]",
+    "agree": "With no story to follow I notice when each bite stops being quite as good. At a lively table I can miss that turn.",
+    "disagree": "Talking puts long pauses between bites. Alone I’m liable to finish the plate before I’ve given my stomach a thought.",
+    "facts": "Women in pairs or groups of 4 ate more than those dining alone.[1] They also ate more dessert with friends than with strangers.[1] The researchers measured food eaten, which leaves open when the women felt full.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Social facilitation of eating among friends and strangers",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7826053/",
+        "from": "V I Clendenen",
+        "date": "1994-08"
+      },
+      {
+        "kind": "study",
+        "title": "A systematic review and meta-analysis of the social facilitation of eating",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31435639/",
+        "from": "Helen K Ruddock",
+        "date": "2019-10-01"
+      },
+      {
+        "kind": "study",
+        "title": "The social facilitation of eating: why does the mere presence of others cause an increase in energy intake?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34331957/",
+        "from": "Helen K Ruddock",
+        "date": "2021-10-15"
+      }
+    ]
+  },
+  "body-signals-5": {
+    "about": "An urge to stretch or shift in your seat can be easy to put aside. Would following those small urges change how much of the day you spend on your feet?",
+    "origin": "A 2016 office study tested ways to break up long spells of sitting, including giving workers a signal they could feel.[2]",
+    "agree": "I keep tucking a leg under me or rubbing my neck. If I took each of those as a cue to get up, I’d walk around all morning.",
+    "disagree": "The chair feels good and I like getting absorbed in a task. I’m most likely to move if there’s somewhere I need to go.",
+    "facts": "In a 2018 test, office workers felt less discomfort when they broke up 4 hours of sitting with time standing or pedaling.[1] The breaks came every hour.[1] That leaves open how often workers would get up on their own.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Acute Effects of Interrupting Sitting on Discomfort and Alertness of Office Workers",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29608539/",
+        "from": "Roberto Martín Benzo",
+        "date": "2018-09"
+      },
+      {
+        "kind": "study",
+        "title": "Decreasing bouts of prolonged sitting among office workers",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27150262/",
+        "from": "Nicholas Green",
+        "date": "2016-09"
+      },
+      {
+        "kind": "video",
+        "title": "Why sitting is bad for you - Murat Dalkilinç",
+        "url": "https://www.youtube.com/watch?v=wUEl8KrMz14",
+        "from": "TED-Ed",
+        "date": "2015-03-05"
+      }
+    ]
+  },
+  "body-signals-6": {
+    "about": "Feeling your pulse is one thing. Waiting for the next beat to see whether it feels strange is another. Both involve paying attention.",
+    "origin": "In 2012 researchers introduced a questionnaire that separated different ways people pay attention to what’s going on inside them.[2]",
+    "agree": "Once I start checking, every flutter seems worth investigating. Soon I’m waiting for a change instead of settling down.",
+    "disagree": "Giving the little feelings a moment each lets me notice how many come and go. I can stop worrying about any one of them.",
+    "facts": "A 2024 review of 71 studies linked anxiety with paying more worried attention to body signals and judging them more harshly.[1] The authors warned that some questions about anxiety and body awareness overlap.[1] The link doesn’t tell us which came first.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The relationship between self-reported interoception and anxiety: A systematic review and meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39427810/",
+        "from": "Rhea Clemente",
+        "date": "2024-12"
+      },
+      {
+        "kind": "study",
+        "title": "The Multidimensional Assessment of Interoceptive Awareness (MAIA)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23133619/",
+        "from": "Wolf E Mehling",
+        "date": "2012-11-01"
+      },
+      {
+        "kind": "video",
+        "title": "Interoception: the sixth sense we use to read hidden signals from our body",
+        "url": "https://www.youtube.com/watch?v=9i5nSa8GPgE",
+        "from": "The Conversation",
+        "date": "2024-01-11"
+      },
+      {
+        "kind": "post",
+        "title": "Micah Allen on why tests at rest may miss a link between body awareness and mental health",
+        "url": "https://bsky.app/profile/micahgallen.com/post/3mxbt7vpar22f",
+        "from": "Micah G. Allen on Bluesky",
+        "date": "2026-10-07"
+      }
+    ]
+  },
+  "body-signals-7": {
+    "about": "A watch can estimate how long you slept and how the night broke up.[1] You get a different kind of report when you try to get out of bed.",
+    "origin": "A 2026 study tested an Apple Watch, a Fitbit and a Polar watch against a detailed sleep test done at home.[2]",
+    "agree": "What I need to know is whether I’m up for the day. A great number on my wrist means little if I can barely keep my eyes open.",
+    "disagree": "A rough start can sour my view of a whole night. I like having a record that can show me a pattern I’d otherwise miss.",
+    "facts": "A 2026 review of 29 studies found that devices did a fair job estimating total sleep time.[1] They were less reliable at telling stages of sleep apart, especially deep sleep and the stage with rapid eye movements.[1] Neither measure tells you how refreshed you feel.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Real-World Use of Consumer Sleep Devices: A Rapid Review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41811282/",
+        "from": "Joshua Landvatter",
+        "date": "2026-04"
+      },
+      {
+        "kind": "study",
+        "title": "Performance of three consumer sleep-tracking devices compared with Actigraphy and Polysomnography",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42258963/",
+        "from": "Faris Alhejaili",
+        "date": "2026-10"
+      },
+      {
+        "kind": "wiki",
+        "title": "Sleep tracking",
+        "url": "https://en.wikipedia.org/wiki/Sleep_tracking",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "body-signals-8": {
+    "about": "Your friends can meet for a late dinner. You’re hungry well before then. How much does it matter to sit down to the same meal?",
+    "origin": "In a 2017 paper on eating together, Robin Dunbar used a UK survey to explore what sharing a meal might do for friendships.[1]",
+    "agree": "Everyone lingers over food in a way we rarely do over a quick drink. I’d put up with a rumbling stomach for that time together.",
+    "disagree": "If I’m hungry all afternoon I arrive cross and distracted. I can eat when I want and still join my friends for company later.",
+    "facts": "People in the UK survey who ate with others more often also reported greater life satisfaction.[1] Laughter and shared memories went with feeling closer after dinner.[1] The survey didn’t weigh those pleasures against waiting to eat.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Breaking Bread: the Functions of Social Eating",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32025474/",
+        "from": "R I M Dunbar",
+        "date": "2017-03-11"
+      },
+      {
+        "kind": "study",
+        "title": "Social facilitation of eating among friends and strangers",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7826053/",
+        "from": "V I Clendenen",
+        "date": "1994-08"
+      },
+      {
+        "kind": "study",
+        "title": "The social facilitation of eating: why does the mere presence of others cause an increase in energy intake?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34331957/",
+        "from": "Helen K Ruddock",
+        "date": "2021-10-15"
+      }
+    ]
+  },
+  "body-signals-9": {
+    "about": "The party is getting good just as you start yawning. Nobody needs you home, so the price of the next conversation may be a shorter night.",
+    "origin": "A 2022 review looked at bedtime procrastination, the habit of putting off sleep even when there’s nothing making you stay up.[2]",
+    "agree": "I can enjoy the music and still feel my feet ache. Leaving while I’m happy means I’ll have some energy for tomorrow too.",
+    "disagree": "Losing track of time with people I love can be a kind of rest. On a rare night like that I’m willing to sleep in later.",
+    "facts": "In a 2026 study, 104 college students wore sleep monitors and kept diaries.[1] On nights they put off bed to socialize in person, they slept about 1.4 hours less than on nights they went to bed as planned.[1] They also reported worse moods and more sleepiness the next day.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Socially motivated bedtime procrastination impairs sleep and wellbeing in residential college students",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42477894/",
+        "from": "Venetia J T Kok",
+        "date": "2026-10-13"
+      },
+      {
+        "kind": "study",
+        "title": "Go to bed! A systematic review and meta-analysis of bedtime procrastination correlates and sleep outcomes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36375334/",
+        "from": "Vanessa M Hill",
+        "date": "2022-12"
+      },
+      {
+        "kind": "study",
+        "title": "Breaking Bread: the Functions of Social Eating",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32025474/",
+        "from": "R I M Dunbar",
+        "date": "2017-03-11"
+      }
+    ]
+  },
+  "body-signals-10": {
+    "about": "Think of riding a bike down a familiar road. You might feel at ease because you savor each turn, or because you hardly notice yourself steering.",
+    "origin": "Psychologist Mihaly Csikszentmihályi became interested in what he called flow after watching artists lose themselves in their work.[2]",
+    "agree": "When my hands know where to go and I’m thinking only about the music, I feel completely myself. Checking my fingers would spoil it.",
+    "disagree": "Feeling my feet meet the ground is part of the pleasure of a walk. I can be lost in thought for miles and feel miles away from myself.",
+    "facts": "A 2024 paper suggests that intense focus on a task can leave little attention for thinking about yourself.[1] That’s a theory of how flow works.[1] Losing self-consciousness can still leave room for vivid physical sensations.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Forgetting ourselves in flow: an active inference account of flow states and how we experience ourselves within them",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38887627/",
+        "from": "Darius Parvizi-Wayne",
+        "date": "2024-06-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Flow (psychology)",
+        "url": "https://en.wikipedia.org/wiki/Flow_(psychology)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "The Multidimensional Assessment of Interoceptive Awareness (MAIA)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23133619/",
+        "from": "Wolf E Mehling",
+        "date": "2012-11-01"
+      }
+    ]
+  }
+}

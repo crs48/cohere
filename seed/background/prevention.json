@@ -1,0 +1,390 @@
+{
+  "prevention-1": {
+    "about": "For a concern that can safely wait, the next free appointment might be with a stranger. Your regular doctor has seen you on good days as well as bad.",
+    "origin": "A 2025 review of 33 studies asked what people in the UK want when trying to see someone at their local medical practice.[2]",
+    "agree": "A doctor who’s seen me full of energy will know that getting tired on a short walk is a change for me. That’s hard to put across in a hurry.",
+    "disagree": "A fresh pair of eyes might catch something we’ve both gotten used to. I’d like answers sooner and I can describe an ordinary day myself.",
+    "facts": "The UK review found people wanted both short waits and a choice of who they saw.[2] Another 2025 review linked seeing the same family doctor more often with fewer hospital admissions.[1] That association can’t tell us how long it’s worth waiting for a particular visit.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Personal GP continuity improves healthcare outcomes in primary care populations: a systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40355250/",
+        "from": "Sven Göran Engström",
+        "date": "2025-07-31"
+      },
+      {
+        "kind": "study",
+        "title": "What patients want from access to UK general practice: systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40107729/",
+        "from": "Helen Atherton",
+        "date": "2025-07-31"
+      },
+      {
+        "kind": "wiki",
+        "title": "General practitioner",
+        "url": "https://en.wikipedia.org/wiki/General_practitioner",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "prevention-2": {
+    "about": "Suppose work lets you decide when to use a limited supply of sick days. You feel worn down but you’re still well enough to get through a shift.",
+    "origin": "New York State’s rules for using sick leave in 2021 included preventive care among the reasons workers could take time off.[2] That’s a narrower idea than taking any day you like to rest.",
+    "agree": "The time I most need a break is when I can still enjoy a quiet day and get a good night’s sleep. I’d use it before I’m running on empty.",
+    "disagree": "I might need every paid day later for a spell of illness that keeps me from working. I’d find it hard to rest knowing I’d spent one.",
+    "facts": "A 2021 review linked access to paid sick leave with higher odds of getting a flu shot and seeing a doctor.[1] Those findings concern access to care.[1] They don’t tell us whether taking a day just to rest keeps someone from getting sick.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Paid Sick Leave and Healthcare Utilization in Adults: A Systematic Review and Meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33785275/",
+        "from": "Rashmi Lamsal",
+        "date": "2021-06"
+      },
+      {
+        "kind": "read",
+        "title": "New York Paid Sick Leave",
+        "url": "https://www.ny.gov/new-york-paid-sick-leave/new-york-paid-sick-leave",
+        "from": "State of New York"
+      },
+      {
+        "kind": "wiki",
+        "title": "Sick leave",
+        "url": "https://en.wikipedia.org/wiki/Sick_leave",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "prevention-3": {
+    "about": "Imagine the same total time with your doctor spread across the year. There would be more chances to follow up and less room to explore several problems at once.",
+    "origin": "US Medicare introduced a yearly visit for planning preventive care in 2011.[4] England’s NHS offers eligible adults aged 40 to 74 a health check every 5 years.[3]",
+    "agree": "It’s easy for a plan to slip once I get home. A short visit in a few months gives me a chance to say what fell apart and try again.",
+    "disagree": "Getting to the clinic can take longer than the appointment. I’d rather make the trip once and have time to tell the whole story.",
+    "facts": "A 2021 review linked general checkups with spotting more chronic illness and getting more preventive care, but found no clear reduction in deaths.[1] It didn’t settle how best to divide a fixed amount of time.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "General Health Checks in Adult Primary Care: A Review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34100866/",
+        "from": "David T Liss",
+        "date": "2021-06-08"
+      },
+      {
+        "kind": "read",
+        "title": "Yearly “Wellness” visits",
+        "url": "https://www.medicare.gov/coverage/yearly-wellness-visits",
+        "from": "Medicare"
+      },
+      {
+        "kind": "read",
+        "title": "NHS Health Check",
+        "url": "https://www.nhs.uk/tests-and-treatments/nhs-health-check/",
+        "from": "NHS",
+        "date": "2023-08-14"
+      },
+      {
+        "kind": "study",
+        "title": "Association Of Medicare’s Annual Wellness Visit With Cancer Screening, Referrals, Utilization, And Spending",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31682513/",
+        "from": "Ishani Ganguli",
+        "date": "2019-11"
+      },
+      {
+        "kind": "video",
+        "title": "What happens in an NHS Health Check?",
+        "url": "https://www.youtube.com/watch?v=hSkz4tjt8NA",
+        "from": "Richmond Council",
+        "date": "2022-03-31"
+      }
+    ]
+  },
+  "prevention-4": {
+    "about": "At home a doctor could see the stairs to your bedroom, how you sort your medicines and what it takes to make lunch. Getting there takes time away from the clinic.",
+    "origin": "A 2011 guide for family doctors suggested watching patients do everyday tasks and looking for hazards in the home during house calls.[1]",
+    "agree": "It’s easy to say I manage on my own. Seeing me carry a plate up the stairs might change the advice my doctor gives me.",
+    "disagree": "Home is private, and a doctor could see several people in the time it takes to travel. I’d welcome a visit from someone trained to spot hazards if I ask.",
+    "facts": "A 2023 review found that reducing hazards at home cut the rate of falls by 38% among older adults at higher risk of falling.[2] A separate review of home visits for older people with several illnesses found mixed results and included visits by nurses and volunteers.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "House calls",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21524032/",
+        "from": "Brian K Unwin",
+        "date": "2011-04-15"
+      },
+      {
+        "kind": "study",
+        "title": "Reducing fall hazards within the environment",
+        "url": "https://www.cochrane.org/evidence/CD013258_reducing-fall-hazards-within-environment",
+        "from": "Cochrane",
+        "date": "2023-03-10"
+      },
+      {
+        "kind": "study",
+        "title": "Effects of home visiting programmes on community-dwelling older adults with chronic multimorbidity: a scoping review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37568137/",
+        "from": "Anabel Chica-Pérez",
+        "date": "2023-08-12"
+      },
+      {
+        "kind": "wiki",
+        "title": "House call",
+        "url": "https://en.wikipedia.org/wiki/House_call",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "prevention-5": {
+    "about": "A sore knee may get a day of rest at a desk or spend hours bent on a building site. The same advice could be easy for one worker and impossible for another.",
+    "origin": "In 2010 a guide for US family doctors suggested asking what patients do for work and whether their symptoms get worse on the job.[2]",
+    "agree": "I might forget to mention all the time I spend kneeling to stack low shelves. A question about my shift could change what we try first.",
+    "disagree": "I’d rather start with how the pain began and what movements hurt. If I’m off work or injured myself playing soccer, a tour of my job can wait.",
+    "facts": "A 2020 review of 80 studies linked kneeling, squatting and heavy lifting at work with higher odds of knee osteoarthritis.[1] These were observations across groups of workers.[1] A job title alone can’t establish what made a particular knee hurt.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Occupational Risk in Knee Osteoarthritis: A Systematic Review and Meta-Analysis of Observational Studies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32638548/",
+        "from": "Xia Wang",
+        "date": "2020-09"
+      },
+      {
+        "kind": "study",
+        "title": "Recognizing occupational illnesses and injuries",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20642271/",
+        "from": "Oyebode A Taiwo",
+        "date": "2010-07-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "Osteoarthritis",
+        "url": "https://en.wikipedia.org/wiki/Osteoarthritis",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "prevention-6": {
+    "about": "You can still go to work and make dinner, but the parts of the day you used to look forward to leave you cold. Should a note about that stay on file?",
+    "origin": "In 2003 researchers tested a brief questionnaire about low mood and loss of pleasure over the previous 2 weeks with 6,000 patients.[2]",
+    "agree": "A change in how much I enjoy things might be the clearest sign that a treatment matters to me. I’d like my next doctor to know about it.",
+    "disagree": "The reasons might be very private and have little to do with my health. I’d like to be able to talk about a hard week without leaving a lasting label.",
+    "facts": "A 2021 review found that sharing patients’ questionnaire answers with care teams probably improved communication and made a small difference to quality of life.[1] That covers many sorts of questions.[1] It doesn’t isolate the effect of keeping a note about enjoyment.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Using patient questionnaires for improving clinical management and outcomes",
+        "url": "https://www.cochrane.org/evidence/CD011589_using-patient-questionnaires-improving-clinical-management-and-outcomes",
+        "from": "Cochrane",
+        "date": "2021-10-12"
+      },
+      {
+        "kind": "study",
+        "title": "The Patient Health Questionnaire-2: validity of a two-item depression screener",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/14583691/",
+        "from": "Kurt Kroenke",
+        "date": "2003-11"
+      },
+      {
+        "kind": "wiki",
+        "title": "Patient-reported outcome",
+        "url": "https://en.wikipedia.org/wiki/Patient-reported_outcome",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "prevention-7": {
+    "about": "For a routine concern that either clinician is trained to handle, you could choose more time to talk or a short visit with the doctor.",
+    "origin": "A trial published in 2000 assigned patients leaving urgent or emergency care to see either a nurse practitioner or a doctor for follow-up.[2]",
+    "agree": "With a full hour I could go through my medicines, ask the questions I keep forgetting and practice what I’m supposed to do at home.",
+    "disagree": "I know what I need to ask. If it turns out I need a doctor’s judgment on something else as well, I’d like to get that in the same visit.",
+    "facts": "A 2018 review of 18 studies found that nurses providing primary care probably had longer appointments and more satisfied patients.[1] Health outcomes were generally similar or better.[1] The review didn’t test that exact trade of an hour for ten minutes.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Nurses as substitutes for doctors in primary care",
+        "url": "https://www.cochrane.org/evidence/CD001271_nurses-substitutes-doctors-primary-care",
+        "from": "Cochrane",
+        "date": "2018-07-16"
+      },
+      {
+        "kind": "study",
+        "title": "Primary care outcomes in patients treated by nurse practitioners or physicians: a randomized trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10632281/",
+        "from": "M O Mundinger",
+        "date": "2000-01-05"
+      },
+      {
+        "kind": "wiki",
+        "title": "Nurse practitioner",
+        "url": "https://en.wikipedia.org/wiki/Nurse_practitioner",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "prevention-8": {
+    "about": "There’s a difference between a test for a particular risk and a broad hunt for anything that could be wrong. Both can take up time when you feel fine.",
+    "origin": "In 2019 Cochrane updated a review of trials that offered adults general health checks to see whether those invitations prevented illness or death.[1]",
+    "agree": "One odd result can turn a healthy month into a string of appointments. I’d rather spend some of that time doing things that help me feel well.",
+    "disagree": "It’s easy to keep putting off a useful test when nothing hurts. A regular check gives me a reason to go in and find out what’s worth doing.",
+    "facts": "Across trials involving 233,298 people with data on deaths, general checks made little or no difference to the risk of dying.[1] A 2021 review also found more recognition and treatment of chronic conditions.[2] The value of a particular screening test is a separate question.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "General health checks for reducing illness and mortality",
+        "url": "https://www.cochrane.org/evidence/CD009009_general-health-checks-reducing-illness-and-mortality",
+        "from": "Cochrane",
+        "date": "2019-01-30"
+      },
+      {
+        "kind": "study",
+        "title": "General Health Checks in Adult Primary Care: A Review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34100866/",
+        "from": "David T Liss",
+        "date": "2021-06-08"
+      },
+      {
+        "kind": "wiki",
+        "title": "Screening (medicine)",
+        "url": "https://en.wikipedia.org/wiki/Screening_(medicine)",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Why have an NHS Health Check? | NHS",
+        "url": "https://www.youtube.com/watch?v=YleWKe9kavM",
+        "from": "NHS",
+        "date": "2014-05-01"
+      }
+    ]
+  },
+  "prevention-9": {
+    "about": "This visit might end with a plan for vaccines, tests and daily habits. There needn’t be an exam or a new symptom to discuss.",
+    "origin": "In 2011 the US Medicare program added an annual wellness visit to help older adults plan preventive care and spot risks.[2]",
+    "agree": "I can’t fit a year’s worth of decisions into the last minute of an appointment about a cough. Coverage would give that conversation time of its own.",
+    "disagree": "A paid planning visit takes up a slot even if my plan hasn’t changed. I’d put the money toward making it easier to get the care on the list.",
+    "facts": "Medicare covers the planning visit once every 12 months for eligible patients and extra services may cost more.[1] A 2019 study found no clear improvements in care after accounting for trends already under way before the visit was introduced.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Yearly “Wellness” visits",
+        "url": "https://www.medicare.gov/coverage/yearly-wellness-visits",
+        "from": "Medicare"
+      },
+      {
+        "kind": "study",
+        "title": "Association Of Medicare’s Annual Wellness Visit With Cancer Screening, Referrals, Utilization, And Spending",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31682513/",
+        "from": "Ishani Ganguli",
+        "date": "2019-11"
+      },
+      {
+        "kind": "study",
+        "title": "General Health Checks in Adult Primary Care: A Review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34100866/",
+        "from": "David T Liss",
+        "date": "2021-06-08"
+      }
+    ]
+  },
+  "prevention-10": {
+    "about": "A doctor can spend a visit treating an infection or helping someone avoid one. A payment system can reward the time spent or the results that follow.",
+    "origin": "Ontario offered doctors financial incentives for screening for breast, cervical and colorectal cancer.[1] A 2014 study traced the screening rates before and after the payments began.[1]",
+    "agree": "Talking through a difficult choice can take as much skill and time as writing a prescription. Equal pay would make room for that work.",
+    "disagree": "Treating someone who’s ill can carry urgent risks and extra responsibility. I’d base pay on the work a case takes, even if that means different fees.",
+    "facts": "The Ontario study found no clear jump in screening for any of the 3 cancers in the year after the incentives began.[1] A Cochrane review found too little evidence to judge whether financial incentives improved primary care overall.[2] Bonuses differ from equal fees for visits.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Effect of payment incentives on cancer screening in Ontario primary care",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25024239/",
+        "from": "Tara Kiran",
+        "date": "2014-07"
+      },
+      {
+        "kind": "study",
+        "title": "The effect of financial incentives on the quality of health care provided by primary care physicians",
+        "url": "https://www.cochrane.org/evidence/CD008451_effect-financial-incentives-quality-health-care-provided-primary-care-physicians",
+        "from": "Cochrane",
+        "date": "2022-05-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Pay for performance (healthcare)",
+        "url": "https://en.wikipedia.org/wiki/Pay_for_performance_(healthcare)",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "prevention-11": {
+    "about": "The scan itself might cost nothing. If it turns up a spot nobody can explain, you still have to decide whether to wait, have another test or seek treatment.",
+    "origin": "In 2023 the American College of Radiology said evidence fell short of supporting whole-body MRI screening for people without symptoms or special risks.[2]",
+    "agree": "I don’t want to spend months worrying about something that might never trouble me. Free entry to a series of tests doesn’t make the rest free.",
+    "disagree": "I’d value the chance of finding a serious problem while I still feel well. I could weigh the costs and risks of further tests with my doctor.",
+    "facts": "A 2026 review of 17 low-quality studies of whole-body MRI found cancer in about 1.4% of those scanned.[1] It couldn’t establish how finding problems affected people’s health.[1] The US FDA also reports no evidence that whole-body CT screening does more good than harm in people without symptoms.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The Diagnostic Yield of Whole-Body MRI as a Multi-disease Screening Modality: A Systematic Review and Meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42823587/",
+        "from": "Muhammad Danyal Ahsan",
+        "date": "2026-10-01"
+      },
+      {
+        "kind": "read",
+        "title": "ACR Statement on Screening Total Body MRI",
+        "url": "https://prod.acr.org/News-and-Publications/Media-Center/2023/ACR-Statement-on-Screening-Total-Body-MRI",
+        "from": "American College of Radiology",
+        "date": "2023-04-17"
+      },
+      {
+        "kind": "read",
+        "title": "Full-Body CT Scans - What You Need to Know",
+        "url": "https://www.fda.gov/radiation-emitting-products/medical-x-ray-imaging/full-body-ct-scans-what-you-need-know",
+        "from": "FDA"
+      },
+      {
+        "kind": "study",
+        "title": "Whole-body MRI for preventive health screening: A systematic review of the literature",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30932247/",
+        "from": "Robert M Kwee",
+        "date": "2019-11"
+      }
+    ]
+  },
+  "prevention-12": {
+    "about": "A city pool can be a place for lessons, exercise and cooling off. Funding it from the health budget puts it in competition with clinics and other public services.",
+    "origin": "In 2008 Blackburn with Darwen in England introduced a program offering free access to pools and gyms alongside community outreach.[1] The local authority and NHS both helped pay.[1]",
+    "agree": "A pool I can afford gives me somewhere to exercise all year and my kids somewhere to learn a skill that could save a life.",
+    "disagree": "Pools are costly to keep open and hard to reach from some neighborhoods. I’d reserve health funds for services that can reach people closer to home.",
+    "facts": "The English program was linked to a 64% rise in visits to swim or use a gym.[1] The figures combine the two activities, and the program also paid for publicity and staff to encourage people to come.[1] They can’t tell us the effect of a pool alone.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Free entry for leisure centres may increase physical activity across all social groups",
+        "url": "https://evidence.nihr.ac.uk/alert/free-entry-for-leisure-centres-may-increase-physical-activity-across-all-social-groups/",
+        "from": "NIHR Evidence"
+      },
+      {
+        "kind": "study",
+        "title": "Health promotion and the social gradient: the free swimming initiative for children and young people in Bristol",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22902210/",
+        "from": "S Audrey",
+        "date": "2012-11"
+      },
+      {
+        "kind": "read",
+        "title": "Drowning",
+        "url": "https://www.who.int/en/news-room/fact-sheets/detail/drowning",
+        "from": "World Health Organization",
+        "date": "2026-05-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Swimming pool",
+        "url": "https://en.wikipedia.org/wiki/Swimming_pool",
+        "from": "Wikipedia"
+      }
+    ]
+  }
+}

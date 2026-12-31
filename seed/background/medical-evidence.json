@@ -1,0 +1,235 @@
+{
+  "medical-evidence-1": {
+    "about": "Suppose a treatment with no active ingredient eases your headache because you expect it to help. Would you pay for that relief if you knew how it came about?",
+    "origin": "A 2011 asthma trial compared a working inhaler with a dummy inhaler, simulated acupuncture and no treatment.[1] The researchers asked people how much better they felt and measured how well they could breathe.[1]",
+    "agree": "If the ache lets up enough for me to finish dinner with my friends, I’ve had something worth paying for. I can put a price on a pleasant evening.",
+    "disagree": "Once I know where the effect comes from, I’d try a comforting routine that costs nothing. I’d also worry that feeling better could hide a problem that still needed care.",
+    "facts": "In the asthma trial, people reported similar relief with the real inhaler and both pretend treatments.[1] Only the real drug clearly improved lung function beyond the change seen with no treatment.[1] A 2022 Cochrane review found modest average effects on symptoms such as pain, with wide variation.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Active albuterol or placebo, sham acupuncture, or no intervention in asthma",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21751905/",
+        "from": "New England Journal of Medicine",
+        "date": "2011-07-14"
+      },
+      {
+        "kind": "study",
+        "title": "Placebo interventions for all clinical conditions",
+        "url": "https://www.cochrane.org/evidence/CD003974_placebo-interventions-all-clinical-conditions",
+        "from": "Cochrane",
+        "date": "2022-05-01"
+      },
+      {
+        "kind": "video",
+        "title": "Are Placebo Effects Worth Anything?",
+        "url": "https://www.youtube.com/watch?v=nUxFMpovEOg",
+        "from": "Harvard Medical School",
+        "date": "2013-10-30"
+      },
+      {
+        "kind": "wiki",
+        "title": "Placebo",
+        "url": "https://en.wikipedia.org/wiki/Placebo",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "medical-evidence-2": {
+    "about": "You feel better after starting a remedy. In a trial, people who took it improved about as much as people given an imitation. Both observations can be true.",
+    "origin": "Saw palmetto berries have a history of use for health.[2] In 2006 researchers reported a yearlong trial of the extract or a placebo in 225 men with urinary symptoms from an enlarged prostate.[1]",
+    "agree": "I have to decide whether to keep buying it and whether to recommend it to anyone else. I’d want to know how often people felt the same relief without it.",
+    "disagree": "If I’ve already checked the risks, the cost is low and I’m doing well, I’d rather leave things alone. An average from people with different symptoms could unsettle me for little benefit.",
+    "facts": "In the saw palmetto trial, the extract did no better than placebo on symptoms or urine flow.[1] A 2023 review of 27 studies also found little or no benefit for symptoms from the herb taken alone.[2] The evidence for mixtures with other herbs was less clear.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Saw palmetto for benign prostatic hyperplasia",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16467543/",
+        "from": "New England Journal of Medicine",
+        "date": "2006-02-09"
+      },
+      {
+        "kind": "read",
+        "title": "Saw Palmetto: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/saw-palmetto",
+        "from": "NCCIH",
+        "date": "2025-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "N-of-1 trial",
+        "url": "https://en.wikipedia.org/wiki/N-of-1_trial",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "medical-evidence-3": {
+    "about": "There are more remedies than researchers can test. Giving a long history of use extra weight could move a familiar plant ahead of a new lead from a laboratory.",
+    "origin": "In China, Tu Youyou went back to old writings when early tests of a plant extract against malaria gave uneven results.[1] The texts helped her work out how to extract what became the drug artemisinin.[1]",
+    "agree": "If people keep turning to a remedy, finding out whether it works could help a lot of them. Even a disappointing answer might save families money or keep them safe.",
+    "disagree": "Age can tell us how well a custom travels down the generations. I’d put more weight on the seriousness of the illness and how promising the early tests look.",
+    "facts": "The malaria discovery involved screening many remedies and testing the active substance in animals and people.[1] In 2026 the World Health Organization set research priorities for traditional medicine around where studies could do the most for public health and health services.[2]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Press Release - The Nobel Prize in Physiology or Medicine 2015",
+        "url": "https://www.nobelprize.org/uploads/2018/06/press-29.pdf",
+        "from": "Nobel Assembly",
+        "date": "2015-10-05"
+      },
+      {
+        "kind": "law",
+        "title": "WHO global research priorities and agenda for traditional, complementary and integrative medicine 2025–2034",
+        "url": "https://www.who.int/publications/i/item/9789240124738",
+        "from": "World Health Organization",
+        "date": "2026-09-16"
+      },
+      {
+        "kind": "wiki",
+        "title": "Tu Youyou",
+        "url": "https://en.wikipedia.org/wiki/Tu_Youyou",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Youyou Tu: Discovery of Artemisinin - A gift from Traditional Chinese Medicine to the World",
+        "url": "https://www.youtube.com/watch?v=4Dh9lUbLTX0",
+        "from": "Nobel Prize",
+        "date": "2015-12-08"
+      }
+    ]
+  },
+  "medical-evidence-4": {
+    "about": "A clinic could offer several changes together, such as new meals, exercise and regular visits. A trial could compare that package with usual care even if it couldn’t tell you which parts earned their keep.",
+    "origin": "A 2003 paper described a workshop in Vancouver where researchers, practitioners and people who make policy worked out how to study whole systems of care.[2]",
+    "agree": "When I choose a clinic, I get the whole experience. A good comparison with my other options would help me make that decision even if the reasons for the results stayed a mystery.",
+    "disagree": "A good result could keep an expensive or harmful part of the package in use for years. I’d want to find out what I could safely leave out.",
+    "facts": "In a German trial published in 2018, 151 people with knee arthritis received a mix of Ayurvedic treatments or a mix of conventional treatments.[1] The Ayurvedic group improved more on a measure of knee symptoms after 12 weeks.[1] Patients knew which care they got, so expectations could have mattered.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Effectiveness of an Ayurveda treatment approach in knee osteoarthritis - a randomized controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29426006/",
+        "from": "Osteoarthritis and Cartilage",
+        "date": "2018-02-07"
+      },
+      {
+        "kind": "study",
+        "title": "Whole systems research: a discipline for studying complementary and alternative medicine",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12868250/",
+        "from": "Cheryl Ritenbaugh and colleagues",
+        "date": "2003-07"
+      },
+      {
+        "kind": "study",
+        "title": "Naturopathic medicine for the prevention of cardiovascular disease: a randomized clinical trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23630244/",
+        "from": "CMAJ",
+        "date": "2013-04-29"
+      }
+    ]
+  },
+  "medical-evidence-5": {
+    "about": "A practitioner could help choose which parts of a treatment everyone in a trial gets and which can vary from patient to patient. Someone else could handle the results.",
+    "origin": "In 2001 an international group of acupuncturists and researchers proposed common rules for describing what people in acupuncture trials actually received.[1] Journal editors helped revise them.[1]",
+    "agree": "Someone who gives the treatment every day can spot a test that leaves out a key step. I want to know whether the care people can actually get works.",
+    "disagree": "Someone who earns a living from a treatment has a stake in the result. I’d put independent researchers in charge of choosing what to compare it with and how to judge success.",
+    "facts": "In a study published in 2015, acupuncturists suggested shorter forms for tracking results and ways to protect patient privacy.[2] A review of homeopathy research published online in 2024 used both general and specialist standards.[3] About two thirds of the controlled trials had a high or unclear risk of bias.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Standards for reporting interventions in controlled trials of acupuncture: the STRICTA recommendations",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12184354/",
+        "from": "Complementary Therapies in Medicine",
+        "date": "2001-12"
+      },
+      {
+        "kind": "study",
+        "title": "Engaging Practitioners in Advancing Research on Acupuncture in Pregnancy",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26348697/",
+        "from": "Elizabeth Soliday and Stefani Mammenga",
+        "date": "2015-09-08"
+      },
+      {
+        "kind": "study",
+        "title": "The current state of the quality of homeopathic clinical research",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39551363/",
+        "from": "Complementary Therapies in Medicine",
+        "date": "2024-11-16"
+      }
+    ]
+  },
+  "medical-evidence-6": {
+    "about": "A healer might share knowledge with a researcher on condition that some parts stay within the community. Once a description appears in print, the people who shared it have little say in who uses it.",
+    "origin": "The United Nations Declaration on the Rights of Indigenous Peoples recognizes control over traditional knowledge, including medicines.[2] In 2026 the World Health Organization convened a discussion of how to protect those rights as technology changes.[3]",
+    "agree": "Being trusted with a practice doesn’t give a visitor the right to teach it to strangers. People should be able to invite research without agreeing to give away everything they know.",
+    "disagree": "People outside a community may already be using a remedy. I’d want researchers free to publish evidence of harm, and I’d worry about who gets to speak for everyone inside the group.",
+    "facts": "Canada’s 2022 research ethics policy describes knowledge that First Nations, Inuit and Métis communities may share only with certain people.[1] It says researchers and communities should put restrictions on access to traditional or sacred knowledge in their agreement.[1]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Tri-Council Policy Statement: Ethical Conduct for Research Involving Humans",
+        "url": "https://ethics.gc.ca/eng/documents/tcps2-2022-en.pdf",
+        "from": "Government of Canada",
+        "date": "2022"
+      },
+      {
+        "kind": "law",
+        "title": "United Nations Declaration on the Rights of Indigenous Peoples",
+        "url": "https://mandates.un.org/mandate/A/RES/61/295",
+        "from": "United Nations",
+        "date": "2007-09-13"
+      },
+      {
+        "kind": "news",
+        "title": "WHO and partners discuss governance of traditional medicine knowledge in the AI era at WIPO-IGC",
+        "url": "https://www.who.int/tuvalu/news/detail-global/29-09-2026-who-and-partners-discuss-governance-of-traditional-medicine-knowledge-in-the-ai-era-at-wipo-igc",
+        "from": "World Health Organization",
+        "date": "2026-09-29"
+      },
+      {
+        "kind": "wiki",
+        "title": "Traditional knowledge",
+        "url": "https://en.wikipedia.org/wiki/Traditional_knowledge",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "medical-evidence-7": {
+    "about": "A placebo can look and feel like medicine while containing no active drug. Being told what it is still leaves the familiar routine of taking a pill and the hope that something will change.",
+    "origin": "In a 2010 study of irritable bowel syndrome, researchers told patients the pills were placebos.[1] They also gave them an encouraging account of what taking a placebo might do.[1]",
+    "agree": "I’ve felt calmer just walking into a room where someone is going to look after me. I’d be curious to see whether a simple routine could help even when I know exactly what it is.",
+    "disagree": "I don’t want another pill to remember if the active part is the attention or the reassurance. I’d prefer to spend that time talking through how to cope on a bad day.",
+    "facts": "After three weeks in the bowel study, people given the pills reported more improvement than those given no treatment.[1] A 2025 review looking at lasting muscle and joint pain found weak evidence of relief from openly given placebos.[2] It found no improvement on physical tests.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Placebos without deception: a randomized controlled trial in irritable bowel syndrome",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21203519/",
+        "from": "PLOS ONE",
+        "date": "2010-12-22"
+      },
+      {
+        "kind": "study",
+        "title": "A systematic review and meta analysis of open label placebo effects in chronic musculoskeletal pain",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40617928/",
+        "from": "Scientific Reports",
+        "date": "2025-07-05"
+      },
+      {
+        "kind": "video",
+        "title": "TEDMED 2014: Ted Kaptchuk",
+        "url": "https://www.youtube.com/watch?v=bbu6DolnUfM",
+        "from": "TEDMED",
+        "date": "2015-07-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Placebo",
+        "url": "https://en.wikipedia.org/wiki/Placebo",
+        "from": "Wikipedia"
+      }
+    ]
+  }
+}
