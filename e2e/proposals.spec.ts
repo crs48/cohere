@@ -149,3 +149,81 @@ test("only a deliberate post sends the preview, and likes and replies are public
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible()
   expect(mine()).toHaveLength(2)
 })
+
+async function prepareProposal(page: Page, did: string, text: string) {
+  await page.goto("/ask?topic=housing")
+  await page.getByLabel("Your statement").fill(text)
+  await press(page.getByRole("button", { name: "Connect Bluesky" }))
+  await press(page.getByRole("button", { name: "Continue to Bluesky" }))
+  await page.getByRole("button", { name: `Authorize as ${handleOf(did)}` }).click()
+}
+
+test("an unconfirmed post keeps the draft and shows the posting error", async ({ page, context, bluesky }) => {
+  const { did } = await enter(context)
+  const text = "Each neighbourhood should have a playground."
+  await prepareProposal(page, did, text)
+  bluesky.trouble = (what) => (what === "createRecord" ? 503 : undefined)
+  try {
+    await press(page.getByRole("button", { name: "Post on Bluesky" }))
+    await expect(page.getByRole("alert")).toContainText("Bluesky didn’t confirm")
+  } finally {
+    bluesky.trouble = null
+  }
+  await expect(page.getByLabel("Your statement")).toHaveValue(text)
+  await expect(page.getByRole("link", { name: "View post on Bluesky" })).toHaveCount(0)
+  expect(bluesky.written.filter((post) => post.did === did)).toHaveLength(0)
+})
+
+test("a confirmed proposal links to Bluesky through refreshes until the conversation arrives", async ({
+  page,
+  context,
+  bluesky,
+}) => {
+  const { did } = await enter(context)
+  const text = "Every apartment building should have a shared garden."
+  const mine = () => bluesky.written.filter((post) => post.did === did)
+  await prepareProposal(page, did, text)
+
+  // The writer accepts the post, but the public copy isn't available to Cohere yet.
+  bluesky.slow = Infinity
+  try {
+    await press(page.getByRole("button", { name: "Post on Bluesky" }))
+    await expect(page).toHaveURL(/\/proposals\?uri=/)
+  } finally {
+    bluesky.slow = 0
+  }
+  expect(mine()).toHaveLength(1)
+  const { uri } = mine()[0]!
+  const link = page.getByRole("link", { name: "View post on Bluesky" })
+  const heading = page.getByRole("heading", { name: "Posted on Bluesky" })
+  await expect(heading).toBeInViewport()
+  await expect(page.getByText(text, { exact: true })).toBeVisible()
+  await expect(link).toBeInViewport()
+  await expect(link).toHaveAttribute("href", `https://bsky.app/profile/${did}/post/${uri.split("/").at(-1)}`)
+  await expect(link).toHaveAttribute("target", "_blank")
+  await press(page.getByRole("button", { name: "Refresh" }))
+  await expect(page.getByText(/No need to post again/)).toBeVisible()
+  await page.reload()
+  await expect(heading).toBeVisible()
+  await expect(link).toBeVisible()
+  await expect(page.getByText(/isn’t available|Couldn’t load proposals/)).toHaveCount(0)
+  await expect(posts(page)).toHaveCount(0)
+
+  // Finish the first read so that only an automatic check can bring in the thread.
+  await expect(page.getByRole("button", { name: "Refresh" })).toBeEnabled()
+  bluesky.arrive(uri)
+  await expect(posts(page).getByRole("link", { name: text })).toBeVisible({ timeout: 15_000 })
+  await expect(heading).toHaveCount(0)
+  await expect(page.getByText(text, { exact: true })).toHaveCount(1)
+  await expect(posts(page).getByRole("button", { name: "Reply", exact: true })).toBeVisible()
+  expect(mine()).toHaveLength(1)
+})
+
+test("a missing post at the reader’s own address is not a posting confirmation", async ({ page, context }) => {
+  const { did } = await enter(context)
+  const uri = `at://${did}/app.bsky.feed.post/3k00000000000`
+  await page.goto(`/proposals?uri=${encodeURIComponent(uri)}`)
+  await expect(page.getByText("This proposal isn’t available.")).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByText("Posted on Bluesky")).toHaveCount(0)
+  await expect(page.getByRole("link", { name: "View post on Bluesky" })).toHaveCount(0)
+})
