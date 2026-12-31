@@ -65,6 +65,38 @@ test("Top groups by priority, keeping popularity within each group and other sor
   assert.deepEqual(list(), ["q4", "q3", "q1", "q2", "q5"])
 })
 
+test("Top keeps each refinement with its original and ranks siblings within the thread", () => {
+  const own = fixture()
+  const list = (wanted: Partial<Wanted> = {}) => arrange(own, { ...everything, sort: "top", ...wanted }).ids
+  const ordinary = list({ sort: "popular" })
+  own.questions.get("q2")!.refines = "q4"
+  own.questions.get("q1")!.refines = "q2"
+  Object.assign(own.questions.get("q3")!, { refines: "q4", priority: "high" })
+  assert.deepEqual(list(), ["q4", "q3", "q2", "q1"])
+  assert.deepEqual(list({ sort: "popular" }), ordinary)
+  assert.deepEqual(list({ sort: "new" }), ["q2", "q3", "q4", "q1"])
+  assert.deepEqual(list({ search: "food" }), ["q3", "q4"])
+  assert.deepEqual(list({ topicId: "tech" }), ["q2", "q1"])
+  assert.deepEqual(list({ show: "unanswered" }), ["q4", "q2", "q1"])
+  own.answer("q4", 0, 2)
+  assert.deepEqual(list({ show: "unanswered" }), ["q2", "q1"])
+  assert.deepEqual(list({ show: "answered" }), ["q4", "q3"])
+})
+
+test("a hidden or missing original does not hide its refinements or reveal a spicy question", () => {
+  const own = fixture()
+  const list = () => arrange(own, { ...everything, sort: "top" }).ids
+  own.questions.get("q4")!.refines = "q2"
+  own.questions.get("q1")!.refines = "missing"
+  own.questions.get("q2")!.spicy = true
+  assert.deepEqual(list(), ["q3", "q1", "q4"])
+  own.setSpicy(true)
+  assert.deepEqual(list(), ["q3", "q2", "q4", "q1"])
+  own.setSpicy(false)
+  own.questions.get("q2")!.refines = "q3"
+  assert.deepEqual(list(), ["q3", "q1", "q4"])
+})
+
 test("spicy questions stay out of lists, searches and counts until you ask for them", () => {
   const own = fixture()
   const extra = { ...question("q5", "food", "Would you share your salary?", 5), spicy: true }

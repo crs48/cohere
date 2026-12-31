@@ -85,9 +85,41 @@ export function arrange(store: Store, { topicId, from, sort, show, search, seed,
   if (sort === "top" && !search) {
     const groups: Record<Priority, string[]> = { high: [], medium: [], low: [] }
     for (const id of ids) groups[store.question(id)?.priority ?? "medium"].push(id)
-    return { ids: PRIORITIES.flatMap((priority) => inOrder(groups[priority])), close: false }
+    const ranked = PRIORITIES.flatMap((priority) => inOrder(groups[priority]))
+    return { ids: withRefinements(store, ranked), close: false }
   }
   return { ids: inOrder(ids), close: close && ids.length > 0 }
+}
+
+/**
+ * On Top, answering a statement leads straight into its refinements. Keep the ranking among siblings.
+ * If the original was filtered out or already answered, the refinement keeps its own place.
+ */
+function withRefinements(store: Store, ranked: string[]): string[] {
+  const here = new Set(ranked)
+  const children = new Map<string, string[]>()
+  const roots: string[] = []
+  for (const id of ranked) {
+    const parent = store.question(id)?.refines
+    if (!parent || !here.has(parent)) roots.push(id)
+    else {
+      const siblings = children.get(parent) ?? []
+      siblings.push(id)
+      children.set(parent, siblings)
+    }
+  }
+  if (!children.size) return ranked
+
+  // Leave the rows flat so the keys, swipes and the next unanswered button all follow the same order.
+  const next = roots.reverse()
+  const ids: string[] = []
+  while (next.length) {
+    const id = next.pop()!
+    ids.push(id)
+    const below = children.get(id)
+    if (below) next.push(...below.reverse())
+  }
+  return ids
 }
 
 /** Keep the order within each kind. Without a place near the top, a new question could be hundreds of rows down. */
