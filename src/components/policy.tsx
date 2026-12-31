@@ -6,19 +6,6 @@ import { store, useSubject } from "@/sync/client"
 
 const link = "font-medium text-foreground underline underline-offset-2"
 
-export function PolicyLinks() {
-  return (
-    <p className="flex flex-wrap justify-center gap-x-5 gap-y-2 px-5 py-3 text-sm">
-      <Link to="/terms" className={link}>
-        Terms of Service
-      </Link>
-      <Link to="/privacy" className={link}>
-        Privacy policy
-      </Link>
-    </p>
-  )
-}
-
 export function Policy({
   title,
   intro,
@@ -54,17 +41,6 @@ export function Policy({
               account after we check it’s yours.
             </Part>
           )}
-          <p className="text-sm">
-            {title === "Privacy policy" ? (
-              <Link to="/terms" className={link}>
-                Terms of Service
-              </Link>
-            ) : (
-              <Link to="/privacy" className={link}>
-                Privacy policy
-              </Link>
-            )}
-          </p>
         </article>
       </Column>
     </>
