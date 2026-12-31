@@ -49,13 +49,47 @@
   }
 }
 
-/* With large text and a pepper beside Search, let the two waves stand for the name on their own. */
+/* Leave room for the actions when they share a line with the name. */
 @media (width < 64rem) {
-  header:has(> [data-same="spicy"]) {
+  header {
     container: questions / inline-size;
   }
 }
+@container questions (width < 31rem) {
+  [data-same="propose"] > svg,
+  header:has([data-same="back"]) .action-detail {
+    display: none;
+  }
+  [data-same="propose"],
+  [data-same="signin"] {
+    margin-left: 0;
+    padding-inline: 0.625rem;
+  }
+}
+/* The waves can stand for Cohere on their own. Keep the full action beside Sign in when it fits. */
+@container questions (width < 26rem) {
+  header:has([data-same="signin"]):has([data-same="propose"]) .wordmark,
+  header:has([data-same="back"]) .wordmark {
+    display: none;
+  }
+}
+@container questions (width < 21.75rem) {
+  header:has([data-same="propose"]) .wordmark {
+    display: none;
+  }
+  header:has([data-same="signin"]) [data-same="propose"],
+  header:has([data-same="propose"]) [data-same="signin"] {
+    padding-inline: 0.375rem;
+    font-size: var(--text-2sm);
+  }
+}
+@container questions (width < 20rem) {
+  header:has([data-same="signin"]) .action-detail {
+    display: none;
+  }
+}
 @container questions (width < 18rem) {
+  .action-detail,
   .wordmark {
     display: none;
   }
@@ -68,8 +102,8 @@
     width: min(2.75rem, 18cqi);
     margin-left: -5cqi;
   }
-  [data-same="signin"] {
-    margin-left: 0;
+  [data-same="signin"],
+  [data-same="propose"] {
     padding-inline: 3cqi;
     font-size: min(0.875rem, 7cqi);
   }

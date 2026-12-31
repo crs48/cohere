@@ -20,7 +20,7 @@ import {
 
 let server: TestServer
 before(async () => {
-  server = await startServer()
+  server = await startServer({ reviewQuestions: false })
 })
 after(() => server.close())
 

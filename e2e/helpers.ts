@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { createInterface } from "node:readline"
 import { type BrowserContext, test as base, expect, type Locator, type Page } from "@playwright/test"
 import postgres from "postgres"
+import { tidyBody } from "../shared/ask.ts"
 import type { Background } from "../shared/background.ts"
 import {
   type Care,
@@ -12,7 +13,6 @@ import {
   PROTOCOL,
   PROTOCOL_HEADER,
   type PushRequest,
-  type Question,
   type SyncResponse,
   type VoteRow,
   WHO_HEADER,
@@ -421,15 +421,65 @@ export function review(id: string, verdict: Verdict): Promise<Settled> {
   return api<Settled>(`review/${id}`, { method: "POST", headers, body: JSON.stringify(verdict) })
 }
 
-/** Somebody else, who answers and asks through the same door as the app, and posts on Bluesky. */
+/** An older browser kept the text of each private submission on the device that sent it. */
+export async function saveSubmissions(
+  page: Page,
+  bodies: string[],
+  topicId = "culture",
+  status: "sending" | "review" = "sending",
+) {
+  await page.goto("/")
+  await installed(page)
+  const questions = bodies.map((body, index) => ({
+    id: `u_${crypto.randomUUID().replaceAll("-", "")}`,
+    body,
+    topicId,
+    createdAt: Date.now() + index,
+  }))
+  await page.evaluate(
+    ({ name, questions, status }) =>
+      new Promise<void>((done) => {
+        const opening = indexedDB.open(name)
+        opening.onsuccess = () => {
+          const tx = opening.result.transaction("asked", "readwrite")
+          for (const question of questions) tx.objectStore("asked").put({ question, status }, question.id)
+          tx.oncomplete = () => {
+            opening.result.close()
+            done()
+          }
+        }
+      }),
+    { name: await nameOfCopy(page), questions, status },
+  )
+  return questions.map(({ id }) => id)
+}
+
+/** A private submission already waiting for review before proposals moved to Bluesky. */
+export async function pending(author: Page | SignedIn, text: string, topicId: string): Promise<string> {
+  const body = tidyBody(text)
+  const id =
+    "context" in author
+      ? (await saveSubmissions(author, [body], topicId, "review"))[0]!
+      : `u_${crypto.randomUUID().replaceAll("-", "")}`
+  const user =
+    "context" in author
+      ? await author.evaluate(() => decodeURIComponent(document.cookie.match(/cohere_who=([^;]+)/)![1]!).split("#")[1]!)
+      : author.id
+  await database`insert into questions (id, topic_id, body, author_id, status)
+    values (${id}, ${topicId}, ${body}, ${user}::bigint, 'review')`
+  return id
+}
+
+/** Somebody else with answers, earlier submissions and posts on Bluesky. */
 export function somebody(about: Partial<Somebody> = {}) {
-  const { did, who, cookie, ready } = newAccount(about)
+  const account = newAccount(about)
+  const { did, who, cookie, ready } = account
   const post = async <T = SyncResponse>(path: string, body: object): Promise<T> => {
     await ready
     return api<T>(path, { method: "POST", headers: { [WHO_HEADER]: who, cookie }, body: JSON.stringify(body) })
   }
-  const push = (votes: VoteRow[], questions: Question[]) =>
-    post("push", { epoch: null, since: 0, votesSince: 0, votes, questions } satisfies PushRequest)
+  const push = (votes: VoteRow[]) =>
+    post("push", { epoch: null, since: 0, votesSince: 0, votes, questions: [] } satisfies PushRequest)
   return {
     did,
     /** Posts something about a question, with a link to its page. Returns the address of the post. */
@@ -441,10 +491,7 @@ export function somebody(about: Partial<Somebody> = {}) {
       await post(`talk/${questionId}/report`, { uri })
     },
     async answer(...answers: [questionId: string, choice: Choice, care?: Care][]): Promise<void> {
-      await push(
-        answers.map(([id, choice, care = 0]) => [id, choice, Date.now(), care, false]),
-        [],
-      )
+      await push(answers.map(([id, choice, care = 0]) => [id, choice, Date.now(), care, false]))
     },
     /** It waits until an owner has read it, and here one always does at once. */
     async ask(body: string, topicId: string): Promise<string> {
@@ -453,10 +500,8 @@ export function somebody(about: Partial<Somebody> = {}) {
       return id
     },
     async suggest(body: string, topicId: string): Promise<string> {
-      const id = `u_${crypto.randomUUID().replaceAll("-", "")}`
-      const { asked } = await push([], [{ id, topicId, body, createdAt: Date.now() }])
-      expect(asked).toEqual([{ id, status: "review" }])
-      return id
+      await ready
+      return pending(account, body, topicId)
     },
   }
 }

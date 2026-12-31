@@ -14,7 +14,6 @@ import {
   pull,
   question,
   reach,
-  review,
   rows,
   still,
   tally,
@@ -203,10 +202,10 @@ test("whoever thinks better of it is back as well, on an old phone too, and has 
   // Unlike a list, this page leaves its address alone, so whatever is in there stays.
   const form = "/ask?text=Should+we+ask+this%3F&topic=voting"
   await page.goto(form)
-  const words = page.getByLabel("Your question")
+  const words = page.getByLabel("Your statement")
   await expect(words).toHaveValue("Should we ask this?")
   await words.fill("Should we ask this at all?")
-  await press(page.getByRole("button", { name: "Send it in" }))
+  await press(page.getByRole("button", { name: "Sign in to connect" }))
   await look(page)
   await press(sheet(page).getByRole("button", { name: "Sign up on Bluesky" }))
   await deny(page).click()
@@ -588,32 +587,22 @@ test("an answer from before signing in takes the place of the one they gave on a
   await other.context().close()
 })
 
-test("a question that somebody writes before they sign in goes out as soon as they are back", async ({
-  page,
-  bluesky,
-}) => {
+test("a statement written before sign-in returns as a draft without publishing", async ({ page, bluesky }) => {
   const ann = newcomer()
   bluesky.people.push(ann)
   const text = "Social media should tell us how long we have been there"
   await page.goto("/ask?topic=social-media-rules")
-  await page.getByLabel("Your question").fill(text)
-  await press(page.getByRole("button", { name: "Send it in" }))
-  await expect(sheet(page, "Sign in to ask")).toContainText("We’ll send your question when you get back.")
-  await expect(sheet(page)).toContainText(text)
+  await page.getByLabel("Your statement").fill(text)
+  await press(page.getByRole("button", { name: "Sign in to connect" }))
+  await expect(sheet(page, "Sign in to Cohere")).toBeVisible()
   await look(page)
   await press(sheet(page).getByRole("button", { name: "Sign up on Bluesky" }))
   await authorize(page, ann.handle)
-  await expect(page).toHaveURL(/\/q\/u_\w+$/)
-  await expect(page.getByRole("heading", { name: text })).toBeVisible()
-  await expect(page.getByText("In review")).toBeVisible()
-  // The owners have it, so it has really been sent.
-  const id = page.url().split("/q/")[1]!
-  const verdict = { action: "publish", body: text, topicId: "social-media-rules" } as const
-  expect(await review(id, verdict)).toEqual({ done: "live", already: false })
-  await expect(message(page, "Your question is live now.")).toBeVisible()
-  // And there is nothing left that could be sent once more.
-  await page.goto("/ask?topic=social-media-rules")
-  await expect(page.getByLabel("Your question")).toHaveValue("")
+  await expect(page).toHaveURL("/ask?topic=social-media-rules")
+  await expect(page.getByLabel("Your statement")).toHaveValue(text)
+  await expect(page.getByLabel("Topic", { exact: true })).toHaveValue("social-media-rules")
+  await expect(page.getByRole("button", { name: "Connect Bluesky" })).toBeVisible()
+  expect([...bluesky.posts.values()].some((post) => post.did === ann.did)).toBe(false)
 })
 
 test("whatever is in the way to Bluesky, the sheet says so, and nothing is lost by trying again", async ({
@@ -667,9 +656,9 @@ test("whoever is back without being signed in hears why, and can try again", asy
   bluesky.people.push(ann)
   const text = "Anybody should be able to begin again"
   await page.goto("/ask?topic=wealth-tax")
-  const words = page.getByLabel("Your question")
+  const words = page.getByLabel("Your statement")
   await words.fill(text)
-  await press(page.getByRole("button", { name: "Send it in" }))
+  await press(page.getByRole("button", { name: "Sign in to connect" }))
   await leave(page, ann.handle)
   await expect(deny(page)).toBeVisible()
 
@@ -693,7 +682,7 @@ test("whoever is back without being signed in hears why, and can try again", asy
   await expect(sheet(page)).toHaveCount(0)
 
   bluesky.trouble = (what) => (what === "token" ? 500 : undefined)
-  await press(page.getByRole("button", { name: "Send it in" }))
+  await press(page.getByRole("button", { name: "Sign in to connect" }))
   await leave(page, ann.handle)
   await authorize(page, ann.handle)
   const failed = message(page, "Signing in didn’t work.")
@@ -707,8 +696,8 @@ test("whoever is back without being signed in hears why, and can try again", asy
   await expect(message(page, `Signed in as @${ann.handle}`)).toBeVisible()
   // Nothing goes out that they have not sent again.
   await expect(words).toHaveValue(text)
-  await press(page.getByRole("button", { name: "Send it in" }))
-  await expect(page.getByText("In review")).toBeVisible()
+  await expect(page.getByRole("button", { name: "Connect Bluesky" })).toBeVisible()
+  expect([...bluesky.posts.values()].some((post) => post.did === ann.did)).toBe(false)
 })
 
 test("whoever signs out before an answer has been sent hears of it, and can stay or leave anyway", async ({
@@ -834,9 +823,9 @@ for (const [what, width, height, size] of [
       await page.addInitScript((known) => localStorage.setItem("cohere:handle", known), known)
       await page.goto("/ask?topic=water")
       await page.addStyleTag({ content: `html { font-size: ${size}% }` })
-      await page.getByLabel("Your question").fill(wordy)
-      await press(page.getByRole("button", { name: "Send it in" }))
-      await expect(sheet(page)).toContainText(wordy)
+      await page.getByLabel("Your statement").fill(wordy)
+      await press(page.getByRole("button", { name: "Sign in to connect" }))
+      await expect(sheet(page, "Sign in to Cohere")).toBeVisible()
       await isAllThere("Close", ...names, "Type your handle")
     }
     await look(page)

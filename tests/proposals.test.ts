@@ -12,6 +12,7 @@ import {
   addQuestions,
   handleOf,
   newDid,
+  newQuestion,
   ORIGIN,
   owner,
   person,
@@ -62,6 +63,25 @@ function propose(did: string, likes = 0, at?: number) {
   return fake.post(did, record.text, { record, likes, at })
 }
 
+test("sync accepts votes and recognises old submissions but never creates a private proposal", async () => {
+  const pending = newQuestion("Every neighbourhood should have a park.")
+  const fresh = newQuestion("Every neighbourhood should have a playground.")
+  const account = signIn(server.sql)
+  await person(server.another({ reviewQuestions: true }), account).push([], [pending])
+  for (const did of [proposalDid, ""]) {
+    const app = server.another({ proposalDid: did })
+    const result = await person(app, account).push({ [pending.id]: 1 }, [pending, fresh])
+    assert.deepEqual(result.asked, [
+      { id: pending.id, status: "review" },
+      { id: fresh.id, status: "rejected", problem: "public" },
+    ])
+    assert.ok(result.votes.some(([id, vote]) => id === pending.id && vote === 1))
+    assert.equal((await server.sql`select from questions where id = ${fresh.id}`).count, 0)
+    assert.equal(fake.posts.size, 0)
+  }
+  await server.sql`delete from questions where id = ${pending.id}`
+})
+
 test("the real mention and hashtag must lead the post, with one usable statement after them", () => {
   const record = proposalRecord(body, proposalDid)
   const [mention, tag] = record.facets
@@ -86,6 +106,26 @@ test("the real mention and hashtag must lead the post, with one usable statement
     proposalRecord("Go to https://example.org", proposalDid),
   ])
     assert.equal(proposalIn(invalid), null)
+})
+
+test("a topic link uses byte offsets and never becomes part of the statement", async () => {
+  const words = "A good day begins with ☕."
+  const record = proposalRecord(words, proposalDid, "topic-b")
+  const url = "https://cohere.fyi/t/topic-b"
+  assert.equal(record.text, `@cohere.fyi #proposal\n\n${words}\n\n${url}`)
+  const { byteStart, byteEnd } = record.facets.at(-1)!.index
+  assert.equal(Buffer.from(record.text).subarray(byteStart, byteEnd).toString(), url)
+  assert.equal(proposalIn({ ...record, text: record.text.replace("cohere.fyi/t/", "others.fyi/t/") }), null)
+  assert.equal(proposalIn({ ...record, facets: record.facets.slice(0, 2) }), null)
+  const text = record.text.replace(url, "cohere.fyi/t/top…")
+  const facets = record.facets.map((facet) =>
+    facet.index.byteStart === byteStart ? { ...facet, index: { byteStart, byteEnd: Buffer.byteLength(text) } } : facet,
+  )
+  assert.deepEqual(proposalIn({ text, facets }), { body: words, did: proposalDid, topicId: "topic-b" })
+  await hear(fake.post(newDid(), record.text, { record }))
+  const [proposal] = (await read()).proposals
+  assert.equal(proposal?.body, words)
+  assert.equal(proposal?.topicId, "topic-b")
 })
 
 test("multiple deliveries count once and another account cannot stand in for Cohere", async () => {

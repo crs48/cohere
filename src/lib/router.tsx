@@ -37,6 +37,7 @@ const depth = (): number => entry().depth ?? 0
 /** The pages that can be reached from everywhere. All others belong to the one you have come from. */
 const HOMES = new Set(["/", "/topics", "/proposals", "/people", "/you"])
 const isTopic = (path: string): boolean => path.startsWith("/t/")
+export const topicOf = (path: string): string | null => (isTopic(path) ? path.slice(3) : null)
 /** Whoever comes here from elsewhere has not been on any of them. */
 const homeOf = (path: string): string => (path.startsWith("/u/") ? "/people" : "/")
 /** Whether it is one of those or belongs to one. Where you ask a question, for one, is nowhere in particular. */

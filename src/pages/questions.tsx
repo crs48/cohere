@@ -1,3 +1,4 @@
+import { SquarePen } from "lucide-react"
 import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react"
 import { Header } from "@/components/chrome"
 import { ListEnd } from "@/components/list-end"
@@ -57,7 +58,11 @@ export function Questions({ topicId }: { topicId: string | null }) {
   if (isMissing) return <Nowhere title="This topic isn’t here" />
   return (
     <>
-      <Header title={<Where topicId={topic?.id ?? null} address={address} />} stays={term !== ""}>
+      <Header
+        title={<Where topicId={topic?.id ?? null} address={address} />}
+        stays={term !== ""}
+        searching={search.open}
+      >
         {store.hasSpicy && <SpicyToggle list={address({})} covered={search.open} />}
         <SearchField search={search} />
       </Header>
@@ -70,6 +75,19 @@ export function Questions({ topicId }: { topicId: string | null }) {
             </p>
           )}
           <TopicPicker topicId={topicId} address={address} />
+          {topic && (
+            <div className="@container px-list pt-1 lg:pt-3">
+              <Link
+                to={askPath({ topic: topic.id })}
+                className="flex min-h-[44px] w-fit items-center gap-2 rounded-md text-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring-soft @max-[18rem]:underline lg:min-h-8 lg:text-2sm"
+              >
+                <SquarePen className="size-4 shrink-0 @max-[18rem]:hidden" strokeWidth={1.75} aria-hidden />
+                <span>
+                  Propose a statement<span className="@max-[18rem]:sr-only"> in {topic.name}</span>
+                </span>
+              </Link>
+            </div>
+          )}
           {from && (
             <p className="px-list pb-2.5 text-sm text-muted-foreground lg:pt-4 lg:pb-1">
               {from === "visitors" ? "Asked by visitors" : "Questions we began with"}
@@ -100,7 +118,7 @@ export function Questions({ topicId }: { topicId: string | null }) {
         <p data-moves className="px-list py-2.5 text-2sm text-muted-foreground">
           No question has all of these words.{" "}
           <Link to={askPath({ text: term })} className="font-medium text-foreground underline">
-            Ask it yourself
+            Propose a new statement
           </Link>
         </p>
       )}

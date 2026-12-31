@@ -8,6 +8,7 @@ import { type Live, startLive } from "../server/live.ts"
 import { createLocks, type LockOptions, type Locks } from "../server/lock.ts"
 import { migrate } from "../server/migrate.ts"
 import { createPosting, type Posting, type PostingOptions } from "../server/posting.ts"
+import { rateLimit } from "../server/ratelimit.ts"
 import { createRefresher, type Refresher } from "../server/refresh.ts"
 import { keyFrom } from "../server/seal.ts"
 import { createTalk, type Talk } from "../server/talk.ts"
@@ -32,6 +33,10 @@ import {
   type Settled,
   type Verdict,
 } from "../shared/review.ts"
+import { addQuestions as submit } from "./legacy-questions.ts"
+
+/** Supply the former review setting only when simulating a server that accepted private submissions. */
+type TestOptions = Partial<AppOptions> & { reviewQuestions?: boolean }
 
 export const root = join(import.meta.dirname, "..")
 /** Nobody answers there. No test ever asks the real Bluesky, and most have no need for the fake one. */
@@ -71,7 +76,7 @@ export interface TestServer {
   talk: Talk
   app: Hono
   /** Another app on the same database, as if a second server were running. */
-  another(options?: Partial<AppOptions>): Hono
+  another(options?: TestOptions): Hono
   /**
    * What it takes to write posts on Bluesky, for an app to be made with `another`: with locks and a client of its
    * own each time, as every server has them. The first one made is also the one that tidies up for the refresher.
@@ -82,11 +87,8 @@ export interface TestServer {
   close(): Promise<void>
 }
 
-/**
- * A real server on a real, empty Postgres database of its own. New questions go live at once here,
- * because most tests are about what happens after that.
- */
-export async function startServer(options: Partial<AppOptions> = {}, connections = 6): Promise<TestServer> {
+/** A real server on a real, empty Postgres database of its own. */
+export async function startServer(options: TestOptions = {}, connections = 6): Promise<TestServer> {
   const { url, drop } = await newDatabase()
   const sql = connect(url, { max: connections })
   const end = async () => {
@@ -100,12 +102,7 @@ export async function startServer(options: Partial<AppOptions> = {}, connections
   })
 }
 
-async function serve(
-  sql: Sql,
-  options: Partial<AppOptions>,
-  end: () => Promise<void>,
-  url: string,
-): Promise<TestServer> {
+async function serve(sql: Sql, options: TestOptions, end: () => Promise<void>, url: string): Promise<TestServer> {
   await migrate(sql, root)
   // Tests cannot restart Postgres. Theirs is a row in a table, because a new version of the view
   // would show up at once, even in a request that still sees everything else as it was before.
@@ -122,9 +119,19 @@ async function serve(
   const postings: Posting[] = []
   const refresher = createRefresher(sql, bluesky, { pauseMs: 0, tidy: async () => postings[0]?.sweep() })
   const talk = createTalk({ sql, bluesky, origin, proposalDid: options.proposalDid, noteMs: 20, retryMs: 10 })
-  const base = { sql, live, bluesky, refresher, talk, origin, reviewQuestions: false, ...options }
-  const another = (more: Partial<AppOptions> = {}) => {
-    const app = createApp({ ...base, ...more })
+  const base = { sql, live, bluesky, refresher, talk, origin, ...options }
+  const another = (more: TestOptions = {}) => {
+    const { reviewQuestions: review, ...settings } = { ...base, ...more }
+    const limit = rateLimit({ burst: 50, perSecond: 50 / 3600 })
+    const app = createApp({
+      ...settings,
+      ...(review !== undefined && {
+        legacy: {
+          review,
+          submit: (db, user, questions) => submit(db, user, questions, { review, allow: () => limit.take(user) }),
+        },
+      }),
+    })
     databases.set(app, sql)
     return app
   }

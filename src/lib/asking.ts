@@ -1,6 +1,26 @@
-import { ASKED, MAX_BODY, tidyBody } from "../../shared/ask.ts"
+import { MAX_BODY, tidyBody } from "../../shared/ask.ts"
 import type { AskProblem } from "../../shared/protocol.ts"
 import type { Accepted } from "../sync/store.ts"
+
+/** The writer proposes a statement. The review editor still works with questions. */
+export function explainProposal(problem: AskProblem | undefined): string {
+  switch (problem) {
+    case "public":
+      return "New proposals need a public Bluesky post. Your draft hasn’t been posted."
+    case "short":
+      return "Add a few more words to your statement."
+    case "long":
+      return `Keep your statement to ${MAX_BODY} characters or fewer.`
+    case "link":
+      return "Leave links out of your statement."
+    case "duplicate":
+      return "This statement is already here."
+    case "limit":
+      return "That’s a lot of proposals for now. Try again later."
+    default:
+      return explain(problem)
+  }
+}
 
 export function explain(problem: AskProblem | undefined): string {
   switch (problem) {
@@ -125,10 +145,4 @@ export function hasDraft(): boolean {
 export function moveDraft(place: string): void {
   const draft = readDraft()
   if (draft) keepDraft({ ...draft, place })
-}
-
-const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
-export function newQuestionId(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(20))
-  return `${ASKED}${Array.from(bytes, (byte) => LETTERS[byte % LETTERS.length]).join("")}`
 }

@@ -154,7 +154,7 @@ export interface LiveMessage extends Changes {
   epoch: string
 }
 
-export type AskProblem = "short" | "long" | "link" | "duplicate" | "limit" | "topic" | "declined"
+export type AskProblem = "short" | "long" | "link" | "duplicate" | "limit" | "topic" | "declined" | "public"
 
 export interface AskResult {
   id: string

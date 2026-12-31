@@ -1,42 +1,53 @@
 import { ArrowUpRight } from "lucide-react"
-import { useId, useState } from "react"
+import { useState } from "react"
 import { Avatar } from "@/components/avatar"
+import { Composer } from "@/components/composer"
 import { Out } from "@/components/out"
+import { ProposalSteps } from "@/components/proposal-steps"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ConnectButton } from "@/components/writer"
 import { markSent } from "@/lib/asking"
 import { notify } from "@/lib/notice"
-import { act, proposalPath, usePostKey, type Writer } from "@/lib/proposals"
-import { Link, navigate } from "@/lib/router"
-import { bodyLength, MAX_BODY, tidyBody } from "../../shared/ask.ts"
+import { act, proposalPath, usePostKey, useWriter } from "@/lib/proposals"
+import { navigate } from "@/lib/router"
+import { tidyBody } from "../../shared/ask.ts"
 import { proposalText } from "../../shared/proposals.ts"
+
+import type { Topic } from "../../shared/protocol.ts"
 
 /** Proposals have a public preview. No keystroke in the editor can publish one. */
 export function Propose({
   text,
   onText,
   problem,
-  writer,
+  topicId,
+  area,
+  onTopic,
+  describedBy,
 }: {
   text: string
   onText: (text: string) => void
   problem: string | null
-  writer: Writer
+  topicId: string
+  area: Topic | null
+  onTopic: (topic: string) => void
+  describedBy: string
 }) {
+  const writer = useWriter()
   const { me, state } = writer
-  const id = useId()
   const body = tidyBody(text)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState("")
   const keyFor = usePostKey()
-  const left = MAX_BODY - bodyLength(body)
-  const preview = proposalText(body)
+  const unavailable = state && state !== "failed" && !state.enabled
+  const ready = !!topicId && !problem
+  const preview = proposalText(body, topicId)
   const send = async () => {
-    if (busy || problem || !me || !state || state === "failed" || !state.connected) return
+    if (busy || !ready || !me || !state || state === "failed" || !state.enabled || !state.connected) return
     setBusy(true)
     setFailed("")
     const place = location.href
-    const result = await act({ action: "propose", body, key: keyFor(body) })
+    const result = await act({ action: "propose", body, topicId, key: keyFor(preview) })
     setBusy(false)
     if ("error" in result) return setFailed(writer.problem(result))
     markSent(body)
@@ -46,80 +57,99 @@ export function Propose({
     notify("Posted on Bluesky. It may take a moment to appear here.")
   }
 
-  if (state && state !== "failed" && !state.enabled)
-    return <p className="text-sm text-muted-foreground">Public proposals aren’t connected to Bluesky yet.</p>
-
   return (
     <>
-      <div className="composer">
-        <textarea
-          aria-label="Your proposal"
-          aria-describedby={id}
-          aria-invalid={left < 0 || undefined}
-          rows={2}
-          readOnly={busy}
-          value={text}
-          placeholder="Cities should have days without cars."
-          onChange={(event) => {
-            setFailed("")
-            onText(event.target.value)
-          }}
-        />
-        <p className="px-4 pb-2 text-right text-2sm text-muted-foreground tabular-nums">
-          {left < 0 ? `${-left} too many` : `${left} left`}
-        </p>
-      </div>
-      <p id={id} role="alert" className="composer-problem">
-        {body && problem}
-      </p>
-      <h2 className="mt-5 mb-2 text-sm font-medium lg:text-2sm">Public post preview</h2>
-      <div className="rounded-xl border p-4">
+      <Composer
+        label="Your statement"
+        text={text}
+        onText={(value) => {
+          setFailed("")
+          onText(value)
+        }}
+        topicId={topicId}
+        area={area}
+        onTopic={(topic) => {
+          setFailed("")
+          onTopic(topic)
+        }}
+        autoFocus
+        disabled={busy}
+        describedBy={describedBy}
+        placeholder="Cities should have days without cars."
+        onEnter={(event) => event.preventDefault()}
+        isWrong={!!body && !!problem}
+        problem={body && problem}
+        isTopicMissing={!!body && !problem && !topicId}
+      />
+      <h2 className="mt-3 mb-1.5 text-sm font-medium lg:mt-5 lg:mb-2 lg:text-2sm">Bluesky post preview</h2>
+      <div className="rounded-xl border p-3 lg:p-4">
         {me && (
           <p className="mb-2 flex items-center gap-2 text-sm wrap-anywhere text-muted-foreground">
             <Avatar person={me} className="size-5 text-[0.5625rem]" />
             <span>{`@${me.handle}`}</span>
           </p>
         )}
-        <p className="text-md wrap-anywhere whitespace-pre-wrap">{preview}</p>
-        {!body && <p className="text-md text-muted-foreground">Your statement goes here.</p>}
+        <p className="text-md wrap-anywhere whitespace-pre-wrap">
+          {proposalText(body || "Your statement goes here.", topicId)}
+        </p>
       </div>
-      <p className="my-3 text-sm text-pretty text-muted-foreground lg:text-2sm">
-        This will be public on Bluesky and can appear in{" "}
-        <Link className="underline" to="/proposals">
-          Proposals
-        </Link>
-        . People can like it or suggest changes. A reviewer decides whether to add it to Questions.
-      </p>
-      <div className="flex flex-wrap items-center gap-3">
+      {unavailable ? (
+        <p role="status" className="mt-3 text-sm">
+          Proposals are unavailable until Cohere is connected to Bluesky. You can still work on this draft.
+        </p>
+      ) : state === "failed" ? (
+        <p role="status" className="mt-3 text-sm">
+          Couldn’t check your Bluesky connection. Your draft is still here.
+        </p>
+      ) : null}
+      <div className="mt-3 flex flex-wrap items-center gap-3 lg:mt-4">
         {state &&
           state !== "failed" &&
           state.enabled &&
           (state.connected && me ? (
-            <Button type="button" size="main" disabled={busy || !!problem} onClick={send}>
+            <Button
+              type="button"
+              size="main"
+              className="h-auto min-h-11 max-w-full py-2 whitespace-normal lg:min-h-9"
+              aria-describedby={describedBy}
+              disabled={busy || !ready}
+              onClick={send}
+            >
               {busy ? "Posting…" : "Post on Bluesky"}
             </Button>
           ) : (
             <ConnectButton writer={writer} />
           ))}
-        {!busy && !problem && state && state !== "failed" && state.enabled && (
+        {!busy && ready && state && state !== "failed" && state.enabled && (
           <Out
             href={`https://bsky.app/intent/compose?text=${encodeURIComponent(preview)}`}
-            className={buttonVariants({ variant: "outline", size: "main" })}
+            className={buttonVariants({
+              variant: "outline",
+              size: "main",
+              className: "h-auto min-h-11 max-w-full py-2 whitespace-normal lg:min-h-9",
+            })}
           >
-            Open Bluesky <ArrowUpRight aria-hidden />
+            Open draft in Bluesky <ArrowUpRight aria-hidden />
           </Out>
         )}
         {state === "failed" && (
-          <Button variant="outline" onClick={writer.refresh}>
+          <Button type="button" variant="outline" onClick={writer.refresh}>
             Retry connection
           </Button>
         )}
       </div>
+      {state && state !== "failed" && state.enabled && !state.connected && (
+        <p className="mt-2 text-sm text-pretty text-muted-foreground lg:text-2sm">
+          Connecting or opening a draft won’t publish anything. You choose when to post.
+        </p>
+      )}
       {failed && (
         <p role="alert" className="composer-problem">
           {failed}
         </p>
       )}
+      <h2 className="mt-5 mb-3 border-t pt-4 text-md font-semibold">How public proposals work</h2>
+      <ProposalSteps />
     </>
   )
 }

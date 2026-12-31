@@ -21,7 +21,7 @@ before(async () => {
   await writeFile(join(directory, "assets", "app-abc123.js"), "console.log(1)")
   await writeFile(join(directory, "assets", "app-abc123.js.br"), "compressed")
   await writeFile(join(directory, "sw.js"), "// worker")
-  server = await startServer()
+  server = await startServer({ reviewQuestions: false })
   app = server.another({ site: directory })
 })
 after(() => server.close())
@@ -59,6 +59,7 @@ test("while the app starts, the page says already where you are", async () => {
   assert.deepEqual(await waiting("/t/topic-a"), ["topic", "Topic A"])
   assert.deepEqual(await waiting(`/q/${id}`), ["question", "Is this wait-001 a question?"])
   assert.deepEqual(await waiting("/topics"), ["page", "Topics"])
+  assert.deepEqual(await waiting("/ask?topic=area"), ["page", "Propose a statement"])
   assert.deepEqual(await waiting("/shell"), ["list", "Questions"])
 })
 

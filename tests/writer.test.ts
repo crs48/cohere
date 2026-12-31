@@ -100,15 +100,18 @@ test("permission belongs to one browser and account, and never sends a draft", a
 test("the author can post, reply and like, and a repeated request makes only one post", async () => {
   const phone = await device()
   const body = "More cities should have days without cars."
-  const action = { action: "propose", body, key: randomUUID() } as const
+  const action = { action: "propose", body, topicId: "topic-a", key: randomUUID() } as const
   assert.deepEqual(await phone.act(action), { error: "connect" })
   await phone.connect()
+  for (const topicId of ["area", "gone", "../wrong"]) {
+    assert.deepEqual(await phone.act({ ...action, topicId }), { error: "invalid" })
+  }
   const first = await phone.act(action)
   assert.ok("ok" in first && first.uri)
   const { uri } = first
   const post = fake.posts.get(uri)!
   assert.equal(post.did, alice)
-  assert.deepEqual(proposalIn(post.record), { body, did: cohere })
+  assert.deepEqual(proposalIn(post.record), { body, did: cohere, topicId: "topic-a" })
   assert.deepEqual(await phone.act(action), first)
   assert.deepEqual(await phone.act({ ...action, body: "All days should be car free." }), { error: "unavailable" })
   assert.equal(fake.posts.size, 1)

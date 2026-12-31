@@ -27,8 +27,6 @@ const port = Number(env.PORT ?? 3000)
 const databaseUrl = env.DATABASE_URL ?? (production ? undefined : "postgres://cohere:cohere@127.0.0.1:54329/cohere")
 if (!databaseUrl) throw new Error("Set DATABASE_URL to a Postgres connection string.")
 
-// Anything but a clear "live" keeps new questions back. Showing one too few is easier to put right.
-const reviewQuestions = env.NEW_QUESTIONS?.trim().toLowerCase() !== "live"
 const reviewerDids = new Set((env.REVIEWER_DIDS ?? "").split(/[\s,]+/).filter(Boolean))
 if ((env.REVIEWER_DIDS?.trim() && !reviewerDids.size) || ![...reviewerDids].every(isDid))
   throw new Error("REVIEWER_DIDS must contain account DIDs separated by spaces or commas.")
@@ -36,8 +34,7 @@ const reviewKey = env.REVIEW_KEY?.trim() ?? ""
 const validKey = reviewKey.length >= MIN_REVIEW_KEY
 if (!reviewerDids.size) {
   if (reviewKey && !validKey) console.log(`REVIEW_KEY is too short to be safe. It needs ${MIN_REVIEW_KEY} characters.`)
-  if (reviewQuestions && !validKey)
-    console.log("New questions will wait, and nobody can approve them without REVIEW_KEY or REVIEWER_DIDS.")
+  if (!validKey) console.log("Nobody can review proposals without REVIEW_KEY or REVIEWER_DIDS.")
 }
 
 // Bluesky sends people back to a site with https, or to a server on their own computer, and nowhere else.
@@ -101,7 +98,6 @@ const app = createApp({
   site: existsSync(join(site, "index.html")) ? site : undefined,
   proposalDid,
   announce: Boolean(stopNotices),
-  reviewQuestions,
   reviewerDids,
   reviewKey: validKey ? reviewKey : null,
   behindProxy,

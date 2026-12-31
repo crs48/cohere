@@ -28,7 +28,7 @@ import { formatCount } from "@/lib/numbers"
 import { overlay } from "@/lib/overlay"
 import { type Look, usePresence } from "@/lib/presence"
 import { mayReview, reviewAccess } from "@/lib/review"
-import { back, canGoBack, isPart, Link, usePlace } from "@/lib/router"
+import { back, canGoBack, isPart, Link, topicOf, usePlace } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
 import { asking } from "@/lib/signin"
 import { countTopics } from "@/lib/summary"
@@ -44,6 +44,7 @@ export function Header({
   title,
   back: hasBack = false,
   stays = false,
+  searching = false,
   children,
 }: {
   title?: ReactNode
@@ -51,6 +52,8 @@ export function Header({
   back?: boolean
   /** On a wide screen it is always there. On a phone it goes with the page, unless it says what the page is about. */
   stays?: boolean
+  /** The search field covers the rest of the bar, so Tab must skip it. */
+  searching?: boolean
   children?: ReactNode
 }) {
   const me = useMe()
@@ -58,7 +61,8 @@ export function Header({
     <header
       data-moves
       className={cn(
-        "relative z-20 flex h-14 items-center gap-1 bg-background px-list lg:sticky lg:top-2 lg:h-12 lg:border-b lg:pr-[calc(0.75rem+var(--aside))]",
+        "relative z-20 flex items-center gap-1 bg-background px-list max-lg:min-h-14 lg:sticky lg:top-2 lg:h-12 lg:border-b lg:pr-[calc(0.75rem+var(--aside))]",
+        searching ? "max-lg:overflow-hidden" : "max-lg:flex-wrap",
         stays && "sticky top-0",
       )}
     >
@@ -76,16 +80,25 @@ export function Header({
       <Link
         to="/"
         aria-label="Cohere"
+        inert={searching}
         data-shared="logo"
-        className="mr-auto min-w-0 overflow-hidden rounded-md py-1.5 lg:hidden"
+        className="mr-auto shrink-0 rounded-md py-1.5 lg:hidden"
       >
         <Logo />
       </Link>
-      <div data-rise="fade" data-apart className="mr-auto hidden min-w-0 items-center gap-1 text-2sm lg:flex">
+      <div
+        inert={searching}
+        data-rise="fade"
+        data-apart
+        className="mr-auto hidden min-w-0 items-center gap-1 text-2sm lg:flex"
+      >
         {title}
       </div>
       {children}
-      {me ? <AskButton className="lg:hidden" /> : <SignInButton />}
+      <div className="contents" inert={searching}>
+        {!me && <SignInButton />}
+        <AskButton />
+      </div>
     </header>
   )
 }
@@ -107,7 +120,7 @@ export const Column = ({ children, className }: { children: ReactNode; className
   <div className={cn("mx-(--aside)", className)}>{children}</div>
 )
 
-/** For visitors, on every page. Asking comes later, because that takes an account as well. */
+/** For visitors, on every page. */
 const SignInButton = () => (
   <Button
     variant="outline"
@@ -123,8 +136,8 @@ const SignInButton = () => (
 /** Whether the plus was a cross when it was drawn last, on whichever page that was. */
 let wasCross: boolean | undefined
 
-/** The plus leads to where you ask a question. There it is turned into a cross, as in a search, and leads back. */
-function AskButton({ className }: { className?: string }) {
+/** On the form the plus turns into a cross that leads back. */
+function AskButton() {
   const { path } = usePlace()
   const isCross = path === "/ask"
   const sign = useRef<SVGSVGElement>(null)
@@ -134,22 +147,34 @@ function AskButton({ className }: { className?: string }) {
       play(sign.current!, { transform: (left) => `rotate(${turned * left}deg)` }, "swift")
     wasCross = isCross
   }, [isCross])
-  // The sign itself ends where everything else on the page does.
-  const look = cn(buttonVariants({ variant: "ghost", size: "icon-lg" }), "-mr-[0.9625rem] size-11", className)
-  const plus = <Plus ref={sign} className={cn("size-5.5", isCross && "rotate-45")} strokeWidth={1.75} />
+  const plus = <Plus ref={sign} className={isCross ? "size-5.5 rotate-45" : "size-4"} strokeWidth={1.75} aria-hidden />
   if (isCross)
     return (
-      <button type="button" aria-label="Close" className={look} onClick={() => back("/")}>
+      <Button
+        variant="ghost"
+        size="icon-lg"
+        aria-label="Close"
+        className="-mr-[0.9625rem] size-11 lg:hidden"
+        onClick={() => back("/")}
+      >
         {plus}
-      </button>
+      </Button>
     )
   return (
-    <Link to={askPath({ topic: topicOf(path) })} aria-label="Ask a question" className={look}>
+    <Link
+      to={askPath({ topic: topicOf(path) })}
+      aria-label="Propose a statement"
+      aria-keyshortcuts="C"
+      data-same="propose"
+      className={cn(buttonVariants({ size: "lg" }), "roomy relative ml-1 gap-1 rounded-full lg:hidden")}
+    >
       {plus}
+      <span>
+        Propose<span className="action-detail"> a statement</span>
+      </span>
     </Link>
   )
 }
-const topicOf = (path: string): string | null => (path.startsWith("/t/") ? path.slice(3) : null)
 
 /** Next to each other, their signs look equally large, though they are not. */
 const PAGES: { to: string; name: string; icon: LucideIcon; size: string }[] = [
@@ -246,23 +271,13 @@ export function Sidebar() {
   const access = useSignal(reviewAccess)
   return (
     <aside className="sticky top-0 z-40 hidden h-dvh w-61 shrink-0 flex-col overflow-y-auto px-3 pb-3 lg:flex">
-      <div className="flex h-14 shrink-0 items-center gap-0.5 pl-2">
+      <div className="flex h-14 shrink-0 items-center pl-2">
         <Link
           to="/"
-          className="mr-auto -ml-1.5 rounded-md px-1.5 py-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring-soft"
+          className="-ml-1.5 rounded-md px-1.5 py-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring-soft"
         >
           {/* Its name begins where all the others do. */}
           <Logo className="gap-[calc(1.625rem-1.24em)] text-md" />
-        </Link>
-        <Link
-          to={askPath({ topic: topicOf(path) })}
-          aria-current={path === "/ask" ? "page" : undefined}
-          aria-label="Ask a question"
-          data-tip="Ask a question"
-          data-keys="C"
-          className="nav-item flex size-7.5 items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring-soft pointer-coarse:size-11"
-        >
-          <SquarePen className="size-4" strokeWidth={1.75} />
         </Link>
       </div>
       <nav aria-label="Main" className="flex flex-col gap-px">
@@ -287,6 +302,18 @@ export function Sidebar() {
           </Link>
         )}
       </nav>
+      <Link
+        to={askPath({ topic: topicOf(path) })}
+        aria-current={path === "/ask" ? "page" : undefined}
+        aria-keyshortcuts="C"
+        className={cn(buttonVariants({ variant: "outline" }), "mt-3 gap-2.5 px-2 text-2sm pointer-coarse:h-11")}
+      >
+        <SquarePen aria-hidden strokeWidth={1.75} />
+        <span className="mr-auto">Propose a statement</span>
+        <span aria-hidden>
+          <Keys of={["C"]} />
+        </span>
+      </Link>
       <Areas />
       <div className="mt-2 flex flex-col gap-px">
         <Tool icon={Search} keys={["⌘", "K"]} onClick={() => overlay.set("menu")}>

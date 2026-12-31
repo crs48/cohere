@@ -2,18 +2,22 @@ import { ChevronDown } from "lucide-react"
 import type { ComponentProps } from "react"
 import { childrenOf } from "@/lib/arrange"
 import { store } from "@/sync/client"
+import type { Topic } from "../../shared/protocol.ts"
 
 /** Every topic that can have questions, under the area it belongs to. */
-export function TopicSelect(props: ComponentProps<"select">) {
+export function TopicSelect({ area, ...props }: ComponentProps<"select"> & { area: Topic | null }) {
+  const areas = childrenOf(store.topics, null)
+  // Start with the area they came from, but let them change their mind without leaving the form.
+  const ordered = area ? [area, ...areas.filter((other) => other.id !== area.id)] : areas
   return (
     <span className="topic-select">
       <select {...props}>
         <option value="" disabled>
-          Pick a topic
+          {area ? "Pick a subtopic" : "Pick a topic"}
         </option>
-        {childrenOf(store.topics, null).map((area) => (
-          <optgroup key={area.id} label={area.name}>
-            {childrenOf(store.topics, area.id).map((topic) => (
+        {ordered.map((group) => (
+          <optgroup key={group.id} label={group.name}>
+            {childrenOf(store.topics, group.id).map((topic) => (
               <option key={topic.id} value={topic.id}>
                 {topic.name}
               </option>

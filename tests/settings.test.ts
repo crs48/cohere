@@ -82,18 +82,18 @@ async function ask(site: string, body: string): Promise<string> {
 const open = async (site: string, key: string) =>
   (await fetch(`${site}/api/review`, { headers: { ...headers, [REVIEW_HEADER]: encodeURIComponent(key) } })).status
 
-test("new questions wait unless the settings clearly say otherwise", async () => {
+test("new private submissions are rejected even with the former instant publication setting", async () => {
   const nobody = await run({}, async (site) => {
-    assert.equal(await ask(site, "Does this one have to wait?"), "review")
+    assert.equal(await ask(site, "Does this one have to wait?"), "rejected")
     assert.equal(await open(site, KEY), 404)
   })
-  assert.match(nobody, /New questions will wait, and nobody can approve them without REVIEW_KEY or REVIEWER_DIDS\./)
+  assert.match(nobody, /Nobody can review proposals without REVIEW_KEY or REVIEWER_DIDS\./)
 
   const short = await run({ REVIEW_KEY: "swordfish", NEW_QUESTIONS: "yes" }, async (site) => {
-    assert.equal(await ask(site, "Does this one have to wait as well?"), "review")
+    assert.equal(await ask(site, "Does this one have to wait as well?"), "rejected")
     assert.equal(await open(site, "swordfish"), 404, "easy to guess is as good as none")
   })
-  assert.match(short, /REVIEW_KEY is too short to be safe\. It needs 20 characters\.\nNew questions will wait/)
+  assert.match(short, /REVIEW_KEY is too short to be safe\. It needs 20 characters\.\nNobody can review proposals/)
   assert.doesNotMatch(short, /swordfish/, "not even a bad key is written down")
 
   const ready = await run({ REVIEW_KEY: ` ${KEY}\n` }, async (site) => {
@@ -102,9 +102,12 @@ test("new questions wait unless the settings clearly say otherwise", async () =>
   })
   assert.doesNotMatch(ready, /REVIEW_KEY|horse|something else/)
 
-  const live = await run({ NEW_QUESTIONS: "Live" }, async (site) => {
-    assert.equal(await ask(site, "Is this one there at once?"), "live")
-  })
+  const live = await run(
+    { NEW_QUESTIONS: "Live", REVIEW_KEY: KEY, PROPOSAL_DID: "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa" },
+    async (site) => {
+      assert.equal(await ask(site, "Is this one there at once?"), "rejected")
+    },
+  )
   assert.doesNotMatch(live, /REVIEW_KEY/)
 })
 
@@ -124,7 +127,7 @@ test("named reviewers need only their own accounts and a mistake in the list can
       await sql.end()
     }
   })
-  assert.doesNotMatch(log, /did:|nobody can approve/)
+  assert.doesNotMatch(log, /did:|Nobody can review proposals/)
   for (const REVIEWER_DIDS of [`${did}, a.handle.test`, ","]) {
     await assert.rejects(
       run({ REVIEWER_DIDS, REVIEW_KEY: KEY }, async () => {}),

@@ -5,6 +5,7 @@ import { SignedOut } from "@/components/signed-out"
 import { Tabs } from "@/components/tabs"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ConnectButton } from "@/components/writer"
+import { askPath } from "@/lib/asking"
 import { useWriter } from "@/lib/proposals"
 import { Link, usePlace } from "@/lib/router"
 import { useTitle } from "@/lib/title"
@@ -41,10 +42,10 @@ export function Proposals() {
           <div data-rise className="px-5 lg:max-w-lg">
             <PageTitle>Proposals</PageTitle>
             <p className="mt-3 mb-5 text-sm text-pretty text-muted-foreground">
-              Public proposals aren’t connected to Bluesky yet. You can still send a statement directly to Cohere.
+              Proposals are unavailable until Cohere is connected to Bluesky. You can still draft a statement.
             </p>
-            <Link to="/ask" className={buttonVariants({ size: "main" })}>
-              Ask a question
+            <Link to={askPath()} className={buttonVariants({ size: "main" })}>
+              Propose a statement
             </Link>
           </div>
         </Column>
@@ -59,16 +60,22 @@ export function Proposals() {
         <div data-moves data-rise className="px-5 pt-1 lg:max-w-2xl">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <PageTitle>Proposals</PageTitle>
-            <p className="hidden text-lg font-semibold lg:block">What should we ask next?</p>
+            <p className="hidden text-lg font-semibold lg:block">Public proposals on Bluesky</p>
             {state && state !== "failed" && (
-              <Link to="/ask?proposal=1" className={buttonVariants({ size: "main" })}>
-                <Plus aria-hidden /> Propose
+              <Link
+                to={askPath()}
+                className={buttonVariants({
+                  size: "main",
+                  className: "h-auto min-h-9 max-w-full py-2 whitespace-normal max-lg:hidden",
+                })}
+              >
+                <Plus aria-hidden /> Propose on Bluesky
               </Link>
             )}
           </div>
           <p className="mt-3 max-w-lg text-sm text-pretty text-muted-foreground">
-            Like a proposal to say “I want people to be asked this.” Reply to suggest a change. You can agree, disagree
-            or pass once it becomes a question.
+            These proposals are public Bluesky posts. Like one to support adding it or reply to suggest changes. The
+            Cohere team can see the discussion and decides which statements to add to our main list.
           </p>
           {state && state !== "failed" && (
             <p className="mt-2 text-sm text-pretty text-muted-foreground lg:text-2sm">

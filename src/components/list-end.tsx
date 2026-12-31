@@ -68,7 +68,7 @@ export function ListEnd({
     return (
       <End title={ids.length === 0 ? `Nothing about “${search}” yet` : "Not what you were looking for?"}>
         <Link to={askPath({ text: search })} className={buttonVariants({ size: "main" })}>
-          Ask it yourself
+          Propose a new statement
         </Link>
       </End>
     )
