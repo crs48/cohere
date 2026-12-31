@@ -33,10 +33,10 @@ import {
   type Settled,
   type Verdict,
 } from "../shared/review.ts"
-
 import { addQuestions as submit } from "./legacy-questions.ts"
 
-type TestOptions = Partial<AppOptions> & { reviewQuestions?: boolean | undefined }
+/** Supply the former review setting only when simulating a server that accepted private submissions. */
+type TestOptions = Partial<AppOptions> & { reviewQuestions?: boolean }
 
 export const root = join(import.meta.dirname, "..")
 /** Nobody answers there. No test ever asks the real Bluesky, and most have no need for the fake one. */
@@ -87,10 +87,7 @@ export interface TestServer {
   close(): Promise<void>
 }
 
-/**
- * A real server on a real, empty Postgres database of its own. New questions go live at once here,
- * because most tests are about what happens after that.
- */
+/** A real server on a real, empty Postgres database of its own. */
 export async function startServer(options: TestOptions = {}, connections = 6): Promise<TestServer> {
   const { url, drop } = await newDatabase()
   const sql = connect(url, { max: connections })
@@ -122,7 +119,7 @@ async function serve(sql: Sql, options: TestOptions, end: () => Promise<void>, u
   const postings: Posting[] = []
   const refresher = createRefresher(sql, bluesky, { pauseMs: 0, tidy: async () => postings[0]?.sweep() })
   const talk = createTalk({ sql, bluesky, origin, proposalDid: options.proposalDid, noteMs: 20, retryMs: 10 })
-  const base = { sql, live, bluesky, refresher, talk, origin, reviewQuestions: false, ...options }
+  const base = { sql, live, bluesky, refresher, talk, origin, ...options }
   const another = (more: TestOptions = {}) => {
     const { reviewQuestions: review, ...settings } = { ...base, ...more }
     const limit = rateLimit({ burst: 50, perSecond: 50 / 3600 })

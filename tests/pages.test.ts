@@ -21,7 +21,7 @@ before(async () => {
   await writeFile(join(directory, "assets", "app-abc123.js"), "console.log(1)")
   await writeFile(join(directory, "assets", "app-abc123.js.br"), "compressed")
   await writeFile(join(directory, "sw.js"), "// worker")
-  server = await startServer()
+  server = await startServer({ reviewQuestions: false })
   app = server.another({ site: directory })
 })
 after(() => server.close())

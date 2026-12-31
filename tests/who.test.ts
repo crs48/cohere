@@ -34,7 +34,7 @@ import {
 
 let server: TestServer
 before(async () => {
-  server = await startServer({ behindProxy: true })
+  server = await startServer({ behindProxy: true, reviewQuestions: false })
 })
 afterEach(closeAll)
 after(() => server.close())

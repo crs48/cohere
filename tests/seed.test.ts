@@ -12,7 +12,7 @@ import { newQuestion, person, root, said, startServer, type TestServer } from ".
 
 let server: TestServer
 before(async () => {
-  server = await startServer()
+  server = await startServer({ reviewQuestions: false })
 })
 after(() => server.close())
 
