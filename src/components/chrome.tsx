@@ -14,6 +14,7 @@ import {
 } from "lucide-react"
 import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Avatar } from "@/components/avatar"
+import { SiteLinks } from "@/components/footer"
 import { Keys } from "@/components/kbd"
 import { Logo } from "@/components/logo"
 import { Ring, Tally } from "@/components/progress"
@@ -240,7 +241,7 @@ const ITEM =
 export function Sidebar() {
   const { path, list } = usePlace()
   return (
-    <aside className="sticky top-0 z-40 hidden h-dvh w-61 shrink-0 flex-col px-3 pb-3 lg:flex">
+    <aside className="sticky top-0 z-40 hidden h-dvh w-61 shrink-0 flex-col overflow-y-auto px-3 pb-3 lg:flex">
       <div className="flex h-14 shrink-0 items-center gap-0.5 pl-2">
         <Link
           to="/"
@@ -285,6 +286,7 @@ export function Sidebar() {
           Keyboard shortcuts
         </Tool>
       </div>
+      <SiteLinks />
     </aside>
   )
 }
@@ -357,7 +359,7 @@ function Areas() {
     <nav
       ref={nav}
       aria-label="Topics"
-      className="fading no-scrollbar -mx-3 mt-6 min-h-0 flex-1 scroll-py-8 overflow-y-auto px-3"
+      className="fading no-scrollbar -mx-3 mt-6 min-h-20 flex-1 scroll-py-8 overflow-y-auto px-3"
     >
       <ul className="flex flex-col gap-px">
         {childrenOf(store.topics, null).map((area) => {

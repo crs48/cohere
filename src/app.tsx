@@ -1,7 +1,6 @@
 import { type ComponentType, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { AllowPosting } from "@/components/allow-posting"
 import { Sidebar, TabBar } from "@/components/chrome"
-import { Footer } from "@/components/footer"
 import { Messages, Spoken } from "@/components/messages"
 import { Nowhere } from "@/components/nowhere"
 import { Peek } from "@/components/peek"
@@ -67,12 +66,13 @@ export function App() {
       </button>
       <div className="flex">
         <Sidebar />
-        <div className="flex min-h-dvh min-w-0 flex-1 flex-col pb-[calc(3.25rem+env(safe-area-inset-bottom))] low:pb-[calc(2.25rem+env(safe-area-inset-bottom))] lg:my-2 lg:mr-2 lg:min-h-[calc(100dvh-1rem)] lg:bg-background lg:pb-0">
-          <main ref={main} tabIndex={-1} className="relative grow outline-none">
-            <Page path={path} />
-          </main>
-          <Footer path={path} />
-        </div>
+        <main
+          ref={main}
+          tabIndex={-1}
+          className="relative min-h-dvh min-w-0 flex-1 pb-[calc(3.25rem+env(safe-area-inset-bottom))] outline-none low:pb-[calc(2.25rem+env(safe-area-inset-bottom))] lg:my-2 lg:mr-2 lg:min-h-[calc(100dvh-1rem)] lg:bg-background lg:pb-0"
+        >
+          <Page path={path} />
+        </main>
       </div>
       <div className="frame" aria-hidden />
       <TabBar />

@@ -41,6 +41,17 @@ export function Policy({
               account after we check it’s yours.
             </Part>
           )}
+          <p className="text-sm lg:hidden">
+            {title === "Privacy policy" ? (
+              <Link to="/terms" className={link}>
+                Terms of Service
+              </Link>
+            ) : (
+              <Link to="/privacy" className={link}>
+                Privacy policy
+              </Link>
+            )}
+          </p>
         </article>
       </Column>
     </>
