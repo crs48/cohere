@@ -8,6 +8,20 @@ test.use({ visitor: true })
 const main = (page: Page) => page.getByRole("navigation", { name: "Main" })
 const posts = (page: Page) => page.getByRole("list", { name: "Proposals" })
 
+test("a refinement needs its original and waits for consent to show spicy wording", async ({ page }) => {
+  const field = page.getByLabel("Your statement")
+  await page.goto("/ask?refines=missing")
+  await expect(page.getByRole("heading", { name: "The original statement isn’t here" })).toBeVisible()
+  await expect(field).toHaveCount(0)
+  await page.goto("/ask?refines=dating-9")
+  const show = page.getByRole("button", { name: "Show spicy questions" })
+  await expect(show).toBeVisible()
+  await expect(field).toHaveCount(0)
+  await expect(page.locator("main")).not.toContainText("sex on a first date")
+  await press(show)
+  await expect(field).toHaveValue(/sex on a first date/)
+})
+
 test("visitors can start a statement from the navigation before signing in", async ({ page }) => {
   await page.goto("/")
   const propose = page.getByRole("link", { name: "Propose a statement", exact: true })

@@ -232,7 +232,7 @@ test("a second tap out of habit does nothing on the page that has come up", asyn
 test("you can change your mind", async ({ page }) => {
   await page.goto("/t/ai-companions")
   const first = rows(page).first()
-  const id = (await first.getByRole("link").last().getAttribute("href"))!.split("/").pop()!
+  const id = (await idsOf(first))[0]!
   await press(button(first, "Agree"))
   await expect.poll(() => tally(id)).toEqual([1, 0, 0])
   await expect(first).toContainText("You’re the first")
@@ -287,7 +287,7 @@ test("without a connection you can open it, answer, and have it sent later", asy
   await page.goto("/t/food-farming")
   await expect(rows(page)).toHaveCount(countOf("food-farming"))
   const first = rows(page).first()
-  const id = (await first.getByRole("link").last().getAttribute("href"))!.split("/").pop()!
+  const id = (await idsOf(first))[0]!
   await button(first, "Disagree").click()
   await expect(first).toContainText("100% Disagree")
   await expect(page.getByText("Offline.")).toBeVisible()

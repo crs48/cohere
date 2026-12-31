@@ -6,6 +6,7 @@ import {
   button,
   choose,
   enter,
+  growOld,
   look,
   press,
   question,
@@ -73,6 +74,7 @@ test("a proposed refinement keeps its original through review and gets answers o
   await expect(page.getByRole("link", { name: original })).toHaveAttribute("href", `/q/${id}`)
   const field = page.getByLabel("Your statement")
   await expect(field).toHaveValue(original)
+  await expect(page.getByRole("link", { name: "Open draft in Bluesky" })).toHaveCount(0)
   await expect(page.getByRole("combobox", { name: "Topic" })).toHaveCount(0)
   await field.fill(proposal)
   const preview = `@cohere.fyi #proposal\n\n${proposal}\n\nhttps://cohere.fyi/q/${id}`
@@ -93,6 +95,7 @@ test("a proposed refinement keeps its original through review and gets answers o
   await expect(page).toHaveURL(`/q/${id}`)
   const toggle = page.getByRole("button", { name: "1 refinement" })
   const refinements = page.getByRole("list", { name: "Refinements" })
+  await expect(toggle).toHaveAttribute("aria-expanded", "false")
   await press(button(page.getByRole("article"), "Pass"))
   await expect(toggle).toHaveAttribute("aria-expanded", "true")
   await expect(refinements.getByRole("link", { name: final })).toBeVisible()
@@ -102,6 +105,8 @@ test("a proposed refinement keeps its original through review and gets answers o
   const row = question(page, child)
   await expect(row).toHaveCount(1)
   await choose(row, "Agree")
+  await still(page)
+  await expect(row).toBeInViewport()
   await expect.poll(() => tally(child)).toEqual([1, 0, 0])
   expect(await tally(id)).toEqual([0, 1, 0])
 })
@@ -117,6 +122,7 @@ test("passing a statement on Top leads to its refinement and leaves a way to pro
   await propose(bluesky, proposal, id)
   const child = await publishRefinement(page, original, proposal)
 
+  await growOld(page)
   await page.goto("/t/culture")
   const parent = question(page, id)
   const refine = parent.getByRole("link", { name: "Propose a refinement" })
@@ -124,6 +130,10 @@ test("passing a statement on Top leads to its refinement and leaves a way to pro
   await expect(refine).toHaveAttribute("href", `/ask?refines=${id}`)
   await choose(parent, "Pass")
   await expect(question(page, child)).toHaveAttribute("data-current")
+  await expect(question(page, child).getByRole("link", { name: `Refines ${original}` })).toHaveAttribute(
+    "href",
+    `/q/${id}`,
+  )
   await still(page)
   await press(refine)
   await expect(page).toHaveURL(`/ask?refines=${id}`)
