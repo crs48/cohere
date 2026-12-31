@@ -55,6 +55,7 @@ test("two reviewers cannot integrate a source twice and likes never create votes
   const decision: Integration = {
     action: "publish",
     body: "Quiet trains should have a library. 📚",
+    priority: "high",
     topicId: "topic-a",
     spicy: false,
     sources,
@@ -63,6 +64,8 @@ test("two reviewers cannot integrate a source twice and likes never create votes
   const [first, again] = await Promise.all([integrate(sql, decision), integrate(sql, decision)])
   assert.deepEqual(first, again)
   assert.ok("id" in first)
+  assert.deepEqual(await integrate(sql, { ...decision, priority: "low" }), { problem: "changed" })
+  assert.equal((await sql`select priority from questions where id = ${first.id}`)[0]!.priority, "high")
   assert.equal((await sql`select from proposals where question_id = ${first.id}`).length, 2)
   assert.equal((await sql`select from votes where question_id = ${first.id}`).length, 0)
   assert.equal((await sql`select from proposal_notices where question_id = ${first.id}`).length, 2)

@@ -403,6 +403,8 @@ test("sorting", async ({ page }) => {
   }
   expect(seen.size).toBeGreaterThan(1)
   await page.getByRole("link", { name: "Popular" }).click()
+  await expect(page).toHaveURL("/t/wildlife?sort=popular")
+  await page.getByRole("link", { name: "Top", exact: true }).click()
   await expect(page).toHaveURL(/\/t\/wildlife$/)
   await expect(link(0)).toHaveAttribute("href", "/q/wildlife-5")
 })
@@ -561,7 +563,7 @@ test("a search stays as you typed it, whatever you choose around it and however 
 
   // Phones put a space after every word they suggest.
   await field.pressSequentially("free ")
-  await page.getByRole("link", { name: "Popular" }).click()
+  await page.getByRole("link", { name: "Top", exact: true }).click()
   await field.click()
   await field.pressSequentially("speech")
   await expect(field).toHaveValue("free speech")
@@ -656,7 +658,7 @@ test("the address is right, however quickly you switch", async ({ page }) => {
   await page.getByRole("button", { name: "Search" }).click()
   await page.getByRole("searchbox").fill("rent")
   await expect(rows(page).first()).toContainText(/rent/i)
-  await page.getByRole("link", { name: "Popular" }).click()
+  await page.getByRole("link", { name: "Top", exact: true }).click()
   await page.waitForTimeout(600)
   await expect(page).toHaveURL("/t/housing?q=rent")
 })

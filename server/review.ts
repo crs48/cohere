@@ -3,7 +3,7 @@ import { type Context, Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { z } from "zod"
 import { checkBody, tidyBody } from "../shared/ask.ts"
-import type { Me, Person, Question } from "../shared/protocol.ts"
+import { type Me, type Person, PRIORITIES, type Question } from "../shared/protocol.ts"
 import { type PostSettled, type Queue, REVIEW_HEADER, type Settled, type Verdict } from "../shared/review.ts"
 import { postAddress, readReported, settlePost } from "./conversation.ts"
 import type { Sql, Transaction } from "./db.ts"
@@ -21,8 +21,15 @@ const AT_ONCE = 200
 const POSTS_AT_ONCE = 50
 
 const id = z.string().regex(/^[A-Za-z0-9_-]{4,64}$/)
+const priority = z.enum(PRIORITIES)
+const priorityChange = z.object({ from: priority, priority })
 const verdict = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("publish"), body: z.string().max(1000), topicId: z.string().regex(/^[\w-]{1,40}$/) }),
+  z.object({
+    action: z.literal("publish"),
+    body: z.string().max(1000),
+    topicId: z.string().regex(/^[\w-]{1,40}$/),
+    priority: priority.optional(),
+  }),
   z.object({ action: z.literal("merge"), into: id }),
   z.object({ action: z.literal("decline") }),
 ])
@@ -106,6 +113,21 @@ export function createReview(options: ReviewOptions): Hono {
     return c.json(await settle(sql, which.data, what.data))
   })
 
+  api.post("/:id/priority", bodyLimit({ maxSize: 1024 }), async (c) => {
+    if (!c.req.header("content-type")?.startsWith("application/json")) return c.json({ error: "invalid" }, 415)
+    const which = id.safeParse(c.req.param("id"))
+    const change = priorityChange.safeParse(await c.req.json().catch(() => null))
+    if (!which.success || !change.success) return c.json({ error: "invalid" }, 400)
+
+    // An older tab must not overwrite another reviewer's choice.
+    const { from, priority } = change.data
+    const [saved] = await sql`
+      update questions set priority = ${priority}
+      where id = ${which.data} and status = 'live' and priority = ${from}
+      returning id`
+    return c.json({ saved: !!saved })
+  })
+
   return api
 }
 
@@ -161,7 +183,7 @@ async function settle(sql: Sql, id: string, verdict: Verdict): Promise<Settled> 
   })
 }
 
-async function publish(tx: Transaction, id: string, edited: { body: string; topicId: string }): Promise<Settled> {
+async function publish(tx: Transaction, id: string, edited: Extract<Verdict, { action: "publish" }>): Promise<Settled> {
   const body = tidyBody(edited.body)
   const problem = checkBody(body)
   if (problem) return { problem }
@@ -175,7 +197,8 @@ async function publish(tx: Transaction, id: string, edited: { body: string; topi
   // To everybody else it is new only now, so it goes to the top of the new ones. If the words are others now, the
   // database takes back what has been said about them (see ask_again in the migrations).
   await tx`
-    update questions set status = 'live', body = ${body}, topic_id = ${edited.topicId}, created_at = now()
+    update questions set status = 'live', body = ${body}, topic_id = ${edited.topicId},
+      priority = ${edited.priority ?? "medium"}, created_at = now()
     where id = ${id}`
   return { done: "live", already: false }
 }

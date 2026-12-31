@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import { Composer } from "@/components/composer"
 import { Confirm } from "@/components/confirm"
 import { Out } from "@/components/out"
+import { PrioritySelect } from "@/components/priority"
 import { leafTopic } from "@/components/topic-select"
 import { Button } from "@/components/ui/button"
 import { ago } from "@/lib/ago"
@@ -16,6 +17,7 @@ import { navigate } from "@/lib/router"
 import { engine, store } from "@/sync/client"
 import { checkBody, tidyBody } from "../../shared/ask.ts"
 import { type Integration, MOST_SOURCES, type Proposal } from "../../shared/proposals.ts"
+import type { Priority } from "../../shared/protocol.ts"
 
 const problems = {
   changed: "A post changed or is no longer open. Refresh the list before continuing.",
@@ -61,6 +63,7 @@ function Selection() {
   const [draft, setDraft] = useState<string | null>(null)
   const [topicId, setTopic] = useState("")
   const [spicy, setSpicy] = useState(false)
+  const [priority, setPriority] = useState<Priority>("medium")
   const [error, setError] = useState("")
   const [search, setSearch] = useState("")
   // Until the reviewer writes something, the wording follows the first post that is still selected.
@@ -116,7 +119,7 @@ function Selection() {
 
   const send = async (
     what:
-      | Pick<Extract<Integration, { action: "publish" }>, "action" | "body" | "topicId" | "spicy">
+      | Pick<Extract<Integration, { action: "publish" }>, "action" | "body" | "topicId" | "spicy" | "priority">
       | { action: "attach"; into: string },
   ) => {
     setBusy(true)
@@ -153,6 +156,7 @@ function Selection() {
         setTopic("")
         setAnnounce(false)
         setSpicy(false)
+        setPriority("medium")
       }
       setSelected([...selected, post])
     }
@@ -243,11 +247,12 @@ function Selection() {
               }
               title="Publish this statement?"
               action="Publish"
-              onConfirm={() => void send({ action: "publish", body, topicId, spicy })}
+              onConfirm={() => void send({ action: "publish", body, topicId, spicy, priority })}
             >
               {`“${body}” will credit ${count}.${notice}`}
             </Confirm>
           </Composer>
+          <PrioritySelect value={priority} onChange={setPriority} disabled={busy} />
           <label className="my-2 flex items-center gap-2">
             <input type="checkbox" checked={spicy} onChange={(event) => setSpicy(event.target.checked)} />
             Mark the new statement as spicy

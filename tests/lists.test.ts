@@ -46,6 +46,25 @@ function fixture(): Store {
 }
 const everything: Wanted = { topicId: null, sort: "popular", show: "all", search: "", seed: 1 }
 
+test("Top groups by priority, keeping popularity within each group and other sorts intact", () => {
+  const own = fixture()
+  const list = (wanted: Partial<Wanted> = {}) => arrange(own, { ...everything, sort: "top", ...wanted }).ids
+  const otherSorts = () => (["popular", "trending", "new", "shuffle"] as const).map((sort) => list({ sort }))
+  const ordinary = otherSorts()
+  assert.deepEqual(list(), ordinary[0])
+  own.questions.get("q4")!.priority = "high"
+  own.questions.get("q2")!.priority = "low"
+  assert.deepEqual(list(), ["q4", "q3", "q1", "q2"])
+  assert.deepEqual(list({ show: "unanswered" }), ["q4", "q1", "q2"])
+  assert.deepEqual(list({ topicId: "tech" }), ["q1", "q2"])
+  assert.deepEqual(list({ search: "food" }), ["q3", "q4"])
+  assert.deepEqual(otherSorts(), ordinary)
+  own.questions.set("q5", { ...question("q5", "food", "A spicy question"), priority: "low", spicy: true })
+  assert.deepEqual(list(), ["q4", "q3", "q1", "q2"])
+  own.setSpicy(true)
+  assert.deepEqual(list(), ["q4", "q3", "q1", "q2", "q5"])
+})
+
 test("spicy questions stay out of lists, searches and counts until you ask for them", () => {
   const own = fixture()
   const extra = { ...question("q5", "food", "Would you share your salary?", 5), spicy: true }

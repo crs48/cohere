@@ -10,6 +10,7 @@ Cohere is a fast, phone-first site for going through a lot of questions and find
 
 ## Fast hands
 
+- **Top** opens first. Reviewers can put a question higher or lower in the list. Within each priority, the questions with the most answers come first. Choose **Popular** for the usual order by answers, **Trending** for recent interest, **New** for the latest questions or **Shuffle** for a random order. Search still ranks matches by relevance unless you choose **New**.
 - **On a phone**, only the question you are on shows its buttons. Tap one, and the next question comes to where your thumb already is. Or pull a question aside: to the right to agree, to the left to disagree.
 - **On a keyboard**, <kbd>A</kbd> agrees, <kbd>S</kbd> passes and <kbd>D</kbd> disagrees, in the order of the buttons. <kbd>Backspace</kbd> takes back your last answer and puts you on that question again, so that you can give another one. <kbd>J</kbd> and <kbd>K</kbd> go down and up, <kbd>Z</kbd> goes back to your last answer and leaves it as it is, <kbd>Enter</kbd> opens a question and <kbd>Esc</kbd> leaves it again.
 - **An answer can say more, but never has to.** Three bars beside it say that you care a lot, or only a little, and a bookmark keeps the question under _Revisit_. The keys for that are <kbd>W</kbd> and <kbd>R</kbd>. Together with <kbd>Shift</kbd>, <kbd>A</kbd> and <kbd>D</kbd> also say that you care a lot, and <kbd>S</kbd> that you want to come back.
@@ -110,6 +111,12 @@ Sign in as usual. Choose **Review** in the desktop sidebar or open **You** and t
 The first decision stands. If you still see a question the other reviewer handled, trying to decide it shows what happened. Use **Refresh** in Public proposals to see what’s still open.
 
 Sites without `REVIEWER_DIDS` can still use `REVIEW_KEY` (at least 20 characters). Anybody with that key can open `/review` without signing in. The browser remembers the key until you choose **Forget the key on this device**. If you remove the last named reviewer, also remove any old key to keep review closed.
+
+### Set feed priority
+
+Choose **High**, **Medium** or **Low** under **Feed priority** before publishing a direct submission or a public proposal. Every question starts at **Medium** unless you choose otherwise. To change a published question, including a starter, open its page, choose a level and press **Save priority**. Only reviewers see the controls.
+
+On **Top**, High comes first, then Medium, then Low. This applies to the home feed and topics. The order stays put while someone is answering and updates the next time they open the list. Low priority questions stay available. Changing priority leaves answers and publication dates alone. Joining duplicates and linking proposals keep the existing question’s priority.
 
 ### Public proposals
 

@@ -2,6 +2,7 @@ import { type FormEvent, type KeyboardEvent, useDeferredValue, useMemo, useRef, 
 import { AskedBy } from "@/components/asked-by"
 import { Composer } from "@/components/composer"
 import { Confirm } from "@/components/confirm"
+import { PrioritySelect } from "@/components/priority"
 import { leafTopic } from "@/components/topic-select"
 import { Button } from "@/components/ui/button"
 import { reviewMatches } from "@/lib/arrange"
@@ -12,19 +13,22 @@ import { reviewAccess, settle } from "@/lib/review"
 import { navigate } from "@/lib/router"
 import { engine, store, useSubject } from "@/sync/client"
 import { checkBody, tidyBody } from "../../shared/ask.ts"
-import type { Question } from "../../shared/protocol.ts"
+import type { Priority, Question } from "../../shared/protocol.ts"
 import type { Settled, Verdict } from "../../shared/review.ts"
 
 /** What you have changed but not sent yet survives a look at another page. */
-const drafts = new Map<string, { text: string; topicId: string }>()
+type Draft = { text: string; topicId: string; priority: Priority }
+const drafts = new Map<string, Draft>()
 reviewAccess.watch(() => drafts.clear())
 
 /** One question that somebody has asked, and what can become of it. */
 export function ReviewCard({ question, onDone }: { question: Question; onDone: () => void }) {
   const catalogue = useSubject("catalogue")
-  const [{ text, topicId }, setDraft] = useState(() => drafts.get(question.id) ?? { ...question, text: question.body })
-  const change = (part: Partial<{ text: string; topicId: string }>) => {
-    const draft = { text, topicId, ...part }
+  const [{ text, topicId, priority }, setDraft] = useState<Draft>(
+    () => drafts.get(question.id) ?? { text: question.body, topicId: question.topicId, priority: "medium" },
+  )
+  const change = (part: Partial<Draft>) => {
+    const draft = { text, topicId, priority, ...part }
     drafts.set(question.id, draft)
     setDraft(draft)
     setProblem(null)
@@ -69,7 +73,7 @@ export function ReviewCard({ question, onDone }: { question: Question; onDone: (
     const wrong = checkBody(body) ?? (typed === body && duplicate ? "duplicate" : null)
     if (wrong) setProblem(describe(wrong))
     else if (!leafTopic(topicId)) setProblem("Pick a topic for it.")
-    else void send({ action: "publish", body, topicId })
+    else void send({ action: "publish", body, topicId, priority })
   }
 
   return (
@@ -97,6 +101,9 @@ export function ReviewCard({ question, onDone }: { question: Question; onDone: (
           }}
           problem={problem}
         />
+        <div className="px-4 pb-3">
+          <PrioritySelect value={priority} onChange={(priority) => change({ priority })} disabled={busy} />
+        </div>
         <div className="border-t px-4 py-2">
           <input
             type="search"

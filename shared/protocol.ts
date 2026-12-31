@@ -51,12 +51,17 @@ export interface Topic {
   position: number
 }
 
+export const PRIORITIES = ["high", "medium", "low"] as const
+export type Priority = (typeof PRIORITIES)[number]
+
 export interface Question {
   id: string
   topicId: string
   body: string
   /** Only show this question to people who have turned on spicy questions. */
   spicy?: boolean
+  /** Reviewers choose the order on Top. Questions without a priority are medium. */
+  priority?: Priority
   /** Unix milliseconds. */
   createdAt: number
   /** Whoever asked it, if they have an account and nothing against being named to everybody. */
