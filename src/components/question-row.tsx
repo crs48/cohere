@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react"
+import { CornerDownRight, MessageCircle } from "lucide-react"
 import { type MouseEvent, memo, useRef } from "react"
 import { Answers } from "@/components/answers"
 import { useHasAround, WithYou } from "@/components/around"
@@ -32,14 +32,24 @@ let opened: { id: string; x: number; y: number; at: number } | null = null
 const STILL_THERE = 700
 
 /** One question in a list. Each row follows only its own question, so an answer redraws two rows, not the list. */
-export const QuestionRow = memo(function QuestionRow({ id, within = null }: { id: string; within?: string | null }) {
+export const QuestionRow = memo(function QuestionRow({
+  id,
+  within = null,
+  nested = false,
+  depth = 0,
+}: {
+  id: string
+  within?: string | null
+  nested?: boolean
+  depth?: number
+}) {
   const question = useQuestion(id)
   const { choice } = useView(id)
   const current = useIsCurrent(id)
   const waiting = choice === null
   const row = useRef<HTMLLIElement>(null)
   const hasAround = useHasAround(id)
-  useFarAway(row, question?.body, current, waiting, hasAround)
+  useFarAway(row, question?.body, current, waiting, hasAround, depth, question?.refines)
   if (!question) return null
 
   const click = (event: MouseEvent<HTMLElement>) => {
@@ -53,7 +63,7 @@ export const QuestionRow = memo(function QuestionRow({ id, within = null }: { id
       navigate(`/q/${id}`)
       return
     }
-    if (target.closest(".answer, .sign, .remark")) return
+    if (target.closest(".answer, .sign, .remark, .refines")) return
     const down = byHand && pressed && event.currentTarget.contains(pressed.target) ? pressed : null
     // Whoever presses a button and slides off it has thought better of it.
     const hasSlid = down !== null && Math.hypot(event.clientX - down.x, event.clientY - down.y) > SLID
@@ -102,10 +112,13 @@ export const QuestionRow = memo(function QuestionRow({ id, within = null }: { id
         <span className="lens" aria-hidden />
         <div className="face">
           <Status choice={choice} />
-          <h3 id={titleOf(id)} data-shared={`q/${id}`}>
-            {question.spicy && <SpicyMark />}
-            <Link to={`/q/${id}`}>{question.body}</Link>
-          </h3>
+          <div className={depth ? "flex min-w-0 items-start" : "min-w-0"}>
+            {!nested && question.refines && <Refines id={question.refines} depth={depth} />}
+            <h3 className="min-w-0" id={titleOf(id)} data-shared={`q/${id}`}>
+              {question.spicy && <SpicyMark />}
+              <Link to={`/q/${id}`}>{question.body}</Link>
+            </h3>
+          </div>
           <p className="meta">
             <Topic topicId={question.topicId} within={within} />
             <Count id={id} />
@@ -120,6 +133,32 @@ export const QuestionRow = memo(function QuestionRow({ id, within = null }: { id
     </li>
   )
 })
+
+/** The original may be outside the current list, for example if it has already been answered. */
+function Refines({ id, depth }: { id: string; depth: number }) {
+  const original = useQuestion(id)
+  if (!original) return null
+  const label = `Refines ${original.body}`
+  if (depth) {
+    return (
+      <Link
+        to={`/q/${id}`}
+        aria-label={label}
+        data-tip={label}
+        className="refines -my-1.5 size-8 shrink-0 pl-1"
+        style={{ marginLeft: `${Math.min(depth - 1, 2) * 1.25 - 0.25}rem` }}
+      >
+        <CornerDownRight className="size-4" strokeWidth={1.75} aria-hidden />
+      </Link>
+    )
+  }
+  return (
+    <Link to={`/q/${id}`} className="refines mb-0.5 w-fit max-w-full gap-1.5 text-2sm hover:underline lg:text-xs">
+      <CornerDownRight className="size-3.5 shrink-0" aria-hidden />
+      <span className="truncate">{label}</span>
+    </Link>
+  )
+}
 
 /** The topic a question belongs to, unless you are in it already. */
 function Topic({ topicId, within }: { topicId: string; within: string | null }) {

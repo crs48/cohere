@@ -3,7 +3,7 @@ import { Link } from "@/lib/router"
 import { store, useSubject } from "@/sync/client"
 
 /** Like the duplicate search, the review queue has to include spicy statements. */
-export function ProposalOriginal({ id, review = false }: { id: string; review?: boolean }) {
+export function OriginalStatement({ id, review = false }: { id: string; review?: boolean }) {
   useSubject("catalogue")
   const original = store.questions.get(id)
   const hidden = original?.spicy && !review && !store.showSpicy

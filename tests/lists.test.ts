@@ -73,6 +73,9 @@ test("Top keeps each refinement with its original and ranks siblings within the 
   own.questions.get("q1")!.refines = "q2"
   Object.assign(own.questions.get("q3")!, { refines: "q4", priority: "high" })
   assert.deepEqual(list(), ["q4", "q3", "q2", "q1"])
+  const { depths } = arrange(own, { ...everything, sort: "top" })
+  assert.deepEqual([depths?.get("q4"), depths?.get("q3"), depths?.get("q2"), depths?.get("q1")], [undefined, 1, 1, 2])
+  assert.deepEqual(arrange(own, { ...everything, sort: "top" }, ["q1"]).ids, ["q4", "q2", "q1", "q3"])
   assert.deepEqual(list({ sort: "popular" }), ordinary)
   assert.deepEqual(list({ sort: "new" }), ["q2", "q3", "q4", "q1"])
   assert.deepEqual(list({ search: "food" }), ["q3", "q4"])

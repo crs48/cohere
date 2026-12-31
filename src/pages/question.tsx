@@ -1,5 +1,5 @@
-import { MessageCircle, Share } from "lucide-react"
-import { type ReactNode, useMemo, useRef } from "react"
+import { ChevronDown, MessageCircle, Share } from "lucide-react"
+import { type ReactNode, useMemo, useRef, useState } from "react"
 import { Answers } from "@/components/answers"
 import { AroundYou } from "@/components/around"
 import { AskedBy } from "@/components/asked-by"
@@ -7,10 +7,12 @@ import { Everything } from "@/components/background"
 import { Caring } from "@/components/caring"
 import { Column, Header } from "@/components/chrome"
 import { Nowhere } from "@/components/nowhere"
+import { OriginalStatement } from "@/components/original-statement"
 import { PublishedPriority } from "@/components/priority"
 import { ProposalSources } from "@/components/proposal-list"
 import { SkeletonRows } from "@/components/question-list"
 import { Count, QuestionRow } from "@/components/question-row"
+import { Refine } from "@/components/refine"
 import { SitButton } from "@/components/sit-sign"
 import { SpicyInvitation, SpicyMark, SpicyToggle } from "@/components/spicy"
 import { Talk } from "@/components/talk"
@@ -41,8 +43,10 @@ export function QuestionPage({ id }: { id: string }) {
   useSubject("catalogue")
   const hidden = !question && store.questions.get(id)?.spicy
   useTitle(hidden ? "Spicy question" : question?.body)
-  const more = useMore(id, question?.topicId)
-  const all = useMemo(() => (question ? [id, ...more] : NONE), [id, more, question])
+  const { refinements, more } = useRelated(id, question?.topicId)
+  const [expanded, setExpanded] = useState<boolean>()
+  const shown = (expanded ?? answered) ? refinements : NONE
+  const all = useMemo(() => (question ? [id, ...shown, ...more] : NONE), [id, shown, more, question])
   // The keys are about this question, answered or not, until you go on to another one.
   useStart(key, all, { atFirst: true })
 
@@ -89,6 +93,11 @@ export function QuestionPage({ id }: { id: string }) {
                 {!waiting && <ToTalk id={id} />}
               </span>
             </div>
+            {question.refines && (
+              <div data-rise className="mb-2">
+                <OriginalStatement id={question.refines} />
+              </div>
+            )}
             <h1
               id={titleOf(id)}
               tabIndex={-1}
@@ -103,12 +112,43 @@ export function QuestionPage({ id }: { id: string }) {
             {!waiting && <AroundYou id={id} />}
             {question.by && <AskedBy person={question.by} className="mt-6" />}
             {waiting ? <Waiting id={id} /> : <Invitation shown={!answered} />}
-            {!waiting && <Undecided id={id} shown={!choice} />}
-            <TakeBack id={id} shown={answered} />
+            <div className="relative mt-3 -mb-3 flex flex-wrap items-center gap-x-5">
+              {!waiting && <Undecided id={id} shown={!choice} />}
+              <TakeBack id={id} shown={answered} />
+              {!waiting && !refinements.length && <Refine id={id} />}
+            </div>
           </div>
           {!waiting && store.contact && <Report id={id} text={question.body} to={store.contact} />}
           {!waiting && <PublishedPriority key={id} question={question} />}
         </article>
+        {refinements.length > 0 && (
+          <section className="mb-6">
+            <div data-moves data-rise className="ruled flex flex-wrap items-center justify-between gap-x-4 px-5 pt-2">
+              <h2>
+                <button
+                  type="button"
+                  className="flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring-soft lg:min-h-8"
+                  aria-expanded={shown.length > 0}
+                  onClick={() => setExpanded(!shown.length)}
+                >
+                  {plural(refinements.length, "refinement")}
+                  <ChevronDown
+                    className={cn("size-4 transition-transform", shown.length && "rotate-180")}
+                    aria-hidden
+                  />
+                </button>
+              </h2>
+              <Refine id={id} />
+            </div>
+            {shown.length > 0 && (
+              <ol className="question-list" aria-label="Refinements">
+                {shown.map((other) => (
+                  <QuestionRow key={other} id={other} nested />
+                ))}
+              </ol>
+            )}
+          </section>
+        )}
         {!waiting && <ProposalSources question={id} />}
         {hasBackground(id) && (
           <section
@@ -160,14 +200,14 @@ const Invitation = ({ shown }: { shown: boolean }) => (
 
 /** Whoever has not answered, or has passed, may want to take some time for it. */
 const Undecided = ({ id, shown }: { id: string; shown: boolean }) => (
-  <Line shown={shown} className="mt-3 -mb-3">
+  <Line shown={shown}>
     <SitButton id={id} />
   </Line>
 )
 
 /** Rarely needed, and so it is quiet. But whoever has second thoughts about something with their name on it has to find it. */
 const TakeBack = ({ id, shown }: { id: string; shown: boolean }) => (
-  <Line shown={shown} className="mt-5 -mb-3">
+  <Line shown={shown}>
     <button
       type="button"
       onClick={() => takeBack(id)}
@@ -183,7 +223,7 @@ const topOf = (element: HTMLElement): number =>
   element.getBoundingClientRect().top - (element.offsetParent?.getBoundingClientRect().top ?? 0)
 
 /** It fades where it was once it is no longer true, and nothing waits for that. */
-function Line({ shown, className, children }: { shown: boolean; className: string; children: ReactNode }) {
+function Line({ shown, className, children }: { shown: boolean; className?: string; children: ReactNode }) {
   const line = useRef<HTMLParagraphElement>(null)
   const was = useRef<number>(undefined)
   // Until the answer has been drawn, it is where it was. After that, there are numbers in between.
@@ -237,16 +277,23 @@ function Report({ id, text, to }: { id: string; text: string; to: string }) {
 const NONE: string[] = []
 
 /** Somebody who came for one question may well stay for a few more. */
-function useMore(id: string, topicId: string | undefined): string[] {
+function useRelated(id: string, topicId: string | undefined) {
   const catalogue = useSubject("catalogue")
   // Chosen once, so that they stay put while they are answered.
   // biome-ignore lint/correctness/useExhaustiveDependencies: again only when there are other questions
   return useMemo(() => {
-    if (topicId === undefined) return NONE
+    if (topicId === undefined) return { refinements: NONE, more: NONE }
+    const refinements = [...store.visibleQuestions()]
+      .filter((question) => question.refines === id)
+      .sort((a, b) => b.createdAt - a.createdAt)
+      .map((question) => question.id)
+    const related = new Set([id, store.question(id)?.refines, ...refinements])
     const wanted = { sort: "top", show: "unanswered", search: "", seed: 0 } as const
-    const near = arrange(store, { ...wanted, topicId }).ids
-    const others = near.length > 5 ? [] : arrange(store, { ...wanted, topicId: null }).ids
-    return [...new Set([...near, ...others])].filter((other) => other !== id).slice(0, 5)
+    const other = (topicId: string | null) =>
+      arrange(store, { ...wanted, topicId }).ids.filter((id) => !related.has(id))
+    const near = other(topicId)
+    const more = near.length >= 5 ? near : [...new Set([...near, ...other(null)])]
+    return { refinements, more: more.slice(0, 5) }
   }, [id, topicId, catalogue])
 }
 

@@ -74,7 +74,11 @@ export function PublishedPriority({ question }: { question: Question }) {
           {busy ? "Saving…" : "Save priority"}
         </Button>
       </div>
-      <p className="mt-2 text-2sm text-muted-foreground">High appears first on Top. Low appears last.</p>
+      <p className="mt-2 text-2sm text-muted-foreground">
+        {question.refines
+          ? "On Top, refinements follow the original. Priority sets their order."
+          : "High appears first on Top. Low appears last."}
+      </p>
       {!busy && (changed || problem) && (
         <p role="alert" className="mt-2 text-sm text-destructive">
           {changed ? "Another reviewer changed the priority. You’re seeing the latest choice." : problem}

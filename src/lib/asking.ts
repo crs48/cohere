@@ -68,7 +68,8 @@ export function askPath(draft: { text?: string; topic?: string | null; refines?:
   if (draft.text) query.set("text", draft.text)
   if (draft.refines) query.set("refines", draft.refines)
   else if (draft.topic) query.set("topic", draft.topic)
-  return query.size ? `/ask?${query}` : "/ask"
+  const params = query.toString()
+  return params ? `/ask?${params}` : "/ask"
 }
 
 /** What somebody was writing, and the place in the browser's history where they wrote it. */

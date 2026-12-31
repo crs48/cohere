@@ -1,4 +1,5 @@
 import { BookOpen } from "lucide-react"
+import { Refine } from "@/components/refine"
 import { hasBackground, peek, tap } from "@/lib/peek"
 import { openUp, pullOut } from "@/lib/pull-out"
 import { useSignal } from "@/lib/signal"
@@ -19,6 +20,7 @@ export const Drop = () => (
  */
 export const Unsure = ({ id }: { id: string }) => (
   <div className="signs">
+    <Refine id={id} compact />
     {hasBackground(id) && <BackgroundSign id={id} />}
     <SitSign id={id} />
   </div>

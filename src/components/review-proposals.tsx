@@ -2,9 +2,9 @@ import { ArrowUpRight, ChevronDown } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Composer } from "@/components/composer"
 import { Confirm } from "@/components/confirm"
+import { OriginalStatement } from "@/components/original-statement"
 import { Out } from "@/components/out"
 import { PrioritySelect } from "@/components/priority"
-import { ProposalOriginal } from "@/components/proposal-original"
 import { leafTopic } from "@/components/topic-select"
 import { Button } from "@/components/ui/button"
 import { ago } from "@/lib/ago"
@@ -199,7 +199,7 @@ function Selection() {
               </label>
               {post.refines && (
                 <div className="ml-7">
-                  <ProposalOriginal id={post.refines} review />
+                  <OriginalStatement id={post.refines} review />
                 </div>
               )}
               <div className="ml-7 mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">

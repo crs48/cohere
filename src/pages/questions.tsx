@@ -43,7 +43,7 @@ export function Questions({ topicId }: { topicId: string | null }) {
   // A search looks everywhere, wherever you start it.
   const within = term ? null : topicId
   const wanted = { topicId: within, from: term ? undefined : from, sort, show, search: term }
-  const { ids, close, shown, showMore, fresh, refresh } = useArrangement(key, wanted)
+  const { ids, depths, close, shown, showMore, fresh, refresh } = useArrangement(key, wanted)
   // Whoever searches gets the best hit first, and is back where they were afterwards.
   useStart(term ? `${key} ${term}` : key, ids, { atFirst: term !== "" })
   const topic = topicId === null ? null : store.topics.get(topicId)
@@ -122,7 +122,7 @@ export function Questions({ topicId }: { topicId: string | null }) {
           </Link>
         </p>
       )}
-      <QuestionList ids={ids} shown={shown} onMore={showMore} within={within} search={term} />
+      <QuestionList ids={ids} depths={depths} shown={shown} onMore={showMore} within={within} search={term} />
       {shown >= ids.length && (
         <ListEnd ids={ids} search={term} show={show} from={from} everything={address({ show: "" })} topicId={topicId} />
       )}

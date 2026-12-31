@@ -26,11 +26,17 @@ export interface Wanted {
 export interface Arranged {
   /** The questions somebody wants to see, in order. */
   ids: string[]
+  /** How far each refinement is nested under an original in this list. */
+  depths?: Map<string, number>
   /** No question has all the words they are looking for, so these only come close. */
   close: boolean
 }
 
-export function arrange(store: Store, { topicId, from, sort, show, search, seed, also }: Wanted): Arranged {
+export function arrange(
+  store: Store,
+  { topicId, from, sort, show, search, seed, also }: Wanted,
+  fresh: string[] = [],
+): Arranged {
   const all = [...store.visibleQuestions()]
   // Your own that nobody else can see yet.
   for (const { question, status } of store.asked.values())
@@ -81,25 +87,32 @@ export function arrange(store: Store, { topicId, from, sort, show, search, seed,
   const ids = sorted.map(({ id }) => id)
   const mix = store.showSpicy && !search && order === "popular" && (show === "unanswered" || show === "all")
   const inOrder = (group: string[]) => (mix ? mixInSpicy(store, group) : group)
+  const promote = (ids: string[]) => (fresh.length ? [...new Set([...fresh, ...ids])] : ids)
   // Search still puts the closest matches first. Mix spicy questions only within their own priority.
   if (sort === "top" && !search) {
     const groups: Record<Priority, string[]> = { high: [], medium: [], low: [] }
     for (const id of ids) groups[store.question(id)?.priority ?? "medium"].push(id)
     const ranked = PRIORITIES.flatMap((priority) => inOrder(groups[priority]))
-    return { ids: withRefinements(store, ranked), close: false }
+    return withRefinements(store, ranked, fresh)
   }
-  return { ids: inOrder(ids), close: close && ids.length > 0 }
+  return { ids: promote(inOrder(ids)), close: close && ids.length > 0 }
 }
 
 /**
  * On Top, answering a statement leads straight into its refinements. Keep the ranking among siblings.
  * If the original was filtered out or already answered, the refinement keeps its own place.
  */
-function withRefinements(store: Store, ranked: string[]): string[] {
+function withRefinements(store: Store, ranked: string[], fresh: string[]): Arranged {
   const here = new Set(ranked)
+  // Asking to see a new refinement brings the original along if both are in this list.
+  const first = new Set(fresh)
+  for (const id of first) {
+    const parent = store.question(id)?.refines
+    if (parent && here.has(parent)) first.add(parent)
+  }
   const children = new Map<string, string[]>()
   const roots: string[] = []
-  for (const id of ranked) {
+  for (const id of first.size ? new Set([...first, ...ranked]) : ranked) {
     const parent = store.question(id)?.refines
     if (!parent || !here.has(parent)) roots.push(id)
     else {
@@ -108,18 +121,23 @@ function withRefinements(store: Store, ranked: string[]): string[] {
       children.set(parent, siblings)
     }
   }
-  if (!children.size) return ranked
+  if (!children.size) return { ids: roots, close: false }
 
   // Leave the rows flat so the keys, swipes and the next unanswered button all follow the same order.
   const next = roots.reverse()
   const ids: string[] = []
+  const depths = new Map<string, number>()
   while (next.length) {
     const id = next.pop()!
     ids.push(id)
     const below = children.get(id)
-    if (below) next.push(...below.reverse())
+    if (!below) continue
+    for (const child of below.reverse()) {
+      depths.set(child, (depths.get(id) ?? 0) + 1)
+      next.push(child)
+    }
   }
-  return ids
+  return { ids, depths, close: false }
 }
 
 /** Keep the order within each kind. Without a place near the top, a new question could be hundreds of rows down. */

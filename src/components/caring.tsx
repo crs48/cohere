@@ -1,5 +1,6 @@
 import { type RefObject, useId, useLayoutEffect, useRef, useSyncExternalStore } from "react"
 import { AFTER_RESULT } from "@/components/around"
+import { Refine } from "@/components/refine"
 import { useSlidingPill } from "@/components/tabs"
 import { care, revisit } from "@/lib/caring"
 import { play } from "@/lib/motion"
@@ -44,8 +45,10 @@ export function Signs({ id }: { id: string }) {
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset cannot be laid out like this in every browser
     <div ref={signs} role="group" aria-label="More about your answer" data-result className="signs">
-      {/* Whoever has passed has taken no side to care about. */}
-      {choice !== 0 && (
+      {/* Whoever has passed may have a more specific statement in mind. */}
+      {choice === 0 ? (
+        <Refine id={id} compact />
+      ) : (
         <Sign
           name="care"
           label={`How much you care: ${CARES[much].toLowerCase()}`}

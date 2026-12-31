@@ -51,6 +51,7 @@ export function useArrangement(key: string, wanted: Omit<Wanted, "seed">) {
   }
   return {
     ids: arrangement.ids,
+    depths: arrangement.depths,
     close: arrangement.close,
     shown: arrangement.shown,
     showMore(shown: number) {
@@ -60,14 +61,13 @@ export function useArrangement(key: string, wanted: Omit<Wanted, "seed">) {
     fresh,
     /** Start again from the top, with the new ones first. By popularity they would come last. */
     refresh(address: string) {
-      const { ids, close } = arrange(store, { ...wanted, seed: Math.random() })
+      const updated = arrange(store, { ...wanted, seed: Math.random() }, fresh)
       const place = navigate(address)
       arrangements.set(nameOf(place), {
         signature,
         revision,
-        shown: firstBatch(ids),
-        ids: [...new Set([...fresh, ...ids])],
-        close,
+        shown: firstBatch(updated.ids),
+        ...updated,
       })
     },
   }
