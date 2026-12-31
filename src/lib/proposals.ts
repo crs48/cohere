@@ -14,18 +14,21 @@ import { navigate } from "./router"
 
 export const proposalPath = (uri: string) => `/proposals?uri=${encodeURIComponent(uri)}`
 
-/** The public copy can trail a successful post by a moment. Never send it a second time to find out. */
-export async function getProposals(query: ProposalQuery, reply?: string): Promise<ProposalPage> {
+export function readProposalsOnce(query: ProposalQuery): Promise<ProposalPage> {
   const params = new URLSearchParams()
   for (const [name, value] of Object.entries(query)) if (value) params.set(name, value)
-  const read = () => engine.read<ProposalPage>(`/api/proposals?${params}`, { forVisitors: true })
-  let page = await read()
+  return engine.read<ProposalPage>(`/api/proposals?${params}`, { forVisitors: true })
+}
+
+/** Give shared links and new replies a moment. A confirmed proposal has its own, longer wait. */
+export async function getProposals(query: ProposalQuery, reply?: string): Promise<ProposalPage> {
+  let page = await readProposalsOnce(query)
   if (!query.uri) return page
   for (const delay of [400, 900, 1_800]) {
     const first = page.proposals[0]
     if (first && (!reply || first.replies.some((item) => item.uri === reply))) break
     await new Promise((done) => setTimeout(done, delay))
-    page = await read()
+    page = await readProposalsOnce(query)
   }
   return page
 }
