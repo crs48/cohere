@@ -4,6 +4,7 @@ const TEN_MINUTES = 10 * 60_000
 interface Receipt {
   uri: string
   body: string
+  refines?: string
   at: number
 }
 
@@ -20,8 +21,8 @@ function save(receipt: Receipt | null) {
   }
 }
 
-export function postedProposal(uri: string, body: string) {
-  save({ uri, body, at: Date.now() })
+export function postedProposal(uri: string, body: string, refines?: string) {
+  save({ uri, body, refines, at: Date.now() })
 }
 
 /** A link alone is never evidence that we posted anything for the person looking at it. */

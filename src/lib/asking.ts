@@ -63,18 +63,20 @@ export function welcome(accepted: Accepted[], answered: boolean): string {
 }
 
 /** Where the "ask" page starts out with something already filled in. */
-export function askPath(draft: { text?: string; topic?: string | null } = {}): string {
+export function askPath(draft: { text?: string; topic?: string | null; refines?: string } = {}): string {
   const query = new URLSearchParams()
   if (draft.text) query.set("text", draft.text)
-  if (draft.topic) query.set("topic", draft.topic)
-  return draft.text || draft.topic ? `/ask?${query}` : "/ask"
+  if (draft.refines) query.set("refines", draft.refines)
+  else if (draft.topic) query.set("topic", draft.topic)
+  return query.size ? `/ask?${query}` : "/ask"
 }
 
 /** What somebody was writing, and the place in the browser's history where they wrote it. */
 export interface Draft {
   place: string
-  text: string
+  text?: string
   topicId: string
+  refines?: string
 }
 const DRAFT = "cohere:draft"
 
@@ -87,9 +89,9 @@ export function keepDraft(draft: Draft): void {
   }
 }
 
-export function savedDraft(place: string): Draft | null {
+export function savedDraft(place: string, refines?: string): Draft | null {
   const draft = readDraft()
-  return draft?.place === place ? draft : null
+  return draft?.place === place && draft.refines === refines ? draft : null
 }
 
 function readDraft(): Draft | null {

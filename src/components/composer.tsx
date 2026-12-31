@@ -29,7 +29,7 @@ export function Composer({
   topicId: string
   area?: Topic | null
   disabled?: boolean
-  onTopic: (id: string) => void
+  onTopic?: (id: string) => void
   /** A question is one line, so this key never makes a second one. */
   onEnter: (event: KeyboardEvent) => void
   problem: ReactNode
@@ -62,17 +62,19 @@ export function Composer({
           aria-invalid={isWrong || left < 0 || undefined}
         />
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-2.5 pt-1 pb-2.5">
-          <div className="min-w-0 flex-[1_1_8rem]">
-            <TopicSelect
-              area={area}
-              disabled={disabled}
-              aria-label="Topic"
-              value={topicId}
-              onChange={(event) => onTopic(event.target.value)}
-              aria-invalid={isTopicMissing || undefined}
-              aria-describedby={isTopicMissing ? `${id}-topic` : undefined}
-            />
-          </div>
+          {onTopic && (
+            <div className="min-w-0 flex-[1_1_8rem]">
+              <TopicSelect
+                area={area}
+                disabled={disabled}
+                aria-label="Topic"
+                value={topicId}
+                onChange={(event) => onTopic(event.target.value)}
+                aria-invalid={isTopicMissing || undefined}
+                aria-describedby={isTopicMissing ? `${id}-topic` : undefined}
+              />
+            </div>
+          )}
           <div className="ml-auto flex max-w-full flex-none flex-wrap items-center justify-end gap-x-3 gap-y-2">
             {left <= FEW && (
               <p

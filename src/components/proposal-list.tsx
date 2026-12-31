@@ -76,7 +76,7 @@ export function ProposalList({
     notify("Posted on Bluesky.")
   }, [receipt, waiting, arrived])
   if (receipt && waiting && !arrived) {
-    return <PostedProposal uri={receipt.uri} body={receipt.body} busy={status === "loading"} load={load} />
+    return <PostedProposal {...receipt} busy={status === "loading"} load={load} />
   }
   const empty = page?.proposals.length === 0 && !page.next && !page.incomplete
   const message = query.uri

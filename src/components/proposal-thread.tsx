@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react"
 import { Avatar } from "@/components/avatar"
 import { Confirm } from "@/components/confirm"
 import { Out } from "@/components/out"
+import { ProposalOriginal } from "@/components/proposal-original"
 import { PostBody } from "@/components/talk"
 import { Button } from "@/components/ui/button"
 import { ConnectButton } from "@/components/writer"
@@ -128,6 +129,7 @@ function Entry({ post, writer, onReport, onPosted, children }: EntryProps) {
         ) : (
           <PostBody post={post} />
         )}
+        {proposal && post.refines && <ProposalOriginal id={post.refines} />}
         {topic && (
           <Link to={`/t/${topic.id}`} className="text-sm text-muted-foreground underline underline-offset-2">
             {topic.name}

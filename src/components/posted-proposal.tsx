@@ -1,6 +1,7 @@
 import { ArrowUpRight, CircleCheck, RotateCw } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Out } from "@/components/out"
+import { ProposalOriginal } from "@/components/proposal-original"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { postOn } from "@/lib/bluesky"
 import { useConnection } from "@/sync/client"
@@ -11,11 +12,13 @@ const delays = [1_000, 2_000, 4_000, 8_000, 15_000, 30_000]
 export function PostedProposal({
   uri,
   body,
+  refines,
   busy,
   load,
 }: {
   uri: string
   body: string
+  refines?: string
   busy: boolean
   load: () => void
 }) {
@@ -44,6 +47,7 @@ export function PostedProposal({
         Posted on Bluesky
       </h2>
       <blockquote className="mt-3 text-base text-pretty wrap-anywhere">{body}</blockquote>
+      {refines && <ProposalOriginal id={refines} />}
       <p role="status" className="mt-3 max-w-lg text-sm text-pretty text-muted-foreground">
         {!online
           ? "We’ll check for the conversation when you’re back online."
