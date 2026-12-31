@@ -100,16 +100,20 @@ One small Node server, one Postgres database, and a browser that does most of th
 
 ### Review submissions
 
-Open `/review` in each reviewer’s browser and enter the key configured on the server as `REVIEW_KEY` (at least 20 characters). Both reviewers see the same queues and either can decide alone. No Bluesky sign-in is needed. The browser remembers the key and shows a link under **You** with separate counts for public proposals and other work. Use **Forget the key on this device** when you’re done on a shared device.
+Set `REVIEWER_DIDS` on the server to the reviewers’ permanent Bluesky account IDs, separated by commas or spaces. Check each DID against its account first. Handles can change. Keep the list out of the repository. With a list in place, only those accounts can review, even if a browser remembers a key.
+
+Sign in as usual. Choose **Review** in the desktop sidebar or open **You** and tap **Questions to review**. That link also counts reported posts and shows a separate count for public proposals. You can go straight to `/review` or find **Review** in the command menu. Both reviewers see the same queues and either can decide alone.
 
 - **Direct submissions** arrive oldest first. Check the wording and topic, edit either if needed, then choose **Publish**. For a duplicate, use the suggestions or **Find a duplicate** and choose **Same as this** → **Join them**. If two copies are waiting, publish one first. **Decline** returns the text to the author and keeps it off the site. Cohere tells the author the outcome. Answers never move to a different statement.
 - **Public proposals** appear separately when `PROPOSAL_DID` is configured. Select up to twelve related posts. Edit the final wording, pick a topic and choose **Publish statement**, or find an existing question and choose **Link here**. The question credits the original threads. Likes stay on Bluesky. **Decline and hide** removes the proposal and its replies from Cohere. They stay on Bluesky.
 
-The first decision stands. If you still see a question the other reviewer handled, trying to decide it shows what happened. Use **Refresh** in Public proposals to see what’s still open. Everyone with the key has the same access, so change it if somebody should no longer have it.
+The first decision stands. If you still see a question the other reviewer handled, trying to decide it shows what happened. Use **Refresh** in Public proposals to see what’s still open.
+
+Sites without `REVIEWER_DIDS` can still use `REVIEW_KEY` (at least 20 characters). Anybody with that key can open `/review` without signing in. The browser remembers the key until you choose **Forget the key on this device**. If you remove the last named reviewer, also remove any old key to keep review closed.
 
 ### Public proposals
 
-Once the account owns the handle, set `PROPOSAL_DID` to the permanent DID of `@cohere.fyi`. Check it against the account before enabling proposals. Keep `REVIEW_KEY` set. Until then the ordinary submission form works as before.
+Once the account owns the handle, set `PROPOSAL_DID` to the permanent DID of `@cohere.fyi`. Check it against the account and [set up review](#review-submissions) before enabling proposals. Until then the ordinary submission form works as before.
 
 - **Propose on Bluesky** with a new top-level post starting with a real mention of `@cohere.fyi`, followed by `#proposal` and a short statement (8–140 characters, no links). The stream checks the mention and tag annotations. It starts with new posts and resumes from the last saved time after a restart, within the stream’s retention window.
 - **Propose here** from Proposals → Propose. You see the exact post first. Choose Connect Bluesky for a separate OAuth grant for creating posts, adding and removing likes, and reading your likes on the displayed posts. This grant lives only in server memory, tied to your browser session. It expires within an hour, at server restart, or when you disconnect or sign out. Use one instance or sticky sessions for this flow. Replies are actual public Bluesky posts. Ordinary answers never go to Bluesky.
@@ -149,7 +153,8 @@ Once the account owns the handle, set `PROPOSAL_DID` to the permanent DID of `@c
 | Variable                | Default                |                                                                                                                                                                  |
 | ----------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `DATABASE_URL`          | none                   | Postgres 14 or newer                                                                                                                                             |
-| `REVIEW_KEY`            | none                   | Opens `/review` for questions, proposals and reported posts. At least 20 characters, as from `openssl rand -hex 16`                                              |
+| `REVIEWER_DIDS`         | none                   | Only these signed-in accounts can review questions, proposals and reported posts. Separate DIDs with commas or spaces                                            |
+| `REVIEW_KEY`            | none                   | Opens `/review` without sign-in only when `REVIEWER_DIDS` is empty. At least 20 characters, as from `openssl rand -hex 16`                                       |
 | `PROPOSAL_DID`          | none                   | DID of the account accepting public proposals                                                                                                                    |
 | `PROPOSAL_APP_PASSWORD` | none                   | Optional secret enabling reviewer-approved replies from that account                                                                                             |
 | `NEW_QUESTIONS`         | `review`               | `live` shows new questions to everybody at once                                                                                                                  |
@@ -179,11 +184,7 @@ railway config apply
 railway domain --service cohere
 ```
 
-Set `REVIEW_KEY` as well, or nobody can approve what people ask, and posts that three people have reported stay out of sight for good. This also starts the server again, and only then does it know its new domain, without which nobody can sign in. You find the key again under Variables in the `cohere` service:
-
-```sh
-railway variable set "REVIEW_KEY=$(openssl rand -hex 16)" --service cohere
-```
+Under Variables in the `cohere` service, set [`REVIEWER_DIDS` or `REVIEW_KEY`](#review-submissions) so somebody can approve questions and handle reported posts. Applying the change starts the server again. Only then does it know its new domain, without which nobody can sign in.
 
 To let people post on Bluesky from the site, give it a key for that as well. Set it once and leave it, because whatever people have allowed is locked with it:
 

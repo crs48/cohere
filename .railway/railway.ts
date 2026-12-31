@@ -27,6 +27,7 @@ export default defineRailway(() => {
       PUBLIC_URL: preserve(),
       OTHER_URLS: preserve(),
       NEW_QUESTIONS: preserve(),
+      REVIEWER_DIDS: preserve(),
       REVIEW_KEY: preserve(),
       CONTACT: preserve(),
       // Whatever people have allowed the site to post for them is locked with it, so it must never get lost.
