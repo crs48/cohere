@@ -21,6 +21,8 @@ export interface Queue {
   /** How many there are, in case they do not all fit in one reply. */
   total: number
   reported: Reported[]
+  /** The public queue is separate and is absent where proposals are disabled. */
+  openProposals?: number
 }
 
 /** A post on Bluesky that somebody has reported here, whichever question it is about, and no owner has looked at yet. */
@@ -42,6 +44,13 @@ export interface Reported {
 export interface PostVerdict {
   uri: string
   action: "keep" | "remove" | "keep out"
+}
+
+/** A reviewer may decline only the open proposal they saw, even if its address still works. */
+export interface DeclineProposal {
+  uri: string
+  cid: string
+  action: "decline"
 }
 
 export interface PostSettled {

@@ -43,7 +43,7 @@ import { placeOf } from "./parts"
 import { arrangePeople, type Matched, nameOf, pageOf, relationOf } from "./people"
 import { openUp } from "./pull-out"
 import { placeAmong, SIDES } from "./reveal"
-import { reviewKey } from "./review"
+import { mayReview, reviewAccess } from "./review"
 import { navigate, type Place } from "./router"
 import { autoAdvance } from "./settings"
 import { shareQuestion } from "./sharing"
@@ -229,7 +229,9 @@ function PLACES(): Group {
         keys: ["G", "Y"],
         run: go("/you"),
       },
-      ...(reviewKey.get() ? [{ id: "review", name: "Review", icon: drawn(Inbox), run: go("/review") }] : []),
+      ...(mayReview(reviewAccess.get())
+        ? [{ id: "review", name: "Review", icon: drawn(Inbox), run: go("/review") }]
+        : []),
       ...(last
         ? [
             {

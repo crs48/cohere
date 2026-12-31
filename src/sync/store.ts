@@ -147,6 +147,8 @@ export class Store {
   /** Whose page this is, or null if nobody is signed in. As long as it is open, it is nobody else's. */
   readonly who: string | null
   connection: Connection = { online: true, caughtUp: false, signedOut: false }
+  /** Only a fresh reply says who can review. Null until then, undefined on a site that uses a key. */
+  canReview: boolean | null | undefined = null
 
   readonly #views = new Map<string, View>()
   readonly #watchers = new Map<string, Set<() => void>>()
@@ -461,6 +463,8 @@ export class Store {
       changed.add(id)
     }
 
+    const accessChanged = this.canReview !== response.canReview
+    this.canReview = response.canReview
     this.meta = {
       epoch: response.epoch,
       cursor: response.reset ? response.cursor : Math.max(before.cursor, response.cursor),
@@ -484,7 +488,7 @@ export class Store {
     else {
       const subjects = this.#subjects(patch, changed)
       if (this.contact !== (before.contact ?? null) || this.meta.review !== before.review) subjects.push("catalogue")
-      if (this.meta.me !== before.me) subjects.push("me")
+      if (this.meta.me !== before.me || accessChanged) subjects.push("me")
       this.#announce(changed, subjects)
     }
     return { patch, rejected, accepted }

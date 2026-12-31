@@ -20,13 +20,14 @@ import {
 import { REVIEW_HEADER, type Settled, type Verdict } from "../shared/review.ts"
 import type { PostingAskReply, WriteReply, WriteRequest } from "../shared/talk.ts"
 import { type Somebody, startBluesky } from "../tests/bluesky.ts"
-import { handleOf, newKey, POSTING_KEY, type SignedIn, signIn } from "../tests/helpers.ts"
+import { handleOf, newDid, newKey, POSTING_KEY, type SignedIn, signIn } from "../tests/helpers.ts"
 
 const DATABASE = process.env.TEST_DATABASE_URL ?? "postgres://cohere:cohere@127.0.0.1:54329/cohere"
 /** What the owners type in to approve questions. Made up for each run. */
 export const REVIEW_KEY = randomBytes(24).toString("base64")
+export const reviewers = [newDid(), newDid()] as const
 
-type Bluesky = Awaited<ReturnType<typeof startBluesky>>
+export type Bluesky = Awaited<ReturnType<typeof startBluesky>>
 type Says = Parameters<Bluesky["post"]>[2]
 
 interface Options {
@@ -36,7 +37,8 @@ interface Options {
   visitor: boolean
 }
 
-export const test = base.extend<Options, { bluesky: Bluesky; site: string }>({
+export const test = base.extend<Options, { bluesky: Bluesky; site: string; namedReviewers: boolean }>({
+  namedReviewers: [false, { scope: "worker", option: true }],
   /** Nobody knows the real one here. Whoever is on the list can sign in, and there are no passwords. */
   bluesky: [
     // biome-ignore lint/correctness/noEmptyPattern: Playwright insists on it
@@ -52,7 +54,7 @@ export const test = base.extend<Options, { bluesky: Bluesky; site: string }>({
    * tried again by a new worker, so the second attempt does not find the answers of the first.
    */
   site: [
-    async ({ bluesky }, use) => {
+    async ({ bluesky, namedReviewers }, use) => {
       if (process.env.LIVE_URL) return use(new URL(process.env.LIVE_URL).origin)
       const name = `e2e_${randomBytes(6).toString("hex")}`
       const admin = postgres(DATABASE, { max: 1, onnotice: () => {} })
@@ -70,6 +72,7 @@ export const test = base.extend<Options, { bluesky: Bluesky; site: string }>({
           PROPOSAL_DID: "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
           CONTACT: "owner@example.com",
           REVIEW_KEY,
+          REVIEWER_DIDS: namedReviewers ? reviewers.join(",") : "",
           // People can write on the made-up Bluesky from here. The key is the same in every run, and no secret.
           POSTING_KEY,
         },

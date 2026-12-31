@@ -106,6 +106,28 @@ test("a question like one that is there already is joined with it", async ({ pag
   await expect.poll(() => tally(there)).toEqual([before[0]! + 1, before[1], before[2]])
 })
 
+test("a reviewer can find a duplicate without overwriting the question or publishing with Enter", async ({
+  page,
+}, info) => {
+  const text = `A ${info.project.name} computer should let its owner fix it.`
+  const existing = `Every ${info.project.name} laptop should be repairable with a screwdriver.`
+  const id = await somebody().ask(existing, "home-habits")
+  await somebody().suggest(text, "home-habits")
+  await open(page)
+  const form = card(page, text)
+  const target = form.getByRole("listitem").filter({ hasText: existing })
+  await expect(form).toBeVisible()
+  await expect(target).toHaveCount(0)
+  const search = form.getByRole("searchbox", { name: "Find a duplicate" })
+  await search.fill("screwdriver")
+  await search.press("Enter")
+  await expect(form.getByLabel("Question")).toHaveValue(text)
+  await target.getByRole("button", { name: "Same as this" }).click()
+  await confirm(page, "Join them")
+  await message(page, "Joined.").getByRole("button", { name: "See it" }).click()
+  await expect(page).toHaveURL(`/q/${id}`)
+})
+
 test("a question that is declined comes back to its writer", async ({ page, browser }, testInfo) => {
   const text = `${testInfo.project.name} is the best of them all, buy one today`
   await ask(page, text, "banks-debt")
@@ -162,8 +184,11 @@ test("two owners at once do not get in each other's way", async ({ page, browser
 
   await card(page, first).getByRole("button", { name: "Publish" }).click()
   await expect(card(page, first)).toHaveCount(0)
+  // It becomes a possible match for the other question, never for itself.
+  await card(other, second).getByLabel("Question").fill(first.toUpperCase())
+  await expect(card(other, second).getByRole("listitem").filter({ hasText: first })).toBeVisible()
+  await expect(card(other, first).getByRole("listitem").filter({ hasText: first })).toHaveCount(0)
   // On the other screen nothing moves. Whoever decides about it as well hears that it is done.
-  await expect(other.getByRole("form").filter({ hasText: "Same as this" })).not.toHaveCount(0)
   await expect(card(other, first)).toBeVisible()
   await card(other, first).getByRole("button", { name: "Decline" }).click()
   await confirm(other, "Decline it")
@@ -171,7 +196,6 @@ test("two owners at once do not get in each other's way", async ({ page, browser
   await expect(card(other, first)).toHaveCount(0)
 
   // The same words as one that is live by now can only be joined with it.
-  await card(other, second).getByLabel("Question").fill(first.toUpperCase())
   await card(other, second).getByRole("button", { name: "Publish" }).click()
   await expect(card(other, second).getByRole("alert")).toContainText("There is one with exactly these words already.")
   await card(other, second).getByRole("listitem").filter({ hasText: first }).getByRole("button").click()

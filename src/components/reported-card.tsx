@@ -37,7 +37,7 @@ export function ReportedCard({ reported: { uri, questionId, post, reports, held 
     setBusy(true)
     try {
       // After a double tap, the next one must not be under your finger yet.
-      const [settled] = await Promise.all([settlePost(uri, action), new Promise((done) => setTimeout(done, 400))])
+      const [settled] = await Promise.all([settlePost({ uri, action }), new Promise((done) => setTimeout(done, 400))])
       notify(...outcome(settled, questionId))
       return onDone(goesFor(uri, action))
     } catch (error) {

@@ -50,6 +50,7 @@ export interface PageOptions {
   pictures: Pictures
   contact: string | null
   review: boolean
+  canReview?: (me: Me | null) => boolean
   template: string
   /** Where this visitor found the site, for link previews: "https://example.com". */
   origin: (c: Context) => string
@@ -60,7 +61,7 @@ export interface Reader {
   me: Me | null
 }
 
-export function createPages({ sql, live, pictures, contact, review, template, origin }: PageOptions) {
+export function createPages({ sql, live, pictures, contact, review, canReview, template, origin }: PageOptions) {
   let shared: { version: number; at: number; snapshot: Promise<string> } | undefined
   /** Everybody who follows the same link for the first time gets the same page, until something changes. */
   let finished = { snapshot: "", bodies: new Map<string, Promise<Uint8Array<ArrayBuffer>>>() }
@@ -80,7 +81,7 @@ export function createPages({ sql, live, pictures, contact, review, template, or
 
   async function readSnapshot(me: Me | null): Promise<string> {
     const pulled = await pull(sql, { epoch: null, since: 0, votesSince: 0, userId: me?.id ?? null })
-    const text = embed({ ...pulled, me, contact, review } satisfies SyncResponse)
+    const text = embed({ ...pulled, me, contact, review, canReview: canReview?.(me) } satisfies SyncResponse)
     return text.length > MAX_SNAPSHOT ? "" : text
   }
 
