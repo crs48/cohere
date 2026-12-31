@@ -131,7 +131,7 @@ export function Ask() {
                   variant={body ? "default" : "outline"}
                   aria-describedby={`${id}-after`}
                   className={cn(
-                    "roomy relative px-3.5 text-md lg:h-7 lg:gap-2 lg:rounded-md lg:pr-1.5 lg:pl-2.5 lg:text-2sm",
+                    "roomy relative h-auto min-h-9 max-w-full px-3.5 text-md whitespace-normal lg:min-h-7 lg:gap-2 lg:rounded-md lg:pr-1.5 lg:pl-2.5 lg:text-2sm",
                     !body && "text-muted-foreground",
                   )}
                 >

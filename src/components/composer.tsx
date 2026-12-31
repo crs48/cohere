@@ -69,7 +69,7 @@ export function Composer({
               aria-describedby={isTopicMissing ? `${id}-topic` : undefined}
             />
           </div>
-          <div className="ml-auto flex flex-none items-center gap-3">
+          <div className="ml-auto flex max-w-full flex-none flex-wrap items-center justify-end gap-x-3 gap-y-2">
             {left <= FEW && (
               <p
                 className="animate-in fade-in text-2sm text-muted-foreground data-wrong:text-destructive"
