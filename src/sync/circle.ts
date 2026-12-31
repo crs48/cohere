@@ -27,13 +27,13 @@ const NOBODY: Around = { following: null, followers: null }
 export class Circle {
   size: CircleSize = { ready: false, following: 0, followers: 0 }
   readonly #around = new Map<string, Around>()
-  readonly #watchers = new Set<() => void>()
+  readonly #watchers = new Set<(reset: boolean) => void>()
 
   around(questionId: string): Around {
     return this.#around.get(questionId) ?? NOBODY
   }
 
-  readonly watch = (callback: () => void): (() => void) => {
+  readonly watch = (callback: (reset: boolean) => void): (() => void) => {
     this.#watchers.add(callback)
     return () => {
       this.#watchers.delete(callback)
@@ -53,7 +53,7 @@ export class Circle {
     const { size } = this
     if (size.ready !== ready || size.following !== following || size.followers !== followers)
       this.size = { ready, following, followers }
-    for (const callback of this.#watchers) callback()
+    for (const callback of this.#watchers) callback(reset)
   }
 }
 

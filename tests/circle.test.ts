@@ -216,6 +216,29 @@ describe("what the people around you say", () => {
     stop()
   })
 
+  test("a change in who you follow replaces the names even when the counts and answers stay the same", async () => {
+    const me = await browser()
+    const ann = await somebody({ [one]: 1 })
+    const ben = await somebody({ [one]: 1 })
+    await follow(me.account, ann)
+    await me.engine.flush()
+    me.engine.answer(one, 1)
+    await me.engine.flush()
+    await me.circle.open()
+    const { list, watch } = createCircleAnswers(me.engine, one)
+    const stop = watch()
+    await until(() => list.get().people[0]?.did === ann.did, "Ann is here")
+
+    await server.sql`delete from follows where follower = ${me.account.id}::bigint and subject = ${ann.did}`
+    await follow(me.account, ben)
+    // An answer on another question is enough to make the browser ask about the circle again.
+    await ben.say({ [two]: 1 })
+    await hear(me)
+    await until(() => list.get().people[0]?.did === ben.did, "Ben is here in place of Ann")
+    assert.equal(list.get().people.length, 1)
+    stop()
+  })
+
   test("comes in one piece after somebody has come or gone", async () => {
     const ann = await browser()
     const [friend, fan] = [await somebody({ [one]: 1 }), await somebody({ [one]: 1, [two]: 1 })]

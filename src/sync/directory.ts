@@ -1,6 +1,7 @@
 import type { CircleAnswers, Group, Order, PeopleResponse } from "../../shared/people.ts"
 import type { Person } from "../../shared/protocol.ts"
 import { Signal } from "../lib/signal.ts"
+import type { Around } from "./circle.ts"
 import type { Engine } from "./engine.ts"
 
 interface List<T> {
@@ -20,19 +21,20 @@ export function createCircleAnswers(engine: Engine, id: string) {
   const answers = createList((offset) => engine.read<CircleAnswers>(`${path}?offset=${offset}`, { dependsOnYou: true }))
   const { circle, stats } = engine.store
 
-  // Two people can swap sides without changing either count. Check for that at the pace of the circle refresh.
+  // Two people can swap sides or one can replace another in your network without changing either count.
   function watch() {
-    let around = circle.around(id)
-    let revision = stats.get(id)?.[5]
-    if (around.following || around.followers) void answers.load()
-    return circle.watch(() => {
+    let around: Around | undefined
+    let revision: number | undefined
+    const refresh = (reset: boolean) => {
       const next = circle.around(id)
       const latest = stats.get(id)?.[5]
-      if (next === around && latest === revision) return
+      if (!reset && next === around && latest === revision) return
       around = next
       revision = latest
       if (around.following || around.followers) void answers.load()
-    })
+    }
+    refresh(true)
+    return circle.watch(refresh)
   }
 
   return { ...answers, watch }
