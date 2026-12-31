@@ -1,0 +1,335 @@
+{
+  "ayurveda-1": {
+    "about": "Say your lunch break starts and you could take or leave a sandwich. A regular mealtime gives the clock a vote even on days when your appetite has other plans.",
+    "origin": "Dietitians Evelyn Tribole and Elyse Resch gave a name to a different approach in the 1990s.[2] Intuitive eating puts hunger and the feeling of having had enough at the center of the decision.[2]",
+    "agree": "If I get busy, I can miss the first signs of hunger. A regular break means I can sit down to eat before I’m too hungry to think about what I want.",
+    "disagree": "On a day I’ve been out walking I may be hungry long before lunch. On a quiet morning I might still feel full. My appetite can allow for both.",
+    "facts": "A 2026 review found weak evidence that a familiar mealtime can itself make people hungry.[1] It’s hard to tell how much the clock matters when the usual lunch hour also comes after a long stretch without food.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Time as a cue for human hunger",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42700744/",
+        "from": "Richard J. Stevenson and colleagues",
+        "date": "2026-09-06"
+      },
+      {
+        "kind": "wiki",
+        "title": "Intuitive eating",
+        "url": "https://en.wikipedia.org/wiki/Intuitive_eating",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Meal Timing and Anthropometric and Metabolic Outcomes: A Systematic Review and Meta-Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39485353/",
+        "from": "JAMA Network Open",
+        "date": "2024-11-04"
+      }
+    ]
+  },
+  "ayurveda-2": {
+    "about": "A person curious about Ayurveda could start by making time for sleep and movement, or by trying a preparation made from plants or minerals.[1]",
+    "origin": "In India’s Ayurvedic tradition, the daily round of waking, washing, working and sleeping has a name, dinacharya.[3] Medicines are another part of the same tradition.[1]",
+    "agree": "I can try going to bed at a steady hour for free. If I feel better in the morning, I’ve learned something useful without having to work out what’s in a bottle.",
+    "disagree": "Changing the whole shape of my day is a big commitment. I’d sooner look into the safety and evidence for a particular product that interests me.",
+    "facts": "A 2008 study tested 193 Ayurvedic medicines bought online, made in India or the US.[2] About a fifth contained lead, mercury or arsenic.[2] That sample can’t tell you what’s in a particular bottle today. Good trials supporting Ayurvedic treatments are scarce.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Ayurvedic Medicine: In Depth",
+        "url": "https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth",
+        "from": "NCCIH",
+        "date": "2019-01"
+      },
+      {
+        "kind": "study",
+        "title": "Lead, mercury, and arsenic in US- and Indian-manufactured Ayurvedic medicines sold via the Internet",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18728265/",
+        "from": "JAMA",
+        "date": "2008-08-27"
+      },
+      {
+        "kind": "wiki",
+        "title": "Ayurveda",
+        "url": "https://en.wikipedia.org/wiki/Ayurveda",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "Introduction to Ayurveda: The Science of Life",
+        "url": "https://www.youtube.com/watch?v=V9ll-bsBRd8",
+        "from": "Stanford Health Care",
+        "date": "2021-06-18"
+      }
+    ]
+  },
+  "ayurveda-3": {
+    "about": "A person who often feels hot and gets hungry quickly might look for a single pattern in those traits. A dosha is a category in a traditional way of describing such patterns.[1]",
+    "origin": "In Ayurveda, a system of medicine from India, vata is linked to movement, pitta to digestion and kapha to growth.[3] A person’s particular mix is thought to set the balance that suits them.[1]",
+    "agree": "A name for a pattern helps me notice it. I can ask when I tend to feel out of sorts and what else is going on in my life at the time.",
+    "disagree": "Once I have a type in mind I’ll remember every time it fits. I’d learn more from keeping track of how I feel without deciding what goes together in advance.",
+    "facts": "In a 2013 study, Ayurvedic doctors independently assessed the same healthy people.[2] Their agreement on body type ranged from fair to moderate.[2] Medicine has no sound scientific basis for diagnosing disease by dosha.[1]",
+    "links": [
+      {
+        "kind": "wiki",
+        "title": "Dosha",
+        "url": "https://en.wikipedia.org/wiki/Dosha",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Interrater reliability of diagnostic methods in traditional Indian ayurvedic medicine",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24191170/",
+        "from": "Vrinda Kurande and colleagues",
+        "date": "2013-09-26"
+      },
+      {
+        "kind": "read",
+        "title": "Vegetarian Diets, Ayurveda, and the Case for an Integrative Nutrition Science",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8471560/",
+        "from": "Archana Purushotham and Alex Hankey",
+        "date": "2021-08-24"
+      },
+      {
+        "kind": "video",
+        "title": "Introduction to Ayurveda: The Science of Life",
+        "url": "https://www.youtube.com/watch?v=V9ll-bsBRd8",
+        "from": "Stanford Health Care",
+        "date": "2021-06-18"
+      }
+    ]
+  },
+  "ayurveda-4": {
+    "about": "An Ayurvedic practitioner might take your build, temperament and tastes into account when choosing a diet.[1] What happens when you’d love a meal that falls outside it?",
+    "origin": "In the Indian practice of Ayurveda, each person is thought to have a natural balance of doshas, or bodily forces.[2] A 2009 study describes clinics turning that idea into individual menus.[1]",
+    "agree": "I know how often I want something that leaves me feeling sluggish. A plan chosen with my habits in mind gives me a reason to try a different meal.",
+    "disagree": "My tastes already go into working out my type. I’d need a good reason to let that label overrule what sounds good to me for dinner.",
+    "facts": "A 2009 study looked back at 200 adults who finished a diet matched to their Ayurvedic type.[1] Weight changes differed by type, but the study had no group eating an unmatched diet for comparison.[1] It can’t tell us whether matching helped.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Diets based on Ayurvedic constitution--potential for weight management",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19161047/",
+        "from": "Shikha Sharma and colleagues",
+        "date": "2009-01"
+      },
+      {
+        "kind": "wiki",
+        "title": "Dosha",
+        "url": "https://en.wikipedia.org/wiki/Dosha",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "Healthy diet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+        "from": "World Health Organization",
+        "date": "2026-01-26"
+      },
+      {
+        "kind": "video",
+        "title": "Introduction to Ayurveda: The Science of Life",
+        "url": "https://www.youtube.com/watch?v=V9ll-bsBRd8",
+        "from": "Stanford Health Care",
+        "date": "2021-06-18"
+      }
+    ]
+  },
+  "ayurveda-5": {
+    "about": "A shop can offer tomatoes in January and July. Eating with the seasons might mean waiting for the local harvest or choosing different dishes as the weather changes.",
+    "origin": "In India, the Ayurvedic custom called ritucharya sets out food and daily habits for six seasons.[1] A 2011 account favors sour tastes in winter and advises against them in summer.[1]",
+    "agree": "Waiting for the first ripe tomato makes it a little holiday. By the time I’m tired of one crop, there’s something else to look forward to.",
+    "disagree": "I want the freedom to cook a favorite dish on a gray day. Frozen produce can put a wider range of foods within reach when little grows near me.",
+    "facts": "A 2016 review found seasonal shifts in what adults ate, including fruit and vegetables.[2] That tells us little about which menu is healthier. In 2026 the World Health Organization counted frozen and canned produce among good choices if there’s no added sugar or excess salt.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Ritucharya: Answer to the lifestyle disorders",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3361919/",
+        "from": "Jayesh Thakkar and colleagues",
+        "date": "2011-10"
+      },
+      {
+        "kind": "study",
+        "title": "Seasonality of food groups and total energy intake: a systematic review and meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26757837/",
+        "from": "European Journal of Clinical Nutrition",
+        "date": "2016-01-13"
+      },
+      {
+        "kind": "read",
+        "title": "Healthy diet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+        "from": "World Health Organization",
+        "date": "2026-01-26"
+      },
+      {
+        "kind": "wiki",
+        "title": "Seasonal food",
+        "url": "https://en.wikipedia.org/wiki/Seasonal_food",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "ayurveda-6": {
+    "about": "Picture packing the same soup and bread each day. You could see whether your afternoon energy stays much the same or varies even when lunch doesn’t.",
+    "origin": "In 2000, researchers reported an experiment in which people ate the same midday meal for five days and a changing menu another week.[1]",
+    "agree": "With lunch settled I could pay attention to other things. If I’m sleepy after that soup on some days and wide awake on others, I’d look at how I slept.",
+    "disagree": "By the end I’d be eating a different amount just out of boredom. I’d rather keep notes on the lunches I actually look forward to.",
+    "facts": "In the repeated lunch experiment, people ate less and liked the meal less as the week went on.[1] The potatoes held their appeal better than the green beans.[1] A later study with French and American participants found more appetite for variety at lunch than at breakfast.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The effects of variety and monotony on food acceptance and intake at a midday meal",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10978486/",
+        "from": "Physiology & Behavior",
+        "date": "2000-07"
+      },
+      {
+        "kind": "study",
+        "title": "Why do people eat the same breakfast every day? Goals and circadian rhythms of variety seeking in meals",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34597744/",
+        "from": "Appetite",
+        "date": "2021-09-28"
+      },
+      {
+        "kind": "wiki",
+        "title": "Lunch",
+        "url": "https://en.wikipedia.org/wiki/Lunch",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "ayurveda-7": {
+    "about": "If lunch takes the place of a hearty dinner, the evening meal might be as light as soup and toast. The day’s food could add up to the same amount.",
+    "origin": "In England the main meal moved later in the day in the late 1600s and the 1700s.[2] Lunch filled the growing gap between breakfast and dinner.[2]",
+    "agree": "A proper break for a good meal would give me something to run on all afternoon. I’d love to have the cooking and washing up behind me by evening.",
+    "disagree": "I’m often in a hurry at noon. The meal worth taking time over is the one I can share with everyone when we’re all back home.",
+    "facts": "A 2024 review of trials in adults found a small average weight advantage to eating more of the day’s calories earlier.[1] The studies had weaknesses, and the health significance was unclear.[1] That leaves open whether lunch is the best time for a big meal.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Meal Timing and Anthropometric and Metabolic Outcomes: A Systematic Review and Meta-Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39485353/",
+        "from": "JAMA Network Open",
+        "date": "2024-11-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Lunch",
+        "url": "https://en.wikipedia.org/wiki/Lunch",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "study",
+        "title": "Why do people eat the same breakfast every day? Goals and circadian rhythms of variety seeking in meals",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34597744/",
+        "from": "Appetite",
+        "date": "2021-09-28"
+      }
+    ]
+  },
+  "ayurveda-8": {
+    "about": "Where winter brings short days, slowing down could mean dropping an evening activity, leaving a weekend morning free or going to bed earlier.",
+    "origin": "An Indian Ayurvedic guide to seasonal living published in 2011 describes winter habits that include seeking out sunlight and keeping warm.[3] Fitting a routine to the season can take different forms.",
+    "agree": "After a dark trip home the children and I could use an evening without a second trip out. A quiet meal together would give us all a chance to catch up.",
+    "disagree": "The season when it’s hardest to go outside is when a regular game or a visit to friends matters most. Left to ourselves we might barely leave the house.",
+    "facts": "In a UK study published online in 2013, adults spent longer in bed in winter but didn’t sleep significantly longer.[1] A 2022 review found little research on how children’s sleep varies by season.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Seasonal variation in physical activity, sedentary behaviour and sleep in a sample of UK adults",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23992280/",
+        "from": "Annals of Human Biology",
+        "date": "2013-09-02"
+      },
+      {
+        "kind": "study",
+        "title": "Seasonal Shifts in Children’s Sedentary Behaviors, Physical Activity, and Sleep: A Systematic Review and meta-Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35934493/",
+        "from": "Pediatric Clinics of North America",
+        "date": "2022-08"
+      },
+      {
+        "kind": "read",
+        "title": "Ritucharya: Answer to the lifestyle disorders",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3361919/",
+        "from": "Jayesh Thakkar and colleagues",
+        "date": "2011-10"
+      }
+    ]
+  },
+  "ayurveda-9": {
+    "about": "Think of the difference between a list on the fridge and a conversation about when you eat, what you enjoy, how you sleep and how much you move.",
+    "origin": "Ayurveda grew out of ancient writings in India.[1] Its seasonal guides give both foods to leave out and dishes to put on the table, alongside advice on daily life.[2]",
+    "agree": "A warning about a food doesn’t tell me how to make a satisfying meal. The pleasure of cooking for the weather and the people around me is a big part of the appeal.",
+    "disagree": "A short list is something I can remember at the store. I can use a small part of a tradition that interests me without taking on a whole way of life.",
+    "facts": "A 2011 account of Ayurveda lists rice and lentils among summer foods and also describes how to spend a hot day.[2] Those are traditional rules. The World Health Organization’s 2026 guide stresses eating a range of foods within each food group as well as across groups.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Ayurvedic Medicine: In Depth",
+        "url": "https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth",
+        "from": "NCCIH",
+        "date": "2019-01"
+      },
+      {
+        "kind": "read",
+        "title": "Ritucharya: Answer to the lifestyle disorders",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3361919/",
+        "from": "Jayesh Thakkar and colleagues",
+        "date": "2011-10"
+      },
+      {
+        "kind": "read",
+        "title": "Healthy diet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+        "from": "World Health Organization",
+        "date": "2026-01-26"
+      },
+      {
+        "kind": "wiki",
+        "title": "Ayurveda",
+        "url": "https://en.wikipedia.org/wiki/Ayurveda",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "ayurveda-10": {
+    "about": "Suppose a practitioner suggests a grain you’ve never cooked. Would you want to learn a new dish or work out how to use the grain already in your cupboard?",
+    "origin": "An essay published in 2021 looked at vegetarian diets through Ayurveda’s ideas about food and the body.[3] Its authors drew on studies of people eating quite different diets in the United Kingdom and Taiwan.[3]",
+    "agree": "When I can make the meal I learned at home, I know how much it costs and who will eat it. I’m more likely to keep cooking it after the visit.",
+    "disagree": "I know my family’s recipes well enough to adapt them myself. I’d like the practitioner to show me something I wouldn’t have thought of trying.",
+    "facts": "Health Canada’s 2026 food guide encourages people to keep cultural traditions in their cooking.[1] The World Health Organization also allows for local foods and customs in its 2026 guidance.[2] Neither principle tells us whether a particular Ayurvedic food rule works.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Cultures, food traditions and healthy eating",
+        "url": "https://www.canada.ca/en/health-canada/services/food-guide/explore/healthy-eating-recommendations/enjoy-your-food/cultures-traditions.html?wbdisable=true",
+        "from": "Health Canada",
+        "date": "2026-03-25"
+      },
+      {
+        "kind": "read",
+        "title": "Healthy diet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+        "from": "World Health Organization",
+        "date": "2026-01-26"
+      },
+      {
+        "kind": "read",
+        "title": "Vegetarian Diets, Ayurveda, and the Case for an Integrative Nutrition Science",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8471560/",
+        "from": "Archana Purushotham and Alex Hankey",
+        "date": "2021-08-24"
+      },
+      {
+        "kind": "wiki",
+        "title": "Ayurveda",
+        "url": "https://en.wikipedia.org/wiki/Ayurveda",
+        "from": "Wikipedia"
+      }
+    ]
+  }
+}

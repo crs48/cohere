@@ -1,0 +1,296 @@
+{
+  "meditation-1": {
+    "about": "A big breath moves plenty of air. An easy breath takes little effort. Think of a singer filling up for a long note and someone dozing in a chair.",
+    "origin": "In 2010 researchers compared the relief that comes with a sigh that happens on its own with what happens when someone asks you to sigh.[3]",
+    "agree": "I can feel my shoulders join in when I’m trying for a really big breath. When I’m at ease I barely notice the air moving.",
+    "disagree": "For me the first sign of letting go is a breath that fills out all the way. I’d be hard pressed to say where depth ends and ease begins.",
+    "facts": "A 1988 study found that focusing on breathing made breaths larger and longer.[1] The UK’s NHS describes a calming exercise that lets comfort set the limit on depth.[2] Measuring the size of a breath alone leaves out how it feels.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Effects of focusing attention on breathing with and without apparatus on the face",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/3363231/",
+        "from": "P J Western",
+        "date": "1988"
+      },
+      {
+        "kind": "read",
+        "title": "Breathing exercises for stress",
+        "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/",
+        "from": "NHS"
+      },
+      {
+        "kind": "study",
+        "title": "Take a deep breath: the relief effect of spontaneous and instructed sighs",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20417649/",
+        "from": "Elke Vlemincx",
+        "date": "2010"
+      }
+    ]
+  },
+  "meditation-2": {
+    "about": "The instruction is to notice what your breath is already doing. As soon as you look for the next breath, you may find yourself helping it along.",
+    "origin": "In 1988 researchers tried to work out why measuring a person’s breathing with equipment on the face could change the breathing itself.[1]",
+    "agree": "The moment someone mentions breathing I start wondering if I’m doing it right. Even trying to let go becomes a way of taking charge.",
+    "disagree": "After a few breaths the novelty wears off. Following the air gives me something plain to notice and I soon forget to manage it.",
+    "facts": "When people turned their attention to breathing, they took longer both to breathe in and to breathe out.[1] The amount of air per breath rose too.[1] The experiment tells us about a change in rhythm, not whether paying attention felt difficult.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Effects of focusing attention on breathing with and without apparatus on the face",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/3363231/",
+        "from": "P J Western",
+        "date": "1988"
+      },
+      {
+        "kind": "read",
+        "title": "The Art of Mindful Living",
+        "url": "https://plumvillage.org/mindfulness/mindfulness-practice",
+        "from": "Plum Village"
+      },
+      {
+        "kind": "read",
+        "title": "Meditation and Mindfulness: Effectiveness and Safety",
+        "url": "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety",
+        "from": "NCCIH"
+      }
+    ]
+  },
+  "meditation-3": {
+    "about": "Walking meditation can mean bringing your attention back to the soles of your feet each time they meet the ground.[2] Sitting gives you a different set of sensations to follow.",
+    "origin": "In a talk shared by Plum Village in 2020, Buddhist teacher Thich Nhat Hanh describes meditation on foot.[3]",
+    "agree": "Every step is another invitation to come back when my mind wanders. Sitting still, I can lose myself in a thought for ages.",
+    "disagree": "On foot I have to mind the path and the people coming toward me. On a cushion there’s less competing for my attention.",
+    "facts": "In a 2023 trial, 161 people finished 2 weeks of either moving or seated meditation.[1] Changes in well-being were similar across groups.[1] People assigned to movement were more likely to drop out, though that doesn’t tell us why.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Effects of Mindfulness Meditation Duration and Type on Well-being: an Online Dose-Ranging Randomized Controlled Trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37304656/",
+        "from": "Guy W Fincham",
+        "date": "2023"
+      },
+      {
+        "kind": "read",
+        "title": "The Art of Mindful Living",
+        "url": "https://plumvillage.org/mindfulness/mindfulness-practice",
+        "from": "Plum Village"
+      },
+      {
+        "kind": "video",
+        "title": "On Walking Meditation | Thich Nhat Hanh",
+        "url": "https://www.youtube.com/watch?v=90Pzn6NK4VQ",
+        "from": "Plum Village App",
+        "date": "2020-01-16"
+      }
+    ]
+  },
+  "meditation-4": {
+    "about": "You set out to sit quietly. Soon you’re checking your chin, shifting a knee and wondering whether the small of your back should curve a little more.",
+    "origin": "The Yoga Sutras describe a posture that feels both steady and comfortable.[2] A 2020 Plum Village guide takes up the practical question of how to sit that way.[1]",
+    "agree": "I keep expecting that the next adjustment will let me settle. By the time the bell rings I’ve barely noticed anything except my spine.",
+    "disagree": "Feeling for balance is part of the practice for me. Once I’ve found a way to sit without strain I’m happy to leave well enough alone.",
+    "facts": "The Plum Village guide suggests a chair or kneeling with support if crossing the legs is difficult.[1] It pairs an upright back with relaxed shoulders.[1] Those are options from one teaching tradition, leaving room for different bodies.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "How To / Enjoy Sitting Meditation",
+        "url": "https://plumvillage.org/articles/enjoy-sitting-meditation",
+        "from": "Plum Village",
+        "date": "2020-11-15"
+      },
+      {
+        "kind": "wiki",
+        "title": "Asana",
+        "url": "https://en.wikipedia.org/wiki/Asana",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "read",
+        "title": "The Art of Mindful Living",
+        "url": "https://plumvillage.org/mindfulness/mindfulness-practice",
+        "from": "Plum Village"
+      }
+    ]
+  },
+  "meditation-5": {
+    "about": "A recording lets you replay a demonstration. A teacher in the room can see how much effort you’re putting in and respond if something feels wrong.",
+    "origin": "A 2022 review compared the way yoga texts and researchers described breathing exercises, including one known as bellows breath.[2]",
+    "agree": "I might mistake strain for a sign I’m learning. For something intense I want a qualified person who can spot trouble and answer me on the spot.",
+    "disagree": "I like being able to watch a demonstration several times before trying anything. I can pause for as long as I need without trying to keep up.",
+    "facts": "The US National Center for Complementary and Integrative Health advises beginners to avoid forceful breathing and recommends qualified instruction.[1] The review found differences even in instructions for how deeply to breathe in the same exercise.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Yoga: Effectiveness and Safety",
+        "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety",
+        "from": "NCCIH"
+      },
+      {
+        "kind": "study",
+        "title": "A Comparison of Practice Guidelines for Yoga Breathing from the Traditional Texts and PubMed-Indexed Research",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36669770/",
+        "from": "Dipak Chetry",
+        "date": "2022"
+      },
+      {
+        "kind": "study",
+        "title": "Brief structured respiration practices enhance mood and reduce physiological arousal",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36630953/",
+        "from": "Melis Yilmaz Balban",
+        "date": "2023"
+      }
+    ]
+  },
+  "meditation-6": {
+    "about": "In some Kriya Yoga traditions, learning a particular way of breathing is part of entering a relationship with a spiritual teacher.[3] The promise concerns what you can pass on afterward.",
+    "origin": "Paramahansa Yogananda wrote about Kriya Yoga in his autobiography while leaving out the details of how to perform the techniques.[3]",
+    "agree": "I can agree to learn something for my own practice and let a teacher handle instruction. I’d respect a tradition that asks me to know my limits.",
+    "disagree": "I want to be able to compare notes or ask an outside teacher about a worrying experience. A promise of secrecy could get in the way.",
+    "facts": "The Kriya Yoga Institute says it asks students to keep the technique private to preserve the teaching.[1] A different organization, Self-Realization Fellowship, describes about 8 months of preparation before students can apply for initiation.[2] Those are the groups’ own accounts.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "About Kriya Yoga Initiation",
+        "url": "https://www.kriya.org/page/initiation/en",
+        "from": "Kriya Yoga Institute"
+      },
+      {
+        "kind": "read",
+        "title": "Kriya Yoga Lessons",
+        "url": "https://yogananda.org/kriya-yoga-lessons",
+        "from": "Self-Realization Fellowship"
+      },
+      {
+        "kind": "wiki",
+        "title": "Kriya Yoga school",
+        "url": "https://en.wikipedia.org/wiki/Kriya_Yoga_school",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "meditation-7": {
+    "about": "In a chant you can return to the sound of other voices whenever your mind drifts. Alone in a long meditation, you choose how to find your way back.",
+    "origin": "A 2021 experiment moved a shared ritual online to ask what a short chant might offer people taking part together or alone.[1]",
+    "agree": "Joining in a sound that carries on when I pause for breath gives me a feeling of belonging. A few minutes of that can stay with me all day.",
+    "disagree": "It takes me a while to settle, and that’s part of why I value a long sit. With other voices around I’m busy trying to match them.",
+    "facts": "The experiment involved 117 people and a 10-minute session.[1] People chanting together online felt closer to their group than people doing the comparison task together.[1] The researchers didn’t compare chanting with an hour of solo meditation.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Assessing Vocal Chanting as an Online Psychosocial Intervention",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.647632/full",
+        "from": "Frontiers in Psychology",
+        "date": "2021"
+      },
+      {
+        "kind": "study",
+        "title": "Cardiac and respiratory patterns synchronize between persons during choir singing",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21957466/",
+        "from": "Viktor Müller",
+        "date": "2011"
+      },
+      {
+        "kind": "study",
+        "title": "Effects of Mindfulness Meditation Duration and Type on Well-being: an Online Dose-Ranging Randomized Controlled Trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37304656/",
+        "from": "Guy W Fincham",
+        "date": "2023"
+      }
+    ]
+  },
+  "meditation-8": {
+    "about": "A student may be sticking faithfully to a schedule and finding everyday life harder. Part of teaching could be noticing when persistence is costing too much.",
+    "origin": "In 2017 researchers interviewed people about difficulties linked to Buddhist meditation, including experiences that got in the way of ordinary activities.[3]",
+    "agree": "A student who trusts the teacher may keep going through distress. Hearing that a break is allowed can make it easier to speak up and seek help.",
+    "disagree": "I value a teacher who knows when to involve someone with clinical training. Guessing that a shorter session will solve a problem can go beyond what a teacher knows.",
+    "facts": "A 2020 review of 83 studies estimated that about 8% of people experienced unwanted effects of meditation.[1][2] That figure doesn’t tell us what length of practice suits a particular person or when a break will help.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Adverse events in meditation practices and meditation-based therapies: a systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32820538/",
+        "from": "M Farias",
+        "date": "2020"
+      },
+      {
+        "kind": "read",
+        "title": "Meditation and Mindfulness: Effectiveness and Safety",
+        "url": "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety",
+        "from": "NCCIH"
+      },
+      {
+        "kind": "study",
+        "title": "The varieties of contemplative experience: A mixed-methods study of meditation-related challenges in Western Buddhists",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0176239",
+        "from": "PLOS ONE",
+        "date": "2017-05-24"
+      },
+      {
+        "kind": "post",
+        "title": "Dave Vago on teachers helping meditators through difficult experiences",
+        "url": "https://bsky.app/profile/contemplativeneuro.bsky.social/post/3lnove6daac2w",
+        "from": "Dave Vago on Bluesky",
+        "date": "2025-04-26"
+      }
+    ]
+  },
+  "meditation-9": {
+    "about": "A meditation app can count how many days in a row you’ve used it. Sitting quietly without opening the app may mean losing the record despite keeping the habit.",
+    "origin": "A 2023 paper on tracking habits asked what happens when a record of consecutive days becomes a goal in itself.[1]",
+    "agree": "I catch myself starting a session just before midnight to save a number. It’s hard to let go of judging myself when the app is keeping score.",
+    "disagree": "Some days it’s the little number that gets me to sit down. Once I’m there I can forget about it and give the practice my attention.",
+    "facts": "Across 7 studies, people were more likely to repeat an activity when shown an unbroken streak than a broken one.[1] Headspace says it counts some sessions toward a streak and leaves others out, including sleep music.[2] Neither measure captures the quality of attention.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "On or Off Track: How (Broken) Streaks Affect Consumer Decisions.",
+        "url": "https://www.colorado.edu/business/faculty-research/2023/04/19/or-track-how-broken-streaks-affect-consumer-decisions",
+        "from": "University of Colorado Boulder",
+        "date": "2023-04"
+      },
+      {
+        "kind": "read",
+        "title": "How does the run streak feature work?",
+        "url": "https://help.headspace.com/hc/en-us/articles/215730567-How-does-the-run-streak-feature-work",
+        "from": "Headspace"
+      },
+      {
+        "kind": "study",
+        "title": "Real-World Meditation App Engagement: Longitudinal Study of the Medito Meditation App",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42258809/",
+        "from": "Julia Adams",
+        "date": "2026"
+      }
+    ]
+  },
+  "meditation-10": {
+    "about": "Losing interest in a promotion might feel like a welcome change of priorities. Losing interest in seeing friends or playing music might feel very different.",
+    "origin": "A 2017 study of Western Buddhists looked beyond moments of meditation to ask how difficult experiences affected motivation, relationships and daily life.[1]",
+    "agree": "I want a practice that helps me show up for people. If I stop caring about our time together, I’d take that change seriously.",
+    "disagree": "Some things I used to chase mattered mainly because other people valued them. I might welcome a quieter life even if old ambitions fall away.",
+    "facts": "People in the study described losing pleasure in activities they once enjoyed and struggling to pursue goals.[1] The researchers sought accounts of challenging experiences.[1] Those interviews can’t tell us how common such changes are among everyone who meditates.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "The varieties of contemplative experience: A mixed-methods study of meditation-related challenges in Western Buddhists",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0176239",
+        "from": "PLOS ONE",
+        "date": "2017-05-24"
+      },
+      {
+        "kind": "study",
+        "title": "Adverse events in meditation practices and meditation-based therapies: a systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32820538/",
+        "from": "M Farias",
+        "date": "2020"
+      },
+      {
+        "kind": "read",
+        "title": "Meditation and Mindfulness: Effectiveness and Safety",
+        "url": "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety",
+        "from": "NCCIH"
+      }
+    ]
+  }
+}

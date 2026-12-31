@@ -688,6 +688,225 @@
             "body": "Bike riders should have to pass a road test, just as drivers do."
           }
         ]
+      },
+      {
+        "id": "water-treatment",
+        "name": "Treating drinking water",
+        "description": "Fluoride, chlorine and who decides what a town adds to tap water",
+        "questions": [
+          {
+            "id": "water-treatment-1",
+            "body": "Towns should be allowed to add fluoride to drinking water to prevent cavities."
+          },
+          {
+            "id": "water-treatment-2",
+            "body": "I’d vote to add fluoride to my own town’s water."
+          },
+          {
+            "id": "water-treatment-3",
+            "body": "Towns should need a public vote before adding fluoride to drinking water."
+          },
+          {
+            "id": "water-treatment-4",
+            "body": "I’d spend public money on dental care for children before spending it on water fluoridation."
+          },
+          {
+            "id": "water-treatment-5",
+            "body": "Towns that add fluoride should provide free refill stations with water that has no added fluoride."
+          },
+          {
+            "id": "water-treatment-6",
+            "body": "I’d oppose adding anything to tap water for a health benefit unrelated to water safety."
+          },
+          {
+            "id": "water-treatment-7",
+            "body": "Towns should be allowed to use chlorine to kill germs in drinking water."
+          },
+          {
+            "id": "water-treatment-8",
+            "body": "Water engineers should have the final say on how a town disinfects its water."
+          },
+          {
+            "id": "water-treatment-9",
+            "body": "I’d pay a higher water bill for water that was just as safe but tasted less of chlorine."
+          },
+          {
+            "id": "water-treatment-10",
+            "body": "A town should publish a list of everything it adds to the water and why."
+          }
+        ]
+      },
+      {
+        "id": "water-limits",
+        "name": "Traces in water",
+        "description": "Limits and tests for pesticides, PFAS, microplastics and other pollutants",
+        "questions": [
+          {
+            "id": "water-limits-1",
+            "body": "Finding a trace of a pesticide in tap water should trigger a public notice even below the legal limit."
+          },
+          {
+            "id": "water-limits-2",
+            "body": "There should be a legal limit on the total amount of PFAS, or “forever chemicals,” in drinking water."
+          },
+          {
+            "id": "water-limits-3",
+            "body": "Water utilities should test for microplastics even where there’s no legal limit for them."
+          },
+          {
+            "id": "water-limits-4",
+            "body": "I’d pay more each month to have my town test for traces of prescription drugs in the water."
+          },
+          {
+            "id": "water-limits-5",
+            "body": "Water reports should list the chemicals formed when disinfectants react with what’s already in the water."
+          },
+          {
+            "id": "water-limits-6",
+            "body": "Water suppliers should have to remove every trace of pesticide their tests can detect."
+          },
+          {
+            "id": "water-limits-7",
+            "body": "Small towns should get more time to meet new drinking water standards."
+          },
+          {
+            "id": "water-limits-8",
+            "body": "I’d accept a higher water bill to keep farm runoff out of rivers even if the tap water already met every standard."
+          }
+        ]
+      },
+      {
+        "id": "drinking-water",
+        "name": "What we drink",
+        "description": "Spring water, minerals, filters, taste and trust in what comes out of the tap",
+        "questions": [
+          {
+            "id": "drinking-water-1",
+            "body": "If both passed the same safety tests, I’d go out of my way to get spring water instead of tap water."
+          },
+          {
+            "id": "drinking-water-2",
+            "body": "I’d rather drink water with some minerals in it than water stripped of all of them."
+          },
+          {
+            "id": "drinking-water-3",
+            "body": "Tap water should come with a nutrition label showing the minerals in it."
+          },
+          {
+            "id": "drinking-water-4",
+            "body": "I trust a water test more when the lab has no filters to sell me."
+          },
+          {
+            "id": "drinking-water-5",
+            "body": "I’d filter my tap water at home even if I trusted my town’s test results."
+          },
+          {
+            "id": "drinking-water-6",
+            "body": "I’d feel comfortable drinking treated wastewater that met the same standards as other tap water."
+          },
+          {
+            "id": "drinking-water-7",
+            "body": "I’d miss the taste of my hometown’s water if every tap in the world tasted the same."
+          },
+          {
+            "id": "drinking-water-8",
+            "body": "I drink more water when I like the glass I’m drinking from."
+          },
+          {
+            "id": "drinking-water-9",
+            "body": "I believe a blessing can change the water itself."
+          },
+          {
+            "id": "drinking-water-10",
+            "body": "I’d expect to find traces of at least one prescription drug in my tap water."
+          }
+        ]
+      },
+      {
+        "id": "water-access",
+        "name": "Water at home",
+        "description": "Lead pipes, well tests, water bills and who pays for safe drinking water",
+        "questions": [
+          {
+            "id": "water-access-1",
+            "body": "Landlords should have to show new tenants a recent water test from the kitchen tap."
+          },
+          {
+            "id": "water-access-2",
+            "body": "Schools should post the latest lead test result beside each drinking fountain."
+          },
+          {
+            "id": "water-access-3",
+            "body": "The public should pay to replace lead pipes even on private land."
+          },
+          {
+            "id": "water-access-4",
+            "body": "People who get their water from a private well should get a free water test every year."
+          },
+          {
+            "id": "water-access-5",
+            "body": "A change in how tap water tastes is reason enough for a town to investigate."
+          },
+          {
+            "id": "water-access-6",
+            "body": "If tap water is unsafe, the water company should deliver drinking water to people’s homes."
+          },
+          {
+            "id": "water-access-7",
+            "body": "A household’s first few gallons of water each day should be free."
+          },
+          {
+            "id": "water-access-8",
+            "body": "A water company should be allowed to cut off service over an unpaid bill."
+          },
+          {
+            "id": "water-access-9",
+            "body": "Bottled water companies should name the exact source of the water on the label."
+          }
+        ]
+      },
+      {
+        "id": "watersheds",
+        "name": "Springs and rivers",
+        "description": "Where our water comes from, who speaks for rivers and how we reuse water",
+        "questions": [
+          {
+            "id": "watersheds-1",
+            "body": "I could point on a map to where my drinking water comes from."
+          },
+          {
+            "id": "watersheds-2",
+            "body": "I’d like to walk the route my water takes from its source to my home."
+          },
+          {
+            "id": "watersheds-3",
+            "body": "People downstream should get a vote on whether a new mine can open upstream."
+          },
+          {
+            "id": "watersheds-4",
+            "body": "A town should be able to stop companies from bottling water from its springs."
+          },
+          {
+            "id": "watersheds-5",
+            "body": "A community that holds a spring sacred should have the power to stop it being tapped."
+          },
+          {
+            "id": "watersheds-6",
+            "body": "A river should have someone in court whose only job is to speak for the river."
+          },
+          {
+            "id": "watersheds-7",
+            "body": "A city should be allowed to buy land far outside its borders to protect its water supply."
+          },
+          {
+            "id": "watersheds-8",
+            "body": "I’d give up street parking to make room for gardens that soak up rain."
+          },
+          {
+            "id": "watersheds-9",
+            "body": "New homes should have separate pipes so shower water can be reused to flush toilets."
+          }
+        ]
       }
     ]
   },
@@ -2495,6 +2714,272 @@
           {
             "id": "life-skills-8",
             "body": "Everyone should work a job serving customers at least once."
+          }
+        ]
+      },
+      {
+        "id": "school-tests",
+        "name": "Teaching to the test",
+        "description": "Exams, grades, test scores and how schools measure learning",
+        "questions": [
+          {
+            "id": "school-tests-1",
+            "body": "I’d give up a month of class projects to help every child pass a basic skills test."
+          },
+          {
+            "id": "school-tests-2",
+            "body": "Giving every child the same test is the fairest way to find out who’s being left behind."
+          },
+          {
+            "id": "school-tests-3",
+            "body": "Practicing the exact kinds of questions on an exam is a good use of class time."
+          },
+          {
+            "id": "school-tests-4",
+            "body": "Teachers should get a raise when their students make big gains on tests."
+          },
+          {
+            "id": "school-tests-5",
+            "body": "Parents should be free to pull their children out of statewide tests."
+          },
+          {
+            "id": "school-tests-6",
+            "body": "Schools should be able to replace final exams with a public show of student work."
+          },
+          {
+            "id": "school-tests-7",
+            "body": "Students should be allowed to keep taking a test until they pass."
+          },
+          {
+            "id": "school-tests-8",
+            "body": "A student who explains a math problem out loud should get full credit without writing down the steps."
+          },
+          {
+            "id": "school-tests-9",
+            "body": "Being quick is part of being good at math."
+          },
+          {
+            "id": "school-tests-10",
+            "body": "Doing well in school meant learning to ignore things I was curious about."
+          }
+        ]
+      },
+      {
+        "id": "early-reading",
+        "name": "Learning to read",
+        "description": "When to teach reading, how to spot trouble and who picks the books",
+        "questions": [
+          {
+            "id": "early-reading-1",
+            "body": "I’d choose a school that waits until age seven to start formal reading lessons."
+          },
+          {
+            "id": "early-reading-2",
+            "body": "I’d be at ease with an eight-year-old who loved stories but couldn’t yet read a book alone."
+          },
+          {
+            "id": "early-reading-3",
+            "body": "A child who asks to learn to read at four should get lessons then."
+          },
+          {
+            "id": "early-reading-4",
+            "body": "Schools should check for early signs of reading trouble even before formal lessons begin."
+          },
+          {
+            "id": "early-reading-5",
+            "body": "Every beginning reader should practice sounding out words each day."
+          },
+          {
+            "id": "early-reading-6",
+            "body": "Children should get to pick most of the books they read at school."
+          },
+          {
+            "id": "early-reading-7",
+            "body": "A teacher should be able to ask any child in the class to read aloud without warning."
+          },
+          {
+            "id": "early-reading-8",
+            "body": "Listening to an audiobook should count toward a school reading goal."
+          },
+          {
+            "id": "early-reading-9",
+            "body": "Parents should keep reading aloud to children long after they can read on their own."
+          },
+          {
+            "id": "early-reading-10",
+            "body": "I’d worry more about a child who hated books than one who read slowly."
+          }
+        ]
+      },
+      {
+        "id": "forest-schools",
+        "name": "Forest schools",
+        "description": "Outdoor education, play, real tools and learning in nature",
+        "questions": [
+          {
+            "id": "forest-schools-1",
+            "body": "I’d choose a preschool where children spend most of the day outside, even in winter."
+          },
+          {
+            "id": "forest-schools-2",
+            "body": "Public schools should offer a forest school option at no extra cost."
+          },
+          {
+            "id": "forest-schools-3",
+            "body": "I’d rather have a class visit the same patch of woods all year than a new place every week."
+          },
+          {
+            "id": "forest-schools-4",
+            "body": "An afternoon building a shelter in the woods should count as a science lesson."
+          },
+          {
+            "id": "forest-schools-5",
+            "body": "A school should supply boots and rain gear just as it supplies books."
+          },
+          {
+            "id": "forest-schools-6",
+            "body": "I’d let a six-year-old learn to use a pocketknife at forest school with a teacher watching."
+          },
+          {
+            "id": "forest-schools-7",
+            "body": "I’d let a class follow animal tracks all morning even if it meant skipping a planned lesson."
+          },
+          {
+            "id": "forest-schools-8",
+            "body": "Children should know ten plants near home by name before learning the names of the planets."
+          },
+          {
+            "id": "forest-schools-9",
+            "body": "I’d spend school funds on a wheelchair-accessible forest trail even if it meant fewer field trips."
+          },
+          {
+            "id": "forest-schools-10",
+            "body": "I’d teach a child to ask a tree for permission before cutting a branch."
+          }
+        ]
+      },
+      {
+        "id": "independent-kids",
+        "name": "Free to roam",
+        "description": "Free-range childhood, walking alone, tracking and streets made for children",
+        "questions": [
+          {
+            "id": "independent-kids-1",
+            "body": "I’d let a responsible eight-year-old walk to a nearby school alone."
+          },
+          {
+            "id": "independent-kids-2",
+            "body": "Ten is old enough to ride a familiar city bus route alone."
+          },
+          {
+            "id": "independent-kids-3",
+            "body": "Parents should be free to let children roam the neighborhood without carrying a phone."
+          },
+          {
+            "id": "independent-kids-4",
+            "body": "I’d give a child more freedom to roam if I could see their location on a map."
+          },
+          {
+            "id": "independent-kids-5",
+            "body": "A child’s first solo errand should come before their first smartphone."
+          },
+          {
+            "id": "independent-kids-6",
+            "body": "Children need places to play that adults can’t see into."
+          },
+          {
+            "id": "independent-kids-7",
+            "body": "One child getting lost on a field trip is reason enough to tighten the rules for every class."
+          },
+          {
+            "id": "independent-kids-8",
+            "body": "Towns should close some residential streets to cars every afternoon so kids can play."
+          },
+          {
+            "id": "independent-kids-9",
+            "body": "A city should judge its streets by how far a child can get without an adult."
+          }
+        ]
+      },
+      {
+        "id": "school-autonomy",
+        "name": "Children’s choices",
+        "description": "Body autonomy, recess, classroom rules and the freedom to move",
+        "questions": [
+          {
+            "id": "school-autonomy-1",
+            "body": "Young children should get an hour of uninterrupted free play every school day."
+          },
+          {
+            "id": "school-autonomy-2",
+            "body": "Taking away recess is a fair punishment for breaking classroom rules."
+          },
+          {
+            "id": "school-autonomy-3",
+            "body": "Children should be allowed to leave a lesson to use the bathroom without asking."
+          },
+          {
+            "id": "school-autonomy-4",
+            "body": "Kids should be free to stand or pace during class if they can follow the lesson."
+          },
+          {
+            "id": "school-autonomy-5",
+            "body": "Children should get to eat when they’re hungry during the school day."
+          },
+          {
+            "id": "school-autonomy-6",
+            "body": "I’d trust a child who says they’re full even if they still have room for dessert."
+          },
+          {
+            "id": "school-autonomy-7",
+            "body": "A child should be able to turn down a hug from a grandparent without giving a reason."
+          },
+          {
+            "id": "school-autonomy-8",
+            "body": "A child should be free to sit out a class breathing exercise without explaining why."
+          }
+        ]
+      },
+      {
+        "id": "school-governance",
+        "name": "Who runs the classroom",
+        "description": "Democratic schools, homeschooling, self-directed learning and apprenticeships",
+        "questions": [
+          {
+            "id": "school-governance-1",
+            "body": "Children should get to design an experiment before they’re taught what’s supposed to happen."
+          },
+          {
+            "id": "school-governance-2",
+            "body": "A child should get to spend a whole term on one question that fascinates them."
+          },
+          {
+            "id": "school-governance-3",
+            "body": "Students should have a vote in hiring their teachers."
+          },
+          {
+            "id": "school-governance-4",
+            "body": "I’d trust a jury of students to settle most disputes over broken school rules."
+          },
+          {
+            "id": "school-governance-5",
+            "body": "I’d put six-year-olds and nine-year-olds in the same classroom for most of the day."
+          },
+          {
+            "id": "school-governance-6",
+            "body": "I’d choose a school that sends home examples of a child’s work instead of grades."
+          },
+          {
+            "id": "school-governance-7",
+            "body": "Parents should be free to teach their kids at home without following a set curriculum."
+          },
+          {
+            "id": "school-governance-8",
+            "body": "A child should have the right to attend school even if their parents want to teach them at home."
+          },
+          {
+            "id": "school-governance-9",
+            "body": "A teenager should be able to trade two days of school each week for an apprenticeship."
           }
         ]
       }
@@ -4513,6 +4998,973 @@
           {
             "id": "hot-takes-8",
             "body": "A rainy day at home is better than a sunny day at the beach."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "embodiment",
+    "name": "Body and attention",
+    "description": "How we notice what our bodies need, on our own and with others",
+    "topics": [
+      {
+        "id": "body-signals",
+        "name": "Body signals",
+        "description": "Hunger, thirst, fatigue and the everyday practice of noticing how your body feels",
+        "questions": [
+          {
+            "id": "body-signals-1",
+            "body": "I often stay thirsty because I want to finish what I’m doing."
+          },
+          {
+            "id": "body-signals-2",
+            "body": "I sometimes need a whole day off before I can tell how tired I am."
+          },
+          {
+            "id": "body-signals-3",
+            "body": "I often catch myself clenching my jaw when I think I’m relaxed."
+          },
+          {
+            "id": "body-signals-4",
+            "body": "I know I’m full sooner when I eat alone."
+          },
+          {
+            "id": "body-signals-5",
+            "body": "If I were better at listening to my body, I’d move around a lot more."
+          },
+          {
+            "id": "body-signals-6",
+            "body": "Paying attention to every little feeling in my body makes it harder to relax."
+          },
+          {
+            "id": "body-signals-7",
+            "body": "I trust how rested I feel more than the sleep score on my watch."
+          },
+          {
+            "id": "body-signals-8",
+            "body": "I’d rather eat with friends at the wrong hour than eat alone when I’m hungry."
+          },
+          {
+            "id": "body-signals-9",
+            "body": "Sometimes the kindest thing I can do for my body is to leave a party I’m enjoying."
+          },
+          {
+            "id": "body-signals-10",
+            "body": "I feel most at home in my body when I forget about it."
+          }
+        ]
+      },
+      {
+        "id": "gut-feelings",
+        "name": "Gut feelings",
+        "description": "Intuition, fear and what to do when a feeling comes before a reason",
+        "questions": [
+          {
+            "id": "gut-feelings-1",
+            "body": "I usually know what I want before I can explain why."
+          },
+          {
+            "id": "gut-feelings-2",
+            "body": "If my chest tightens as I say yes, I want a chance to take it back."
+          },
+          {
+            "id": "gut-feelings-3",
+            "body": "I’ve mistaken the relief of canceling plans for proof that I wanted to stay home."
+          },
+          {
+            "id": "gut-feelings-4",
+            "body": "Sometimes I don’t know what I want until I’ve said no out loud."
+          },
+          {
+            "id": "gut-feelings-5",
+            "body": "When I’m afraid of something, I can still tell whether I want to do it."
+          },
+          {
+            "id": "gut-feelings-6",
+            "body": "If I take an instant dislike to someone, I keep my distance."
+          },
+          {
+            "id": "gut-feelings-7",
+            "body": "My gut is a better guide to people than it is to opportunities."
+          },
+          {
+            "id": "gut-feelings-8",
+            "body": "I’d give a feeling more weight if it came back after a good night’s sleep."
+          },
+          {
+            "id": "gut-feelings-9",
+            "body": "I can trust a sensation without trusting the story I tell myself about it."
+          },
+          {
+            "id": "gut-feelings-10",
+            "body": "Being more sensitive to people makes you a better judge of their character."
+          }
+        ]
+      },
+      {
+        "id": "movement",
+        "name": "Movement and rest",
+        "description": "Walking, dancing, singing and the places where we can relax",
+        "questions": [
+          {
+            "id": "movement-1",
+            "body": "I often need to move around before I know what I think."
+          },
+          {
+            "id": "movement-2",
+            "body": "I’d rather talk through a disagreement on a walk than sitting face to face."
+          },
+          {
+            "id": "movement-3",
+            "body": "Dancing tells me more about my mood than writing in a journal does."
+          },
+          {
+            "id": "movement-4",
+            "body": "I feel more grounded after singing than after sitting in silence."
+          },
+          {
+            "id": "movement-5",
+            "body": "I find it easier to relax on the floor than on a couch."
+          },
+          {
+            "id": "movement-6",
+            "body": "I rest more easily in a forest full of noise than in a silent room."
+          },
+          {
+            "id": "movement-7",
+            "body": "I miss having people I can wrestle with for fun."
+          },
+          {
+            "id": "movement-8",
+            "body": "Adults need playgrounds as much as children do."
+          }
+        ]
+      },
+      {
+        "id": "attunement",
+        "name": "Feeling close",
+        "description": "Empathy, touch, body language and how we notice each other’s needs",
+        "questions": [
+          {
+            "id": "attunement-1",
+            "body": "I can pay such close attention to someone else that I stop noticing what I need."
+          },
+          {
+            "id": "attunement-2",
+            "body": "A familiar voice can settle me faster than anything I can do on my own."
+          },
+          {
+            "id": "attunement-3",
+            "body": "Sometimes I offer someone a hug because I’m the one who needs one."
+          },
+          {
+            "id": "attunement-4",
+            "body": "A hug can feel like a demand even when it’s meant as comfort."
+          },
+          {
+            "id": "attunement-5",
+            "body": "I would welcome a friend telling me when I hold my breath as I talk."
+          },
+          {
+            "id": "attunement-6",
+            "body": "I’d be uncomfortable if a massage therapist told me which emotion I was holding in my shoulders."
+          },
+          {
+            "id": "attunement-7",
+            "body": "I trust what someone tells me about their mood more than what I see in their face."
+          },
+          {
+            "id": "attunement-8",
+            "body": "A long silence feels more intimate to me than a long hug."
+          },
+          {
+            "id": "attunement-9",
+            "body": "Sometimes I leave a conversation carrying a feeling that belongs to the other person."
+          },
+          {
+            "id": "attunement-10",
+            "body": "I’d rather have someone stay angry with me than go quiet to put me at ease."
+          }
+        ]
+      },
+      {
+        "id": "prevention",
+        "name": "Care before illness",
+        "description": "Preventive care, checkups, rest and how to pay for staying healthy",
+        "questions": [
+          {
+            "id": "prevention-1",
+            "body": "I’d wait longer for an appointment to see a doctor who knows what I’m like when I’m well."
+          },
+          {
+            "id": "prevention-2",
+            "body": "I’d use a paid sick day to rest before I got sick."
+          },
+          {
+            "id": "prevention-3",
+            "body": "I’d trade one long yearly checkup for short visits every few months."
+          },
+          {
+            "id": "prevention-4",
+            "body": "Doctors should make house calls to see how their patients live."
+          },
+          {
+            "id": "prevention-5",
+            "body": "I’d want my doctor to ask about my workday even if I went in for a sore knee."
+          },
+          {
+            "id": "prevention-6",
+            "body": "A change in how much I enjoy my day belongs in my medical record."
+          },
+          {
+            "id": "prevention-7",
+            "body": "I’d rather have an hour with a nurse than ten minutes with a doctor."
+          },
+          {
+            "id": "prevention-8",
+            "body": "People who feel well spend too much time looking for signs of illness."
+          },
+          {
+            "id": "prevention-9",
+            "body": "Insurance should pay for a visit devoted entirely to planning how to stay well."
+          },
+          {
+            "id": "prevention-10",
+            "body": "Doctors should earn as much for helping people stay well as for treating them when they’re sick."
+          },
+          {
+            "id": "prevention-11",
+            "body": "I’d turn down a full-body scan offered to me for free if I felt fine."
+          },
+          {
+            "id": "prevention-12",
+            "body": "A city’s health budget should help pay for places to swim."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "traditions",
+    "name": "Traditions of care",
+    "description": "Different approaches to health and the evidence behind them",
+    "topics": [
+      {
+        "id": "ayurveda",
+        "name": "Ayurveda",
+        "description": "Doshas, seasons, meals and daily routines in the Indian tradition of Ayurveda",
+        "questions": [
+          {
+            "id": "ayurveda-1",
+            "body": "I’d rather eat at regular times than wait until I feel hungry."
+          },
+          {
+            "id": "ayurveda-2",
+            "body": "I’d try an Ayurvedic daily routine before buying any Ayurvedic products."
+          },
+          {
+            "id": "ayurveda-3",
+            "body": "I find the Ayurvedic idea of three life forces, or doshas, useful for understanding my body."
+          },
+          {
+            "id": "ayurveda-4",
+            "body": "I’d let my Ayurvedic body type guide what I eat even when I crave something else."
+          },
+          {
+            "id": "ayurveda-5",
+            "body": "I’d change what I eat with the seasons even if I could buy the same foods all year."
+          },
+          {
+            "id": "ayurveda-6",
+            "body": "I’d enjoy eating the same simple lunch for a week to see how I felt."
+          },
+          {
+            "id": "ayurveda-7",
+            "body": "Lunch should be the biggest meal of the day."
+          },
+          {
+            "id": "ayurveda-8",
+            "body": "A family’s daily routine should slow down in winter."
+          },
+          {
+            "id": "ayurveda-9",
+            "body": "Ayurveda loses something when it becomes a list of foods to avoid."
+          },
+          {
+            "id": "ayurveda-10",
+            "body": "I’d want an Ayurvedic practitioner to adapt their advice to the foods my family grew up eating."
+          }
+        ]
+      },
+      {
+        "id": "chinese-medicine",
+        "name": "Chinese medicine",
+        "description": "Acupuncture, qi, tai chi and the place of traditional Chinese medicine in health care",
+        "questions": [
+          {
+            "id": "chinese-medicine-1",
+            "body": "I’d like a practitioner of Chinese medicine to be part of my primary care team."
+          },
+          {
+            "id": "chinese-medicine-2",
+            "body": "I’d try acupuncture even if I had doubts about qi, the life force in Chinese medicine."
+          },
+          {
+            "id": "chinese-medicine-3",
+            "body": "I’d change what I eat based on a Chinese medicine practitioner’s reading of my pulse."
+          },
+          {
+            "id": "chinese-medicine-4",
+            "body": "I find the balance of yin and yang a useful way to think about my health."
+          },
+          {
+            "id": "chinese-medicine-5",
+            "body": "Chinese medicine loses something when every idea has to fit a Western medical term."
+          },
+          {
+            "id": "chinese-medicine-6",
+            "body": "I’d want a hospital to offer acupuncture as one way to manage pain."
+          },
+          {
+            "id": "chinese-medicine-7",
+            "body": "I’d share a room with other acupuncture patients if it made each visit cheaper."
+          },
+          {
+            "id": "chinese-medicine-8",
+            "body": "Health insurance should cover tai chi classes for people working on their balance."
+          },
+          {
+            "id": "chinese-medicine-9",
+            "body": "I’d lose confidence in acupuncture if two practitioners chose different points for the same problem."
+          }
+        ]
+      },
+      {
+        "id": "naturopathy",
+        "name": "Naturopathy",
+        "description": "What to expect from a naturopath, from daily habits to medical training",
+        "questions": [
+          {
+            "id": "naturopathy-1",
+            "body": "I’d make an appointment with a naturopath while I was still feeling well."
+          },
+          {
+            "id": "naturopathy-2",
+            "body": "Naturopaths should be allowed to serve as family doctors."
+          },
+          {
+            "id": "naturopathy-3",
+            "body": "Naturopaths should need the same training as doctors to prescribe drugs."
+          },
+          {
+            "id": "naturopathy-4",
+            "body": "I trust a practitioner less when they sell the supplements they recommend."
+          },
+          {
+            "id": "naturopathy-5",
+            "body": "I’d pay for a naturopath to go through my kitchen cupboards with me."
+          },
+          {
+            "id": "naturopathy-6",
+            "body": "I’m wary of a practitioner who traces all my symptoms to one cause."
+          },
+          {
+            "id": "naturopathy-7",
+            "body": "I’d rather pay for a long visit with a naturopath than spend the same money on supplements."
+          },
+          {
+            "id": "naturopathy-8",
+            "body": "I’d judge a naturopath by how readily they refer patients to a medical doctor."
+          }
+        ]
+      },
+      {
+        "id": "herbal-remedies",
+        "name": "Herbal remedies",
+        "description": "Medicinal plants, family recipes and what a label should tell you",
+        "questions": [
+          {
+            "id": "herbal-remedies-1",
+            "body": "I’d choose a plant extract over an identical substance made in a lab."
+          },
+          {
+            "id": "herbal-remedies-2",
+            "body": "Medicine makers who put “natural” on the label should have to explain what they mean."
+          },
+          {
+            "id": "herbal-remedies-3",
+            "body": "I’d like a pharmacist to review the herbs I take."
+          },
+          {
+            "id": "herbal-remedies-4",
+            "body": "Every batch of an herbal remedy should be tested by an independent lab before sale."
+          },
+          {
+            "id": "herbal-remedies-5",
+            "body": "A family recipe for a remedy is worth passing down even if no one knows whether it works."
+          },
+          {
+            "id": "herbal-remedies-6",
+            "body": "I’d pay extra to know where the plants in an herbal remedy were grown."
+          },
+          {
+            "id": "herbal-remedies-7",
+            "body": "A company that turns a traditional remedy into a drug should share the profits with the community it came from."
+          }
+        ]
+      },
+      {
+        "id": "homeopathy",
+        "name": "Homeopathy",
+        "description": "The consultation, the remedy and how to test what dilution does",
+        "questions": [
+          {
+            "id": "homeopathy-1",
+            "body": "I’d pay for a visit with a homeopath even if I left without a remedy."
+          },
+          {
+            "id": "homeopathy-2",
+            "body": "I’m drawn to the idea behind homeopathy that a substance could ease the same symptoms it can cause."
+          },
+          {
+            "id": "homeopathy-3",
+            "body": "I find it hard to believe a homeopathic remedy gets stronger the more you dilute it."
+          },
+          {
+            "id": "homeopathy-4",
+            "body": "A homeopathic label should say how much of the original ingredient is left in each dose."
+          },
+          {
+            "id": "homeopathy-5",
+            "body": "Pharmacies should display homeopathic remedies separately from medicines for the same symptoms."
+          },
+          {
+            "id": "homeopathy-6",
+            "body": "I’d trust a test of homeopathy where everyone saw a homeopath and half got a placebo."
+          },
+          {
+            "id": "homeopathy-7",
+            "body": "I believe water can remember a substance even after the last molecule of it is gone."
+          },
+          {
+            "id": "homeopathy-8",
+            "body": "Public money should pay for another large trial of homeopathy."
+          },
+          {
+            "id": "homeopathy-9",
+            "body": "A doctor should be free to offer homeopathy after explaining the evidence."
+          }
+        ]
+      },
+      {
+        "id": "medical-evidence",
+        "name": "Testing treatments",
+        "description": "Placebos, medical trials and how to judge traditional remedies",
+        "questions": [
+          {
+            "id": "medical-evidence-1",
+            "body": "A treatment can be worth paying for even if all the relief comes from expectation."
+          },
+          {
+            "id": "medical-evidence-2",
+            "body": "I’d still want to know if a remedy that helped me failed in a large study."
+          },
+          {
+            "id": "medical-evidence-3",
+            "body": "Centuries of use are a good reason to put a remedy near the front of the line for testing."
+          },
+          {
+            "id": "medical-evidence-4",
+            "body": "Researchers should study a whole system of care even when they can’t isolate each part."
+          },
+          {
+            "id": "medical-evidence-5",
+            "body": "I’d trust a study of traditional medicine more if practitioners helped design it."
+          },
+          {
+            "id": "medical-evidence-6",
+            "body": "A community should be free to keep its healing practices out of published research."
+          },
+          {
+            "id": "medical-evidence-7",
+            "body": "I’d try a placebo even if the doctor told me up front that it was one."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "practice",
+    "name": "Spiritual practice",
+    "description": "Yoga, meditation and what we learn from teachers and from practice",
+    "topics": [
+      {
+        "id": "yoga",
+        "name": "Yoga",
+        "description": "Exercise, breathing, tradition and what makes a class feel right",
+        "questions": [
+          {
+            "id": "yoga-1",
+            "body": "I’d still call it yoga if we spent the whole class learning to sit comfortably."
+          },
+          {
+            "id": "yoga-2",
+            "body": "A gym should be free to teach yoga purely as exercise."
+          },
+          {
+            "id": "yoga-3",
+            "body": "Every yoga teacher should know how yoga developed in India."
+          },
+          {
+            "id": "yoga-4",
+            "body": "I’d rather have a yoga teacher who notices my breathing than one who corrects my form."
+          },
+          {
+            "id": "yoga-5",
+            "body": "Mirrors make it harder for me to feel what I’m doing in a yoga class."
+          },
+          {
+            "id": "yoga-6",
+            "body": "A yoga teacher should ask each time before moving a student’s body."
+          },
+          {
+            "id": "yoga-7",
+            "body": "I’d feel left out if a yoga class opened with a prayer."
+          },
+          {
+            "id": "yoga-8",
+            "body": "I’d keep going to yoga just for the way I sleep afterward."
+          },
+          {
+            "id": "yoga-9",
+            "body": "A yoga class should leave time to talk about how we treat other people."
+          },
+          {
+            "id": "yoga-10",
+            "body": "In a group yoga class, I hold poses longer than my body wants me to."
+          }
+        ]
+      },
+      {
+        "id": "meditation",
+        "name": "Breath and meditation",
+        "description": "Stillness, chanting, Kriya Yoga and how much practice helps",
+        "questions": [
+          {
+            "id": "meditation-1",
+            "body": "I can feel the difference between a deep breath and a relaxed one."
+          },
+          {
+            "id": "meditation-2",
+            "body": "Being told to follow my breath makes it harder to breathe naturally."
+          },
+          {
+            "id": "meditation-3",
+            "body": "I find it easier to meditate while moving than while sitting still."
+          },
+          {
+            "id": "meditation-4",
+            "body": "Trying to get my posture right can take up my entire meditation."
+          },
+          {
+            "id": "meditation-5",
+            "body": "I’d rather learn an intense breathing practice in person than from a video."
+          },
+          {
+            "id": "meditation-6",
+            "body": "I’d agree to keep a breathing technique secret to learn it from a Kriya Yoga teacher."
+          },
+          {
+            "id": "meditation-7",
+            "body": "I’d rather spend ten minutes chanting with other people than an hour meditating alone."
+          },
+          {
+            "id": "meditation-8",
+            "body": "A good meditation teacher knows when to tell a student to practice less."
+          },
+          {
+            "id": "meditation-9",
+            "body": "Something important is lost when an app turns meditation into a daily streak."
+          },
+          {
+            "id": "meditation-10",
+            "body": "A spiritual practice that makes me less interested in ordinary life worries me."
+          }
+        ]
+      },
+      {
+        "id": "subtle-body",
+        "name": "The subtle body",
+        "description": "Chakras, qigong, Reiki and how people make sense of sensations and energy",
+        "questions": [
+          {
+            "id": "subtle-body-1",
+            "body": "I think qi, the life force in Chinese medicine, is something we could one day measure."
+          },
+          {
+            "id": "subtle-body-2",
+            "body": "I’d try a qigong class that spent half the time standing still."
+          },
+          {
+            "id": "subtle-body-3",
+            "body": "I find it easier to follow my breath by feeling my belly move than by noticing air at my nose."
+          },
+          {
+            "id": "subtle-body-4",
+            "body": "I find the idea of chakras useful even if I take them as metaphors."
+          },
+          {
+            "id": "subtle-body-5",
+            "body": "I believe the life energy called prana in yoga can pass from one person to another."
+          },
+          {
+            "id": "subtle-body-6",
+            "body": "I’d take a Reiki session as a chance to rest even if I doubted the explanation for it."
+          },
+          {
+            "id": "subtle-body-7",
+            "body": "When I talk about the energy in a room, I mean more than the mood of the people in it."
+          },
+          {
+            "id": "subtle-body-8",
+            "body": "An energy healer should ask permission before working on someone from a distance."
+          },
+          {
+            "id": "subtle-body-9",
+            "body": "I’d want to describe a sensation in my own words before a teacher gave it a spiritual name."
+          },
+          {
+            "id": "subtle-body-10",
+            "body": "Calling a feeling a blockage can make it harder to stay curious about it."
+          }
+        ]
+      },
+      {
+        "id": "awakening",
+        "name": "Spiritual awakening",
+        "description": "What counts as spiritual growth and how it shows up in ordinary life",
+        "questions": [
+          {
+            "id": "awakening-1",
+            "body": "I’d want to feel at home in my body before trying to transcend it."
+          },
+          {
+            "id": "awakening-2",
+            "body": "I trust a spiritual insight more if it still makes sense while I wash the dishes."
+          },
+          {
+            "id": "awakening-3",
+            "body": "The best test of a meditation practice is how you act when someone interrupts it."
+          },
+          {
+            "id": "awakening-4",
+            "body": "A person can have a spiritual awakening and still be hard to live with."
+          },
+          {
+            "id": "awakening-5",
+            "body": "I’d trust a teacher less if they took a rush of energy up my spine as proof of awakening."
+          },
+          {
+            "id": "awakening-6",
+            "body": "Trying to stay calm can get in the way of feeling grief."
+          },
+          {
+            "id": "awakening-7",
+            "body": "A day of caring for someone can teach as much about surrender as a month on retreat."
+          },
+          {
+            "id": "awakening-8",
+            "body": "I’d give up the chance to feel bliss in meditation to be more patient with people I love."
+          },
+          {
+            "id": "awakening-9",
+            "body": "Talking about a spiritual experience takes something away from it."
+          },
+          {
+            "id": "awakening-10",
+            "body": "Making peace with being ordinary is a spiritual achievement."
+          }
+        ]
+      },
+      {
+        "id": "spiritual-teachers",
+        "name": "Spiritual teachers",
+        "description": "Choosing a guide, passing on a tradition and questioning authority",
+        "questions": [
+          {
+            "id": "spiritual-teachers-1",
+            "body": "I’d hesitate to learn from a teacher who called themselves enlightened."
+          },
+          {
+            "id": "spiritual-teachers-2",
+            "body": "Learning a sacred practice from an unbroken line of teachers matters to me."
+          },
+          {
+            "id": "spiritual-teachers-3",
+            "body": "A spiritual teacher should be able to make a comfortable living from teaching."
+          },
+          {
+            "id": "spiritual-teachers-4",
+            "body": "A spiritual community should let its members vote to remove its leader."
+          },
+          {
+            "id": "spiritual-teachers-5",
+            "body": "A teacher should tell students which parts of a traditional practice they changed."
+          },
+          {
+            "id": "spiritual-teachers-6",
+            "body": "There are things a spiritual teacher can teach only by living alongside a student."
+          },
+          {
+            "id": "spiritual-teachers-7",
+            "body": "I’d leave a spiritual group if every doubt I raised was treated as a sign of my ego."
+          },
+          {
+            "id": "spiritual-teachers-8",
+            "body": "I’d rather learn meditation from someone who still struggles with it."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metaphysics",
+    "name": "Metaphysics",
+    "description": "The nature of mind, time and reality, and what we can know about them",
+    "topics": [
+      {
+        "id": "consciousness",
+        "name": "Consciousness",
+        "description": "What it feels like to be alive and whether trees or machines can have experiences",
+        "questions": [
+          {
+            "id": "consciousness-1",
+            "body": "There is only one awareness looking out through all our eyes."
+          },
+          {
+            "id": "consciousness-2",
+            "body": "Consciousness is one of the basic ingredients of the universe."
+          },
+          {
+            "id": "consciousness-3",
+            "body": "A complete map of my brain would still leave out what it feels like to be me."
+          },
+          {
+            "id": "consciousness-4",
+            "body": "I think a tree has some sense of being alive."
+          },
+          {
+            "id": "consciousness-5",
+            "body": "A whole forest could have a mind of its own."
+          },
+          {
+            "id": "consciousness-6",
+            "body": "A mind needs a body to think."
+          },
+          {
+            "id": "consciousness-7",
+            "body": "A machine could feel pain even if no one taught it to say so."
+          },
+          {
+            "id": "consciousness-8",
+            "body": "I’d feel a duty toward a machine that could suffer."
+          },
+          {
+            "id": "consciousness-9",
+            "body": "The universe would exist exactly as it does even if nothing were aware of it."
+          },
+          {
+            "id": "consciousness-10",
+            "body": "Some truths about the world will always be beyond the reach of a human mind."
+          }
+        ]
+      },
+      {
+        "id": "self",
+        "name": "The self",
+        "description": "Identity, memory, the inner voice and what makes you the same person over time",
+        "questions": [
+          {
+            "id": "self-1",
+            "body": "The voice in my head feels like the real me."
+          },
+          {
+            "id": "self-2",
+            "body": "I can watch a thought come and go without feeling that I chose it."
+          },
+          {
+            "id": "self-3",
+            "body": "There is no lasting self underneath all the ways we change."
+          },
+          {
+            "id": "self-4",
+            "body": "A perfect copy of me with all my memories would still be someone else."
+          },
+          {
+            "id": "self-5",
+            "body": "If I lost every memory of my life, I’d still be the same person."
+          },
+          {
+            "id": "self-6",
+            "body": "I can get so absorbed in an activity that I lose all sense of being a separate person."
+          },
+          {
+            "id": "self-7",
+            "body": "I can remember a place vividly without seeing a picture of it in my head."
+          },
+          {
+            "id": "self-8",
+            "body": "The people who know me well can see parts of me I could never see on my own."
+          },
+          {
+            "id": "self-9",
+            "body": "I’d recognize someone I loved even if we met in completely different bodies."
+          },
+          {
+            "id": "self-10",
+            "body": "Who I am depends on who is in the room with me."
+          }
+        ]
+      },
+      {
+        "id": "time-choice",
+        "name": "Time and choice",
+        "description": "Free will, fate, the future and why there is anything at all",
+        "questions": [
+          {
+            "id": "time-choice-1",
+            "body": "The future already exists in much the same way the past does."
+          },
+          {
+            "id": "time-choice-2",
+            "body": "Time only seems to flow because of how our minds work."
+          },
+          {
+            "id": "time-choice-3",
+            "body": "Numbers would exist even if no one were around to count."
+          },
+          {
+            "id": "time-choice-4",
+            "body": "If the universe rewound to this morning, I could choose differently with everything else the same."
+          },
+          {
+            "id": "time-choice-5",
+            "body": "I can be free even if every choice I make has a cause."
+          },
+          {
+            "id": "time-choice-6",
+            "body": "We have more say over what we do than over what we want."
+          },
+          {
+            "id": "time-choice-7",
+            "body": "If I found out I lived in a simulation, I’d live differently."
+          },
+          {
+            "id": "time-choice-8",
+            "body": "I’d still want to know my future if I could do nothing to change it."
+          },
+          {
+            "id": "time-choice-9",
+            "body": "There has to be a reason why anything exists at all."
+          }
+        ]
+      },
+      {
+        "id": "rebirth",
+        "name": "Rebirth and karma",
+        "description": "Reincarnation, past lives, ancestors and the consequences of our actions",
+        "questions": [
+          {
+            "id": "rebirth-1",
+            "body": "I believe I’ve lived before."
+          },
+          {
+            "id": "rebirth-2",
+            "body": "I find reincarnation fairer than a final judgment after one lifetime."
+          },
+          {
+            "id": "rebirth-3",
+            "body": "If I remembered nothing of a past life, I’d see little reason to call it mine."
+          },
+          {
+            "id": "rebirth-4",
+            "body": "A person can be reborn as an animal."
+          },
+          {
+            "id": "rebirth-5",
+            "body": "I’d choose to be born again without knowing where or to whom."
+          },
+          {
+            "id": "rebirth-6",
+            "body": "Karma can catch up with people even if no one finds out what they did."
+          },
+          {
+            "id": "rebirth-7",
+            "body": "The idea of karma makes it too easy to blame people for their suffering."
+          },
+          {
+            "id": "rebirth-8",
+            "body": "I feel a duty to ancestors whose names I’ll never know."
+          },
+          {
+            "id": "rebirth-9",
+            "body": "I believe the dead can hear us."
+          },
+          {
+            "id": "rebirth-10",
+            "body": "I’d take a child’s account of a past life seriously enough to check the details."
+          }
+        ]
+      },
+      {
+        "id": "dreams-signs",
+        "name": "Dreams and signs",
+        "description": "Coincidence, astrology, telepathy and what it takes to change a belief",
+        "questions": [
+          {
+            "id": "dreams-signs-1",
+            "body": "I’ve had a dream that changed how I treated someone."
+          },
+          {
+            "id": "dreams-signs-2",
+            "body": "A dream can tell us about an event that has yet to happen."
+          },
+          {
+            "id": "dreams-signs-3",
+            "body": "I’d let a striking coincidence tip a close decision."
+          },
+          {
+            "id": "dreams-signs-4",
+            "body": "I think some people are meant to meet."
+          },
+          {
+            "id": "dreams-signs-5",
+            "body": "I believe two people can communicate by thought alone."
+          },
+          {
+            "id": "dreams-signs-6",
+            "body": "A place can hold on to something of what happened there."
+          },
+          {
+            "id": "dreams-signs-7",
+            "body": "A birth chart can tell you something useful about a person you’ve never met."
+          },
+          {
+            "id": "dreams-signs-8",
+            "body": "I’d let a tarot reading change my mind about a decision."
+          },
+          {
+            "id": "dreams-signs-9",
+            "body": "One experience could convince me of something I could never prove to anyone else."
+          },
+          {
+            "id": "dreams-signs-10",
+            "body": "If a belief could explain any possible outcome, I have little reason to trust it."
+          },
+          {
+            "id": "dreams-signs-11",
+            "body": "I’d give up a belief that brought me peace if the evidence went against it."
           }
         ]
       }

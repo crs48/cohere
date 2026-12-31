@@ -1,0 +1,347 @@
+{
+  "drinking-water-1": {
+    "about": "A spring brings underground water to the surface. The comparison here is between tested supplies, including spring water collected under controlled conditions.[1]",
+    "origin": "An international water competition’s scoring system inspired a blind test of bottled and tap water published in 2018.[2]",
+    "agree": "I enjoy the trip to a particular spring. Knowing its source is part of what I like about the water.",
+    "disagree": "I’d rather turn on the tap than spend time and fuel fetching water I might struggle to recognize in a blind test.",
+    "facts": "Some tasters in the 2018 study rated inexpensive tap water above every bottled sample.[2] US rules allow spring water to be collected through a borehole connected to the spring under specified conditions.[1]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Bottled Water Everywhere: Keeping it Safe",
+        "url": "https://www.fda.gov/consumers/consumer-updates/bottled-water-everywhere-keeping-it-safe",
+        "from": "FDA"
+      },
+      {
+        "kind": "study",
+        "title": "Fine Water: A Blind Taste Test",
+        "url": "https://www.cambridge.org/core/journals/journal-of-wine-economics/article/abs/fine-water-a-blind-taste-test/2DAED8F3722B9B843B9981F1BD885FE7",
+        "from": "Journal of Wine Economics",
+        "date": "2018-04-26"
+      },
+      {
+        "kind": "read",
+        "title": "Frequently Asked Questions about Bottled Water - Canada.ca",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/information-product/frequently-asked-questions-about-bottled-water.html",
+        "from": "Health Canada"
+      },
+      {
+        "kind": "video",
+        "title": "Here’s what’s in your bottled water (Marketplace)",
+        "url": "https://www.youtube.com/watch?v=I75qa0kTeY4",
+        "from": "CBC News",
+        "date": "2018-04-06"
+      }
+    ]
+  },
+  "drinking-water-2": {
+    "about": "Calcium and magnesium account for much of what people call hard water.[1] A filter can change the mix of minerals that reaches a glass.[2]",
+    "origin": "US bottling rules reserve the name mineral water for water with a minimum amount of dissolved material from its source.[3]",
+    "agree": "I enjoy the distinct taste of water from a particular source. Stripping it down takes some of that pleasure away.",
+    "disagree": "I like a neutral taste, especially when making tea. I’d rather choose the flavor myself.",
+    "facts": "US mineral water must contain at least 250 parts per million of dissolved solids from its source.[3] Reverse osmosis can reduce calcium and magnesium.[2] Mineral content alone won’t tell you which glass you’ll like.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Hardness of Water",
+        "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+        "from": "US Geological Survey",
+        "date": "2026-08-24"
+      },
+      {
+        "kind": "read",
+        "title": "About Choosing Home Water Filters",
+        "url": "https://www.cdc.gov/drinking-water/prevention/about-choosing-home-water-filters.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "read",
+        "title": "Bottled Water Everywhere: Keeping it Safe",
+        "url": "https://www.fda.gov/consumers/consumer-updates/bottled-water-everywhere-keeping-it-safe",
+        "from": "FDA"
+      },
+      {
+        "kind": "video",
+        "title": "Here’s what’s in your bottled water (Marketplace)",
+        "url": "https://www.youtube.com/watch?v=I75qa0kTeY4",
+        "from": "CBC News",
+        "date": "2018-04-06"
+      }
+    ]
+  },
+  "drinking-water-3": {
+    "about": "A list of minerals per glass would help someone compare sources, even when the water meets every safety rule.",
+    "origin": "Canada already requires the amount of dissolved mineral salts on spring and mineral water labels.[1] The idea would bring similar information to taps.",
+    "agree": "I could compare tap and bottled water on the same terms and see what a filter might take out.",
+    "disagree": "A single label might look exact even as sources change. I’d prefer a range and an explanation of what the numbers mean.",
+    "facts": "US community water reports identify sources and regulated contaminants found.[2] The US Geological Survey explains that water hardness mostly reflects dissolved calcium and magnesium.[3] A hardness reading cannot show the amount of each separately.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Frequently Asked Questions about Bottled Water - Canada.ca",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/information-product/frequently-asked-questions-about-bottled-water.html",
+        "from": "Health Canada"
+      },
+      {
+        "kind": "read",
+        "title": "CCR Information for Consumers",
+        "url": "https://www.epa.gov/ccr/ccr-information-consumers",
+        "from": "US EPA",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "read",
+        "title": "Hardness of Water",
+        "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+        "from": "US Geological Survey",
+        "date": "2026-08-24"
+      },
+      {
+        "kind": "video",
+        "title": "Here’s what’s in your bottled water (Marketplace)",
+        "url": "https://www.youtube.com/watch?v=I75qa0kTeY4",
+        "from": "CBC News",
+        "date": "2018-04-06"
+      }
+    ]
+  },
+  "drinking-water-4": {
+    "about": "A seller can offer to test a sample and then quote a price for fixing whatever the test finds. An independent lab separates the two decisions.",
+    "origin": "US public health guidance for private wells directs owners to certified laboratories and local health departments for help choosing tests.[1]",
+    "agree": "Someone earns money if I think I have a problem. I’d rather pay a lab whose fee is the same whatever it finds.",
+    "disagree": "A seller with a sound method can show me exactly what its filter changes. A separate lab can still sell me tests I don’t need.",
+    "facts": "The CDC’s 2024 well guidance recommends yearly checks for several indicators and extra tests for local concerns.[1] Its filter guide explains that different devices remove different substances.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Guidelines for Testing Well Water",
+        "url": "https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html",
+        "from": "CDC",
+        "date": "2024-07-01"
+      },
+      {
+        "kind": "read",
+        "title": "About Choosing Home Water Filters",
+        "url": "https://www.cdc.gov/drinking-water/prevention/about-choosing-home-water-filters.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "read",
+        "title": "CCR Information for Consumers",
+        "url": "https://www.epa.gov/ccr/ccr-information-consumers",
+        "from": "US EPA",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "video",
+        "title": "Some free home water tests can just be sales pitches in disguise",
+        "url": "https://www.youtube.com/watch?v=7sMbRQUleHs",
+        "from": "CBC News Quebec",
+        "date": "2024-08-07"
+      }
+    ]
+  },
+  "drinking-water-5": {
+    "about": "A town’s report covers the system. Between that system and the kitchen there may be a service line and plumbing unique to the house.[2][3]",
+    "origin": "Lead pipe inventories in the US give households a way to check the line connecting their home to the main.[2]",
+    "agree": "I like the taste after filtering. A device chosen for a known problem in my own pipes can also add protection.",
+    "disagree": "If the water at my tap already meets my needs, I’d rather avoid another device that needs regular attention.",
+    "facts": "The CDC notes that some filters improve taste alone and some remove even useful substances such as fluoride.[1] The US EPA advises checking that a filter is certified for lead if lead is the concern.[2]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "About Choosing Home Water Filters",
+        "url": "https://www.cdc.gov/drinking-water/prevention/about-choosing-home-water-filters.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "read",
+        "title": "LCRI Questions and Answers",
+        "url": "https://www.epa.gov/ground-water-and-drinking-water/lcri-questions-and-answers",
+        "from": "US EPA"
+      },
+      {
+        "kind": "read",
+        "title": "CCR Information for Consumers",
+        "url": "https://www.epa.gov/ccr/ccr-information-consumers",
+        "from": "US EPA",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "video",
+        "title": "Some free home water tests can just be sales pitches in disguise",
+        "url": "https://www.youtube.com/watch?v=7sMbRQUleHs",
+        "from": "CBC News Quebec",
+        "date": "2024-08-07"
+      }
+    ]
+  },
+  "drinking-water-6": {
+    "about": "Treated wastewater can pass through a reservoir before drinking water treatment or take a more direct route through a treatment system.[1][2]",
+    "origin": "California’s rules for direct reuse took effect on October 1, 2024.[2] They give water suppliers a route to use this source under state oversight.",
+    "agree": "I care about the water at the end of treatment. Reusing a local supply would feel better than drawing down another river.",
+    "disagree": "I’d want to know how quickly the plant could catch a failure before feeling comfortable with a shorter route back to the tap.",
+    "facts": "The US EPA distinguishes indirect reuse, with an environmental step in between, from direct reuse without that step.[1] Its 2017 review covers treatment methods and costs across projects.[3] The name of the route alone tells little about a particular plant.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "California Indirect and Direct Potable Water Reuse Summaries",
+        "url": "https://www.epa.gov/waterreuse/california-indirect-and-direct-potable-water-reuse-summaries",
+        "from": "US EPA"
+      },
+      {
+        "kind": "read",
+        "title": "Regulating Direct Potable Reuse in California",
+        "url": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/direct_potable_reuse.html",
+        "from": "California State Water Resources Board"
+      },
+      {
+        "kind": "read",
+        "title": "Potable Water Reuse and Drinking Water",
+        "url": "https://www.epa.gov/ground-water-and-drinking-water/potable-water-reuse-and-drinking-water",
+        "from": "US EPA"
+      },
+      {
+        "kind": "video",
+        "title": "Groundwater Replenishment System Virtual Tour (General)",
+        "url": "https://www.youtube.com/watch?v=YY1FV2S098k",
+        "from": "Orange County Water District",
+        "date": "2024-05-16"
+      }
+    ]
+  },
+  "drinking-water-7": {
+    "about": "A place can have a familiar water taste. Minerals in the source and the way the utility treats it can both vary.[2][3]",
+    "origin": "Researchers put the idea of a distinctive water taste to a blind test in 2018, asking people to match bottled waters to descriptions.[1]",
+    "agree": "That first glass when I get home reminds me where I am. I’d miss a small pleasure that belongs to one place.",
+    "disagree": "I mostly notice water when it tastes odd. A reliably familiar glass wherever I traveled would suit me fine.",
+    "facts": "In the 2018 test, people did slightly better than chance at telling bottled waters apart but no better than chance at matching them to descriptions.[1] New York City says the smell of chlorine can be more noticeable in warm weather.[3] Even a familiar supply can vary.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Fine Water: A Blind Taste Test",
+        "url": "https://www.cambridge.org/core/journals/journal-of-wine-economics/article/abs/fine-water-a-blind-taste-test/2DAED8F3722B9B843B9981F1BD885FE7",
+        "from": "Journal of Wine Economics",
+        "date": "2018-04-26"
+      },
+      {
+        "kind": "read",
+        "title": "Hardness of Water",
+        "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+        "from": "US Geological Survey",
+        "date": "2026-08-24"
+      },
+      {
+        "kind": "read",
+        "title": "Drinking Water FAQs",
+        "url": "https://www.nyc.gov/site/dep/water/drinking-water-frequently-asked-questions.page",
+        "from": "New York City DEP"
+      },
+      {
+        "kind": "video",
+        "title": "Here’s what’s in your bottled water (Marketplace)",
+        "url": "https://www.youtube.com/watch?v=I75qa0kTeY4",
+        "from": "CBC News",
+        "date": "2018-04-06"
+      }
+    ]
+  },
+  "drinking-water-8": {
+    "about": "The weight, rim and shape of a glass can be part of the pleasure of drinking. A faster sip and a larger daily intake are different things.",
+    "origin": "A 2015 review looked at how the size and shape of containers influence what people choose and consume.[1]",
+    "agree": "I keep a favorite glass on my desk and reach for it without thinking. A glass I dislike stays in the cupboard.",
+    "disagree": "I might enjoy the same amount more. How often I get up for a refill depends on thirst and whether I’m busy.",
+    "facts": "The review found very weak evidence from a small study of bottle shape and water intake.[1] A separate glass experiment measured how fast people drank sparkling apple juice.[2] Neither tested what a favorite glass does over a whole day.",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Portion, package or tableware size for changing selection and consumption of food, alcohol and tobacco",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579823/",
+        "from": "Cochrane",
+        "date": "2015-09-14"
+      },
+      {
+        "kind": "study",
+        "title": "Impact of glass shape on time taken to drink a soft drink: A laboratory-based experiment",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30148889",
+        "from": "PubMed",
+        "date": "2018"
+      },
+      {
+        "kind": "study",
+        "title": "Fine Water: A Blind Taste Test",
+        "url": "https://www.cambridge.org/core/journals/journal-of-wine-economics/article/abs/fine-water-a-blind-taste-test/2DAED8F3722B9B843B9981F1BD885FE7",
+        "from": "Journal of Wine Economics",
+        "date": "2018-04-26"
+      }
+    ]
+  },
+  "drinking-water-9": {
+    "about": "A blessing might give water a sacred role, change how a person experiences it or leave a physical difference that a lab could detect. Those are distinct claims.",
+    "origin": "Catholics use holy water as a reminder of baptism.[1] In 2021 a Catholic writer linked the practice to a description of a priest preparing holy water in the biblical book of Numbers.[2]",
+    "agree": "Something can change in its relation to the sacred even when its chemistry stays the same. That change belongs to the water too.",
+    "disagree": "A meaningful ritual can change the person drinking or touching the water. I’d need evidence before locating the change in the liquid.",
+    "facts": "The Catholic catechism describes holy water in religious terms.[1] A 2009 physics review describes how rapidly liquid water loses molecular patterns.[3] It did not test blessings, and a religious meaning is outside that measurement.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Catechism of the Catholic Church",
+        "url": "https://www.usccb.org/sites/default/files/flipbooks/catechism/884/",
+        "from": "US Conference of Catholic Bishops"
+      },
+      {
+        "kind": "opinion",
+        "title": "The Bible’s Recipe for Holy Water",
+        "url": "https://www.catholic.com/magazine/online-edition/the-bibles-recipe-for-holy-water",
+        "from": "Catholic Answers",
+        "date": "2021-07-26"
+      },
+      {
+        "kind": "study",
+        "title": "Ultrafast memory loss and relaxation processes in hydrogen-bonded systems.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19663683/",
+        "from": "Biological Chemistry",
+        "date": "2009-11"
+      }
+    ]
+  },
+  "drinking-water-10": {
+    "about": "A test can look for a particular drug at a very low concentration. Predicting a result for one kitchen means knowing its water source and treatment.",
+    "origin": "Researchers have studied how medicines might enter drinking water since the 1960s, according to Britain’s Drinking Water Inspectorate.[1]",
+    "agree": "If wastewater reaches rivers that supply towns, I’d expect a sensitive enough test to find something in my glass.",
+    "disagree": "The route from a river to my kitchen includes several chances for a trace to disappear. I wouldn’t assume a detection here.",
+    "facts": "In 2021 the US Geological Survey reported finding traces of medicines in a study of taps at 20 homes on Cape Cod, Massachusetts.[4] Britain’s drinking water inspectorate reports no appreciable health risk from the absent or very low levels in the studies it cites.[1] In 2026 the US EPA announced wider screening for medicines and other pollutants.[2] None of these findings predicts the result at a particular tap.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Pharmaceuticals and drinking water",
+        "url": "https://www.dwi.gov.uk/pharmaceuticals-and-drinking-water/",
+        "from": "Drinking Water Inspectorate"
+      },
+      {
+        "kind": "read",
+        "title": "Study to Better Understand Emerging Contaminants in Drinking Water",
+        "url": "https://www.epa.gov/ground-water-and-drinking-water/study-better-understand-emerging-contaminants-drinking-water",
+        "from": "US EPA",
+        "date": "2026-09-10"
+      },
+      {
+        "kind": "read",
+        "title": "Pharmaceuticals in drinking-water",
+        "url": "https://www.who.int/publications/i/item/9789241502085",
+        "from": "World Health Organization",
+        "date": "2012-05-31"
+      },
+      {
+        "kind": "study",
+        "title": "Inorganic and Organic Chemical Mixtures Detected in both Public and Private Tap Water in Cape Cod, Massachusetts",
+        "url": "https://www.usgs.gov/programs/environmental-health-program/science/inorganic-and-organic-chemical-mixtures-detected-both",
+        "from": "US Geological Survey",
+        "date": "2021-05-26"
+      }
+    ]
+  }
+}

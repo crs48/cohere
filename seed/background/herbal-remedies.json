@@ -1,0 +1,253 @@
+{
+  "herbal-remedies-1": {
+    "about": "Imagine a chemist purifies a substance from a leaf and a colleague makes the very same substance from scratch. The dose and purity match, so the choice comes down to how it was made.",
+    "origin": "In 2004 researchers asked students and American adults how much they cared about the source of their food and medicine.[1] They even asked what people would pick if the choices were chemically identical.[1]",
+    "agree": "I like the idea of a medicine that starts with growing something. If I knew the crop was grown responsibly, I’d be glad my purchase helped keep that work going.",
+    "disagree": "I care about the contents of the bottle. If a lab can make the same thing with less land or at a lower price, I see a good reason to buy it that way.",
+    "facts": "In a 2013 trial, young men got equal doses of vitamin C from kiwifruit or a tablet.[2] Researchers found no clear difference in how much reached the blood or muscle.[2] The fruit itself contained more than vitamin C, so even this comparison goes beyond origin alone.[2]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Preference for natural: instrumental and ideational/moral motivations, and the contrast between foods and medicines",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15458801/",
+        "from": "Appetite",
+        "date": "2004-10"
+      },
+      {
+        "kind": "study",
+        "title": "A randomized steady-state bioavailability study of synthetic versus natural (kiwifruit-derived) vitamin C",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24067392/",
+        "from": "Nutrients",
+        "date": "2013-09-17"
+      },
+      {
+        "kind": "read",
+        "title": "Natural Doesn’t Necessarily Mean Safer, or Better",
+        "url": "https://www.nccih.nih.gov/health/know-science/natural-doesnt-mean-better",
+        "from": "NCCIH"
+      },
+      {
+        "kind": "wiki",
+        "title": "Appeal to nature",
+        "url": "https://en.wikipedia.org/wiki/Appeal_to_nature",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "herbal-remedies-2": {
+    "about": "A leaf on a box might mean an ingredient came from a plant, the maker did little to process it or nothing artificial went into the product. Those are different promises.",
+    "origin": "In 2016 the US Federal Trade Commission ruled that a sunscreen maker had misled buyers by calling its product all natural.[1] A synthetic ingredient made up 8% of the formula.[1]",
+    "agree": "If the word helps sell a medicine, I should be able to check the claim. A few words about what came from where would let me judge it for myself.",
+    "disagree": "A definition could make the word sound like an official seal of approval. I’d use the limited space on the box for ingredients, warnings and evidence of benefit.",
+    "facts": "In experiments published online in 2015, people choosing between imaginary drugs rated the natural option safer even when told the risks were equal.[2] The US Food and Drug Administration warns that calling a supplement natural gives no assurance of safety.[3]",
+    "links": [
+      {
+        "kind": "news",
+        "title": "FTC Rules California Naturel, Inc. Misled Consumers, Violated the FTC Act",
+        "url": "https://www.ftc.gov/news-events/news/press-releases/2016/12/ftc-rules-california-naturel-inc-misled-consumers-violated-ftc-act",
+        "from": "Federal Trade Commission",
+        "date": "2016-12"
+      },
+      {
+        "kind": "study",
+        "title": "The Influence of Safety, Efficacy, and Medical Condition Severity on Natural versus Synthetic Drug Preference",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26683247/",
+        "from": "Medical Decision Making",
+        "date": "2015-12-18"
+      },
+      {
+        "kind": "read",
+        "title": "FDA 101: Dietary Supplements",
+        "url": "https://www.fda.gov/consumers/consumer-updates/fda-101-dietary-supplements",
+        "from": "FDA"
+      },
+      {
+        "kind": "video",
+        "title": "Dietary Supplements: Questions To Ask | Federal Trade Commission",
+        "url": "https://www.youtube.com/watch?v=CSP07ivTbLs",
+        "from": "FTCvideos",
+        "date": "2017-05-09"
+      }
+    ]
+  },
+  "herbal-remedies-3": {
+    "about": "An herbal capsule and a prescription might each seem fine on their own. A pharmacist who sees both could check whether one changes how the other works.[1][2]",
+    "origin": "In a 2023 US guide, the National Institutes of Health encouraged people to share a list of medicines and supplements with their health professionals, including pharmacists.[2]",
+    "agree": "My pharmacist already knows what I pick up on prescription. Showing them the bottles I buy elsewhere seems a small price for catching a combination that could hurt me.",
+    "disagree": "I’d prefer to go over everything with the doctor who knows why I’m taking it and can change the plan. Separate reviews can leave me with conflicting instructions.",
+    "facts": "A 2025 US research summary warns that St John’s wort can weaken some birth control pills and the blood thinner warfarin.[1] For other combinations, including Asian ginseng with some blood pressure drugs, the risk is less clear.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "St. John’s Wort: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/st-johns-wort",
+        "from": "NCCIH",
+        "date": "2025-05"
+      },
+      {
+        "kind": "read",
+        "title": "Dietary Supplements: What You Need to Know",
+        "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/",
+        "from": "NIH Office of Dietary Supplements",
+        "date": "2023-01-04"
+      },
+      {
+        "kind": "read",
+        "title": "6 Tips: How Herbs Can Interact With Medicines",
+        "url": "https://www.nccih.nih.gov/health/tips/tips-how-herbs-can-interact-with-medicines",
+        "from": "NCCIH"
+      },
+      {
+        "kind": "video",
+        "title": "Dietary Supplements Video – Brigham and Women’s Hospital",
+        "url": "https://www.youtube.com/watch?v=tWZnNsl6n0s",
+        "from": "Brigham And Women’s Hospital",
+        "date": "2017-06-01"
+      }
+    ]
+  },
+  "herbal-remedies-4": {
+    "about": "A batch is a group of bottles made together. A lab outside the company could check a sample for the right plant, the strength on the label and unwanted ingredients before any bottles leave.",
+    "origin": "A US rule published in 2007 allows makers of dietary supplements to check selected finished batches using a sound sampling plan.[2] Checking every batch is another option.[2]",
+    "agree": "One harvest can be different from the next. A company with a shipment to get out the door has a reason to accept a doubtful result that an outside lab could question.",
+    "disagree": "A careful sampling plan could catch more problems for the same money if it focused on risky ingredients and new suppliers. An outside test is only as good as what it looks for.",
+    "facts": "A 2021 review covered 2,386 herbal products tested in 37 countries.[1] Chemical tests found 73% genuine and 27% altered or mixed with other material.[1] The sample can’t tell us how often this happens across all sales. A quality seal doesn’t show that a remedy works.[3]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Chemical Authentication of Botanical Ingredients: A Review of Commercial Herbal Products",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33935790/",
+        "from": "Frontiers in Pharmacology",
+        "date": "2021-04-15"
+      },
+      {
+        "kind": "law",
+        "title": "21 CFR § 111.75 - What must you do to determine whether specifications are met?",
+        "url": "https://www.law.cornell.edu/cfr/text/21/111.75",
+        "from": "Cornell Legal Information Institute",
+        "date": "2008-05-14"
+      },
+      {
+        "kind": "read",
+        "title": "Dietary Supplements: What You Need to Know",
+        "url": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/",
+        "from": "NIH Office of Dietary Supplements",
+        "date": "2023-01-04"
+      },
+      {
+        "kind": "wiki",
+        "title": "Herbal medicine",
+        "url": "https://en.wikipedia.org/wiki/Herbal_medicine",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "herbal-remedies-5": {
+    "about": "A handwritten recipe can tell you what someone made when a child felt poorly and who taught them. Keeping that record and recommending the mixture are separate choices.",
+    "origin": "A 2019 study in Laos describes how Hmong families passed on plant knowledge by word of mouth and by letting children learn through experience.[1]",
+    "agree": "The recipe carries a memory of being cared for. I’d write down the story along with what we don’t know, so my children could keep it without feeling obliged to use it.",
+    "disagree": "The caution is the part most likely to get lost when someone copies the recipe. I’d pass on the story and leave out instructions that could give someone false confidence.",
+    "facts": "Researchers interviewed 28 people about how they learned and shared this knowledge in Laos.[1] They found that some knowledge stayed within families.[1] Those interviews documented a custom. They didn’t test the remedies for benefits or side effects.[1]",
+    "links": [
+      {
+        "kind": "study",
+        "title": "Hmong herbal medicine and herbalists in Lao PDR: pharmacopeia and knowledge transmission",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31196205/",
+        "from": "Jean Marc Dubost and colleagues",
+        "date": "2019-06-13"
+      },
+      {
+        "kind": "video",
+        "title": "Bioculture - Plants and People Interacting: Wild Roots",
+        "url": "https://www.youtube.com/watch?v=XAT62ECgaA8",
+        "from": "Missouri Botanical Garden",
+        "date": "2022-04-25"
+      },
+      {
+        "kind": "read",
+        "title": "Natural Doesn’t Necessarily Mean Safer, or Better",
+        "url": "https://www.nccih.nih.gov/health/know-science/natural-doesnt-mean-better",
+        "from": "NCCIH"
+      },
+      {
+        "kind": "wiki",
+        "title": "Traditional medicine",
+        "url": "https://en.wikipedia.org/wiki/Traditional_medicine",
+        "from": "Wikipedia"
+      }
+    ]
+  },
+  "herbal-remedies-6": {
+    "about": "A place of origin could mean a country on the box or a record you can follow back to a particular grower and harvest. Only the second lets you ask how that crop was handled.",
+    "origin": "The European Medicines Agency’s 2025 guidance asks for the country and region of harvest for both cultivated and wild medicinal plants.[1] Those records are for the supply chain.[1]",
+    "agree": "I’d like to know whose work I’m paying for. A trail back to the grower could help answer questions about a bad batch or the way wild plants were collected.",
+    "disagree": "A famous growing region can command a premium even for a poor crop. I’d put my money toward tests of what’s actually in the packet.",
+    "facts": "In 2010 researchers in India reported that oils from the same kind of plant grown at different heights in the mountains had different chemical mixtures.[2] That finding alone can’t tell a buyer which harvest, if either, would make a better remedy.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Guideline on Good Agricultural and Collection Practice (GACP) for starting materials of herbal origin",
+        "url": "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-good-agricultural-collection-practice-gacp-starting-materials-herbal-origin-revision-1_en.pdf",
+        "from": "European Medicines Agency",
+        "date": "2025-07-09"
+      },
+      {
+        "kind": "study",
+        "title": "Oil constituents of Artemisia nilagirica var. septentrionalis growing at different altitudes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21299131/",
+        "from": "Natural Product Communications",
+        "date": "2010-12"
+      },
+      {
+        "kind": "study",
+        "title": "Chemical Authentication of Botanical Ingredients: A Review of Commercial Herbal Products",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33935790/",
+        "from": "Frontiers in Pharmacology",
+        "date": "2021-04-15"
+      },
+      {
+        "kind": "video",
+        "title": "Bioculture - Plants and People Interacting: Wild Roots",
+        "url": "https://www.youtube.com/watch?v=XAT62ECgaA8",
+        "from": "Missouri Botanical Garden",
+        "date": "2022-04-25"
+      }
+    ]
+  },
+  "herbal-remedies-7": {
+    "about": "Knowing which plant a community uses can give researchers a lead. A company might then spend years testing a drug before there’s anything to sell. A profit share would tie payment to sales and costs.",
+    "origin": "In 2003 the South African San Council and a research organization agreed to share benefits from research on the hoodia plant.[2] Payments to the council began in 2005.[2]",
+    "agree": "Generations of people kept that knowledge alive. If it helps a company earn money long after the research is over, the people who supplied the lead deserve a continuing share.",
+    "disagree": "A profit share could mean waiting decades for nothing, especially if the drug fails. I’d negotiate payment for the knowledge up front and give the community a say in the research.",
+    "facts": "The Nagoya Protocol took effect in 2014.[3] It calls on countries that join to provide for fair sharing with Indigenous and local communities for uses of traditional knowledge tied to genetic resources.[1] The terms are for the parties to agree on, and the benefits can include things other than money.[1]",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Article 5. Fair and Equitable Benefit-sharing",
+        "url": "https://www.cbd.int/abs/text/articles?sec=abs-05",
+        "from": "Convention on Biological Diversity",
+        "date": "2010-10-29"
+      },
+      {
+        "kind": "study",
+        "title": "Benefit sharing and access to essential health care: a happy marriage?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18592881/",
+        "from": "Medicine and Law",
+        "date": "2008-03"
+      },
+      {
+        "kind": "wiki",
+        "title": "Nagoya Protocol",
+        "url": "https://en.wikipedia.org/wiki/Nagoya_Protocol",
+        "from": "Wikipedia"
+      },
+      {
+        "kind": "video",
+        "title": "The Nagoya Protocol and Traditional Knowledge",
+        "url": "https://www.youtube.com/watch?v=Y4XSWQyNfhg",
+        "from": "Confederação Nacional da Indústria",
+        "date": "2021-04-06"
+      }
+    ]
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "watersheds-1": {
+    "about": "The source could be a well under town, a distant reservoir or a mix of rivers. A treatment plant on the edge of town may be only a stop along the way.",
+    "origin": "US community water reports give customers a starting point by naming the lake, river or underground source that supplies them.[1]",
+    "agree": "I’ve followed the name on the water report back to a real place. It helps me picture whose decisions affect my glass.",
+    "disagree": "I know my provider, but several sources feed the system. I couldn’t put a pin on the one that supplied breakfast.",
+    "facts": "New York’s Ashokan Reservoir entered service in 1915, about 73 miles north of the city.[2] Its water ordinarily mixes with another supply before reaching New York City.[2] A local supply can have several right answers.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "CCR Information for Consumers",
+        "url": "https://www.epa.gov/ccr/ccr-information-consumers",
+        "from": "US EPA",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "read",
+        "title": "Ashokan Reservoir",
+        "url": "https://www.nyc.gov/site/dep/water/ashokan-reservoir.page",
+        "from": "New York City DEP"
+      },
+      {
+        "kind": "video",
+        "title": "Take a tour of the James E. Anderson Water Treatment Plant",
+        "url": "https://www.youtube.com/watch?v=ru1GvSb0oxE",
+        "from": "CityPortStLucie",
+        "date": "2020-12-20"
+      },
+      {
+        "kind": "read",
+        "title": "Watersheds and Drainage Basins",
+        "url": "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins",
+        "from": "US Geological Survey"
+      }
+    ]
+  },
+  "watersheds-2": {
+    "about": "Imagine following the route on public paths where possible and tracing the hidden stretches on a map. Parts may run far below the surface.",
+    "origin": "New York’s Catskill system carries water under the Hudson River on its way from Ashokan Reservoir to the city.[1]",
+    "agree": "I’d remember the stream crossings, pumps and hills in a way I never would from a diagram. I’d feel a stake in those places.",
+    "disagree": "The parts I most want to see are inside the plant. I’d learn more from a short tour than from a long walk above buried pipes.",
+    "facts": "The Catskill Aqueduct runs 92 miles and reaches a depth of more than a thousand feet.[1] A Florida utility’s 2020 tour shows how water from an underground source is treated before it reaches homes.[3]",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Ashokan Reservoir",
+        "url": "https://www.nyc.gov/site/dep/water/ashokan-reservoir.page",
+        "from": "New York City DEP"
+      },
+      {
+        "kind": "read",
+        "title": "How Water Treatment Works",
+        "url": "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html",
+        "from": "CDC",
+        "date": "2026-11-10"
+      },
+      {
+        "kind": "video",
+        "title": "Take a tour of the James E. Anderson Water Treatment Plant",
+        "url": "https://www.youtube.com/watch?v=ru1GvSb0oxE",
+        "from": "CityPortStLucie",
+        "date": "2020-12-20"
+      }
+    ]
+  },
+  "watersheds-3": {
+    "about": "A watershed follows the land draining into a river. The people who depend on it can live far outside the town considering a mine.[2]",
+    "origin": "In Alaska the proposed Pebble mine brought the future of downstream salmon fisheries into a decision about waste disposal near the headwaters.[1]",
+    "agree": "A town upstream could keep the jobs while fishing communities bear the risk. Those communities deserve a vote with real weight.",
+    "disagree": "The boundary of the electorate could stretch for hundreds of miles. Binding water protections might be fairer than a distant majority.",
+    "facts": "In 2023 the US EPA limited certain discharges linked to development at Pebble under the Clean Water Act.[1] The agency cited harm to salmon fishing areas after scientific review and public engagement.[1] The decision rested with the agency.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Final Determination for Pebble Deposit Area",
+        "url": "https://www.epa.gov/bristolbay/final-determination-pebble-deposit-area",
+        "from": "US EPA",
+        "date": "2023-01-30"
+      },
+      {
+        "kind": "read",
+        "title": "Watersheds and Drainage Basins",
+        "url": "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins",
+        "from": "US Geological Survey"
+      },
+      {
+        "kind": "read",
+        "title": "Basic Information about Source Water Protection",
+        "url": "https://www.epa.gov/sourcewaterprotection/basic-information-about-source-water-protection",
+        "from": "US EPA",
+        "date": "2026-01-13"
+      }
+    ]
+  },
+  "watersheds-4": {
+    "about": "A permit to draw water can cover a large operation. Local control could mean a town gets to refuse an expansion even if another agency issues the permit.",
+    "origin": "Ontario announced changes in 2021 giving municipalities more say over groundwater withdrawals for bottled water.[1]",
+    "agree": "Residents depend on the source through dry years. They should be able to leave water in the ground even if a company can pay.",
+    "disagree": "A shared water source can extend across town lines. One council should not get the last word on behalf of everyone.",
+    "facts": "Ontario’s legislation requires municipal support for certain applications for bottling withdrawals of at least 379,000 liters a day.[2] The change concerned new or increased withdrawals.[1] That is narrower than a power to close any existing operation.",
+    "links": [
+      {
+        "kind": "news",
+        "title": "Ontario Strengthens the Protection of Water Resources",
+        "url": "https://news.ontario.ca/m/60966",
+        "from": "Government of Ontario",
+        "date": "2021-03-31"
+      },
+      {
+        "kind": "law",
+        "title": "Better for People, Smarter for Business Act, 2020",
+        "url": "https://ero.ontario.ca/public/2020-12/b213ra_e.pdf",
+        "from": "Government of Ontario",
+        "date": "2020"
+      },
+      {
+        "kind": "read",
+        "title": "Watersheds and Drainage Basins",
+        "url": "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins",
+        "from": "US Geological Survey"
+      }
+    ]
+  },
+  "watersheds-5": {
+    "about": "Consultation gives people a chance to explain what a spring means to them. A right to refuse lets them prevent the project even after a public hearing.",
+    "origin": "Australia’s Northern Territory protects sacred places through laws and agreements that can apply to sites outside a formal register.[1]",
+    "agree": "A spring can be irreplaceable to a community. A payment or another water source could never restore a sacred relationship.",
+    "disagree": "When several communities depend on the same water, a shared decision may be fairer than giving any one group a veto.",
+    "facts": "Australia’s Office of Township Leasing describes duties to consult traditional owners and prevent harm to sacred places.[1] In New Zealand a 2017 settlement gave a river its own representatives.[2] Those are different ways to give a place a voice.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Sacred sites",
+        "url": "https://www.otl.gov.au/township-leasing/journey-pathways/sacred-sites",
+        "from": "Office of Township Leasing"
+      },
+      {
+        "kind": "news",
+        "title": "First Te Pou Tupua appointed",
+        "url": "https://www.beehive.govt.nz/release/first-te-pou-tupua-appointed",
+        "from": "New Zealand Government",
+        "date": "2017-09-04"
+      },
+      {
+        "kind": "read",
+        "title": "Watersheds and Drainage Basins",
+        "url": "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins",
+        "from": "US Geological Survey"
+      },
+      {
+        "kind": "video",
+        "title": "A river becomes a legal person in New Zealand",
+        "url": "https://www.youtube.com/watch?v=wrs9cTLtta4",
+        "from": "Brut",
+        "date": "2017-09-05"
+      }
+    ]
+  },
+  "watersheds-6": {
+    "about": "An independent representative could argue for the health of a river even if every person in the lawsuit stood to gain from drawing more water.",
+    "origin": "New Zealand recognized the Whanganui River as a legal person through a settlement with Whanganui iwi in 2017.[1][2]",
+    "agree": "A river can lose its flow or its fish without a landowner losing money. Someone should be able to speak directly for that loss.",
+    "disagree": "People can disagree about what a river needs. A single representative may make those judgments harder for the public to question.",
+    "facts": "The Whanganui role is held jointly by two people appointed by the Crown and iwi.[2] Their job includes speaking for the river and protecting its health.[2] Their work extends beyond court cases.",
+    "links": [
+      {
+        "kind": "law",
+        "title": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
+        "url": "https://www.legislation.govt.nz/act/public/2017/7/en/latest/sections/DLM6831461.html",
+        "from": "New Zealand Legislation",
+        "date": "2017"
+      },
+      {
+        "kind": "news",
+        "title": "First Te Pou Tupua appointed",
+        "url": "https://www.beehive.govt.nz/release/first-te-pou-tupua-appointed",
+        "from": "New Zealand Government",
+        "date": "2017-09-04"
+      },
+      {
+        "kind": "law",
+        "title": "Final Determination for Pebble Deposit Area",
+        "url": "https://www.epa.gov/bristolbay/final-determination-pebble-deposit-area",
+        "from": "US EPA",
+        "date": "2023-01-30"
+      },
+      {
+        "kind": "video",
+        "title": "A river becomes a legal person in New Zealand",
+        "url": "https://www.youtube.com/watch?v=wrs9cTLtta4",
+        "from": "Brut",
+        "date": "2017-09-05"
+      }
+    ]
+  },
+  "watersheds-7": {
+    "about": "Buying land around a reservoir gives a water supplier a say over development far from the homes it serves. A conservation agreement can leave ownership in local hands.[1]",
+    "origin": "New York City’s 1997 watershed agreement called for efforts to secure sensitive land such as wetlands and floodplains.[1]",
+    "agree": "A willing sale can protect forests that filter runoff for generations. It may save city residents the cost of extra treatment.",
+    "disagree": "A city with deep pockets could shape a smaller town’s future. Local residents need land for homes and businesses too.",
+    "facts": "New York City describes voluntary purchases and agreements that limit development while owners keep the land.[1] Its Ashokan Reservoir lies about 73 miles north of the city.[2] Protection can therefore affect towns far from the customers.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Assistance for Homeowners & Landowners",
+        "url": "https://www.nyc.gov/site/dep/environment/assistance-for-homeowners-landowners.page",
+        "from": "New York City DEP"
+      },
+      {
+        "kind": "read",
+        "title": "Ashokan Reservoir",
+        "url": "https://www.nyc.gov/site/dep/water/ashokan-reservoir.page",
+        "from": "New York City DEP"
+      },
+      {
+        "kind": "read",
+        "title": "Basic Information about Source Water Protection",
+        "url": "https://www.epa.gov/sourcewaterprotection/basic-information-about-source-water-protection",
+        "from": "US EPA",
+        "date": "2026-01-13"
+      }
+    ]
+  },
+  "watersheds-8": {
+    "about": "A curbside rain garden is a shallow planted area that takes in runoff. A design can let water soak into the soil or drain through a pipe.[1]",
+    "origin": "US street designers have used planted boxes and lowered beds to catch water running off roads and sidewalks.[1]",
+    "agree": "I’d walk a little farther from the car if the space outside my door could catch a downpour and grow something.",
+    "disagree": "Losing a nearby space can be a real hardship for someone with limited mobility. I’d look for room along a parking lot first.",
+    "facts": "The US EPA lists street plantings and pavement that lets water through among ways to manage rain.[1] It also describes beds around parking lots and in medians.[1] Some layouts can keep the spaces.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Types of Green Infrastructure",
+        "url": "https://www.epa.gov/green-infrastructure/types-green-infrastructure",
+        "from": "US EPA"
+      },
+      {
+        "kind": "read",
+        "title": "Basic Information about Source Water Protection",
+        "url": "https://www.epa.gov/sourcewaterprotection/basic-information-about-source-water-protection",
+        "from": "US EPA",
+        "date": "2026-01-13"
+      },
+      {
+        "kind": "read",
+        "title": "Watersheds and Drainage Basins",
+        "url": "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins",
+        "from": "US Geological Survey"
+      },
+      {
+        "kind": "video",
+        "title": "Helping Nature Heal Itself: Parking Lots and Rain Gardens",
+        "url": "https://www.youtube.com/watch?v=bFcvKNBOmtE",
+        "from": "The Nature Conservancy",
+        "date": "2017-11-27"
+      },
+      {
+        "kind": "video",
+        "title": "Stormwater@Home - Episode 3: Rain Garden",
+        "url": "https://www.youtube.com/watch?v=xodGrjCvrgU",
+        "from": "University of Illinois Extension",
+        "date": "2019-05-21"
+      }
+    ]
+  },
+  "watersheds-9": {
+    "about": "Water from showers can be collected, treated and carried to toilets through a separate system. That means another set of pipes to build and maintain.",
+    "origin": "San Francisco adopted rules for reuse in large new buildings. Flushing toilets is one of the uses its utility describes.[1]",
+    "agree": "New construction is the easiest time to lay a second set of pipes. Drinking water seems wasted on a job that needs less.",
+    "disagree": "A small house may save too little to justify the equipment and upkeep. A shared system could serve many homes at once.",
+    "facts": "San Francisco’s rule covers new projects of at least 100,000 square feet applying for a site permit after January 1, 2022.[1] The city lists several possible water sources, including used wash water.[1] That leaves room for different designs.",
+    "links": [
+      {
+        "kind": "read",
+        "title": "Onsite Water Reuse",
+        "url": "https://www.sfpuc.gov/programs/water-supply/onsite-water-reuse",
+        "from": "San Francisco PUC"
+      },
+      {
+        "kind": "read",
+        "title": "Potable Water Reuse and Drinking Water",
+        "url": "https://www.epa.gov/ground-water-and-drinking-water/potable-water-reuse-and-drinking-water",
+        "from": "US EPA"
+      },
+      {
+        "kind": "read",
+        "title": "Types of Green Infrastructure",
+        "url": "https://www.epa.gov/green-infrastructure/types-green-infrastructure",
+        "from": "US EPA"
+      },
+      {
+        "kind": "video",
+        "title": "Groundwater Replenishment System Virtual Tour (General)",
+        "url": "https://www.youtube.com/watch?v=YY1FV2S098k",
+        "from": "Orange County Water District",
+        "date": "2024-05-16"
+      }
+    ]
+  }
+}
