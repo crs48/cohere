@@ -1,6 +1,6 @@
 import { WifiOff, X } from "lucide-react"
 import { type ReactNode, useLayoutEffect, useRef } from "react"
-import { dropDraft, explain } from "@/lib/asking"
+import { dropDraft, explainProposal } from "@/lib/asking"
 import { play } from "@/lib/motion"
 import { notice, spoken } from "@/lib/notice"
 import { plural } from "@/lib/numbers"
@@ -54,7 +54,7 @@ export function Messages() {
           <>
             <p className="min-w-0 py-1.5 pr-1">
               <span className="block truncate text-muted-foreground">{rejected.question.body}</span>
-              <span>{explain(rejected.problem)}</span>
+              <span>{explainProposal(rejected.problem)}</span>
             </p>
             <button type="button" className={BUTTON} onClick={() => reword(rejected)}>
               Edit

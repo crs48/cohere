@@ -2,6 +2,24 @@ import { ASKED, MAX_BODY, tidyBody } from "../../shared/ask.ts"
 import type { AskProblem } from "../../shared/protocol.ts"
 import type { Accepted } from "../sync/store.ts"
 
+/** The writer proposes a statement. The review editor still works with questions. */
+export function explainProposal(problem: AskProblem | undefined): string {
+  switch (problem) {
+    case "short":
+      return "Add a few more words to your statement."
+    case "long":
+      return `Keep your statement to ${MAX_BODY} characters or fewer.`
+    case "link":
+      return "Leave links out of your statement."
+    case "duplicate":
+      return "This statement is already here."
+    case "limit":
+      return "That’s a lot of proposals for now. Try again later."
+    default:
+      return explain(problem)
+  }
+}
+
 export function explain(problem: AskProblem | undefined): string {
   switch (problem) {
     case "short":

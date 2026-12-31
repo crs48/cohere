@@ -203,10 +203,10 @@ test("whoever thinks better of it is back as well, on an old phone too, and has 
   // Unlike a list, this page leaves its address alone, so whatever is in there stays.
   const form = "/ask?text=Should+we+ask+this%3F&topic=voting"
   await page.goto(form)
-  const words = page.getByLabel("Your question")
+  const words = page.getByLabel("Your statement")
   await expect(words).toHaveValue("Should we ask this?")
   await words.fill("Should we ask this at all?")
-  await press(page.getByRole("button", { name: "Send it in" }))
+  await press(page.getByRole("button", { name: "Send for review" }))
   await look(page)
   await press(sheet(page).getByRole("button", { name: "Sign up on Bluesky" }))
   await deny(page).click()
@@ -596,8 +596,8 @@ test("a question that somebody writes before they sign in goes out as soon as th
   bluesky.people.push(ann)
   const text = "Social media should tell us how long we have been there"
   await page.goto("/ask?topic=social-media-rules")
-  await page.getByLabel("Your question").fill(text)
-  await press(page.getByRole("button", { name: "Send it in" }))
+  await page.getByLabel("Your statement").fill(text)
+  await press(page.getByRole("button", { name: "Send for review" }))
   await expect(sheet(page, "Sign in to ask")).toContainText("We’ll send your question when you get back.")
   await expect(sheet(page)).toContainText(text)
   await look(page)
@@ -613,7 +613,7 @@ test("a question that somebody writes before they sign in goes out as soon as th
   await expect(message(page, "Your question is live now.")).toBeVisible()
   // And there is nothing left that could be sent once more.
   await page.goto("/ask?topic=social-media-rules")
-  await expect(page.getByLabel("Your question")).toHaveValue("")
+  await expect(page.getByLabel("Your statement")).toHaveValue("")
 })
 
 test("whatever is in the way to Bluesky, the sheet says so, and nothing is lost by trying again", async ({
@@ -667,9 +667,9 @@ test("whoever is back without being signed in hears why, and can try again", asy
   bluesky.people.push(ann)
   const text = "Anybody should be able to begin again"
   await page.goto("/ask?topic=wealth-tax")
-  const words = page.getByLabel("Your question")
+  const words = page.getByLabel("Your statement")
   await words.fill(text)
-  await press(page.getByRole("button", { name: "Send it in" }))
+  await press(page.getByRole("button", { name: "Send for review" }))
   await leave(page, ann.handle)
   await expect(deny(page)).toBeVisible()
 
@@ -693,7 +693,7 @@ test("whoever is back without being signed in hears why, and can try again", asy
   await expect(sheet(page)).toHaveCount(0)
 
   bluesky.trouble = (what) => (what === "token" ? 500 : undefined)
-  await press(page.getByRole("button", { name: "Send it in" }))
+  await press(page.getByRole("button", { name: "Send for review" }))
   await leave(page, ann.handle)
   await authorize(page, ann.handle)
   const failed = message(page, "Signing in didn’t work.")
@@ -707,7 +707,7 @@ test("whoever is back without being signed in hears why, and can try again", asy
   await expect(message(page, `Signed in as @${ann.handle}`)).toBeVisible()
   // Nothing goes out that they have not sent again.
   await expect(words).toHaveValue(text)
-  await press(page.getByRole("button", { name: "Send it in" }))
+  await press(page.getByRole("button", { name: "Send for review" }))
   await expect(page.getByText("In review")).toBeVisible()
 })
 
@@ -834,8 +834,8 @@ for (const [what, width, height, size] of [
       await page.addInitScript((known) => localStorage.setItem("cohere:handle", known), known)
       await page.goto("/ask?topic=water")
       await page.addStyleTag({ content: `html { font-size: ${size}% }` })
-      await page.getByLabel("Your question").fill(wordy)
-      await press(page.getByRole("button", { name: "Send it in" }))
+      await page.getByLabel("Your statement").fill(wordy)
+      await press(page.getByRole("button", { name: "Send for review" }))
       await expect(sheet(page)).toContainText(wordy)
       await isAllThere("Close", ...names, "Type your handle")
     }

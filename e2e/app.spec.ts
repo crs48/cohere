@@ -457,6 +457,7 @@ test("the proposal link stays beside search on narrow phones", async ({ page }) 
   const propose = page.getByRole("link", { name: "Propose a statement", exact: true })
   const search = page.getByRole("button", { name: "Search", exact: true })
   await expect(propose).toBeInViewport()
+  await expect(propose).toHaveText("Propose a statement", { useInnerText: true })
   await page.evaluate(() => document.fonts.ready)
   expect(Math.abs((await middle(propose)) - (await middle(search)))).toBeLessThan(2)
 })
@@ -471,8 +472,8 @@ test("a proposal from a subtopic goes straight to Cohere for review", async ({ p
   await expect(page).toHaveURL("/ask?topic=housing")
   await expect(page.getByRole("combobox", { name: "Topic", exact: true })).toHaveValue("housing")
   const text = `Every ${testInfo.project.name} apartment block should have a shared garden.`
-  await page.getByLabel("Your question").fill(text)
-  await press(page.getByRole("button", { name: "Send it in" }))
+  await page.getByLabel("Your statement").fill(text)
+  await press(page.getByRole("button", { name: "Send for review" }))
   await expect(page.getByText("In review")).toBeVisible()
   expect([...bluesky.posts.values()].some((post) => post.record.text.includes(text))).toBe(false)
 })
@@ -498,7 +499,7 @@ test("going back takes you to where you were", async ({ page }) => {
   await expect.poll(async () => Math.abs((await middle(again)) - y)).toBeLessThan(1)
 })
 
-test("search, and ask what is not there yet", async ({ page, browser }, testInfo) => {
+test("a search can become a proposal for a new statement", async ({ page, browser }, testInfo) => {
   // It looks everywhere, wherever you start.
   await page.goto("/t/ai-safety")
   await page.getByRole("button", { name: "Search" }).click()
@@ -514,13 +515,13 @@ test("search, and ask what is not there yet", async ({ page, browser }, testInfo
   const mine = `Trains should always have a quiet ${testInfo.project.name} car`
   await field.fill(mine)
   await expect(rows(page)).toHaveCount(0)
-  await page.getByRole("link", { name: "Ask it yourself" }).click()
+  await page.getByRole("link", { name: "Propose a new statement" }).click()
 
-  await expect(page.getByLabel("Your question")).toHaveValue(mine)
-  await page.getByRole("button", { name: "Send it in" }).click()
+  await expect(page.getByLabel("Your statement")).toHaveValue(mine)
+  await page.getByRole("button", { name: "Send for review" }).click()
   await expect(page.getByText("Pick a topic for it.")).toBeVisible()
   await page.getByLabel("Topic", { exact: true }).selectOption({ label: "Getting around" })
-  await page.getByRole("button", { name: "Send it in" }).click()
+  await page.getByRole("button", { name: "Send for review" }).click()
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(mine)
   await expect(page.getByText("In review")).toBeVisible()
   await review(page.url().split("/q/")[1]!, { action: "publish", body: mine, topicId: "getting-around" })
@@ -644,7 +645,7 @@ test("a search says when nothing fits exactly, and what the filter hides", async
 
 test("a half-written question survives a look at another one", async ({ page }) => {
   await page.goto("/ask")
-  await page.getByLabel("Your question").fill("Every powerful AI should have an off switch, always")
+  await page.getByLabel("Your statement").fill("Every powerful AI should have an off switch, always")
   await page.getByLabel("Topic", { exact: true }).selectOption({ label: "AI safety" })
   // Like everywhere else, it can be answered right there. Its page is one more tap away.
   const similar = question(page, "ai-safety-1")
@@ -652,14 +653,14 @@ test("a half-written question survives a look at another one", async ({ page }) 
   await press(similar.getByRole("heading").getByRole("link"))
   await expect(page).toHaveURL(/\/q\/ai-safety-1$/)
   await page.goBack()
-  await expect(page.getByLabel("Your question")).toHaveValue("Every powerful AI should have an off switch, always")
+  await expect(page.getByLabel("Your statement")).toHaveValue("Every powerful AI should have an off switch, always")
   await expect(page.getByLabel("Topic", { exact: true })).toHaveValue("ai-safety")
 })
 
 test("a new version takes over when nobody is looking, and loses nothing", async ({ page }) => {
   await page.goto("/ask")
   await installed(page)
-  await page.getByLabel("Your question").fill("Half a thought about")
+  await page.getByLabel("Your statement").fill("Half a thought about")
   await page.evaluate(async () => {
     document.documentElement.dataset.version = "old"
     const takeover = new Promise((done) => navigator.serviceWorker.addEventListener("controllerchange", done))
@@ -674,7 +675,7 @@ test("a new version takes over when nobody is looking, and loses nothing", async
     document.dispatchEvent(new Event("visibilitychange"))
   })
   await expect(page.locator("html[data-version=old]")).toHaveCount(0)
-  await expect(page.getByLabel("Your question")).toHaveValue("Half a thought about")
+  await expect(page.getByLabel("Your statement")).toHaveValue("Half a thought about")
 })
 
 test("the address is right, however quickly you switch", async ({ page }) => {
@@ -713,8 +714,8 @@ test("a broad topic puts its subtopics first and still needs a choice", async ({
   const topic = page.getByRole("combobox", { name: "Topic", exact: true })
   await expect(topic).toHaveValue("")
   await expect(topic.locator("optgroup").first()).toHaveAttribute("label", "Money and work")
-  await page.getByLabel("Your question").fill("Every apartment should have a balcony.")
-  await press(page.getByRole("button", { name: "Send it in" }))
+  await page.getByLabel("Your statement").fill("Every apartment should have a balcony.")
+  await press(page.getByRole("button", { name: "Send for review" }))
   await expect(topic).toHaveAttribute("aria-invalid", "true")
   await expect(topic).toHaveAccessibleDescription("Pick a topic for it.")
   await topic.selectOption("housing")
@@ -724,10 +725,10 @@ test("a broad topic puts its subtopics first and still needs a choice", async ({
   await expect(topic).toHaveValue("culture")
 })
 
-test("a question somebody asked before is pointed out", async ({ page }) => {
+test("the form points out a statement that is already here", async ({ page }) => {
   await page.goto("/ask")
-  await page.getByLabel("Your question").fill("strict ai rules hold a country back")
-  await expect(page.getByRole("alert")).toHaveText("Somebody has already asked that.")
+  await page.getByLabel("Your statement").fill("strict ai rules hold a country back")
+  await expect(page.getByRole("alert")).toHaveText("This statement is already here.")
   const same = question(page, "ai-governance-2")
   await expect(same).toContainText("Strict AI rules hold a country back.")
   await choose(same, "Agree")
@@ -738,15 +739,15 @@ test("a question somebody asked before is pointed out", async ({ page }) => {
 test("a question that is turned down comes back to its writer", async ({ page, context }, testInfo) => {
   const text = `Every ${testInfo.project.name} should come with a spare battery`
   await page.goto("/ask?topic=culture")
-  await page.getByLabel("Your question").fill(text)
+  await page.getByLabel("Your statement").fill(text)
   await context.setOffline(true)
-  await page.getByRole("button", { name: "Send it in" }).click()
+  await page.getByRole("button", { name: "Send for review" }).click()
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(text)
   await somebody().ask(text.toUpperCase(), "culture")
   await context.setOffline(false)
-  await expect(page.getByLabel("Your question")).toHaveValue(text)
+  await expect(page.getByLabel("Your statement")).toHaveValue(text)
   await expect(page.getByLabel("Topic", { exact: true })).toHaveValue("culture")
-  await expect(page.getByRole("status").filter({ hasText: "Somebody has already asked that." })).toBeVisible()
+  await expect(page.getByRole("status").filter({ hasText: "This statement is already here." })).toBeVisible()
 })
 
 test("several that are turned down come back one by one", async ({ page, context }, testInfo) => {
@@ -759,16 +760,16 @@ test("several that are turned down come back one by one", async ({ page, context
   await context.setOffline(true)
   for (const text of texts) {
     await page.getByRole("link", { name: "Propose a statement", exact: true }).click()
-    await page.getByLabel("Your question").fill(text)
+    await page.getByLabel("Your statement").fill(text)
     await page.getByLabel("Topic", { exact: true }).selectOption("culture")
-    await page.getByRole("button", { name: "Send it in" }).click()
+    await page.getByRole("button", { name: "Send for review" }).click()
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(text)
   }
   await page.getByRole("link", { name: "Questions", exact: true }).filter({ visible: true }).click()
   for (const text of texts) await somebody().ask(text.toUpperCase(), "culture")
   await context.setOffline(false)
 
-  const message = page.getByRole("status").filter({ hasText: "Somebody has already asked that." })
+  const message = page.getByRole("status").filter({ hasText: "This statement is already here." })
   await expect(message).toContainText(texts[0]!)
   const { x, width } = (await message.locator("div").filter({ hasText: texts[0]! }).boundingBox())!
   expect(x).toBeGreaterThanOrEqual(0)
@@ -778,7 +779,7 @@ test("several that are turned down come back one by one", async ({ page, context
   await message.getByRole("button", { name: "Dismiss" }).click()
   await expect(message).toContainText(texts[1]!)
   await message.getByRole("button", { name: "Edit" }).click()
-  await expect(page.getByLabel("Your question")).toHaveValue(texts[1]!)
+  await expect(page.getByLabel("Your statement")).toHaveValue(texts[1]!)
   await expect(message).toBeHidden()
 })
 
@@ -844,7 +845,7 @@ test("only the part of the site that you are in is marked", async ({ page }) => 
   await expect(marked).toHaveText("Topics")
   // The page for asking is none of these parts.
   await page.goto("/ask")
-  await expect(page.getByLabel("Your question")).toBeVisible()
+  await expect(page.getByLabel("Your statement")).toBeVisible()
   await expect(marked).toHaveCount(0)
 })
 
@@ -855,8 +856,8 @@ test("new questions are announced, not pushed in under your finger", async ({ pa
   await enter(other.context())
   await other.goto("/ask?topic=housing")
   const text = `Every ${testInfo.project.name} street needs a bench or two`
-  await other.getByLabel("Your question").fill(text)
-  await other.getByRole("button", { name: "Send it in" }).click()
+  await other.getByLabel("Your statement").fill(text)
+  await other.getByRole("button", { name: "Send for review" }).click()
   await expect(other.getByText("In review")).toBeVisible()
   await review(other.url().split("/q/")[1]!, { action: "publish", body: text, topicId: "housing" })
   // Where there is no room for a button beside the others, it is a dot on "New".
@@ -993,8 +994,8 @@ test("an old phone can do it all as well", async ({ page }) => {
   await expect(rows(page)).toHaveCount(1)
   await page.getByRole("button", { name: "Search" }).click()
   await page.getByRole("searchbox").fill("xylophones")
-  await page.getByRole("link", { name: "Ask it yourself" }).click()
-  await expect(page.getByLabel("Your question")).toHaveValue("xylophones")
+  await page.getByRole("link", { name: "Propose a new statement" }).click()
+  await expect(page.getByLabel("Your statement")).toHaveValue("xylophones")
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /^You/ }).click()
   const readable = (element: Locator) =>
     element.evaluate((it) => getComputedStyle(it).color !== getComputedStyle(it).backgroundColor)
@@ -1136,7 +1137,7 @@ test.describe("with a keyboard", () => {
     await rows(page).first().waitFor()
     await page.keyboard.press("c")
     await expect(page).toHaveURL("/ask?topic=voting")
-    await expect(page.getByLabel("Your question")).toBeFocused()
+    await expect(page.getByLabel("Your statement")).toBeFocused()
     await page.keyboard.press("Escape")
     await expect(page).toHaveURL("/t/voting")
     await page.keyboard.press("ControlOrMeta+k")
@@ -1144,7 +1145,7 @@ test.describe("with a keyboard", () => {
     await expect(page.getByRole("option", { selected: true })).toContainText("Propose a statement")
     await page.keyboard.press("Enter")
     await expect(page).toHaveURL("/ask?topic=voting")
-    await expect(page.getByLabel("Your question")).toBeFocused()
+    await expect(page.getByLabel("Your statement")).toBeFocused()
   })
 
   test("letters answer, J and K move", async ({ page }) => {
@@ -1367,7 +1368,7 @@ test.describe("with a keyboard", () => {
     // Letters belong to the menu as long as it is there, and what does not exist can be asked.
     await page.keyboard.press("ControlOrMeta+k")
     await page.keyboard.type("sax")
-    await expect(current).toHaveText("Ask “sax”")
+    await expect(current).toHaveText("Propose “sax”")
     await expect(page.locator(".answers[data-answered]")).toHaveCount(1)
     await page.keyboard.press("Escape")
     await expect(field).toHaveCount(0)

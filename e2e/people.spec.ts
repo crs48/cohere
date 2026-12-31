@@ -761,7 +761,7 @@ test.describe("with a keyboard", () => {
     await page.keyboard.press("ControlOrMeta+k")
     await expect(menu(page)).toBeFocused()
     await page.keyboard.type("take back")
-    await expect(page.getByRole("option", { name: "Ask “take back”" })).toBeVisible()
+    await expect(page.getByRole("option", { name: "Propose “take back”" })).toBeVisible()
     await expect(page.getByRole("option", { name: "Take back my answer" })).toHaveCount(0)
     await page.keyboard.press("Escape")
     await expect(menu(page)).toHaveCount(0)
@@ -827,7 +827,7 @@ test.describe("with a keyboard", () => {
     await goTo(ben)
     // Nobody finds a stranger that way.
     await find("sequoia")
-    await expect(page.getByRole("option", { name: "Ask “sequoia”" })).toBeVisible()
+    await expect(page.getByRole("option", { name: "Propose “sequoia”" })).toBeVisible()
     await expect(page.getByRole("group", { name: "People" })).toHaveCount(0)
     await expect(page.getByRole("option").filter({ hasText: sam.name })).toHaveCount(0)
     await page.keyboard.press("Escape")
@@ -1214,8 +1214,8 @@ test("in a page that the browser translates, names and numbers still change", as
   // Nobody else sees a question of yours yet, but you can say what you think.
   await page.goto("/ask?topic=dating")
   const which = `${testInfo.project.name} ${testInfo.repeatEachIndex}`
-  await page.getByLabel("Your question").fill(`Would you go to dance number ${which} on your own?`)
-  await page.getByRole("button", { name: "Send it in" }).click()
+  await page.getByLabel("Your statement").fill(`Would you go to dance number ${which} on your own?`)
+  await page.getByRole("button", { name: "Send for review" }).click()
   await expect(main(page)).toContainText("You can answer it already.")
   await look(page)
   await press(button(article, "Agree"))

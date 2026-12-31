@@ -269,7 +269,7 @@ test.describe("with a finger", () => {
       Object.defineProperty(visualViewport!, "height", { configurable: true, get: () => 320 })
       visualViewport!.dispatchEvent(new Event("resize"))
     })
-    await page.getByLabel("Your question").fill("The law should limit how fast rent")
+    await page.getByLabel("Your statement").fill("The law should limit how fast rent")
     const closest = page.getByRole("link", { name: /^Already here: / })
     await expect(closest).toContainText("rent")
     await closest.tap()
@@ -278,10 +278,10 @@ test.describe("with a finger", () => {
 
   test("you can send your question off while similar ones are shown below it", async ({ page }) => {
     await page.goto("/ask?topic=ai-safety")
-    await page.getByLabel("Your question").fill("Every powerful AI should have an off switch, always")
+    await page.getByLabel("Your statement").fill("Every powerful AI should have an off switch, always")
     await expect(page.getByRole("heading", { name: "Already here" })).toBeVisible()
     await still(page)
-    await expect(page.getByRole("button", { name: "Send it in" })).toBeInViewport({ ratio: 1 })
+    await expect(page.getByRole("button", { name: "Send for review" })).toBeInViewport({ ratio: 1 })
   })
 })
 

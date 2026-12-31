@@ -12,11 +12,13 @@ test("visitors can start a statement from the navigation before signing in", asy
   await page.goto("/")
   const propose = page.getByRole("link", { name: "Propose a statement", exact: true })
   await expect(propose).toBeInViewport()
-  await expect(propose).toContainText("Propose", { useInnerText: true })
+  await expect(propose).toContainText("Propose a statement", { useInnerText: true })
   await press(propose)
   await expect(page).toHaveURL("/ask")
-  await expect(page.getByLabel("Your question")).toBeVisible()
+  await expect(page.getByLabel("Your statement")).toBeVisible()
   await expect(page.getByRole("combobox", { name: "Topic", exact: true })).toHaveValue("")
+  await expect(page.getByRole("button", { name: "Send for review" })).toBeVisible()
+  await expect(page.locator("form")).not.toContainText(/\b(ask|question)\b/i)
 })
 
 test("when public proposals are off the proposals page still leads to the form", async ({ page }) => {
@@ -25,7 +27,7 @@ test("when public proposals are off the proposals page still leads to the form",
   await expect(page.getByText(/Public proposals aren’t connected/)).toBeVisible()
   await press(page.locator("main > div").getByRole("link", { name: "Propose a statement" }))
   await expect(page).toHaveURL("/ask")
-  await expect(page.getByLabel("Your question")).toBeVisible()
+  await expect(page.getByLabel("Your statement")).toBeVisible()
 })
 
 test("reading proposals and choosing a feed do not require a Bluesky account", async ({ page }) => {
@@ -52,7 +54,7 @@ test("a public draft survives a cancelled connection and can still go to private
   const { did } = await enter(context)
   const text = `Every ${testInfo.project.name} train should have a quiet carriage`
   await page.goto("/ask?topic=culture")
-  await page.getByLabel("Your question").fill(text)
+  await page.getByLabel("Your statement").fill(text)
   await press(page.getByRole("link", { name: "Propose it publicly on Bluesky" }))
   await expect(page.getByLabel("Your proposal")).toHaveValue(text)
   await expect(page.getByText(proposalText(text), { exact: true })).toBeVisible()
@@ -62,7 +64,7 @@ test("a public draft survives a cancelled connection and can still go to private
   await expect(page.getByLabel("Your proposal")).toHaveValue(text)
   await press(page.getByRole("link", { name: "Send it privately for review instead" }))
   await expect(page.getByLabel("Topic", { exact: true })).toHaveValue("culture")
-  await press(page.getByRole("button", { name: "Send it in" }))
+  await press(page.getByRole("button", { name: "Send for review" }))
   await expect(page.getByText("In review")).toBeVisible()
   expect([...bluesky.posts.values()].filter((post) => post.did === did)).toHaveLength(0)
 })

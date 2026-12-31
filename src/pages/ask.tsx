@@ -16,7 +16,7 @@ import { QuestionRow } from "@/components/question-row"
 import { leafTopic } from "@/components/topic-select"
 import { Button } from "@/components/ui/button"
 import { similar, simplify } from "@/lib/arrange"
-import { explain, keepDraft, markSent, newQuestionId, savedDraft } from "@/lib/asking"
+import { explain, explainProposal, keepDraft, markSent, newQuestionId, savedDraft } from "@/lib/asking"
 import { useIsCovered } from "@/lib/keyboard"
 import { useMakingRoom } from "@/lib/making-room"
 import { useWriter } from "@/lib/proposals"
@@ -58,7 +58,9 @@ export function Ask() {
   const closest = useIsCovered() ? close[0] : undefined
   const same = close.find((question) => simplify(question.body) === simplify(body))
   const problem = checkBody(body) ?? (same ? "duplicate" : null)
-  const explained = same && store.asked.has(same.id) ? "You have asked that already." : problem && explain(problem)
+  const describe = publicPost ? explain : explainProposal
+  const repeated = publicPost ? "You have asked that already." : "You’ve already proposed this statement."
+  const explained = same && store.asked.has(same.id) ? repeated : problem && describe(problem)
   const [rest, list] = [useRef<HTMLDivElement>(null), useRef<HTMLOListElement>(null)]
   useMakingRoom(rest)
   useMakingRoom(list)
@@ -90,8 +92,10 @@ export function Ask() {
                   <span>Already here: </span>
                   <span className="font-medium text-foreground">{closest.body}</span>
                 </Link>
-              ) : (
+              ) : publicPost ? (
                 "Write something people can agree or disagree with. Keep it short, fair and about one thing."
+              ) : (
+                "Write a short, fair statement people can agree or disagree with. Stick to one idea."
               )}
               {!publicPost && area && (
                 <span className="block">
@@ -103,7 +107,7 @@ export function Ask() {
               <Propose text={text} onText={setText} problem={explained} writer={writer} />
             ) : (
               <Composer
-                label="Your question"
+                label="Your statement"
                 text={text}
                 onText={setText}
                 topicId={topicId}
@@ -131,7 +135,7 @@ export function Ask() {
                     !body && "text-muted-foreground",
                   )}
                 >
-                  <span>{store.review ? "Send it in" : "Ask everyone"}</span>
+                  <span>{store.review ? "Send for review" : "Publish statement"}</span>
                   <span className="contents max-lg:hidden" aria-hidden>
                     <Keys of={["Enter"]} className={body ? "on-primary" : undefined} />
                   </span>
@@ -172,7 +176,7 @@ export function Ask() {
                 className="px-5 pt-3 text-sm text-pretty text-muted-foreground lg:max-w-2xl lg:text-2sm"
               >
                 {store.review
-                  ? "We read every question before others get to see it. We may change its words or join it with one like it, and we can’t promise to use it. If we do, your name is shown with it."
+                  ? "We review every proposal. We may edit your statement, combine it with a similar one or decline it. If we publish it, your name appears with it."
                   : "Your name is shown with it."}
               </p>
             )}

@@ -118,7 +118,7 @@ export function Questions({ topicId }: { topicId: string | null }) {
         <p data-moves className="px-list py-2.5 text-2sm text-muted-foreground">
           No question has all of these words.{" "}
           <Link to={askPath({ text: term })} className="font-medium text-foreground underline">
-            Ask it yourself
+            Propose a new statement
           </Link>
         </p>
       )}

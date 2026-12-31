@@ -6,9 +6,9 @@ import { button, enter, idsOf, look, question, REVIEW_KEY, review, rows, somebod
 /** Goes through the form, and stays on the page of the new question. */
 async function ask(page: Page, text: string, topic: string): Promise<string> {
   await page.goto(`/ask?topic=${topic}`)
-  await expect(page.getByText("We read every question before others get to see it.")).toBeVisible()
-  await page.getByLabel("Your question").fill(text)
-  await page.getByRole("button", { name: "Send it in" }).click()
+  await expect(page.getByText("We review every proposal.")).toBeVisible()
+  await page.getByLabel("Your statement").fill(text)
+  await page.getByRole("button", { name: "Send for review" }).click()
   await expect(page.getByText("In review")).toBeVisible()
   return page.url().split("/q/")[1]!
 }
@@ -117,7 +117,7 @@ test("a question that is declined comes back to its writer", async ({ page, brow
   await expect(card(owner, text)).toHaveCount(0)
 
   await expect(message(page, "Your question wasn’t approved.")).toBeVisible()
-  await expect(page.getByLabel("Your question")).toHaveValue(text)
+  await expect(page.getByLabel("Your statement")).toHaveValue(text)
 })
 
 test("the owners' page is only for those who have the key", async ({ page }, testInfo) => {

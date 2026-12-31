@@ -338,7 +338,7 @@ const SETTINGS = (): Group => ({
 
 const ask = (text: string): Command => ({
   id: "ask-text",
-  name: `Ask “${text}”`,
+  name: `Propose “${text}”`,
   icon: drawn(SquarePen),
   run: go(askPath({ text })),
 })

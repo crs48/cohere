@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
-import { askPath, explain, hasDraft, unmarkSent, welcome } from "@/lib/asking"
+import { askPath, explainProposal, hasDraft, unmarkSent, welcome } from "@/lib/asking"
 import { drafts } from "@/lib/drafts"
 import { createMove, leaveFor, wayOn } from "@/lib/moved"
 import { notify } from "@/lib/notice"
@@ -95,7 +95,7 @@ export const engine = new Engine({
     if (!open) return
     reword(open, { replace: true })
     const { problem, into } = open
-    notify(explain(problem), into && store.question(into) ? link("See it", `/q/${into}`) : undefined)
+    notify(explainProposal(problem), into && store.question(into) ? link("See it", `/q/${into}`) : undefined)
   },
   onAccepted: (accepted) => {
     // Whoever is looking at one that has been joined with another goes along to that one.
