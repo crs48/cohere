@@ -1,4 +1,4 @@
-import type { CircleResponse } from "../../shared/people.ts"
+import type { CircleAnswers, CircleResponse } from "../../shared/people.ts"
 import { type Engine, whenIdle } from "./engine.ts"
 import type { Local } from "./local.ts"
 import type { Store } from "./store.ts"
@@ -62,6 +62,16 @@ function tallyOf(agree: number, disagree: number): Tally | null {
   return total === 0 ? null : { agree, disagree, total }
 }
 const isEqual = (a: Tally | null, b: Tally | null): boolean => a?.agree === b?.agree && a?.disagree === b?.disagree
+
+/** The saved counts can be older than the names, especially after a block or a withdrawn answer. */
+export function answersOf(group: "following" | "follower", saved: Tally | null, page: CircleAnswers | null) {
+  const people = page?.people.filter((person) => person[group]) ?? []
+  const agree = people.filter(({ choice }) => choice === 1)
+  const disagree = people.filter(({ choice }) => choice === -1)
+  const waiting = page?.next === null ? null : saved
+  const tally = tallyOf(Math.max(agree.length, waiting?.agree ?? 0), Math.max(disagree.length, waiting?.disagree ?? 0))
+  return { tally, agree, disagree }
+}
 
 export interface KeeperOptions {
   store: Store

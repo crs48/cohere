@@ -4,8 +4,8 @@ import { createBluesky } from "../server/bluesky.ts"
 import { pullShared } from "../server/sync.ts"
 import { ENOUGH, type PeopleResponse } from "../shared/people.ts"
 import type { Choice } from "../shared/protocol.ts"
-import { Circle } from "../src/sync/circle.ts"
-import { createDirectory } from "../src/sync/directory.ts"
+import { answersOf, Circle } from "../src/sync/circle.ts"
+import { createCircleAnswers, createDirectory } from "../src/sync/directory.ts"
 import { People } from "../src/sync/people.ts"
 import { startBluesky } from "./bluesky.ts"
 import { closeAll, offline, online, browser as openBrowser, type Tab } from "./browser.ts"
@@ -184,6 +184,36 @@ describe("what the people around you say", () => {
     )
     const later = await ann.visit()
     assert.deepEqual(later.store.circle.around(one), { following: null, followers: null })
+  })
+
+  test("the names change when two friends swap sides or one takes an answer back", async () => {
+    const me = await browser()
+    const ann = await somebody({ [one]: 1 })
+    const ben = await somebody({ [one]: -1 })
+    await follow(me.account, ann)
+    await follow(me.account, ben)
+    await me.engine.flush()
+    await me.circle.open()
+    me.engine.answer(one, 0)
+
+    const { list, watch } = createCircleAnswers(me.engine, one)
+    const stop = watch()
+    const saved = () => me.store.circle.around(one).following
+    const group = () => answersOf("following", saved(), list.get())
+    await until(() => group().agree[0]?.did === ann.did, "the pass has reached the server and the names are here")
+    assert.equal(group().disagree[0]?.did, ben.did)
+    await ann.say({ [one]: -1 })
+    await ben.say({ [one]: 1 })
+    await hear(me)
+    await until(() => group().agree[0]?.did === ben.did, "the same counts have different names")
+    assert.equal(group().disagree[0]?.did, ann.did)
+
+    await ann.say({ [one]: null })
+    await hear(me)
+    await until(() => group().disagree.length === 0, "the name is gone")
+    assert.deepEqual(saved(), all(1, 1), "the saved counts have not heard of the withdrawal yet")
+    assert.deepEqual(group().tally, all(1, 0))
+    stop()
   })
 
   test("comes in one piece after somebody has come or gone", async () => {
