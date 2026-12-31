@@ -26,8 +26,9 @@ export function Privacy() {
           to signed-in viewers. People can copy or share what they see.
         </p>
         <p>
-          The results next to a question show counts. A pass adds to the total without showing your name. Once at least
-          ten people take the same side, we can show a rounded percentage of how many care a lot.
+          People you follow on Bluesky and people who follow you can see your picture next to your answer once they
+          answer the same question. It links to your profile. A pass adds to the total without showing your name. Once
+          at least ten people take the same side, we can show a rounded percentage of how many care a lot.
         </p>
       </Part>
       <Part title="What we keep and why">

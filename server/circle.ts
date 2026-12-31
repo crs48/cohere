@@ -1,4 +1,6 @@
 import {
+  type CircleAnswer,
+  type CircleAnswers,
   type CircleResponse,
   type CircleRow,
   ENOUGH,
@@ -15,6 +17,8 @@ import { position } from "./sync.ts"
 const MOST_PEOPLE = 1_000
 /** Two requests to Bluesky can check a whole page for blocks. */
 const PAGE_SIZE = 60
+/** One check with Bluesky covers the pictures on a question. */
+const ANSWERS_AT_ONCE = 24
 
 type Somebody = Pick<Me, "did" | "id">
 
@@ -72,6 +76,25 @@ export async function readCircle(sql: Sql, me: Somebody, request: { epoch: strin
       group by v.question_id`.values()
     return { epoch, cursor: horizon, reset, ...size, rows: rows as unknown as CircleRow[] }
   })
+}
+
+/** Give each side of each group room on the first page, even when most people took the same side. */
+export async function readCircleAnswers(sql: Sql, me: Somebody, id: string, offset: number): Promise<CircleAnswers> {
+  const rows = await sql<CircleAnswer[]>`
+    with ${circleOf(sql, me)}
+    select u.did, coalesce(u.handle, u.did) as handle, u.name, u.avatar, c.following, c.follower, v.choice
+    from circle c
+    join users u on u.id = c.id and u.did is not null
+    join votes v on v.user_id = c.id and v.choice <> 0
+    join questions q on q.id = v.question_id and q.status = 'live'
+    join votes mine on mine.question_id = q.id and mine.user_id = ${me.id}::bigint and mine.choice is not null
+    where q.id = ${id}
+    order by row_number() over (partition by c.following, c.follower, v.choice order by u.did), u.did
+    limit ${ANSWERS_AT_ONCE + 1} offset ${offset}`
+  return {
+    people: rows.slice(0, ANSWERS_AT_ONCE),
+    next: rows.length > ANSWERS_AT_ONCE ? offset + ANSWERS_AT_ONCE : null,
+  }
 }
 
 /** Enough for everybody who looks at the people around them within an hour or two. */

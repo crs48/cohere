@@ -4,11 +4,11 @@ import type { Person } from "./protocol.ts"
  * What the server says about the people here, to signed-in readers only.
  *
  *   GET /api/circle        what the people you follow and your followers say, as sums for each question
+ *   GET /api/circle/:id    who in your network took each side of one question you answered
  *   GET /api/people        your network for quick search, or one page of the directory with who, order and offset
  *   GET /api/people/:did   one person, and what they said
  *
- * Nothing lists people by what they answered. And nothing says when
- * somebody answered, or that they passed, which is also how they can take an answer back.
+ * Nothing says when somebody answered, or that they passed, which is also how they can take an answer back.
  */
 
 /** How many agree and disagree: first those whom you follow, and then your followers. Somebody can be both. */
@@ -31,6 +31,18 @@ export interface CircleResponse {
   following: number
   followers: number
   rows: CircleRow[]
+}
+
+/** Somebody you follow or who follows you. A mutual appears once, with both flags set. */
+export interface CircleAnswer extends Person {
+  following: boolean
+  follower: boolean
+  choice: 1 | -1
+}
+
+export interface CircleAnswers {
+  people: CircleAnswer[]
+  next: number | null
 }
 
 /** With fewer questions in common, how much two people agree would say more about their answers than about them. */

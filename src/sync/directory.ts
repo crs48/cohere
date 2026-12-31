@@ -1,18 +1,48 @@
-import type { Group, Neighbor, Order, PeopleResponse } from "../../shared/people.ts"
+import type { CircleAnswers, Group, Order, PeopleResponse } from "../../shared/people.ts"
+import type { Person } from "../../shared/protocol.ts"
 import { Signal } from "../lib/signal.ts"
+import type { Around } from "./circle.ts"
 import type { Engine } from "./engine.ts"
 
-interface List {
+interface List<T> {
   state: "loading" | "ready" | "offline"
-  people: Neighbor[]
+  people: T[]
   next: number | null
   adding: boolean
 }
 
-/** Keep the list in memory so Back can restore the row somebody opened, even on a later page. */
 export function createDirectory(engine: Engine, who: Group, order: Order) {
-  const list = new Signal<List>({ state: "loading", people: [], next: null, adding: false })
   const path = `/api/people?who=${who}&order=${order}`
+  return createList((offset) => engine.read<PeopleResponse>(`${path}&offset=${offset}`, { dependsOnYou: true }))
+}
+
+export function createCircleAnswers(engine: Engine, id: string) {
+  const path = `/api/circle/${encodeURIComponent(id)}`
+  const answers = createList((offset) => engine.read<CircleAnswers>(`${path}?offset=${offset}`, { dependsOnYou: true }))
+  const { circle, stats } = engine.store
+
+  // Two people can swap sides or one can replace another in your network without changing either count.
+  function watch() {
+    let around: Around | undefined
+    let revision: number | undefined
+    const refresh = (reset: boolean) => {
+      const next = circle.around(id)
+      const latest = stats.get(id)?.[5]
+      if (!reset && next === around && latest === revision) return
+      around = next
+      revision = latest
+      if (around.following || around.followers) void answers.load()
+    }
+    refresh(true)
+    return circle.watch(refresh)
+  }
+
+  return { ...answers, watch }
+}
+
+/** A refresh should bring back as many pages as we have already shown. */
+function createList<T extends Person>(read: (offset: number) => Promise<{ people: T[]; next: number | null }>) {
+  const list = new Signal<List<T>>({ state: "loading", people: [], next: null, adding: false })
   let latest = 0
   let shown = 0
   let wanted = 1
@@ -31,8 +61,7 @@ export function createDirectory(engine: Engine, who: Group, order: Order) {
       let count = more ? shown : 0
       const found = new Map((more ? before.people : []).map((person) => [person.did, person]))
       while (offset !== null && count < wanted) {
-        const url = offset ? `${path}&offset=${offset}` : path
-        const page = await engine.read<PeopleResponse>(url, { dependsOnYou: true })
+        const page = await read(offset)
         if (mine !== latest) return
         // Someone may have moved up the list since the last page, or a whole page may be hidden by blocks.
         const previous = found.size

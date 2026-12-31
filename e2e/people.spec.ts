@@ -139,10 +139,7 @@ const menu = (page: Page): Locator => page.getByRole("combobox", { name: "Search
 /** What Enter does there. */
 const picked = (page: Page): Locator => page.getByRole("option", { selected: true })
 
-test("after your answer you see who is with you, in numbers, and before it nothing gives that away", async ({
-  page,
-  context,
-}) => {
+test("after you answer, each side links to the people you know who took it", async ({ page, context, isMobile }) => {
   const me = meet("Mia Maple")
   const others = meetAll("Ann Alder", "Ben Birch", "Cleo Cedar", "Dan Dogwood", "Eve Elder", "Fay Fir", "Sam Sequoia")
   // Ben is in both groups, and nobody here knows Sam.
@@ -174,12 +171,10 @@ test("after your answer you see who is with you, in numbers, and before it nothi
   const article = page.getByRole("article")
   await expect(article).toContainText("Answer to see where everyone else stands.")
   await expect(article).not.toContainText(result)
+  await expect(article.locator('a[href^="/u/"]')).toHaveCount(0)
   await press(button(article, "Agree"))
   const groups = page.getByRole("region", { name: "People around you" }).locator("> div")
-  await expect(groups).toHaveText([
-    /^People you follow\s*2 of 3 with you\s*2 agree\s*1 disagree$/,
-    /^Your followers\s*1 of 2 with you\s*1 agree\s*1 disagree$/,
-  ])
+  await expect(groups).toHaveText([/^People you follow\s*2 of 3 with you/, /^Your followers\s*1 of 2 with you/])
   const agreeing = (group: Locator) =>
     group.locator(".sum > span").evaluateAll((parts) => {
       const [agree = 0, disagree = 0] = parts.map((part) => part.getBoundingClientRect().width)
@@ -187,18 +182,38 @@ test("after your answer you see who is with you, in numbers, and before it nothi
     })
   expect(await agreeing(groups.nth(0))).toBeCloseTo(2 / 3, 1)
   expect(await agreeing(groups.nth(1))).toBeCloseTo(1 / 2, 1)
-  // It says how many and never who.
-  for (const { name, handle } of others) {
-    await expect(article).not.toContainText(name)
-    await expect(article).not.toContainText(handle)
+  const label = ({ name, handle }: Friend) => `${name} @${handle}`
+  const stack = async (group: Locator, side: "agree" | "disagree", ...friends: Friend[]) => {
+    const row = group.locator(`p [data-side="${side}"]`)
+    await expect(row).toContainText(`${friends.length} ${side}`)
+    await expect(row.getByRole("link")).toHaveCount(friends.length)
+    for (const friend of friends) {
+      const avatar = row.getByRole("link", { name: label(friend), exact: true })
+      await expect(avatar).toHaveAttribute("href", `/u/${friend.did}`)
+    }
   }
+  await stack(groups.nth(0), "agree", ann, ben)
+  await stack(groups.nth(0), "disagree", fay)
+  await stack(groups.nth(1), "agree", ben)
+  await stack(groups.nth(1), "disagree", cleo)
+
+  const annLink = groups.getByRole("link", { name: label(ann) })
+  await still(page)
+  if (!isMobile) {
+    await annLink.hover()
+    await expect(page.getByText(label(ann), { exact: true })).toBeVisible()
+  }
+  await press(annLink)
+  await expect(page).toHaveURL(`/u/${ann.did}`)
+  await expect(whose(page)).toHaveText(ann.name)
+  await page.goBack()
+  await expect(annLink).toBeVisible()
+  await still(page)
 
   // Whoever passes has taken no side that anybody could be on.
   await press(button(article, "Pass"))
-  await expect(groups).toHaveText([
-    /^People you follow\s*2 agree\s*1 disagree$/,
-    /^Your followers\s*1 agree\s*1 disagree$/,
-  ])
+  await expect(groups).toHaveText([/^People you follow\s*2 agree/, /^Your followers\s*1 agree/])
+  await expect(groups.getByRole("link")).toHaveCount(5)
   await page.goBack()
   await expect(line(first)).toHaveText(["Agree:", "2 of 3 you follow", "1 of 2 followers"])
   await still(page)
@@ -216,6 +231,7 @@ test("after your answer you see who is with you, in numbers, and before it nothi
     /^People you follow\s*None of them has answered this yet\.$/,
     /^Your followers\s*None of them has answered this yet\.$/,
   ])
+  await expect(groups.getByRole("link")).toHaveCount(0)
 })
 
 /** The page itself. For a moment after you have left one, a copy of what was there still fades beside it. */

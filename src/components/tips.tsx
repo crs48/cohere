@@ -88,7 +88,8 @@ export function Tips() {
     if (!anchor || !place.current) return
     const [at, { offsetWidth: width, offsetHeight: height }] = [anchor.getBoundingClientRect(), place.current]
     const left = Math.max(MARGIN, Math.min(at.left + (at.width - width) / 2, innerWidth - width - MARGIN))
-    const isAbove = anchor.dataset.tipAbove !== undefined || at.bottom + 6 + height > innerHeight - MARGIN
+    const preferAbove = anchor.dataset.tipAbove !== undefined && at.top - 6 - height >= MARGIN
+    const isAbove = preferAbove || at.bottom + 6 + height > innerHeight - MARGIN
     const top = isAbove ? at.top - 6 - height : at.bottom + 6
     const before = spot.current
     spot.current = { left, top }
@@ -107,9 +108,9 @@ export function Tips() {
     <div ref={place} aria-hidden className="pointer-events-none fixed z-60">
       <div
         ref={card}
-        className="floating flex min-h-7 w-max max-w-72 origin-top items-center gap-2 rounded-md px-2 py-1 text-xs font-medium text-pretty"
+        className="floating flex min-h-7 w-max max-w-[min(18rem,100vw-16px)] origin-top items-center gap-2 rounded-md px-2 py-1 text-xs font-medium text-pretty"
       >
-        <span>{last.current.text}</span>
+        <span className="min-w-0 wrap-anywhere">{last.current.text}</span>
         {last.current.keys && <Keys of={last.current.keys} />}
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { askPath, explainProposal, hasDraft, unmarkSent, welcome } from "@/lib/asking"
 import { drafts } from "@/lib/drafts"
 import { createMove, leaveFor, wayOn } from "@/lib/moved"
@@ -15,7 +15,7 @@ import { Backgrounds, type Known } from "./backgrounds.ts"
 import { createBefore } from "./before.ts"
 import { type Around, CircleKeeper, type CircleSize } from "./circle.ts"
 import { type Conversation, Conversations } from "./conversations.ts"
-import { createDirectory } from "./directory.ts"
+import { createCircleAnswers, createDirectory } from "./directory.ts"
 import { Engine } from "./engine.ts"
 import { keptHere } from "./kept.ts"
 import { Local } from "./local.ts"
@@ -223,6 +223,16 @@ export function useDirectory(group: Group, order: Order) {
   useEffect(() => void load(), [load, online, size])
   useRetry(latest, () => void load())
   return { ...latest, ready: size.ready, more: () => void load(true) }
+}
+
+/** Names belong to the open question only. A late reply for another question cannot replace them. */
+export function useCircleAnswers(id: string) {
+  const { online } = useConnection()
+  const { list, load, watch } = useMemo(() => createCircleAnswers(engine, id), [id])
+  const latest = useSignal(list)
+  useEffect(() => (online ? watch() : undefined), [watch, online])
+  useRetry(latest, () => void load())
+  return latest.state === "ready" ? { ...latest, more: () => void load(true) } : null
 }
 
 /** Somebody's name, and what they have answered. */
