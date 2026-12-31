@@ -4,8 +4,8 @@ import { Avatar } from "@/components/avatar"
 import { Bookmark } from "@/components/caring"
 import { Column, Header, PageTitle, Title } from "@/components/chrome"
 import { Confirm } from "@/components/confirm"
+import { AboutCohere } from "@/components/footer"
 import { FromBefore } from "@/components/from-before"
-import { PolicyLinks } from "@/components/policy"
 import { Meter, Percent } from "@/components/progress"
 import { QuestionRow } from "@/components/question-row"
 import { SignedOut } from "@/components/signed-out"
@@ -53,7 +53,7 @@ export function You() {
             Sign in and answer a few questions. This page then shows where you agree with most people, and where you
             stand apart.
           </SignedOut>
-          <PolicyLinks />
+          <AboutCohere className="-mt-12" />
         </Column>
       </>
     )
@@ -110,7 +110,7 @@ export function You() {
             </div>
           </Card>
         </Section>
-        <PolicyLinks />
+        <AboutCohere />
       </Column>
     </>
   )
