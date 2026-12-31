@@ -11,6 +11,81 @@ const center = async (target: Locator): Promise<[x: number, y: number]> => {
 }
 const place = (page: Page): Promise<number> => page.evaluate(() => scrollY)
 
+/** Put any question just below the toolbar, even partway through a list. */
+async function nearTop(row: Locator, gap: number): Promise<void> {
+  await row.evaluate((row, gap) => {
+    const bar = document.getElementById("toolbar")!
+    const top = Number.parseFloat(getComputedStyle(bar).top) + bar.offsetHeight
+    scrollBy(0, row.getBoundingClientRect().top - top - gap)
+  }, gap)
+  await still(row.page())
+}
+
+test("near the top the answer stays where you can read it and save it for later", async ({ page }) => {
+  await page.goto("/t/growth?show=all")
+  for (const [i, name] of (["Agree", "Pass", "Disagree"] as const).entries()) {
+    const row = rows(page).nth(i)
+    await nearTop(row, i * 32)
+    const before = (await row.boundingBox())!.y
+    await press(button(row, name))
+    await still(page)
+
+    // A row behind the sticky toolbar still counts as being in the viewport.
+    const bar = (await page.locator("#toolbar").boundingBox())!
+    const after = (await row.boundingBox())!.y
+    expect(after).toBeGreaterThanOrEqual(bar.y + bar.height - 1)
+    expect(Math.abs(after - before)).toBeLessThan(2)
+    await expect(button(row, name)).toContainText("%")
+    await expect(rows(page).nth(i + 1)).toHaveAttribute("data-current")
+    await expect(button(current(page), "Pass")).toBeInViewport({ ratio: 1 })
+    const revisit = row.getByRole("button", { name: "Revisit later" })
+    await press(revisit)
+    await expect(revisit).toHaveAttribute("aria-pressed", "true")
+  }
+})
+
+test("in All a run of past answers cannot pull the result off the top", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 520 })
+  await page.goto("/t/culture?show=all")
+  for (const i of [1, 2]) {
+    await choose(rows(page).nth(i), "Pass")
+    await still(page)
+  }
+  const first = rows(page).first()
+  await reach(first)
+  await nearTop(first, 0)
+  const before = await place(page)
+  await press(button(first, "Agree"))
+  await still(page)
+
+  expect(await place(page)).toBe(before)
+  await expect(first.getByRole("button", { name: "Revisit later" })).toBeInViewport({ ratio: 1 })
+  await expect(rows(page).nth(3)).toHaveAttribute("data-current")
+})
+
+test("in a short window a swipe or a key leaves room for both the result and the next question", async ({
+  page,
+  isMobile,
+}) => {
+  await page.setViewportSize({ width: 390, height: 460 })
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/t/cooperation")
+  const row = rows(page).nth(4)
+  await reach(row)
+  await nearTop(row, 0)
+  const before = await place(page)
+  if (isMobile) await pull(row, -140)
+  else await page.keyboard.press("d")
+  await still(page)
+
+  await expect(button(row, "Disagree")).toHaveAttribute("aria-pressed", "true")
+  expect(await place(page)).toBe(before)
+  const next = rows(page).nth(5)
+  await expect(next).toHaveAttribute("data-current")
+  await expect(next).toBeInViewport({ ratio: 1 })
+  if (!isMobile) await expect(next.getByRole("link").first()).toBeFocused()
+})
+
 test.describe("with a finger", () => {
   test.skip(({ isMobile }) => !isMobile, "it takes a phone")
 

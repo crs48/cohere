@@ -163,7 +163,8 @@ export function answer(id: string, choice: Choice, { pulled = false, label, mark
       return input === "touch" && way ? wayToThumb(here, way) : toEnd(here, last)
     // If something else had changed the page, it has just been drawn afresh, right where you were.
     if (!next?.isConnected) return 0
-    return input === "keys" ? toKeys(next, true) : toThumb(here, next)
+    if (input === "keys") return afterAnswer(here, next.getBoundingClientRect(), toKeys(next, true))
+    return toThumb(here, next)
   }
   // If you have pulled it aside, you have seen where it lands already. And a list that is on its way does not stop for it.
   const delay = first && !pulled && !isHurried && !isOnItsWay() ? LANDING : 0
@@ -337,12 +338,21 @@ function toEnd(here: HTMLElement, last: Element): number {
   return Math.max(0, Math.min(beyond, here.getBoundingClientRect().top - top))
 }
 
-/** What comes next is where your thumb is already, as every question before it was. The page gets as long as that takes. */
+/** Near the top, let the highlight move on its own so the question, result and bookmark stay together in view. */
+function afterAnswer(here: HTMLElement, next: DOMRect, wanted: number): number {
+  const { top, bottom } = inSight()
+  const card = here.getBoundingClientRect()
+  const room = card.top - top
+  const high = room < (bottom - top) / 5
+  // In All, the next open question may be several screens away. Keyboard focus still needs to be visible.
+  const keep = high && lastInput() !== "keys" ? card : next
+  return Math.max(keep.bottom - bottom, Math.min(high ? 0 : wanted, room))
+}
+
+/** The way on can come to your thumb as well. The page gets as long as that takes. */
 function wayToThumb(here: HTMLElement, way: HTMLElement): number {
-  const { top } = inSight()
   const [answers, box] = [answersOf(here).getBoundingClientRect(), way.getBoundingClientRect()]
-  // But what came of the last one has to stay in view.
-  const distance = Math.max(0, Math.min(box.top - answers.top, answers.top - top - 24))
+  const distance = afterAnswer(here, box, box.top - answers.top)
   const end = listEnd()!
   const missing = scrollY + distance + innerHeight - document.documentElement.scrollHeight
   if (missing > 0) end.style.minHeight = `${end.offsetHeight + missing}px`
@@ -364,18 +374,11 @@ function toEdge(place: HTMLElement): number {
 /** Safari scrolls by whole pixels only. Without this, the small errors would add up. */
 let thumb = 0
 
-/**
- * How far to scroll so that the next question's buttons end up where your thumb is already. You
- * can go through dozens of questions without moving it, from the very first one on.
- */
+/** Once you are a few questions down, the next buttons come to where your thumb is already. */
 function toThumb(here: HTMLElement, next: HTMLElement): number {
   const [then, now] = [here, next].map(buttonsAt)
-  const { top, bottom } = inSight()
-  const box = next.getBoundingClientRect()
   const wanted = now! - (Math.abs(then! - thumb) < 1 ? thumb : then!)
-  // What came of the last one stays in view, however high up your thumb is, and the next one does not start above
-  // the top of the screen. But where there is not room for everything, as with very large text, its answers come first.
-  const distance = Math.max(0, box.bottom - bottom, Math.min(wanted, box.top - top, then! - top))
+  const distance = afterAnswer(here, next.getBoundingClientRect(), wanted)
   thumb = now! - distance
   return distance
 }
