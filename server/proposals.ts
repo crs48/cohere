@@ -112,6 +112,7 @@ export async function readProposals(
       ...present(top),
       body: post.proposal.body,
       ...(post.proposal.topicId && { topicId: post.proposal.topicId }),
+      ...(post.proposal.refines && { refines: post.proposal.refines }),
       replies,
       more: Math.max(post.replies, answers[0]?.total ?? 0) - replies.length,
       ...(top.question && { question: top.question }),
@@ -125,7 +126,7 @@ export async function readTarget(
   options: ProposalOptions,
   me: Me | null,
   uri: string,
-): Promise<(Reference & { root: Reference }) | null> {
+): Promise<(Reference & { root: Reference; refines?: string }) | null> {
   const { sql, proposalDid } = options
   if (!proposalDid) return null
   const rows = await sql<Row[]>`
@@ -140,7 +141,8 @@ export async function readTarget(
   if (!target) return null
   // A quote post begins a new thread on Bluesky, even when we show it under the original proposal.
   const root = shown.get(row.thread ?? uri)
-  return root?.cid ? { uri, cid: row.cid, root: { uri: root.uri, cid: root.cid } } : null
+  if (!root?.cid) return null
+  return { uri, cid: row.cid, root: { uri: root.uri, cid: root.cid }, refines: target.proposal?.refines }
 }
 
 /** The same rules for the lists, attribution, new likes and replies, and editorial decisions. */
