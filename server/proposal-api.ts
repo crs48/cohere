@@ -9,9 +9,9 @@ import {
   type ProposalAction,
   type ProposalPage,
   type ProposalResult,
+  proposalLink,
   proposalSorts,
   proposalText,
-  proposalTopic,
   type WriterState,
 } from "../shared/proposals.ts"
 import type { Me } from "../shared/protocol.ts"
@@ -30,12 +30,10 @@ interface Options extends Omit<ConversationOptions, "writer"> {
   talk: ConversationOptions["talk"] & Partial<Pick<Talk, "remember" | "refresh">>
 }
 
+const question = z.string().regex(/^[\w-]{4,64}$/)
 const query = z.object({
   sort: z.enum(proposalSorts).optional(),
-  question: z
-    .string()
-    .regex(/^[\w-]{4,64}$/)
-    .optional(),
+  question: question.optional(),
   uri: postAddress.optional(),
   before: z.string().max(600).refine(isProposalCursor).optional(),
 })
@@ -44,6 +42,7 @@ const target = { uri: postAddress, cid: z.string().min(1).max(256) }
 const request = z.discriminatedUnion("action", [
   z.object({
     action: z.literal("propose"),
+    refines: question.optional(),
     topicId: z
       .string()
       .regex(/^[\w-]{1,40}$/)
@@ -70,11 +69,11 @@ function validReply(body: string): boolean {
 }
 
 /** These are real annotations. A mention that only looks like one will never reach the account. */
-export function proposalRecord(body: string, did: string, topicId?: string) {
+export function proposalRecord(body: string, did: string, topicId?: string, refines?: string) {
   const handle = Buffer.byteLength(`@${PROPOSAL_HANDLE}`)
   const start = handle + 1
-  const text = proposalText(body, topicId)
-  const uri = topicId && proposalTopic(topicId)
+  const text = proposalText(body, topicId, refines)
+  const uri = proposalLink(topicId, refines)
   const byteEnd = Buffer.byteLength(text)
   return {
     text,
@@ -160,7 +159,10 @@ export function createProposalApi(options: Options): Hono {
     if (!active) return { error: "connect" }
     if (!writes.take(me.did)) return { error: "limit" }
     if (message.action === "propose" && !submissions.take(me.did)) return { error: "limit" }
-    if (message.action === "propose" && message.topicId) {
+    if (message.action === "propose" && message.refines) {
+      const parent = await sql`select from questions where id = ${message.refines} and status = 'live'`
+      if (!parent.length) return { error: "gone" }
+    } else if (message.action === "propose" && message.topicId) {
       const topic = await sql`select from topics where id = ${message.topicId} and parent_id is not null and not hidden`
       if (!topic.length) return { error: "invalid" }
     }
@@ -180,7 +182,7 @@ export function createProposalApi(options: Options): Hono {
       returning rkey, created_at as at`
     const content =
       message.action === "propose"
-        ? proposalRecord(message.body, proposalDid, message.topicId)
+        ? proposalRecord(message.body, proposalDid, message.topicId, message.refines)
         : {
             text: message.body,
             reply: { root: target!.root, parent: { uri: message.uri, cid: message.cid } },

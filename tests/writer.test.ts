@@ -7,7 +7,17 @@ import { ABOUT_US } from "../server/signin.ts"
 import { WRITER_CALLBACK, WRITER_METADATA } from "../server/writer.ts"
 import type { ProposalAction, ProposalPage, ProposalResult } from "../shared/proposals.ts"
 import { startBluesky } from "./bluesky.ts"
-import { handleOf, newDid, ORIGIN, person, signIn, startServer, type TestServer, until } from "./helpers.ts"
+import {
+  addQuestions,
+  handleOf,
+  newDid,
+  ORIGIN,
+  person,
+  signIn,
+  startServer,
+  type TestServer,
+  until,
+} from "./helpers.ts"
 
 const cohere = newDid()
 const alice = newDid()
@@ -139,6 +149,24 @@ test("the author can post, reply and like, and a repeated request makes only one
   await phone.send("/api/writer", "DELETE")
   assert.deepEqual(await phone.act(like), { error: "connect" })
   assert.equal(fake.likes.size, 0)
+})
+
+test("a refinement can only be posted for a live statement", async () => {
+  const phone = await device()
+  await phone.connect()
+  const [live, hidden] = (await addQuestions(server.sql, 2)) as [string, string]
+  await server.sql`update questions set status = 'hidden' where id = ${hidden}`
+  const before = fake.posts.size
+  const body = "Cities should have car-free days in summer."
+  const post = (refines: string) => phone.act({ action: "propose", body, refines, key: randomUUID() })
+  assert.deepEqual(await post("../wrong"), { error: "invalid" })
+  assert.deepEqual(await post("missing"), { error: "gone" })
+  assert.deepEqual(await post(hidden), { error: "gone" })
+  assert.equal(fake.posts.size, before)
+  const sent = await post(live)
+  assert.ok("ok" in sent && sent.uri)
+  assert.deepEqual(proposalIn(fake.posts.get(sent.uri)!.record), { body, did: cohere, refines: live })
+  await phone.send("/api/writer", "DELETE")
 })
 
 test("if Bluesky revokes permission the user stays signed in and a failed post is never retried", async () => {

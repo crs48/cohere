@@ -24,12 +24,19 @@ from users where did is not null and created_at > timestamptz :'since' - interva
 -- adds what else there is to say about it.
 select format('insert into topics (id, name) values (%L, %L) on conflict do nothing;', id, name) from topics;
 select format(
-  $$insert into questions (id, topic_id, body, author_id, created_at)
-    values (%L, %L, %L, (select id from users where id = %L), %L)
+  $$insert into questions (id, topic_id, body, author_id, created_at, spicy, priority)
+    values (%L, %L, %L, (select id from users where id = %L), %L, %L, %L)
     on conflict (id) do update set status = 'live', topic_id = excluded.topic_id, body = excluded.body,
-      created_at = excluded.created_at where questions.status = 'review';$$,
-  id, topic_id, body, author_id, created_at)
+      spicy = excluded.spicy, priority = excluded.priority, created_at = excluded.created_at
+      where questions.status = 'review';$$,
+  id, topic_id, body, author_id, created_at, spicy, priority)
 from questions where status = 'live' and created_at > timestamptz :'since' - interval '1 minute';
+
+-- The original may itself have been restored just now, or it may have been taken down.
+select format(
+  $$update questions set refines = (select id from questions where id = %L) where id = %L;$$,
+  refines, id)
+from questions where status = 'live' and refines is not null and created_at > timestamptz :'since' - interval '1 minute';
 
 -- The server finds by itself what people have said on Bluesky, but it can only go back a day and a half. So whatever it
 -- has found since then goes along, and it goes on from there. What they have deleted, or what an owner has taken away,

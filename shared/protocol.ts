@@ -58,6 +58,8 @@ export interface Question {
   id: string
   topicId: string
   body: string
+  /** The statement this one makes more specific. Each has its own answers. */
+  refines?: string
   /** Only show this question to people who have turned on spicy questions. */
   spicy?: boolean
   /** Reviewers choose the order on Top. Questions without a priority are medium. */

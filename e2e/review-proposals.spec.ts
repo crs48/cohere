@@ -1,13 +1,28 @@
 import { expect, type Page } from "@playwright/test"
 import { proposalRecord } from "../server/proposal-api.ts"
 import { handleOf, newDid } from "../tests/helpers.ts"
-import { type Bluesky, look, REVIEW_KEY, somebody, tally, test } from "./helpers.ts"
+import {
+  type Bluesky,
+  button,
+  choose,
+  enter,
+  growOld,
+  look,
+  press,
+  question,
+  REVIEW_KEY,
+  review,
+  somebody,
+  still,
+  tally,
+  test,
+} from "./helpers.ts"
 
-async function propose(bluesky: Bluesky, body: string) {
+async function propose(bluesky: Bluesky, body: string, refines?: string) {
   await expect.poll(() => bluesky.listeners).toBeGreaterThan(0)
   const did = newDid()
   bluesky.people.push({ did, handle: handleOf(did) })
-  const record = proposalRecord(body, "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa")
+  const record = proposalRecord(body, "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa", undefined, refines)
   return bluesky.post(did, record.text, { record })
 }
 
@@ -22,6 +37,108 @@ async function open(page: Page, body: string) {
     await expect(page.getByLabel(body)).toBeVisible({ timeout: 800 })
   }).toPass({ timeout: 10_000 })
 }
+
+async function publish(page: Page, final: string, confirmation: string) {
+  await page.getByRole("button", { name: "Publish statement" }).click()
+  const confirm = page.getByRole("alertdialog")
+  await expect(confirm).toContainText(confirmation)
+  await look(page)
+  await confirm.getByRole("button", { name: "Publish" }).click()
+  await page.getByRole("status").getByRole("button", { name: "See it" }).click()
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(final)
+  return (await page.locator("#question").getAttribute("data-question"))!
+}
+
+async function publishRefinement(page: Page, original: string, proposal: string, final = proposal) {
+  await open(page, proposal)
+  await expect(page.getByRole("link", { name: original })).toBeVisible()
+  await page.getByLabel(proposal).check()
+  await expect(page.getByRole("combobox", { name: "Topic" }).first()).toHaveValue("culture")
+  if (final !== proposal) await page.getByLabel("Final statement").fill(final)
+  return publish(page, final, original)
+}
+
+test("a proposed refinement keeps its original through review and gets answers of its own", async ({
+  page,
+  context,
+  bluesky,
+}, info) => {
+  const { did } = await enter(context)
+  const original = `Admission to ${info.project.name} museums should be free.`
+  const proposal = `Admission to ${info.project.name} museums should be free on Sundays.`
+  const final = `${info.project.name} museums should offer free admission on Sundays.`
+  const id = await somebody().ask(original, "culture")
+  await page.goto(`/q/${id}`)
+  await press(page.getByRole("link", { name: "Propose a refinement" }))
+  await expect(page).toHaveURL(`/ask?refines=${id}`)
+  await expect(page.getByRole("link", { name: original })).toHaveAttribute("href", `/q/${id}`)
+  const field = page.getByLabel("Your statement")
+  await expect(field).toHaveValue(original)
+  await expect(page.getByRole("link", { name: "Open draft in Bluesky" })).toHaveCount(0)
+  await expect(page.getByRole("combobox", { name: "Topic" })).toHaveCount(0)
+  await field.fill(proposal)
+  const preview = `@cohere.fyi #proposal\n\n${proposal}\n\nhttps://cohere.fyi/q/${id}`
+  await expect(page.getByText(preview, { exact: true })).toBeVisible()
+  const draft = await page.getByRole("link", { name: "Open draft in Bluesky" }).getAttribute("href")
+  expect(new URL(draft!).searchParams.get("text")).toBe(preview)
+  await press(page.getByRole("button", { name: "Connect Bluesky" }))
+  await press(page.getByRole("button", { name: "Continue to Bluesky" }))
+  await page.getByRole("button", { name: `Authorize as ${handleOf(did)}` }).click()
+  await expect(field).toHaveValue(proposal)
+  await press(page.getByRole("button", { name: "Post on Bluesky" }))
+  const posts = page.getByRole("list", { name: "Proposals" })
+  await expect(posts.getByRole("link", { name: original })).toHaveAttribute("href", `/q/${id}`, { timeout: 12_000 })
+  expect(bluesky.written.find((post) => post.did === did)?.record.text).toBe(preview)
+
+  const child = await publishRefinement(page, original, proposal, final)
+  await press(page.getByRole("link", { name: original }))
+  await expect(page).toHaveURL(`/q/${id}`)
+  const toggle = page.getByRole("button", { name: "1 refinement" })
+  const refinements = page.getByRole("list", { name: "Refinements" })
+  await expect(toggle).toHaveAttribute("aria-expanded", "false")
+  await press(button(page.getByRole("article"), "Pass"))
+  await expect(toggle).toHaveAttribute("aria-expanded", "true")
+  await expect(refinements.getByRole("link", { name: final })).toBeVisible()
+  await press(toggle)
+  await expect(refinements).toBeHidden()
+  await press(toggle)
+  const row = question(page, child)
+  await expect(row).toHaveCount(1)
+  await choose(row, "Agree")
+  await still(page)
+  await expect(row).toBeInViewport()
+  await expect.poll(() => tally(child)).toEqual([1, 0, 0])
+  expect(await tally(id)).toEqual([0, 1, 0])
+})
+
+test("passing a statement on Top leads to its refinement and leaves a way to propose another", async ({
+  page,
+  bluesky,
+}, info) => {
+  const original = `All ${info.project.name} concerts should be streamed.`
+  const proposal = `Sold-out ${info.project.name} concerts should be streamed.`
+  const id = await somebody().suggest(original, "culture")
+  await review(id, { action: "publish", body: original, topicId: "culture", priority: "high" })
+  await propose(bluesky, proposal, id)
+  const child = await publishRefinement(page, original, proposal)
+
+  await growOld(page)
+  await page.goto("/t/culture")
+  const parent = question(page, id)
+  const refine = parent.getByRole("link", { name: "Propose a refinement" })
+  await expect(parent).toHaveAttribute("data-current")
+  await expect(refine).toHaveAttribute("href", `/ask?refines=${id}`)
+  await choose(parent, "Pass")
+  await expect(question(page, child)).toHaveAttribute("data-current")
+  await expect(question(page, child).getByRole("link", { name: `Refines ${original}` })).toHaveAttribute(
+    "href",
+    `/q/${id}`,
+  )
+  await still(page)
+  await press(refine)
+  await expect(page).toHaveURL(`/ask?refines=${id}`)
+  await expect(page.getByLabel("Your statement")).toHaveValue(original)
+})
 
 test("two public proposals can become a single question with both original threads", async ({
   page,
@@ -42,13 +159,7 @@ test("two public proposals can become a single question with both original threa
   await expect(page.getByLabel("Final statement")).toHaveValue(final)
   await page.getByRole("combobox", { name: "Topic" }).first().selectOption({ label: "Hot takes" })
   await page.getByLabel("Feed priority").first().selectOption("low")
-  await page.getByRole("button", { name: "Publish statement" }).click()
-  const confirm = page.getByRole("alertdialog")
-  await expect(confirm).toContainText("2 proposals")
-  await look(page)
-  await confirm.getByRole("button", { name: "Publish" }).click()
-  await page.getByRole("status").getByRole("button", { name: "See it" }).click()
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(final)
+  await publish(page, final, "2 proposals")
   await expect(page.getByLabel("Feed priority")).toHaveValue("low")
   await page.getByRole("button", { name: "Show proposals" }).click()
   await expect(page.getByText(a, { exact: true })).toBeVisible()

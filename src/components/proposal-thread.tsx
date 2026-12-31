@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown, Flag, Heart, MessageCircle } fro
 import { useEffect, useRef, useState } from "react"
 import { Avatar } from "@/components/avatar"
 import { Confirm } from "@/components/confirm"
+import { OriginalStatement } from "@/components/original-statement"
 import { Out } from "@/components/out"
 import { PostBody } from "@/components/talk"
 import { Button } from "@/components/ui/button"
@@ -128,6 +129,7 @@ function Entry({ post, writer, onReport, onPosted, children }: EntryProps) {
         ) : (
           <PostBody post={post} />
         )}
+        {proposal && post.refines && <OriginalStatement id={post.refines} />}
         {topic && (
           <Link to={`/t/${topic.id}`} className="text-sm text-muted-foreground underline underline-offset-2">
             {topic.name}

@@ -22,6 +22,8 @@ export function Propose({
   onText,
   problem,
   topicId,
+  refines,
+  unchanged,
   area,
   onTopic,
   describedBy,
@@ -30,6 +32,8 @@ export function Propose({
   onText: (text: string) => void
   problem: string | null
   topicId: string
+  refines?: string
+  unchanged: boolean
   area: Topic | null
   onTopic: (topic: string) => void
   describedBy: string
@@ -41,18 +45,22 @@ export function Propose({
   const [failed, setFailed] = useState("")
   const keyFor = usePostKey()
   const unavailable = state && state !== "failed" && !state.enabled
-  const ready = !!topicId && !problem
-  const preview = proposalText(body, topicId)
+  const ready = !!(refines || topicId) && !problem && !unchanged
+  const preview = proposalText(body, topicId, refines)
   const send = async () => {
     if (busy || !ready || !me || !state || state === "failed" || !state.enabled || !state.connected) return
     setBusy(true)
     setFailed("")
     const place = location.href
-    const result = await act({ action: "propose", body, topicId, key: keyFor(preview) })
+    const context = refines ? { refines } : { topicId }
+    const result = await act({ action: "propose", body, ...context, key: keyFor(preview) })
     setBusy(false)
-    if ("error" in result) return setFailed(writer.problem(result))
+    if ("error" in result)
+      return setFailed(
+        refines && result.error === "gone" ? "The original statement is no longer here." : writer.problem(result),
+      )
     markSent(body)
-    if (result.uri) postedProposal(result.uri, body)
+    if (result.uri) postedProposal(result.uri, body, refines)
     const to = result.uri ? proposalPath(result.uri) : "/proposals?sort=yours"
     if (place !== location.href) return notify("Posted on Bluesky.", { label: "See it", run: () => navigate(to) })
     navigate(to, { replace: true })
@@ -71,18 +79,22 @@ export function Propose({
         }}
         topicId={topicId}
         area={area}
-        onTopic={(topic) => {
-          setFailed("")
-          onTopic(topic)
-        }}
+        onTopic={
+          refines
+            ? undefined
+            : (topic) => {
+                setFailed("")
+                onTopic(topic)
+              }
+        }
         autoFocus
         disabled={busy}
         describedBy={describedBy}
-        placeholder="Cities should have days without cars."
+        placeholder={refines ? "Your more specific statement" : "Cities should have days without cars."}
         onEnter={(event) => event.preventDefault()}
         isWrong={!!body && !!problem}
         problem={body && problem}
-        isTopicMissing={!!body && !problem && !topicId}
+        isTopicMissing={!!body && !problem && !topicId && !refines}
       />
       <h2 className="mt-3 mb-1.5 text-sm font-medium lg:mt-5 lg:mb-2 lg:text-2sm">Bluesky post preview</h2>
       <div className="rounded-xl border p-3 lg:p-4">
@@ -93,7 +105,7 @@ export function Propose({
           </p>
         )}
         <p className="text-md wrap-anywhere whitespace-pre-wrap">
-          {proposalText(body || "Your statement goes here.", topicId)}
+          {proposalText(body || "Your statement goes here.", topicId, refines)}
         </p>
       </div>
       {unavailable ? (
@@ -152,7 +164,7 @@ export function Propose({
         </p>
       )}
       <h2 className="mt-5 mb-3 border-t pt-4 text-md font-semibold">How public proposals work</h2>
-      <ProposalSteps />
+      <ProposalSteps refining={!!refines} />
     </>
   )
 }

@@ -59,13 +59,17 @@ export function reviewProposals(options: ReviewOptions): Hono {
     if (sources.some(({ uri, cid }, i) => found[i]?.root.uri !== uri || found[i]?.cid !== cid)) {
       return c.json({ problem: "changed" })
     }
-    return c.json(await integrate(sql, verdict))
+    // The link comes from the verified post. A reviewer can combine several posts about the same original.
+    const parents = new Set(found.flatMap((post) => post?.refines ?? []))
+    if (verdict.action === "publish" && parents.size > 1) return c.json({ problem: "conflict" })
+    const [refines] = parents
+    return c.json(await integrate(sql, verdict, refines))
   })
   return api
 }
 
 /** All sources travel together. No reactions or answers to older wording become votes on the new statement. */
-export function integrate(sql: Sql, verdict: Integration): Promise<Integrated> {
+export function integrate(sql: Sql, verdict: Integration, refines: string | null = null): Promise<Integrated> {
   return sql.begin<Integrated>(async (tx) => {
     const { sources } = verdict
     const uris = sources.map((s) => s.uri)
@@ -89,7 +93,7 @@ export function integrate(sql: Sql, verdict: Integration): Promise<Integrated> {
           verdict.action === "attach"
             ? tx`id = ${verdict.into}`
             : tx`body = ${verdict.body} and topic_id = ${verdict.topicId} and spicy = ${verdict.spicy}
-                 and priority = ${verdict.priority ?? "medium"}`
+                 and priority = ${verdict.priority ?? "medium"} and refines is not distinct from ${refines}`
         }`
       if (!same) return { problem: "changed" }
       const queued = await tx`select uri from proposal_notices
@@ -106,9 +110,13 @@ export function integrate(sql: Sql, verdict: Integration): Promise<Integrated> {
       const [topic] =
         await tx`select from topics where id = ${verdict.topicId} and parent_id is not null and not hidden`
       if (!topic) return { problem: "topic" }
+      if (refines) {
+        const [parent] = await tx`select from questions where id = ${refines} and status = 'live' for share`
+        if (!parent) return { problem: "missing" }
+      }
       const [added] = await tx`
-        insert into questions (id, topic_id, body, spicy, priority)
-        values (${id}, ${verdict.topicId}, ${verdict.body}, ${verdict.spicy}, ${verdict.priority ?? "medium"})
+        insert into questions (id, topic_id, body, spicy, priority, refines)
+        values (${id}, ${verdict.topicId}, ${verdict.body}, ${verdict.spicy}, ${verdict.priority ?? "medium"}, ${refines})
         on conflict do nothing returning id`
       if (!added) return { problem: "duplicate" }
     }

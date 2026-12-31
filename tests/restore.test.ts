@@ -111,6 +111,8 @@ test("whoever goes back to a backup loses none of the answers that browsers stil
   const asked = await ask(dora, "Is this from somebody new?", -1)
   await sql`insert into topics (id, parent_id, name) values ('topic-new', 'area', 'New topic')`
   await publish(asked, "Is this from somebody new?", "topic-new")
+  await sql`insert into questions (id, topic_id, body, refines, spicy, priority)
+    values ('variation', 'topic-new', 'Is this from a new visitor today?', ${asked}, true, 'low')`
   for (const { engine } of [ann, bob, dora]) await engine.flush()
   ann.engine.answer(other, -1)
   for (const { engine } of [bob, dora]) for (const id of [same, passed, other, late]) engine.answer(id, 1)
@@ -142,7 +144,11 @@ test("whoever goes back to a backup loses none of the answers that browsers stil
   dora.use(signIn(sql, dora.account))
   device.state.network = online
   for (const { engine } of [ann, phone, bob, await dora.visit()]) await engine.flush()
-  const { stats } = await person(app, null).sync()
+  const { stats, questions } = await person(app, null).sync()
+  const variation = questions.find((q) => q.id === "variation")
+  assert.equal(variation?.refines, asked)
+  assert.equal(variation?.spicy, true)
+  assert.equal(variation?.priority, "low")
   const totals = Object.entries({ same, passed, other, late, asked }).map(([name, id]) => [
     name,
     stats.find((row) => row[0] === id)?.slice(1, 4),

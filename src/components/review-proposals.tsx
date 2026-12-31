@@ -2,6 +2,7 @@ import { ArrowUpRight, ChevronDown } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Composer } from "@/components/composer"
 import { Confirm } from "@/components/confirm"
+import { OriginalStatement } from "@/components/original-statement"
 import { Out } from "@/components/out"
 import { PrioritySelect } from "@/components/priority"
 import { leafTopic } from "@/components/topic-select"
@@ -25,6 +26,7 @@ const problems = {
   topic: "Pick a topic.",
   body: "Check the statement before publishing.",
   missing: "That question is no longer available.",
+  conflict: "These proposals refine different statements. Publish refinements of one statement at a time.",
   disabled: "Proposals or Bluesky replies have been turned off. Refresh the list.",
 }
 
@@ -61,8 +63,8 @@ function Selection() {
   const [announce, setAnnounce] = useState(false)
   const [selected, setSelected] = useState<Proposal[]>([])
   const [draft, setDraft] = useState<string | null>(null)
-  const [topicId, setTopic] = useState("")
-  const [spicy, setSpicy] = useState(false)
+  const [topic, setTopic] = useState("")
+  const [marked, setSpicy] = useState<boolean>()
   const [priority, setPriority] = useState<Priority>("medium")
   const [error, setError] = useState("")
   const [search, setSearch] = useState("")
@@ -72,6 +74,12 @@ function Selection() {
   const invalid = checkBody(body)
   const { matches, duplicate } = reviewMatches(store.questions.values(), body, search)
   const count = plural(selected.length, "proposal")
+  const originals = new Set(selected.flatMap((post) => post.refines ?? []))
+  const [refines] = originals
+  const original = refines && originals.size === 1 ? store.questions.get(refines) : undefined
+  const problem = originals.size > 1 ? problems.conflict : refines && !original ? problems.missing : null
+  const topicId = leafTopic(topic || original?.topicId || "")
+  const spicy = marked ?? original?.spicy ?? false
 
   const load = async (before?: string) => {
     setBusy(true)
@@ -133,7 +141,7 @@ function Selection() {
       setTopic("")
       setSearch("")
       setAnnounce(false)
-      setSpicy(false)
+      setSpicy(undefined)
       void engine.flush()
       notify(announce ? "Integrated. Replies queued for Bluesky." : "Integrated.", {
         label: "See it",
@@ -155,7 +163,7 @@ function Selection() {
         setSearch("")
         setTopic("")
         setAnnounce(false)
-        setSpicy(false)
+        setSpicy(undefined)
         setPriority("medium")
       }
       setSelected([...selected, post])
@@ -189,6 +197,11 @@ function Selection() {
                 />
                 <span className="min-w-0 text-md wrap-anywhere lg:text-sm">{post.body}</span>
               </label>
+              {post.refines && (
+                <div className="ml-7">
+                  <OriginalStatement id={post.refines} review />
+                </div>
+              )}
               <div className="ml-7 mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                 <Out href={postOn(post.uri)} className="inline-flex items-center gap-1 wrap-anywhere hover:underline">
                   @{post.by.handle} <ArrowUpRight className="size-3" aria-hidden />
@@ -226,6 +239,11 @@ function Selection() {
       {selected.length > 0 && (
         <>
           <h3 className="mt-4 mb-2 font-medium">Integrate {count}</h3>
+          {original && (
+            <p className="mb-3 wrap-anywhere text-muted-foreground">
+              The new statement will appear as a refinement of “{original.body}”
+            </p>
+          )}
           {canAnnounce && (
             <label className="mb-3 flex items-center gap-2">
               <input type="checkbox" checked={announce} onChange={(event) => setAnnounce(event.target.checked)} />
@@ -236,20 +254,21 @@ function Selection() {
             label="Final statement"
             text={text}
             onText={setDraft}
-            topicId={leafTopic(topicId)}
+            topicId={topicId}
             onTopic={setTopic}
             onEnter={(event) => event.preventDefault()}
-            problem={invalid ? explain(invalid) : duplicate ? problems.duplicate : null}
+            problem={problem ?? (invalid ? explain(invalid) : duplicate ? problems.duplicate : null)}
           >
             <Confirm
               trigger={
-                <Button disabled={busy || !!invalid || duplicate || !leafTopic(topicId)}>Publish statement</Button>
+                <Button disabled={busy || !!problem || !!invalid || duplicate || !topicId}>Publish statement</Button>
               }
               title="Publish this statement?"
               action="Publish"
               onConfirm={() => void send({ action: "publish", body, topicId, spicy, priority })}
             >
               {`“${body}” will credit ${count}.${notice}`}
+              {original && ` It will refine “${original.body}”`}
             </Confirm>
           </Composer>
           <PrioritySelect value={priority} onChange={setPriority} disabled={busy} />
@@ -282,6 +301,7 @@ function Selection() {
                 onConfirm={() => void send({ action: "attach", into: q.id })}
               >
                 {`“${q.body}” will credit ${count}. Its answers won’t change.${notice}`}
+                {refines && " This won’t create a refinement."}
               </Confirm>
             </div>
           ))}

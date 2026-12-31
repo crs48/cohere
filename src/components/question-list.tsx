@@ -7,12 +7,14 @@ const BATCH = 20
 /** Draws the list a screenful or two ahead of you, however long it is. */
 export function QuestionList({
   ids,
+  depths,
   shown,
   onMore,
   within,
   search,
 }: {
   ids: string[]
+  depths?: Map<string, number>
   shown: number
   onMore: (shown: number) => void
   within: string | null
@@ -40,7 +42,7 @@ export function QuestionList({
     <>
       <ol ref={list} data-search={search || undefined} className="question-list">
         {rows.map((id) => (
-          <QuestionRow key={id} id={id} within={within} />
+          <QuestionRow key={id} id={id} within={within} depth={depths?.get(id)} />
         ))}
       </ol>
       {shown < ids.length && <div ref={setEnd} className="h-40" />}

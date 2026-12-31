@@ -2,15 +2,17 @@ import { Globe, ListChecks, MessagesSquare } from "lucide-react"
 import { Link } from "@/lib/router"
 import { PROPOSAL_HANDLE, PROPOSAL_TAG } from "../../shared/proposals.ts"
 
-export function ProposalSteps() {
+export function ProposalSteps({ refining }: { refining: boolean }) {
   return (
     <ol className="grid gap-3 text-sm text-pretty wrap-anywhere text-muted-foreground lg:text-2sm">
       <li className="flex gap-3">
         <Globe className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} aria-hidden />
         <p>
           <strong className="font-medium text-foreground">You post publicly on Bluesky.</strong> Keep{" "}
-          {`@${PROPOSAL_HANDLE} #${PROPOSAL_TAG}`} at the start so we can find it. The link takes people to your topic
-          on Cohere.
+          {`@${PROPOSAL_HANDLE} #${PROPOSAL_TAG}`} at the start so we can find it.{" "}
+          {refining
+            ? "Keep the link at the end so we know which statement you’re refining."
+            : "The link takes people to your topic on Cohere."}
         </p>
       </li>
       <li className="flex gap-3">

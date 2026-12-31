@@ -146,7 +146,10 @@ export function answer(id: string, choice: Choice, { pulled = false, label, mark
   answered.splice(0, answered.length, ...answered.slice(-50), id)
   former.set(id, store.view(id).choice)
   // With nothing left to answer, the keys go on to what comes after the list, and a finger is on nothing in particular.
-  const goesOn = input === "keys" && autoAdvance.get() && wayOn() !== null
+  // A list of refinements can end well before the page's final list of questions.
+  const end = listEnd()
+  const atEnd = end !== null && here.parentElement?.nextElementSibling === end
+  const goesOn = atEnd && input === "keys" && autoAdvance.get() && wayOn() !== null
   const isOver = first && inList && !next && (goesOn || input === "touch")
 
   const change = () => {
@@ -157,8 +160,8 @@ export function answer(id: string, choice: Choice, { pulled = false, label, mark
     if (first) cursor.set(next ? idOf(next) : isOver ? null : id)
   }
   const scroll = () => {
-    const last = listEnd()?.lastElementChild
-    const way = listEnd()?.querySelector<HTMLElement>("[data-goes-on]")
+    const last = atEnd && end.lastElementChild
+    const way = end?.querySelector<HTMLElement>("[data-goes-on]")
     if (first && inList && !next && last && autoAdvance.get())
       return input === "touch" && way ? wayToThumb(here, way) : toEnd(here, last)
     // If something else had changed the page, it has just been drawn afresh, right where you were.

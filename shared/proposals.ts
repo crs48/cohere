@@ -3,9 +3,14 @@ import type { Post } from "./talk.ts"
 
 export const PROPOSAL_HANDLE = "cohere.fyi"
 export const PROPOSAL_TAG = "proposal"
-export const proposalTopic = (topicId: string) => `https://${PROPOSAL_HANDLE}/t/${topicId}`
-export const proposalText = (body: string, topicId?: string) =>
-  `@${PROPOSAL_HANDLE} #${PROPOSAL_TAG}\n\n${body}${topicId ? `\n\n${proposalTopic(topicId)}` : ""}`
+export const proposalLink = (topicId?: string, refines?: string) => {
+  const path = refines ? `q/${refines}` : topicId ? `t/${topicId}` : null
+  return path && `https://${PROPOSAL_HANDLE}/${path}`
+}
+export const proposalText = (body: string, topicId?: string, refines?: string) => {
+  const link = proposalLink(topicId, refines)
+  return `@${PROPOSAL_HANDLE} #${PROPOSAL_TAG}\n\n${body}${link ? `\n\n${link}` : ""}`
+}
 
 export const proposalSorts = ["popular", "recent", "discussed", "integrated", "yours", "open"] as const
 export type ProposalSort = (typeof proposalSorts)[number]
@@ -24,6 +29,8 @@ export interface ProposalPost extends Post {
 export interface Proposal extends ProposalPost {
   body: string
   topicId?: string
+  /** The original statement linked in this post. */
+  refines?: string
   replies: ProposalPost[]
   more: number
   /** The public statement that grew out of this post. */
@@ -41,7 +48,7 @@ export interface WriterState {
 }
 
 export type ProposalAction =
-  | { action: "propose"; body: string; topicId?: string | undefined; key: string }
+  | { action: "propose"; body: string; topicId?: string; refines?: string; key: string }
   | { action: "reply"; uri: string; cid: string; body: string; key: string }
   | { action: "like" | "unlike"; uri: string; cid: string }
   | { action: "report"; uri: string }
@@ -61,4 +68,4 @@ export type Integration = {
 )
 
 export type Integrated =
-  { id: string } | { problem: "changed" | "topic" | "body" | "duplicate" | "missing" | "disabled" }
+  { id: string } | { problem: "changed" | "topic" | "body" | "duplicate" | "missing" | "conflict" | "disabled" }

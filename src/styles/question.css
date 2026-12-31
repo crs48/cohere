@@ -94,7 +94,7 @@
       padding-bottom: 0.75rem;
     }
   }
-  .face > h3 {
+  .face h3 {
     font-size: 1rem;
     line-height: 1.375rem;
     font-weight: 500;
@@ -102,8 +102,23 @@
     text-wrap: pretty;
   }
   /* Where you are is shown by the lens, and by nothing else. */
-  .face > h3 a {
+  .face h3 a {
     outline: none;
+  }
+  /* The link back to the original stays above the link covering the whole row. */
+  .refines {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    border-radius: 0.25rem;
+    color: var(--muted-foreground);
+  }
+  .refines:hover {
+    color: var(--foreground);
+  }
+  .refines:focus-visible {
+    outline: 2px solid var(--ring-soft);
   }
 
   .meta {
@@ -503,7 +518,7 @@
     .question-row .status {
       margin: 0;
     }
-    .question-row .face > h3 {
+    .question-row .face h3 {
       font-size: 0.9375rem;
       line-height: 1.3125rem;
     }
@@ -559,7 +574,7 @@
   /* The whole line is the link, so that a new tab opens from anywhere on it. */
   @media (min-width: 64rem) and (pointer: fine) {
     /* Before the words and not after them, or browsers would leave a last word alone on a line of its own. */
-    .question-row .face > h3 a::before {
+    .question-row .face h3 a::before {
       content: "";
       position: absolute;
       inset: 0;

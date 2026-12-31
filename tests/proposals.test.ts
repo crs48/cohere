@@ -128,6 +128,26 @@ test("a topic link uses byte offsets and never becomes part of the statement", a
   assert.equal(proposal?.topicId, "topic-b")
 })
 
+test("a refinement needs a matching question link on its own last line", () => {
+  const words = "Even a small library should have a café."
+  const refines = "public-library"
+  const url = `https://cohere.fyi/q/${refines}`
+  const record = proposalRecord(words, proposalDid, "topic-a", refines)
+  assert.equal(record.text, `@cohere.fyi #proposal\n\n${words}\n\n${url}`)
+  const { byteStart, byteEnd } = record.facets.at(-1)!.index
+  assert.equal(Buffer.from(record.text).subarray(byteStart, byteEnd).toString(), url)
+  const expected = { body: words, did: proposalDid, refines }
+  assert.deepEqual(proposalIn(record), expected)
+  const text = record.text.replace(url, "cohere.fyi/q/public…")
+  const facets = record.facets.map((facet) =>
+    facet.index.byteStart === byteStart ? { ...facet, index: { byteStart, byteEnd: Buffer.byteLength(text) } } : facet,
+  )
+  assert.deepEqual(proposalIn({ text, facets }), expected)
+  assert.equal(proposalIn({ ...record, text: record.text.replace("public-library", "public-schools") }), null)
+  assert.equal(proposalIn({ ...record, facets: record.facets.slice(0, 2) }), null)
+  assert.equal(proposalIn(proposalRecord(words, proposalDid, undefined, "invalid/path")), null)
+})
+
 test("multiple deliveries count once and another account cannot stand in for Cohere", async () => {
   const wrong = proposalRecord(body, newDid())
   await hear(fake.post(newDid(), wrong.text, { record: wrong }))
@@ -298,6 +318,85 @@ test("an edit cannot transfer credit to a new version of the source", async () =
   assert.equal((await read({ sort: "integrated" })).proposals.length, 0)
   assert.equal((await read({ sort: "open" })).proposals[0]?.body, "A different idea altogether.")
   assert.equal((await server.sql`select from questions where id=${id!}`).count, 1)
+})
+
+async function refinement(refines: string) {
+  const record = proposalRecord(body, proposalDid, undefined, refines)
+  const uri = await hear(fake.post(newDid(), record.text, { record }))
+  return { uri, cid: fake.cid(uri) }
+}
+
+test("publishing keeps the original from the verified posts even after the author edits one", async () => {
+  const { app, sql } = server
+  const [original, other] = (await addQuestions(sql, 2, "parent")) as [string, string]
+  const visitor = person(app, null)
+  await visitor.sync()
+  const proposal = await refinement(original)
+  const ordinary = await hear(propose(newDid()))
+  const sources = [{ uri: ordinary, cid: fake.cid(ordinary) }, proposal, await refinement(original)]
+  const [pending] = (await read({ uri: proposal.uri })).proposals
+  assert.equal(pending?.refines, original)
+  assert.equal(pending?.question, undefined)
+  const reviewer = owner(app, reviewKey)
+  const publish = async () =>
+    (
+      await reviewer.request("proposals", {
+        action: "publish",
+        sources,
+        announce: false,
+        body,
+        topicId: "topic-a",
+        spicy: false,
+        refines: other,
+      })
+    ).json()
+  const result = await publish()
+  assert.ok(result.id)
+  assert.deepEqual(await publish(), result)
+  const added = await visitor.sync()
+  assert.equal(added.questions.find((q) => q.id === result.id)?.refines, original)
+  assert.deepEqual(added.stats.find(([id]) => id === result.id)?.slice(1, 4), [0, 0, 0])
+  assert.equal((await read({ uri: proposal.uri })).proposals[0]?.question, result.id)
+
+  const record = proposalRecord(body, proposalDid, undefined, other)
+  fake.edit(proposal.uri, record.text, { record })
+  await hear(proposal.uri, "update")
+  const [edited] = (await read({ uri: proposal.uri })).proposals
+  assert.equal(edited?.refines, other)
+  assert.equal(edited?.question, undefined)
+  const fresh = await person(app, null).sync()
+  assert.equal(fresh.questions.find((q) => q.id === result.id)?.refines, original)
+
+  await sql`delete from questions where id = ${original}`
+  const removed = await visitor.sync()
+  assert.ok(removed.removedQuestions.includes(original))
+  assert.ok(removed.questions.some((q) => q.id === result.id && !q.refines))
+})
+
+test("a missing or conflicting original prevents publication and credit alone never changes a statement", async () => {
+  const { app, sql } = server
+  const [one, two] = (await addQuestions(sql, 2, "conflict")) as [string, string]
+  const first = await refinement(one)
+  const second = await refinement(two)
+  const reviewer = owner(app, reviewKey)
+  const publish = async (sources: (typeof first)[]) =>
+    (
+      await reviewer.request("proposals", {
+        action: "publish",
+        sources,
+        announce: false,
+        body: "Schools should have a library.",
+        topicId: "topic-a",
+        spicy: false,
+      })
+    ).json()
+  assert.deepEqual(await publish([first, second]), { problem: "conflict" })
+  await sql`update questions set status = 'hidden' where id = ${one}`
+  assert.deepEqual(await publish([first]), { problem: "missing" })
+  assert.equal((await read({ sort: "open" })).proposals.length, 2)
+  const attach = { action: "attach", into: two, announce: false, sources: [second] }
+  assert.deepEqual(await (await reviewer.request("proposals", attach)).json(), { id: two })
+  assert.equal((await sql`select refines from questions where id = ${two}`)[0]?.refines, null)
 })
 
 test("declining requires the review key and the exact proposal the reviewer saw", async () => {

@@ -19,6 +19,7 @@ Cohere is a fast, phone-first site for going through a lot of questions and find
 - **Want to say why?** Once you have answered, a small speech bubble beside the bookmark opens a field right below the question, and <kbd>E</kbd> does the same for your last answer. What you write there becomes a post of yours on Bluesky, and you are back where you were in the list. Where direct posting is off, you can still write here and choose **Continue on Bluesky** to take your draft and the question link with you. What others say stays out of the list: only their number shows, and the rest is on the question's own page.
 - **Who agrees with you?** After you answer, open the question to see which people you follow and which of your followers agree or disagree. Hover over a picture for a name and handle, or select it to open that person’s profile. Open People with <kbd>G</kbd> then <kbd>P</kbd>. Start with everyone, or pick _Network_ for the people you follow on Bluesky and your followers. See either group on its own, or pick _Mutuals_ for people you follow who follow you back. Sort by who agrees most or least, who has answered the most questions or who joined Cohere most recently. Passes don’t count here. Once you’ve both taken a side on the same ten questions, you’ll see a match percentage.
 - **Have a statement in mind?** Choose _Propose a statement_ or press <kbd>C</kbd> to preview a public post from your Bluesky account. Start from a topic to see its subtopics first. Start from a subtopic and it’s already selected. Nothing goes out until you post.
+- **Would you agree if it were more specific?** Tap the branching icon beside a question or choose _Propose a refinement_ on its page. The icon stays after a pass. Edit the original wording and preview the post. Once a reviewer publishes a refinement, you can answer it separately. Open the original to show or hide its refinements. They open for you when you answer.
 - **Which statements should we add?** Open Proposals with <kbd>G</kbd> then <kbd>B</kbd>. See the most liked, newest, most discussed, integrated or your own proposals. Likes help reviewers gauge interest. Reply on Bluesky to discuss the wording. You can take a side when a reviewer publishes the final wording.
 - **Something to say?** <kbd>T</kbd> takes you to what people say about the question on Bluesky, on the question's own page, and into the field for a post of your own. <kbd>⌘</kbd> <kbd>Enter</kbd> (or <kbd>Ctrl</kbd> <kbd>Enter</kbd>) sends it: it becomes a post of yours on Bluesky with the question attached, and it is on the page at once. The first time, Bluesky asks whether the site may post for you. You can reply to a post in the same way, right below it. <kbd>↓</kbd> leads from the field to what others have said. There, <kbd>J</kbd> and <kbd>K</kbd> go from post to post, <kbd>R</kbd> replies to the one you are on, <kbd>O</kbd> opens it on Bluesky, and <kbd>Esc</kbd> takes you back to the question, and from there to the list. The field opens while the site checks permission. If that check fails, pressing **Post** tries again and keeps your draft.
 - **Not sure yet? Sit with it.** Pull the small circle out of the question you are on. The further it comes, the longer you sit with that question, from one minute to half an hour. Everything else goes quiet, the circle gets smaller while the time goes by, and a gong says when it is over. Then you can answer, or pull again to go on. The key for it is <kbd>M</kbd>, and none of it ever leaves your browser.
@@ -108,6 +109,7 @@ Sign in as usual. Choose **Review** in the desktop sidebar or open **You** and t
 
 - **Existing direct submissions** are listed oldest first. Check the wording and topic, edit either if needed, then choose **Publish**. For a duplicate, use the suggestions or **Find a duplicate** and choose **Same as this** → **Join them**. If two copies are waiting, publish one first. **Decline** returns the text to the author and keeps it off the site. Cohere tells the author the outcome. Answers never move to a different statement.
 - **Public proposals** appear separately when `PROPOSAL_DID` is configured. Select up to twelve related posts. Edit the final wording, pick a topic and choose **Publish statement**, or find an existing question and choose **Link here**. The question credits the original threads. Likes and replies help reviewers gauge interest. They never publish a statement automatically. **Decline and hide** removes the proposal and its replies from Cohere. They stay on Bluesky.
+- **Refinements** show the original statement in the queue. Check that the new wording makes it more specific. The form starts with the original’s topic and spicy setting. You can combine proposals that refine the same statement and include ordinary proposals too. **Publish statement** adds a new question linked to the original. **Link here** only credits the posts on an existing question.
 
 The first decision stands. If you still see a question the other reviewer handled, trying to decide it shows what happened. Use **Refresh** in Public proposals to see what’s still open.
 
@@ -119,11 +121,22 @@ Choose **High**, **Medium** or **Low** under **Feed priority** before publishing
 
 On **Top**, High comes first, then Medium, then Low. This applies to the home feed and topics. The order stays put while someone is answering and updates the next time they open the list. Low priority questions stay available. Changing priority leaves answers and publication dates alone. Joining duplicates and linking proposals keep the existing question’s priority.
 
+When both statements are on **Top**, the refinement follows its original. Priority and popularity order the refinements of the same statement. A refinement can have refinements of its own. If the original is outside the list, each refinement takes its usual place. Search and other sorts keep their own order.
+
+```mermaid
+flowchart TD
+  all["Admission to museums should be free."]
+  all --> sundays["Museums should offer free admission on Sundays."]
+  all --> children["Museums should offer free admission to children."]
+  sundays --> first["Museums should offer free admission on the first Sunday of each month."]
+```
+
 ### Public proposals
 
 Once the account owns the handle, set `PROPOSAL_DID` to the permanent DID of `@cohere.fyi`. Check it against the account and [set up review](#review-submissions) before enabling proposals. Without `PROPOSAL_DID` the form allows drafting only. The former `NEW_QUESTIONS` setting no longer enables direct submissions.
 
 - **Propose on Bluesky** with a new top-level post starting with a real mention of `@cohere.fyi`, followed by `#proposal` and a short statement (8–140 characters, no links). The stream checks the mention and tag annotations. It starts with new posts and resumes from the last saved time after a restart, within the stream’s retention window.
+- **Refine a statement** by leaving a blank line after your new wording and putting the original’s `https://cohere.fyi/q/…` link on the last line. Cohere includes it for you when you choose _Propose a refinement_. The link stays out of the wording. As with any public post linking to a question, it can also appear in the conversation there.
 - **Propose here** from the navigation or a topic feed. The preview includes a link to the selected subtopic on its own last line. The link stays out of the statement. Open the draft in Bluesky to publish there, or post from Cohere. Choose Connect Bluesky for a separate OAuth grant for creating posts, adding and removing likes, and reading your likes on the displayed posts. This grant lives only in server memory, tied to your browser session. It expires within an hour, at server restart, or when you disconnect or sign out. Use one instance or sticky sessions for this flow. Replies are actual public Bluesky posts. Ordinary answers never go to Bluesky.
 - **After [review](#review-submissions)**, look under Proposals → Integrated or choose **Show proposals** on the question. Editing the original post removes attribution to the old version, and deleting it removes its thread. The question and votes stay. Reporting and hiding posts works as in Conversations.
 - **Reply as the site** by optionally setting `PROPOSAL_APP_PASSWORD` to an app password for that dedicated Bluesky-hosted account in the service’s secret settings. Never put it in a file or use a personal account. This enables an unchecked option during review. When selected, each source receives a public reply with a link after the decision commits. A spicy question gets a link without the words. A failed send retries with the same post key, up to six attempts in a day. Check `proposal_notices` for pending replies (non-null `due`). Nothing goes out when this setting is absent, on HTTP, or with a simulated Bluesky.
@@ -221,9 +234,12 @@ Have a look at the copy, under Data. If it is what you want, there is one thing 
 \i scripts/since.sql
 ```
 
-That writes `since-then.sql`, a file for the copy. If you go back because people were deleted by mistake, take out its first line, or they are deleted from the copy as well. Send it there with `railway connect Postgres-restored`, and then delete the file, because it says who is here:
+That writes `since-then.sql`, a file for the copy. If you go back because people were deleted by mistake, take out its first line, or they are deleted from the copy as well. Connect with `railway connect Postgres-restored`. The first three commands add any missing columns for questions on older copies. After the last command, delete `since-then.sql` because it says who is here.
 
 ```
+\i migrations/0011_spicy.sql
+\i migrations/0015_question_priority.sql
+\i migrations/0016_refinements.sql
 \i since-then.sql
 ```
 
