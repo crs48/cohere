@@ -11,11 +11,12 @@ export function Terms() {
           Sign in with your own Bluesky account. Other people who sign in can see what you agree and disagree with,
           including spicy answers. When you pass, we count it without showing your name.
         </p>
-        <p>A question you submit can appear with your name on it. Leave out private details, even your own.</p>
+        <p>A statement you propose can appear with your name on it. Leave out private details, even your own.</p>
       </Part>
-      <Part title="What can I ask?">
+      <Part title="What can I propose?">
         <p>
-          Ask something people can honestly disagree about. Write it in your own words or get permission to share it.
+          Propose a statement people can honestly disagree about. Write it in your own words or get permission to share
+          it.
         </p>
         <p>
           Challenge ideas without harassing people. Don’t threaten anyone, impersonate someone, share illegal material,
@@ -23,9 +24,9 @@ export function Terms() {
         </p>
       </Part>
       <Part title="What happens to a proposal?">
-        When you post a proposal on Bluesky, it’s public from the start. We may show it and its discussion here, combine
-        it with other proposals, link to it from a question and reply with a link to that question. Liking a proposal
-        helps people find it. Only answers on Cohere count toward the result.
+        Every new proposal starts with a public post on Bluesky. We may show it and its discussion here, combine it with
+        other proposals, link to it from a question and reply with a link to that question. Liking a proposal helps
+        people find it. Only answers on Cohere count toward the result.
       </Part>
       <Part title="Who owns what I write?">
         You keep your rights. You give us permission to store, edit and show your question on Cohere, including in

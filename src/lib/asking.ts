@@ -1,4 +1,4 @@
-import { ASKED, MAX_BODY, tidyBody } from "../../shared/ask.ts"
+import { MAX_BODY, tidyBody } from "../../shared/ask.ts"
 import type { AskProblem } from "../../shared/protocol.ts"
 import type { Accepted } from "../sync/store.ts"
 
@@ -145,10 +145,4 @@ export function hasDraft(): boolean {
 export function moveDraft(place: string): void {
   const draft = readDraft()
   if (draft) keepDraft({ ...draft, place })
-}
-
-const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
-export function newQuestionId(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(20))
-  return `${ASKED}${Array.from(bytes, (byte) => LETTERS[byte % LETTERS.length]).join("")}`
 }

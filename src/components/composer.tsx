@@ -13,6 +13,7 @@ export function Composer({
   onText,
   topicId,
   area = null,
+  disabled = false,
   onTopic,
   onEnter,
   problem,
@@ -27,6 +28,7 @@ export function Composer({
   onText: (text: string) => void
   topicId: string
   area?: Topic | null
+  disabled?: boolean
   onTopic: (id: string) => void
   /** A question is one line, so this key never makes a second one. */
   onEnter: (event: KeyboardEvent) => void
@@ -48,6 +50,7 @@ export function Composer({
         <textarea
           enterKeyHint="done"
           {...field}
+          readOnly={disabled}
           aria-label={label}
           rows={2}
           value={text}
@@ -62,6 +65,7 @@ export function Composer({
           <div className="min-w-0 flex-[1_1_8rem]">
             <TopicSelect
               area={area}
+              disabled={disabled}
               aria-label="Topic"
               value={topicId}
               onChange={(event) => onTopic(event.target.value)}

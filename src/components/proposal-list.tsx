@@ -61,8 +61,8 @@ export function ProposalList({ query, writer }: { query: ProposalQuery; writer: 
     : query.sort === "yours"
       ? "Your public proposals will appear here."
       : query.sort === "integrated"
-        ? "When a proposal becomes a question, it will appear here."
-        : "No proposals yet. What would you like to ask everyone?"
+        ? "Proposals added to Cohere’s list of statements will appear here."
+        : "No proposals yet. What statement would you like to see on Cohere?"
   return (
     <>
       {empty && !page.forMembers && <p className="pt-8 text-sm text-pretty text-muted-foreground">{message}</p>}

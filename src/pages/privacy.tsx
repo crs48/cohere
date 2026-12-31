@@ -21,8 +21,9 @@ export function Privacy() {
           this browser. Your answers to them stay public.
         </p>
         <p>
-          If you send a question privately for review, we can show who asked it when we publish it. We leave your name
-          off if you limit your Bluesky profile to signed-in viewers. People can copy or share what they see.
+          New proposals are public posts from your Bluesky account. If you previously sent a question privately for
+          review, we can show who asked it when we publish it. We leave your name off if you limit your Bluesky profile
+          to signed-in viewers. People can copy or share what they see.
         </p>
         <p>
           The results next to a question show counts. A pass adds to the total without showing your name. Once at least
