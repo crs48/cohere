@@ -5,10 +5,11 @@ import { SkeletonRows } from "@/components/question-list"
 import { ReportedCard } from "@/components/reported-card"
 import { ReviewCard } from "@/components/review-card"
 import { ReviewProposals } from "@/components/review-proposals"
+import { SignedOut } from "@/components/signed-out"
 import { Button } from "@/components/ui/button"
 import { useMakingRoom } from "@/lib/making-room"
 import { plural } from "@/lib/numbers"
-import { forgetKey, queue, refresh, reviewKey, trouble } from "@/lib/review"
+import { forgetKey, mayReview, queue, refresh, reviewAccess, trouble } from "@/lib/review"
 import { useSignal } from "@/lib/signal"
 import { useTitle } from "@/lib/title"
 import { cn } from "@/lib/utils"
@@ -23,16 +24,33 @@ const AGAIN_MS = 60_000
 
 /** For the owners only: what people have asked, to edit, to join with others or to turn down, and what was reported. */
 export function Review() {
-  const key = useSignal(reviewKey)
+  const access = useSignal(reviewAccess)
   useTitle("Review")
   return (
     <>
       {/* The list has a heading of its own, and a page has only one. */}
-      <Header title={key ? <p className="font-medium">Review</p> : <Title>Review</Title>} />
+      <Header title={mayReview(access) ? <p className="font-medium">Review</p> : <Title>Review</Title>} />
       <Column>
-        <div className="lg:max-w-2xl lg:pt-9">{key ? <Queue /> : <KeyForm />}</div>
+        <div className="lg:max-w-2xl lg:pt-9">
+          {access === "checking" && <SkeletonRows />}
+          {access === "locked" && <KeyForm />}
+          {access === "restricted" && <ReviewersOnly />}
+          {mayReview(access) && <Queue key={access} withKey={access === "key"} />}
+        </div>
       </Column>
     </>
+  )
+}
+
+function ReviewersOnly() {
+  const { signedOut } = useConnection()
+  if (!store.who || signedOut)
+    return <SignedOut title="Sign in to review">Use the Bluesky account you review with.</SignedOut>
+  return (
+    <div className="px-5">
+      <PageTitle>Review</PageTitle>
+      <p className="mt-1 text-sm text-muted-foreground">This account can’t review submissions.</p>
+    </div>
   )
 }
 
@@ -52,7 +70,7 @@ function KeyForm() {
     setBusy(true)
     await refresh(key)
     setBusy(false)
-    if (reviewKey.get()) toTheTop()
+    if (mayReview(reviewAccess.get())) toTheTop()
   }
 
   return (
@@ -121,7 +139,7 @@ function useCards<T>(idOf: (card: T) => string, waiting: T[] = []) {
 const idOf = ({ id }: Question): string => id
 const uriOf = ({ uri }: Reported): string => uri
 
-function Queue() {
+function Queue({ withKey }: { withKey: boolean }) {
   const catalogue = useSubject("catalogue")
   const { online } = useConnection()
   const known = useSignal(queue)
@@ -209,17 +227,19 @@ function Queue() {
             Show more
           </Button>
         )}
-        <Button
-          variant="ghost"
-          size="lg"
-          className="-ml-2.5 h-auto min-h-9 py-1 text-left whitespace-normal text-muted-foreground lg:text-2sm"
-          onClick={() => {
-            forgetKey()
-            toTheTop()
-          }}
-        >
-          Forget the key on this device
-        </Button>
+        {withKey && (
+          <Button
+            variant="ghost"
+            size="lg"
+            className="-ml-2.5 h-auto min-h-9 py-1 text-left whitespace-normal text-muted-foreground lg:text-2sm"
+            onClick={() => {
+              forgetKey()
+              toTheTop()
+            }}
+          >
+            Forget the key on this device
+          </Button>
+        )}
       </div>
     </>
   )

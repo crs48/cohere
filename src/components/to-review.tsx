@@ -1,17 +1,19 @@
 import { ChevronRight } from "lucide-react"
 import { useEffect } from "react"
 import { formatCount } from "@/lib/numbers"
-import { queue, refresh, reviewKey } from "@/lib/review"
+import { mayReview, queue, refresh, reviewAccess } from "@/lib/review"
 import { Link } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
 
 /** The way to the questions that wait and the posts that were reported, on the devices of those who decide about them. */
 export function ToReview() {
-  const key = useSignal(reviewKey)
+  const access = useSignal(reviewAccess)
   const waiting = useSignal(queue)
-  useEffect(() => void refresh(), [])
+  useEffect(() => {
+    if (mayReview(access)) void refresh()
+  }, [access])
 
-  if (!key) return null
+  if (!mayReview(access)) return null
   const { total = 0, reported = [], openProposals } = waiting ?? {}
   const what = reported.length === 0 ? "Questions" : total === 0 ? "Posts" : "Questions and posts"
   return (

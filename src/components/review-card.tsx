@@ -8,7 +8,7 @@ import { reviewMatches } from "@/lib/arrange"
 import { explain } from "@/lib/asking"
 import { useMakingRoom } from "@/lib/making-room"
 import { type Notice, notify } from "@/lib/notice"
-import { settle } from "@/lib/review"
+import { reviewAccess, settle } from "@/lib/review"
 import { navigate } from "@/lib/router"
 import { engine, store, useSubject } from "@/sync/client"
 import { checkBody, tidyBody } from "../../shared/ask.ts"
@@ -17,6 +17,7 @@ import type { Settled, Verdict } from "../../shared/review.ts"
 
 /** What you have changed but not sent yet survives a look at another page. */
 const drafts = new Map<string, { text: string; topicId: string }>()
+reviewAccess.watch(() => drafts.clear())
 
 /** One question that somebody has asked, and what can become of it. */
 export function ReviewCard({ question, onDone }: { question: Question; onDone: () => void }) {

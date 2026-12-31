@@ -2,6 +2,7 @@ import {
   ChevronLeft,
   ChevronRight,
   CircleUserRound,
+  Inbox,
   Keyboard,
   LayoutGrid,
   Lightbulb,
@@ -25,7 +26,9 @@ import { isCalm, lasts, play } from "@/lib/motion"
 import { formatCount } from "@/lib/numbers"
 import { overlay } from "@/lib/overlay"
 import { type Look, usePresence } from "@/lib/presence"
+import { mayReview, reviewAccess } from "@/lib/review"
 import { back, canGoBack, isPart, Link, usePlace } from "@/lib/router"
+import { useSignal } from "@/lib/signal"
 import { asking } from "@/lib/signin"
 import { countTopics } from "@/lib/summary"
 import { cn } from "@/lib/utils"
@@ -239,6 +242,7 @@ const ITEM =
 /** On a wide screen: the same down the side, and every topic. Only one of them all is where you are. */
 export function Sidebar() {
   const { path, list } = usePlace()
+  const access = useSignal(reviewAccess)
   return (
     <aside className="sticky top-0 z-40 hidden h-dvh w-61 shrink-0 flex-col px-3 pb-3 lg:flex">
       <div className="flex h-14 shrink-0 items-center gap-0.5 pl-2">
@@ -275,6 +279,12 @@ export function Sidebar() {
             </span>
           </Link>
         ))}
+        {mayReview(access) && (
+          <Link to="/review" aria-current={path === "/review" ? "page" : undefined} className={ITEM}>
+            <Inbox className="size-4" strokeWidth={1.75} />
+            Review
+          </Link>
+        )}
       </nav>
       <Areas />
       <div className="mt-2 flex flex-col gap-px">
