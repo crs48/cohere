@@ -1734,7 +1734,7 @@ test.describe("for a visitor", () => {
     await press(send(page))
     const sheet = page.getByRole("dialog", { name: "Sign in to post" })
     await expect(sheet).toContainText(
-      "It becomes a post of yours on Bluesky. What you wrote is still here when you’re back.",
+      "Your draft will be here when you get back. You choose whether to post it publicly on Bluesky.",
     )
     await look(page)
     await press(sheet.getByRole("button", { name: "Type your handle" }))
@@ -1778,7 +1778,7 @@ test.describe("for a visitor", () => {
     await answerField(page, "Ann").fill(text)
     await press(sendAnswer(page))
     const sheet = page.getByRole("dialog", { name: "Sign in to reply" })
-    await expect(sheet).toContainText("What you wrote is still here when you’re back.")
+    await expect(sheet).toContainText("You choose whether to post it publicly on Bluesky.")
     await look(page)
     await press(sheet.getByRole("button", { name: "Type your handle" }))
     await sheet.getByLabel("Your Bluesky handle").fill(handle)
