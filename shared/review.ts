@@ -1,4 +1,4 @@
-import type { AskProblem, Question } from "./protocol.ts"
+import type { AskProblem, Priority, Question } from "./protocol.ts"
 import type { Post } from "./talk.ts"
 
 /**
@@ -6,6 +6,7 @@ import type { Post } from "./talk.ts"
  *
  *   GET  /api/review         the questions that wait, the oldest first, and the posts that were reported
  *   POST /api/review/:id     what is to become of one of these questions
+ *   POST /api/review/:id/priority   where a published question belongs in the feed
  *   POST /api/review/posts   what is to become of one of these posts
  */
 
@@ -58,8 +59,13 @@ export interface PostSettled {
   already: boolean
 }
 
+export interface PriorityChange {
+  from: Priority
+  priority: Priority
+}
+
 export type Verdict =
-  | { action: "publish"; body: string; topicId: string }
+  | { action: "publish"; body: string; topicId: string; priority?: Priority }
   /** It asks the same as this public question, so let the two be one. */
   | { action: "merge"; into: string }
   | { action: "decline" }
