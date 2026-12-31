@@ -27,13 +27,10 @@ const port = Number(env.PORT ?? 3000)
 const databaseUrl = env.DATABASE_URL ?? (production ? undefined : "postgres://cohere:cohere@127.0.0.1:54329/cohere")
 if (!databaseUrl) throw new Error("Set DATABASE_URL to a Postgres connection string.")
 
-// Anything but a clear "live" keeps new questions back. Showing one too few is easier to put right.
-const reviewQuestions = env.NEW_QUESTIONS?.trim().toLowerCase() !== "live"
 const reviewKey = env.REVIEW_KEY?.trim() ?? ""
 const canReview = reviewKey.length >= MIN_REVIEW_KEY
 if (reviewKey && !canReview) console.log(`REVIEW_KEY is too short to be safe. It needs ${MIN_REVIEW_KEY} characters.`)
-if (reviewQuestions && !canReview)
-  console.log("New questions will wait, and nobody can approve them without REVIEW_KEY.")
+if (!canReview) console.log("Nobody can review proposals without REVIEW_KEY.")
 
 // Bluesky sends people back to a site with https, or to a server on their own computer, and nowhere else.
 const given = env.PUBLIC_URL?.trim() || (env.RAILWAY_PUBLIC_DOMAIN ? `https://${env.RAILWAY_PUBLIC_DOMAIN}` : "")
@@ -96,7 +93,6 @@ const app = createApp({
   site: existsSync(join(site, "index.html")) ? site : undefined,
   proposalDid,
   announce: Boolean(stopNotices),
-  reviewQuestions,
   reviewKey: canReview ? reviewKey : null,
   behindProxy,
   contact: env.CONTACT?.trim() || null,

@@ -5,6 +5,8 @@ import type { Accepted } from "../sync/store.ts"
 /** The writer proposes a statement. The review editor still works with questions. */
 export function explainProposal(problem: AskProblem | undefined): string {
   switch (problem) {
+    case "public":
+      return "New proposals need a public Bluesky post. Your draft hasn’t been posted."
     case "short":
       return "Add a few more words to your statement."
     case "long":

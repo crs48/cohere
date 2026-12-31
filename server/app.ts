@@ -26,7 +26,7 @@ import { createPictures, type PictureOptions } from "./pictures.ts"
 import { ABOUT_POSTING, dropKept, POSTING_WAY_BACK, type Posting } from "./posting.ts"
 import { createBlocks, isDid, readProfile } from "./profiles.ts"
 import { createProposalApi } from "./proposal-api.ts"
-import { addQuestions, parsePush, recordVotes } from "./push.ts"
+import { parsePush, previousQuestions, recordVotes } from "./push.ts"
 import { network, oneByOne, rateLimit } from "./ratelimit.ts"
 import { reasonOf } from "./reason.ts"
 import { hostsOf } from "./record.ts"
@@ -66,8 +66,8 @@ export interface AppOptions {
   others?: readonly string[]
   /** The folder with the built website. Left out in development, where Vite serves it. */
   site?: string
-  /** Hold new questions back until somebody approves them. That is what happens unless somebody says no. */
-  reviewQuestions?: boolean
+  /** Older servers also accepted private submissions. Only the compatibility tests supply one. */
+  legacy?: { review: boolean; submit: typeof previousQuestions }
   /** Whoever has this can approve them. */
   reviewKey?: string | null
   /** Believe X-Real-IP and X-Forwarded-Proto. Only right behind a proxy that always sets them. */
@@ -89,7 +89,8 @@ if (tried < 3) setTimeout(() => location.reload(), tried * 1000)
 
 export function createApp(options: AppOptions) {
   const { sql, live, bluesky, refresher, talk, origin, site } = options
-  const { reviewQuestions: review = true, reviewKey = null, behindProxy = false, contact = null } = options
+  const { review = true, submit = previousQuestions } = options.legacy ?? {}
+  const { reviewKey = null, behindProxy = false, contact = null } = options
   const { posting = null } = options
   /** The other names of the site, and the whole address that goes with each. */
   const names = new Map((options.others ?? []).map((other) => [new URL(other).host, new URL(other).origin]))
@@ -104,7 +105,6 @@ export function createApp(options: AppOptions) {
   const signIns = rateLimit({ burst: 30, perSecond: 30 / 600 })
   // For each person. Bluesky is asked every time, and nobody has to say yes that often.
   const askings = rateLimit({ burst: 10, perSecond: 10 / 600 })
-  const newQuestions = rateLimit({ burst: 50, perSecond: 50 / 3600 })
   // For each person, not for each address. Enough to look at everybody you know, but not at everybody there is.
   const profiles = rateLimit({ burst: 100, perSecond: 12 / 3600 })
   // Making a picture keeps the server from everything else for a moment, and it only makes so many (see pictures.ts).
@@ -257,12 +257,7 @@ export function createApp(options: AppOptions) {
     const me = await sessions.check(c)
     if (me instanceof Response) return me
     if (!me && push.votes.length + push.questions.length > 0) return signedOut(c)
-    const asked = me
-      ? await addQuestions(sql, me.id, push.questions, {
-          review,
-          allow: () => newQuestions.take(caller(c)),
-        })
-      : []
+    const asked = me ? await submit(sql, me.id, push.questions) : []
     if (me) await recordVotes(sql, me.id, push.votes)
 
     const touched = [...push.votes.map((vote) => vote[0]), ...push.questions.map((question) => question.id)]

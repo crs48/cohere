@@ -12,6 +12,7 @@ import {
   addQuestions,
   handleOf,
   newDid,
+  newQuestion,
   ORIGIN,
   owner,
   person,
@@ -61,6 +62,25 @@ function propose(did: string, likes = 0, at?: number) {
   const record = proposalRecord(body, proposalDid)
   return fake.post(did, record.text, { record, likes, at })
 }
+
+test("sync accepts votes and recognises old submissions but never creates a private proposal", async () => {
+  const pending = newQuestion("Every neighbourhood should have a park.")
+  const fresh = newQuestion("Every neighbourhood should have a playground.")
+  const account = signIn(server.sql)
+  await person(server.another({ reviewQuestions: true }), account).push([], [pending])
+  for (const did of [proposalDid, ""]) {
+    const app = server.another({ reviewQuestions: undefined, proposalDid: did })
+    const result = await person(app, account).push({ [pending.id]: 1 }, [pending, fresh])
+    assert.deepEqual(result.asked, [
+      { id: pending.id, status: "review" },
+      { id: fresh.id, status: "rejected", problem: "public" },
+    ])
+    assert.ok(result.votes.some(([id, vote]) => id === pending.id && vote === 1))
+    assert.equal((await server.sql`select from questions where id = ${fresh.id}`).count, 0)
+    assert.equal(fake.posts.size, 0)
+  }
+  await server.sql`delete from questions where id = ${pending.id}`
+})
 
 test("the real mention and hashtag must lead the post, with one usable statement after them", () => {
   const record = proposalRecord(body, proposalDid)

@@ -8,7 +8,7 @@ import { Recover } from "./components/recover.tsx"
 import { listenToAim } from "./lib/aim.ts"
 import { allowing, readNews, takePlace } from "./lib/allowing.ts"
 import { inPlace, landLater } from "./lib/answering.ts"
-import { markSent, moveDraft } from "./lib/asking.ts"
+import { keepDraft, moveDraft } from "./lib/asking.ts"
 import { follow } from "./lib/follow.ts"
 import { listenToKeys } from "./lib/keys.ts"
 import { notify } from "./lib/notice.ts"
@@ -105,9 +105,11 @@ function welcomeBack(): void {
   // If they are not signed in after all, what they had tapped is gone.
   if (!back) return
   if (back.answer) landLater(back.answer)
+  // A sign-in started on the old form can only restore a draft. Public posting needs a separate decision.
   if (back.question) {
-    if (engine.ask(back.question)) markSent(back.question.body)
-    navigate(`/q/${back.question.id}`, { replace: true })
+    const { body, topicId } = back.question
+    const place = navigate("/ask", { replace: true })
+    keepDraft({ place, text: body, topicId })
   }
   // What they wrote is in its field again, and they are shown where that is. Sending it is up to them.
   if (back.say) backTo(back.say)
