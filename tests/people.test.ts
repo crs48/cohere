@@ -3,7 +3,14 @@ import { after, before, beforeEach, describe, test } from "node:test"
 import { createBluesky } from "../server/bluesky.ts"
 import { createPeople } from "../server/circle.ts"
 import { createBlocks } from "../server/profiles.ts"
-import { type CircleResponse, type CircleRow, ENOUGH, type PeopleResponse, type Profile } from "../shared/people.ts"
+import {
+  type CircleAnswers,
+  type CircleResponse,
+  type CircleRow,
+  ENOUGH,
+  type PeopleResponse,
+  type Profile,
+} from "../shared/people.ts"
 import type { Choice } from "../shared/protocol.ts"
 import { type Somebody, startBluesky } from "./bluesky.ts"
 import {
@@ -77,6 +84,7 @@ async function somebody(...follows: string[]) {
     forget: browser.forget,
     circle: (since = 0, epoch: string | null = null) =>
       read<CircleResponse>(`circle?since=${since}${epoch ? `&epoch=${encodeURIComponent(epoch)}` : ""}`),
+    answers: (id: string, offset = 0) => read<CircleAnswers>(`circle/${id}?offset=${offset}`),
     people: () => read<PeopleResponse>("people"),
     directory: (order = "alike", who = "everyone", offset = 0) =>
       read<PeopleResponse>(`people?who=${who}&order=${order}&offset=${offset}`),
@@ -118,6 +126,91 @@ describe("the people around you", () => {
     assert.equal(rowFor(circle, three), undefined, "nobody around her has said anything there")
     assert.doesNotMatch(JSON.stringify(circle), /did:|\.test/, "sums name nobody")
     assert.deepEqual((await stranger.circle()).rows, [[one, 1, 0, 0, 0]])
+  })
+
+  test("only after you answer can you see who around you took each side", async () => {
+    const [one, two] = ids as [string, string]
+    const [me, friend, stranger] = [await somebody(), await somebody(), await somebody()]
+    const [fan, both, gone] = [await somebody(me.did), await somebody(me.did), await somebody(me.did)]
+    await me.follow(friend.did, both.did, me.did)
+    await friend.say({ [one]: 1, [two]: 0 })
+    await fan.say({ [one]: -1 })
+    await both.say({ [one]: 1 })
+    await stranger.say({ [one]: -1 })
+    await gone.say({ [one]: 1 })
+    await setGone(gone.did)
+    await server.sql`update users set name = 'Ann', avatar = 'https://cdn.bsky.app/ann' where did = ${friend.did}`
+
+    const empty = { people: [], next: null }
+    assert.deepEqual(await me.answers(one), empty)
+    await me.say({ [one]: 0, [two]: 1 })
+    const { people, next } = await me.answers(one)
+    assert.equal(next, null)
+    const person = ({ did }: Here) => ({ did, handle: handleOf(did), name: null, avatar: null })
+    const ann = { ...person(friend), name: "Ann", avatar: "https://cdn.bsky.app/ann" }
+    assert.deepEqual(
+      new Set(people),
+      new Set([
+        { ...ann, following: true, follower: false, choice: 1 },
+        { ...person(fan), following: false, follower: true, choice: -1 },
+        { ...person(both), following: true, follower: true, choice: 1 },
+      ]),
+    )
+    assert.deepEqual(await me.answers(two), empty)
+    await friend.say({ [one]: null })
+    await both.say({ [one]: 0 })
+    assert.deepEqual(
+      (await me.answers(one)).people.map(({ did }) => did),
+      [fan.did],
+    )
+    await me.say({ [one]: null })
+    assert.deepEqual(await me.answers(one), empty)
+  })
+
+  test("the people behind a count stay hidden if either has blocked the other or Bluesky cannot say", async () => {
+    const [one] = ids as [string]
+    const me = await somebody()
+    const [ann, ben, cleo] = [await somebody(me.did), await somebody(me.did), await somebody(me.did)]
+    await me.follow(ben.did)
+    for (const each of [me, ann, ben, cleo]) await each.say({ [one]: 1 })
+    me.there.blocks = [ann.did]
+    ben.there.blocks = [me.did]
+    fake.trouble = () => 503
+    assert.equal((await me.get(`circle/${one}`)).status, 503)
+    fake.trouble = null
+    assert.deepEqual(
+      (await me.answers(one)).people.map(({ did }) => did),
+      [cleo.did],
+    )
+    assert.deepEqual(rowFor(await me.circle(), one), [0, 0, 1, 0])
+  })
+
+  test("the first page leaves room for a lone dissenter and later pages skip nobody after a block", async () => {
+    const [one] = ids as [string]
+    const me = await somebody()
+    await me.say({ [one]: 1 })
+    await server.sql`
+      with fans as (
+        insert into users (did, handle, follows_at) select 'did:plc:fan' || n, 'fan' || n || '.test', now()
+        from generate_series(1, 60) n returning id, did
+      ), following as (
+        insert into follows select id, ${me.did} from fans
+      )
+      insert into votes (user_id, question_id, choice, answered_at)
+      select id, ${one}, case when did = 'did:plc:fan9' then -1 else 1 end, now() from fans`
+    me.there.blocks = ["did:plc:fan4"]
+    const first = await me.answers(one)
+    assert.equal(first.next, 24)
+    assert.ok(first.people.some(({ choice }) => choice === -1))
+    const names = first.people.map(({ did }) => did)
+    let offset: number | null = first.next
+    while (offset !== null) {
+      const page = await me.answers(one, offset)
+      names.push(...page.people.map(({ did }) => did))
+      offset = page.next
+    }
+    const expected = Array.from({ length: 60 }, (_, i) => `did:plc:fan${i + 1}`)
+    assert.deepEqual(names.sort(), expected.filter((did) => !me.there.blocks!.includes(did)).sort())
   })
 
   test("later only what is new, or everything if that is not possible", async () => {
@@ -205,6 +298,7 @@ describe("the people around you", () => {
     })
     const only = { circle: some, both: ENOUGH, answers: ENOUGH, profile: some, own: ENOUGH }
     assert.deepEqual(await look(), only)
+    assert.deepEqual((await ann.answers(question.id)).people, [])
 
     const { cursor, epoch } = await ann.circle()
     const settle = owner(server.app, REVIEW_KEY).settle
@@ -220,9 +314,11 @@ describe("the people around you", () => {
     })
     const news = await ann.circle(cursor, epoch)
     assert.deepEqual(rowFor(news, question.id), [1, 0, 0, 0], "the answer is older, but nobody could see it")
+    assert.equal((await ann.answers(question.id)).people[0]?.did, friend.did)
 
     await server.sql`update questions set status = 'hidden' where id = ${question.id}`
     assert.deepEqual(await look(), only)
+    assert.deepEqual((await ann.answers(question.id)).people, [])
   })
 
   test("whoever is gone from Bluesky does not count, until they are back", async () => {
@@ -470,7 +566,7 @@ test("sums and common answers are what a count by hand says", async () => {
   assert.ok(justEnough, "a chance to be wrong by one")
 })
 
-test("nobody finds out who agrees with a sentence by answering it, and looking at the list again", async () => {
+test("the directory limits how often a new answer can change comparisons", async () => {
   const [asked, ...others] = ids.slice(0, ENOUGH + 1) as [string, ...string[]]
   const people = [await somebody(), await somebody()] as const
   for (const [i, each] of people.entries()) await each.say({ [asked]: i === 0 ? 1 : -1, ...sayAll(others, 1) })
@@ -670,7 +766,7 @@ test("whoever asks for the people around them many times at once does not keep e
 test("all of this is only for people who are signed in, and nothing keeps a copy", async () => {
   const [ann, bob] = [await somebody(), await somebody()]
   const nobody = person(server.app, null)
-  for (const path of ["circle?since=0", "people", "people?who=everyone", `people/${bob.did}`]) {
+  for (const path of ["circle?since=0", `circle/${ids[0]}`, "people", "people?who=everyone", `people/${bob.did}`]) {
     const refused = await server.app.request(`/api/${path}`, { headers: nobody.headers() })
     assert.deepEqual([refused.status, await refused.json()], [401, { error: "signed out" }], path)
     const mixed = { ...person(server.app, ann).headers(), "x-cohere-who": bob.who }

@@ -15,7 +15,7 @@ import type { PostingAskReply, PostingState } from "../shared/talk.ts"
 import { createBackgrounds } from "./backgrounds.ts"
 import { countBefore, forgetBefore, hasOldKey } from "./before.ts"
 import type { Bluesky } from "./bluesky.ts"
-import { createPeople, readCircle } from "./circle.ts"
+import { createPeople, readCircle, readCircleAnswers } from "./circle.ts"
 import { createConversations } from "./conversation.ts"
 import type { Sql } from "./db.ts"
 import { preferredEncoding } from "./encode.ts"
@@ -357,6 +357,40 @@ export function createApp(options: AppOptions) {
       return c.json({ ...circle, cursor } satisfies CircleResponse)
     }),
   )
+  /** A block can be newer than either list of follows. Check it before showing anybody's answers. */
+  async function checkBlocks(me: Me, people: { did: string }[]) {
+    const { blocked, unknown } = await blocks.among(
+      me.did,
+      people.map(({ did }) => did),
+    )
+    if (unknown.size) return null
+    if (blocked.size) await part(sql, me.did, [...blocked])
+    return blocked
+  }
+
+  api.get(
+    "/circle/:id",
+    forMe(async (c, me) => {
+      const id = c.req.param("id") ?? ""
+      if (!/^[\w-]{4,64}$/.test(id)) return c.json({ error: "invalid" }, 400)
+      work.charge(caller(c), EVERYTHING - 1)
+      await refresher.refreshIfOld(me)
+      const offset = toCursor(c.req.query("offset"))
+      const reply = await inTurn(me.id, async () => {
+        const result = await readCircleAnswers(sql, me, id, offset)
+        const blocked = await checkBlocks(me, result.people)
+        if (!blocked) return c.json({ error: "unavailable" }, 503)
+        if (!blocked.size) return c.json(result)
+        // The sides take turns. Removing one person can change the order of everyone after them.
+        if (result.next !== null) {
+          const first = result.people.findIndex(({ did }) => blocked.has(did))
+          return c.json({ people: result.people.slice(0, first), next: offset + first })
+        }
+        return c.json({ people: result.people.filter(({ did }) => !blocked.has(did)), next: null })
+      })
+      return reply ?? slowDown(c, 2)
+    }),
+  )
   api.get(
     "/people",
     forMe(async (c, me) => {
@@ -369,14 +403,8 @@ export function createApp(options: AppOptions) {
       const reply = await inTurn(me.id, async () => {
         const result = await readPeople(me, page)
         if (!page) return c.json(result)
-
-        // A missing follow cannot tell us whether two strangers have blocked each other.
-        const { blocked, unknown } = await blocks.among(
-          me.did,
-          result.people.map(({ did }) => did),
-        )
-        if (unknown.size) return c.json({ error: "unavailable" }, 503)
-        if (blocked.size) await part(sql, me.did, [...blocked])
+        const blocked = await checkBlocks(me, result.people)
+        if (!blocked) return c.json({ error: "unavailable" }, 503)
         const people = result.people.filter(({ did }) => !blocked.has(did))
         // Parting removes them from the network, so the next page now starts a little earlier.
         const next = result.next === null || who === "everyone" ? result.next : result.next - blocked.size
