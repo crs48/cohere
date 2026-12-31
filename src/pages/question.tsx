@@ -7,6 +7,7 @@ import { Everything } from "@/components/background"
 import { Caring } from "@/components/caring"
 import { Column, Header } from "@/components/chrome"
 import { Nowhere } from "@/components/nowhere"
+import { PublishedPriority } from "@/components/priority"
 import { ProposalSources } from "@/components/proposal-list"
 import { SkeletonRows } from "@/components/question-list"
 import { Count, QuestionRow } from "@/components/question-row"
@@ -106,6 +107,7 @@ export function QuestionPage({ id }: { id: string }) {
             <TakeBack id={id} shown={answered} />
           </div>
           {!waiting && store.contact && <Report id={id} text={question.body} to={store.contact} />}
+          {!waiting && <PublishedPriority key={id} question={question} />}
         </article>
         {!waiting && <ProposalSources question={id} />}
         {hasBackground(id) && (
@@ -241,7 +243,7 @@ function useMore(id: string, topicId: string | undefined): string[] {
   // biome-ignore lint/correctness/useExhaustiveDependencies: again only when there are other questions
   return useMemo(() => {
     if (topicId === undefined) return NONE
-    const wanted = { sort: "popular", show: "unanswered", search: "", seed: 0 } as const
+    const wanted = { sort: "top", show: "unanswered", search: "", seed: 0 } as const
     const near = arrange(store, { ...wanted, topicId }).ids
     const others = near.length > 5 ? [] : arrange(store, { ...wanted, topicId: null }).ids
     return [...new Set([...near, ...others])].filter((other) => other !== id).slice(0, 5)

@@ -2,33 +2,39 @@ import { type FormEvent, type KeyboardEvent, useDeferredValue, useMemo, useRef, 
 import { AskedBy } from "@/components/asked-by"
 import { Composer } from "@/components/composer"
 import { Confirm } from "@/components/confirm"
+import { PrioritySelect } from "@/components/priority"
 import { leafTopic } from "@/components/topic-select"
 import { Button } from "@/components/ui/button"
-import { similar, simplify } from "@/lib/arrange"
+import { reviewMatches } from "@/lib/arrange"
 import { explain } from "@/lib/asking"
 import { useMakingRoom } from "@/lib/making-room"
 import { type Notice, notify } from "@/lib/notice"
-import { settle } from "@/lib/review"
+import { reviewAccess, settle } from "@/lib/review"
 import { navigate } from "@/lib/router"
 import { engine, store, useSubject } from "@/sync/client"
 import { checkBody, tidyBody } from "../../shared/ask.ts"
-import type { Question } from "../../shared/protocol.ts"
+import type { Priority, Question } from "../../shared/protocol.ts"
 import type { Settled, Verdict } from "../../shared/review.ts"
 
 /** What you have changed but not sent yet survives a look at another page. */
-const drafts = new Map<string, { text: string; topicId: string }>()
+type Draft = { text: string; topicId: string; priority: Priority }
+const drafts = new Map<string, Draft>()
+reviewAccess.watch(() => drafts.clear())
 
 /** One question that somebody has asked, and what can become of it. */
 export function ReviewCard({ question, onDone }: { question: Question; onDone: () => void }) {
   const catalogue = useSubject("catalogue")
-  const [{ text, topicId }, setDraft] = useState(() => drafts.get(question.id) ?? { ...question, text: question.body })
-  const change = (part: Partial<{ text: string; topicId: string }>) => {
-    const draft = { text, topicId, ...part }
+  const [{ text, topicId, priority }, setDraft] = useState<Draft>(
+    () => drafts.get(question.id) ?? { text: question.body, topicId: question.topicId, priority: "medium" },
+  )
+  const change = (part: Partial<Draft>) => {
+    const draft = { text, topicId, priority, ...part }
     drafts.set(question.id, draft)
     setDraft(draft)
     setProblem(null)
   }
   const [busy, setBusy] = useState(false)
+  const [search, setSearch] = useState("")
   const [problem, setProblem] = useState<string | null>(null)
   const list = useRef<HTMLUListElement>(null)
   useMakingRoom(list)
@@ -36,8 +42,10 @@ export function ReviewCard({ question, onDone }: { question: Question; onDone: (
   const body = tidyBody(text)
   const typed = useDeferredValue(body)
   // biome-ignore lint/correctness/useExhaustiveDependencies: the questions live in the store
-  const close = useMemo(() => similar(store.questions.values(), typed), [typed, catalogue])
-  const isTaken = close.some((other) => simplify(other.body) === simplify(body))
+  const { matches, duplicate } = useMemo(
+    () => reviewMatches(store.questions.values(), typed, search, question.id),
+    [typed, search, catalogue, question.id],
+  )
 
   const send = async (verdict: Verdict) => {
     if (busy) return
@@ -62,10 +70,10 @@ export function ReviewCard({ question, onDone }: { question: Question; onDone: (
   }
   const publish = (event: FormEvent | KeyboardEvent) => {
     event.preventDefault()
-    const wrong = checkBody(body) ?? (isTaken ? "duplicate" : null)
+    const wrong = checkBody(body) ?? (typed === body && duplicate ? "duplicate" : null)
     if (wrong) setProblem(describe(wrong))
     else if (!leafTopic(topicId)) setProblem("Pick a topic for it.")
-    else void send({ action: "publish", body, topicId })
+    else void send({ action: "publish", body, topicId, priority })
   }
 
   return (
@@ -93,36 +101,51 @@ export function ReviewCard({ question, onDone }: { question: Question; onDone: (
           }}
           problem={problem}
         />
-        {close.length > 0 && (
-          <div className="border-t px-4 pt-3 pb-1">
-            <h2 className="text-2sm font-medium text-muted-foreground">Similar questions</h2>
-            <ul ref={list}>
-              {close.map((other) => (
-                <li
-                  key={other.id}
-                  data-key={other.id}
-                  className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b py-2.5 last:border-b-0"
+        <div className="px-4 pb-3">
+          <PrioritySelect value={priority} onChange={(priority) => change({ priority })} disabled={busy} />
+        </div>
+        <div className="border-t px-4 py-2">
+          <input
+            type="search"
+            aria-label="Find a duplicate"
+            placeholder="Find a duplicate"
+            className="block min-h-10 w-full rounded-lg border bg-transparent px-3 text-base lg:min-h-8 lg:text-sm"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") event.preventDefault()
+            }}
+          />
+          {search.trim() && !matches.length && <p className="mt-2 text-sm text-muted-foreground">No matches.</p>}
+          {!search && matches.length > 0 && (
+            <h2 className="mt-2 text-2sm font-medium text-muted-foreground">Similar questions</h2>
+          )}
+          <ul ref={list}>
+            {matches.map((other) => (
+              <li
+                key={other.id}
+                data-key={other.id}
+                className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b py-2.5 last:border-b-0"
+              >
+                <p className="min-w-[min(10rem,100%)] flex-1 text-md leading-snug text-pretty lg:text-sm">
+                  {other.body}
+                </p>
+                <Confirm
+                  trigger={
+                    <Button variant="outline" size="lg" className="lg:h-7 lg:text-2sm">
+                      Same as this
+                    </Button>
+                  }
+                  title="Join the two?"
+                  action="Join them"
+                  onConfirm={() => void send({ action: "merge", into: other.id })}
                 >
-                  <p className="min-w-[min(10rem,100%)] flex-1 text-md leading-snug text-pretty lg:text-sm">
-                    {other.body}
-                  </p>
-                  <Confirm
-                    trigger={
-                      <Button variant="outline" size="lg" className="lg:h-7 lg:text-2sm">
-                        Same as this
-                      </Button>
-                    }
-                    title="Join the two?"
-                    action="Join them"
-                    onConfirm={() => void send({ action: "merge", into: other.id })}
-                  >
-                    {`Whoever asked “${question.body}” gets to see “${other.body}” instead, and can answer that one. This can’t be undone.`}
-                  </Confirm>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+                  {`Whoever asked “${question.body}” gets to see “${other.body}” instead, and can answer that one. This can’t be undone.`}
+                </Confirm>
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-2 border-t p-2.5 lg:flex lg:justify-end">
           <Confirm
             trigger={

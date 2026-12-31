@@ -5,6 +5,7 @@ import { bodyLimit } from "hono/body-limit"
 import { z } from "zod"
 import { ASKED, checkBody, tidyBody } from "../shared/ask.ts"
 import { type Integrated, type Integration, MOST_SOURCES, type ReviewProposals } from "../shared/proposals.ts"
+import { PRIORITIES } from "../shared/protocol.ts"
 import { postAddress } from "./conversation.ts"
 import type { Sql } from "./db.ts"
 import { isProposalCursor, readProposals, readTarget } from "./proposals.ts"
@@ -17,6 +18,7 @@ const decision = z
       body: z.string().max(1000).transform(tidyBody),
       topicId: z.string().regex(/^[\w-]{2,40}$/),
       spicy: z.boolean(),
+      priority: z.enum(PRIORITIES).optional(),
     }),
     z.object({ action: z.literal("attach"), into: z.string().regex(/^[\w-]{4,64}$/) }),
   ])
@@ -30,7 +32,7 @@ const decision = z
     }),
   )
 
-/** Mounted behind the same review key as the private questions. */
+/** Only the reviewers of private questions can get here as well. */
 export function reviewProposals(options: ReviewOptions): Hono {
   const api = new Hono()
   const { sql, proposalDid, announce = false } = options
@@ -86,7 +88,8 @@ export function integrate(sql: Sql, verdict: Integration): Promise<Integrated> {
         ${
           verdict.action === "attach"
             ? tx`id = ${verdict.into}`
-            : tx`body = ${verdict.body} and topic_id = ${verdict.topicId} and spicy = ${verdict.spicy}`
+            : tx`body = ${verdict.body} and topic_id = ${verdict.topicId} and spicy = ${verdict.spicy}
+                 and priority = ${verdict.priority ?? "medium"}`
         }`
       if (!same) return { problem: "changed" }
       const queued = await tx`select uri from proposal_notices
@@ -104,8 +107,8 @@ export function integrate(sql: Sql, verdict: Integration): Promise<Integrated> {
         await tx`select from topics where id = ${verdict.topicId} and parent_id is not null and not hidden`
       if (!topic) return { problem: "topic" }
       const [added] = await tx`
-        insert into questions (id, topic_id, body, spicy)
-        values (${id}, ${verdict.topicId}, ${verdict.body}, ${verdict.spicy})
+        insert into questions (id, topic_id, body, spicy, priority)
+        values (${id}, ${verdict.topicId}, ${verdict.body}, ${verdict.spicy}, ${verdict.priority ?? "medium"})
         on conflict do nothing returning id`
       if (!added) return { problem: "duplicate" }
     }

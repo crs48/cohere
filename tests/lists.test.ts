@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, test } from "node:test"
 import type { Question, StatsRow, Topic } from "../shared/protocol.ts"
-import { arrange, childrenOf, lookingFor, similar, trail, type Wanted } from "../src/lib/arrange.ts"
+import { arrange, childrenOf, lookingFor, reviewMatches, similar, trail, type Wanted } from "../src/lib/arrange.ts"
 import { coherence, formatCount, percent, plural, shareOf, shares, withMajority } from "../src/lib/numbers.ts"
 import { countTopics, summarize } from "../src/lib/summary.ts"
 import { Store, type Vote } from "../src/sync/store.ts"
@@ -45,6 +45,25 @@ function fixture(): Store {
   return store
 }
 const everything: Wanted = { topicId: null, sort: "popular", show: "all", search: "", seed: 1 }
+
+test("Top groups by priority, keeping popularity within each group and other sorts intact", () => {
+  const own = fixture()
+  const list = (wanted: Partial<Wanted> = {}) => arrange(own, { ...everything, sort: "top", ...wanted }).ids
+  const otherSorts = () => (["popular", "trending", "new", "shuffle"] as const).map((sort) => list({ sort }))
+  const ordinary = otherSorts()
+  assert.deepEqual(list(), ordinary[0])
+  own.questions.get("q4")!.priority = "high"
+  own.questions.get("q2")!.priority = "low"
+  assert.deepEqual(list(), ["q4", "q3", "q1", "q2"])
+  assert.deepEqual(list({ show: "unanswered" }), ["q4", "q1", "q2"])
+  assert.deepEqual(list({ topicId: "tech" }), ["q1", "q2"])
+  assert.deepEqual(list({ search: "food" }), ["q3", "q4"])
+  assert.deepEqual(otherSorts(), ordinary)
+  own.questions.set("q5", { ...question("q5", "food", "A spicy question"), priority: "low", spicy: true })
+  assert.deepEqual(list(), ["q4", "q3", "q1", "q2"])
+  own.setSpicy(true)
+  assert.deepEqual(list(), ["q4", "q3", "q1", "q2", "q5"])
+})
 
 test("spicy questions stay out of lists, searches and counts until you ask for them", () => {
   const own = fixture()
@@ -324,6 +343,22 @@ describe("lists", () => {
       ["q4"],
     )
     assert.deepEqual(similar(all, "is it"), [])
+  })
+  test("reviewers can search by one word and still see a duplicate even if it only uses common words", () => {
+    const same = question("same", "any", "Should we do it?")
+    const all = [...store.questions.values(), same]
+    const { duplicate, matches } = reviewMatches(all, "SHOULD WE DO IT!", "cafe")
+    assert.equal(duplicate, true)
+    assert.deepEqual(
+      matches.map((q) => q.id),
+      ["same", "q2"],
+    )
+    assert.deepEqual(
+      reviewMatches(all, "Is cereal soup?", "").matches.map((q) => q.id),
+      ["q3"],
+    )
+    assert.deepEqual(reviewMatches(all, "Words of my own.", "nothinghere"), { matches: [], duplicate: false })
+    assert.deepEqual(reviewMatches(all, same.body, "", same.id), { matches: [], duplicate: false })
   })
   test("the rarer a word, the more it says about what is similar", () => {
     const everyday = Array.from({ length: 30 }, (_, i) =>

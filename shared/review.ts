@@ -1,4 +1,4 @@
-import type { AskProblem, Question } from "./protocol.ts"
+import type { AskProblem, Priority, Question } from "./protocol.ts"
 import type { Post } from "./talk.ts"
 
 /**
@@ -6,6 +6,7 @@ import type { Post } from "./talk.ts"
  *
  *   GET  /api/review         the questions that wait, the oldest first, and the posts that were reported
  *   POST /api/review/:id     what is to become of one of these questions
+ *   POST /api/review/:id/priority   where a published question belongs in the feed
  *   POST /api/review/posts   what is to become of one of these posts
  */
 
@@ -21,6 +22,8 @@ export interface Queue {
   /** How many there are, in case they do not all fit in one reply. */
   total: number
   reported: Reported[]
+  /** The public queue is separate and is absent where proposals are disabled. */
+  openProposals?: number
 }
 
 /** A post on Bluesky that somebody has reported here, whichever question it is about, and no owner has looked at yet. */
@@ -44,13 +47,25 @@ export interface PostVerdict {
   action: "keep" | "remove" | "keep out"
 }
 
+/** A reviewer may decline only the open proposal they saw, even if its address still works. */
+export interface DeclineProposal {
+  uri: string
+  cid: string
+  action: "decline"
+}
+
 export interface PostSettled {
   done: "kept" | "removed" | "kept out" | "gone"
   already: boolean
 }
 
+export interface PriorityChange {
+  from: Priority
+  priority: Priority
+}
+
 export type Verdict =
-  | { action: "publish"; body: string; topicId: string }
+  | { action: "publish"; body: string; topicId: string; priority?: Priority }
   /** It asks the same as this public question, so let the two be one. */
   | { action: "merge"; into: string }
   | { action: "decline" }

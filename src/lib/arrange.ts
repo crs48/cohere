@@ -1,8 +1,8 @@
 import { askedByVisitor } from "../../shared/ask.ts"
-import type { Question, Topic } from "../../shared/protocol.ts"
+import { PRIORITIES, type Priority, type Question, type Topic } from "../../shared/protocol.ts"
 import type { Store } from "../sync/store.ts"
 
-export const SORTS = ["popular", "trending", "new", "shuffle"] as const
+export const SORTS = ["top", "popular", "trending", "new", "shuffle"] as const
 export const SHOWS = ["unanswered", "all", "answered", "revisit"] as const
 /** The questions the site began with, and those that people have asked since. */
 export const FROMS = ["starter", "visitors"] as const
@@ -48,7 +48,9 @@ export function arrange(store: Store, { topicId, from, sort, show, search, seed,
   const { matches, close } = find(search, here, store.topics)
   const chosen = here.filter((question) => (!matches || matches.has(question)) && isWanted(question))
 
-  const rank: Record<Sort, (question: Question) => number> = {
+  // Top keeps the same order as Popular within each priority, right down to ties.
+  const order = sort === "top" ? "popular" : sort
+  const rank: Record<typeof order, (question: Question) => number> = {
     popular: ({ id }) => store.view(id).total,
     // Not how many answers it gets these days, or it would be the popular ones again, but how many
     // of all its answers are from these days. A handful is not enough to come first, and does not even have
@@ -63,12 +65,12 @@ export function arrange(store: Store, { topicId, from, sort, show, search, seed,
   }
   // Ties are common, above all while the site is young. Breaking them by a hash of the id
   // mixes the topics, and gives the same order every time.
-  const salt = sort === "shuffle" ? String(seed) : sort
+  const salt = order === "shuffle" ? String(seed) : order
   const sorted = chosen
     .map((question) => ({
       id: question.id,
       match: matches?.get(question) ?? 0,
-      rank: rank[sort](question),
+      rank: rank[order](question),
       tie: hash(salt + question.id),
     }))
     .sort((a, b) => {
@@ -77,8 +79,15 @@ export function arrange(store: Store, { topicId, from, sort, show, search, seed,
       return (sort === "new" ? byRank || byMatch : byMatch || byRank) || a.tie - b.tie
     })
   const ids = sorted.map(({ id }) => id)
-  const mix = store.showSpicy && !search && sort === "popular" && (show === "unanswered" || show === "all")
-  return { ids: mix ? mixInSpicy(store, ids) : ids, close: close && ids.length > 0 }
+  const mix = store.showSpicy && !search && order === "popular" && (show === "unanswered" || show === "all")
+  const inOrder = (group: string[]) => (mix ? mixInSpicy(store, group) : group)
+  // Search still puts the closest matches first. Mix spicy questions only within their own priority.
+  if (sort === "top" && !search) {
+    const groups: Record<Priority, string[]> = { high: [], medium: [], low: [] }
+    for (const id of ids) groups[store.question(id)?.priority ?? "medium"].push(id)
+    return { ids: PRIORITIES.flatMap((priority) => inOrder(groups[priority])), close: false }
+  }
+  return { ids: inOrder(ids), close: close && ids.length > 0 }
 }
 
 /** Keep the order within each kind. Without a place near the top, a new question could be hundreds of rows down. */
@@ -324,4 +333,19 @@ export function similar(questions: Iterable<Question>, text: string, limit = 3):
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map(({ question }) => question)
+}
+
+/** A reviewer can look for a different wording without losing the exact match that prevents publication. */
+export function reviewMatches(questions: Iterable<Question>, body: string, search: string, reviewing?: string) {
+  if (!body && !search) return { matches: [], duplicate: false }
+  // A second reviewer may still have the card open after the first has published it.
+  const all = [...questions].filter((q) => q.id !== reviewing)
+  const same = simplify(body)
+  const duplicate = all.find((q) => simplified(q) === same)
+  const words = wishesIn(search)
+  const found = words.length
+    ? all.filter((q) => words.every((word) => closest(word, wordsIn(q)) > 0)).slice(0, 6)
+    : similar(all, body)
+  const matches = duplicate ? [duplicate, ...found.filter((q) => q !== duplicate)] : found
+  return { matches, duplicate: !!duplicate }
 }

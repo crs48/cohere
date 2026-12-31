@@ -1,3 +1,4 @@
+import type { Priority } from "./protocol.ts"
 import type { Post } from "./talk.ts"
 
 export const PROPOSAL_HANDLE = "cohere.fyi"
@@ -54,7 +55,10 @@ export interface ReviewProposals extends ProposalPage {
 export type Integration = {
   sources: { uri: string; cid: string }[]
   announce: boolean
-} & ({ action: "publish"; body: string; topicId: string; spicy: boolean } | { action: "attach"; into: string })
+} & (
+  | { action: "publish"; body: string; topicId: string; spicy: boolean; priority?: Priority }
+  | { action: "attach"; into: string }
+)
 
 export type Integrated =
   { id: string } | { problem: "changed" | "topic" | "body" | "duplicate" | "missing" | "disabled" }

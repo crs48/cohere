@@ -3,12 +3,13 @@ import { type Context, Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { z } from "zod"
 import { checkBody, tidyBody } from "../shared/ask.ts"
-import type { Person, Question } from "../shared/protocol.ts"
+import { type Me, type Person, PRIORITIES, type Question } from "../shared/protocol.ts"
 import { type PostSettled, type Queue, REVIEW_HEADER, type Settled, type Verdict } from "../shared/review.ts"
 import { postAddress, readReported, settlePost } from "./conversation.ts"
 import type { Sql, Transaction } from "./db.ts"
 import { reviewProposals } from "./integrate.ts"
 import type { Blocks } from "./profiles.ts"
+import { countOpenProposals, readTarget } from "./proposals.ts"
 import { type AskedRecord, mergedInto } from "./push.ts"
 import { rateLimit } from "./ratelimit.ts"
 import { hostsOf } from "./record.ts"
@@ -20,19 +21,31 @@ const AT_ONCE = 200
 const POSTS_AT_ONCE = 50
 
 const id = z.string().regex(/^[A-Za-z0-9_-]{4,64}$/)
+const priority = z.enum(PRIORITIES)
+const priorityChange = z.object({ from: priority, priority })
 const verdict = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("publish"), body: z.string().max(1000), topicId: z.string().regex(/^[\w-]{1,40}$/) }),
+  z.object({
+    action: z.literal("publish"),
+    body: z.string().max(1000),
+    topicId: z.string().regex(/^[\w-]{1,40}$/),
+    priority: priority.optional(),
+  }),
   z.object({ action: z.literal("merge"), into: id }),
   z.object({ action: z.literal("decline") }),
 ])
-const postVerdict = z.object({ uri: postAddress, action: z.enum(["keep", "remove", "keep out"]) })
+const postVerdict = z.discriminatedUnion("action", [
+  z.object({ uri: postAddress, action: z.enum(["keep", "remove", "keep out"]) }),
+  z.object({ uri: postAddress, action: z.literal("decline"), cid: z.string().min(1).max(256) }),
+])
 
 export interface ReviewOptions {
   proposalDid?: string
   announce?: boolean
   blocks: Blocks
   sql: Sql
-  /** Whoever has it decides what everybody gets to see. Null if nobody has. */
+  check: (c: Context) => Promise<Me | null | Response>
+  canReview?: (me: Me | null) => boolean
+  /** Only for sites without named reviewers. */
   key: string | null
   caller: (c: Context) => string
   talk: Pick<Talk, "look" | "settle">
@@ -48,6 +61,13 @@ export function createReview(options: ReviewOptions): Hono {
   const tries = rateLimit({ burst: 10, perSecond: 10 / 3600 })
 
   api.use(async (c, next) => {
+    // A key saved on a shared device must never let another account in.
+    if (options.canReview) {
+      const me = await options.check(c)
+      if (me instanceof Response) return me
+      if (!options.canReview(me)) return c.json({ error: "reviewers only" }, 403)
+      return next()
+    }
     if (key === null) return c.json({ error: "not set up" }, 404)
     // Paid for before anybody hears whether the key was right. Whoever has the right one gets it back.
     if (!tries.take(caller(c))) {
@@ -61,8 +81,12 @@ export function createReview(options: ReviewOptions): Hono {
 
   api.get("/", async (c) => {
     const reading = { sql, talk, host: hostsOf(origin(), others) }
-    const [queue, reported] = await Promise.all([readQueue(sql), readReported(reading, POSTS_AT_ONCE)])
-    return c.json({ ...queue, reported } satisfies Queue)
+    const [queue, reported, openProposals] = await Promise.all([
+      readQueue(sql),
+      readReported(reading, POSTS_AT_ONCE),
+      options.proposalDid ? countOpenProposals(sql) : null,
+    ])
+    return c.json({ ...queue, reported, ...(openProposals !== null && { openProposals }) } satisfies Queue)
   })
 
   if (options.proposalDid) api.route("/proposals", reviewProposals(options))
@@ -72,6 +96,12 @@ export function createReview(options: ReviewOptions): Hono {
     if (!c.req.header("content-type")?.startsWith("application/json")) return c.json({ error: "invalid" }, 415)
     const what = postVerdict.safeParse(await c.req.json().catch(() => null))
     if (!what.success) return c.json({ error: "invalid" }, 400)
+    if (what.data.action === "decline") {
+      const { uri, cid } = what.data
+      const current = await readTarget({ ...options, review: true }, null, uri)
+      if (current?.root.uri !== uri || current.cid !== cid)
+        return c.json({ done: "gone", already: true } satisfies PostSettled)
+    }
     return c.json((await settlePost(sql, what.data)) satisfies PostSettled)
   })
 
@@ -81,6 +111,21 @@ export function createReview(options: ReviewOptions): Hono {
     const what = verdict.safeParse(await c.req.json().catch(() => null))
     if (!which.success || !what.success) return c.json({ error: "invalid" }, 400)
     return c.json(await settle(sql, which.data, what.data))
+  })
+
+  api.post("/:id/priority", bodyLimit({ maxSize: 1024 }), async (c) => {
+    if (!c.req.header("content-type")?.startsWith("application/json")) return c.json({ error: "invalid" }, 415)
+    const which = id.safeParse(c.req.param("id"))
+    const change = priorityChange.safeParse(await c.req.json().catch(() => null))
+    if (!which.success || !change.success) return c.json({ error: "invalid" }, 400)
+
+    // An older tab must not overwrite another reviewer's choice.
+    const { from, priority } = change.data
+    const [saved] = await sql`
+      update questions set priority = ${priority}
+      where id = ${which.data} and status = 'live' and priority = ${from}
+      returning id`
+    return c.json({ saved: !!saved })
   })
 
   return api
@@ -138,7 +183,7 @@ async function settle(sql: Sql, id: string, verdict: Verdict): Promise<Settled> 
   })
 }
 
-async function publish(tx: Transaction, id: string, edited: { body: string; topicId: string }): Promise<Settled> {
+async function publish(tx: Transaction, id: string, edited: Extract<Verdict, { action: "publish" }>): Promise<Settled> {
   const body = tidyBody(edited.body)
   const problem = checkBody(body)
   if (problem) return { problem }
@@ -152,7 +197,8 @@ async function publish(tx: Transaction, id: string, edited: { body: string; topi
   // To everybody else it is new only now, so it goes to the top of the new ones. If the words are others now, the
   // database takes back what has been said about them (see ask_again in the migrations).
   await tx`
-    update questions set status = 'live', body = ${body}, topic_id = ${edited.topicId}, created_at = now()
+    update questions set status = 'live', body = ${body}, topic_id = ${edited.topicId},
+      priority = ${edited.priority ?? "medium"}, created_at = now()
     where id = ${id}`
   return { done: "live", already: false }
 }

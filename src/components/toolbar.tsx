@@ -10,6 +10,7 @@ import { type Look, usePresence } from "@/lib/presence"
 import { navigate } from "@/lib/router"
 
 export const SORT_NAMES: Record<Sort, string> = {
+  top: "Top",
   popular: "Popular",
   trending: "Trending",
   new: "New",

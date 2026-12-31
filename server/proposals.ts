@@ -45,6 +45,15 @@ interface Reference {
 /** A cursor must not give away the author of a post hidden from this reader. */
 export const isProposalCursor = (before: string) => /^\d{1,10},\d{1,15},\d{1,18}$/.test(before)
 
+const current = (sql: Sql) => sql`p.status = 'live' and p.away_since is null and p.cid is not null`
+
+/** Count the open threads in the local index without fetching their contents from Bluesky. */
+export async function countOpenProposals(sql: Sql): Promise<number> {
+  const [row] = await sql<{ total: number }[]>`
+    select count(*)::int as total from proposals p where ${current(sql)} and p.root is null and p.question_id is null`
+  return row!.total
+}
+
 export async function readProposals(
   options: ProposalOptions,
   me: Me | null,
@@ -56,7 +65,6 @@ export async function readProposals(
   const columns = sql`
     p.uri, p.author, p.cid, p.root, p.thread, p.parent, ${reportedBy(sql, me)} as reported,
     ${!!me} and exists (select from users u where u.did = p.author and u.gone_at is null) as here`
-  const current = sql`p.status = 'live' and p.away_since is null and p.cid is not null`
   const rank = sort === "popular" ? sql`p.likes` : sort === "discussed" ? sql`p.replies` : sql`0::int`
   const [score, at, position] = before?.split(",") ?? []
   const after = before
@@ -67,7 +75,7 @@ export async function readProposals(
     select ${columns}, q.id as question, ${rank} as score, p.position,
            (extract(epoch from p.posted_at) * 1000)::bigint::text as time
     from proposals p left join questions q on q.id = p.question_id and q.status = 'live'
-    where ${current} and p.root is null ${after}
+    where ${current(sql)} and p.root is null ${after}
       ${uri ? sql`and p.uri = ${uri}` : sql``}
       ${question ? sql`and q.id = ${question}` : sql``}
       ${sort === "yours" ? sql`and p.author = ${me!.did}` : sql``}
@@ -83,7 +91,7 @@ export async function readProposals(
     select * from (
       select ${columns}, count(*) over (partition by p.root)::int as total,
              row_number() over (partition by p.root order by p.posted_at desc, p.uri) as place
-      from proposals p where ${current} and p.root = any(${tops.map((t) => t.uri)}::text[])
+      from proposals p where ${current(sql)} and p.root = any(${tops.map((t) => t.uri)}::text[])
     ) r where place <= ${limit + SPARE} order by root, place`
   const { shown, incomplete, forMembers } = await visible(options, me, tops, below, false)
   const host = hostsOf(origin(), others)

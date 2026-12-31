@@ -39,7 +39,7 @@ async function run(
   visit: (site: string, stop: () => void) => Promise<void>,
 ): Promise<string> {
   const { NEW_QUESTIONS: _, REVIEW_KEY: __, PUBLIC_URL: ___, RAILWAY_PUBLIC_DOMAIN: ____, ...all } = process.env
-  const { OTHER_URLS: _____, ...env } = all
+  const { OTHER_URLS: _____, REVIEWER_DIDS: ______, ...env } = all
   const given = { DATABASE_URL: database.url, NODE_ENV: "production", PORT: "0", BLUESKY_API: NOWHERE }
   const server = spawn(process.execPath, ["--no-warnings", "server/main.ts"], {
     cwd: root,
@@ -87,7 +87,7 @@ test("new private submissions are rejected even with the former instant publicat
     assert.equal(await ask(site, "Does this one have to wait?"), "rejected")
     assert.equal(await open(site, KEY), 404)
   })
-  assert.match(nobody, /Nobody can review proposals without REVIEW_KEY\./)
+  assert.match(nobody, /Nobody can review proposals without REVIEW_KEY or REVIEWER_DIDS\./)
 
   const short = await run({ REVIEW_KEY: "swordfish", NEW_QUESTIONS: "yes" }, async (site) => {
     assert.equal(await ask(site, "Does this one have to wait as well?"), "rejected")
@@ -109,6 +109,31 @@ test("new private submissions are rejected even with the former instant publicat
     },
   )
   assert.doesNotMatch(live, /REVIEW_KEY/)
+})
+
+test("named reviewers need only their own accounts and a mistake in the list cannot turn the key back on", async () => {
+  const did = newDid()
+  const other = newDid()
+  const log = await run({ REVIEWER_DIDS: ` ${did},\n${other} ` }, async (site) => {
+    const sql = connect(database.url, { max: 1 })
+    try {
+      for (const reviewer of [did, other]) {
+        const account = signIn(sql, { did: reviewer })
+        await account.ready
+        const queue = await fetch(`${site}/api/review`, { headers: headersOf(account) })
+        assert.equal(queue.status, 200)
+      }
+    } finally {
+      await sql.end()
+    }
+  })
+  assert.doesNotMatch(log, /did:|Nobody can review proposals/)
+  for (const REVIEWER_DIDS of [`${did}, a.handle.test`, ","]) {
+    await assert.rejects(
+      run({ REVIEWER_DIDS, REVIEW_KEY: KEY }, async () => {}),
+      /REVIEWER_DIDS must contain account DIDs/,
+    )
+  }
 })
 
 test("a server that has to stop answers whoever is waiting, and then it is gone", async () => {

@@ -2,7 +2,7 @@ import { type Context, Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { z } from "zod"
 import type { Me } from "../shared/protocol.ts"
-import type { PostSettled, PostVerdict, Reported } from "../shared/review.ts"
+import type { DeclineProposal, PostSettled, PostVerdict, Reported } from "../shared/review.ts"
 import {
   ENOUGH_REPORTS,
   MOST_ANSWERS,
@@ -376,7 +376,8 @@ export async function readReported({ sql, talk, host }: Omit<Reading, "blocks">,
 }
 
 /** Do what an owner has decided. It goes for the post, whichever question it is about. Safe to repeat. */
-export async function settlePost(sql: Sql, { uri, action }: PostVerdict): Promise<PostSettled> {
+export async function settlePost(sql: Sql, verdict: PostVerdict | DeclineProposal): Promise<PostSettled> {
+  const { uri, action } = verdict
   return sql.begin(async (tx) => {
     const [post] = await tx<{ author: string }[]>`
       select author from posts where uri = ${uri} union all select author from proposals where uri = ${uri} limit 1`
@@ -387,8 +388,12 @@ export async function settlePost(sql: Sql, { uri, action }: PostVerdict): Promis
     const which = tx`(uri = ${uri} or ${isOut} and author = ${post.author})`
     const posts = await tx<{ status: string; kept: boolean }[]>`
       select status, kept from posts where ${which} order by question_id, uri for update`
-    const proposals = await tx<{ status: string; kept: boolean }[]>`
-      select status, kept from proposals where ${which} order by uri for update`
+    const proposals = await tx<{ status: string; kept: boolean; open: string | null }[]>`
+      select status, kept, case when root is null and question_id is null and status = 'live' and away_since is null
+        then cid end as open
+      from proposals where ${which} order by uri for update`
+    // Publishing and linking lock this same row. A late decline must leave the credited thread intact.
+    if (verdict.action === "decline" && proposals[0]?.open !== verdict.cid) return { done: "gone", already: true }
     const all = [...posts, ...proposals]
     if (all.length === 0 && !out) return { done: "gone", already: true }
     if (action === "keep") {

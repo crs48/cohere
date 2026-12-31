@@ -4,12 +4,13 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { after, before, describe, test } from "node:test"
 import { migrate, seed } from "../server/migrate.ts"
-import type { Choice, SyncResponse, VoteRow } from "../shared/protocol.ts"
+import { type Choice, type SyncResponse, type VoteRow, WHO_HEADER } from "../shared/protocol.ts"
 import {
   addQuestions,
   countMismatches,
   handleOf,
   heldUp,
+  newDid,
   newQuestion,
   owner as openReview,
   person,
@@ -63,6 +64,113 @@ async function deploy(questions: { id: string; body: string }[]): Promise<void> 
   )
   await seed(server.sql, directory)
 }
+
+describe("named reviewers", () => {
+  test("both see the same queue and the first decision stands", async () => {
+    const first = person(server.app)
+    const second = person(server.app)
+    const reviewerDids = new Set([first.account!.did, second.account!.did])
+    const app = server.another({ reviewerDids, proposalDid: newDid() })
+    const { id } = await ask("A bus should stop outside every school.")
+    for (const reviewer of [first, second]) {
+      const reader = person(app, reviewer.account)
+      assert.equal((await reader.sync()).canReview, true)
+      assert.equal((await reader.push([])).canReview, true)
+      const headers = reader.headers()
+      const queue = await app.request("/api/review", { headers })
+      assert.equal(queue.status, 200)
+      assert.ok((await queue.text()).includes(id))
+      assert.equal((await app.request("/api/review/proposals", { headers })).status, 200)
+    }
+    const decide = async (reviewer: typeof first) => {
+      const reply = await app.request(`/api/review/${id}`, {
+        method: "POST",
+        headers: { ...reviewer.headers(), "content-type": "application/json" },
+        body: JSON.stringify({ action: "decline" }),
+      })
+      return reply.json()
+    }
+    const results = await Promise.all([decide(first), decide(second)])
+    assert.deepEqual(results.map((result) => result.already).sort(), [false, true])
+    assert.equal((await rowOf(id))!.status, "hidden")
+  })
+
+  test("a saved key, another account or a claimed identity cannot open any part of review", async () => {
+    const reviewer = person(server.app)
+    await reviewer.account!.ready
+    const app = server.another({ reviewerDids: new Set([reviewer.account!.did]), proposalDid: newDid() })
+    const stranger = person(app)
+    const visitor = person(app, null)
+    for (const reader of [stranger, visitor]) {
+      const sync = await reader.sync()
+      assert.equal(sync.canReview, false)
+      assert.ok(!JSON.stringify(sync).includes(reviewer.account!.did))
+    }
+    const { id } = await ask("Every town should have a library.")
+    const headers = stranger.headers()
+    for (const path of ["", "/proposals"]) {
+      assert.equal((await app.request(`/api/review${path}`, { headers })).status, 403)
+      assert.equal((await owner(app).request(path.slice(1))).status, 403)
+    }
+    for (const path of [id, `${id}/priority`, "proposals", "posts"]) {
+      const response = await app.request(`/api/review/${path}`, {
+        method: "POST",
+        headers: { ...headers, "content-type": "application/json" },
+        body: JSON.stringify({ action: "decline" }),
+      })
+      assert.equal(response.status, 403)
+      assert.equal((await owner(app).request(path, { action: "decline" })).status, 403)
+    }
+    const claimed = { ...headers, [WHO_HEADER]: reviewer.account!.who }
+    assert.equal((await app.request("/api/review", { headers: claimed })).status, 403)
+    assert.equal((await rowOf(id))!.status, "review")
+    await app.request("/api/signout", { method: "POST", headers: reviewer.headers() })
+    assert.equal((await app.request("/api/review", { headers: reviewer.headers() })).status, 401)
+  })
+})
+
+describe("feed priority", () => {
+  test("reviewers can change a published question without changing its date or answers", async () => {
+    const { id, question } = await ask("Should mailboxes be easier to reach?")
+    const publish = { action: "publish", body: question.body, topicId: question.topicId } as const
+    const change = { from: "high", priority: "low" }
+    const path = `${id}/priority`
+    assert.deepEqual(await (await owner().request(path, change)).json(), { saved: false })
+    assert.equal((await owner().request(id, { ...publish, priority: "urgent" })).status, 400)
+    assert.deepEqual(await owner().settle(id, { ...publish, priority: "high" }), { done: "live", already: false })
+    const reader = person(server.app, null)
+    const read = async () => (await reader.sync()).questions.find((q) => q.id === id)
+    const first = await read()
+    assert.equal(first?.priority, "high")
+    assert.equal((await owner(server.app, "wrong").request(path, change)).status, 403)
+    for (const invalid of [{ priority: "low" }, { ...change, priority: "urgent" }, { ...change, from: 1 }])
+      assert.equal((await owner().request(path, invalid)).status, 400)
+
+    const results = await Promise.all(
+      ["low", "medium"].map(async (priority) => (await owner().request(path, { ...change, priority })).json()),
+    )
+    assert.deepEqual(results.map((result) => result.saved).sort(), [false, true])
+    const now = await read()
+    assert.ok(now)
+    assert.equal(now.priority ?? "medium", results[0].saved ? "low" : "medium")
+    assert.deepEqual({ ...now, priority: "high" }, first)
+    assert.deepEqual(await answersTo(id), [1])
+    assert.deepEqual(await (await owner().request(path, change)).json(), { saved: false })
+  })
+
+  test("a regular submission cannot set its own priority and a duplicate keeps the original priority", async () => {
+    const author = person(server.another({ reviewQuestions: false }))
+    const question = { ...newQuestion("Trains should run every night."), priority: "high" as const }
+    const { questions } = await author.push([], [question])
+    assert.equal(questions.find((q) => q.id === question.id)!.priority, undefined)
+    const path = `${question.id}/priority`
+    const saved = await owner().request(path, { from: "medium", priority: "low" })
+    assert.deepEqual(await saved.json(), { saved: true })
+    const other = await ask("We should have trains at night.")
+    await owner().settle(other.id, { action: "merge", into: question.id })
+    assert.equal((await author.sync()).questions.find((q) => q.id === question.id)!.priority, "low")
+  })
+})
 
 describe("the key", () => {
   test("without one on the server, there is nothing here", async () => {

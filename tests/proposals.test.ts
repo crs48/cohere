@@ -230,6 +230,27 @@ test("private profiles, blocks, moderation and a lost connection never expose hi
   assert.equal((await read({}, viewer)).proposals.length, 1)
 })
 
+test("both reviewers see the same open threads even when visitors cannot see the author", async () => {
+  const did = newDid()
+  fake.people.push({ did, handle: handleOf(did), labels: [{ src: did, val: "!no-unauthenticated" }] })
+  const uri = await hear(propose(did))
+  await hear(fake.post(newDid(), "A good idea.", { answers: uri }))
+  assert.equal((await read()).proposals.length, 0)
+  const reviewers = [owner(server.app, reviewKey), owner(server.another(), reviewKey)]
+  for (const reviewer of reviewers) {
+    const queue = await reviewer.queue()
+    assert.deepEqual([queue.total, queue.openProposals], [0, 1])
+    const { proposals } = (await (await reviewer.request("proposals")).json()) as ProposalPage
+    assert.deepEqual(
+      proposals.map((p) => p.uri),
+      [uri],
+    )
+  }
+  const disabled = owner(server.another({ proposalDid: undefined }), reviewKey)
+  assert.equal((await disabled.queue()).openProposals, undefined)
+  assert.equal((await disabled.request("proposals")).status, 404)
+})
+
 test("a report counts only once even when the same post is also about a published question", async () => {
   const [id] = await addQuestions(server.sql, 1, "overlap")
   const record = proposalRecord(body, proposalDid)
@@ -277,6 +298,48 @@ test("an edit cannot transfer credit to a new version of the source", async () =
   assert.equal((await read({ sort: "integrated" })).proposals.length, 0)
   assert.equal((await read({ sort: "open" })).proposals[0]?.body, "A different idea altogether.")
   assert.equal((await server.sql`select from questions where id=${id!}`).count, 1)
+})
+
+test("declining requires the review key and the exact proposal the reviewer saw", async () => {
+  const uri = await hear(propose(newDid()))
+  const decline = { action: "decline", uri, cid: fake.cid(uri) }
+  const reviewer = owner(server.app, reviewKey)
+  const stranger = owner(server.app, "")
+  assert.equal((await stranger.request("proposals")).status, 403)
+  assert.equal((await stranger.request("posts", decline)).status, 403)
+  assert.equal((await reviewer.request("posts", { action: "decline", uri })).status, 400)
+
+  const record = proposalRecord("Every town should have a free public library.", proposalDid)
+  fake.edit(uri, record.text, { record })
+  await hear(uri, "update")
+  assert.deepEqual(await (await reviewer.request("posts", decline)).json(), { done: "gone", already: true })
+  assert.equal((await read({ sort: "open" })).proposals[0]?.cid, fake.cid(uri))
+  const current = { ...decline, cid: fake.cid(uri) }
+  assert.deepEqual(await (await reviewer.request("posts", current)).json(), { done: "removed", already: false })
+  assert.deepEqual(await (await reviewer.request("posts", current)).json(), { done: "gone", already: true })
+  assert.equal((await read()).proposals.length, 0)
+})
+
+test("linking and declining the same proposal cannot both succeed", async () => {
+  const [into] = await addQuestions(server.sql, 1, "competing")
+  const [one, two] = [owner(server.app, reviewKey), owner(server.app, reviewKey)]
+  const uri = await hear(propose(newDid()))
+  const source = { uri, cid: fake.cid(uri) }
+  const attach = { action: "attach", into, sources: [source], announce: false }
+  const decline = { action: "decline", ...source }
+  const [link, hide] = await Promise.all([one.request("proposals", attach), two.request("posts", decline)])
+  const linked = await link.json()
+  const hidden = await hide.json()
+  if (hidden.done === "removed") {
+    assert.deepEqual(linked, { problem: "changed" })
+    assert.equal((await read()).proposals.length, 0)
+  } else {
+    assert.deepEqual(hidden, { done: "gone", already: true })
+    assert.deepEqual(linked, { id: into })
+    assert.equal((await read({ sort: "integrated" })).proposals[0]?.question, into)
+  }
+  assert.equal((await read({ sort: "open" })).proposals.length, 0)
+  for (const reviewer of [one, two]) assert.equal((await reviewer.queue()).openProposals, 0)
 })
 
 test("a Bluesky post reaches the site through the stream and deleting it takes the thread with it", async () => {

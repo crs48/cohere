@@ -3,23 +3,24 @@ import { useEffect, useState } from "react"
 import { Composer } from "@/components/composer"
 import { Confirm } from "@/components/confirm"
 import { Out } from "@/components/out"
+import { PrioritySelect } from "@/components/priority"
 import { leafTopic } from "@/components/topic-select"
 import { Button } from "@/components/ui/button"
 import { ago } from "@/lib/ago"
-import { similar, simplify } from "@/lib/arrange"
+import { reviewMatches } from "@/lib/arrange"
 import { explain } from "@/lib/asking"
 import { postOn } from "@/lib/bluesky"
 import { notify } from "@/lib/notice"
-import { plural } from "@/lib/numbers"
-import { useWriter } from "@/lib/proposals"
-import { integrate, openProposals, settlePost } from "@/lib/review"
+import { formatCount, plural } from "@/lib/numbers"
+import { integrate, openProposals, refresh, settlePost } from "@/lib/review"
 import { navigate } from "@/lib/router"
 import { engine, store } from "@/sync/client"
 import { checkBody, tidyBody } from "../../shared/ask.ts"
 import { type Integration, MOST_SOURCES, type Proposal } from "../../shared/proposals.ts"
+import type { Priority } from "../../shared/protocol.ts"
 
 const problems = {
-  changed: "A post changed or another reviewer used it. Refresh the list before continuing.",
+  changed: "A post changed or is no longer open. Refresh the list before continuing.",
   duplicate: "That statement already exists. Link the proposals to it below.",
   topic: "Pick a topic.",
   body: "Check the statement before publishing.",
@@ -27,21 +28,25 @@ const problems = {
   disabled: "Proposals or Bluesky replies have been turned off. Refresh the list.",
 }
 
-export function ReviewProposals() {
-  const { state } = useWriter()
+export function ReviewProposals({ total }: { total: number }) {
   const [open, setOpen] = useState(false)
-  if (!state || state === "failed" || !state.enabled) return null
   return (
     <section className="mx-5 mb-4 border-y">
-      <button
-        type="button"
-        aria-expanded={open}
-        className="flex w-full items-center justify-between gap-2 py-3 text-sm font-medium"
-        onClick={() => setOpen(!open)}
-      >
-        Public proposals
-        <ChevronDown aria-hidden className={open ? "size-4 rotate-180" : "size-4"} />
-      </button>
+      <h2>
+        <button
+          type="button"
+          aria-expanded={open}
+          className="flex w-full items-center justify-between gap-2 py-3 text-sm font-medium"
+          onClick={() => {
+            if (open) void refresh()
+            setOpen(!open)
+          }}
+        >
+          Public proposals
+          <span className="ml-auto text-muted-foreground tabular-nums">{!open && formatCount(total)}</span>
+          <ChevronDown aria-hidden className={open ? "size-4 rotate-180" : "size-4"} />
+        </button>
+      </h2>
       {open && <Selection />}
     </section>
   )
@@ -55,15 +60,17 @@ function Selection() {
   const [canAnnounce, setCanAnnounce] = useState(false)
   const [announce, setAnnounce] = useState(false)
   const [selected, setSelected] = useState<Proposal[]>([])
-  const [text, setText] = useState("")
+  const [draft, setDraft] = useState<string | null>(null)
   const [topicId, setTopic] = useState("")
   const [spicy, setSpicy] = useState(false)
+  const [priority, setPriority] = useState<Priority>("medium")
   const [error, setError] = useState("")
   const [search, setSearch] = useState("")
+  // Until the reviewer writes something, the wording follows the first post that is still selected.
+  const text = draft ?? selected[0]?.body ?? ""
   const body = tidyBody(text)
   const invalid = checkBody(body)
-  const close = selected.length ? similar(store.questions.values(), search.trim() || body) : []
-  const duplicate = close.some((q) => simplify(q.body) === simplify(body))
+  const { matches, duplicate } = reviewMatches(store.questions.values(), body, search)
   const count = plural(selected.length, "proposal")
 
   const load = async (before?: string) => {
@@ -95,9 +102,24 @@ function Selection() {
     setSelected((selected) => selected.filter((p) => !used.has(p.uri)))
   }
 
+  const decline = async ({ uri, cid }: Proposal) => {
+    setBusy(true)
+    setError("")
+    try {
+      const result = await settlePost({ action: "decline", uri, cid })
+      if (result.done !== "removed") return setError(problems.changed)
+      remove(new Set([uri]))
+      notify("Proposal hidden on Cohere.")
+    } catch (error) {
+      setError((error as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const send = async (
     what:
-      | Pick<Extract<Integration, { action: "publish" }>, "action" | "body" | "topicId" | "spicy">
+      | Pick<Extract<Integration, { action: "publish" }>, "action" | "body" | "topicId" | "spicy" | "priority">
       | { action: "attach"; into: string },
   ) => {
     setBusy(true)
@@ -107,7 +129,7 @@ function Selection() {
       const result = await integrate({ ...what, sources, announce: canAnnounce && announce })
       if ("problem" in result) return setError(problems[result.problem])
       remove(new Set(sources.map((s) => s.uri)))
-      setText("")
+      setDraft(null)
       setTopic("")
       setSearch("")
       setAnnounce(false)
@@ -129,11 +151,12 @@ function Selection() {
       setSelected(selected.filter((p) => p.uri !== post.uri))
     } else {
       if (!selected.length) {
-        setText(post.body)
+        setDraft(null)
         setSearch("")
         setTopic("")
         setAnnounce(false)
         setSpicy(false)
+        setPriority("medium")
       }
       setSelected([...selected, post])
     }
@@ -150,7 +173,7 @@ function Selection() {
         </Button>
       </div>
       {partial && <p>Some posts couldn’t be loaded. Try refreshing.</p>}
-      {!busy && !posts.length && !error && !next && <p className="py-2">No open proposals.</p>}
+      {!busy && !posts.length && !error && !next && !partial && <p className="py-2">No open proposals.</p>}
       <ol className="max-h-[40dvh] overflow-y-auto overscroll-contain">
         {posts.map((post) => {
           const chosen = selected.some((p) => p.uri === post.uri)
@@ -175,20 +198,15 @@ function Selection() {
                 <Confirm
                   trigger={
                     <button type="button" disabled={busy} className="ml-auto min-h-7 underline">
-                      Hide
+                      Decline and hide
                     </button>
                   }
-                  title="Hide this proposal?"
-                  action="Hide it"
+                  title="Decline and hide this proposal?"
+                  action="Decline and hide"
                   isDestructive
-                  onConfirm={() =>
-                    void settlePost(post.uri, "remove").then(
-                      () => remove(new Set([post.uri])),
-                      () => setError("Couldn’t hide this post. Try again."),
-                    )
-                  }
+                  onConfirm={() => void decline(post)}
                 >
-                  Its replies will disappear from Cohere too. The original stays on Bluesky.
+                  {`“${post.body}” and its replies will disappear from Cohere. They stay on Bluesky.`}
                 </Confirm>
               </div>
             </li>
@@ -217,7 +235,7 @@ function Selection() {
           <Composer
             label="Final statement"
             text={text}
-            onText={setText}
+            onText={setDraft}
             topicId={leafTopic(topicId)}
             onTopic={setTopic}
             onEnter={(event) => event.preventDefault()}
@@ -229,11 +247,12 @@ function Selection() {
               }
               title="Publish this statement?"
               action="Publish"
-              onConfirm={() => void send({ action: "publish", body, topicId, spicy })}
+              onConfirm={() => void send({ action: "publish", body, topicId, spicy, priority })}
             >
               {`“${body}” will credit ${count}.${notice}`}
             </Confirm>
           </Composer>
+          <PrioritySelect value={priority} onChange={setPriority} disabled={busy} />
           <label className="my-2 flex items-center gap-2">
             <input type="checkbox" checked={spicy} onChange={(event) => setSpicy(event.target.checked)} />
             Mark the new statement as spicy
@@ -248,8 +267,8 @@ function Selection() {
               placeholder="Find a statement"
             />
           </label>
-          {search && !close.length && <p className="mt-2">No matches.</p>}
-          {close.map((q) => (
+          {search.trim() && !matches.length && <p className="mt-2">No matches.</p>}
+          {matches.map((q) => (
             <div key={q.id} className="flex items-center justify-between gap-3 border-b py-2 last:border-none">
               <p className="min-w-0 wrap-anywhere">{q.body}</p>
               <Confirm

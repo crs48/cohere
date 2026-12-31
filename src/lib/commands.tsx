@@ -9,6 +9,7 @@ import {
   LayoutGrid,
   Lightbulb,
   ListChecks,
+  ListOrdered,
   LogIn,
   LogOut,
   type LucideIcon,
@@ -33,7 +34,7 @@ import { store } from "@/sync/client"
 import type { Neighbor } from "../../shared/people.ts"
 import type { Care, Choice, Topic } from "../../shared/protocol.ts"
 import { answer, goTo, lastAnswered, lastGiven, takeBack, undo } from "./answering"
-import { arrange, childrenOf, type Show, type Sort, simplify, trail } from "./arrange"
+import { arrange, childrenOf, type Show, SORTS, type Sort, simplify, trail } from "./arrange"
 import { askPath } from "./asking"
 import { care, revisit } from "./caring"
 import { leave } from "./leave"
@@ -43,7 +44,7 @@ import { placeOf } from "./parts"
 import { arrangePeople, type Matched, nameOf, pageOf, relationOf } from "./people"
 import { openUp } from "./pull-out"
 import { placeAmong, SIDES } from "./reveal"
-import { reviewKey } from "./review"
+import { mayReview, reviewAccess } from "./review"
 import { navigate, type Place, topicOf } from "./router"
 import { autoAdvance } from "./settings"
 import { shareQuestion } from "./sharing"
@@ -229,7 +230,9 @@ function PLACES({ path }: Place): Group {
         keys: ["G", "Y"],
         run: go("/you"),
       },
-      ...(reviewKey.get() ? [{ id: "review", name: "Review", icon: drawn(Inbox), run: go("/review") }] : []),
+      ...(mayReview(reviewAccess.get())
+        ? [{ id: "review", name: "Review", icon: drawn(Inbox), run: go("/review") }]
+        : []),
       ...(last
         ? [
             {
@@ -260,6 +263,7 @@ function PLACES({ path }: Place): Group {
 }
 
 const SORTINGS: [Sort, string, LucideIcon][] = [
+  ["top", "Top questions first", ListOrdered],
   ["popular", "Most popular first", ArrowDownWideNarrow],
   ["trending", "Trending first", TrendingUp],
   ["new", "Newest first", Clock],
@@ -289,7 +293,7 @@ function forList({ path, query }: Place): Group[] {
           name,
           also: "sort order by",
           icon: drawn(icon),
-          on: (query.get("sort") ?? "popular") === sort,
+          on: (query.get("sort") ?? SORTS[0]) === sort,
           run: go(address("sort", sort), { replace: true }),
         })),
         ...SHOWINGS.map(([show, name, icon]) => ({
