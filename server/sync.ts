@@ -50,7 +50,7 @@ export interface PullRequest {
 const ENOUGH_TO_TREND = 5
 
 /** Everything but what comes from the settings and from the session. */
-export type Pulled = Omit<SyncResponse, "me" | "contact" | "review">
+export type Pulled = Omit<SyncResponse, "me" | "contact" | "review" | "canReview">
 
 /**
  * Read everything that changed since the browser's cursors, as of one instant.

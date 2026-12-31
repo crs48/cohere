@@ -176,6 +176,8 @@ export interface SyncResponse extends Changes {
   contact: string | null
   /** Whether somebody reads new questions before everybody gets to see them. Older servers do not say. */
   review?: boolean
+  /** Whether this session can review. Absent on sites that use a key. */
+  canReview?: boolean
 }
 
 export interface PushRequest {

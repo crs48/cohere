@@ -3,7 +3,7 @@ import { type Context, Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { z } from "zod"
 import { checkBody, tidyBody } from "../shared/ask.ts"
-import type { Person, Question } from "../shared/protocol.ts"
+import type { Me, Person, Question } from "../shared/protocol.ts"
 import { type PostSettled, type Queue, REVIEW_HEADER, type Settled, type Verdict } from "../shared/review.ts"
 import { postAddress, readReported, settlePost } from "./conversation.ts"
 import type { Sql, Transaction } from "./db.ts"
@@ -36,7 +36,9 @@ export interface ReviewOptions {
   announce?: boolean
   blocks: Blocks
   sql: Sql
-  /** Whoever has it decides what everybody gets to see. Null if nobody has. */
+  check: (c: Context) => Promise<Me | null | Response>
+  canReview?: (me: Me | null) => boolean
+  /** Only for sites without named reviewers. */
   key: string | null
   caller: (c: Context) => string
   talk: Pick<Talk, "look" | "settle">
@@ -52,6 +54,13 @@ export function createReview(options: ReviewOptions): Hono {
   const tries = rateLimit({ burst: 10, perSecond: 10 / 3600 })
 
   api.use(async (c, next) => {
+    // A key saved on a shared device must never let another account in.
+    if (options.canReview) {
+      const me = await options.check(c)
+      if (me instanceof Response) return me
+      if (!options.canReview(me)) return c.json({ error: "reviewers only" }, 403)
+      return next()
+    }
     if (key === null) return c.json({ error: "not set up" }, 404)
     // Paid for before anybody hears whether the key was right. Whoever has the right one gets it back.
     if (!tries.take(caller(c))) {

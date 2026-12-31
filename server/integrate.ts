@@ -30,7 +30,7 @@ const decision = z
     }),
   )
 
-/** Mounted behind the same review key as the private questions. */
+/** Only the reviewers of private questions can get here as well. */
 export function reviewProposals(options: ReviewOptions): Hono {
   const api = new Hono()
   const { sql, proposalDid, announce = false } = options

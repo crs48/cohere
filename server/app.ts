@@ -68,7 +68,9 @@ export interface AppOptions {
   site?: string
   /** Hold new questions back until somebody approves them. That is what happens unless somebody says no. */
   reviewQuestions?: boolean
-  /** Whoever has this can approve them. */
+  /** If set, only these signed-in accounts can review. */
+  reviewerDids?: ReadonlySet<string>
+  /** For sites without named reviewers. */
   reviewKey?: string | null
   /** Believe X-Real-IP and X-Forwarded-Proto. Only right behind a proxy that always sets them. */
   behindProxy?: boolean
@@ -91,6 +93,8 @@ export function createApp(options: AppOptions) {
   const { sql, live, bluesky, refresher, talk, origin, site } = options
   const { reviewQuestions: review = true, reviewKey = null, behindProxy = false, contact = null } = options
   const { posting = null } = options
+  const { reviewerDids } = options
+  const canReview = reviewerDids?.size ? (me: Me | null) => !!me && reviewerDids.has(me.did) : undefined
   /** The other names of the site, and the whole address that goes with each. */
   const names = new Map((options.others ?? []).map((other) => [new URL(other).host, new URL(other).origin]))
   const others = [...names.keys()]
@@ -245,7 +249,7 @@ export function createApp(options: AppOptions) {
       userId: me?.id ?? null,
     })
     if (pulled.reset) work.charge(caller(c), EVERYTHING - 1)
-    return c.json({ ...pulled, me, contact, review } satisfies SyncResponse)
+    return c.json({ ...pulled, me, contact, review, canReview: canReview?.(me) } satisfies SyncResponse)
   })
 
   api.post("/push", bodyLimit({ maxSize: 64 * 1024 }), async (c) => {
@@ -270,7 +274,14 @@ export function createApp(options: AppOptions) {
     if (pulled.reset) work.charge(caller(c), EVERYTHING - 1)
     // News of questions they asked earlier, besides what became of the ones they just sent.
     const earlier = pulled.asked.filter(({ id }) => !asked.some((each) => each.id === id))
-    return c.json({ ...pulled, me, asked: [...asked, ...earlier], contact, review } satisfies SyncResponse)
+    return c.json({
+      ...pulled,
+      me,
+      asked: [...asked, ...earlier],
+      contact,
+      review,
+      canReview: canReview?.(me),
+    } satisfies SyncResponse)
   })
 
   api.post("/signin", bodyLimit({ maxSize: 8 * 1024 }), (c) =>
@@ -452,7 +463,7 @@ export function createApp(options: AppOptions) {
   const reading = { sql, talk, blocks, origin, others, proposalDid }
   const proposals = { ...reading, writer: proposalWriter, check, forMe, slowDown, caller, signIns }
   api.route("/", createProposalApi(proposals))
-  api.route("/review", createReview({ ...reading, key: reviewKey, caller, announce }))
+  api.route("/review", createReview({ ...reading, key: reviewKey, canReview, check, caller, announce }))
 
   api.all("*", (c) => c.json({ error: "not found" }, 404))
   app.route("/api", api)
@@ -466,6 +477,7 @@ export function createApp(options: AppOptions) {
       pictures,
       contact,
       review,
+      canReview,
       origin: (c) => `${isSecure(c) ? "https" : "http"}://${new URL(c.req.url).host}`,
       template: readFileSync(join(site, "index.html"), "utf8"),
     })
@@ -507,7 +519,7 @@ export function createApp(options: AppOptions) {
     }
     // It says nothing about who that is, or whether they are here. Only somebody who is signed in gets to know.
     app.get("/u/:did", unlisted("Profile"))
-    // For the owners. No link leads there, and it is of no use to anybody without the key.
+    // Only reviewers get a link here.
     app.get("/review", unlisted("Review"))
     app.get("/t/:id", page(pages.topic))
     // What a shared link to a question shows. It is not a page, so it goes around everything that makes one.
