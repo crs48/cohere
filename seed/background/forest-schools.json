@@ -39,7 +39,7 @@
     "origin": "The British forest school community agreed on common principles in 2011.[1] These include regular sessions and supported risk taking.[1]",
     "agree": "If only families who can pay get this choice, the children with least access to woods at home may miss out again.",
     "disagree": "I’d spend the money on a better playground for every pupil before paying for a separate program with transport and specialist staff.",
-    "facts": "The Forest School Association calls for trained leaders and staffing suited to the group.[1] The Education Endowment Foundation finds too little evidence to estimate academic gains from outdoor adventure learning generally.[2] That covers more than forest schools.",
+    "facts": "In 2026 a Welsh school opened a log cabin for its forest school with a £10,000 grant from a charity.[3] The Forest School Association also calls for trained leaders and enough staff for the group.[1] The Education Endowment Foundation finds too little evidence to estimate the academic benefit of outdoor adventure learning as a whole.[2]",
     "links": [
       {
         "kind": "read",
@@ -54,10 +54,11 @@
         "from": "Education Endowment Foundation"
       },
       {
-        "kind": "read",
-        "title": "A guide to Forest School in Wales",
-        "url": "https://naturalresourceswales.gov.uk/media/696065/guide-to-forest-school-booklet-eng-final.pdf",
-        "from": "Natural Resources Wales"
+        "kind": "news",
+        "title": "Outdoor classroom boosts attendance",
+        "url": "https://www.torfaen.gov.uk/en/news/outdoor-classroom-boosts-attendance",
+        "from": "Torfaen County Borough Council",
+        "date": "2026-05-22"
       },
       {
         "kind": "video",
@@ -70,7 +71,7 @@
   },
   "forest-schools-3": {
     "about": "On a return visit a class can check whether a stream rose or a nest is still there. A new site lets children compare different habitats.",
-    "origin": "The Forest School Association made repeated visits central to the principles agreed in 2011.[1]",
+    "origin": "In 2011 the British forest school community agreed that a program should include regular sessions over a long period.[1]",
     "agree": "A familiar stump becomes a record of weather, insects and decay. Children can check their guesses against what happens next.",
     "disagree": "A single patch might never show marshes, open ground or a different kind of forest. Variety gives children more to compare.",
     "facts": "The association favors regular visits with the same group extending across seasons where possible.[1] Welsh guidance also describes sessions shaped by children’s interests.[4] Neither requires a weekly return to one exact spot.",
@@ -143,7 +144,7 @@
     "origin": "Wandsworth’s early years guidance in 2023 treated dressing for wet weather as part of planning for outdoor play.[1]",
     "agree": "When getting wet is part of the school day, dry feet should not depend on what parents can afford that month.",
     "disagree": "Families know what fits their own children. I’d keep a school supply of spares for anyone who needs them instead of outfitting everyone.",
-    "facts": "Wandsworth advises waterproof outerwear with layers underneath for warmth.[1] The Welsh forest school guide describes going out in a wide range of weather.[2] That makes clothing a recurring expense rather than a cost for one trip.",
+    "facts": "Wandsworth advises waterproof outerwear with layers underneath for warmth.[1] Welsh forest school guidance describes going out in a wide range of weather.[2] At St Matthew’s in Gloucestershire, children bring their own coats and footwear and can borrow waterproof pants from the school.[3]",
     "links": [
       {
         "kind": "read",
@@ -160,9 +161,9 @@
       },
       {
         "kind": "read",
-        "title": "Principles",
-        "url": "https://forestschoolassociation.org/principles/",
-        "from": "Forest School Association"
+        "title": "Forest School",
+        "url": "https://www.st-matthews.gloucs.sch.uk/curriculum/forest-school",
+        "from": "St Matthew’s CE Primary School"
       }
     ]
   },
@@ -205,7 +206,7 @@
     "origin": "The Welsh forest school guide describes sessions driven by children’s interests. British principles ask leaders to observe learners and adapt plans.[1][2]",
     "agree": "Fresh tracks may vanish by tomorrow. I’d make room for the children to ask a question while the evidence is under their feet.",
     "disagree": "The loudest group may choose the adventure. Someone who prepared for the planned activity deserves a turn too.",
-    "facts": "The association’s 2011 principles include planning and review alongside exploration.[2] Leaders are expected to use observations of individual children to shape later opportunities.[2] A change of plan can still be deliberate.",
+    "facts": "The principles agreed in 2011 include planning and review alongside exploration.[2] Leaders are expected to use observations of individual children to shape later opportunities.[2] A change of plan can still be deliberate.",
     "links": [
       {
         "kind": "read",
@@ -233,7 +234,7 @@
     "origin": "Forest school principles adopted in 2011 made a lasting relationship with a natural place an explicit aim.[1]",
     "agree": "Knowing names lets children ask better questions about the plants they pass every day. Those questions can follow them through the seasons.",
     "disagree": "A fascination with space might be a child’s first real taste of science. I wouldn’t make a list of plants the price of admission.",
-    "facts": "US kindergarten science standards ask children to observe how plants and animals meet their needs.[2] The forest school guidance allows sites with only a few trees.[1] Both leave room to explore familiar places without a fixed list.",
+    "facts": "England’s 2015 science curriculum puts naming common plants in year 1 and the motion of the planets in year 5.[4] In a 2025 study of ten children in a Slovak village, the children knew fruit trees best, often through experience in gardens and with family.[5] It didn’t compare different orders of teaching.",
     "links": [
       {
         "kind": "read",
@@ -254,6 +255,20 @@
         "url": "https://www.youtube.com/watch?v=PnII_KDFMUg",
         "from": "Learning through Landscapes",
         "date": "2022-08-08"
+      },
+      {
+        "kind": "law",
+        "title": "National curriculum in England: science programmes of study",
+        "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+        "from": "Department for Education",
+        "date": "2015-05-06"
+      },
+      {
+        "kind": "study",
+        "title": "Trees in the Eyes of Young Learners: A Study on Knowledge and Educational Methods",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41169284/",
+        "from": "Plant-Environment Interactions",
+        "date": "2025-10-29"
       }
     ]
   },

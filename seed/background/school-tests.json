@@ -105,7 +105,7 @@
     "origin": "A Nashville experiment offered middle school math teachers bonuses for gains in their students’ scores during the 2007 to 2009 school years.[1]",
     "agree": "Big improvements deserve recognition, especially when a teacher helps a class catch up from a difficult starting point.",
     "disagree": "The class a teacher gets and the help pupils receive outside school affect scores too. A raise should reflect more than that number.",
-    "facts": "The Nashville researchers found no overall gain from offering bonuses alone. A benefit for fifth graders did not carry into sixth grade.[1] The experiment tested bonuses, which differ from a permanent raise.[1]",
+    "facts": "The Nashville experiment found no overall gain from bonuses alone.[1] A benefit for fifth graders did not carry into sixth grade.[1] A 2020 review found a small average gain across 26 US studies of performance pay, with results varying by program.[4] A bonus for one year also differs from a permanent raise.",
     "links": [
       {
         "kind": "news",
@@ -126,6 +126,13 @@
         "title": "What is the Every Student Succeeds Act?",
         "url": "https://www.ed.gov/laws-and-policy/laws-preschool-grade-12-education/esea/what-is-the-every-student-succeeds-act",
         "from": "US Department of Education"
+      },
+      {
+        "kind": "study",
+        "title": "Teacher Merit Pay: A Meta-Analysis",
+        "url": "https://journals.sagepub.com/doi/10.3102/0002831220905580",
+        "from": "American Educational Research Journal",
+        "date": "2020-02-22"
       }
     ]
   },
@@ -134,7 +141,7 @@
     "origin": "California law lets parents request an exemption in writing each year for some or all tests in its state assessment program.[1]",
     "agree": "A parent may know the toll the test takes on a child. A school can use work from class to judge that child’s progress.",
     "disagree": "If families with the most resources opt out, the results may give a distorted picture of the school everyone shares.",
-    "facts": "The 2015 US education law requires states to measure performance in several subjects and publish results.[2] California’s exemption process concerns an individual pupil.[1] State reporting and a family’s decision operate at different levels.",
+    "facts": "US law calls for states to test at least 95% of students in English and math.[3] In 2026 California explained how it adjusts school results when participation falls short.[3] A family can still request an exemption in writing.[1] The choice can affect how the whole school scores.",
     "links": [
       {
         "kind": "law",
@@ -149,10 +156,11 @@
         "from": "US Department of Education"
       },
       {
-        "kind": "read",
-        "title": "Student Groups and Trend Reports - NAEP and State Assessments",
-        "url": "https://nces.ed.gov/nationsreportcard/state/state_differences.aspx",
-        "from": "National Center for Education Statistics"
+        "kind": "law",
+        "title": "ELA, Math, and Science Indicators Participation Rate Calculation for the Dashboard",
+        "url": "https://www.cde.ca.gov/TA/ac/cm/documents/elamathsciparticip26.pdf",
+        "from": "California Department of Education",
+        "date": "2026-08"
       },
       {
         "kind": "video",
@@ -235,7 +243,7 @@
     "origin": "An American teacher described accepting short presentations or recorded videos as demonstrations of math learning in 2025.[1]",
     "agree": "Listening lets a teacher ask why a step works. Clear reasoning deserves credit even when handwriting gets in the way.",
     "disagree": "Writing out a solution makes it possible for someone else to check it later. That is a skill worth grading in its own right.",
-    "facts": "The classroom example grades both math knowledge and communication.[1] New South Wales teaching guidance also asks students to put mathematical thinking into words.[3] Neither requires an oral answer to replace written work.",
+    "facts": "The teacher uses a scoring guide that covers both the math and how clearly students explain it.[1] New South Wales teaching guidance also asks students to put mathematical thinking into words.[3] Neither example settles whether an oral answer should replace written work.",
     "links": [
       {
         "kind": "opinion",

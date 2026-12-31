@@ -33,10 +33,12 @@ export const WAVES = ["M10 19.2c4.7-6.2 9.3-6.2 14 0s9.3 6.2 14 0", "M10 29.7c4.
 /** The question is as large as it can be. A long one gets smaller letters and more lines. */
 const SIZES = [88, 76, 68, 60, 54, 48, 43, 39, 36, 32, 28, 24]
 const LEADING = 1.17
+/** Four lines of large type can sit a little closer together. Small type needs the full gap. */
+const minLineHeight = (size: number): number => size * (size >= 60 ? 1.125 : LEADING)
 /** Between the name of the site and what stands at the bottom. */
 const [TOP, BOTTOM] = [146, FLOOR - 100 - 36]
-/** How far below the top of its line a letter stands, in parts of its size. A browser puts it there too. */
-const STANDS = (LEADING - (1984 + 494) / 2048) / 2 + 1984 / 2048
+/** How far below the middle of its line a letter stands, from the font’s ascent and descent. */
+const BASELINE = (1984 - 494) / (2 * 2048)
 /** Large letters want to be closer together than small ones. */
 const tight = (size: number): number => (size >= 60 ? -0.042 : size >= 39 ? -0.035 : -0.025)
 
@@ -113,20 +115,20 @@ export function setQuestion(body: string): { lines: string[]; style: Style } {
     SIZES.some((size) => {
       style = { size, weight: 600, spacing: tight(size) }
       lines = wrap(body, width, style)
-      return lines.length * size * LEADING <= height && (!whole || lines.join(" ") === words)
+      return lines.length * minLineHeight(size) <= height && (!whole || lines.join(" ") === words)
     })
   if (!fits(true)) fits(false)
   // Nobody writes a question that does not fit by now. If somebody does, the picture says that there is more.
-  const most = Math.floor(height / (style.size * LEADING))
+  const most = Math.floor(height / minLineHeight(style.size))
   if (lines.length > most) lines = [...lines.slice(0, most - 1), fit(lines.slice(most - 1).join(" "), width, style)]
   return { lines, style }
 }
 
 function question(body: string): string[] {
   const { lines, style } = setQuestion(body)
-  const line = style.size * LEADING
-  const first = TOP + (BOTTOM - TOP - lines.length * line) / 2
-  return lines.map((words, i) => text(words, EDGE, first + i * line + STANDS * style.size, style, INK))
+  const line = Math.min(style.size * LEADING, (BOTTOM - TOP) / lines.length)
+  const first = (TOP + BOTTOM - (lines.length - 1) * line) / 2 + BASELINE * style.size
+  return lines.map((words, i) => text(words, EDGE, first + i * line, style, INK))
 }
 
 /** How people answered: a bar that is divided as they are, and the same in numbers. */

@@ -11,20 +11,21 @@
         "title": "Effects of focusing attention on breathing with and without apparatus on the face",
         "url": "https://pubmed.ncbi.nlm.nih.gov/3363231/",
         "from": "P J Western",
-        "date": "1988"
+        "date": "1988-04"
       },
       {
         "kind": "read",
         "title": "Breathing exercises for stress",
         "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/",
-        "from": "NHS"
+        "from": "NHS",
+        "date": "2026-06-12"
       },
       {
         "kind": "study",
         "title": "Take a deep breath: the relief effect of spontaneous and instructed sighs",
         "url": "https://pubmed.ncbi.nlm.nih.gov/20417649/",
         "from": "Elke Vlemincx",
-        "date": "2010"
+        "date": "2010-08-04"
       }
     ]
   },
@@ -40,7 +41,7 @@
         "title": "Effects of focusing attention on breathing with and without apparatus on the face",
         "url": "https://pubmed.ncbi.nlm.nih.gov/3363231/",
         "from": "P J Western",
-        "date": "1988"
+        "date": "1988-04"
       },
       {
         "kind": "read",
@@ -52,7 +53,8 @@
         "kind": "read",
         "title": "Meditation and Mindfulness: Effectiveness and Safety",
         "url": "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety",
-        "from": "NCCIH"
+        "from": "NCCIH",
+        "date": "2022-06"
       }
     ]
   },
@@ -68,7 +70,7 @@
         "title": "Effects of Mindfulness Meditation Duration and Type on Well-being: an Online Dose-Ranging Randomized Controlled Trial",
         "url": "https://pubmed.ncbi.nlm.nih.gov/37304656/",
         "from": "Guy W Fincham",
-        "date": "2023"
+        "date": "2023-04-12"
       },
       {
         "kind": "read",
@@ -124,21 +126,22 @@
         "kind": "read",
         "title": "Yoga: Effectiveness and Safety",
         "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety",
-        "from": "NCCIH"
+        "from": "NCCIH",
+        "date": "2023-08"
       },
       {
         "kind": "study",
         "title": "A Comparison of Practice Guidelines for Yoga Breathing from the Traditional Texts and PubMed-Indexed Research",
         "url": "https://pubmed.ncbi.nlm.nih.gov/36669770/",
         "from": "Dipak Chetry",
-        "date": "2022"
+        "date": "2022-01-01"
       },
       {
         "kind": "study",
         "title": "Brief structured respiration practices enhance mood and reduce physiological arousal",
         "url": "https://pubmed.ncbi.nlm.nih.gov/36630953/",
         "from": "Melis Yilmaz Balban",
-        "date": "2023"
+        "date": "2023-01-17"
       }
     ]
   },
@@ -188,14 +191,14 @@
         "title": "Cardiac and respiratory patterns synchronize between persons during choir singing",
         "url": "https://pubmed.ncbi.nlm.nih.gov/21957466/",
         "from": "Viktor Müller",
-        "date": "2011"
+        "date": "2011-09-21"
       },
       {
         "kind": "study",
         "title": "Effects of Mindfulness Meditation Duration and Type on Well-being: an Online Dose-Ranging Randomized Controlled Trial",
         "url": "https://pubmed.ncbi.nlm.nih.gov/37304656/",
         "from": "Guy W Fincham",
-        "date": "2023"
+        "date": "2023-04-12"
       }
     ]
   },
@@ -204,20 +207,21 @@
     "origin": "In 2017 researchers interviewed people about difficulties linked to Buddhist meditation, including experiences that got in the way of ordinary activities.[3]",
     "agree": "A student who trusts the teacher may keep going through distress. Hearing that a break is allowed can make it easier to speak up and seek help.",
     "disagree": "I value a teacher who knows when to involve someone with clinical training. Guessing that a shorter session will solve a problem can go beyond what a teacher knows.",
-    "facts": "A 2020 review of 83 studies estimated that about 8% of people experienced unwanted effects of meditation.[1][2] That figure doesn’t tell us what length of practice suits a particular person or when a break will help.",
+    "facts": "A 2020 review of 83 studies estimated that about 8% of people experienced unwanted effects of meditation.[1][2] Estimates varied widely with the type of study.[1] The average doesn’t tell us what length of practice suits a particular person or when a break will help.",
     "links": [
       {
         "kind": "study",
         "title": "Adverse events in meditation practices and meditation-based therapies: a systematic review",
         "url": "https://pubmed.ncbi.nlm.nih.gov/32820538/",
         "from": "M Farias",
-        "date": "2020"
+        "date": "2020-11"
       },
       {
         "kind": "read",
         "title": "Meditation and Mindfulness: Effectiveness and Safety",
         "url": "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety",
-        "from": "NCCIH"
+        "from": "NCCIH",
+        "date": "2022-06"
       },
       {
         "kind": "study",
@@ -260,7 +264,7 @@
         "title": "Real-World Meditation App Engagement: Longitudinal Study of the Medito Meditation App",
         "url": "https://pubmed.ncbi.nlm.nih.gov/42258809/",
         "from": "Julia Adams",
-        "date": "2026"
+        "date": "2026-06-08"
       }
     ]
   },
@@ -283,13 +287,14 @@
         "title": "Adverse events in meditation practices and meditation-based therapies: a systematic review",
         "url": "https://pubmed.ncbi.nlm.nih.gov/32820538/",
         "from": "M Farias",
-        "date": "2020"
+        "date": "2020-11"
       },
       {
         "kind": "read",
         "title": "Meditation and Mindfulness: Effectiveness and Safety",
         "url": "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety",
-        "from": "NCCIH"
+        "from": "NCCIH",
+        "date": "2022-06"
       }
     ]
   }

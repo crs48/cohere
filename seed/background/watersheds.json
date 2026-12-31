@@ -68,7 +68,7 @@
     "origin": "In Alaska the proposed Pebble mine brought the future of downstream salmon fisheries into a decision about waste disposal near the headwaters.[1]",
     "agree": "A town upstream could keep the jobs while fishing communities bear the risk. Those communities deserve a vote with real weight.",
     "disagree": "The boundary of the electorate could stretch for hundreds of miles. Binding water protections might be fairer than a distant majority.",
-    "facts": "In 2023 the US EPA limited certain discharges linked to development at Pebble under the Clean Water Act.[1] The agency cited harm to salmon fishing areas after scientific review and public engagement.[1] The decision rested with the agency.",
+    "facts": "In 2023 the US EPA limited certain discharges at Pebble under the Clean Water Act, citing harm to salmon fisheries.[1] In 2026 a federal judge upheld the main decision but asked for more arguments on how it applies to wetlands under other possible mine designs.[4]",
     "links": [
       {
         "kind": "law",
@@ -89,6 +89,13 @@
         "url": "https://www.epa.gov/sourcewaterprotection/basic-information-about-source-water-protection",
         "from": "US EPA",
         "date": "2026-01-13"
+      },
+      {
+        "kind": "news",
+        "title": "Federal judge upholds EPA’s extraordinary ban of Pebble Mine in Alaska",
+        "url": "https://alaskapublic.org/news/environment/2026-12-02/federal-judge-upholds-epas-extraordinary-ban-of-pebble-mine-in-alaska",
+        "from": "Alaska Public Media",
+        "date": "2026-12-02"
       }
     ]
   },
@@ -102,7 +109,7 @@
       {
         "kind": "news",
         "title": "Ontario Strengthens the Protection of Water Resources",
-        "url": "https://news.ontario.ca/m/60966",
+        "url": "https://news.ontario.ca/en/release/60965/ontario-strengthens-the-protection-of-water-resources",
         "from": "Government of Ontario",
         "date": "2021-03-31"
       },
@@ -161,12 +168,12 @@
     "origin": "New Zealand recognized the Whanganui River as a legal person through a settlement with Whanganui iwi in 2017.[1][2]",
     "agree": "A river can lose its flow or its fish without a landowner losing money. Someone should be able to speak directly for that loss.",
     "disagree": "People can disagree about what a river needs. A single representative may make those judgments harder for the public to question.",
-    "facts": "The Whanganui role is held jointly by two people appointed by the Crown and iwi.[2] Their job includes speaking for the river and protecting its health.[2] Their work extends beyond court cases.",
+    "facts": "Two people share the Whanganui role, chosen jointly from nominations by the government and Māori groups with ties to the river.[3] They speak for the river and protect its health.[2] Their work extends beyond court cases.",
     "links": [
       {
         "kind": "law",
         "title": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
-        "url": "https://www.legislation.govt.nz/act/public/2017/7/en/latest/sections/DLM6831461.html",
+        "url": "https://www.legislation.govt.nz/act/public/2017/7/en/latest/sections/DLM6831461/",
         "from": "New Zealand Legislation",
         "date": "2017"
       },
@@ -178,11 +185,10 @@
         "date": "2017-09-04"
       },
       {
-        "kind": "law",
-        "title": "Final Determination for Pebble Deposit Area",
-        "url": "https://www.epa.gov/bristolbay/final-determination-pebble-deposit-area",
-        "from": "US EPA",
-        "date": "2023-01-30"
+        "kind": "read",
+        "title": "Whanganui Iwi (River Settlement)",
+        "url": "https://whakatau.govt.nz/te-tira-kurapounamu-treaty-settlements/find-a-treaty-settlement/whanganui-iwi",
+        "from": "Te Tari Whakatau"
       },
       {
         "kind": "video",
@@ -226,7 +232,7 @@
     "origin": "US street designers have used planted boxes and lowered beds to catch water running off roads and sidewalks.[1]",
     "agree": "I’d walk a little farther from the car if the space outside my door could catch a downpour and grow something.",
     "disagree": "Losing a nearby space can be a real hardship for someone with limited mobility. I’d look for room along a parking lot first.",
-    "facts": "The US EPA lists street plantings and pavement that lets water through among ways to manage rain.[1] It also describes beds around parking lots and in medians.[1] Some layouts can keep the spaces.",
+    "facts": "The US EPA describes planted beds around parking lots and in medians that can collect runoff.[1] New York City says it puts most rain gardens in sidewalks to keep parking spaces.[2] Larger gardens can take up room on the street.[2]",
     "links": [
       {
         "kind": "read",
@@ -236,10 +242,9 @@
       },
       {
         "kind": "read",
-        "title": "Basic Information about Source Water Protection",
-        "url": "https://www.epa.gov/sourcewaterprotection/basic-information-about-source-water-protection",
-        "from": "US EPA",
-        "date": "2026-01-13"
+        "title": "Green Infrastructure on Streets and Sidewalks",
+        "url": "https://www.nyc.gov/site/dep/water/green-infrastructure-streets-sidewalks.page",
+        "from": "New York City DEP"
       },
       {
         "kind": "read",
@@ -264,11 +269,11 @@
     ]
   },
   "watersheds-9": {
-    "about": "Water from showers can be collected, treated and carried to toilets through a separate system. That means another set of pipes to build and maintain.",
+    "about": "Water from showers can be collected, treated and carried to toilets through a separate system.[2] That means another set of pipes to build and maintain.",
     "origin": "San Francisco adopted rules for reuse in large new buildings. Flushing toilets is one of the uses its utility describes.[1]",
     "agree": "New construction is the easiest time to lay a second set of pipes. Drinking water seems wasted on a job that needs less.",
     "disagree": "A small house may save too little to justify the equipment and upkeep. A shared system could serve many homes at once.",
-    "facts": "San Francisco’s rule covers new projects of at least 100,000 square feet applying for a site permit after January 1, 2022.[1] The city lists several possible water sources, including used wash water.[1] That leaves room for different designs.",
+    "facts": "San Francisco requires water reuse in new projects of at least 100,000 square feet that applied for a site permit after January 1, 2022.[1] At the city’s Mira tower, water from sinks, showers and washing machines joins rainwater in a system that supplies toilets and gardens.[2] The system has run since 2020.[2]",
     "links": [
       {
         "kind": "read",
@@ -278,9 +283,9 @@
       },
       {
         "kind": "read",
-        "title": "Potable Water Reuse and Drinking Water",
-        "url": "https://www.epa.gov/ground-water-and-drinking-water/potable-water-reuse-and-drinking-water",
-        "from": "US EPA"
+        "title": "Multi-Benefits of Onsite Water Recycling in Your Community",
+        "url": "https://www.sfpuc.gov/sites/default/files/documents/Onsite-Water-Reuse-Occupants-Factsheet.pdf",
+        "from": "San Francisco PUC"
       },
       {
         "kind": "read",

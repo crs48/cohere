@@ -16,7 +16,8 @@
         "kind": "read",
         "title": "Yoga",
         "url": "https://ich.unesco.org/en/RL/Yoga-01163",
-        "from": "UNESCO"
+        "from": "UNESCO",
+        "date": "2016"
       },
       {
         "kind": "video",
@@ -52,7 +53,7 @@
         "title": "Why practice yoga? Practitioners’ motivations for adopting and maintaining yoga practice",
         "url": "https://pubmed.ncbi.nlm.nih.gov/25030795/",
         "from": "Crystal L Park",
-        "date": "2016"
+        "date": "2016-06"
       },
       {
         "kind": "video",
@@ -68,13 +69,14 @@
     "origin": "In 2016 UNESCO added yoga in India to its list of living cultural traditions, recognizing ways of passing the practice on as well as what people do.[1]",
     "agree": "Students take a teacher’s word for what’s ancient and what’s new. Knowing the history helps teachers give credit and avoid passing on a good story as fact.",
     "disagree": "A beginner needs someone who can adapt a pose and notice discomfort. A teacher who knows those things can leave historical questions to a specialist.",
-    "facts": "UNESCO describes teaching in India in settings from traditional retreats to universities, drawing on old manuscripts and modern books.[1] Even yoga taught as exercise has a history in India, where older poses and newer forms of physical training met.[2]",
+    "facts": "UNESCO describes teaching in India in settings from religious communities called ashrams to universities, drawing on old manuscripts and modern books.[1] Even yoga taught as exercise has a history in India, where older poses and newer forms of physical training met.[2]",
     "links": [
       {
         "kind": "read",
         "title": "Yoga",
         "url": "https://ich.unesco.org/en/RL/Yoga-01163",
-        "from": "UNESCO"
+        "from": "UNESCO",
+        "date": "2016"
       },
       {
         "kind": "wiki",
@@ -103,13 +105,14 @@
         "title": "A Comparison of Practice Guidelines for Yoga Breathing from the Traditional Texts and PubMed-Indexed Research",
         "url": "https://pubmed.ncbi.nlm.nih.gov/36669770/",
         "from": "Dipak Chetry",
-        "date": "2022"
+        "date": "2022-01-01"
       },
       {
         "kind": "read",
         "title": "Yoga: Effectiveness and Safety",
         "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety",
-        "from": "NCCIH"
+        "from": "NCCIH",
+        "date": "2023-08"
       },
       {
         "kind": "video",
@@ -139,7 +142,7 @@
         "title": "Mirrors and resistance exercise, do they influence affective responses?",
         "url": "https://pubmed.ncbi.nlm.nih.gov/19858327/",
         "from": "Elizabeth A Chmelo",
-        "date": "2009"
+        "date": "2009-11"
       },
       {
         "kind": "video",
@@ -169,14 +172,14 @@
         "title": "What Makes Touch Comfortable? An Examination of Touch Giving and Receiving in Two Cultures",
         "url": "https://pubmed.ncbi.nlm.nih.gov/35769027/",
         "from": "Annett Schirmer",
-        "date": "2023"
+        "date": "2023-09"
       },
       {
         "kind": "study",
         "title": "Topography of social touching depends on emotional bonds between humans",
         "url": "https://pubmed.ncbi.nlm.nih.gov/26504228/",
         "from": "Juulia T Suvilehto",
-        "date": "2015"
+        "date": "2015-11-10"
       }
     ]
   },
@@ -197,7 +200,8 @@
         "kind": "read",
         "title": "Yoga",
         "url": "https://ich.unesco.org/en/RL/Yoga-01163",
-        "from": "UNESCO"
+        "from": "UNESCO",
+        "date": "2016"
       },
       {
         "kind": "read",
@@ -227,20 +231,21 @@
         "title": "The effect of yoga on sleep quality and insomnia in women with sleep problems: a systematic review and meta-analysis",
         "url": "https://pubmed.ncbi.nlm.nih.gov/32357858/",
         "from": "Wei-Li Wang",
-        "date": "2020"
+        "date": "2020-05-01"
       },
       {
         "kind": "study",
         "title": "Effects of yoga vs. waiting-list in women during perimenopause: A systematic review of randomized controlled trials",
         "url": "https://pubmed.ncbi.nlm.nih.gov/43211932/",
         "from": "Marlon Lozano-Mercado",
-        "date": "2026"
+        "date": "2026-12-18"
       },
       {
         "kind": "read",
         "title": "Yoga: Effectiveness and Safety",
         "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety",
-        "from": "NCCIH"
+        "from": "NCCIH",
+        "date": "2023-08"
       }
     ]
   },
@@ -268,36 +273,38 @@
         "kind": "read",
         "title": "Yoga",
         "url": "https://ich.unesco.org/en/RL/Yoga-01163",
-        "from": "UNESCO"
+        "from": "UNESCO",
+        "date": "2016"
       }
     ]
   },
   "yoga-10": {
     "about": "Your legs are trembling, but the teacher is still counting and nobody else has stepped out of the pose. You could come down early and rejoin the next movement.",
-    "origin": "A 2019 study asked 1,702 people practicing yoga in Germany about unwanted effects and the circumstances in which they happened.[1]",
+    "origin": "In 2016 a survey asked 1,702 people practicing yoga in Germany about unwanted effects and when they happened.[1]",
     "agree": "I don’t want to be the first person to come down. Sometimes I wait for the count to end even though I’ve wanted a break for a while.",
     "disagree": "Seeing a teacher offer an easier version gives me permission to take it. At home I’m more likely to insist on finishing what I started.",
-    "facts": "The German survey linked unwanted effects with poses such as headstands and with practicing alone without supervision.[1] That’s a link based on people’s reports.[1] It doesn’t show whether keeping up with classmates changes how long someone stays in a pose.",
+    "facts": "The 2019 report listed headstands among the poses often linked to sudden problems.[1] People who learned only on their own without supervision were more likely to report problems.[1] The survey can’t show whether keeping up with classmates changes how long someone stays in a pose.",
     "links": [
       {
         "kind": "study",
         "title": "Adverse effects of yoga: a national cross-sectional survey",
         "url": "https://pubmed.ncbi.nlm.nih.gov/31357980/",
         "from": "Holger Cramer",
-        "date": "2019"
+        "date": "2019-07-29"
       },
       {
         "kind": "study",
         "title": "Musculoskeletal pain associated with recreational yoga participation: A prospective cohort study with 1-year follow-up",
         "url": "https://pubmed.ncbi.nlm.nih.gov/29861244/",
         "from": "Marc Campo",
-        "date": "2018"
+        "date": "2018-04"
       },
       {
         "kind": "read",
         "title": "Yoga: Effectiveness and Safety",
         "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety",
-        "from": "NCCIH"
+        "from": "NCCIH",
+        "date": "2023-08"
       }
     ]
   }

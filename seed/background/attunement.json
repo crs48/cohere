@@ -4,21 +4,21 @@
     "origin": "In 1998 psychologists drew a distinction between caring about other people and focusing on them so completely that you leave yourself out.[1]",
     "agree": "I’m listening to every change in their voice and thinking about what might help. Sometimes even a headache escapes my notice until they go.",
     "disagree": "I can tell when I need a break even if I choose to keep listening. I’m usually quite aware of how much I’m giving.",
-    "facts": "In a 2006 experiment, women who played a computer game while eating the same snack as others felt less change in fullness.[2] Distraction can make a difference.[2] Listening to a friend could draw attention in other ways than playing a game.",
+    "facts": "In a 2006 experiment, women ate the same snack while playing a computer game or sitting in silence.[2] Those playing the game noticed less change in how full they felt.[2] Listening to a friend may draw attention in other ways.",
     "links": [
       {
         "kind": "study",
         "title": "Distinctions of unmitigated communion from communion: self-neglect and overinvolvement with others",
         "url": "https://pubmed.ncbi.nlm.nih.gov/9686454/",
         "from": "H L Fritz",
-        "date": "1998"
+        "date": "1998-07"
       },
       {
         "kind": "study",
         "title": "Effects of distraction on the development of satiety",
         "url": "https://pubmed.ncbi.nlm.nih.gov/17010237/",
         "from": "Jeffrey M Brunstrom",
-        "date": "2006"
+        "date": "2006-10"
       },
       {
         "kind": "video",
@@ -41,21 +41,21 @@
         "title": "Social vocalizations can release oxytocin in humans",
         "url": "https://pubmed.ncbi.nlm.nih.gov/20462908/",
         "from": "Leslie J Seltzer",
-        "date": "2010"
+        "date": "2010-09-07"
       },
       {
         "kind": "study",
         "title": "Instant messages vs. speech: hormones and why we still need to hear each other",
         "url": "https://pubmed.ncbi.nlm.nih.gov/22337755/",
         "from": "Leslie J Seltzer",
-        "date": "2012"
+        "date": "2012-01"
       },
       {
         "kind": "study",
         "title": "“Mood contagion”: the automatic transfer of mood between persons",
         "url": "https://pubmed.ncbi.nlm.nih.gov/10948975/",
         "from": "R Neumann",
-        "date": "2000"
+        "date": "2000-08"
       }
     ]
   },
@@ -71,21 +71,21 @@
         "title": "Neural correlates of giving support to a loved one",
         "url": "https://pubmed.ncbi.nlm.nih.gov/22071630/",
         "from": "Tristen K Inagaki",
-        "date": "2012"
+        "date": "2012-01"
       },
       {
         "kind": "study",
         "title": "Receiving a hug is associated with the attenuation of negative mood that occurs on days with interpersonal conflict",
         "url": "https://pubmed.ncbi.nlm.nih.gov/30281606/",
         "from": "Michael L M Murphy",
-        "date": "2018"
+        "date": "2018-10-03"
       },
       {
         "kind": "study",
         "title": "What Makes Touch Comfortable? An Examination of Touch Giving and Receiving in Two Cultures",
         "url": "https://pubmed.ncbi.nlm.nih.gov/35769027/",
         "from": "Annett Schirmer",
-        "date": "2023"
+        "date": "2023-09"
       }
     ]
   },
@@ -101,21 +101,21 @@
         "title": "What Makes Touch Comfortable? An Examination of Touch Giving and Receiving in Two Cultures",
         "url": "https://pubmed.ncbi.nlm.nih.gov/35769027/",
         "from": "Annett Schirmer",
-        "date": "2023"
+        "date": "2023-09"
       },
       {
         "kind": "study",
         "title": "Topography of social touching depends on emotional bonds between humans",
         "url": "https://pubmed.ncbi.nlm.nih.gov/26504228/",
         "from": "Juulia T Suvilehto",
-        "date": "2015"
+        "date": "2015-11-10"
       },
       {
         "kind": "study",
         "title": "Receiving a hug is associated with the attenuation of negative mood that occurs on days with interpersonal conflict",
         "url": "https://pubmed.ncbi.nlm.nih.gov/30281606/",
         "from": "Michael L M Murphy",
-        "date": "2018"
+        "date": "2018-10-03"
       }
     ]
   },
@@ -131,14 +131,14 @@
         "title": "Breathing in Conversation",
         "url": "https://pubmed.ncbi.nlm.nih.gov/33162915/",
         "from": "Marcin Wlodarczak",
-        "date": "2020"
+        "date": "2020-10-14"
       },
       {
         "kind": "study",
         "title": "CHARACTERIZING THE COORDINATION OF SPEECH PRODUCTION AND BREATHING",
         "url": "https://pubmed.ncbi.nlm.nih.gov/31663085/",
         "from": "Jeffrey E Kallay",
-        "date": "2019"
+        "date": "2019-08"
       },
       {
         "kind": "video",
@@ -161,20 +161,21 @@
         "title": "Differential effects of mental concentration and acute psychosocial stress on cervical muscle activity and posture",
         "url": "https://pubmed.ncbi.nlm.nih.gov/23800438/",
         "from": "Bahar Shahidi",
-        "date": "2013"
+        "date": "2013-10"
       },
       {
         "kind": "read",
         "title": "Massage Therapy: What You Need To Know",
         "url": "https://www.nccih.nih.gov/health/massage-therapy-what-you-need-to-know",
-        "from": "NCCIH"
+        "from": "NCCIH",
+        "date": "2019-05"
       },
       {
         "kind": "study",
         "title": "Emotional Expressions Reconsidered: Challenges to Inferring Emotion From Human Facial Movements",
         "url": "https://pubmed.ncbi.nlm.nih.gov/31313636/",
         "from": "Lisa Feldman Barrett",
-        "date": "2019"
+        "date": "2019-07"
       }
     ]
   },
@@ -190,14 +191,14 @@
         "title": "Emotional Expressions Reconsidered: Challenges to Inferring Emotion From Human Facial Movements",
         "url": "https://pubmed.ncbi.nlm.nih.gov/31313636/",
         "from": "Lisa Feldman Barrett",
-        "date": "2019"
+        "date": "2019-07"
       },
       {
         "kind": "study",
         "title": "On the universality and cultural specificity of emotion recognition: a meta-analysis",
         "url": "https://pubmed.ncbi.nlm.nih.gov/11931516/",
         "from": "Hillary Anger Elfenbein",
-        "date": "2002"
+        "date": "2002-03"
       },
       {
         "kind": "video",
@@ -227,7 +228,7 @@
         "title": "What Makes Touch Comfortable? An Examination of Touch Giving and Receiving in Two Cultures",
         "url": "https://pubmed.ncbi.nlm.nih.gov/35769027/",
         "from": "Annett Schirmer",
-        "date": "2023"
+        "date": "2023-09"
       },
       {
         "kind": "wiki",
@@ -249,14 +250,14 @@
         "title": "“Mood contagion”: the automatic transfer of mood between persons",
         "url": "https://pubmed.ncbi.nlm.nih.gov/10948975/",
         "from": "R Neumann",
-        "date": "2000"
+        "date": "2000-08"
       },
       {
         "kind": "study",
         "title": "Emotion contagion and physiological synchrony: The more intimate relationships, the more contagion of positive emotions",
         "url": "https://pubmed.ncbi.nlm.nih.gov/38092069/",
         "from": "Daichun Lin",
-        "date": "2024"
+        "date": "2024-03-01"
       },
       {
         "kind": "wiki",
@@ -271,21 +272,21 @@
     "origin": "In 2003 researchers paired women who didn’t know each other to study what happens during an upsetting conversation when one person hides her reactions.[1]",
     "agree": "If I can tell what still hurts, I have a chance to put it right. A sudden hush leaves me guessing whether we’re all right or miles apart.",
     "disagree": "A pause can be a real kindness. I listen better when I’ve had a chance to settle, and we can come back to the anger then.",
-    "facts": "In the 2003 experiments, hiding feelings got in the way of communication and closeness.[1] A 2026 study found that observers generally thought better of people who held back anger than those who expressed it.[2] Earning approval and feeling understood are different outcomes.",
+    "facts": "In the 2003 experiments, hiding feelings got in the way of communication and closeness.[1] In a study published in 2026, readers judged people in stories who held back anger as warmer and more capable than those who expressed it.[2] Earning approval and feeling understood are different outcomes.",
     "links": [
       {
         "kind": "study",
         "title": "The social consequences of expressive suppression",
         "url": "https://pubmed.ncbi.nlm.nih.gov/12899316/",
         "from": "Emily A Butler",
-        "date": "2003"
+        "date": "2003-03"
       },
       {
         "kind": "study",
         "title": "Suppressing versus expressing anger influences person perceptions of warmth and competence",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41248022/",
         "from": "Dorainne J Green",
-        "date": "2026"
+        "date": "2026-06"
       },
       {
         "kind": "study",

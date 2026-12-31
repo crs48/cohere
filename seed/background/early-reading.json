@@ -1,10 +1,10 @@
 {
   "early-reading-1": {
     "about": "Starting formal lessons later can still leave years for stories, rhymes, letter games and extra help when a child needs it.",
-    "origin": "In Finland, children enter primary education at seven after a year of preschool at six.[1] School entry and the first time a child reads are different milestones.",
+    "origin": "In Finland, children start primary school in the year they turn seven, after a year of preschool at six.[1] School entry and the first time a child reads are different milestones.",
     "agree": "A later start would protect time for talk, play and movement. A child who asks about letters can still get answers.",
     "disagree": "Some children need a lot of time and direct help with print. A fixed wait could leave them dependent on what happens at home.",
-    "facts": "A 2013 study compared children starting instruction at five and seven.[2] The early advantage disappeared by age eleven in one sample.[2] The children came from different schools, so the starting age alone cannot explain the result.",
+    "facts": "A 2013 study compared 287 children who began lessons at five or seven.[2] The earlier starters’ advantage in reading had disappeared by age eleven.[2] In a second group the later starters read just as fluently and generally understood more of what they read.[2] The researchers didn’t assign starting ages, so other differences could help explain the results.[2]",
     "links": [
       {
         "kind": "read",
@@ -109,7 +109,7 @@
     "origin": "US educators developed ways to check a whole class and then follow the progress of children who may need more practice.[1][2]",
     "agree": "Finding a difficulty early gives a child more time to get help before reading starts to feel like a daily failure.",
     "disagree": "Children arrive with different chances to play with print. A quick score could turn a difference in experience into a label.",
-    "facts": "US guidance recommends screening at the beginning and middle of the year, starting in kindergarten.[1] It also calls for monitoring progress.[1] The first result is a reason to look more closely.",
+    "facts": "US guidance recommends checking the whole class at the start and middle of the year, beginning in kindergarten.[1] It warns that some children with low scores would catch up without extra help.[1] Following a child’s progress gives teachers a chance to check their first impression.[1]",
     "links": [
       {
         "kind": "read",
@@ -165,7 +165,7 @@
     "origin": "Reading Rockets collected advice from children on what encourages them to read. One theme was having a real say in the choice of books.[1]",
     "agree": "A child who gets to follow an obsession may finish a whole series. That kind of appetite is hard to assign.",
     "disagree": "A shared book can start conversations across a class. Teachers can introduce a child to stories they would never have picked up.",
-    "facts": "The UK National Literacy Trust found in 2026 that just over a third of respondents aged eight to eighteen enjoyed reading in their free time.[3] Its survey measured enjoyment, so it cannot tell us how much choice a class should have.",
+    "facts": "In the National Literacy Trust’s 2026 UK survey, 36.1% of those aged 8 to 18 said they enjoyed reading in their free time.[3] In November the UK government announced plans for schools to set aside time for reading for pleasure.[4] Neither tells us how often children should choose the book.",
     "links": [
       {
         "kind": "read",
@@ -184,7 +184,14 @@
         "title": "Our latest research shows modest rise in children’s reading engagement, but levels remain low",
         "url": "https://literacytrust.org.uk/news/our-latest-research-shows-modest-rise-in-childrens-reading-engagement-but-levels-remain-low/",
         "from": "National Literacy Trust",
-        "date": "2026"
+        "date": "2026-06-10"
+      },
+      {
+        "kind": "news",
+        "title": "Curriculum overhaul to put reading at its heart",
+        "url": "https://www.gov.uk/government/news/curriculum-overhaul-to-put-reading-at-its-heart",
+        "from": "Department for Education",
+        "date": "2026-11-28"
       }
     ]
   },
@@ -228,7 +235,7 @@
         "title": "Children and young people’s audio listening in 2026",
         "url": "https://literacytrust.org.uk/research-services/research-reports/children-and-young-peoples-audio-listening-in-2026/",
         "from": "National Literacy Trust",
-        "date": "2026"
+        "date": "2026-07-27"
       },
       {
         "kind": "read",
@@ -273,9 +280,9 @@
       {
         "kind": "read",
         "title": "Literacy Promotion: An Essential Component of Primary Care Pediatric Practice: Policy Statement",
-        "url": "https://publications.aap.org/pediatrics/article/doi/10.1542/peds.2024-069090/199467/Literacy-Promotion-An-Essential-Component-of",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39342414/",
         "from": "American Academy of Pediatrics",
-        "date": "2024"
+        "date": "2024-12-01"
       }
     ]
   },
@@ -284,14 +291,14 @@
     "origin": "The National Literacy Trust tracks enjoyment in the UK, while US reading guides describe checking skills and following progress over time.[1][2]",
     "agree": "Someone who loves stories has a reason to keep practicing. A child who hates books may avoid every chance to get more comfortable.",
     "disagree": "Slow reading could be the reason a child starts hating books. Understanding the effort involved might be the best way to protect enjoyment.",
-    "facts": "The UK trust recorded a rise in reported enjoyment among children aged eight to eighteen between 2025 and 2026, though most did not report enjoying reading in their free time.[1] A survey like this cannot identify an individual reading difficulty.",
+    "facts": "The share of UK respondents aged 8 to 18 who said they enjoyed reading in their free time rose from 32.7% in 2025 to 36.1% in 2026.[1] That leaves most outside the group who said they enjoyed it. The survey can’t say why a particular child avoids reading.",
     "links": [
       {
         "kind": "news",
         "title": "Our latest research shows modest rise in children’s reading engagement, but levels remain low",
         "url": "https://literacytrust.org.uk/news/our-latest-research-shows-modest-rise-in-childrens-reading-engagement-but-levels-remain-low/",
         "from": "National Literacy Trust",
-        "date": "2026"
+        "date": "2026-06-10"
       },
       {
         "kind": "read",
