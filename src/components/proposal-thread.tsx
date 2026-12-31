@@ -14,6 +14,7 @@ import { nameOf } from "@/lib/people"
 import { act, getProposals, proposalPath, usePostKey, type Writer } from "@/lib/proposals"
 import { Link } from "@/lib/router"
 import { cn } from "@/lib/utils"
+import { store } from "@/sync/client"
 import type { Proposal, ProposalPost } from "../../shared/proposals.ts"
 
 interface ThreadProps {
@@ -106,6 +107,7 @@ function Entry({ post, writer, onReport, onPosted, children }: EntryProps) {
   const connected = !!(state && state !== "failed" && state.connected && me)
   const canConnect = !!(state && state !== "failed" && state.enabled)
   const proposal = "body" in post
+  const topic = proposal && post.topicId ? store.topics.get(post.topicId) : null
   if (post.reported) return <p className="post-note">You have reported this reply.</p>
   return (
     <article className="post" aria-label={`${proposal ? "Proposal" : "Reply"} by ${nameOf(by)}`}>
@@ -125,6 +127,11 @@ function Entry({ post, writer, onReport, onPosted, children }: EntryProps) {
           </h2>
         ) : (
           <PostBody post={post} />
+        )}
+        {topic && (
+          <Link to={`/t/${topic.id}`} className="text-sm text-muted-foreground underline underline-offset-2">
+            {topic.name}
+          </Link>
         )}
         <div className="post-foot gap-y-4 py-1.5 lg:py-0.5">
           <Like post={post} writer={writer} connected={connected} />

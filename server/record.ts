@@ -1,5 +1,5 @@
 import { checkBody, onlyVisible, tidyBody } from "../shared/ask.ts"
-import { PROPOSAL_HANDLE, PROPOSAL_TAG } from "../shared/proposals.ts"
+import { PROPOSAL_HANDLE, PROPOSAL_TAG, proposalTopic } from "../shared/proposals.ts"
 import type { Words } from "../shared/talk.ts"
 
 /** What Bluesky calls a post. */
@@ -40,7 +40,11 @@ interface Facet {
  * An ordinary mention, or somebody typing the handle without actually tagging the account, is not a submission.
  * Both marks have to be where Bluesky says they are. The first two words are ASCII, so their offsets are bytes.
  */
-export function proposalIn({ text, facets, reply }: PostRecord): { body: string; did: string } | null {
+export function proposalIn({
+  text,
+  facets,
+  reply,
+}: PostRecord): { body: string; did: string; topicId?: string } | null {
   if (reply || typeof text !== "string" || text.length > 3_000 || !Array.isArray(facets)) return null
   const handle = `@${PROPOSAL_HANDLE}`
   const tag = `#${PROPOSAL_TAG}`
@@ -60,8 +64,26 @@ export function proposalIn({ text, facets, reply }: PostRecord): { body: string;
   const marked = feature(from, to)
   if (mention?.$type !== "app.bsky.richtext.facet#mention" || typeof mention.did !== "string") return null
   if (marked?.$type !== "app.bsky.richtext.facet#tag" || typeof marked.tag !== "string") return null
-  const body = tidyBody(text.slice(to))
-  return marked.tag.toLowerCase() === PROPOSAL_TAG && !checkBody(body) ? { body, did: mention.did } : null
+  if (marked.tag.toLowerCase() !== PROPOSAL_TAG) return null
+
+  // A topic link on its own last line is context, separate from the words people would vote on.
+  const line = text.lastIndexOf("\n\n")
+  const last = text.slice(line + 2)
+  const link = line > to && last ? feature(Buffer.byteLength(text.slice(0, line + 2)), Buffer.byteLength(text)) : null
+  const uri = link?.$type === "app.bsky.richtext.facet#link" && typeof link.uri === "string" ? link.uri : ""
+  const topicId = uri.split("/").at(-1)
+  // A Bluesky client may shorten what it displays while keeping the complete address on the link.
+  const display = uri.slice("https://".length)
+  const short = last.startsWith(`${PROPOSAL_HANDLE}/t/`) && last.endsWith("…") && display.startsWith(last.slice(0, -1))
+  const topic =
+    topicId &&
+    /^[\w-]{1,40}$/.test(topicId) &&
+    uri === proposalTopic(topicId) &&
+    (last === uri || last === display || short)
+      ? topicId
+      : null
+  const body = tidyBody(text.slice(to, topic ? line : undefined))
+  return checkBody(body) ? null : { body, did: mention.did, ...(topic && { topicId: topic }) }
 }
 
 /** Longer than any that leads to something to read. */

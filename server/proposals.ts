@@ -103,6 +103,7 @@ export async function readProposals(
     proposals.push({
       ...present(top),
       body: post.proposal.body,
+      ...(post.proposal.topicId && { topicId: post.proposal.topicId }),
       replies,
       more: Math.max(post.replies, answers[0]?.total ?? 0) - replies.length,
       ...(top.question && { question: top.question }),
