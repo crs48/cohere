@@ -1,15 +1,18 @@
 import { ChevronDown, RotateCw } from "lucide-react"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react"
+import { PostedProposal } from "@/components/posted-proposal"
 import { ProposalThread } from "@/components/proposal-thread"
 import { Button } from "@/components/ui/button"
+import { notify } from "@/lib/notice"
 import { nameOf } from "@/lib/people"
-import { getProposals, useWriter, type Writer } from "@/lib/proposals"
+import { receivedProposal, recentProposal } from "@/lib/posted-proposal"
+import { getProposals, readProposalsOnce, useWriter, type Writer } from "@/lib/proposals"
 import { asking } from "@/lib/signin"
 import { cn } from "@/lib/utils"
 import { useConnection } from "@/sync/client"
 import type { ProposalPage, ProposalQuery } from "../../shared/proposals.ts"
 
-function useFeed({ sort, uri, question }: ProposalQuery) {
+function useFeed({ sort, uri, question }: ProposalQuery, read = getProposals) {
   const { online } = useConnection()
   const [page, setPage] = useState<ProposalPage | null>(null)
   const [status, setStatus] = useState<"loading" | "failed" | "ready">("loading")
@@ -20,7 +23,7 @@ function useFeed({ sort, uri, question }: ProposalQuery) {
       const mine = ++request.current
       setStatus("loading")
       try {
-        const next = await getProposals({ sort, uri, question, before })
+        const next = await read({ sort, uri, question, before })
         if (request.current !== mine) return
         setPage((old) => {
           if (!before || !old) return next
@@ -37,7 +40,7 @@ function useFeed({ sort, uri, question }: ProposalQuery) {
         if (request.current === mine) setStatus("failed")
       }
     },
-    [sort, uri, question],
+    [sort, uri, question, read],
   )
 
   useEffect(() => {
@@ -52,12 +55,32 @@ function useFeed({ sort, uri, question }: ProposalQuery) {
 
 type Feed = ReturnType<typeof useFeed>
 
-export function ProposalList({ query, writer }: { query: ProposalQuery; writer: Writer }) {
-  const feed = useFeed(query)
+export function ProposalList({
+  query,
+  writer,
+  children,
+}: {
+  query: ProposalQuery
+  writer: Writer
+  children?: ReactNode
+}) {
+  const [receipt] = useState(() => recentProposal(query.uri, writer.me?.did))
+  const [waiting, setWaiting] = useState(!!receipt)
+  const feed = useFeed(query, receipt ? readProposalsOnce : getProposals)
   const { page, load, status } = feed
+  const arrived = !!page?.proposals.length
+  useEffect(() => {
+    if (!receipt || !waiting || !arrived) return
+    receivedProposal(receipt)
+    setWaiting(false)
+    notify("Posted on Bluesky.")
+  }, [receipt, waiting, arrived])
+  if (receipt && waiting && !arrived) {
+    return <PostedProposal uri={receipt.uri} body={receipt.body} busy={status === "loading"} load={load} />
+  }
   const empty = page?.proposals.length === 0 && !page.next && !page.incomplete
   const message = query.uri
-    ? "This post isn’t here. If you just proposed it, check again in a moment."
+    ? "This proposal isn’t available."
     : query.sort === "yours"
       ? "Your public proposals will appear here."
       : query.sort === "integrated"
@@ -65,6 +88,7 @@ export function ProposalList({ query, writer }: { query: ProposalQuery; writer: 
         : "No proposals yet. What statement would you like to see on Cohere?"
   return (
     <>
+      {children}
       {empty && !page.forMembers && <p className="pt-8 text-sm text-pretty text-muted-foreground">{message}</p>}
       <Threads feed={feed} writer={writer} expanded={!!query.uri} source={false} />
       {status === "ready" && !page?.next && !page?.incomplete && (

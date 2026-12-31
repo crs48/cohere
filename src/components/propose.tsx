@@ -7,7 +7,8 @@ import { ProposalSteps } from "@/components/proposal-steps"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ConnectButton } from "@/components/writer"
 import { markSent } from "@/lib/asking"
-import { notify } from "@/lib/notice"
+import { notify, say } from "@/lib/notice"
+import { postedProposal } from "@/lib/posted-proposal"
 import { act, proposalPath, usePostKey, useWriter } from "@/lib/proposals"
 import { navigate } from "@/lib/router"
 import { tidyBody } from "../../shared/ask.ts"
@@ -51,10 +52,12 @@ export function Propose({
     setBusy(false)
     if ("error" in result) return setFailed(writer.problem(result))
     markSent(body)
+    if (result.uri) postedProposal(result.uri, body)
     const to = result.uri ? proposalPath(result.uri) : "/proposals?sort=yours"
     if (place !== location.href) return notify("Posted on Bluesky.", { label: "See it", run: () => navigate(to) })
     navigate(to, { replace: true })
-    notify("Posted on Bluesky. It may take a moment to appear here.")
+    if (result.uri) say("Posted on Bluesky.")
+    else notify("Posted on Bluesky.")
   }
 
   return (
