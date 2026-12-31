@@ -1024,7 +1024,7 @@ const beyondEdge = (page: Page): Promise<string[]> =>
   page.evaluate(() => {
     const { scrollWidth, clientWidth } = document.documentElement
     const parts = document.querySelectorAll(
-      "header :is(a, button), main :is(a, button, h1, h2, h3, p, span, img, svg), nav :is(a, span), footer a",
+      "header :is(a, button), main :is(a, button, h1, h2, h3, p, span, img, svg, summary), nav :is(a, span)",
     )
     const out = [...parts].filter((part) => {
       // The way to a topic can be pushed aside with a finger.
@@ -1103,8 +1103,15 @@ for (const [what, width, size] of [
     await open("/t/women-men?show=answered", /With you:.+you follow.+followers/)
     await expect.poll(() => broken(page)).toEqual([])
     await open("/you", me.name)
-    const footer = page.getByRole("contentinfo")
-    await expect(footer.getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms")
+    const about = main(page).getByText("About Cohere", { exact: true })
+    const links = main(page).getByRole("navigation", { name: "About Cohere" })
+    await expect(links).toBeHidden()
+    await press(about)
+    await expect(links.getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms")
+    await expect.poll(() => beyondEdge(page)).toEqual([])
+    await links.getByRole("link", { name: "Source code" }).click({ trial: true })
+    await press(about)
+    await expect(links).toBeHidden()
     await open("/terms", "Who owns what I write?")
     await open("/privacy", "What others can see")
     await expect(main(page).getByRole("link", { name: "write to us" })).toHaveAttribute("href", /^mailto:.+@/)
