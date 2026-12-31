@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { createInterface } from "node:readline"
 import { type BrowserContext, test as base, expect, type Locator, type Page } from "@playwright/test"
 import postgres from "postgres"
+import { tidyBody } from "../shared/ask.ts"
 import type { Background } from "../shared/background.ts"
 import {
   type Care,
@@ -451,7 +452,8 @@ export async function saveSubmissions(
 }
 
 /** A private submission already waiting for review before proposals moved to Bluesky. */
-export async function pending(author: Page | SignedIn, body: string, topicId: string): Promise<string> {
+export async function pending(author: Page | SignedIn, text: string, topicId: string): Promise<string> {
+  const body = tidyBody(text)
   const id =
     "context" in author
       ? (await saveSubmissions(author, [body], topicId, "review"))[0]!
