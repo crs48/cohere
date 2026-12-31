@@ -1024,7 +1024,7 @@ const beyondEdge = (page: Page): Promise<string[]> =>
   page.evaluate(() => {
     const { scrollWidth, clientWidth } = document.documentElement
     const parts = document.querySelectorAll(
-      "header :is(a, button), main :is(a, button, h1, h2, h3, p, span, img, svg), nav :is(a, span)",
+      "header :is(a, button), main :is(a, button, h1, h2, h3, p, span, img, svg), nav :is(a, span), footer a",
     )
     const out = [...parts].filter((part) => {
       // The way to a topic can be pushed aside with a finger.
@@ -1103,7 +1103,8 @@ for (const [what, width, size] of [
     await open("/t/women-men?show=answered", /With you:.+you follow.+followers/)
     await expect.poll(() => broken(page)).toEqual([])
     await open("/you", me.name)
-    await expect(main(page).getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms")
+    const footer = page.getByRole("contentinfo")
+    await expect(footer.getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms")
     await open("/terms", "Who owns what I write?")
     await open("/privacy", "What others can see")
     await expect(main(page).getByRole("link", { name: "write to us" })).toHaveAttribute("href", /^mailto:.+@/)
