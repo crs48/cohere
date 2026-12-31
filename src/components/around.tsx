@@ -1,12 +1,15 @@
 import { type RefObject, useLayoutEffect, useRef } from "react"
+import { Avatar } from "@/components/avatar"
 import { Glyph } from "@/components/glyph"
 import { useCompanion } from "@/lib/companion"
 import { isWide } from "@/lib/cursor"
 import { play } from "@/lib/motion"
 import { formatCount } from "@/lib/numbers"
-import { store, useCircle, useCircleSize, useView } from "@/sync/client"
-import type { Choice } from "../../shared/protocol.ts"
-import type { Tally } from "../sync/circle.ts"
+import { pageOf } from "@/lib/people"
+import { Link } from "@/lib/router"
+import { answersOf, type Tally } from "@/sync/circle"
+import { store, useCircle, useCircleAnswers, useCircleSize, useConnection, useView } from "@/sync/client"
+import type { Choice, Person } from "../../shared/protocol.ts"
 
 /** Those of them who said the same as you. Whoever has passed has taken no side, so then it is how many agree. */
 const sameAs = (choice: Choice, { agree, disagree }: Tally): number => (choice === -1 ? disagree : agree)
@@ -18,11 +21,7 @@ export function useHasAround(id: string): boolean {
   return companion ? companion.said.has(id) : following !== null || followers !== null
 }
 
-/**
- * Below a result: how many of the people around you said the same as you. It says how many and never who,
- * because a question is no place to find out whom to be angry with. On somebody's own page it says what that
- * person thinks, once you have said what you think.
- */
+/** The list has room for counts. Open the question to see who took each side. */
 export function WithYou({ id }: { id: string }) {
   const { choice } = useView(id)
   const { following, followers } = useCircle(id)
@@ -96,10 +95,9 @@ function makeRoom(line: HTMLElement): void {
 /** On a question's own page: its result once more, among the people you follow and among your followers. */
 export function AroundYou({ id }: { id: string }) {
   const { choice } = useView(id)
-  const { following, followers } = useCircle(id)
-  const { ready, following: here, followers: there } = useCircleSize()
+  const { signedOut } = useConnection()
   const block = useRef<HTMLElement>(null)
-  const isThere = choice !== null && store.who !== null
+  const isThere = choice !== null && store.who !== null && !signedOut
   // Whoever comes to a question they have answered finds all of it there.
   const last = useRef(isThere)
   useLayoutEffect(() => {
@@ -112,8 +110,34 @@ export function AroundYou({ id }: { id: string }) {
 
   return (
     <section ref={block} data-rise data-result aria-label="People around you" className="mt-9 flex flex-col gap-5">
-      {here > 0 || following ? <Sum title="People you follow" tally={following} choice={choice} /> : null}
-      {there > 0 || followers ? <Sum title="Your followers" tally={followers} choice={choice} /> : null}
+      <Groups id={id} choice={choice} />
+    </section>
+  )
+}
+
+function Groups({ id, choice }: { id: string; choice: Choice }) {
+  const { following, followers } = useCircle(id)
+  const { ready, following: here, followers: there } = useCircleSize()
+  const page = useCircleAnswers(id)
+  const answers = following || followers ? page : null
+  return (
+    <>
+      {(here > 0 || following) && (
+        <Sum title="People you follow" choice={choice} group={answersOf("following", following, answers)} />
+      )}
+      {(there > 0 || followers) && (
+        <Sum title="Your followers" choice={choice} group={answersOf("follower", followers, answers)} />
+      )}
+      {answers && answers.next !== null && (
+        <button
+          type="button"
+          className="-my-2 min-h-11 self-start rounded-md text-2sm text-muted-foreground hover:text-foreground focus-visible:ring-2 lg:min-h-8"
+          disabled={answers.adding}
+          onClick={answers.more}
+        >
+          {answers.adding ? "Loading…" : "Show more people"}
+        </button>
+      )}
       {here + there === 0 && !following && !followers && (
         <p className="text-sm text-pretty text-muted-foreground lg:text-2sm">
           {ready
@@ -121,11 +145,16 @@ export function AroundYou({ id }: { id: string }) {
             : "Looking up who you follow on Bluesky…"}
         </p>
       )}
-    </section>
+    </>
   )
 }
 
-function Sum({ title, tally, choice }: { title: string; tally: Tally | null; choice: Choice }) {
+const SIDES = ["agree", "disagree"] as const
+
+type Group = ReturnType<typeof answersOf>
+
+function Sum({ title, choice, group }: { title: string; choice: Choice; group: Group }) {
+  const { tally } = group
   const bar = useRef<HTMLSpanElement>(null)
   useLayoutEffect(() => {
     if (bar.current)
@@ -146,18 +175,46 @@ function Sum({ title, tally, choice }: { title: string; tally: Tally | null; cho
       {tally ? (
         <>
           <span ref={bar} className="sum" aria-hidden>
-            {(["agree", "disagree"] as const).map((side) =>
+            {SIDES.map((side) =>
               tally[side] > 0 ? <span key={side} data-side={side} style={{ flexGrow: tally[side] }} /> : null,
             )}
           </span>
-          <p className="flex gap-4 text-2sm text-muted-foreground tabular-nums lg:text-xs">
-            <span>{`${formatCount(tally.agree)} agree`}</span>
-            <span>{`${formatCount(tally.disagree)} disagree`}</span>
+          <p className="flex flex-wrap items-center gap-x-6 gap-y-2 text-2sm text-muted-foreground tabular-nums lg:text-xs">
+            {SIDES.map((side) => (
+              <span key={side} data-side={side} className="flex min-h-8 items-center gap-2 lg:min-h-7">
+                <span className="whitespace-nowrap">{`${formatCount(tally[side])} ${side}`}</span>
+                <Stack people={group[side]} />
+              </span>
+            ))}
           </p>
         </>
       ) : (
         <p className="mt-1 text-2sm text-muted-foreground">None of them has answered this yet.</p>
       )}
     </div>
+  )
+}
+
+function Stack({ people }: { people: Person[] }) {
+  if (!people.length) return null
+  return (
+    <span className="isolate flex flex-wrap gap-y-1 pl-1.5">
+      {people.map((person) => {
+        const name = person.name?.trim()
+        const label = name ? `${name} @${person.handle}` : `@${person.handle}`
+        return (
+          <Link
+            key={person.did}
+            to={pageOf(person.did)}
+            aria-label={label}
+            data-tip={label}
+            data-tip-above
+            className="z-0 -ml-1.5 flex rounded-full bg-background ring-2 ring-background outline-none not-last:*:pr-1 hover:z-10 focus-visible:z-10 focus-visible:ring-ring"
+          >
+            <Avatar person={person} className="size-8 text-[0.6875rem] lg:size-7 lg:text-[0.625rem]" />
+          </Link>
+        )
+      })}
+    </span>
   )
 }
