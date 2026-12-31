@@ -24,7 +24,7 @@ export function Questions({ topicId }: { topicId: string | null }) {
   const search = useSearch(key, query.get("q") ?? "")
   const { term } = search
 
-  const sort = SORTS.find((each) => each === query.get("sort")) ?? "popular"
+  const sort = SORTS.find((each) => each === query.get("sort")) ?? SORTS[0]
   const chosen = SHOWS.find((each) => each === query.get("show"))
   // Somebody who searches is looking for a question, whether or not they have answered it.
   const show = chosen ?? (term ? "all" : "unanswered")
@@ -32,7 +32,7 @@ export function Questions({ topicId }: { topicId: string | null }) {
   const address = (change: Record<string, string>, base = path) => {
     const next = new URLSearchParams({ from: from ?? "", sort, show: chosen ?? "", q: search.text.trim(), ...change })
     // What you get anyway goes without saying.
-    if (next.get("sort") === "popular") next.delete("sort")
+    if (next.get("sort") === SORTS[0]) next.delete("sort")
     if (next.get("show") === "unanswered" && !search.open) next.delete("show")
     for (const [name, value] of [...next]) if (!value) next.delete(name)
     const added = next.toString()

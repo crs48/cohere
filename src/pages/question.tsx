@@ -241,7 +241,7 @@ function useMore(id: string, topicId: string | undefined): string[] {
   // biome-ignore lint/correctness/useExhaustiveDependencies: again only when there are other questions
   return useMemo(() => {
     if (topicId === undefined) return NONE
-    const wanted = { sort: "popular", show: "unanswered", search: "", seed: 0 } as const
+    const wanted = { sort: "top", show: "unanswered", search: "", seed: 0 } as const
     const near = arrange(store, { ...wanted, topicId }).ids
     const others = near.length > 5 ? [] : arrange(store, { ...wanted, topicId: null }).ids
     return [...new Set([...near, ...others])].filter((other) => other !== id).slice(0, 5)
