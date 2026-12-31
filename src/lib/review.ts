@@ -4,6 +4,7 @@ import {
   MIN_REVIEW_KEY,
   type PostSettled,
   type PostVerdict,
+  type PriorityChange,
   type Queue,
   REVIEW_HEADER,
   type Settled,
@@ -137,10 +138,17 @@ export async function integrate(decision: Integration): Promise<Integrated> {
   return result
 }
 
+export async function setPriority(id: string, change: PriorityChange): Promise<boolean> {
+  const result = await request<{ saved: boolean }>(reviewKey, `/${id}/priority`, change)
+  // Get the current priority even when someone else was first.
+  await engine.flush()
+  return result.saved
+}
+
 async function request<T>(
   key: string | null,
   path = "",
-  verdict?: Verdict | PostVerdict | DeclineProposal | Integration,
+  verdict?: Verdict | PostVerdict | DeclineProposal | Integration | PriorityChange,
 ): Promise<T> {
   const headers = {
     ...(key && { [REVIEW_HEADER]: encodeURIComponent(key) }),

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { useMakingRoom } from "@/lib/making-room"
 import { plural } from "@/lib/numbers"
 import { forgetKey, mayReview, queue, refresh, reviewAccess, trouble } from "@/lib/review"
+import { Link } from "@/lib/router"
 import { useSignal } from "@/lib/signal"
 import { useTitle } from "@/lib/title"
 import { cn } from "@/lib/utils"
@@ -178,6 +179,13 @@ function Queue({ withKey }: { withKey: boolean }) {
         <h1 tabIndex={-1} className={cn(PAGE_TITLE, "mb-1 outline-none lg:sr-only")}>
           To review
         </h1>
+        <p className="text-sm text-pretty text-muted-foreground">
+          Edit feed priority on any{" "}
+          <Link to="/?show=all" className="underline">
+            published question
+          </Link>
+          .
+        </p>
         {problem && (
           <p role="alert" className="mb-1 text-sm text-destructive">
             {problem}{" "}
