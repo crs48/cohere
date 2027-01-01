@@ -1186,6 +1186,43 @@ test.describe("with a keyboard", () => {
     await expect(rows(page).nth(5).getByRole("heading").getByRole("link")).toBeFocused()
   })
 
+  test("Left agrees and Right disagrees, even when the selected question already has an answer", async ({ page }) => {
+    await page.goto("/t/university")
+    const first = rows(page).first()
+    await expect(first).toHaveAttribute("data-current")
+    await page.keyboard.press("Shift+ArrowRight")
+    await expect(first).not.toHaveAttribute("data-answered")
+    // Holding the arrow down must not answer the next question as well.
+    await page.keyboard.down("ArrowLeft")
+    await page.keyboard.down("ArrowLeft")
+    await page.keyboard.up("ArrowLeft")
+    await expect(button(first, "Agree")).toHaveAttribute("aria-pressed", "true")
+    await expect(rows(page).nth(1)).toHaveAttribute("data-current")
+
+    await page.keyboard.press("ArrowUp")
+    await expect(first).toHaveAttribute("data-current")
+    await page.keyboard.press("ArrowRight")
+    await expect(button(first, "Disagree")).toHaveAttribute("aria-pressed", "true")
+    await expect(first).toHaveAttribute("data-current")
+    await page.keyboard.press("ArrowLeft")
+    await expect(button(first, "Agree")).toHaveAttribute("aria-pressed", "true")
+    await expect(page.locator(".answers[data-answered]")).toHaveCount(1)
+  })
+
+  test("the arrows can change a saved answer on the question’s own page", async ({ page }) => {
+    await page.goto("/q/aging-1")
+    const here = page.getByRole("article")
+    await expect(here).toBeVisible()
+    await page.keyboard.press("ArrowRight")
+    await expect(button(here, "Disagree")).toHaveAttribute("aria-pressed", "true")
+    await expect.poll(() => saved(page)).toEqual([["aging-1", -1, expect.any(Number), 0, false]])
+    await page.reload()
+    await expect(button(here, "Disagree")).toHaveAttribute("aria-pressed", "true")
+    await page.keyboard.press("ArrowLeft")
+    await expect(button(here, "Agree")).toHaveAttribute("aria-pressed", "true")
+    await expect.poll(() => saved(page)).toEqual([["aging-1", 1, expect.any(Number), 0, false]])
+  })
+
   test("Enter goes to the first hit, even if that is not there yet", async ({ page }) => {
     await page.goto("/t/faith")
     await rows(page).first().waitFor()
@@ -1352,6 +1389,8 @@ test.describe("with a keyboard", () => {
     const field = page.getByRole("combobox", { name: "Search questions, topics and people" })
     const current = page.getByRole("option", { selected: true })
     await expect(field).toBeFocused()
+    await page.keyboard.press("ArrowRight")
+    await expect(rows(page).first()).not.toHaveAttribute("data-answered")
     // What there is to do with the question you are on comes first, and before that something that does no harm.
     await expect(current).toContainText("Open this question")
     for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowDown")
@@ -1421,6 +1460,8 @@ test.describe("with a keyboard", () => {
     await page.keyboard.press("?")
     const list = page.getByRole("dialog", { name: "Keyboard shortcuts" })
     await expect(list).toBeVisible()
+    await expect(list.getByText("Agree", { exact: true }).locator("..")).toContainText("←")
+    await expect(list.getByText("Disagree", { exact: true }).locator("..")).toContainText("→")
     await page.keyboard.press("j")
     await expect(rows(page).nth(1)).toHaveAttribute("data-current")
     await page.keyboard.press("a")

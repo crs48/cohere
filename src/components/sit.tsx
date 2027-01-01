@@ -8,7 +8,7 @@ import { answerAnywhere } from "@/lib/answering"
 import { used } from "@/lib/cursor"
 import { gong } from "@/lib/gong"
 import { useIdle } from "@/lib/idle"
-import { CHOICES } from "@/lib/keys"
+import { choiceFor } from "@/lib/keys"
 import { type Feel, isCalm, play } from "@/lib/motion"
 import { plural } from "@/lib/numbers"
 import { titleOf } from "@/lib/parts"
@@ -116,9 +116,10 @@ function Quiet({ now }: { now: Sitting | null }) {
     answerAnywhere(id, choice, marks)
   }
   const press = (event: KeyboardEvent) => {
-    const choice = CHOICES[event.key.toLowerCase()]
-    if (stage !== "after" || choice === undefined || event.repeat) return
+    if (stage !== "after" || event.defaultPrevented || event.repeat) return
     if (event.metaKey || event.ctrlKey || event.altKey) return
+    const choice = choiceFor(event.key.toLowerCase(), event.shiftKey)
+    if (choice === undefined) return
     event.preventDefault()
     used("keys")
     say(choice, event.shiftKey ? (choice === 0 ? { revisit: true } : { care: 1 }) : {})
