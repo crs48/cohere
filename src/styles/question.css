@@ -704,12 +704,14 @@
   .answers:not([data-answered]) .answer {
     outline: 1px solid;
   }
+  article .answers .answer[aria-pressed="true"] {
+    outline: 3px solid ButtonText;
+    outline-offset: -2px;
+    text-decoration: underline;
+  }
   .answers:not([data-answered]) .answer:focus-visible {
     outline: 3px solid Highlight;
-  }
-  article .answers .answer[aria-pressed="true"] {
-    outline: 3px solid Highlight;
-    text-decoration: underline;
+    outline-offset: 2px;
   }
   .part,
   .dot,
