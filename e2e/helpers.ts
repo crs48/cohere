@@ -172,9 +172,15 @@ export async function idsOf(rows: Locator): Promise<string[]> {
   return links.evaluateAll((all) => all.map((link) => link.getAttribute("href")!.split("/").pop()!))
 }
 export type Answer = "Agree" | "Pass" | "Disagree"
-/** Its name is the answer, then also how many have given it, and on the question's own page how many people that is. */
+/** In a list the button also says what share of people chose it. */
 export const button = (within: Locator, name: Answer): Locator =>
-  within.getByRole("button", { name: new RegExp(`(^|% )${name}( [\\d.,K]+ answers?)?$`) })
+  within.getByRole("button", { name: new RegExp(`(^|% )${name}$`) })
+
+/** On a question's own page the totals have their own place below your answer. */
+export function results(article: Locator, name?: Answer): Locator {
+  const items = article.getByRole("list", { name: "All answers" }).getByRole("listitem")
+  return name ? items.filter({ hasText: new RegExp(`\\b${name}\\b`) }) : items
+}
 
 /** With a finger where there is one, with the mouse everywhere else. */
 export async function press(target: Locator): Promise<void> {

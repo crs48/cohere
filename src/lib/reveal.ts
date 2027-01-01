@@ -110,7 +110,10 @@ export function perform(block: HTMLElement, look: Look): void {
   if (!last || !isWhole(block)) return
   const answered = look.view.choice !== null
   if (answered && last.view.choice === null) reveal(block, look.view)
-  else if (answered) adjust(block, last.view, look.view)
+  else if (answered) {
+    if (last.view.choice !== look.view.choice) settleOn(block, placeAmong(look.view.choice!))
+    adjustResult(block, last.view, look.view)
+  }
   // The buttons come up as well where a result was until just now, because somebody has taken their answer back.
   else if (look.open && (!last.open || last.view.choice !== null)) enter(block)
   else if (!look.open && last.open) leave(block)
@@ -189,7 +192,6 @@ export function linger(part: HTMLElement): void {
 /** The numbers count while they come into view, yours before the others. What is below them comes last. */
 const COUNTING = 0.06
 const AFTER_YOURS = 0.05
-const BELOW = 0.1
 /** This much of its colour is to be seen above a sign, in pixels. */
 const SPARE = 5
 
@@ -215,7 +217,7 @@ function reveal(block: HTMLElement, view: View): void {
   const buttons = [...block.querySelectorAll<HTMLElement>(".answer")].map((button) => {
     const [word, mark] = [button.querySelector<HTMLElement>(".word")!, button.querySelector<HTMLElement>(".mark")!]
     const share = button.querySelector<HTMLElement>(".share")!
-    const is = { word: here(boxOf(word, from)), mark: here(boxOf(mark, from)), share: here(boxOf(share, from)) }
+    const is = { word: here(boxOf(word, from)), mark: here(boxOf(mark, from)) }
     return { button, word, mark, share, is }
   })
   const size = sizeOf(buttons[0]!.word)
@@ -263,32 +265,17 @@ function reveal(block: HTMLElement, view: View): void {
     setTimeout(() => spare.remove(), lasts("glide"))
   })
 
-  // On a page of its own, a question has its numbers above its words, and how many people that is below them.
-  const inRow = block.closest(".question-row") !== null
   buttons.forEach(({ button, word, mark, share, is }, i) => {
     const start = starts[i]
     if (start) {
       const [x, y] = slide(word, fromLeft(start.word, is.word), start.size / size)
-      if (inRow) {
-        // The number follows right behind the sign, and the word uncovers it as it makes room.
-        const along = start.mark.right - is.mark.right
-        const uncovered = {
-          transform: (left: number) => `translate(${along * left}px, ${y * left}px)`,
-          clipPath: (left: number) => `inset(0px ${Math.max(0, along - x) * left}px 0px 0px)`,
-        }
-        play(share, uncovered, "glide")
-      } else {
-        // Here it is above the word, which uncovers it on its way down, below the button that rolls up.
-        const clipPath = (left: number) => {
-          const above = between(start.box.bottom, thick, down(left)) - is.share.top
-          const below = is.share.bottom - (is.word.top + y * left)
-          return `inset(${Math.max(0, above)}px 0px ${Math.max(0, below)}px)`
-        }
-        play(share, { clipPath }, "glide")
-        const count = button.querySelector(".count")
-        const up = { opacity: (left: number) => 1 - left, transform: (left: number) => `translateY(${left * 6}px)` }
-        if (count) play(count, up, "swift", { delay: BELOW })
+      // The number follows right behind the sign, and the word uncovers it as it makes room.
+      const along = start.mark.right - is.mark.right
+      const uncovered = {
+        transform: (left: number) => `translate(${along * left}px, ${y * left}px)`,
+        clipPath: (left: number) => `inset(0px ${Math.max(0, along - x) * left}px 0px 0px)`,
       }
+      play(share, uncovered, "glide")
       slide(mark, fromMiddle(start.mark, is.mark), heightOf(start.mark) / heightOf(is.mark))
       const [glyph, dot] = mark.children as unknown as [HTMLElement, HTMLElement]
       play(glyph, { opacity: (left) => left, transform: (left) => `scale(${0.4 + 0.6 * left})` }, "swift")
@@ -341,8 +328,7 @@ function invert(
 }
 
 /** Somebody else has answered, or you have changed your mind, maybe before the buttons were quite rolled up. */
-function adjust(block: HTMLElement, last: View, view: View): void {
-  if (last.choice !== view.choice) settleOn(block, placeAmong(view.choice!))
+export function adjustResult(block: HTMLElement, last: View, view: View): void {
   if (SIDES.every((side) => last[side] === view[side])) return
   const { width } = block.getBoundingClientRect()
   const thick = thicknessOf(block)

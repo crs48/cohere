@@ -15,6 +15,7 @@ import {
   pull,
   question,
   reach,
+  results,
   row,
   rows,
   saved,
@@ -241,6 +242,37 @@ test("you can change your mind", async ({ page }) => {
   await expect.poll(() => tally(id)).toEqual([0, 1, 0])
 })
 
+test("a question shows your answer and lets you change it in one tap", async ({ page }) => {
+  await page.goto("/t/state-of-the-world")
+  const first = rows(page).first()
+  const [id] = await idsOf(first)
+  const savedAs = (choice: number) =>
+    expect.poll(() => saved(page)).toEqual([[id, choice, expect.any(Number), 0, false]])
+  await press(button(first, "Agree"))
+  await savedAs(1)
+  await page.goto(`/q/${id}`)
+
+  const here = page.getByRole("article")
+  const selected = here.locator(".answer[aria-pressed=true]")
+  await expect(here.locator(".answer")).toHaveText(["Agree", "Pass", "Disagree"])
+  await expect(selected).toHaveText(["Agree"])
+  await expect(here.getByText("You agree", { exact: true })).toBeVisible()
+  await expect(here.getByRole("button", { name: "Take back my answer" })).toBeInViewport()
+
+  await press(button(here, "Pass"))
+  await expect(selected).toHaveText(["Pass"])
+  await expect(here.getByText("You passed", { exact: true })).toBeVisible()
+  // The mouse is still over Pass. The selection has to stand out even then.
+  const fill = (it: Locator) => it.evaluate((button) => getComputedStyle(button).backgroundColor)
+  expect(await fill(selected)).not.toBe(await fill(button(here, "Agree")))
+  await savedAs(0)
+  await page.reload()
+  await expect(selected).toHaveText(["Pass"])
+  await press(button(here, "Disagree"))
+  await expect(selected).toHaveText(["Disagree"])
+  await expect(here.getByText("You disagree", { exact: true })).toBeVisible()
+})
+
 test("your answers are still there after a reload, and the list moves on without them", async ({ page }) => {
   await page.goto("/t/climate-action")
   const text = (await rows(page).first().getByRole("heading").textContent())!
@@ -261,14 +293,10 @@ test("other people's answers arrive while you watch", async ({ page }) => {
   await page.goto("/q/energy-1")
   const here = page.getByRole("article")
   await button(here, "Agree").click()
-  await expect(here.locator(".answer")).toHaveText([
-    "100% Agree 1 answer",
-    "0% Pass 0 answers",
-    "0% Disagree 0 answers",
-  ])
+  await expect(results(here)).toHaveText(["100% Agree 1 answer", "0% Pass 0 answers", "0% Disagree 0 answers"])
   await somebody().answer(["energy-1", -1])
-  await expect(button(here, "Agree")).toHaveText("50% Agree 1 answer")
-  await expect(button(here, "Disagree")).toHaveText("50% Disagree 1 answer")
+  await expect(results(here, "Agree")).toHaveText("50% Agree 1 answer")
+  await expect(results(here, "Disagree")).toHaveText("50% Disagree 1 answer")
   await expect(here).toContainText("2 answers")
 })
 
@@ -810,6 +838,12 @@ for (const [what, width, size] of [
       await expect(last).toBeInViewport({ ratio: 0.9 })
       // Buttons take a moment to grow along with their text.
       await expect.poll(tooWide, path).toEqual([])
+      if (path === "/q/justice-1") {
+        const here = page.getByRole("article")
+        await press(button(here, "Disagree"))
+        await expect(results(here)).toHaveCount(3)
+        await expect.poll(tooWide, path).toEqual([])
+      }
     }
     await button(rows(page).first(), "Disagree").click()
     await expect(rows(page).first()).toContainText("%")
@@ -1003,9 +1037,9 @@ test("in a page that the browser translates, everything still works and stays up
 
   await page.goto(`/q/${id}`)
   const here = page.getByRole("article")
-  await expect(button(here, "Agree")).toHaveText("50% Agree 1 answer")
+  await expect(results(here, "Agree")).toHaveText("50% Agree 1 answer")
   await somebody().answer([id, 1])
-  await expect(button(here, "Agree")).toHaveText("67% Agree 2 answers")
+  await expect(results(here, "Agree")).toHaveText("67% Agree 2 answers")
   await expect(here).toContainText("3 answers")
 })
 

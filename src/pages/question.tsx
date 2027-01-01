@@ -1,6 +1,6 @@
 import { ChevronDown, MessageCircle, Share } from "lucide-react"
 import { type ReactNode, useMemo, useRef, useState } from "react"
-import { Answers } from "@/components/answers"
+import { YourAnswer } from "@/components/answers"
 import { AroundYou } from "@/components/around"
 import { AskedBy } from "@/components/asked-by"
 import { Everything } from "@/components/background"
@@ -19,7 +19,7 @@ import { Talk } from "@/components/talk"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Waiting } from "@/components/waiting"
 import { TopicPath } from "@/components/where"
-import { takeBack, useStart } from "@/lib/answering"
+import { useStart } from "@/lib/answering"
 import { arrange } from "@/lib/arrange"
 import { formatCount, plural } from "@/lib/numbers"
 import { goTo } from "@/lib/part"
@@ -107,14 +107,13 @@ export function QuestionPage({ id }: { id: string }) {
               {question.spicy && <SpicyMark />}
               {question.body}
             </h1>
-            <Answers id={id} open exact={!waiting} />
+            <YourAnswer id={id} exact={!waiting} />
             <Caring id={id} />
             {!waiting && <AroundYou id={id} />}
             {question.by && <AskedBy person={question.by} className="mt-6" />}
             {waiting ? <Waiting id={id} /> : <Invitation shown={!answered} />}
             <div className="relative mt-3 -mb-3 flex flex-wrap items-center gap-x-5">
               {!waiting && <Undecided id={id} shown={!choice} />}
-              <TakeBack id={id} shown={answered} />
               {!waiting && !refinements.length && <Refine id={id} />}
             </div>
           </div>
@@ -202,19 +201,6 @@ const Invitation = ({ shown }: { shown: boolean }) => (
 const Undecided = ({ id, shown }: { id: string; shown: boolean }) => (
   <Line shown={shown}>
     <SitButton id={id} />
-  </Line>
-)
-
-/** Rarely needed, and so it is quiet. But whoever has second thoughts about something with their name on it has to find it. */
-const TakeBack = ({ id, shown }: { id: string; shown: boolean }) => (
-  <Line shown={shown}>
-    <button
-      type="button"
-      onClick={() => takeBack(id)}
-      className="-mx-2 inline-flex min-h-11 items-center rounded-lg px-2 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring-soft active:bg-lens lg:min-h-8 lg:rounded-md"
-    >
-      Take back my answer
-    </button>
   </Line>
 )
 
