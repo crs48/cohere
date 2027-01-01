@@ -501,6 +501,8 @@ test.describe("with a keyboard", () => {
     await expect(inView(page, "I’m ready")).toBeFocused()
     await page.keyboard.press("Enter")
     await expect(circle(page)).toBeFocused()
+    await page.keyboard.press("ArrowRight")
+    await expectTime(page, "2 minutes")
     await page.keyboard.press("Shift+D")
     await expect(view(page)).toHaveCount(0)
     await expect(button(second, "Disagree")).toHaveAttribute("aria-pressed", "true")
