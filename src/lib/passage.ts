@@ -126,7 +126,7 @@ function whatIsSeen(left: string, picked: string): Map<string, Seen> {
   return seen
 }
 
-const SHOWN = ".answers[data-open], .answers[data-answered]"
+const SHOWN = ".answers[data-open], .answers[data-answered], .results"
 const answersOf = (name: string) => `${name} answers`
 const named = (name: string) => all(`main [data-shared="${name}"]`)
 
@@ -254,8 +254,9 @@ function along(last: Passage, main: Both, hasLogo: boolean): Step[] {
     const below = { x: before.box.left - left, y: before.box.top - top }
     carried.push({ element: answers, below })
     steps.push(() => comes(answers, below))
-    // The bar is the same on both pages, and so are the buttons. Only what is written below the bar is not.
-    if (answers.hasAttribute("data-answered")) steps.push(...fadeIn([...answers.querySelectorAll(".answer")], CROSSING))
+    // The bar goes with the question. What is written below it changes on the way.
+    if (answers.hasAttribute("data-answered"))
+      steps.push(...fadeIn([...answers.querySelectorAll(".answer, li")], CROSSING))
   }
   // On a phone, one bar at the top makes way for the other.
   const bars = isWide() || hasLogo ? [] : last.pieces.filter(({ isBar }) => isBar)

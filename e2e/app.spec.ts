@@ -262,6 +262,9 @@ test("a question shows your answer and lets you change it in one tap", async ({ 
   await press(button(here, "Pass"))
   await expect(selected).toHaveText(["Pass"])
   await expect(here.getByText("You passed", { exact: true })).toBeVisible()
+  // The mouse is still over Pass. The selection has to stand out even then.
+  const fill = (it: Locator) => it.evaluate((button) => getComputedStyle(button).backgroundColor)
+  expect(await fill(selected)).not.toBe(await fill(button(here, "Agree")))
   await savedAs(0)
   await page.reload()
   await expect(selected).toHaveText(["Pass"])
@@ -835,6 +838,12 @@ for (const [what, width, size] of [
       await expect(last).toBeInViewport({ ratio: 0.9 })
       // Buttons take a moment to grow along with their text.
       await expect.poll(tooWide, path).toEqual([])
+      if (path === "/q/justice-1") {
+        const here = page.getByRole("article")
+        await press(button(here, "Disagree"))
+        await expect(results(here)).toHaveCount(3)
+        await expect.poll(tooWide, path).toEqual([])
+      }
     }
     await button(rows(page).first(), "Disagree").click()
     await expect(rows(page).first()).toContainText("%")

@@ -1,7 +1,7 @@
 import { Dialog } from "@base-ui/react/dialog"
 import { Bell, BellOff, X } from "lucide-react"
 import { type KeyboardEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react"
-import { Glyph } from "@/components/glyph"
+import { AnswerButtons } from "@/components/answers"
 import { Circle, Pebble } from "@/components/sit-circle"
 import { Button } from "@/components/ui/button"
 import { answerAnywhere } from "@/lib/answering"
@@ -13,7 +13,6 @@ import { type Feel, isCalm, play } from "@/lib/motion"
 import { plural } from "@/lib/numbers"
 import { titleOf } from "@/lib/parts"
 import { homeOf } from "@/lib/pull-out"
-import { choiceOf, SIDES } from "@/lib/reveal"
 import { cover } from "@/lib/router"
 import { sound } from "@/lib/settings"
 import { useSignal } from "@/lib/signal"
@@ -21,7 +20,6 @@ import { begin, endEarly, getUp, type Sitting, sitting, timeLeft } from "@/lib/s
 import { useQuestion, useView } from "@/sync/client"
 import type { Choice } from "../../shared/protocol.ts"
 import type { Marks } from "../sync/store.ts"
-import { KEYS, LABELS } from "./answers"
 
 /** Somebody takes their time for a question. What that is about is told in src/lib/sitting.ts. */
 export function Sit() {
@@ -232,26 +230,11 @@ function Left({ until }: { until: number }) {
 
 /** The same three as beside every question. */
 function Answers({ id, say }: { id: string; say: (choice: Choice) => void }) {
-  const { choice } = useView(id)
+  const view = useView(id)
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset cannot be laid out as a grid in every browser
     <div role="group" aria-label="What do you say now?" className="answers">
-      {SIDES.map((side) => (
-        <button
-          key={side}
-          type="button"
-          className="answer"
-          data-side={side}
-          aria-pressed={choice === choiceOf(side)}
-          onClick={() => say(choiceOf(side))}
-        >
-          <span className="mark" aria-hidden>
-            <Glyph side={side} />
-          </span>
-          <span className="word">{LABELS[side]}</span>
-          <kbd aria-hidden data-key={KEYS[side]} />
-        </button>
-      ))}
+      <AnswerButtons view={view} say={say} />
     </div>
   )
 }

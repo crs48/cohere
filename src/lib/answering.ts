@@ -175,7 +175,8 @@ export function answer(id: string, choice: Choice, { pulled = false, label, mark
   const feel: Feel = isWide() || isHurried ? "swift" : "glide"
   // Whoever changes an answer stays where they are, and so does the highlight.
   const lens = first ? here.querySelector(".lens") : undefined
-  withCue({ delay: delay + 0.06, first: side, feel, pressed: press(answersOf(here), side, label) }, () =>
+  const pressed = inList ? press(answersOf(here), side, label) : null
+  withCue({ delay: delay + 0.06, first: side, feel, pressed }, () =>
     rearrange(change, {
       feel,
       delay,
@@ -238,7 +239,7 @@ export function takeBack(id: string): void {
   const stays = isByKeys || here.contains(document.activeElement)
   const title = here.querySelector<HTMLElement>("h3")
   const before = title?.offsetTop ?? 0
-  for (const part of here.querySelectorAll<HTMLElement>(".answers, [data-result]")) linger(part)
+  for (const part of here.querySelectorAll<HTMLElement>(".answers[data-answered], [data-result]")) linger(part)
   withCue({ feel: "swift" }, () =>
     rearrange(change, { feel: "swift", scroll: () => (isByKeys ? toKeys(here, false) : 0) }),
   )
