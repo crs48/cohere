@@ -93,6 +93,8 @@ export function Shortcuts() {
 }
 
 const NAMES: Record<string, string> = {
+  ArrowLeft: "←",
+  ArrowRight: "→",
   ArrowUp: "↑",
   ArrowDown: "↓",
   Escape: "esc",

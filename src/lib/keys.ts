@@ -21,9 +21,9 @@ export const SHORTCUTS: { title: string; keys: { keys: string[][]; does: string;
   {
     title: "Answer",
     keys: [
-      { keys: [["A"]], does: "Agree" },
+      { keys: [["A"], ["←"]], does: "Agree" },
       { keys: [["S"]], does: "Pass" },
-      { keys: [["D"]], does: "Disagree" },
+      { keys: [["D"], ["→"]], does: "Disagree" },
       { keys: [["W"]], does: "Care a lot, or a little" },
       { keys: [["E"]], does: "Add a comment" },
       { keys: [["R"]], does: "Revisit later" },
@@ -75,8 +75,13 @@ const PLACES: Record<string, string> = { q: "/", t: "/topics", b: "/proposals", 
 const SEQUENCE_MS = 1200
 let going = Number.NEGATIVE_INFINITY
 
-export const CHOICES: Record<string, Choice> = { a: 1, s: 0, d: -1 }
+const LETTERS: Record<string, Choice> = { a: 1, s: 0, d: -1 }
+const ARROWS: Record<string, Choice> = { arrowleft: 1, arrowright: -1 }
 const STEPS: Record<string, 1 | -1> = { j: 1, arrowdown: 1, k: -1, arrowup: -1 }
+
+/** Shift with an arrow selects text. Only the letters say more about an answer. */
+export const choiceFor = (key: string, shift: boolean): Choice | undefined =>
+  LETTERS[key] ?? (shift ? undefined : ARROWS[key])
 
 /** What "/" does here. Pages that have a search of their own say so. Closing it returns whether there was one. */
 export const search: { open: (() => void) | null; close: (() => boolean) | null } = { open: null, close: null }
@@ -159,8 +164,9 @@ function press(key: string, event: KeyboardEvent): boolean {
   if (inTalk !== null) return inTalk
   if (key in STEPS) return step(STEPS[key]!, repeat)
   // A key that is held down must not go on and answer everything there is, or take it all back.
-  if (repeat) return key in CHOICES || key === "backspace"
-  if (key in CHOICES) return choose(CHOICES[key]!, shiftKey)
+  const choice = choiceFor(key, shiftKey)
+  if (choice !== undefined) return repeat || choose(choice, shiftKey)
+  if (repeat) return key === "backspace"
   switch (key) {
     case "g":
       going = performance.now()
