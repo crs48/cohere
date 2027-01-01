@@ -26,6 +26,7 @@ import {
   press,
   question,
   reach,
+  results,
   review,
   rows,
   still,
@@ -648,13 +649,11 @@ test("an address that belongs to nobody says so, and so does that of somebody wh
 
 /** What a question says about itself on its own page, next to one of the answers. */
 const counts = (article: Locator, name: Answer, count: number): Promise<void> =>
-  expect(button(article, name)).toHaveText(new RegExp(`% ${name} ${count} answers?$`))
+  expect(results(article, name)).toHaveText(new RegExp(`% ${name} ${count} answers?$`))
 const takesBack = (page: Page): Locator => page.getByRole("button", { name: "Take back my answer" })
 /** What you have said about a question, if anything. A result that goes still fades for a moment beside the new one. */
 const expectAnswer = (within: Locator, name: Answer | null): Promise<void> =>
-  expect(within.locator(".answer[aria-pressed=true]")).toHaveText(
-    name ? [new RegExp(`% ${name}( \\d+ answers?)?$`)] : [],
-  )
+  expect(within.locator(".answer[aria-pressed=true]")).toHaveText(name ? [new RegExp(`(^|% )${name}$`)] : [])
 
 test("an answer that you take back counts nowhere, and the question is open again", async ({
   page,
@@ -1243,5 +1242,6 @@ test("in a page that the browser translates, names and numbers still change", as
   await look(page)
   await press(button(article, "Agree"))
   await expectAnswer(article, "Agree")
+  await expect(results(article, "Agree")).toHaveText("100% Agree")
   await expect(main(page)).not.toContainText("You can answer it already.")
 })

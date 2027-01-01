@@ -1,5 +1,19 @@
 import { expect, type Locator, type Page } from "@playwright/test"
-import { button, choose, countOf, look, middle, press, pull, reach, rows, still, tally, test } from "./helpers.ts"
+import {
+  button,
+  choose,
+  countOf,
+  look,
+  middle,
+  press,
+  pull,
+  reach,
+  results,
+  rows,
+  still,
+  tally,
+  test,
+} from "./helpers.ts"
 
 // How it feels in a hand that is quick, careless or patient. Each test keeps to a topic of its own here as well.
 
@@ -426,8 +440,8 @@ test("whoever thinks better of it at once gets the numbers for that", async ({ p
   await press(button(article, "Disagree"))
   await expect(button(article, "Disagree")).toHaveAttribute("aria-pressed", "true")
   await expect.poll(() => tally("frontier-tech-1")).toEqual([0, 0, 1])
-  await expect(button(article, "Disagree")).toContainText("100%")
-  await expect(button(article, "Agree")).toContainText("0%")
+  await expect(results(article, "Disagree")).toContainText("100%")
+  await expect(results(article, "Agree")).toContainText("0%")
   await expect(page.locator(".copy, [data-rolling]")).toHaveCount(0)
 })
 

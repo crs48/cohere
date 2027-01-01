@@ -8,6 +8,7 @@ import {
   look,
   press,
   question,
+  results,
   rows,
   saved,
   show,
@@ -217,7 +218,7 @@ test("how many others care a lot is only said of enough people, and only roughly
   await page.goto(`/q/${id}`)
   const article = page.getByRole("article")
   await press(button(article, "Disagree"))
-  await expect(button(article, "Agree")).toHaveText("90% Agree 9 answers")
+  await expect(results(article, "Agree")).toHaveText("90% Agree 9 answers")
   await expect(article.getByText(/care a lot/)).toHaveCount(0)
   await somebody().answer([id, 1])
   await expect(article.getByText("40% of those who agree care a lot.")).toBeVisible()
